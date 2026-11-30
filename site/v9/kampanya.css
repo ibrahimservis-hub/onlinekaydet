@@ -67,4 +67,4 @@ html[data-kend] .kcd .kn,html:not([data-kend]) .kcd .kl,html:not([data-kend]) .k
  body.kmb-on .mbar{display:none}body.kmb-on{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.kh *{animation:none!important}}
 /* menü açıkken kampanya şeridi ve alt çubuk menünün üstünde kalmasın */
-body:has(.mmenu.ac) .kst,body:has(.mmenu.ac) .kst2,body:has(.mmenu.ac) .kmb,body:has(.mmenu.ac) .mbar{display:none!important}
+body:has(.mm.ac) .kst,body:has(.mm.ac) .kst2,body:has(.mm.ac) .kmb,body:has(.mm.ac) .mbar{display:none!important}
