@@ -66,3 +66,5 @@ html[data-kend] .kcd .kn,html:not([data-kend]) .kcd .kl,html:not([data-kend]) .k
  .kmb a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;border:1.5px solid #ffffff66}.kmb a.f{background:#25a55a;border-color:#25a55a}
  body.kmb-on .mbar{display:none}body.kmb-on{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.kh *{animation:none!important}}
+/* menü açıkken kampanya şeridi ve alt çubuk menünün üstünde kalmasın */
+body:has(.mmenu.ac) .kst,body:has(.mmenu.ac) .kst2,body:has(.mmenu.ac) .kmb,body:has(.mmenu.ac) .mbar{display:none!important}
