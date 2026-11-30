@@ -1,0 +1,80 @@
+/* Servis fişi oluşturucu */
+.sf{padding:48px 0 64px;background:#f5f6f9}
+.sf-g{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px;align-items:start}
+.sf-form{background:#fff;border:1px solid #e1e4eb;border-radius:16px;padding:22px}
+.sf-form fieldset{border:0;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid #eceef3}
+.sf-form fieldset:last-of-type{border-bottom:0}
+.sf-form legend{font-weight:700;font-size:16px;margin-bottom:10px;color:#111522}
+.sf-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sf-f{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;min-width:0}
+.sf-f label{font-size:13.5px;color:#4a5161}
+.sf-form input,.sf-form select,.sf-form textarea{width:100%;min-height:44px;border:1px solid #d3d7e0;border-radius:10px;padding:9px 11px;font:15px/1.4 inherit;font-family:inherit;background:#fff;color:#111522}
+.sf-form textarea{min-height:70px;resize:vertical}
+.sf-form input:focus-visible,.sf-form select:focus-visible,.sf-form textarea:focus-visible{outline:2px solid #d0345f;outline-offset:1px;border-color:#d0345f}
+.sf-ps{display:grid;grid-template-columns:minmax(0,1fr) 64px 104px 44px;gap:6px;margin-bottom:6px}
+.sf-sil{border:1px solid #d3d7e0;background:#fff;border-radius:10px;font-size:20px;cursor:pointer;color:#6b7280;min-height:44px}
+.sf-sil:hover{border-color:#d0345f;color:#d0345f}
+.sf-k{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #111522;background:#fff;font-weight:600;font-size:14.5px;cursor:pointer;color:#111522;transition:transform .15s}
+.sf-k:hover{transform:translateY(-1px)}
+.sf-k.p{background:#d0345f;border-color:#d0345f;color:#fff}
+.sf-k:focus-visible{outline:2px solid #d0345f;outline-offset:2px}
+.sf-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sf-not{font-size:13px;color:#5d6475;margin:12px 0 0;line-height:1.5}
+.sf-on{position:sticky;top:96px}
+.sf-onb{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;color:#4a5161}
+/* fiş */
+.fs-sayfa{background:#fff;border:1px solid #dfe2e9;border-radius:6px;box-shadow:0 20px 40px -28px rgba(17,21,34,.4);padding:30px 32px;color:#111;font:13px/1.45 Arial,Helvetica,sans-serif;margin-bottom:18px;position:relative}
+.fs-ust{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:14px}
+.fs-firma{display:flex;gap:12px;align-items:center;min-width:0}
+.fs-firma img{max-height:54px;max-width:120px;object-fit:contain}
+.fs-firma strong{display:block;font-size:17px}
+.fs-firma span{display:block;font-size:12px;color:#444;white-space:normal}
+.fs-no{text-align:right;flex:none}
+.fs-no em{display:block;font-style:normal;font-weight:700;font-size:16px;letter-spacing:.02em}
+.fs-no span{display:block;font-size:12px;color:#333;min-width:130px}
+.fs-bl{margin-bottom:10px}
+.fs-bl h4{margin:0 0 6px;font-size:13px;background:#f1f2f5;padding:5px 8px;border-radius:3px}
+.fs-g{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.fs-a{display:grid;grid-template-columns:118px 1fr;gap:8px;border-bottom:1px dotted #bbb;padding:4px 0;min-height:24px}
+.fs-a.u{grid-column:1/-1}
+.fs-a b{font-weight:600;font-size:12px;color:#333}
+.fs-a span{overflow-wrap:anywhere}
+.fs-t{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:12.5px}
+.fs-t th,.fs-t td{border:1px solid #bbb;padding:5px 7px;text-align:left}
+.fs-t th{background:#f1f2f5;font-weight:600}
+.fs-t td:nth-child(n+2),.fs-t th:nth-child(n+2){text-align:right;width:84px}
+.fs-yok{color:#888;text-align:center!important}
+.fs-alt{display:grid;grid-template-columns:1fr 230px;gap:16px}
+.fs-top div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ddd}
+.fs-top .g{font-size:15px;border-bottom:2px solid #111}
+.fs-k{font-size:11px;color:#444;border:1px solid #ddd;border-radius:3px;padding:7px 9px;margin:12px 0 0}
+.fs-imza{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+.fs-imza div{border-top:1px solid #111;padding-top:5px;font-size:12px;text-align:center}
+.fs-nu{position:absolute;right:32px;bottom:10px;font-size:10px;color:#777}
+.sf-cta{margin-top:18px;background:#111522;color:#f2f3f7;border-radius:16px;padding:20px 22px}
+.sf-cta b{display:block;font-size:17px;margin-bottom:6px}
+.sf-cta p{margin:0 0 12px;color:#c3c8d4;font-size:14.5px;line-height:1.55}
+.sf-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#d0345f;color:#fff;font-weight:600;text-decoration:none}
+@media(max-width:980px){.sf-g{grid-template-columns:minmax(0,1fr)}.sf-on{position:static}}
+@media(max-width:560px){
+ .sf-form{padding:16px}.sf-r{grid-template-columns:minmax(0,1fr)}
+ .sf-ps{grid-template-columns:minmax(0,1fr) 56px 88px 44px}
+ .fs-sayfa{padding:18px 16px}.fs-g{grid-template-columns:1fr}.fs-alt{grid-template-columns:1fr}.fs-a{grid-template-columns:100px 1fr}
+ .fs-ust{flex-direction:column}.fs-no{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.sf-k{transition:none}}
+@page{size:A4;margin:10mm}
+#sf-baski{display:none}
+@media print{
+ body>*{display:none!important}
+ body>#sf-baski{display:block!important}
+ .fs-sayfa{border:0;box-shadow:none;border-radius:0;padding:0;margin:0;break-after:page;page-break-after:always}
+ .fs-sayfa:last-child{break-after:auto;page-break-after:auto}
+ .fs-g{grid-template-columns:1fr 1fr}.fs-alt{grid-template-columns:1fr 230px}.fs-ust{flex-direction:row}.fs-no{text-align:right}.fs-a{grid-template-columns:118px 1fr}
+ .fs-nu{right:0;bottom:-14px}
+}
+/* genel tablo kurallarını (tum.css) fişte sıfırla */
+.fs-t thead th,.fs-t thead th:first-child{position:static!important;top:auto!important;font:600 12.5px/1.3 Arial,Helvetica,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#111!important;background:#f1f2f5!important;padding:5px 7px!important;width:auto;border:1px solid #bbb!important;z-index:auto}
+.fs-t thead th:first-child{text-align:left!important}
+.fs-t thead th:nth-child(n+2){text-align:right!important;width:84px}
+.fs-t td{background:#fff!important;font:12.5px/1.4 Arial,Helvetica,sans-serif!important;color:#111!important;padding:5px 7px!important}
