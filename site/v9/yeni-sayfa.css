@@ -78,3 +78,6 @@ html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);fo
 .z-hk .z-ct>[data-kt][hidden],.z-kamp .z-ct>[data-kt][hidden]{display:none}
 .z-hk .z-ct>[data-kt]>span,.z-kamp .z-ct>[data-kt]>span{flex-direction:column}
 @media(max-width:640px){.z-hk{flex-wrap:wrap;gap:12px}.z-hk .z-ct{margin-left:0;width:100%}.z-hk .z-ct>[data-kt]:not([hidden]){width:100%;justify-content:space-between}.z-hk .z-ct b{font-size:22px}}
+/* koyu kahramanlı sayfalarda menü şeridi açık renk kalmasın */
+body:has(.z-hero) header.ust{background:#0b1220}
+body:has(.z-hero) header.ust .wrap,body:has(.z-hero) header.ust>div{background:transparent}
