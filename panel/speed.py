@@ -8,7 +8,7 @@ _T0 = time.time()          # bu işlemin (sürecin) başladığı an
 _REQS = [0]
 
 
-def user_cache_get(uid, ttl=10.0):
+def user_cache_get(uid, ttl=30.0):
     e = _USERS.get(uid)
     if e and time.monotonic() - e[0] < ttl:
         return dict(e[1])

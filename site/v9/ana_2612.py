@@ -16,9 +16,9 @@ import re
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 P = os.path.join(SITE, 'index.html')
 
-HERO = '''<section class="z-hero" data-ana2612><div class="z-o z-g"><div><h1>Online mağazanızı açın, <em>siparişleri tek panelden yönetin.</em></h1>
-<p class="z-l">E-ticaret siteniz, Trendyol, Hepsiburada ve N11 siparişleriniz, stok ve kasanız aynı yerde. Servis, randevu ve iş takibi de bu panelde; 78&nbsp;sektöre hazır.</p>
-<div class="z-row"><a class="z-btn z-p" href="/demo.html">6 ay ücretsiz başlayın</a><a class="z-btn" href="/fiyatlar.html">Paketleri ve fiyatları görün</a></div><div class="z-chips"><a href="/e-ticaret.html">E-ticaret sitesi</a><a href="/pazaryeri-entegrasyonu.html">Pazaryerleri</a><a href="/stok-siparis-programi.html">Stok ve sipariş</a><a href="/servis-takip-programi.html">Servis ve randevu</a></div><p class="z-nt">Kart bilgisi istenmez · Kurulumda yanınızdayız</p>
+HERO = '''<section class="z-hero" data-ana2612><div class="z-o z-g"><div><h1>E-ticaret veya internet siteniz olsun, <em>üstelik ücretsiz.</em></h1>
+<p class="z-l">İlk 6 ay hiçbir ücret ödemeden kendi sitenizi ve online mağazanızı açın. Siparişler, stok, kasa, randevu ve servis takibi aynı panelde; Trendyol, Hepsiburada ve N11 de bağlanır.</p>
+<div class="z-row"><a class="z-btn z-p" href="/demo.html">Ücretsiz sitenizi açın</a><a class="z-btn" href="/fiyatlar.html">Paketleri ve fiyatları görün</a></div><div class="z-chips"><a href="/e-ticaret.html">E-ticaret sitesi</a><a href="/pazaryeri-entegrasyonu.html">Pazaryerleri</a><a href="/stok-siparis-programi.html">Stok ve sipariş</a><a href="/servis-takip-programi.html">Servis ve randevu</a></div><p class="z-nt">Kart bilgisi istenmez · Kurulumda yanınızdayız</p>
 </div>
 <figure class="z-pnl"><a class="km-rz" href="#kampanya" aria-label="Kampanya: ilk 6 ay ücretsiz"><b>6</b><span>AY ÜCRETSİZ</span><small>kurulum yok</small></a><img class="z-ft" src="/v9/img/nx/hero-foto.webp" width="900" height="1125" alt="Ekip panelde siparişlere bakıyor"></figure></div></section>'''
 

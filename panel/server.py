@@ -1095,11 +1095,12 @@ async def phones_normalize(payload: dict, _: dict = Depends(require_admin)):
 
 @api_router.get("/customers/{customer_id}")
 async def get_customer(customer_id: str, _: dict = Depends(get_current_user)):
-    cust = await db.customers.find_one({"id": customer_id}, {"_id": 0})
+    cust, devices, jobs = await asyncio.gather(                      # üç okuma art arda değil aynı anda (uzak veritabanı gecikmesi)
+        db.customers.find_one({"id": customer_id}, {"_id": 0}),
+        db.devices.find({"customer_id": customer_id}, {"_id": 0}).to_list(200),
+        db.service_jobs.find({"customer_id": customer_id}, {"_id": 0, "workshop.photos": 0, "workshop.signature": 0, "workshop.tech_signature": 0, "workshop.delivery_signature": 0}).sort("created_at", -1).to_list(200))
     if not cust:
         raise HTTPException(status_code=404, detail="Müşteri bulunamadı")
-    devices = await db.devices.find({"customer_id": customer_id}, {"_id": 0}).to_list(200)
-    jobs = await db.service_jobs.find({"customer_id": customer_id}, {"_id": 0, "workshop.photos": 0, "workshop.signature": 0, "workshop.tech_signature": 0, "workshop.delivery_signature": 0}).sort("created_at", -1).to_list(200)
     repeated_faults = {}
     for j in jobs:
         key = j.get("fault_description", "").lower()[:50]

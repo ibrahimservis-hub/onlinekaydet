@@ -239,6 +239,7 @@ def register(api_router, db, deps):
         email = f"demo{n}@demo.onlinekaydet.com"
         pw = "".join(random.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(8))
         company = f"Demo {n}"
+        gorunen = " ".join(str(payload.get("firm") or "").split())[:80] or company      # panelde görünen ad: kullanıcının yazdığı firma
         import sektor_dil as _sdm
         mods = list(firms.ALL_MODS)
         import site_kampanya
@@ -257,7 +258,7 @@ def register(api_router, db, deps):
         if brands:
             await fdb.brands.insert_many([dict(b) for b in brands])
         await fdb.app_settings.update_one({"_id": "global"}, {"$set": {
-            "company_name": company, "company_phone": phone, "company_address": "Demo adres", "is_firm": True, "has_logo": False,
+            "company_name": gorunen, "company_phone": phone, "company_address": "Demo adres", "is_firm": True, "has_logo": False,
             "tech_visibility": {"enabled": False, "hide_from": "22:00", "show_from": "07:00", "done_days": 36500}}}, upsert=True)
         try:
             _th = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "themes.json"), encoding="utf-8"))
@@ -267,7 +268,7 @@ def register(api_router, db, deps):
         except Exception:
             pass
         await fdb.app_settings.update_one({"_id": "firm_logo"}, {"$set": {"data": ""}}, upsert=True)
-        await fdb.app_settings.update_one({"_id": "firm"}, {"$set": {"firm_id": fid, "name": company, "features": {}}}, upsert=True)
+        await fdb.app_settings.update_one({"_id": "firm"}, {"$set": {"firm_id": fid, "name": gorunen, "features": {}}}, upsert=True)
         await db.main().firms.insert_one(dict(f))
         if "eticaret" in mods:
             await fdb.app_settings.update_one({"_id": "firm"}, {"$set": {"modules": list(mods)}}, upsert=True)

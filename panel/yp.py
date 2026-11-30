@@ -271,17 +271,25 @@ def register(api_router, db, deps):
 
     @api_router.get("/yp/boot")
     async def boot(user: dict = Depends(adm)):
-        st = await staff_all()
-        key = await sector()
-        g = await db.app_settings.find_one({"_id": "global"}, {"_id": 0}) or {}
-        B = await cfg()
-        sv = await db.yp_services.find({}, {"_id": 0}).sort("order", 1).to_list(500)
-        pk = await db.app_settings.find_one({"_id": "yp_pack"}, {"_id": 0}) or {}
-        try:
-            import blocks
-            mods, _sec, eshop = await blocks.firma_modulleri(db)
-        except Exception:                                          # noqa: BLE001
+        import asyncio as _aio
+        import blocks as _blk
+        # uzak veritabanında her sorgu ~40 ms: bağımsız okumalar aynı anda gider (art arda beklemek paneli yavaşlatıyordu)
+        st, key, g, B, sv, pk, _fm, _dash = await _aio.gather(
+            staff_all(), sector(), db.app_settings.find_one({"_id": "global"}, {"_id": 0}), cfg(),
+            db.yp_services.find({}, {"_id": 0}).sort("order", 1).to_list(500),
+            db.app_settings.find_one({"_id": "yp_pack"}, {"_id": 0}),
+            _blk.firma_modulleri(db),
+            db.app_settings.find_one({"_id": "yp_dash:" + str(user.get("id") or user.get("email") or "")}, {"_id": 0}),
+            return_exceptions=True)
+        for _x in (st, key, B, sv):
+            if isinstance(_x, BaseException):
+                raise _x
+        g = g if isinstance(g, dict) else {}
+        pk = pk if isinstance(pk, dict) else {}
+        if isinstance(_fm, BaseException):
             mods, eshop = list(pk.get("modules") or []), False
+        else:
+            mods, _sec, eshop = _fm
         if eshop and not await db.app_settings.find_one({"_id": "urun_ayna_v1"}, {"_id": 1}):
             try:                                                   # panel ürünlerini bir kez mağazaya aktar (önceden eklenenler)
                 import urun_ayna
@@ -302,7 +310,7 @@ def register(api_router, db, deps):
                 "hours": {"start": B.get("start") or "09:00", "end": B.get("end") or "19:00", "closed": B.get("closed_weekdays") or [], "online": bool(B.get("enabled")),
                           "slot": int(B.get("slot_minutes") or 30)},
                 "today": _now().date().isoformat(), "now": _now().strftime("%H:%M"),
-                "dash": (await db.app_settings.find_one({"_id": "yp_dash:" + str(user.get("id") or user.get("email") or "")}, {"_id": 0}) or {}).get("list")}
+                "dash": (_dash if isinstance(_dash, dict) else {}).get("list")}
 
     # ------------------------------------------------------------------ ekip
     def clean_staff(p, old=None):
@@ -666,9 +674,11 @@ def register(api_router, db, deps):
     async def cust_all():
         """Müşteri başına toplanmış özet (randevulardan kendiliğinden birikir)."""
         today = _now().date().isoformat()
-        cs = {c["phone"]: c for c in await db.yp_customers.find({}, {"_id": 0}).to_list(50000)}
+        import asyncio as _aio
+        _cl, _bk = await _aio.gather(db.yp_customers.find({}, {"_id": 0}).to_list(50000), db.bookings.find({"phone": {"$nin": ["", None]}}, {"_id": 0}).to_list(100000))
+        cs = {c["phone"]: c for c in _cl}
         agg = {}
-        for x in await db.bookings.find({"phone": {"$nin": ["", None]}}, {"_id": 0}).to_list(100000):
+        for x in _bk:
             v = view(x)
             g = agg.setdefault(v["phone"], {"phone": v["phone"], "name": v["name"], "n": 0, "spent": 0.0, "last": "", "first": "", "next": "", "noshow": 0,
                                             "cancel": 0, "balance": 0.0, "note": "", "svc": {}, "staff": {}})
@@ -743,11 +753,14 @@ def register(api_router, db, deps):
     @api_router.get("/yp/customers/{phone}")
     async def customer(phone: str, _: dict = Depends(adm)):
         ph = _phone(phone)
-        c = await db.yp_customers.find_one({"phone": ph}, {"_id": 0}) or {"phone": ph, "name": "", "note": ""}
-        hist = [view(x) for x in await db.bookings.find({"phone": ph}, {"_id": 0}).sort([("date", -1), ("time", -1)]).to_list(500)]
+        import asyncio as _aio
+        c, _hr, _all = await _aio.gather(db.yp_customers.find_one({"phone": ph}, {"_id": 0}),
+                                         db.bookings.find({"phone": ph}, {"_id": 0}).sort([("date", -1), ("time", -1)]).to_list(500), cust_all())
+        c = c or {"phone": ph, "name": "", "note": ""}
+        hist = [view(x) for x in _hr]
         if not c.get("name") and hist:
             c["name"] = hist[0]["name"]
-        g = next((r for r in await cust_all() if r["phone"] == ph), None) or {}
+        g = next((r for r in _all if r["phone"] == ph), None) or {}
         stats = {k: g.get(k) for k in ("n", "spent", "avg", "first", "last", "next", "noshow", "cancel", "balance", "fav", "fav_staff", "segs")}
         stats["svc"] = sorted(((k, v) for k, v in (g.get("svc") or {}).items() if k), key=lambda t: -t[1])[:6]
         return {"customer": c, "history": hist, "stats": stats}

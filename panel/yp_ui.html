@@ -821,7 +821,20 @@ function lxWalk(root){if(!LXRULES||!LXRULES.length||!root)return;
  L.forEach(function(n){var v=lxText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
  if(root.querySelectorAll)root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function(e){['placeholder','title','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v){var x=lxText(v);if(x!==v)e.setAttribute(a,x)}})})}
 var LXT=0;function lxStart(t,sv){lxBuild(t,sv);if(window.__lxo)return;window.__lxo=new MutationObserver(function(){if(LXT)return;LXT=setTimeout(function(){LXT=0;window.__lxo.disconnect();try{lxWalk(document.getElementById('app'));lxWalk(document.getElementById('ov'))}catch(e){}window.__lxo.observe(document.body,{childList:true,subtree:true,characterData:true})},30)});window.__lxo.observe(document.body,{childList:true,subtree:true,characterData:true});lxWalk(document.getElementById('app'))}
-async function loadBoot(){B=await api('/yp/boot');try{svApply()}catch(e0){}try{var fr0=await api('/firm/users');CUR.rol=fr0.can_manage?'':(fr0.rol||'')}catch(e0){CUR.rol=CUR.rol||''}$('#fn').textContent=B.firm||((B.terms||{}).salon==='işletme'?'İşletmem':'Salonum');lxStart(B.terms,B.sv);$('#fu').textContent=(B.user||'');$('#tav').textContent=String(B.firm||'S').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase()}
+async function loadBoot(){B=await api('/yp/boot');try{svApply()}catch(e0){}try{var fr0=await api('/firm/users');CUR.rol=fr0.can_manage?'':(fr0.rol||'')}catch(e0){CUR.rol=CUR.rol||''}$('#fn').textContent=B.firm||((B.terms||{}).salon==='işletme'?'İşletmem':'Salonum');lxStart(B.terms,B.sv);$('#fu').textContent=(B.user||'');$('#tav').textContent=String(B.firm||'S').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase();dmkStart()}
+/* demo / deneme: üst çubukta kalan gün + bitime yakın günlük uyarı */
+async function dmkStart(){try{var L=await api('/yp/lisans');if(!L||!L.var||!L.demo||L.kalan_sn==null)return;
+ var gun=Math.ceil(L.kalan_sn/86400),yak=L.kalan_sn<=0||gun<=(L.toplam_sn>20*86400?30:3),ad=L.firma;
+ if(ad&&/^Demo \d+$/.test($('#fn').textContent.trim()))$('#fn').textContent=ad;
+ var el=$('#dmk');if(!el){el=document.createElement('a');el.id='dmk';el.href='#bugun';el.style.cssText='margin-left:12px;padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap';var fu=$('#fu');fu.parentNode.insertBefore(el,fu.nextSibling)}
+ el.textContent=L.kalan_sn<=0?'Demo süresi doldu':'Demo · '+gun+' gün kaldı';
+ el.style.background=yak?'#fde8e6':'#eef2f8';el.style.color=yak?'#a1271d':'#00265b';
+ if(yak){var k='dmk-gun',b=new Date().toISOString().slice(0,10),son='';try{son=localStorage.getItem(k)||''}catch(x){}
+  if(son!==b&&!$('#dmkb')){var d=document.createElement('div');d.id='dmkb';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#fff;border:1px solid #f0b8b2;border-left:4px solid #c0392b;border-radius:10px;padding:14px 16px;box-shadow:0 10px 32px rgba(0,0,0,.18);max-width:min(460px,92vw);display:flex;gap:12px;align-items:center;flex-wrap:wrap';
+   d.innerHTML='<span style="flex:1;min-width:180px;font-size:14px;line-height:1.4">'+(L.kalan_sn<=0?'Demo süreniz doldu.':'Demo süreniz <b>'+gun+' gün</b> sonra bitiyor.')+' Verileriniz kaybolmasın, paketinizi seçin.</span><a class="btn p" href="'+esc(L.satin_url)+'" target="_blank" rel="noopener">Satın al</a><button class="btn" type="button" id="dmkx">Kapat</button>';
+   document.body.appendChild(d);$('#dmkx').onclick=function(){d.remove();try{localStorage.setItem(k,b)}catch(x){}}}}
+}catch(e){}}
+
 async function start(){
  try{await loadBoot()}catch(e){if(e.status===403){toast('Bu panel yalnızca yönetici hesabıyla açılır',true);logout(true)}else if(e.status!==401){fail(e);}showLogin();return}
  $('#login').hidden=true;$('#app').hidden=false;buildNav();navDraw();route();ilkSifre()}
@@ -1533,7 +1546,7 @@ document.addEventListener('click',async function(ev){
  else if(a==='pay'){var v3=await openAppt(id);closeM();payForm(v3)}
  else if(a==='day'){var n=+t.dataset.v;CUR.day=n?add(CUR.day||B.today,n):B.today;V.takvim().catch(fail)}
  else if(a==='slot'){if(ev.target.closest('.ev')||t.classList.contains('off'))return;var rc=t.getBoundingClientRect(),s0=Math.floor(mn(B.hours.start)/60)*60,m=s0+Math.round(((ev.clientY-rc.top)/64*60)/15)*15;m=Math.max(mn(B.hours.start),Math.min(m,mn(B.hours.end)));if(!t.dataset.s){toast('Önce kişi seçilen bir sütuna dokunun',true);return}apptForm({date:CUR.day,time:hm(m),staff_id:t.dataset.s})}
- else if(a==='cust'){closeM();await custCard(t.dataset.p)}
+ else if(a==='cust'){modal('Müşteri','<p class="note" style="padding:18px 0">Yükleniyor…</p>',1);try{await custCard(t.dataset.p)}catch(e){closeM();throw e}}
  else if(a==='rfilt'){CUR.rf[t.dataset.k]=t.dataset.v;CUR.rf.n=80;V.randevu().catch(fail)}
  else if(a==='rmore'){CUR.rf.n+=80;await V.randevu.load()}
  else if(a==='rclear'){CUR.rf.q='';CUR.rf.stage='';CUR.rf.staff='';V.randevu().catch(fail)}
@@ -4212,7 +4225,7 @@ document.addEventListener('click',async function(ev){var b=ev.target.closest&&ev
   else if(a==='sk-sil'){await api('/cash/transactions/'+b.dataset.id,{method:'DELETE'});toast('Silindi');await V.skasa()}
   else if(a==='sm-yeni'){modal('Müşteri ekle',svMusForm()+'<div class="mf"><button class="btn" data-a="close">Vazgeç</button><button class="btn p" data-a="sm-kaydet">Kaydet</button></div>',true)}
   else if(a==='sm-kaydet'){var n=$('#smn').value.trim(),tl_=$('#smt').value.trim();if(!n||!tl_){toast('Ad ve telefon gerekli',true);return}await api('/customers',{method:'POST',body:{name:n,phone:tl_,email:$('#sme').value.trim(),district:$('#smd').value.trim(),address:$('#sma').value.trim(),notes:$('#smo').value.trim(),source_channel:'panel'}});closeM();toast('Müşteri eklendi');await V.smusteri.load()}
-  else if(a==='sm-ac'){var d=await api('/customers/'+b.dataset.id),c=d.customer,jobs=d.jobs||[];
+  else if(a==='sm-ac'){modal('Müşteri','<p class="note" style="padding:18px 0">Yükleniyor…</p>',true);var d;try{d=await api('/customers/'+b.dataset.id)}catch(e){closeM();throw e}var c=d.customer,jobs=d.jobs||[];
    var h='<div class="dgrid"><div class="dr"><small>Telefon</small><b>'+esc(svTel(c.phone))+'</b></div><div class="dr"><small>E-posta</small><b>'+esc(c.email||'—')+'</b></div><div class="dr" style="grid-column:1/-1"><small>Adres</small><b>'+esc([c.address,c.district,c.city].filter(Boolean).join(' ')||'—')+'</b></div></div>'
     +(d.has_repeated_fault?'<div class="note" style="margin-top:10px;color:var(--bad)"><b>Dikkat:</b> '+esc(svL().repeatNote)+'</div>':'')
     +'<h3 style="margin:14px 0 6px">'+esc(svL().devsH)+' <button class="btn s" data-a="x-cihaz-form" data-id="'+esc(c.id)+'">'+esc(svL().devAdd)+'</button></h3>'+((d.devices||[]).length?(d.devices||[]).map(function(x){return '<div class="note">'+esc([x.brand_name,x.model,x.type].filter(Boolean).join(' · '))+(x.serial_no&&svL().serD?' · '+esc(svL().serD.toLowerCase())+' '+esc(x.serial_no):'')+(x.warranty_until?' · garanti '+esc(x.warranty_until):'')+' <button class="btn s" data-a="x-onay-cihaz" data-id="'+esc(x.id)+'">Sil</button></div>'}).join(''):'<div class="note">'+esc(svL().devNone)+'</div>')
