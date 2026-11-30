@@ -71,7 +71,7 @@
 @media(max-width:760px){.pb{padding:40px 0 52px}.pb .yan .tar{transform:none}.pb .cip2{left:8px;bottom:-14px}.kg,.fg,.ia{grid-template-columns:1fr}.kp.gen{grid-column:auto}.kp.gen .im{aspect-ratio:16/10}.kpl{padding-top:72px}.yz h2{font-size:30px}.ser span{font-size:18px}.pb+.sec{padding-top:64px}}
 @media(prefers-reduced-motion:reduce){.pb:before,.ser div,.pb .cip2{animation:none}.kp .im:after{display:none}.cek a.m{transition:none}}
 /* siyahsız palet: koyu yüzeyler derin yeşil, yazı koyu yeşil-gri */
-:root{--murekkep:#121926;--metin2:#4b5565;--sahne:#3034ff;--sahne2:#2a2ee6;--cam-koyu:#1a2745;--cizgi-k:#5a5eff;--acik-k:#e0e1ff;--cam:#3034ff;--zemin:#f2f3ff;--kagit:#f8fafc;--cizgi:#e3e7ee;--filiz:#c9ffe2;--kiremit:#3034ff;--kiremit-acik:#f2f3ff;--cam-acik:#f2f3ff}
+:root{--murekkep:#121926;--metin2:#4b5565;--sahne:#7D4A78;--sahne2:#2a2ee6;--cam-koyu:#1a2745;--cizgi-k:#5a5eff;--acik-k:#e0e1ff;--cam:#7D4A78;--zemin:#f2f3ff;--kagit:#F8F0F8;--cizgi:#e3e7ee;--filiz:#c9ffe2;--kiremit:#7D4A78;--kiremit-acik:#f2f3ff;--cam-acik:#f2f3ff}
 .son .kucuk,.pb .lead{color:#e0e1ff}footer{background:var(--cam-koyu)}
 .btn.dolu{background:var(--cam);border-color:var(--cam)}
 .ust.kay{box-shadow:0 10px 30px -18px rgba(26,39,69,.8)}

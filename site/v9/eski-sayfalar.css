@@ -26,6 +26,6 @@
 @media(max-width:480px){.eski .tmg{grid-template-columns:1fr}}
 .eski .ctg.c4{grid-template-columns:repeat(4,1fr)}.eski .cc .go{display:block;margin-top:10px;color:var(--o);font-weight:700;font-size:14px}
 @media(max-width:900px){.eski .ctg.c4{grid-template-columns:1fr 1fr}}@media(max-width:480px){.eski .ctg.c4{grid-template-columns:1fr}}
-.eski #daha{padding:56px 0;background:#f5f6f8}.eski #daha .sh h2{font-size:30px;color:var(--n);margin-bottom:22px}
+.eski #daha{padding:56px 0;background:#F6ECF6}.eski #daha .sh h2{font-size:30px;color:var(--n);margin-bottom:22px}
 .eski #daha .ib{display:none}.eski #daha .cc{border-top:4px solid var(--o);padding:24px}.eski #daha .cc:nth-child(2){border-top-color:var(--b)}.eski #daha .cc:nth-child(3){border-top-color:var(--g)}.eski #daha .cc:nth-child(4){border-top-color:var(--p)}
 .eski #daha .cc b{margin-top:0;font-size:19px}

@@ -105,7 +105,7 @@
 .eski .sek a:hover>svg:last-child{background:#6a7b92;color:#ffffff}
 /* hata/sektör alt bandı */
 .eski .ctaw{background:#f9f9fa;padding:36px 0}
-.eski .cta2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;color:#2b3340;border-radius:18px;padding:28px 36px;background:#f5f6f8}
+.eski .cta2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;color:#2b3340;border-radius:18px;padding:28px 36px;background:#F6ECF6}
 .eski .cta2 h2{font-size:28px;line-height:1.15;font-weight:800}.eski .cta2 p{color:#2b3340;margin-top:6px;max-width:560px}
 @media(max-width:1060px){
  .eski .pgh h1{font-size:34px}
