@@ -36,16 +36,16 @@ MODULE_PREFIX = {"muhasebe": ("finance", "cash", "accounting", "receivables", "p
 ALL_MODS = ["servis", "personel", "muhasebe", "rapor", "sms", "magaza", "site", "pazarlama",
             "bakim", "teklif", "bayi", "qr", "atama", "takip", "odeme", "efatura", "portal", "arayan", "randevu", "eticaret"]
 DEFAULT_PACKAGES = {
-    "baslangic": {"name": "Başlangıç", "price": 990, "yearly": 9900, "modules": ["servis", "personel"],
+    "baslangic": {"name": "Başlangıç", "price": 990, "yearly": 11880, "modules": ["servis", "personel"],
                   "tagline": "Tek başına çalışan ya da küçük ekip.",
                   "features": ["İş ve servis kayıtları", "Ekip, yetki, iş yükü", "Sektörel iş akışı ve dosya", "Yazdırılabilir imzalı belge"]},
-    "profesyonel": {"name": "Profesyonel", "price": 1990, "yearly": 19900, "modules": ["servis", "personel", "muhasebe", "rapor", "sms"],
+    "profesyonel": {"name": "Profesyonel", "price": 1990, "yearly": 23880, "modules": ["servis", "personel", "muhasebe", "rapor", "sms"],
                     "tagline": "Kasayı, raporu ve müşteri mesajını da panelden yürütenler.",
                     "features": ["Başlangıç'taki her şey", "Muhasebe ve kasa", "17 hazır rapor", "SMS ve mesaj şablonları", "Prim, maaş, avans hesabı"]},
-    "tam": {"name": "Tam Paket", "price": 3490, "yearly": 34900, "modules": ["servis", "personel", "muhasebe", "rapor", "sms", "magaza", "site", "pazarlama", "randevu"],
+    "tam": {"name": "Tam Paket", "price": 3490, "yearly": 41880, "modules": ["servis", "personel", "muhasebe", "rapor", "sms", "magaza", "site", "pazarlama", "randevu"],
             "tagline": "Web sitesi, online randevu ve satışla yeni müşteri isteyenler.",
             "features": ["Profesyonel'deki her şey", "Web sitesi ve hazır temalar", "Site editörü, SEO, alan adı", "Online randevu", "Yedek parça mağazası", "Pazarlama ve kampanya"]},
-    "kurumsal": {"name": "Kurumsal", "price": 5990, "yearly": 59900, "modules": list(ALL_MODS),
+    "kurumsal": {"name": "Kurumsal", "price": 5990, "yearly": 71880, "modules": list(ALL_MODS),
                  "tagline": "Teklif, online tahsilat, bayi ve saha takibi gereken ekipler.",
                  "features": ["Tam Paket'teki her şey", "Bayi (B2B) ve müşteri portalı", "Teklif, ödeme linki, e-arşiv", "Bakım hatırlatma, QR etiket", "Canlı saha takibi, otomatik atama"]},
 }

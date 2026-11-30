@@ -44,20 +44,20 @@ with TestClient(s.app) as c:
         r = oku(); p = {x["id"]: x for x in r["paketler"]}
         pr = p["profesyonel"]
         assert pr["yillik"]["matrah"] == 19900 and pr["yillik"]["kdv"] == 3980 and pr["yillik"]["toplam"] == 23880, pr["yillik"]
-        assert pr["aylik"]["toplam"] == 2388.0, pr["aylik"]
+        assert pr["aylik"]["toplam"] == 1990.0, pr["aylik"]
         assert len(r["sektorler"]) > 40 and r["kdv"] == 20
     t("fiyat, KDV ve toplam sunucuda hesaplanıyor", a)
 
     def b():
         pk = c.get("/api/admin/packages", headers=A).json()["packages"]
-        pk["profesyonel"]["price"] = 2500; pk["profesyonel"]["yearly"] = 24000
+        pk["profesyonel"]["price"] = 3000; pk["profesyonel"]["yearly"] = 36000
         assert c.put("/api/admin/packages", headers=A, json={"packages": pk}).status_code == 200
         pr = {x["id"]: x for x in oku()["paketler"]}["profesyonel"]
-        assert pr["aylik"]["matrah"] == 2500 and pr["yillik"]["matrah"] == 24000 and pr["yillik"]["toplam"] == 28800, pr
+        assert pr["aylik"]["toplam"] == 3000 and pr["yillik"]["matrah"] == 30000 and pr["yillik"]["toplam"] == 36000, pr
         assert c.put("/api/admin/satis/ayar", headers=A, json={"kdv": 10}).json()["kdv"] == 10
-        assert {x["id"]: x for x in oku()["paketler"]}["profesyonel"]["yillik"]["toplam"] == 26400
-        o = yolla().json(); assert o["fiyat"]["toplam"] == 26400, o
-        pk["profesyonel"]["price"] = 1990; pk["profesyonel"]["yearly"] = 19900
+        assert {x["id"]: x for x in oku()["paketler"]}["profesyonel"]["yillik"]["toplam"] == 36000
+        o = yolla().json(); assert o["fiyat"]["toplam"] == 36000, o
+        pk["profesyonel"]["price"] = 1990; pk["profesyonel"]["yearly"] = 23880
         c.put("/api/admin/packages", headers=A, json={"packages": pk}); c.put("/api/admin/satis/ayar", headers=A, json={"kdv": 20})
         c.post("/api/admin/satis/siparisler/%s/iptal" % o["no"], headers=A)
     t("paket fiyatı ve KDV değişince satın alma tutarı değişiyor", b)
@@ -213,7 +213,7 @@ with TestClient(s.app) as c:
         loop.run_until_complete(col.insert_one({"id": "surekli", "name": "s", "strip": "x", "active": True, "always": True}))
         # kampanya yokken (her zaman) hediye yok: 2 yıl = 730 gün, fiyat 2 x yıllık
         r = oku(); pr = {x["id"]: x for x in r["paketler"]}["profesyonel"]
-        assert r["hediye"] is None and pr["iki_yil"]["gun"] == 730 and pr["iki_yil"]["matrah"] == pr["yillik"]["matrah"] * 2, pr["iki_yil"]
+        assert r["hediye"] is None and pr["iki_yil"]["gun"] == 730 and pr["iki_yil"]["toplam"] == pr["yillik"]["toplam"] * 2, pr["iki_yil"]
         # yayında tarihli kampanya: +365 gün
         now = datetime.now(site_kampanya.TR)
         loop.run_until_complete(col.insert_one({"id": "t1", "name": "Deneme", "start": now.replace(year=now.year - 1).isoformat(), "end": now.replace(year=now.year + 1).isoformat(),
@@ -233,7 +233,7 @@ with TestClient(s.app) as c:
         from datetime import datetime, timezone
         r = oku(); assert r["ucretsiz_ay"] == 6, r.get("ucretsiz_ay")
         pr = {x["id"]: x for x in r["paketler"]}["profesyonel"]
-        assert pr["alti_ay"]["matrah"] == pr["aylik"]["matrah"] * 6 and pr["alti_ay"]["gun"] == 183 and pr["alti_ay"]["kamp_ay"] == 6, pr["alti_ay"]
+        assert pr["alti_ay"]["toplam"] == pr["aylik"]["toplam"] * 6 and pr["alti_ay"]["gun"] == 183 and pr["alti_ay"]["kamp_ay"] == 6, pr["alti_ay"]
         o = yolla(email="alti@x.com", sure="alti_ay").json(); assert o["fiyat"]["sure"] == "alti_ay", o
         IYZ["detay"] = {"status": "success", "paymentStatus": "SUCCESS", "paidPrice": "%.2f" % o["fiyat"]["toplam"], "basketId": o["no"], "paymentId": "61"}
         x = c.post("/api/public/satin-al/odeme", json={"no": o["no"], "k": o["k"], "yontem": "kart"}).json(); donus("tok%d" % len(IYZ["init"]))

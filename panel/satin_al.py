@@ -213,7 +213,7 @@ def register(api_router, db, deps):
         if not pk or float(pk.get("price") or 0) <= 0:
             raise HTTPException(422, "Bu paket satın alınamıyor")
         aylik = float(pk["price"])
-        yillik = float(pk.get("yearly") or 0) or aylik * 10
+        yillik = float(pk.get("yearly") or 0) or aylik * 12
         import site_kampanya
         kamp_ay = await site_kampanya.ucretsiz_ay(db)          # kampanya: yeni hesaba ilk N ay ücretsiz
         matrah = para(aylik if sure == "aylik" else aylik * 6 if sure == "alti_ay" else yillik * 2 if sure == "iki_yil" else yillik)
@@ -224,9 +224,12 @@ def register(api_router, db, deps):
             if hd:
                 gun += hd["gun"]
         oran = float(a["kdv"])
-        kdv = para(matrah * oran / 100)
+        # Paket fiyatları KDV DAHİL girilir (sitede yazan tutar = ödenecek tutar); matrah ve KDV içinden ayrılır
+        toplam = matrah
+        matrah = para(toplam / (1 + oran / 100))
+        kdv = para(toplam - matrah)
         return {"paket": paket, "paket_ad": pk.get("name") or paket, "sure": sure, "gun": gun, "hediye_gun": hd["gun"] if hd else 0, "hediye_ad": hd["ad"] if hd else "",
-                "matrah": matrah, "kdv_oran": oran, "kdv": kdv, "toplam": para(matrah + kdv), "aylik": aylik, "yillik": para(yillik), "kamp_ay": kamp_ay}
+                "matrah": matrah, "kdv_oran": oran, "kdv": kdv, "toplam": para(toplam), "aylik": aylik, "yillik": para(yillik), "kamp_ay": kamp_ay}
 
     async def yontemler():
         import baglanti
