@@ -1,0 +1,7 @@
+/* sadeleştirme: alt bilgide ok ve süs yok, kapanış başlığı düz */
+footer .kol a:after,footer .kol a:before,footer .ilt a:after,footer .ilt a:before,.nxf .kol a:after,.nxf .ilt a:after{content:none!important;display:none!important}
+footer .kol a,footer .ilt a{justify-content:flex-start}
+footer .ok2{padding-top:0}
+footer .ok2 .dnk{display:none}
+footer .fil{display:none}
+footer .son span a+a{margin-left:18px}

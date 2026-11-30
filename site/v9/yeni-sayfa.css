@@ -81,3 +81,26 @@ html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);fo
 /* koyu kahramanlı sayfalarda menü şeridi açık renk kalmasın */
 body:has(.z-hero) header.ust{background:#0b1220}
 body:has(.z-hero) header.ust .wrap,body:has(.z-hero) header.ust>div{background:transparent}
+/* sadeleştirme (ana sayfa): küçük etiket yok, tek vurgu rengi, büyük gerçek panel */
+.z-ey,.z-hero .z-k{display:none}
+.z-hero h1 em{color:inherit}
+.z-hero{overflow:hidden;padding:64px 0 0}
+.z-hero .z-g{grid-template-columns:minmax(0,6fr) minmax(0,7fr);align-items:end;gap:40px}
+.z-hero .z-g>div{padding-bottom:72px;align-self:center}
+.z-hero h1{font-size:54px}
+.z-hero .z-pnl{margin:0 -140px 0 0}.z-hero .z-pnl img{aspect-ratio:auto;object-fit:contain;border-radius:16px 16px 0 0;box-shadow:0 30px 80px #000a;border:1px solid #ffffff26;border-bottom:0}
+.z-sk{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.z-sk img{aspect-ratio:16/10}.z-sk span{padding:16px 18px 18px;font:600 18px/1.25 var(--fb)}
+.z-sk small{display:block;margin-top:6px;font:400 15px/1.4 var(--fb);color:var(--mut)}
+.z-ad{gap:0 28px;border-top:0;margin-top:36px}
+.z-ad div{padding:0}.z-ad img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:10px;border:1px solid var(--line);display:block;margin-bottom:18px}
+.z-ad b{display:block}.z-ad h3{font-size:22px}.z-ad p{font-size:16px;line-height:1.5}
+.z-mini a{display:flex;flex-direction:column}.z-mini p{min-height:0}
+.z-mini ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--mut)}
+.z-mini li{display:flex;gap:10px;align-items:flex-start}.z-mini li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--pink);margin-top:8px}
+.z-mini b{margin-top:auto}
+.z-mini a.z-on{background:var(--dark);border-color:var(--dark);color:#fff}.z-mini a.z-on p,.z-mini a.z-on ul,.z-mini a.z-on b small{color:#b9c2d4}.z-mini a.z-on b{color:#fff}
+@media(max-width:1100px){.z-hero .z-pnl{margin-right:-60px}.z-hero h1{font-size:46px}}
+@media(max-width:900px){.z-hero .z-g{grid-template-columns:1fr;gap:12px}.z-hero .z-g>div{padding-bottom:12px}.z-hero .z-pnl{margin:0 -18px}.z-sk{grid-template-columns:1fr 1fr}.z-ad{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:640px){.z-hero{padding-top:44px}.z-hero h1{font-size:38px}.z-sk{grid-template-columns:1fr}.z-ad{grid-template-columns:1fr}.z-hero .z-pnl img{border-radius:12px 12px 0 0}}
+.z-mini a.z-on h3{color:#fff}
