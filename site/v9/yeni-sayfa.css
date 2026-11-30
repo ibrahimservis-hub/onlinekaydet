@@ -73,3 +73,8 @@ html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);fo
 .z-hero .z-btn:not(.z-p){border-color:#ffffff66;color:#fff}
 .z-sk img{object-position:center top}
 .z-ih .z-pt{text-align:left}
+/* geri sayım: dört birim yan yana, hidden iken gizli */
+.z-hk .z-ct>[data-kt],.z-kamp .z-ct>[data-kt]{flex-direction:row;align-items:flex-start;gap:12px}
+.z-hk .z-ct>[data-kt][hidden],.z-kamp .z-ct>[data-kt][hidden]{display:none}
+.z-hk .z-ct>[data-kt]>span,.z-kamp .z-ct>[data-kt]>span{flex-direction:column}
+@media(max-width:640px){.z-hk{flex-wrap:wrap;gap:12px}.z-hk .z-ct{margin-left:0;width:100%}.z-hk .z-ct>[data-kt]:not([hidden]){width:100%;justify-content:space-between}.z-hk .z-ct b{font-size:22px}}

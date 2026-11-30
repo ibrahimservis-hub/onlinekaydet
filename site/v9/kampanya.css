@@ -62,7 +62,7 @@ html[data-kend] .kcd .kn,html:not([data-kend]) .kcd .kl,html:not([data-kend]) .k
 .kk-t[hidden]{display:none}
 @media(max-width:820px){.kk-in{grid-template-columns:1fr;padding:24px 20px}.kk-s{justify-items:start}}
 .kmb{display:none}
-@media(max-width:820px){.kmb{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:34px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,#080e1900,#080e19cc 45%,#080e19)}
+@media(max-width:820px){.kmb{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#080e19;border-top:1px solid #ffffff1f}
  .kmb a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;border:1.5px solid #ffffff66}.kmb a.f{background:#25a55a;border-color:#25a55a}
- body.kmb-on .mbar{display:none}body.kmb-on{padding-bottom:0}}
+ body.kmb-on .mbar{display:none}body.kmb-on{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.kh *{animation:none!important}}
