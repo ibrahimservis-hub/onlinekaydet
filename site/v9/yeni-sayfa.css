@@ -142,3 +142,11 @@ body:has(.z-hero) header.ust .wrap,body:has(.z-hero) header.ust>div{background:t
 .z-hero{padding-top:28px}
 .z-hero .z-g>div{padding-bottom:20px}
 }
+
+/* hero başlığı: Bricolage Grotesque */
+@font-face{font-family:"Bricolage Grotesque";src:url(/v9/fonts/bricolage-v-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Bricolage Grotesque";src:url(/v9/fonts/bricolage-v-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+.z-hero h1{font-family:"Bricolage Grotesque","Jost",system-ui,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.04;font-size:58px;font-variation-settings:"opsz" 96}
+.z-hero h1 em{display:block;font-style:normal;color:#ff7a9c}
+@media(max-width:1100px){.z-hero h1{font-size:46px}}
+@media(max-width:640px){.z-hero h1{font-size:38px;letter-spacing:-.02em}}
