@@ -31,3 +31,6 @@ node_modules/
 panel/firm_domains.json
 panel/anasite_ozel/
 panel/kariyer_cv/
+
+# sunucuda üretilen firma yedekleri
+panel/backups/firmalar/

@@ -46,6 +46,7 @@ DEFAULTS = {
         "last_run": "",
     },
     "google_review_url": "",
+    "yorum_iste": True,
     "loyalty": {"enabled": False, "earn_pct": 2.0, "min_redeem": 50, "enabled_at": ""},
     "booking": {"enabled": False, "start": "09:00", "end": "18:00", "slot_minutes": 120, "capacity": 0, "days_ahead": 14,
                 "closed_weekdays": [6], "min_notice_hours": 3, "notice": "Randevunuz onaylanınca size dönüş yapılır.",

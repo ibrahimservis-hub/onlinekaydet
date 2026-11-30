@@ -276,6 +276,12 @@ def register(api_router, db, deps):
         sure = payload.get("sure") if payload.get("sure") in ("yillik", "iki_yil") else "yillik"
         fy = await fiyat(str(payload.get("paket") or ""), sure)
         mevcut = await M().firms.find_one({"login_email": email, "status": {"$ne": "silindi"}}, {"_id": 0, "id": 1})
+        _coz = getattr(api_router, "otomasyon_hesap_coz", None)            # demo/yenileme bağlantısı: o hesabın kendisi yenilenir
+        if payload.get("h") and _coz:
+            _fid = await _coz(payload.get("h"))
+            _hf = await M().firms.find_one({"id": _fid, "status": {"$ne": "silindi"}}, {"_id": 0, "id": 1}) if _fid else None
+            if _hf:
+                mevcut = _hf
         sid = uuid.uuid4().hex
         no = "OK-%d-%06d" % (datetime.now(TR).year, await sayac("siparis"))
         o = {"id": sid, "no": no, "erisim": secrets.token_urlsafe(16), "durum": "odeme_bekliyor", "tur": "yenileme" if mevcut else "yeni",
@@ -410,6 +416,15 @@ def register(api_router, db, deps):
                 cur = f.get("expires_at") or ""
                 base = datetime.fromisoformat(cur) if cur and cur > bugun.isoformat() else bugun
                 kalan = max(0, (base - bugun).days + (1 if base > bugun else 0))
+                if f.get("demo"):                                  # demo hesabı satın alındı: kayıtlar korunur, deneme süresi sayılmaz
+                    kalan = 0
+                    await M().firms.update_one({"id": f["id"]}, {"$set": {"demo": False, "demo_donustu": _now(), "name": m["firma"], "contact_name": m["ad"],
+                                                                           "phone": m["telefon"], "tax_no": m["vergi_no"], "tax_office": m["vd"],
+                                                                           "address": ("%s %s" % (m["adres"], m["il"]))[:240]}})
+                    try:
+                        await db.firm(f["db"]).app_settings.update_one({"_id": "global"}, {"$set": {"company_name": m["firma"], "company_phone": m["telefon"]}}, upsert=True)
+                    except Exception:                              # noqa: BLE001
+                        pass
                 await firms.API["update"](f["id"], FirmUp(package=fy["paket"], usage_days=kalan + fy["gun"], status="aktif"), sistem)
                 firm_id, tur = f["id"], "yenileme"
             else:

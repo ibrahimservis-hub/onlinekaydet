@@ -212,6 +212,16 @@ def register(api_router, db, deps):
                 {"id": "ilk", "ad": "İlk siparişinizi alın", "ac": "Mağazadan gelen ya da telefonla verilen ilk sipariş burada görünür.", "git": "siparis", "btn": "Siparişleri aç",
                  "bitti": await db.yp_orders.count_documents({}) > 0},
             ]
+        gr = await db.app_settings.find_one({"_id": "growth"}, {"_id": 0, "google_review_url": 1}) or {}
+        steps.append({"id": "yorum", "ad": "Google yorum bağlantınızı ekleyin", "ac": "İşi biten müşteriye yorum bağlantısı kendiliğinden gider; yorum sayınız artar.",
+                      "git": "ayar", "btn": "Bağlantıyı ekle", "bitti": bool((gr.get("google_review_url") or "").strip())})
+        import tenant
+        _d = tenant.current()
+        _f = await db.main().firms.find_one({"db": _d}, {"_id": 0, "id": 1}) if _d else None
+        if _f:
+            steps.append({"id": "alan", "ad": "Kendi alan adınızı bağlayın", "ac": "firmaniz.com adresinde yayına alınır; https kendiliğinden kurulur.",
+                          "git": "alanadi", "btn": "Alan adı bağla",
+                          "bitti": await db.main().firm_domains.count_documents({"firm_id": _f["id"], "status": "yayinda"}) > 0})
         n_bitti = len([x for x in steps if x["bitti"]])
         return {"steps": steps, "gizli": bool(st.get("gizli")), "bitti": n_bitti == len(steps), "n": n_bitti, "toplam": len(steps)}
 

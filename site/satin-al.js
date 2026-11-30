@@ -52,7 +52,7 @@ function kilit(b){busy=b;$("go").disabled=$("go2").disabled=b;$("go").textConten
 function gonder(e){
   e.preventDefault();if(busy)return;hata("");if(!dogru()){hata("Kırmızı işaretli alanları düzeltin.");return}
   var v=function(n){return(document.querySelector('[name="'+n+'"]').value||"").trim()};
-  var g={ad:v("ad"),firma:v("firma"),email:v("email"),telefon:v("telefon"),vergi_no:v("vergi_no"),vergi_dairesi:v("vergi_dairesi"),adres:v("adres"),il:v("il"),sektor:v("sektor"),paket:paket(),sure:sure(),kabul:true};
+  var g={ad:v("ad"),firma:v("firma"),email:v("email"),telefon:v("telefon"),vergi_no:v("vergi_no"),vergi_dairesi:v("vergi_dairesi"),adres:v("adres"),il:v("il"),sektor:v("sektor"),paket:paket(),sure:sure(),kabul:true};if(q.get("h"))g.h=q.get("h");
   var ym=yontem();kilit(true);$("s3").className="on";
   js(API+"siparis",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(g)}).then(function(o){
     $("yen").classList.toggle("on",o.tur==="yenileme");

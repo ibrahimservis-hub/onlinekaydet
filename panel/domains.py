@@ -155,10 +155,22 @@ def register(api_router, db, deps):
             new = "yayinda"                       # bir kez yayına alınan alan adı geçici DNS hatasında kapanmaz
         await db.main().firm_domains.update_one({"domain": domain}, {"$set": {"status": new, "checked_at": _now(), "dns": st}})
         await write_map(db)
-        return {**d, "status": new, "dns": st, "checked_at": _now()}
+        out = {**d, "status": new, "dns": st, "checked_at": _now()}
+        _ilerlet = getattr(api_router, "otomasyon_alan_ilerlet", None)     # cPanel takma alan adı + AutoSSL adımı
+        if _ilerlet and st["root"]["ok"]:
+            try:
+                out = await _ilerlet(out)
+            except Exception:                     # noqa: BLE001
+                pass
+        return out
 
     def pub(d):
-        return {k: d.get(k, "") for k in ("id", "domain", "status", "created_at", "checked_at", "dns", "firm_id", "firm_name")}
+        o = {k: d.get(k, "") for k in ("id", "domain", "status", "created_at", "checked_at", "dns", "firm_id", "firm_name")}
+        oto = d.get("oto") or {}
+        o["asama"] = oto.get("asama") or ("tamam" if d.get("status") == "yayinda" and oto.get("ssl") else ("dns" if d.get("status") == "beklemede" else ""))
+        o["ssl_bitis"] = oto.get("ssl_bitis", "")
+        o["oto_hata"] = oto.get("hata", "")
+        return o
 
     # ------------------------------------------------------------ firma
     @api_router.get("/firm/domain")
@@ -243,6 +255,12 @@ def register(api_router, db, deps):
             return HTMLResponse("<!doctype html><meta charset=utf-8><title>Site bulunamadı</title><p style='font:16px system-ui;padding:40px'>Bu alan adı için yayınlanmış bir site yok.</p>", status_code=404)
         _fn = getattr(api_router, "site_custom_serve", None)
         _p = request.query_params.get("p", "/")
+        _ixk = getattr(api_router, "otomasyon_indexnow_anahtari", None)      # IndexNow doğrulama dosyası
+        if _ixk and re.fullmatch(r"/[a-f0-9]{32}\.txt", _p or ""):
+            _k = await _ixk()
+            if _p == "/%s.txt" % _k:
+                from fastapi.responses import PlainTextResponse
+                return PlainTextResponse(_k)
         import yonlendirme as _yn
         try:
             _y = await _yn.bul(db, _p)
