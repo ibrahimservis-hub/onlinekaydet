@@ -631,7 +631,15 @@ async def scheduler(db, first_delay=45, tick=300):
     await asyncio.sleep(first_delay)
     while True:
         try:
-            await run_auto_backup(db)
+            for h in HOOKS:                         # kancalar yedek adımından bağımsız çalışsın (otomatik yayın, alan adı, sağlık)
+                try:
+                    await h(db)
+                except Exception as e:              # noqa: BLE001
+                    log.warning("hook hatası: %s", e)
+            try:
+                await run_auto_backup(db)
+            except Exception as e:                  # noqa: BLE001
+                log.warning("otomatik yedek: %s", e)
             await db.trash.delete_many({"expires_at": {"$lt": notify._now()}})
             cfg = (await notify.get_settings(db))["weekly_report"]
             if cfg.get("enabled"):
@@ -651,11 +659,6 @@ async def scheduler(db, first_delay=45, tick=300):
                 await notify.reminder_sweep(db, notify_tz())
             except Exception as e:                      # noqa: BLE001
                 log.warning("günlük özet/anket: %s", e)
-            for h in HOOKS:
-                try:
-                    await h(db)
-                except Exception as e:                  # noqa: BLE001
-                    log.warning("hook hatası: %s", e)
         except asyncio.CancelledError:
             raise
         except Exception as e:                          # noqa: BLE001
