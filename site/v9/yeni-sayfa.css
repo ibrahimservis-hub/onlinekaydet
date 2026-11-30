@@ -150,3 +150,7 @@ body:has(.z-hero) header.ust .wrap,body:has(.z-hero) header.ust>div{background:t
 .z-hero h1 em{display:block;font-style:normal;color:#ff7a9c}
 @media(max-width:1100px){.z-hero h1{font-size:46px}}
 @media(max-width:640px){.z-hero h1{font-size:38px;letter-spacing:-.02em}}
+.z-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.z-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff2e;background:#ffffff0f;color:#e8ecf5;font:600 14.5px var(--fb,system-ui);text-decoration:none;transition:background .2s}
+.z-chips a:hover{background:#ffffff1f}
+@media(max-width:640px){.z-chips{gap:6px;margin-top:14px}.z-chips a{padding:0 12px;font-size:14px}}
