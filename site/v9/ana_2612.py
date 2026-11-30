@@ -16,7 +16,7 @@ import re
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 P = os.path.join(SITE, 'index.html')
 
-HERO = '''<section class="z-hero" data-ana2612><div class="z-o z-g"><div><a class="km-et" href="#kampanya"><b>KAMPANYA</b>İlk 6 ay ücretsiz · kurulum ücreti yok</a><h1>Online mağazanızı açın, <em>siparişleri tek panelden yönetin.</em></h1>
+HERO = '''<section class="z-hero" data-ana2612><div class="z-o z-g"><div><h1>Online mağazanızı açın, <em>siparişleri tek panelden yönetin.</em></h1>
 <p class="z-l">E-ticaret siteniz, Trendyol, Hepsiburada ve N11 siparişleriniz, stok ve kasanız aynı yerde. Servis, randevu ve iş takibi de bu panelde; 78&nbsp;sektöre hazır.</p>
 <div class="z-row"><a class="z-btn z-p" href="/demo.html">6 ay ücretsiz başlayın</a><a class="z-btn" href="/fiyatlar.html">Paketleri ve fiyatları görün</a></div><div class="z-chips"><a href="/e-ticaret.html">E-ticaret sitesi</a><a href="/pazaryeri-entegrasyonu.html">Pazaryerleri</a><a href="/stok-siparis-programi.html">Stok ve sipariş</a><a href="/servis-takip-programi.html">Servis ve randevu</a></div><p class="z-nt">Kart bilgisi istenmez · Kurulumda yanınızdayız</p>
 </div>
