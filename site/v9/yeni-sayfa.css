@@ -118,3 +118,27 @@ body:has(.z-hero) header.ust .wrap,body:has(.z-hero) header.ust>div{background:t
 @media(max-width:1100px){.z-hero .z-pnl{margin-right:-60px}.z-hero .z-pnl .z-ft{right:60px;width:calc(100% - 60px)}}
 @media(max-width:900px){.z-hero .z-pnl{margin:0 -18px;min-height:0;aspect-ratio:4/3.4}.z-hero .z-pnl .z-ft{right:18px;width:calc(100% - 36px);left:18px;height:calc(100% - 40px)}.z-hero .z-pnl .z-pv{left:18px;width:84%}.z-vl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.z-vid{animation:none}}
+
+/* mobil: gereksiz boşluklar kapandı, kartlar iki sütun */
+@media(max-width:640px){
+.z-sec{padding:36px 0}
+.z-h2{margin-bottom:6px}
+.z-lead{margin:0 0 4px;font-size:16px}
+.z-sk{grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.z-sk img{aspect-ratio:16/11}
+.z-sk span{padding:10px 12px 12px;font-size:15px}
+.z-sk small{display:none}
+.z-ad{grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:20px}
+.z-ad .z-vid,.z-ad img{margin-bottom:10px;border-radius:8px}
+.z-ad h3{font-size:17px;margin:6px 0 4px}.z-ad p{font-size:14px;line-height:1.4}
+.z-vl{grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.z-vc h3{font-size:15.5px;margin:10px 12px 4px;line-height:1.25}
+.z-vc p{display:none}
+.z-vc{padding-bottom:12px}
+.z-mini{gap:10px;margin-top:18px}
+.z-mini a{padding:16px}
+.z-mini p{margin:4px 0 10px;font-size:14px}
+.z-mini ul{margin-bottom:12px;gap:5px;font-size:14px}
+.z-hero{padding-top:28px}
+.z-hero .z-g>div{padding-bottom:20px}
+}

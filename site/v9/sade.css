@@ -3,3 +3,12 @@ footer .kol a:after,footer .kol a:before,footer .ilt a:after,footer .ilt a:befor
 footer .kol a,footer .ilt a{justify-content:flex-start}
 footer .fil{display:none}
 footer .son span a+a{margin-left:18px}
+@media(max-width:640px){
+footer.alt .ok2{padding-top:36px!important;padding-bottom:20px!important}
+footer.alt .ok2 h2{margin-bottom:18px}
+footer .ilt a{min-height:52px}
+footer.alt .kol{gap:6px 16px}
+footer.alt .kol h3{margin-bottom:4px;padding-bottom:8px}
+footer.alt .kol a{padding:9px 0;min-height:44px;display:flex;align-items:center}
+footer .son{margin-top:16px;padding-top:16px;padding-bottom:calc(16px + 64px)}
+}
