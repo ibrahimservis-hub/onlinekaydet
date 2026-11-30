@@ -14,6 +14,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException, Request
+from fastapi.responses import JSONResponse
 
 import firms
 import notify
@@ -59,6 +60,9 @@ FAULTS = {"kombi": ["Isıtmıyor, E01 hatası", "Sıcak su gelmiyor", "Petek ıs
           "elektrik": ["Sigorta atıyor", "Priz çalışmıyor", "Avize montajı", "Kaçak akım rölesi"],
           "guvenlik": ["Kamera görüntü vermiyor", "Kayıt cihazı açılmıyor", "Alarm panosu arıza veriyor", "Kamera montajı"]}
 FAULTS.update(sektor_ek.DEMO_FAULTS)
+
+
+IP_TEK = True          # aynı IP'den yalnız bir demo hesabı; ikinci başvuruda giriş bilgilerini hatırlama adımına yönlenir
 
 
 def _now():
@@ -139,10 +143,12 @@ def register(api_router, db, deps):
         phone = _norm_phone(payload.get("phone"))
         if not phone:
             raise HTTPException(422, "Telefon numarası geçersiz (05xx xxx xx xx)")
+        ip = _ip(request)
+        if IP_TEK and ip and ip not in ("127.0.0.1", "::1") and payload.get("yeni") and await db.main().firms.find_one({"demo_ip": ip, "status": {"$ne": "silindi"}}, {"_id": 1}):
+            return JSONResponse(status_code=409, content={"var": True, "detail": "Bu bağlantıdan daha önce demo hesabı açıldı."})
         if not await sms_acik():
             return {"ok": True, "kod": False}
         now = time.time()
-        ip = _ip(request)
         hist = [t for t in _RATE.get("kod:" + ip, []) if now - t < 3600]
         if len(hist) >= 6:
             raise HTTPException(429, "Çok fazla deneme, biraz sonra tekrar deneyin")
@@ -172,6 +178,25 @@ def register(api_router, db, deps):
             raise HTTPException(422, "Doğrulama kodu hatalı")
         await db.main().demo_codes.update_one({"phone": phone, "at": d["at"]}, {"$set": {"used": True}})
 
+    @api_router.post("/public/hesap/kurtar")
+    async def hesap_kurtar(payload: dict, request: Request):
+        """Kullanıcı adı / şifre hatırlama: telefona gelen kodla doğrulanır, kullanıcı adı gösterilir, yeni şifre belirlenir."""
+        phone = _norm_phone(payload.get("phone"))
+        if not phone:
+            raise HTTPException(422, "Telefon numarası geçersiz (05xx xxx xx xx)")
+        if not await sms_acik():
+            raise HTTPException(503, "SMS doğrulama şu an kapalı. Lütfen bizi arayın: 0544 444 40 04")
+        pw = str(payload.get("password") or "")
+        if len(pw) < 8:
+            raise HTTPException(422, "Yeni şifre en az 8 karakter olmalı")
+        await kod_dogrula(phone, payload.get("code"))
+        f = await db.main().firms.find_one({"$or": [{"demo_phone": phone}, {"phone": phone}, {"phone": "0" + phone}], "status": {"$ne": "silindi"}},
+                                           {"_id": 0, "db": 1, "login_email": 1, "name": 1})
+        if not f:
+            raise HTTPException(404, "Bu telefonla kayıtlı bir hesap bulunamadı")
+        await db.firm(f["db"]).users.update_one({"firm_owner": True}, {"$set": {"password_hash": hash_password(pw)}, "$unset": {"must_change": ""}})
+        return {"ok": True, "email": f["login_email"], "firma": f.get("name", ""), "panel": "/salon"}
+
     @api_router.post("/public/demo")
     async def open_demo(payload: dict, request: Request):
         if str(payload.get("website") or "").strip():
@@ -181,6 +206,8 @@ def register(api_router, db, deps):
         hist = [t for t in _RATE.get(ip, []) if now - t < 3600]
         if len(hist) >= 4:
             raise HTTPException(429, "Çok fazla deneme, biraz sonra tekrar deneyin")
+        if IP_TEK and ip and ip not in ("127.0.0.1", "::1") and await db.main().firms.find_one({"demo_ip": ip, "status": {"$ne": "silindi"}}, {"_id": 1}):
+            return JSONResponse(status_code=409, content={"var": True, "detail": "Bu bağlantıdan daha önce demo hesabı açıldı. Kullanıcı adı ve şifrenizi telefonunuza gelecek kodla hatırlayabilirsiniz."})
         name = " ".join(str(payload.get("name") or "").split())[:80]
         phone = _norm_phone(payload.get("phone"))
         if len(name) < 2:
@@ -221,10 +248,10 @@ def register(api_router, db, deps):
         f = {"id": fid, "db": db.firm_db_name(fid), "name": company, "login_email": email, "contact_name": name, "phone": phone, "address": "",
              "tax_no": "", "tax_office": "", "features": {}, "status": "aktif", "created_at": _now(), "logo": "",
              "expires_at": _bitis.isoformat(), "package": "kurumsal", "modules": list(mods), "kamp_ay": _ay,
-             "sector": key, "demo": True, "demo_phone": phone, "demo_firma": " ".join(str(payload.get("firm") or "").split())[:80]}
+             "sector": key, "demo": True, "demo_phone": phone, "demo_ip": ip, "demo_firma": " ".join(str(payload.get("firm") or "").split())[:80]}
         fdb = db.firm(f["db"])
         await fdb.users.insert_one({"id": str(uuid.uuid4()), "email": email, "password_hash": hash_password(pw), "name": name, "phone": phone,
-                                    "role": "admin", "commission_percent": 0.0, "is_active": True, "firm_owner": True, "created_at": _now()})
+                                    "role": "admin", "commission_percent": 0.0, "is_active": True, "firm_owner": True, "must_change": True, "created_at": _now()})
         import sektor_dil
         brands = sektor_dil.brand_docs(key, sektor.SECTORS[key].get("brands")) or await db.main().brands.find({}, {"_id": 0}).to_list(500)
         if brands:

@@ -3188,7 +3188,7 @@
   /* ===== Alan adı bağla + site teması (firma yöneticisi) ===== */
   function drawDomain() {
     Promise.all([call('GET', '/firm/domain'), call('GET', '/brand').catch(function () { return null; })]).then(function (a) {
-      var d = a[0], br = a[1], rows = d.domains || [], hp = d.help || {}, h = '';
+      var d = a[0], br = a[1], rows = d.domains || [], hp = d.help || {}, KL = !!d.kilitli, h = '';
       var stp = function (s) { return s === 'yayinda' ? pill('yayında', '#16a34a') : s === 'kapali' ? pill('kapalı', '#64748b') : pill('DNS bekleniyor', '#f59e0b'); };
       h += '<div class="spx-card"><b>Firma bilgileriniz</b><small style="display:block;color:#64748b;margin:4px 0 8px">Sitenizde, servis fişinde ve mesajlarda görünür.</small><div class="spx-g"><label>Firma adı<input id="fi_n"></label><label>Telefon<input id="fi_p" placeholder="05xx xxx xx xx"></label><label style="grid-column:span 2">Adres<input id="fi_a"></label></div><button class="spx-b p" id="fi_s" style="margin-top:8px">Bilgileri kaydet</button></div>';
       h += '<div class="spx-card"><b>Sitenizin önizlemesi</b><small style="display:block;color:#64748b;margin:4px 0 8px">Seçili temanın sizin adınız ve telefonunuzla görünümü.</small><iframe id="dm_fr" style="width:100%;height:520px;border:1px solid #e2e8f0;border-radius:10px;background:#fff"></iframe></div>';
@@ -3199,8 +3199,9 @@
           '<a class="spx-b" id="dm_pv" target="_blank" rel="noopener" href="' + (cur ? '/tema-onizleme/' + esc(cur) + '.html' : '#') + '">Önizle</a><button class="spx-b" id="dm_ths">Temayı kaydet</button></div>';
       } else h += '<div style="color:#b91c1c;font-size:13px">Tema listesi alınamadı.</div>';
       h += '</div>';
-      h += '<div class="spx-card"><b>2) Alan adınızı bağlayın</b><small style="display:block;color:#64748b;margin:4px 0 8px">Satın aldığınız alan adını yazın (örnek: firmaadi.com).</small>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="dm_in" placeholder="firmaadi.com" style="flex:1;min-width:200px"><button class="spx-b" id="dm_add">Alan adını ekle</button></div></div>';
+      if (!KL) h += '<div class="spx-card"><b>2) Alan adınızı bağlayın</b><small style="display:block;color:#64748b;margin:4px 0 8px">Satın aldığınız alan adını yazın (örnek: firmaadi.com).</small>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="dm_in" placeholder="firmaadi.com" style="flex:1;min-width:200px"><button class="spx-b" id="dm_add">Alan adını ekle</button></div><small style="display:block;color:#64748b;margin-top:6px">Alan adı bir kez kaydedilir, sonra yalnız yönetimden değişir.</small></div>';
+      else h += '<div class="spx-card"><small style="color:#64748b">Alan adı bir kez kaydedilir. Değiştirmek için bizimle iletişime geçin, yönetim panelinden düzeltilir.</small></div>';
       if (rows.length) {
         h += rows.map(function (r) {
           var dn = r.dns || {};
@@ -3210,18 +3211,18 @@
               '<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:13px"><tr style="background:#f1f5f9"><th style="text-align:left;padding:6px">Tür</th><th style="text-align:left;padding:6px">Ad</th><th style="text-align:left;padding:6px">Değer</th></tr>' +
               (hp.records || []).map(function (x) { return '<tr><td style="padding:6px;border-top:1px solid #e2e8f0">' + esc(x.type) + '</td><td style="padding:6px;border-top:1px solid #e2e8f0">' + esc(x.host) + '</td><td style="padding:6px;border-top:1px solid #e2e8f0"><code>' + esc(x.value) + '</code></td></tr>'; }).join('') + '</table>' +
               (dn.root ? '<div style="margin-top:8px;font-size:12.5px;color:#64748b">Son kontrol: ' + esc(dn.root.host) + ' → ' + esc((dn.root.ips || []).join(', ') || 'kayıt bulunamadı') + '</div>' : '')) +
-            '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="spx-b dm-chk" data-d="' + esc(r.domain) + '">Kontrol et</button><button class="spx-b dm-del" data-d="' + esc(r.domain) + '" style="color:#b91c1c">Kaldır</button></div></div>';
+            '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="spx-b dm-chk" data-d="' + esc(r.domain) + '">Kontrol et</button>' + (KL ? '' : '<button class="spx-b dm-del" data-d="' + esc(r.domain) + '" style="color:#b91c1c">Kaldır</button>') + '</div></div>';
         }).join('');
         h += '<div class="spx-card"><b>Nasıl yapılır?</b><ol style="margin:8px 0 0 18px;padding:0;font-size:13.5px;line-height:1.7;color:#334155">' + (hp.steps || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
       }
       body().innerHTML = h;
       var prev = function () { var cur = ($('#dm_th') || {}).value; var fr = $('#dm_fr'); if (!fr) return; if (!cur) { fr.srcdoc = '<p style="font:14px sans-serif;padding:20px;color:#64748b">Önizleme için yukarıdan bir tema seçin.</p>'; return; } fetch(location.origin + '/api/brand/site/' + encodeURIComponent(cur), { headers: { Authorization: 'Bearer ' + LS.get('token', '') } }).then(function (r) { return r.text(); }).then(function (t) { fr.setAttribute('sandbox', 'allow-scripts'); fr.srcdoc = t.replace(/<head([^>]*)>/i, '<head$1><base target="_blank"><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button,form");if(a){e.preventDefault()}},true);document.addEventListener("submit",function(e){e.preventDefault()},true)<\/script>'); }); };
-      call('GET', '/settings').then(function (st) { if ($('#fi_n')) { $('#fi_n').value = st.company_name || ''; $('#fi_p').value = st.company_phone || ''; $('#fi_a').value = st.company_address || ''; } }).catch(function () { });
+      call('GET', '/settings').then(function (st) { if ($('#fi_n')) { $('#fi_n').value = st.company_name || ''; if (st.name_locked) { $('#fi_n').readOnly = true; $('#fi_n').style.opacity = '.7'; $('#fi_n').title = 'Firma adı bir kez girilir, değişiklik için bizimle iletişime geçin'; } $('#fi_p').value = st.company_phone || ''; $('#fi_a').value = st.company_address || ''; } }).catch(function () { });
       $('#fi_s').onclick = function () { call('PUT', '/settings', { company_name: $('#fi_n').value.trim(), company_phone: $('#fi_p').value.trim(), company_address: $('#fi_a').value.trim() }).then(function () { toast('Bilgiler kaydedildi'); prev(); }).catch(fail); };
       prev();
       var th = $('#dm_th'); if (th) th.onchange = function () { prev(); $('#dm_pv').href = th.value ? '/tema-onizleme/' + th.value + '.html' : '#'; };
       var sv = $('#dm_ths'); if (sv) sv.onclick = function () { var b0 = (br.brand || {}); call('PUT', '/brand', { theme: $('#dm_th').value, dark: b0.dark, accent: b0.accent, radius: b0.radius }).then(function () { toast('Tema kaydedildi'); }).catch(fail); };
-      $('#dm_add').onclick = function () { call('POST', '/firm/domain', { domain: $('#dm_in').value }).then(function () { toast('Alan adı eklendi'); drawDomain(); }).catch(fail); };
+      if ($('#dm_add')) $('#dm_add').onclick = function () { call('POST', '/firm/domain', { domain: $('#dm_in').value }).then(function () { toast('Alan adı eklendi'); drawDomain(); }).catch(fail); };
       Array.prototype.forEach.call(document.querySelectorAll('.dm-chk'), function (b) { b.onclick = function () { b.textContent = 'Kontrol ediliyor…'; call('POST', '/firm/domain/check', { domain: b.getAttribute('data-d') }).then(function (r) { toast(r.status === 'yayinda' ? 'Alan adı yayına alındı 🎉' : 'DNS henüz yönlenmemiş, biraz sonra tekrar deneyin'); drawDomain(); }).catch(function (e) { fail(e); b.textContent = 'Kontrol et'; }); }; });
       Array.prototype.forEach.call(document.querySelectorAll('.dm-del'), function (b) { b.onclick = function () { if (!confirm('Alan adı bağlantısı kaldırılsın mı?')) return; call('DELETE', '/firm/domain/' + encodeURIComponent(b.getAttribute('data-d'))).then(function () { drawDomain(); }).catch(fail); }; });
     }).catch(fail);

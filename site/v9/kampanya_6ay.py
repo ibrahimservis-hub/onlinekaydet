@@ -75,7 +75,7 @@ def calistir():
             continue
         y = degistir(t)
         # kampanya şeridi betiğinin sürümü (önbellek)
-        y = y.replace('kampanya.js?v=11', 'kampanya.js?v=13')
+        y = y.replace('kampanya.js?v=11', 'kampanya.js?v=14')
         if y != t:
             open(p, 'w', encoding='utf-8').write(y)
             n += 1

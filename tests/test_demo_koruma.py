@@ -6,6 +6,7 @@ import logging; logging.disable(logging.CRITICAL)
 from starlette.testclient import TestClient
 import notify, demo
 s = boot.server; ok = []; bad = []
+demo.IP_TEK = False      # bu dosya kod/limit davranışını sınar; IP kuralı test_hesap_kurtar.py içinde
 sent = []
 async def fake_send(db, channel, to, text, **kw):
     sent.append((to, text)); return {"status": "sent"}

@@ -178,12 +178,14 @@ def register(api_router, db, deps):
         firm_admin(user)
         f = await my_firm()
         rows = await db.main().firm_domains.find({"firm_id": f["id"]}, {"_id": 0}).to_list(10)
-        return {"domains": [pub(r) for r in rows], "help": instructions(rows[0]["domain"] if rows else "alanadiniz.com")}
+        return {"domains": [pub(r) for r in rows], "kilitli": bool(rows), "help": instructions(rows[0]["domain"] if rows else "alanadiniz.com")}
 
     @api_router.post("/firm/domain")
     async def fd_add(body: dict, user: dict = Depends(get_current_user)):
         firm_admin(user)
         f = await my_firm()
+        if await db.main().firm_domains.find_one({"firm_id": f["id"]}, {"_id": 0, "domain": 1}):
+            raise HTTPException(403, "Alan adı bir kez kaydedilir. Değiştirmek için bizimle iletişime geçin, yönetim panelinden düzeltilir.")
         d = await add_domain(f, norm_domain(body.get("domain")), "firma")
         return {"domain": pub(d), "help": instructions(d["domain"])}
 
@@ -199,10 +201,7 @@ def register(api_router, db, deps):
     @api_router.delete("/firm/domain/{domain}")
     async def fd_del(domain: str, user: dict = Depends(get_current_user)):
         firm_admin(user)
-        f = await my_firm()
-        await db.main().firm_domains.delete_one({"domain": norm_domain(domain), "firm_id": f["id"]})
-        await write_map(db)
-        return {"ok": True}
+        raise HTTPException(403, "Alan adı kaldırılamaz veya değiştirilemez. Bizimle iletişime geçin, yönetim panelinden düzeltilir.")
 
     # ------------------------------------------------------------ sahip
     @api_router.get("/admin/domains")

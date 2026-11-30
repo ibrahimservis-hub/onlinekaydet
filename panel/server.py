@@ -597,7 +597,21 @@ async def change_password(payload: PasswordChange, user: dict = Depends(get_curr
     full = await db.users.find_one({"id": user["id"]})
     if not full or not await asyncio.to_thread(verify_password, payload.current_password, full.get("password_hash", "")):
         raise HTTPException(status_code=400, detail="Mevcut şifre hatalı")
-    await db.users.update_one({"id": user["id"]}, {"$set": {"password_hash": await asyncio.to_thread(hash_password, payload.new_password)}})
+    await db.users.update_one({"id": user["id"]}, {"$set": {"password_hash": await asyncio.to_thread(hash_password, payload.new_password)}, "$unset": {"must_change": ""}})
+    speed._USERS.pop(user["id"], None)
+    return {"ok": True}
+
+class FirstPassword(BaseModel):
+    new_password: str = Field(min_length=8)
+
+@api_router.post("/auth/first-password")
+async def first_password(payload: FirstPassword, user: dict = Depends(get_current_user)):
+    """Yeni (demo) hesapta ilk giriş: mevcut şifre sorulmadan yeni şifre belirlenir; yalnız 'must_change' işaretli hesapta çalışır."""
+    full = await db.users.find_one({"id": user["id"]}, {"_id": 0, "must_change": 1})
+    if not (full or {}).get("must_change"):
+        raise HTTPException(status_code=400, detail="Şifrenizi değiştirmek için Mevcut şifre ile Şifre değiştir bölümünü kullanın")
+    await db.users.update_one({"id": user["id"]}, {"$set": {"password_hash": await asyncio.to_thread(hash_password, payload.new_password)}, "$unset": {"must_change": ""}})
+    speed._USERS.pop(user["id"], None)
     return {"ok": True}
 
 # -------------------------- Technicians (Users) --------------------------
@@ -2623,11 +2637,22 @@ async def get_settings(response: Response, _: dict = Depends(get_current_user)):
     if not doc:
         doc = {"default_pdf_note": "", "company_name": "", "company_phone": "", "company_address": "", "quote_footer_note": ""}
     doc.setdefault("quote_footer_note", "")
+    if tenant.current():
+        doc["name_locked"] = _ad_kilitli(doc.get("company_name"))
     return doc
+
+def _ad_kilitli(ad):
+    """Firma adı bir kez girilir: boşsa ya da otomatik 'Demo 12' adıysa müşteri bir kez yazabilir; sonra yalnız sahip panelinden değişir."""
+    ad = (ad or "").strip()
+    return bool(ad) and not re.fullmatch(r"Demo \d+", ad)
 
 @api_router.put("/settings")
 async def update_settings(payload: AppSettingsUpdate, _: dict = Depends(require_admin)):
     update = {k: v for k, v in payload.model_dump().items() if v is not None}
+    if tenant.current() and "company_name" in update:
+        cur = (await db.app_settings.find_one({"_id": "global"}, {"_id": 0, "company_name": 1}) or {}).get("company_name")
+        if _ad_kilitli(cur):
+            update.pop("company_name")               # kilitli: yalnız sahip panelinden değişir
     await db.app_settings.update_one({"_id": "global"}, {"$set": update}, upsert=True)
     doc = await db.app_settings.find_one({"_id": "global"}, {"_id": 0})
     return doc

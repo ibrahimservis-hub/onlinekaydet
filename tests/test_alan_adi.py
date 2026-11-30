@@ -32,18 +32,21 @@ with sync_playwright() as pw:
     pg.screenshot(path="/tmp/alan-dolu.png")
     pg.click("[data-a=x4-kontrol]"); pg.wait_for_timeout(1500)
     t("DNS yönlenmeyen alan adı yayına girmez", rq.get(B + "/firm/domain", headers=H).json()["domains"][0]["status"] == "beklemede")
-    t("yanlış alan adı reddedilir", rq.post(B + "/firm/domain", headers=H, json={"domain": "gecersiz"}).status_code == 422)
-    t("platform alan adı reddedilir", rq.post(B + "/firm/domain", headers=H, json={"domain": "x.onlinekaydet.com"}).status_code == 422)
     # başka firma aynı alan adını alamaz
     d2 = rq.post(B + "/public/demo", json={"name": "Ikinci Firma", "phone": "05348887722", "sector": "kombi"}).json(); H2 = {"Authorization": "Bearer " + rq.post(B + "/auth/login", json={"email": d2["email"], "password": d2["password"]}).json()["token"]}
+    t("yanlış alan adı reddedilir", rq.post(B + "/firm/domain", headers=H2, json={"domain": "gecersiz"}).status_code == 422)
+    t("platform alan adı reddedilir", rq.post(B + "/firm/domain", headers=H2, json={"domain": "x.onlinekaydet.com"}).status_code == 422)
     t("aynı alan adı başka firmaya bağlanamaz (409)", rq.post(B + "/firm/domain", headers=H2, json={"domain": "deneme-kuafor.com"}).status_code == 409)
     # sahip onayı: yayına al, Host ile site açılır
     r = rq.put(B + "/admin/domains/deneme-kuafor.com/status", headers=OW, json={"status": "yayinda"}); t("sahip alan adını yayına alır", r.status_code == 200)
     time.sleep(0.2)
     s = rq.get(B + "/public/hosted-site?p=/", headers={"Host": "www.deneme-kuafor.com"}); t("alan adından gelen istek firmanın sitesini açar (200, HTML)", s.status_code == 200 and "<html" in s.text.lower())
     s2 = rq.get(B + "/public/hosted-site?p=/", headers={"Host": "baska-alan.com"}); t("bağlı olmayan alan adı firmanın sitesini açmaz", not (s2.status_code == 200 and "<html" in s2.text.lower() and "deneme" in s2.text.lower()))
-    pg.reload(); pg.wait_for_selector("#xdn"); t("yayındaki alan adı kartında bağlantı mesajı", "sitenize bağlı" in pg.inner_text("#main"))
-    pg.click("[data-a=x4-onay]"); pg.click("[data-a=x4-sil]"); pg.wait_for_timeout(1200); t("alan adı kaldırılır", rq.get(B + "/firm/domain", headers=H).json()["domains"] == [])
+    pg.reload(); pg.wait_for_selector("#main .card"); t("yayındaki alan adı kartında bağlantı mesajı", "sitenize bağlı" in pg.inner_text("#main"))
+    t("alan adı bir kez kaydedilir: müşteri kaldıramaz, ekranda Kaldır yok", rq.delete(B + "/firm/domain/deneme-kuafor.com", headers=H).status_code == 403 and "Kaldır" not in pg.inner_text("#main") and rq.get(B + "/firm/domain", headers=H).json()["kilitli"] is True)
+    t("ikinci alan adı eklenemez (403)", rq.post(B + "/firm/domain", headers=H, json={"domain": "ikinci-alan.com"}).status_code == 403)
+    t("ekle kutusu gizli, bilgi notu görünür", pg.query_selector("#xdn") is None and "bir kez kaydedilir" in pg.inner_text("#main"))
+    t("sahip kaldırabilir", rq.delete(B + "/admin/domains/deneme-kuafor.com", headers=OW).status_code == 200 and rq.get(B + "/firm/domain", headers=H).json()["domains"] == [])
     # passenger_wsgi: /salon panel yolu özel alan adında siteye çevrilmez
     src = open(os.path.join(os.path.dirname(__file__), "..", "panel", "passenger_wsgi.py"), encoding="utf-8").read(); t("özel alan adında /salon panel yolu sayılır", '"/salon"' in src.split("_PANEL_PATHS")[1][:80])
     t("JavaScript hatası yok", not errs)
