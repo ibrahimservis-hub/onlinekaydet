@@ -219,3 +219,11 @@ body:has(.z-hero) header.ust .wrap,body:has(.z-hero) header.ust>div{background:t
 .z-et .z-chips a{border-color:#d9d4c8;background:#fff;color:#131314;transition:border-color .2s,transform .15s}
 .z-et .z-chips a:hover{border-color:#d0345f;background:#fff;transform:translateY(-1px)}
 .z-et .z-chips a:focus-visible{outline:2px solid #d0345f;outline-offset:2px}
+
+/* fiyatlar: süre seçici düğmeleri ve dar ekranda kaydırılabilir karşılaştırma tablosu */
+.z-tog button{font:600 14px/1 var(--fb);padding:11px 18px;border:0;border-radius:999px;background:transparent;color:var(--mut);cursor:pointer}
+.z-tog button.z-on{background:var(--ink);color:#fff}.z-tog button i{font-style:normal;color:var(--pink);font-weight:700}.z-tog button.z-on i{color:#ffb3c6}
+.z-tog button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.z-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:36px;border-radius:14px}
+.z-tbw .z-tb{margin-top:0}
+@media(max-width:640px){.z-tbw .z-tb{min-width:600px}.z-tbw .z-tb thead small{font-size:12px}.z-tbw .z-tb thead th{font-size:14px;white-space:nowrap}}
