@@ -159,14 +159,32 @@ def yerel_yol(git_yol):
     return p if p.startswith(kok + os.sep) else None
 
 
+def _get_dene(url, h, timeout, etiket):
+    """GitHub isteği: geçici hatalarda (bağlantı, 5xx, zaman aşımı) en fazla 3 kez dener."""
+    son = None
+    for deneme in range(3):
+        try:
+            r = requests.get(url, headers=h, timeout=timeout)
+        except requests.RequestException as e:
+            son = RuntimeError("%s: bağlantı hatası (%s)" % (etiket, type(e).__name__))
+        else:
+            if r.status_code == 200:
+                return r
+            if r.status_code in (403, 429) and "rate limit" in r.text.lower():
+                raise RuntimeError("GitHub istek sınırına takıldı. Ayarlar > Otomasyon'da GitHub erişim anahtarı (token) girin, ya da birkaç dakika bekleyin.")
+            if r.status_code < 500 and r.status_code != 429:
+                raise RuntimeError("%s: GitHub %s — %s" % (etiket, r.status_code, r.text[:160]))
+            son = RuntimeError("%s: GitHub %s, yeniden denendi" % (etiket, r.status_code))
+        if deneme < 2:
+            time.sleep(2 * (deneme + 1))
+    raise son
+
+
 def _gh(a, yol, **kw):
     h = {"Accept": "application/vnd.github+json", "User-Agent": "onlinekaydet-yayin"}
     if a["yayin"].get("token"):
         h["Authorization"] = "Bearer " + a["yayin"]["token"]
-    r = requests.get("https://api.github.com/repos/%s/%s" % (a["yayin"]["repo"], yol), headers=h, timeout=30, **kw)
-    if r.status_code != 200:
-        raise RuntimeError("GitHub %s: %s" % (r.status_code, r.text[:160]))
-    return r.json()
+    return _get_dene("https://api.github.com/repos/%s/%s" % (a["yayin"]["repo"], yol), h, 30, "GitHub").json()
 
 
 def _agac(a, sha):
@@ -181,9 +199,7 @@ def _ham(a, sha, yol):
     if a["yayin"].get("token"):
         h["Authorization"] = "Bearer " + a["yayin"]["token"]
     from urllib.parse import quote
-    r = requests.get("https://raw.githubusercontent.com/%s/%s/%s" % (a["yayin"]["repo"], sha, quote(yol)), headers=h, timeout=90)
-    if r.status_code != 200:
-        raise RuntimeError("%s indirilemedi (%s)" % (yol, r.status_code))
+    r = _get_dene("https://raw.githubusercontent.com/%s/%s/%s" % (a["yayin"]["repo"], sha, quote(yol)), h, 90, yol)
     return r.content
 
 
@@ -215,7 +231,9 @@ def yayin_uygula(a, sha, plan):
             with open(lp, "rb") as fh:
                 if fh.read() == b:
                     continue
-            shutil.copyfile(lp, lp + ".bak-deploy")
+            yedek_dir = os.path.join(HERE, "backups", "yayin")
+            os.makedirs(yedek_dir, exist_ok=True)
+            shutil.copyfile(lp, os.path.join(yedek_dir, gp.replace("/", "__") + "." + time.strftime("%Y%m%d%H%M%S") + ".bak"))
         tmp = lp + ".tmp-yayin"
         with open(tmp, "wb") as fh:
             fh.write(b)
@@ -255,7 +273,7 @@ async def yayin_calistir(db, zorla=False):
             await notify.notify_owner(db.main(), "Yayın tamam: %s · %d dosya%s" % (sha[:8], len(yazilan), " · uygulama yeniden başlıyor" if yeniden else ""), "yayin")
         return {"durum": "yayinlandi", **sonuc}
     except Exception as e:                          # noqa: BLE001
-        msg = str(e)[:300]
+        msg = (str(e) or type(e).__name__)[:300]
         onceki = (await ayar(db))["yayin"].get("son_hata")
         await kaydet(db, "yayin.son_hata", msg)
         if onceki != msg:
