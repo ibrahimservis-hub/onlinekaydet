@@ -71,7 +71,7 @@
 .kz .kzcmp{width:100%;border-collapse:collapse;font-size:16px}.kz .kzcmp th,.kz .kzcmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--kz-line);vertical-align:top}.kz .kzcmp th{font:600 14px var(--fm,monospace);color:var(--kz-mut);text-transform:none}
 .kz .kzcmp td:last-child{font-weight:600}
 .kz .kzsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;counter-reset:s}
-.kz .kzsteps div{padding:24px;border:1px solid rgba(255,255,255,.18);border-radius:14px}.kz .kzsteps b{display:block;font:600 22px var(--fd,Jost);color:#fff;margin:10px 0 6px}.kz .kzsteps span{font:600 13px var(--fm,monospace);color:#e8456e}
+.kz .kzsteps div{padding:24px;border:1px solid rgba(255,255,255,.18);border-radius:14px}.kz .kzsteps b{display:block;font:600 22px var(--fd,Jost);color:#fff;margin:10px 0 6px}.kz .kzsteps span{font:600 13px var(--fm,monospace);color:#7D4A78}
 /* Kariyer */
 .kz .kzvals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .kz .kzvals div{padding:24px;border:1px solid var(--kz-line);border-radius:14px;background:#fff}

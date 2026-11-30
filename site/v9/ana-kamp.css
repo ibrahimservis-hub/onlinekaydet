@@ -4,7 +4,7 @@
 .z-hero .km-et b{background:#7D4A78;color:#fff;border-radius:999px;padding:5px 11px;font-weight:700;letter-spacing:.01em}
 .z-hero h1 em{color:#ff8fb1}
 .z-hero .z-pnl{position:relative}
-.km-rz{position:absolute;left:-26px;top:-22px;z-index:3;width:124px;height:124px;border-radius:50%;background:#7D4A78;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 40px -12px #d0345f99;transform:rotate(-8deg);text-decoration:none}
+.km-rz{position:absolute;left:-26px;top:-22px;z-index:3;width:124px;height:124px;border-radius:50%;background:#7D4A78;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 40px -12px #7D4A7899;transform:rotate(-8deg);text-decoration:none}
 .km-rz b{font:800 46px/.9 var(--fb)}
 .km-rz span{font:700 12px/1.1 var(--fb);letter-spacing:.04em;margin-top:4px}
 .km-rz small{font:500 10.5px/1.15 var(--fb);opacity:.92;margin-top:3px}
@@ -39,7 +39,7 @@
 .et-slg a{display:block;border-radius:18px;padding:22px 22px 20px;background:#2E1A2E;color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .et-slg a:nth-child(2){background:#7D4A78}
 .et-slg a:nth-child(3){background:#A56B9F}
-.et-slg a:hover{transform:translateY(-2px);box-shadow:0 18px 40px -22px #0b1220aa}
+.et-slg a:hover{transform:translateY(-2px);box-shadow:0 18px 40px -22px #2E1A2Eaa}
 .et-slg b{display:block;font:700 26px/1.1 var(--fd,var(--fb));letter-spacing:-.01em}
 .et-slg span{display:block;margin-top:8px;font-size:15px;line-height:1.45;opacity:.88}
 /* tek tek videolar */
@@ -47,7 +47,7 @@
 .vt-r:first-of-type{border-top:0;padding-top:30px}
 .vt-r.vt-t{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .vt-r.vt-t .vt-m{order:2}
-.vt-m{border-radius:20px;overflow:hidden;background:#241324;aspect-ratio:736/400;box-shadow:0 34px 70px -44px #0b1220cc}
+.vt-m{border-radius:20px;overflow:hidden;background:#241324;aspect-ratio:736/400;box-shadow:0 34px 70px -44px #2E1A2Ecc}
 .vt-m video{width:100%;height:100%;object-fit:cover;display:block}
 .vt-x .vt-no{font:700 14px/1 var(--fb);color:#7D4A78}
 .vt-x h3{font:700 32px/1.1 var(--fd,var(--fb));letter-spacing:-.02em;margin:10px 0 12px}
@@ -58,7 +58,7 @@
 /* paket kartlarında kampanya */
 .z-mini a{position:relative}
 .z-mini .km-pk{display:block;margin-top:10px;font:700 13px/1.3 var(--fb);color:#0f8a46}
-.z-mini a.z-on .km-pk{color:#3ddc84}
+.z-mini a.z-on .km-pk{color:#D2A7C8}
 @media(max-width:980px){.km-g{grid-template-columns:minmax(0,1fr);gap:32px}.vt-r,.vt-r.vt-t{grid-template-columns:minmax(0,1fr);gap:22px;padding:32px 0}.vt-r.vt-t .vt-m{order:0}.et-slg{grid-template-columns:minmax(0,1fr)}.km-rz{left:auto;right:10px;top:-18px;width:104px;height:104px}.km-rz b{font-size:38px}}
 @media(max-width:600px){.km-say{padding:22px 18px}.km-n b{font-size:84px}.km-d b{font-size:32px}.km-bar{gap:3px}.km-bar i{height:28px;font-size:9px}.km-f{grid-template-columns:minmax(0,1fr)}.vt-x h3{font-size:25px}.et-slg b{font-size:22px}.km-lj{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.km-on .km-bar i.on{animation:none}.et-slg a,.z-hero .km-et{transition:none}}

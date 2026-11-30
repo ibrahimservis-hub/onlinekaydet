@@ -19,7 +19,7 @@ def _d(y, m, d, h=0):
     return datetime(y, m, d, h, 0, tzinfo=TR).isoformat()
 
 
-def _k(i, name, s, e, strip, l1, l2, em, lead, big="2 YIL AL", sub="1 YIL HEDİYE", accent="#d0345f", yearly=False):
+def _k(i, name, s, e, strip, l1, l2, em, lead, big="2 YIL AL", sub="1 YIL HEDİYE", accent="#7D4A78", yearly=False):
     return {"id": i, "name": name, "start": s, "end": e, "strip": strip, "l1": l1, "l2": l2, "em": em, "lead": lead,
             "badge_top": "KAMPANYA", "badge_big": big, "badge_sub": sub, "accent": accent, "cta": "Kampanyayı yakalayın",
             "active": True, "yearly": yearly, "always": False, "gift": True}
@@ -30,10 +30,10 @@ SEED = [
      "strip": "İlk 6 ay ücretsiz · Kurulum ücreti yok · Kart bilgisi gerekmez",
      "l1": "Online mağazanızı açın,", "l2": "siparişleri tek yerden yönetin,", "em": "ilk 6 ay ücretsiz.",
      "lead": "E-ticaret sitesi, pazaryeri siparişleri, stok ve kasa tek panelde. Kurulum ücreti yok; ilk 6 ay ücretsiz, sonraki 6 ay paket fiyatıyla.",
-     "badge_top": "KAMPANYA", "badge_big": "6 AY", "badge_sub": "ücretsiz", "accent": "#d0345f", "cta": "6 ay ücretsiz başlayın",
+     "badge_top": "KAMPANYA", "badge_big": "6 AY", "badge_sub": "ücretsiz", "accent": "#7D4A78", "cta": "6 ay ücretsiz başlayın",
      "active": True, "yearly": False, "always": True, "ucretsiz_ay": UCRETSIZ_AY},
     _k("efsane-kasim-2026", "Efsane Kasım 2026", _d(2026, 11, 1), _d(2026, 12, 1), "Efsane Kasım: 2 yıllık lisans alana 1 yıl hediye",
-       "Efsane Kasım'da", "işinizi dijitale taşıyın,", "2 yıl al, 1 yıl hediye.", "Kasım'a özel fırsatla sitenizi, siparişinizi ve randevularınızı tek panelde toplayın.", accent="#2f6fe0"),
+       "Efsane Kasım'da", "işinizi dijitale taşıyın,", "2 yıl al, 1 yıl hediye.", "Kasım'a özel fırsatla sitenizi, siparişinizi ve randevularınızı tek panelde toplayın.", accent="#A56B9F"),
     _k("yilbasi-2026", "Yılbaşı kampanyası", _d(2026, 12, 1), _d(2027, 1, 1), "Yeni yıla özel: 2 yıllık lisans alana 1 yıl hediye",
        "Yeni yıla", "yeni bir düzenle girin,", "2 yıl al, 1 yıl hediye.", "Yıla hazır başlayın: sitenizi kurun, siparişleri ve işleri aynı yerden yönetin.", accent="#c8352f", yearly=True),
     _k("yeni-duzen-2027", "Yeni yıl, yeni düzen", _d(2027, 1, 1), _d(2027, 2, 8), "Yeni yıl düzeni: 2 yıllık lisans alana 1 yıl hediye",

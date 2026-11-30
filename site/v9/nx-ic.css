@@ -5,9 +5,9 @@
 @font-face{font-family:"Space Grotesk";src:url(fonts/spacegrotesk-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jbmono-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jbmono-latin-ext.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
-:root{--nxink:#2E1A2E;--nxdark:#080e19;--nxpink:#7D4A78;--nxpink2:#e8456e;--nxbg:#F2E4F3;--nxsoft:#EBD8EC;--nxline:#E3CDE2;--nxmut:#5d6270;
+:root{--nxink:#2E1A2E;--nxdark:#080e19;--nxpink:#7D4A78;--nxpink2:#7D4A78;--nxbg:#F2E4F3;--nxsoft:#EBD8EC;--nxline:#E3CDE2;--nxmut:#5d6270;
  --murekkep:#2E1A2E;--metin2:#5d6270;--cizgi:#E3CDE2;--zemin:#EBD8EC;--kagit:#F2E4F3;--sahne:#F2E4F3;--sahne2:#EBD8EC;--cam:#080e19;--cam-koyu:#EBD8EC;--filiz:#7D4A78;--kiremit:#7D4A78;--kiremit-acik:#fbe9ee;--cam-acik:#EBD8EC;--acik-k:#5d6270;--cizgi-k:#E3CDE2;--gol:rgba(125,74,120,.08);
- --fd:"Jost","Futura",system-ui,sans-serif;--fb:"Space Grotesk",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--org:#7D4A78;--org2:#b8264f;--pink2:#e8456e;--navy:#080e19;--ink:#2E1A2E;--mut:#5d6270;--line:#E3CDE2;--soft:#EBD8EC}
+ --fd:"Jost","Futura",system-ui,sans-serif;--fb:"Space Grotesk",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--org:#7D4A78;--org2:#b8264f;--pink2:#7D4A78;--navy:#080e19;--ink:#2E1A2E;--mut:#5d6270;--line:#E3CDE2;--soft:#EBD8EC}
 body.nxi{background:var(--nxbg)!important;font-family:var(--fb)!important;color:var(--nxink)}
 .nxi h1,.nxi h2,.nxi h3,.nxi h4{font-family:var(--fd)!important;letter-spacing:-.015em!important;font-weight:600}
 .nxi .hero,.nxi .pb{background:var(--nxbg)!important;background-image:none!important;animation:none!important}

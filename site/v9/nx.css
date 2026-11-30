@@ -5,7 +5,7 @@
 @font-face{font-family:"Space Grotesk";src:url(fonts/spacegrotesk-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jbmono-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jbmono-latin-ext.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
-:root{--ink:#2E1A2E;--navy:#080e19;--navy2:#1b2433;--org:#7D4A78;--org2:#b8264f;--pink2:#e8456e;--mut:#5d6270;--line:#E3CDE2;--soft:#EBD8EC;--bg:#F2E4F3;--fd:"Jost","Futura",system-ui,sans-serif;--fb:"Space Grotesk",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--r:8px}
+:root{--ink:#2E1A2E;--navy:#080e19;--navy2:#1b2433;--org:#7D4A78;--org2:#b8264f;--pink2:#7D4A78;--mut:#5d6270;--line:#E3CDE2;--soft:#EBD8EC;--bg:#F2E4F3;--fd:"Jost","Futura",system-ui,sans-serif;--fb:"Space Grotesk",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--r:8px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body.nx{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased}
 .nx a{color:inherit}.nx img{max-width:100%;display:block}
