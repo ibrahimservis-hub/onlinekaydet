@@ -34,7 +34,7 @@ def bolum(h2, p, kartlar=(), img=None, linkler=(), ek=''):
 SAYFA = {
     'randevu-programi.html': dict(
         title='Randevu Sistemi ve Online Randevu Programı | OnlineKaydet',
-        desc='Randevu sistemi: müşteri sitenizden boş saati seçer, randevu ekip takvimine düşer, hatırlatma mesajı gider. Kuaför, klinik, güzellik ve danışmanlık için hazır. 7 gün ücretsiz.',
+        desc='Randevu sistemi: müşteri sitenizden boş saati seçer, randevu ekip takvimine düşer, hatırlatma mesajı gider. Kuaför, klinik, güzellik ve danışmanlık için hazır. İlk 6 ay ücretsiz.',
         h1='Randevu sistemi ve randevu programı',
         govde=bolum('Online randevu sistemi nasıl çalışır?',
                     'Müşteri web sitenizdeki randevu bölümünden hizmeti ve boş saati seçer. Randevu, işi yapacak kişinin takvimine düşer; aynı saate ikinci randevu verilmez. '
@@ -48,12 +48,12 @@ SAYFA = {
                     img=('/v9/img/panel-k-takvim.webp', 'OnlineKaydet panelinde randevu takvimi: iki çalışanın gün içindeki randevuları', 1400, 875),
                     linkler=[('Kuaför randevu programı', 'kuafor-randevu-programi.html'), ('Güzellik salonu randevu programı', 'guzellik-randevu-programi.html'),
                              ('Diş kliniği randevu programı', 'dis-klinigi-randevu-programi.html'), ('Personel takip programı', 'personel-takip-programi.html')]),
-        sss=[('Online randevu sistemi hangi pakette?', 'Müşterinin sitenizden kendisi randevu aldığı online randevu Tam Paket ve Kurumsal’dadır. Panel içindeki randevu takvimi tüm paketlerde vardır. 7 gün ücretsiz denenebilir.'),
+        sss=[('Online randevu sistemi hangi pakette?', 'Müşterinin sitenizden kendisi randevu aldığı online randevu Tam Paket ve Kurumsal’dadır. Panel içindeki randevu takvimi tüm paketlerde vardır. İlk 6 ay ücretsiz denenebilir.'),
              ('Aynı saate iki randevu verilir mi?', 'Hayır. Bir çalışanın dolu saatine ikinci randevu verilmez; başka bir çalışan boşsa ona verilebilir.'),
              ('Müşteriye randevu hatırlatması gider mi?', 'Evet. SMS ya da WhatsApp sağlayıcınızı bağladığınızda randevudan önce hazır metinle hatırlatma gönderilir; metni değiştirebilirsiniz.')]),
     'stok-siparis-programi.html': dict(
         title='Stok Takip Programı: Stok, Sipariş, Depo ve Barkod | OnlineKaydet',
-        desc='Stok takip programı: barkodlu satış, çoklu depo, lot ve son kullanma tarihi, sayım, düşük stok uyarısı, tedarikçi XML aktarımı ve pazaryeri stok eşitleme. 7 gün ücretsiz.',
+        desc='Stok takip programı: barkodlu satış, çoklu depo, lot ve son kullanma tarihi, sayım, düşük stok uyarısı, tedarikçi XML aktarımı ve pazaryeri stok eşitleme. İlk 6 ay ücretsiz.',
         h1='Stok takip programı',
         govde=bolum('Stok takip programında neler var?',
                     'Ürünü bir kez girersiniz; satış, sipariş ve iade olunca stok kendiliğinden değişir. Pazaryerlerinde satıyorsanız stok ve fiyat oralara da gider, '
@@ -74,7 +74,7 @@ SAYFA = {
              ('Excel’deki ürünlerimi aktarabilir miyim?', 'Evet. Ürünleri Excel ya da tedarikçi XML’i ile toplu aktarabilirsiniz.')]),
     'musteri-takip-programi.html': dict(
         title='Müşteri Takip Programı (CRM): Müşteri Kartı, Geçmiş ve Hatırlatma | OnlineKaydet',
-        desc='Müşteri takip programı ve CRM: müşteri kartı, iş ve ödeme geçmişi, müşterinin nereden geldiği, hatırlatma, kampanya ve sadakat puanı tek panelde. 7 gün ücretsiz.',
+        desc='Müşteri takip programı ve CRM: müşteri kartı, iş ve ödeme geçmişi, müşterinin nereden geldiği, hatırlatma, kampanya ve sadakat puanı tek panelde. İlk 6 ay ücretsiz.',
         h1='Müşteri takip programı (CRM)',
         govde=bolum('CRM programında neler var?',
                     'Her müşterinin tek bir kartı var: telefon, notlar, yapılan işler, ödemeler ve borç. Müşterinin sizi nereden bulduğu (Google, reklam, tavsiye) da kayda geçer; '
@@ -95,7 +95,7 @@ SAYFA = {
              ('Müşterinin nereden geldiğini görebilir miyim?', 'Evet. Talebin kaynağı (arama, reklam, tavsiye, site formu) kayda yazılır ve raporda kaynak bazında iş ve ciro görünür.')]),
     'muhasebe-ve-stok.html': dict(
         title='Ön Muhasebe Programı: Kasa, Cari, Çek-Senet ve Stok | OnlineKaydet',
-        desc='Ön muhasebe programı: kasa, banka ve POS hesapları, gelir-gider, cari ve alacak takibi, çek-senet, personel ödemeleri, stok ve mali müşavir erişimi tek panelde. 7 gün ücretsiz.',
+        desc='Ön muhasebe programı: kasa, banka ve POS hesapları, gelir-gider, cari ve alacak takibi, çek-senet, personel ödemeleri, stok ve mali müşavir erişimi tek panelde. İlk 6 ay ücretsiz.',
         h1='Ön muhasebe ve stok programı',
         govde=bolum('Ön muhasebe programında neler var?',
                     'Ön muhasebe, işletmenin günlük para hareketini tutmaktır: ne girdi, ne çıktı, kim borçlu, ne zaman ödenecek. Panelde her tahsilat ilgili işe ya da satışa bağlıdır; '
@@ -116,7 +116,7 @@ SAYFA = {
              ('Ön muhasebe hangi pakette?', 'Muhasebe ve kasa Profesyonel paketten itibaren vardır; online tahsilat ve e-arşiv bağlantısı Kurumsal’dadır.')]),
     'web-sitesi.html': dict(
         title='Hazır Web Sitesi Kurma: Sektöre Hazır Tema, Kodsuz Editör | OnlineKaydet',
-        desc='Hazır web sitesi: sektörünüze uygun temayı seçin, yazı ve resimleri panelden değiştirin, alan adınızı bağlayın. Site kurma için kod bilgisi gerekmez. 7 gün ücretsiz.',
+        desc='Hazır web sitesi: sektörünüze uygun temayı seçin, yazı ve resimleri panelden değiştirin, alan adınızı bağlayın. Site kurma için kod bilgisi gerekmez. İlk 6 ay ücretsiz.',
         h1='Hazır web sitesi: kendiniz düzenleyin',
         govde=bolum('Hazır web sitesi ile site kurma 4 adımda',
                     'Sıfırdan site yaptırmak haftalar sürer; hazır sitede iskelet, sayfalar ve telefon görünümü baştan hazırdır. Siz yazıyı, resmi ve iletişim bilgisini değiştirirsiniz. '
@@ -131,7 +131,7 @@ SAYFA = {
              ('Web sitesi hangi pakette?', 'Web sitesi, temalar, editör ve alan adı Tam Paket ve Kurumsal’dadır.')]),
     'e-ticaret.html': dict(
         title='E-Ticaret Paketleri ve Altyapısı: Ürün, Sipariş, Pazaryeri | OnlineKaydet',
-        desc='E-ticaret paketi ve altyapısı: ürün, stok, sipariş, kargo, kampanya, iade, pazaryeri ve bayi (B2B) tek panelde. Ek modül ücreti yok, 7 gün ücretsiz deneyin.',
+        desc='E-ticaret paketi ve altyapısı: ürün, stok, sipariş, kargo, kampanya, iade, pazaryeri ve bayi (B2B) tek panelde. Ek modül ücreti yok, 6 ay ücretsiz başlayın.',
         h1=None,
         govde=bolum('E-ticaret paketleri: hangi pakette ne var?',
                     'E-ticaret, OnlineKaydet’in <a href="/fiyatlar.html#paketler">Kurumsal paketinde</a> yer alır. Ürün, sipariş, kargo, iade, kampanya ve pazaryeri ekranlarının hepsi açıktır; '
@@ -149,7 +149,7 @@ SAYFA = {
              ('Başka bir altyapıdan geçebilir miyim?', 'Evet. Ürünlerinizi XML ya da Excel ile aktarabilirsiniz; geçiş adımları için E-ticaret altyapı geçişi sayfasına bakın.')]),
     'lokanta-siparis-rezervasyon-programi.html': dict(
         title='Restoran Programı: Sipariş, Rezervasyon ve QR Menü | Lokanta | OnlineKaydet',
-        desc='Restoran ve lokanta programı: masa rezervasyonu, sipariş, QR menü ve masa kartı, Trendyol Yemek fiyat güncellemesi, kasa ve web sitesi tek panelde. 7 gün ücretsiz.',
+        desc='Restoran ve lokanta programı: masa rezervasyonu, sipariş, QR menü ve masa kartı, Trendyol Yemek fiyat güncellemesi, kasa ve web sitesi tek panelde. İlk 6 ay ücretsiz.',
         h1='Restoran ve lokanta programı: sipariş ve rezervasyon',
         govde=bolum('QR menü ve masa kartı',
                     'Panelde QR menü sabit bir bağlantıya bağlıdır: fiyatı panelden değiştirdiğinizde masadaki kart aynı kalır. Masa sayısı kadar numaralı kart A4’e dörder dörder basılır; '
@@ -164,15 +164,15 @@ SAYFA = {
              ('QR menü tek başına yeterli mi?', 'Hayır. Fiyat Etiketi Yönetmeliği’ne göre tüketici isterse fiyat listesi fiziksel olarak da gösterilmelidir. Panelden menünüzü A4 olarak yazdırabilirsiniz.')]),
     'oto-servis-servis-takip-programi.html': dict(
         title='Oto Servis Programı: İş Emri, Servis Takibi ve Kasa | OnlineKaydet',
-        desc='Oto servis programı: araç kabul ve iş emri, parça ve işçilik, servis takibi, müşteriye durum mesajı, kasa ve web sitesi tek panelde. 7 gün ücretsiz deneyin.',
+        desc='Oto servis programı: araç kabul ve iş emri, parça ve işçilik, servis takibi, müşteriye durum mesajı, kasa ve web sitesi tek panelde. 6 ay ücretsiz başlayın.',
         h1='Oto servis programı ve servis takibi', govde='', sss=[]),
     'oto-yikama-servis-takip-programi.html': dict(
         title='Oto Yıkama Programı: Araç Kaydı, Randevu ve Kasa | OnlineKaydet',
-        desc='Oto yıkama programı: araç ve plaka kaydı, yıkama paketleri, randevu, kasa, personel primi ve web sitesi tek panelde. 7 gün ücretsiz deneyin.',
+        desc='Oto yıkama programı: araç ve plaka kaydı, yıkama paketleri, randevu, kasa, personel primi ve web sitesi tek panelde. 6 ay ücretsiz başlayın.',
         h1='Oto yıkama programı', govde='', sss=[]),
     'beyaz-esya-servis-takip-programi.html': dict(
         title='Beyaz Eşya Servis Programı: Servis Takibi, Usta ve Kasa | OnlineKaydet',
-        desc='Beyaz eşya servis programı: cihaz ve arıza kaydı, usta atama, parça ve garanti takibi, servis fişi, kasa ve web sitesi tek panelde. 7 gün ücretsiz.',
+        desc='Beyaz eşya servis programı: cihaz ve arıza kaydı, usta atama, parça ve garanti takibi, servis fişi, kasa ve web sitesi tek panelde. İlk 6 ay ücretsiz.',
         h1='Beyaz eşya servis programı', govde='', sss=[]),
 }
 

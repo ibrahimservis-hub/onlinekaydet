@@ -133,7 +133,7 @@ add('web-sitesi-duzenleme','Web sitesi','Web sitenizi düzenleme','Metin, yazı 
 
 add('baslangic','Başlangıç','İlk gün: hesabı açıp yayına almak','Demo, tema seçimi, bilgilerin girilmesi ve yayın adımları.',
  '<p>OnlineKaydet’te kurulum üç adımdır: deneyin, temanızı seçin, bilgilerinizi girip yayına alın.</p>'+S(
-  ('Demo hesabı açın','<a href="/demo.html">Demo sayfasında</a> ad, telefon ve firma adınızı yazın. Demo hesabı 7 gün açık kalır; kart bilgisi istenmez.'),
+  ('Demo hesabı açın','<a href="/demo.html">Demo sayfasında</a> ad, telefon ve firma adınızı yazın. Hesabınız ilk 6 ay ücretsiz açık kalır; kart bilgisi istenmez.'),
   ('Temanızı seçin','<a href="/temalar.html">Temalar</a> sayfasından işinize uygun temayı bulun.'),
   ('Bilgilerinizi girin','Firma adı, telefon, hizmetler ya da ürünler ve resimleri panelden ekleyin.'),
   ('Alan adınızı bağlayın','Alan adı bağlama ve SSL pakete dahildir.'),

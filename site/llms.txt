@@ -1,6 +1,6 @@
 # OnlineKaydet
 
-> OnlineKaydet, Türkiye'deki servis, kuaför, klinik, emlakçı ve e-ticaret işletmeleri için sipariş, randevu, kasa, personel ve web sitesi yönetimini tek panelde toplayan bir Türkçe SaaS platformudur. Sektöre hazır temalar ve 7 gün ücretsiz demo sunar.
+> OnlineKaydet, Türkiye'deki servis, kuaför, klinik, emlakçı ve e-ticaret işletmeleri için sipariş, randevu, kasa, personel ve web sitesi yönetimini tek panelde toplayan bir Türkçe SaaS platformudur. Sektöre hazır temalar ve ilk 6 ay ücretsiz demo sunar.
 
 ## Ana sayfalar
 - [Ana sayfa](https://onlinekaydet.com/): Ürün tanıtımı ve sektör seçimi
@@ -24,6 +24,15 @@
 - [WhatsApp link oluşturma](https://onlinekaydet.com/whatsapp-link-olusturma.html): wa.me bağlantısı ve QR
 - [KDV hesaplama](https://onlinekaydet.com/kdv-hesaplama.html), [İskonto hesaplama](https://onlinekaydet.com/iskonto-hesaplama.html), [Kâr marjı hesaplama](https://onlinekaydet.com/kar-marji-hesaplama.html), [Yüzde hesaplama](https://onlinekaydet.com/yuzde-hesaplama.html)
 - [Stok takip aracı ve Excel şablonu](https://onlinekaydet.com/stok-takip-araci.html): Azalan stok uyarısı, formüllü Excel
+
+## Kampanya: ilk 6 ay ücretsiz, kurulum ücreti yok
+- [Ücretsiz muhasebe programı](https://onlinekaydet.com/ucretsiz-muhasebe-programi.html)
+- [Ücretsiz stok takip programı](https://onlinekaydet.com/ucretsiz-stok-takip-programi.html)
+- [Ücretsiz web sitesi](https://onlinekaydet.com/ucretsiz-web-sitesi.html)
+- [Ücretsiz e-ticaret sitesi](https://onlinekaydet.com/ucretsiz-e-ticaret-sitesi.html)
+- [Ücretsiz randevu programı](https://onlinekaydet.com/ucretsiz-randevu-programi.html)
+- [Ücretsiz oto servis programı](https://onlinekaydet.com/ucretsiz-oto-servis-programi.html)
+- [Ücretsiz servis takip programı](https://onlinekaydet.com/ucretsiz-servis-takip-programi.html)
 
 ## Programlar ve özellikler
 - [Personel takip programı](https://onlinekaydet.com/personel-takip-programi.html)

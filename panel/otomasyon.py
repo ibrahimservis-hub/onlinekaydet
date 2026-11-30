@@ -665,7 +665,20 @@ async def demo_hatirlat(db):
         link = await hesap_baglantisi(db, f["id"], f.get("sector") or "")
         ad = (f.get("contact_name") or "").split(" ")[0]
         adim = None
-        if kalan <= 0:
+        uzun = (bit - ac).total_seconds() / 86400 > 20          # kampanyalı ücretsiz dönem (aylarca); kısa demo değil
+        if uzun:
+            tarih = bit.astimezone(TR).strftime("%d.%m.%Y")
+            if kalan <= 0:
+                adim = ("demo_bitti", "Merhaba %s, OnlineKaydet ücretsiz kullanım döneminiz doldu. Kayıtlarınız duruyor; paketinizi seçip kaldığınız yerden devam edin: %s" % (ad, link))
+            elif kalan <= 1:
+                adim = ("demo_son", "Merhaba %s, ücretsiz kullanım döneminizin son günü. Kesinti olmaması için paketinizi seçin: %s" % (ad, link))
+            elif kalan <= 7:
+                adim = ("demo_k7", "Merhaba %s, OnlineKaydet ücretsiz kullanımınız %s tarihinde bitiyor. Sonrası paket fiyatıyla devam eder; paketinizi şimdi seçebilirsiniz: %s" % (ad, tarih, link))
+            elif kalan <= 30:
+                adim = ("demo_k30", "Merhaba %s, OnlineKaydet ücretsiz kullanımınızın bitmesine 1 ay kaldı (%s). Sorunuz varsa bu mesaja yanıt verin. Paketinizi seçmek için: %s" % (ad, tarih, link))
+            elif 3 <= gun < 10:
+                adim = ("demo_g3", "Merhaba %s, OnlineKaydet hesabınız %s tarihine kadar ücretsiz açık. Kendi müşteri ve ürünlerinizi ekleyebilirsiniz; örnek kayıtları silmek ve kurulum için bu mesaja yanıt verin." % (ad, tarih))
+        elif kalan <= 0:
             adim = ("demo_bitti", "Merhaba %s, OnlineKaydet deneme süreniz doldu. Girdiğiniz kayıtlar duruyor; paket alırsanız kaldığınız yerden devam edersiniz:%s %s" % (ad, kamp, link))
         elif kalan <= 1:
             adim = ("demo_son", "Merhaba %s, deneme sürenizin son günü. Kayıtlarınızı kaybetmeden devam etmek için paketinizi seçin:%s %s" % (ad, kamp, link))

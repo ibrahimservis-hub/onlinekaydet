@@ -57,7 +57,7 @@ def govde():
             '<div class="r"><b>Masa kartı</b><span>Sade tasarım, masa numaralı</span><span>Logolu, 5 hazır stil, renk ve yazı tipi seçimi</span></div>'
             '<div class="r"><b>Web sitesi</b><span>Yok</span><span>Aynı menü sitenizde de görünür</span></div>'
             '<div class="r"><b>Yemek platformları</b><span>Yok</span><span>Trendyol Yemek’e fiyat ve satış durumu; Yemeksepeti, Getir ve Migros için menü dosyası</span></div>'
-            '<div class="r"><b>Ücret</b><span>Ücretsiz</span><span>Web sitesi olan paketlerde; 7 gün ücretsiz deneme</span></div></div>'
+            '<div class="r"><b>Ücret</b><span>Ücretsiz</span><span>Web sitesi olan paketlerde; ilk 6 ay ücretsiz deneme</span></div></div>'
             '<p class="mini">Panel ekranında masa kartı tasarımı:</p>'
             '<figure class="qmf"><img src="/v9/img/panel-lokanta-etiket.webp" alt="OnlineKaydet panelinde restoran QR masa kartı tasarım ekranı, logolu iki kart önizlemesi" width="1200" height="791" loading="lazy"></figure></div></section>')
     yasal = ('<section class="kk"><div class="w"><h2>QR menü ve fiyat listesi kuralları</h2>'

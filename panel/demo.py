@@ -214,9 +214,13 @@ def register(api_router, db, deps):
         company = f"Demo {n}"
         import sektor_dil as _sdm
         mods = list(firms.ALL_MODS)
+        import site_kampanya
+        _ay = await site_kampanya.ucretsiz_ay(db)       # kampanya: yeni hesaplara ilk N ay ücretsiz
+        _simdi = datetime.now(timezone.utc)
+        _bitis = site_kampanya.ay_ekle(_simdi, _ay) if _ay > 0 else _simdi + timedelta(days=DEMO_DAYS)
         f = {"id": fid, "db": db.firm_db_name(fid), "name": company, "login_email": email, "contact_name": name, "phone": phone, "address": "",
              "tax_no": "", "tax_office": "", "features": {}, "status": "aktif", "created_at": _now(), "logo": "",
-             "expires_at": (datetime.now(timezone.utc) + timedelta(days=DEMO_DAYS)).isoformat(), "package": "kurumsal", "modules": list(mods),
+             "expires_at": _bitis.isoformat(), "package": "kurumsal", "modules": list(mods), "kamp_ay": _ay,
              "sector": key, "demo": True, "demo_phone": phone, "demo_firma": " ".join(str(payload.get("firm") or "").split())[:80]}
         fdb = db.firm(f["db"])
         await fdb.users.insert_one({"id": str(uuid.uuid4()), "email": email, "password_hash": hash_password(pw), "name": name, "phone": phone,
@@ -386,4 +390,4 @@ def register(api_router, db, deps):
                     await fdb.app_settings.update_one({"_id": "yp_no"}, {"$set": {"n": len(slots)}}, upsert=True)
             except Exception:
                 pass
-        return {"ok": True, "login_url": "/giris", "panel": "/salon", "email": email, "password": pw, "tech_email": techs[0]["email"], "days": DEMO_DAYS, "company": company, "family": _sd.family(key)}
+        return {"ok": True, "login_url": "/giris", "panel": "/salon", "email": email, "password": pw, "tech_email": techs[0]["email"], "days": max(1, (_bitis - _simdi).days), "ucretsiz_ay": _ay, "company": company, "family": _sd.family(key)}

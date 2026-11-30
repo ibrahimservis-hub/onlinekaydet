@@ -1,6 +1,6 @@
 # Ana sayfayi sadelestirir (idempotent): tekrar eden bolum, sayi seridi, SSS + API ornegi.
 import re,glob
-FAQ=[("Ücretsiz deneyebilir miyim?","Evet. Demo hesabını 7 gün ücretsiz deneyebilirsiniz. Deneme bitince bir paket seçersiniz; seçmezseniz hesabınız silinmez, yalnız işlem yapılması durur."),
+FAQ=[("Ücretsiz deneyebilir miyim?","Evet. Yeni hesaplar ilk 6 ay ücretsizdir. Ücretsiz dönem bitince bir paket seçersiniz; seçmezseniz hesabınız silinmez, yalnız işlem yapılması durur."),
 ("Temayı seçtikten sonra değiştirebilir miyim?","Evet. Temayı panelden istediğiniz zaman değiştirebilirsiniz; metinleriniz, ürünleriniz ve sayfa içerikleriniz yeni temaya taşınır."),
 ("Kendi alan adımı bağlayabilir miyim?","Evet. Alan adınızı panelden bağlarsınız; DNS adımlarını panel adım adım gösterir."),
 ("Verilerim başka firmalarla karışır mı?","Hayır. Her firmanın verisi kendi veritabanında ayrı tutulur; başka bir firma sizin kayıtlarınızı göremez."),

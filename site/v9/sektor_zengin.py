@@ -99,7 +99,7 @@ def sss(k, ad, tip, v):
          ('Evrak ya da kontrol listesi var mı?', '“%s” her kayıtta bulunur: %s.' % (v['chk_t'], '; '.join(v['chk'][:4]))),
          ('Müşteriye mesaj gönderebilir miyim?', 'Evet. Panelden randevu ve durum mesajı gönderilir; SMS için sağlayıcı bağlantısı kurmanız gerekir.'),
          ('%s için web sitesi de var mı?' % ad, 'Evet. Sektörünüze uygun hazır temalardan birini seçersiniz; yazı, yazı tipi ve resimleri panelden değiştirirsiniz. Sitedeki form talepleri panele düşer.'),
-         ('Denemek ücretli mi?', 'Hayır. Demo hesabı 7 gün ücretsiz kullanılır, kart bilgisi istenmez.')]
+         ('Denemek ücretli mi?', 'Hayır. Yeni hesaplar ilk 6 ay ücretsizdir; kurulum ücreti alınmaz, kart bilgisi istenmez.')]
     return q
 
 
@@ -181,15 +181,15 @@ def run():
             title = '%s İçin Web Sitesi ve %s | OnlineKaydet' % (ad, prog)
             if len(title) > 68: title = '%s İçin Web Sitesi ve %s' % (ad, prog)
             if len(title) > 68: title = '%s Web Sitesi ve %s | OnlineKaydet' % (ad, prog)
-            desc = '%s için %s ve hazır web sitesi: her %s “%s” adımından “%s” adımına kadar izlenir; takvim, kasa ve raporlar panelde. 7 gün ücretsiz deneyin.' % (ad, lo(prog), lo(v['noun']), steps[0], steps[-1])
-            if len(desc) > 165: desc = '%s için %s ve hazır web sitesi: %s kaydı, takvim, kasa ve raporlar tek panelde. 7 gün ücretsiz deneyin.' % (ad, lo(prog), lo(v['noun']))
+            desc = '%s için %s ve hazır web sitesi: her %s “%s” adımından “%s” adımına kadar izlenir; takvim, kasa ve raporlar panelde. 6 ay ücretsiz başlayın.' % (ad, lo(prog), lo(v['noun']), steps[0], steps[-1])
+            if len(desc) > 165: desc = '%s için %s ve hazır web sitesi: %s kaydı, takvim, kasa ve raporlar tek panelde. 6 ay ücretsiz başlayın.' % (ad, lo(prog), lo(v['noun']))
             h = re.sub(r'(<p class="lead">)Sektörünüze hazır tema ve panel: kayıtlar, randevular, kasa ve web siteniz tek yerde\.', lambda m: m.group(1) + E('%s için hazır tema ve panel: %s kaydı, takvim, kasa ve web siteniz tek yerde.' % (ad, lo(v['noun']))), h, count=1)
             lds = ld({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': x, 'acceptedAnswer': {'@type': 'Answer', 'text': y}} for x, y in q]})
         else:
             title = None; desc = None; lds = ''
         sw = ld({'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'OnlineKaydet — %s' % ad, 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web',
                  'description': '%s için %s, web sitesi, kasa ve raporlar.' % (ad, lo(prog)), 'url': '%s/%s' % (BASE, fn), 'inLanguage': 'tr',
-                 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TRY', 'description': '7 gün ücretsiz deneme'}})
+                 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TRY', 'description': 'ilk 6 ay ücretsiz deneme'}})
         if title:
             h = meta(h, title, desc, lds + sw)
         else:

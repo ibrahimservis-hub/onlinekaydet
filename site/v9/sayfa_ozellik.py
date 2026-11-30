@@ -19,7 +19,7 @@ SAYFALAR = [
     dict(
         slug='personel-takip-programi.html', ad='Personel takip programı',
         title='Personel Takip Programı: Maaş, Avans, Prim ve Saha Ekibi | OnlineKaydet',
-        desc='Personel takip programı: çalışan kartı, maaş, avans ve prim ödemeleri, iş atama, usta uygulaması, canlı konum ve performans puanı tek panelde. 7 gün ücretsiz deneyin.',
+        desc='Personel takip programı: çalışan kartı, maaş, avans ve prim ödemeleri, iş atama, usta uygulaması, canlı konum ve performans puanı tek panelde. 6 ay ücretsiz başlayın.',
         h1='Personel takip programı',
         lead='Kimin hangi işi yaptığını, bu ay kime ne ödediğinizi ve sahadaki ekibin nerede olduğunu tek panelden görün. Maaş, avans ve prim kasadan düşer; iş ustanın telefonuna gider.',
         img=('/v9/img/panel-d-ekip.webp', 'OnlineKaydet panelinde Ekip ekranı: kişi bazında tamamlanan iş, ciro, prim, maaş ve ödenecek tutar', 1400, 875),
@@ -52,7 +52,7 @@ SAYFALAR = [
              ('Prim nasıl hesaplanır?', 'Tamamlanan işlerden çalışanın prim oranına göre hesaplanır; Ekip ekranında kişi bazında prim, ödenen ve ödenecek tutar görünür.'),
              ('Çalışanların konumunu görebilir miyim?', 'Kurumsal pakette, usta uygulaması açıkken son konum yönetici haritasında görünür. Uygulama kapalıyken konum alınmaz ve geçmiş konum saklanmaz.'),
              ('Vardiya ve puantaj takibi var mı?', 'Hayır, şu an yok. Panel iş, ödeme ve saha takibine odaklanır.'),
-             ('Deneme ücretli mi?', 'Hayır. Demo hesabı 7 gün ücretsizdir, kart bilgisi istenmez.')]),
+             ('Deneme ücretli mi?', 'Hayır. İlk 6 ay ücretsizdir, kart bilgisi istenmez.')]),
     dict(
         slug='is-takip-programi.html', ad='İş takip programı',
         title='İş Takip Programı: İş Emri, Görev ve Ekip Takvimi | OnlineKaydet',
@@ -86,11 +86,11 @@ SAYFALAR = [
              ('Müşteri işin durumunu görebilir mi?', 'Evet. Müşteriye gönderilen takip bağlantısında işin adımı ve tahmini süre görünür.'),
              ('Sektörüme uygun mu?', 'Teknik servis, oto servis, temizlik, nakliye, avukat, mali müşavir ve diğer iş kolları için hazır adımlar ve alanlar var; adımları kendiniz de değiştirebilirsiniz.'),
              ('Proje yönetimi için uygun mu?', 'Gantt şeması ve alt görev bağımlılığı olmadığı için yazılım ya da inşaat projesi planlamaya uygun değildir. Müşteri işi ve saha işi takibi içindir.'),
-             ('Deneme ücretli mi?', 'Hayır. Demo hesabı 7 gün ücretsizdir.')]),
+             ('Deneme ücretli mi?', 'Hayır. Yeni hesaplar ilk 6 ay ücretsizdir.')]),
     dict(
         slug='cari-hesap-takip-programi.html', ad='Cari hesap takip programı',
         title='Cari Hesap Takip Programı: Veresiye, Alacak, Çek-Senet | OnlineKaydet',
-        desc='Cari hesap takip programı: müşteri borcu ve veresiye, alacak yaşlandırma, ödeme hatırlatma, çek-senet vadesi ve bayi cari defteri tek panelde. 7 gün ücretsiz.',
+        desc='Cari hesap takip programı: müşteri borcu ve veresiye, alacak yaşlandırma, ödeme hatırlatma, çek-senet vadesi ve bayi cari defteri tek panelde. İlk 6 ay ücretsiz.',
         h1='Cari hesap takip programı',
         lead='Kim ne kadar borçlu, hangi alacak kaç gündür bekliyor, bu hafta hangi çekin vadesi geliyor? Cari hesaplar iş ve satış kayıtlarından kendiliğinden oluşur; ayrı defter tutmazsınız.',
         img=('/v9/img/bilgi/n_kasa.webp', 'OnlineKaydet panelinde Kasa ekranı: giren, çıkan, eldeki para, tahsil edilmemiş tutar ve çek-senet sekmesi', 1280, 800),
@@ -120,7 +120,7 @@ SAYFALAR = [
              ('Borçlu müşteriye hatırlatma gönderilir mi?', 'Evet, ayar açıksa ve SMS sağlayıcınız bağlıysa. Hatırlatma gönderilince işi yapan çalışana da bildirim gider.'),
              ('Tedarikçi carisi tutabilir miyim?', 'Şu an tedarikçiler için ayrı bir cari defter yok. Tedarikçi ödemelerini gider olarak, vadeli ödemeleri çek-senet bölümünde izleyebilirsiniz.'),
              ('Mali müşavirim verilere erişebilir mi?', 'Evet. Süreli, salt okunur bir bağlantı verebilir ya da Excel ve CSV dosyası indirebilirsiniz.'),
-             ('Deneme ücretli mi?', 'Hayır. Demo hesabı 7 gün ücretsizdir.')]),
+             ('Deneme ücretli mi?', 'Hayır. Yeni hesaplar ilk 6 ay ücretsizdir.')]),
     dict(
         slug='teklif-hazirlama-programi.html', ad='Teklif hazırlama programı',
         title='Teklif Hazırlama Programı: Online Onaylı Fiyat Teklifi | OnlineKaydet',
@@ -151,7 +151,7 @@ SAYFALAR = [
              ('Onaylanan teklif ne olur?', 'Tek tıkla servis kaydına dönüşür; parçalar ve işçilik kayda aktarılır, istediğiniz çalışana atanır.'),
              ('Teklif PDF olarak indirilebilir mi?', 'Evet. Firma adı, telefon, adres ve alt notunuzla PDF olarak indirilir.'),
              ('Tek seferlik teklif için ücretsiz bir yol var mı?', 'Evet. Ücretsiz fiyat teklifi oluşturucumuzla kayıt olmadan teklif hazırlayıp PDF indirebilirsiniz; onay ve takip özellikleri panelde.'),
-             ('Hangi pakette var?', 'Teklif ve müşteri onayı Kurumsal pakettedir. Demo hesabında 7 gün ücretsiz denenebilir.')]),
+             ('Hangi pakette var?', 'Teklif ve müşteri onayı Kurumsal pakettedir. Yeni hesaplarda ilk 6 ay ücretsizdir.')]),
 ]
 
 
@@ -172,7 +172,7 @@ def govde(s):
           % (''.join('<div><b>%s</b><span>%s</span></div>' % (E(a), E(b)) for a, b in s['paket']), ''.join('<li>%s</li>' % E(x) for x in s['yok'])))
     b5 = ('<section class="oz"><div class="w"><h2>İlgili sayfalar</h2><div class="oz-c">%s</div></div></section>'
           % ''.join('<a href="/%s">%s</a>' % (u, E(a)) for a, u in s['ilgili']))
-    son = ('<section class="oz t"><div class="w"><div class="oz-son"><div><h2>7 gün ücretsiz deneyin</h2><p>Kart bilgisi istenmez. Kurulumda yardımcı oluyoruz.</p></div>'
+    son = ('<section class="oz t"><div class="w"><div class="oz-son"><div><h2>6 ay ücretsiz başlayın</h2><p>Kart bilgisi istenmez. Kurulumda yardımcı oluyoruz.</p></div>'
            '<a href="/demo.html">Demo hesabı açın</a></div></div></section>')
     return (hero(YOL, s['ad'], s['h1'], E(s['lead']), [('Ücretsiz deneyin', '/demo.html'), ('Paketleri görün', '/fiyatlar.html#paketler')])
             + b1 + b2 + b3 + b4 + b5 + sss_html(s['sss']) + son)
@@ -183,7 +183,7 @@ def uret():
     for s in SAYFALAR:
         ldler = [ld({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OnlineKaydet " + s['h1'], "url": URL + '/' + s['slug'],
                      "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Android", "inLanguage": "tr-TR",
-                     "offers": {"@type": "Offer", "price": "990", "priceCurrency": "TRY", "description": "Aylık, Başlangıç paketinden itibaren; 7 gün ücretsiz deneme"}}),
+                     "offers": {"@type": "Offer", "price": "990", "priceCurrency": "TRY", "description": "Aylık, Başlangıç paketinden itibaren; ilk 6 ay ücretsiz"}}),
                  sss_ld(s['sss']), yol_ld(YOL, s['slug'], s['ad'])]
         out.append(yaz(s['slug'], s['title'], s['desc'], govde(s), ldler, css=['/v9/ozellik.css?v=1']))
     return out

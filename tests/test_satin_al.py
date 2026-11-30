@@ -229,5 +229,24 @@ with TestClient(s.app) as c:
         loop.run_until_complete(col.delete_many({}))
     t("2 yıllık alım: kampanyada +1 yıl hediye, kapalıyken yok, fiyat sunucuda", iki)
 
+    def alti():
+        from datetime import datetime, timezone
+        r = oku(); assert r["ucretsiz_ay"] == 6, r.get("ucretsiz_ay")
+        pr = {x["id"]: x for x in r["paketler"]}["profesyonel"]
+        assert pr["alti_ay"]["matrah"] == pr["aylik"]["matrah"] * 6 and pr["alti_ay"]["gun"] == 183 and pr["alti_ay"]["kamp_ay"] == 6, pr["alti_ay"]
+        o = yolla(email="alti@x.com", sure="alti_ay").json(); assert o["fiyat"]["sure"] == "alti_ay", o
+        IYZ["detay"] = {"status": "success", "paymentStatus": "SUCCESS", "paidPrice": "%.2f" % o["fiyat"]["toplam"], "basketId": o["no"], "paymentId": "61"}
+        x = c.post("/api/public/satin-al/odeme", json={"no": o["no"], "k": o["k"], "yontem": "kart"}).json(); donus("tok%d" % len(IYZ["init"]))
+        f = loop.run_until_complete(s.db.main().firms.find_one({"login_email": "alti@x.com"}))
+        gun = (datetime.fromisoformat(f["expires_at"]) - datetime.now(timezone.utc)).days
+        assert 360 <= gun <= 366, "yeni hesap: 6 ay ücretsiz + 6 ay ödenen = ~1 yıl, %d gün" % gun
+        # kampanya kapalıyken 6 aylık alınamaz
+        c.get("/api/public/campaign")
+        loop.run_until_complete(s.db.main().site_campaigns.update_many({"always": True}, {"$set": {"ucretsiz_ay": 0, "kamp6": True}}))
+        assert oku()["ucretsiz_ay"] == 0
+        assert yolla(email="alti2@x.com", sure="alti_ay").status_code == 422
+        loop.run_until_complete(s.db.main().site_campaigns.update_many({"always": True}, {"$set": {"ucretsiz_ay": 6}}))
+    t("kampanya: 6 aylık alım yeni hesaba 6 ay ücretsiz + 6 ay; kampanya kapalıyken 6 aylık yok", alti)
+
 print("OK", len(ok)); [print("FAIL", n, "\n", tb) for n, tb in bad]
 sys.exit(1 if bad else 0)

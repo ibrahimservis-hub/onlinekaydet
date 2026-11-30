@@ -11,11 +11,11 @@ function yontem(){var c=document.querySelector('input[name=yontem]:checked');ret
 function bul(id){for(var i=0;i<D.paketler.length;i++)if(D.paketler[i].id===id)return D.paketler[i]}
 function ozet(){
   var p=bul(paket());if(!p)return;var f=p[sure()];
-  $("o1").textContent=p.name+" · "+(sure()==="yillik"?"yıllık":"2 yıllık");$("o2").textContent=tl(f.matrah);
+  var SA={alti_ay:"6 aylık",yillik:"yıllık",iki_yil:"2 yıllık"},SB={alti_ay:" /6 ay",yillik:" /yıl",iki_yil:" /2 yıl"};$("o1").textContent=p.name+" · "+SA[sure()];$("o2").textContent=tl(f.matrah);
   $("okd").textContent="KDV %"+f.kdv_oran;$("o3").textContent=tl(f.kdv);$("o4").textContent=tl(f.toplam);$("ob").textContent=tl(f.toplam);
   var hg=D.hediye&&D.hediye.gun?Math.round(D.hediye.gun/365):0,hi=$("hedi");if(hi){hi.textContent=hg?"+"+hg+" yıl hediye":"";hi.style.display=hg?"":"none"}
-  $("o5").textContent=sure()==="yillik"?"12 ay kullanım. Aylık "+tl(f.toplam/12)+"'ye denk gelir (KDV dahil).":(hg?D.hediye.ad+" kampanyası: 2 yıl ödersiniz, "+(2+hg)+" yıl kullanırsınız. Aylık "+tl(f.toplam/(24+12*hg))+"'ye denk gelir (KDV dahil).":"24 ay kullanım. Aylık "+tl(f.toplam/24)+"'ye denk gelir (KDV dahil).");
-  var l=document.querySelectorAll("#pk label");for(var i=0;i<l.length;i++){var pp=bul(l[i].getAttribute("for").slice(3));l[i].querySelector("em").textContent=tl(pp[sure()].toplam)+(sure()==="yillik"?" /yıl":" /2 yıl")}
+  var ka=D.ucretsiz_ay||0,yh=!!q.get("h");$("o5").textContent=sure()==="alti_ay"?(yh?"Ücretsiz kullanım sürenizin üstüne 6 ay eklenir. Kurulum ücreti yok.":"Kampanya: ilk "+ka+" ay ücretsiz, bu ödeme sonraki 6 ayı karşılar; toplam "+(ka+6)+" ay. Kurulum ücreti yok."):(ka&&!yh?"İlk "+ka+" ay ücretsiz eklenir. ":"")+(sure()==="yillik"?"12 ay kullanım. Aylık "+tl(f.toplam/12)+"'ye denk gelir (KDV dahil).":(hg?D.hediye.ad+" kampanyası: 2 yıl ödersiniz, "+(2+hg)+" yıl kullanırsınız. Aylık "+tl(f.toplam/(24+12*hg))+"'ye denk gelir (KDV dahil).":"24 ay kullanım. Aylık "+tl(f.toplam/24)+"'ye denk gelir (KDV dahil)."));
+  var l=document.querySelectorAll("#pk label");for(var i=0;i<l.length;i++){var pp=bul(l[i].getAttribute("for").slice(3));l[i].querySelector("em").textContent=tl(pp[sure()].toplam)+SB[sure()]}
 }
 function ciz(){
   var pk=$("pk");pk.textContent="";
@@ -28,7 +28,8 @@ function ciz(){
     pk.appendChild(i);pk.appendChild(l);i.addEventListener("change",ozet)});
   var se=$("sektor");D.sektorler.forEach(function(s){var o=document.createElement("option");o.value=s.id;o.textContent=s.ad;se.appendChild(o)});
   if(q.get("sektor"))se.value=q.get("sektor");
-  if(q.get("sure")==="iki_yil")$("su-i").checked=true;
+  if(D.ucretsiz_ay>0){$("su-6").hidden=false;$("su-6l").hidden=false;$("su-6l").querySelector("i").textContent="+"+D.ucretsiz_ay+" ay ücretsiz";$("su-6").checked=true;$("nk").textContent="Fiyatlara KDV dahildir. Kampanya: yeni hesaplarda ilk "+D.ucretsiz_ay+" ay ücretsiz, kurulum ücreti yok."}
+  if(q.get("sure")==="iki_yil")$("su-i").checked=true;if(q.get("sure")==="yillik")$("su-y").checked=true;
   var Y=D.yontemler,yn=$("yn"),n=0;
   function sec(v,t,a,on){var l=document.createElement("label"),i=document.createElement("input");i.type="radio";i.name="yontem";i.value=v;i.checked=on;
     var d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("small");b.textContent=t;s.textContent=a;d.appendChild(b);d.appendChild(s);l.appendChild(i);l.appendChild(d);yn.appendChild(l);i.addEventListener("change",yg);n++}

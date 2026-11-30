@@ -9,8 +9,9 @@ from datetime import datetime, timedelta, timezone
 from fastapi import HTTPException, Depends
 
 TR = timezone(timedelta(hours=3))
-OFFER = "2 yıllık lisans alana 1 yıl hediye"
+OFFER = "İlk 6 ay ücretsiz, kurulum ücreti yok"
 ALANLAR = ("name", "strip", "l1", "l2", "em", "lead", "badge_top", "badge_big", "badge_sub", "accent", "cta", "start", "end")
+UCRETSIZ_AY = 6          # yeni hesaplara verilen ücretsiz kullanım (ay); kampanya kaydındaki ucretsiz_ay ile değiştirilir
 HEX = "0123456789abcdefABCDEF"
 
 
@@ -25,11 +26,12 @@ def _k(i, name, s, e, strip, l1, l2, em, lead, big="2 YIL AL", sub="1 YIL HEDİY
 
 
 SEED = [
-    {"id": "surekli", "name": "Her zaman (kampanya yokken)", "start": "", "end": "", "strip": "7 gün ücretsiz demo · Kart bilgisi gerekmez",
-     "l1": "Sitenizi açın,", "l2": "siparişi alın,", "em": "işi takip edin.",
-     "lead": "Sektörünüze hazır temayı seçin. Sipariş, randevu, kasa ve personel tek panelde.",
-     "badge_top": "ÜCRETSİZ", "badge_big": "7 GÜN", "badge_sub": "deneme", "accent": "#d0345f", "cta": "Ücretsiz deneyin",
-     "active": True, "yearly": False, "always": True},
+    {"id": "surekli", "name": "Sürekli kampanya: ilk 6 ay ücretsiz", "start": "", "end": "",
+     "strip": "İlk 6 ay ücretsiz · Kurulum ücreti yok · Kart bilgisi gerekmez",
+     "l1": "Online mağazanızı açın,", "l2": "siparişleri tek yerden yönetin,", "em": "ilk 6 ay ücretsiz.",
+     "lead": "E-ticaret sitesi, pazaryeri siparişleri, stok ve kasa tek panelde. Kurulum ücreti yok; ilk 6 ay ücretsiz, sonraki 6 ay paket fiyatıyla.",
+     "badge_top": "KAMPANYA", "badge_big": "6 AY", "badge_sub": "ücretsiz", "accent": "#d0345f", "cta": "6 ay ücretsiz başlayın",
+     "active": True, "yearly": False, "always": True, "ucretsiz_ay": UCRETSIZ_AY},
     _k("efsane-kasim-2026", "Efsane Kasım 2026", _d(2026, 11, 1), _d(2026, 12, 1), "Efsane Kasım: 2 yıllık lisans alana 1 yıl hediye",
        "Efsane Kasım'da", "işinizi dijitale taşıyın,", "2 yıl al, 1 yıl hediye.", "Kasım'a özel fırsatla sitenizi, siparişinizi ve randevularınızı tek panelde toplayın.", accent="#2f6fe0"),
     _k("yilbasi-2026", "Yılbaşı kampanyası", _d(2026, 12, 1), _d(2027, 1, 1), "Yeni yıla özel: 2 yıllık lisans alana 1 yıl hediye",
@@ -61,6 +63,11 @@ SEED = [
     _k("ogretmenler-gunu-2027", "Öğretmenler Günü", _d(2027, 11, 22), _d(2027, 11, 25), "Öğretmenler Günü'ne özel: 2 yıl al, 1 yıl hediye",
        "Öğretmenler Günü'ne", "özel fırsat,", "2 yıl al, 1 yıl hediye.", "Kurs, etüt ve özel ders veren işletmeler için randevu ve kayıt düzeni.", accent="#2a6fd6", yearly=True),
 ]
+
+
+# 1 Aralık 2026'dan beri sürekli kampanya "ilk 6 ay ücretsiz"; tarihli hediye kampanyaları varsayılanda kapalı
+for _x in SEED[1:]:
+    _x["active"] = False
 
 
 def _parse(s):
@@ -117,12 +124,42 @@ def _clean(p, cur=None):
     for k in ("active", "yearly", "gift"):
         if k in p:
             out[k] = bool(p[k])
+    if "ucretsiz_ay" in p:
+        try:
+            out["ucretsiz_ay"] = max(0, min(12, int(p["ucretsiz_ay"] or 0)))
+        except (TypeError, ValueError):
+            raise HTTPException(422, "Ücretsiz ay 0 ile 12 arasında olmalı")
     return out
+
+
+def ay_ekle(d, ay):
+    """Takvim ayı ekler (31 Ocak + 1 ay = 28/29 Şubat)."""
+    y, m = divmod(d.month - 1 + ay, 12)
+    y, m = d.year + y, m + 1
+    import calendar
+    return d.replace(year=y, month=m, day=min(d.day, calendar.monthrange(y, m)[1]))
+
+
+async def _satirlar(db):
+    return await db.main().site_campaigns.find({}, {"_id": 0}).to_list(500) or [dict(x) for x in SEED]
+
+
+async def ucretsiz_ay(db):
+    """Yeni hesaplara verilecek ücretsiz ay. Yayındaki kampanyada yoksa sürekli kampanyadaki değer; ikisinde de yoksa 0."""
+    try:
+        rs = await _satirlar(db)
+    except Exception:                               # noqa: BLE001
+        return UCRETSIZ_AY
+    c, _ = pick(rs)
+    if c and c.get("ucretsiz_ay") is not None:
+        return int(c.get("ucretsiz_ay") or 0)
+    alw = next((x for x in rs if x.get("always") and x.get("active", True)), None)
+    return int((alw or {}).get("ucretsiz_ay", UCRETSIZ_AY if alw else 0) or 0)
 
 
 async def hediye(db):
     """Şu an yayında tarihli bir kampanya varsa ve hediye açıksa {'gun','ad','bitis'} döner; yoksa None."""
-    rs = await db.main().site_campaigns.find({}, {"_id": 0}).to_list(500) or [dict(x) for x in SEED]
+    rs = await _satirlar(db)
     c, end = pick(rs)
     if not c or c.get("always") or not c.get("gift", True):
         return None
@@ -144,6 +181,12 @@ def register(api_router, db, deps):
         col = main().site_campaigns
         if not await col.find_one({}):
             await col.insert_many([dict(x) for x in SEED])
+        # 1 Aralık 2026: "ilk 6 ay ücretsiz" sürekli kampanya oldu. Tarihli "2 yıl al 1 yıl hediye" kampanyaları pasife alınır
+        # (sahip panelinden yeniden açılabilir); sürekli kampanyanın metni bir kez yenilenir.
+        if not await col.find_one({"always": True, "kamp6": True}):
+            yeni = dict(SEED[0]); yeni.pop("id"); yeni["kamp6"] = True
+            await col.update_one({"always": True}, {"$set": yeni})
+            await col.update_many({"always": {"$ne": True}, "gift": {"$ne": False}}, {"$set": {"active": False}})
         # eski tohum: Öğretmenler Günü 15 Kasım'da başlıyordu ve Efsane Kasım'ı gölgeliyordu
         await col.update_one({"id": "ogretmenler-gunu-2027", "start": _d(2027, 11, 15)}, {"$set": {"start": _d(2027, 11, 22)}})
         return await col.find({}, {"_id": 0}).to_list(500)
@@ -158,6 +201,10 @@ def register(api_router, db, deps):
         out["end_ms"] = int(end.timestamp() * 1000) if end else 0
         out["now_ms"] = int(datetime.now(TR).timestamp() * 1000)
         out["offer"] = OFFER
+        ay = c.get("ucretsiz_ay")
+        if ay is None:
+            ay = await ucretsiz_ay(db)
+        out["ucretsiz_ay"] = int(ay or 0)
         return out
 
     @api_router.get("/admin/campaigns")

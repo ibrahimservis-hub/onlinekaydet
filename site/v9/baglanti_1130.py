@@ -73,9 +73,9 @@ def hub():
 
 def ic_baglanti():
     d = {
-        'fiyat-teklifi-sablonu.html': ('<b>Teklifi panelden müşteriye gönderin</b><p>Panelde teklif kabul edilince iş kaydına dönüşür, ödeme linki ve fatura aynı yerden çıkar.</p><a href="/demo.html">7 gün ücretsiz deneyin</a>',
+        'fiyat-teklifi-sablonu.html': ('<b>Teklifi panelden müşteriye gönderin</b><p>Panelde teklif kabul edilince iş kaydına dönüşür, ödeme linki ve fatura aynı yerden çıkar.</p><a href="/demo.html">6 ay ücretsiz başlayın</a>',
                                        '<b>Teklifi panelden müşteriye gönderin</b><p>Panelde müşteri teklifi telefonundan onaylar; onaylanan teklif iş kaydına dönüşür, ödeme linki ve fatura aynı yerden çıkar.</p><a href="/teklif-hazirlama-programi.html">Teklif hazırlama programı</a>'),
-        'tahsilat-makbuzu.html': ('müşterinin carisinden düşer ve gün sonu raporuna girer.</p><a href="/demo.html">7 gün ücretsiz deneyin</a>',
+        'tahsilat-makbuzu.html': ('müşterinin carisinden düşer ve gün sonu raporuna girer.</p><a href="/demo.html">6 ay ücretsiz başlayın</a>',
                                   'müşterinin carisinden düşer ve gün sonu raporuna girer.</p><a href="/cari-hesap-takip-programi.html">Cari hesap takip programı</a>'),
     }
     for f, (a, b) in d.items():

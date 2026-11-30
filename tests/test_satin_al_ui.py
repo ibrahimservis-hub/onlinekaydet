@@ -87,11 +87,13 @@ with sync_playwright() as pw:
     kaydet("havale", {k: ("TR330006100519786457841326" if k == "iban" else "Servis AŞ" if k == "unvan" else "Banka") for k in hv})
     @t("paketler gerçek fiyatla gelir, seçim özeti değiştirir, KDV hesaplanır")
     def _():
-        pg.goto(U + "/satin-al.html?paket=profesyonel&sure=aylik"); pg.wait_for_selector("#pk label", timeout=8000)
+        pg.goto(U + "/satin-al.html?paket=profesyonel"); pg.wait_for_selector("#pk label", timeout=8000)
         api = rq.get(API + "/public/satin-al/paketler").json(); p = [x for x in api["paketler"] if x["id"] == "profesyonel"][0]
-        assert pg.is_checked("#pk-profesyonel") and pg.is_checked("#su-a")
+        assert api["ucretsiz_ay"] == 6, "kampanya: ilk 6 ay ücretsiz"
+        assert pg.is_checked("#pk-profesyonel") and pg.is_checked("#su-6"), "kampanyada 6 aylık seçili gelir"
         top = pg.inner_text("#o4").replace("\xa0", " ")
-        assert ("%s" % int(p["aylik"]["toplam"])) in top.replace(".", ""), (top, p["aylik"]["toplam"])
+        assert ("%s" % int(p["alti_ay"]["toplam"])) in top.replace(".", ""), (top, p["alti_ay"]["toplam"])
+        assert "ilk 6 ay ücretsiz" in pg.inner_text("#o5")
         pg.click("label[for=su-y]"); y = pg.inner_text("#o4").replace(".", "").replace("\xa0", " ")
         assert str(int(p["yillik"]["toplam"])) in y, (y, p["yillik"]["toplam"])
         assert pg.inner_text("#okd") == "KDV %20"

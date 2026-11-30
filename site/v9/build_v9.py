@@ -61,7 +61,7 @@ ANS = {
  'Sektörüm listede yoksa ne olur?': 'Bizimle iletişime geçin. 70 sektör diliyle çalışıyoruz; listede olmayan bir iş kolu için paneldeki terimleri ve ekranları sizinle birlikte uyarlarız.',
  'Eski kayıtlarımı ve ürün listemi taşıyabilir miyim?': 'Ürün listenizi toplu olarak aktarabilirsiniz. Müşteri ve servis kayıtlarınızın taşınması için kurulum görüşmesinde dosya biçiminizi birlikte değerlendiririz.',
  'Verilerim başka firmalarla karışır mı?': 'Hayır. Her firmanın verisi kendi veritabanında ayrı tutulur; başka bir firma sizin kayıtlarınızı göremez.',
- 'Deneme süresi bitince ne olur?': 'Deneme süresi bitince bir paket seçersiniz; seçmezseniz hesabınız silinmez, yalnız işlem yapılması durur. Verileriniz size aittir.'}
+ 'Ücretsiz dönem bitince ne olur?': 'Ücretsiz dönem bitmeden size hatırlatırız; bir paket seçersiniz, seçmezseniz hesabınız silinmez, yalnız işlem yapılması durur. Verileriniz size aittir.'}
 for q, a in ANS.items():
     body = body.replace('<h3>%s</h3></div>' % q, '<h3>%s</h3><p>%s</p></div>' % (q, a))
 open(SRC + '/_body.html', 'w', encoding='utf-8').write(body)

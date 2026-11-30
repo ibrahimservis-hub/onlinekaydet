@@ -86,7 +86,7 @@ def kars(ad,nl):
 def bc(ad,ana,ad2,slug,SITE_):
     return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Ana sayfa','item':SITE_+'/'},{'@type':'ListItem','position':2,'name':ad,'item':SITE_+ana},{'@type':'ListItem','position':3,'name':ad2,'item':SITE_+'/'+slug}]},ensure_ascii=False)+'</script>'
 def sw(ad2,desc,slug,SITE_):
-    return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'SoftwareApplication','name':'OnlineKaydet — '+ad2,'applicationCategory':'BusinessApplication','operatingSystem':'Web','description':desc,'url':SITE_+'/'+slug,'inLanguage':'tr','offers':{'@type':'Offer','price':'0','priceCurrency':'TRY','description':'7 gün ücretsiz deneme'}},ensure_ascii=False)+'</script>'
+    return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'SoftwareApplication','name':'OnlineKaydet — '+ad2,'applicationCategory':'BusinessApplication','operatingSystem':'Web','description':desc,'url':SITE_+'/'+slug,'inLanguage':'tr','offers':{'@type':'Offer','price':'0','priceCurrency':'TRY','description':'ilk 6 ay ücretsiz deneme'}},ensure_ascii=False)+'</script>'
 def bolum(cls,h,ic): return '<section class="sec %s"><div class="w"><h2>%s</h2>%s</div></section>'%(cls,E_(h),ic)
 
 def uret(page,B,SON,CTA,SEKT,DET,sektor_url,SLUG_ONCE,BASE,SITE):
@@ -132,8 +132,8 @@ def uret(page,B,SON,CTA,SEKT,DET,sektor_url,SLUG_ONCE,BASE,SITE):
             ('Müşteriye bilgi mesajı gönderilebilir mi?','Evet, panelden randevu ve durum mesajı gönderilir. SMS için bağlantı kurulumu gerekir.'),
             ('Çalışanlarımı ekleyebilir miyim?','Evet. Ekip bölümünden %s ekler, işleri onlara atarsınız.'%staff),
             ('Ödeme ve borç takibi nasıl yapılır?','Kasa bölümünde her tahsilat ilgili kayda bağlanır; kalan tutar ve borç ayrı görünür.'),
-            ('Denemek ücretli mi?','Hayır, demo hesabı 7 gün ücretsiz kullanılır.')]
-        body=(B('p-'+k,'<a href="%s">%s</a>'%(sektor_url(k),E_(ad)),'%s %s'%(ad,pu),'%s için kayıt, evrak, randevu, kasa, ekip ve web sitesi tek panelde. 7 gün ücretsiz deneyin.'%ad)
+            ('Denemek ücretli mi?','Hayır. Yeni hesaplar ilk 6 ay ücretsizdir, kurulum ücreti alınmaz.')]
+        body=(B('p-'+k,'<a href="%s">%s</a>'%(sektor_url(k),E_(ad)),'%s %s'%(ad,pu),'%s için kayıt, evrak, randevu, kasa, ekip ve web sitesi tek panelde. 6 ay ücretsiz başlayın.'%ad)
           +'<section class="sec"><div class="w">'+seridi(stats)+'</div></section>'
           +bolum('sxfl','Bir %s böyle ilerler'%nl,adim(v['steps'],v['side']))
           +bolum('sxdm','%s formunu deneyin'%v['noun'],demo(v,ad))
@@ -143,7 +143,7 @@ def uret(page,B,SON,CTA,SEKT,DET,sektor_url,SLUG_ONCE,BASE,SITE):
           +bolum('','%s: defter mi, panel mi?'%ad,kars(ad,nl))
           +(bolum('','Hazır web sitesi teması','<div class="sxtema"><figure><img src="/v9/img/%s.webp" alt="%s web sitesi teması masaüstü görünümü" loading="lazy"></figure>%s</div><p><a class="btn bos2" href="/%s">%s web sitesi sayfası</a></p>'%(dsk[0],E_(ad),('<figure class="m"><img src="/v9/img/%s.webp" alt="%s web sitesi teması mobil görünümü" loading="lazy"></figure>'%(mob[0],E_(ad))) if mob else '',sl['web'],E_(ad))) if dsk else '')
           +'<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Sık sorulan sorular</h2>%s</div></div></section>'%sss_html(pq)+son)
-        page(sl['prog'],'%s %s | OnlineKaydet'%(ad,pu),'%s için %s: %s adımlı kayıt, evrak takibi, randevu, kasa, ekip ve web sitesi. 7 gün ücretsiz.'%(ad,pu.lower(),len(v['steps'])),body,ld_raw=faq(pq)+bc(ad,sektor_url(k),pu,sl['prog'],SITE_URL)+sw(ad+' '+pu,'%s için %s'%(ad,pu.lower()),sl['prog'],SITE_URL),extra_js='<script src="/v9/sx.js" defer></script>');out.append(sl['prog'])
+        page(sl['prog'],'%s %s | OnlineKaydet'%(ad,pu),'%s için %s: %s adımlı kayıt, evrak takibi, randevu, kasa, ekip ve web sitesi. İlk 6 ay ücretsiz.'%(ad,pu.lower(),len(v['steps'])),body,ld_raw=faq(pq)+bc(ad,sektor_url(k),pu,sl['prog'],SITE_URL)+sw(ad+' '+pu,'%s için %s'%(ad,pu.lower()),sl['prog'],SITE_URL),extra_js='<script src="/v9/sx.js" defer></script>');out.append(sl['prog'])
         # ---------- 2) MUHASEBE / KASA
         r2=satir(1,'Kasa','Her tahsilat kayda bağlı','Ödeme alındığında ilgili %s açılır, tutar ve ödeme şekli girilir; kasa kendiliğinden güncellenir.'%nl,
           ['Nakit, kart ve havale girişi','Kalan tutar ve borç görünür']+(['Kayıt, ödeme alındıktan sonra kapatılır'] if v['pay'] else []),'/v9/img/panel-k-kasa.webp','%s kasa ekranı'%ad)
@@ -159,12 +159,12 @@ def uret(page,B,SON,CTA,SEKT,DET,sektor_url,SLUG_ONCE,BASE,SITE):
             ('Resmi muhasebe ve e-fatura yerine geçer mi?','Hayır. Panel günlük kasa ve borç takibi içindir; resmi muhasebe ve e-fatura işlemleri için mali müşavirinizle çalışmaya devam edersiniz.'),
             ('Müşteri borcunu nasıl izlerim?','Her kaydın ödenen ve kalan tutarı görünür; borçlu müşteriler listelenir.'),
             ('Personel primi hesaplanır mı?','Ekip bölümünde prim ve hakediş takibi yapılır.' if v['comm'] else 'Ekip bölümünde kimin hangi işi yaptığını görürsünüz.'),
-            ('Deneme var mı?','Demo hesabı 7 gün ücretsiz kullanılır.')]
+            ('Deneme var mı?','Yeni hesaplar ilk 6 ay ücretsizdir; kurulum ücreti alınmaz.')]
         body=(B('m-'+k,'<a href="%s">%s</a>'%(sektor_url(k),E_(ad)),'%s Muhasebe ve Kasa Programı'%ad,'%s için gelir, gider, borç, tahsilat ve ekip hakedişi tek ekranda.'%ad)
           +'<section class="sec"><div class="w">'+seridi([(str(len(v['hesap'] or v['items'])),'hesap kalemi'),('3','ödeme şekli'),('1','kasa, tüm kayıtlar'),(str(len(v['steps'])),'adım, ödeme dahil')])+'</div></section>'
           +bolum('sxfl','Ödeme %s içinde nerede?'%nl,adim(v['steps'],v['side']))+r2
           +'<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Sık sorulan sorular</h2>%s</div></div></section>'%sss_html(mq)+son)
-        page(sl['muh'],'%s Muhasebe ve Kasa Programı | OnlineKaydet'%ad,'%s için gelir gider, borç, tahsilat ve ekip hakedişi takibi. Kasa ve raporlar panelde. 7 gün ücretsiz.'%ad,body,ld_raw=faq(mq)+bc(ad,sektor_url(k),'Muhasebe ve Kasa',sl['muh'],SITE_URL)+sw(ad+' Muhasebe ve Kasa Programı','%s için kasa ve borç takibi'%ad,sl['muh'],SITE_URL));out.append(sl['muh'])
+        page(sl['muh'],'%s Muhasebe ve Kasa Programı | OnlineKaydet'%ad,'%s için gelir gider, borç, tahsilat ve ekip hakedişi takibi. Kasa ve raporlar panelde. İlk 6 ay ücretsiz.'%ad,body,ld_raw=faq(mq)+bc(ad,sektor_url(k),'Muhasebe ve Kasa',sl['muh'],SITE_URL)+sw(ad+' Muhasebe ve Kasa Programı','%s için kasa ve borç takibi'%ad,sl['muh'],SITE_URL));out.append(sl['muh'])
         # ---------- 3) WEB
         r3=satir(1,'Hazır tema','%s için hazır tasarım'%ad,'Sektörünüze uygun tema seçilir; hizmetler, iletişim ve harita bölümleri hazır gelir.',['Masaüstü ve telefonda düzgün görünür','Hizmet, SSS ve iletişim bölümleri','Her bölüm düzenlenebilir'],'/v9/img/panel-d-site.webp','%s site düzenleme ekranı'%ad)
         r3+=satir(2,'Panelden düzenleme','Yazı ve resimler sizin','Yazıyı, görseli ve iletişim bilgisini panelden değiştirirsiniz; yayın anında güncellenir.',['Metin ve font değişikliği','Resim yükleme ve değiştirme','Bölüm ekleme ve kaldırma'],'/v9/img/bilgi/w_site.webp','%s site yönetim ekranı'%ad,True)
@@ -174,7 +174,7 @@ def uret(page,B,SON,CTA,SEKT,DET,sektor_url,SLUG_ONCE,BASE,SITE):
             ('Sitedeki yazı ve resimleri ben değiştirebilir miyim?','Evet, her bölümün yazısı ve görseli panelden değiştirilir.'),
             ('Sitedeki formdan gelen talepler nereye düşer?','Panele düşer; müşteri kaydına çevirip takip edersiniz.'),
             ('Online ürün satabilir miyim?','Evet, ürün, stok ve sipariş yönetimi panelde var.'),
-            ('Deneme var mı?','Demo hesabı 7 gün ücretsiz kullanılır.')]
+            ('Deneme var mı?','Yeni hesaplar ilk 6 ay ücretsizdir; kurulum ücreti alınmaz.')]
         body=(B('w-'+k,'<a href="%s">%s</a>'%(sektor_url(k),E_(ad)),'%s Web Sitesi'%ad,'%s için hazır tema, panelden düzenleme ve form talepleri panele düşer.'%ad)
           +(bolum('','%s teması önizleme'%ad,'<div class="sxtema"><figure><img src="/v9/img/%s.webp" alt="%s web sitesi teması masaüstü görünümü" loading="lazy"></figure>%s</div>'%(dsk[0],E_(ad),('<figure class="m"><img src="/v9/img/%s.webp" alt="%s web sitesi teması mobil görünümü" loading="lazy"></figure>'%(mob[0],E_(ad))) if mob else '')) if dsk else '')
           +r3
@@ -191,10 +191,10 @@ def uret(page,B,SON,CTA,SEKT,DET,sektor_url,SLUG_ONCE,BASE,SITE):
         lst=''.join('<a href="/%s-%s.html">%s</a>'%(k.replace('_','-'),URL[tp],E_(a)) for k,a in ks)
         hq=[('%s nedir?'%PROG[tp],'İşinize ait müşteri, iş, evrak ve ödeme bilgilerini tek panelde tutan programdır. OnlineKaydet’te aynı panelde randevu, kasa, ekip ve web sitesi de vardır.'),
             ('Hangi iş kolları için hazır?','%d iş kolu için hazır: %s.'%(len(ks),', '.join(a for _,a in ks[:10])+(' ve diğerleri' if len(ks)>10 else ''))),
-            ('Denemek ücretli mi?','Hayır, demo hesabı 7 gün ücretsiz kullanılır.')]
+            ('Denemek ücretli mi?','Hayır. Yeni hesaplar ilk 6 ay ücretsizdir, kurulum ücreti alınmaz.')]
         body=(B('h-'+tp,'<a href="/tum-sektorler.html">Sektörler</a>',PROG[tp],'%s. İş koluna göre hazır kayıt adımları, evrak listesi, kasa ve web sitesi.'%ACIK[tp])
           +'<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">%s ne işe yarar?</h2><p>%s tek panelde şunları tutarsınız: müşteri kartı ve geçmişi, işin adımları, evrak ve kontrol listesi, tahsilat ve borç, ekip ve prim, ürün satışı ve hazır web siteniz.</p><ul class="sxl">%s</ul></div></div></section>'%(E_(PROG[tp]),ACIK[tp],li(['Örnek adımlar: '+', '.join(ref['steps']),'Örnek evrak listesi: '+', '.join(ref['chk'][:3]),'Kasa, rapor ve ekip aynı panelde']))
           +bolum('','%s: iş kolunuzu seçin'%PROG[tp],'<div class="slst">%s</div>'%lst)
           +'<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Sık sorulan sorular</h2>%s</div></div></section>'%sss_html(hq)+CTA+SON)
-        page(slug,'%s | İş Koluna Hazır Panel | OnlineKaydet'%PROG[tp],'%s. %d iş kolu için hazır kayıt adımları, evrak takibi, kasa ve web sitesi. 7 gün ücretsiz.'%(ACIK[tp],len(ks)),body,ld_raw=faq(hq));out.append(slug)
+        page(slug,'%s | İş Koluna Hazır Panel | OnlineKaydet'%PROG[tp],'%s. %d iş kolu için hazır kayıt adımları, evrak takibi, kasa ve web sitesi. İlk 6 ay ücretsiz.'%(ACIK[tp],len(ks)),body,ld_raw=faq(hq));out.append(slug)
     return out

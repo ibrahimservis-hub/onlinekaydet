@@ -162,13 +162,25 @@ def fatura_pdf(fa, ayar):
 
 
 def sure_ad(fy):
-    return {"aylik": "aylık", "yillik": "yıllık", "iki_yil": "2 yıllık"}.get(fy["sure"], fy["sure"])
+    return {"aylik": "aylık", "alti_ay": "6 aylık", "yillik": "yıllık", "iki_yil": "2 yıllık"}.get(fy["sure"], fy["sure"])
 
 
 def sure_ay(fy):
     if fy["sure"] == "iki_yil":
         return "24 ay" + (" + %d ay hediye" % (fy.get("hediye_gun", 0) // 30 // 12 * 12) if fy.get("hediye_gun") else "")
+    if fy["sure"] == "alti_ay":
+        return "6 ay" + (" + %d ay ücretsiz" % fy["kamp_ay"] if fy.get("kamp_ay") else "")
     return "12 ay" if fy["sure"] == "yillik" else "1 ay"
+
+
+def _kamp_gun(fy):
+    """Yeni hesap kampanyalı alındıysa ilk N ay ücretsiz kullanım gün olarak (ödenen sürenin önüne eklenir)."""
+    ay = int(fy.get("kamp_ay") or 0)
+    if ay <= 0:
+        return 0
+    import site_kampanya
+    simdi = datetime.now(timezone.utc)
+    return (site_kampanya.ay_ekle(simdi, ay) - simdi).days
 
 
 # ---------------------------------------------------------------- kayıt
@@ -202,18 +214,19 @@ def register(api_router, db, deps):
             raise HTTPException(422, "Bu paket satın alınamıyor")
         aylik = float(pk["price"])
         yillik = float(pk.get("yearly") or 0) or aylik * 10
-        matrah = para(aylik if sure == "aylik" else yillik * 2 if sure == "iki_yil" else yillik)
-        gun = 30 if sure == "aylik" else 365 if sure == "yillik" else 730
+        import site_kampanya
+        kamp_ay = await site_kampanya.ucretsiz_ay(db)          # kampanya: yeni hesaba ilk N ay ücretsiz
+        matrah = para(aylik if sure == "aylik" else aylik * 6 if sure == "alti_ay" else yillik * 2 if sure == "iki_yil" else yillik)
+        gun = 30 if sure == "aylik" else 183 if sure == "alti_ay" else 365 if sure == "yillik" else 730
         hd = None
         if sure == "iki_yil":
-            import site_kampanya
             hd = await site_kampanya.hediye(db)
             if hd:
                 gun += hd["gun"]
         oran = float(a["kdv"])
         kdv = para(matrah * oran / 100)
         return {"paket": paket, "paket_ad": pk.get("name") or paket, "sure": sure, "gun": gun, "hediye_gun": hd["gun"] if hd else 0, "hediye_ad": hd["ad"] if hd else "",
-                "matrah": matrah, "kdv_oran": oran, "kdv": kdv, "toplam": para(matrah + kdv), "aylik": aylik, "yillik": para(yillik)}
+                "matrah": matrah, "kdv_oran": oran, "kdv": kdv, "toplam": para(matrah + kdv), "aylik": aylik, "yillik": para(yillik), "kamp_ay": kamp_ay}
 
     async def yontemler():
         import baglanti
@@ -240,10 +253,10 @@ def register(api_router, db, deps):
             if float(v.get("price") or 0) <= 0:
                 continue
             out.append({"id": k, "name": v.get("name") or k, "modules": len(v.get("modules") or []), "tagline": v.get("tagline") or "",
-                        "aylik": await fiyat(k, "aylik", a), "yillik": await fiyat(k, "yillik", a), "iki_yil": await fiyat(k, "iki_yil", a)})
+                        "aylik": await fiyat(k, "aylik", a), "alti_ay": await fiyat(k, "alti_ay", a), "yillik": await fiyat(k, "yillik", a), "iki_yil": await fiyat(k, "iki_yil", a)})
         import sektor
         import site_kampanya
-        return {"paketler": out, "kdv": a["kdv"], "hediye": await site_kampanya.hediye(db), "yontemler": await yontemler(),
+        return {"paketler": out, "kdv": a["kdv"], "hediye": await site_kampanya.hediye(db), "ucretsiz_ay": await site_kampanya.ucretsiz_ay(db), "yontemler": await yontemler(),
                 "sektorler": [{"id": k, "ad": (v.get("name") or v.get("label") or k)} for k, v in sektor.SECTORS.items()]}
 
     @api_router.post("/public/satin-al/siparis")
@@ -273,8 +286,10 @@ def register(api_router, db, deps):
         if sek not in sektor.SECTORS: raise HTTPException(422, "Sektörünüzü seçin")
         if payload.get("sure") == "aylik":
             raise HTTPException(422, "En az 1 yıllık paket satın alınabilir")
-        sure = payload.get("sure") if payload.get("sure") in ("yillik", "iki_yil") else "yillik"
+        sure = payload.get("sure") if payload.get("sure") in ("alti_ay", "yillik", "iki_yil") else "yillik"
         fy = await fiyat(str(payload.get("paket") or ""), sure)
+        if sure == "alti_ay" and not fy.get("kamp_ay"):
+            raise HTTPException(422, "6 aylık paket yalnız ücretsiz kullanım kampanyasında alınabilir")
         mevcut = await M().firms.find_one({"login_email": email, "status": {"$ne": "silindi"}}, {"_id": 0, "id": 1})
         _coz = getattr(api_router, "otomasyon_hesap_coz", None)            # demo/yenileme bağlantısı: o hesabın kendisi yenilenir
         if payload.get("h") and _coz:
@@ -416,8 +431,9 @@ def register(api_router, db, deps):
                 cur = f.get("expires_at") or ""
                 base = datetime.fromisoformat(cur) if cur and cur > bugun.isoformat() else bugun
                 kalan = max(0, (base - bugun).days + (1 if base > bugun else 0))
-                if f.get("demo"):                                  # demo hesabı satın alındı: kayıtlar korunur, deneme süresi sayılmaz
-                    kalan = 0
+                if f.get("demo"):                                  # demo hesabı satın alındı: kayıtlar korunur
+                    if not f.get("kamp_ay"):                       # kısa deneme süresi sayılmaz; kampanyalı ücretsiz dönem ise korunur
+                        kalan = 0
                     await M().firms.update_one({"id": f["id"]}, {"$set": {"demo": False, "demo_donustu": _now(), "name": m["firma"], "contact_name": m["ad"],
                                                                            "phone": m["telefon"], "tax_no": m["vergi_no"], "tax_office": m["vd"],
                                                                            "address": ("%s %s" % (m["adres"], m["il"]))[:240]}})
@@ -431,7 +447,7 @@ def register(api_router, db, deps):
                 sifre = secrets.token_urlsafe(9)
                 yeni = await firms.API["create"](FirmIn(name=m["firma"], email=m["email"], password=sifre, contact_name=m["ad"], phone=m["telefon"],
                                                         address=("%s %s" % (m["adres"], m["il"]))[:240], tax_no=m["vergi_no"], tax_office=m["vd"],
-                                                        package=fy["paket"], sector=o.get("sektor") or "", usage_days=fy["gun"]), sistem)
+                                                        package=fy["paket"], sector=o.get("sektor") or "", usage_days=fy["gun"] + _kamp_gun(fy)), sistem)
                 firm_id, tur = yeni["id"], "yeni"
             bitis = ((await M().firms.find_one({"id": firm_id}, {"_id": 0, "expires_at": 1})) or {}).get("expires_at", "")
             await M().firm_payments.insert_one({"id": uuid.uuid4().hex[:12], "firm_id": firm_id, "amount": fy["toplam"], "method": odeme.get("yontem", "kart"),

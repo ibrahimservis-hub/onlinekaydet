@@ -240,7 +240,7 @@ page('iletisim.html','İletişim | OnlineKaydet','OnlineKaydet iletişim: telefo
 # ---- sektör sayfaları ve yasal sayfalar
 import sektor_cok2 as _c2
 DET={r[0]:r for r in _c2.R}
-CTA=('<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Hemen deneyin</h2><p>Demo hesabını 7 gün ücretsiz kullanın ya da formu doldurun, sizi arayalım.</p>'
+CTA=('<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Hemen deneyin</h2><p>İlk 6 ay ücretsiz kullanın, kurulum ücreti yok; ya da formu doldurun, sizi arayalım.</p>'
  '<p><a class="btn dolu" href="/demo.html">Ücretsiz deneyin</a> <a class="btn bos2" href="/iletisim.html#teklif">Teklif alın</a></p></div></div></section>')
 GEN_OZ=[('Müşteri ve iş kaydı','Her müşteri ve iş tek kayıtta durur, geçmişi görürsünüz.'),('Randevu ve takvim','Randevuları takvimden yönetir, hatırlatma mesajı gönderirsiniz.'),('Kasa ve raporlar','Gelir, gider ve borç takibi panelde, raporlar tek ekranda.'),('Web siteniz','Sektörünüze hazır tema; yazı ve resimleri panelden değiştirirsiniz.')]
 import seo_uret as _seo
@@ -283,7 +283,7 @@ yasal('mesafeli-satis-iade.html','Mesafeli Satış ve İade Koşulları','Online
  '<h2>Hizmetin niteliği</h2><p>Sattığımız ürün, dijital bir yazılım hizmetidir (web sitesi, panel ve ilgili modüller). Hizmet, ödeme ve kurulumun ardından dijital ortamda sunulur; fiziksel teslimat yoktur.</p>'
  '<h2>Cayma hakkı</h2><p>6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, tüketici olarak 14 gün içinde cayma hakkınızı kullanabilirsiniz. Hizmetin ifasına, cayma süresi bitmeden sizin onayınızla başlanmışsa, yönetmelikte belirtilen hâllerde cayma hakkı kullanılamaz veya yalnızca kullanılmayan kısım için iade yapılır.</p>'
  '<h2>İade nasıl yapılır?</h2><p>İade talebinizi <a href="/iletisim.html">iletişim formundan</a> veya telefonla iletin. Onaylanan iade, ödemenizi yaptığınız yönteme geri yapılır.</p>'
- '<h2>Ücretsiz deneme</h2><p>Demo hesabı 7 gün ücretsizdir ve satın alma yükümlülüğü doğurmaz.</p>'
+ '<h2>Ücretsiz deneme</h2><p>Demo hesabı ilk 6 ay ücretsizdir ve satın alma yükümlülüğü doğurmaz.</p>'
  '<h2>Uyuşmazlık</h2><p>Uyuşmazlıklarda Ticaret Bakanlığı’nca her yıl belirlenen parasal sınırlar dahilinde il ve ilçe tüketici hakem heyetleri ile tüketici mahkemeleri yetkilidir.</p>')
 
 
