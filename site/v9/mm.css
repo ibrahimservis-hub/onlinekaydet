@@ -59,3 +59,21 @@
 .mm .mm-l details[open] summary:after{content:"−"!important}
 /* menüde Hemen arayın / WhatsApp düğmeleri yok; alttaki bar zaten ayrı */
 .mm .mm-c{display:none!important}
+
+/* ===== v3: tek tip satırlar, numarasız, kompakt kart, düğme gibi üye girişi ===== */
+.mm{padding-top:78px!important}
+.mm .mm-try{padding:16px;margin:0 0 18px;border-radius:16px}
+.mm .mm-t1{font-size:19px;margin:0 0 12px}
+.mm .mm-t2,.mm .mm-ad,.mm .mm-not{display:none!important}
+.mm a.mm-cta{min-height:48px}
+.mm .mm-l{border-top:0}
+.mm .mm-l>details,.mm .mm-l>a{border-bottom:1px solid #ffffff1a}
+.mm .mm-l summary,.mm .mm-l>a{display:flex;align-items:center;min-height:60px;padding:0 2px!important;font:600 22px/1.1 var(--fd,system-ui);letter-spacing:0}
+.mm .mm-l summary::before{content:none!important;display:none!important;min-width:0}
+.mm .mm-l summary:after{font:300 30px/1 var(--fb,system-ui)}
+.mm .mm-l details>div{padding:2px 0 18px;gap:8px}
+.mm .mm-l{padding-bottom:130px}
+.mm .mm-bt{padding-top:12px;margin-top:auto}
+.mm .mm-in{display:flex;align-items:center;justify-content:center;min-height:50px;margin:0;border:1.5px solid #ffffff33;border-radius:14px;color:#fff;font:600 16px var(--fb,system-ui);text-decoration:none;padding:0}
+.mm .mm-l summary{border:0!important}
+.mm .mm-bt{margin:auto -22px 0!important;width:auto;box-sizing:border-box;align-self:stretch}
