@@ -2,7 +2,7 @@
 (function () {
   var F = document.getElementById('ft-form'), P = document.getElementById('ft-fis');
   if (!F || !P) return;
-  var K = 'ok_teklif_v1', logo = '', bos = false;
+  var D = F.dataset, K = D.anahtar || 'ok_teklif_v1', BAS = D.baslik || 'FİYAT TEKLİFİ', ONEK = D.onek || 'TK', logo = '', bos = false;
   var B = document.createElement('div'); B.id = 'sf-baski'; document.body.appendChild(B);
   var bas = function () { B.innerHTML = P.innerHTML; window.print(); };
   window.addEventListener('beforeprint', function () { B.innerHTML = P.innerHTML; });
@@ -12,7 +12,7 @@
   var tl = function (n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; };
   var bugun = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
   var trTarih = function (v) { if (!v) return ''; var p = v.split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : v; };
-  var teklifNo = function () { return 'TK-' + bugun().replace(/-/g, '') + '-' + Math.floor(100 + Math.random() * 900); };
+  var teklifNo = function () { return ONEK + '-' + bugun().replace(/-/g, '') + '-' + Math.floor(100 + Math.random() * 900); };
 
   function satirEkle(d) {
     d = d || {};
@@ -58,7 +58,7 @@
     if (bos) satir = '<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>'.repeat(6);
     var ust = '<div class="fs-ust"><div class="fs-firma">' + (logo && !bos ? '<img src="' + logo + '" alt="">' : '') +
       '<div><strong>' + esc(o.firma || 'Firma adı') + '</strong><span>' + esc(o.firmaek).replace(/\n/g, '<br>') + '</span></div></div>' +
-      '<div class="fs-no"><em>FİYAT TEKLİFİ</em><span>No: ' + (bos ? '' : esc(o.teklifno)) + '</span><span>Tarih: ' + (bos ? '' : trTarih(o.tarih)) + '</span></div></div>';
+      '<div class="fs-no"><em>' + BAS + '</em><span>No: ' + (bos ? '' : esc(o.teklifno)) + '</span><span>Tarih: ' + (bos ? '' : trTarih(o.tarih)) + '</span></div></div>';
     var gecerli = o.gecerlilik ? o.gecerlilik + ' gün' : '';
     var govde = '<div class="fs-bl"><h4>Müşteri</h4><div class="fs-g">' + alan('Ad soyad / firma', o.musteri) + alan('Telefon', o.mtel) + alan('Adres', o.madres, 1) + '</div></div>' +
       '<div class="fs-bl"><h4>İş</h4><div class="fs-g">' + alan('Konu', o.konu, 1) + alan('Geçerlilik', gecerli) + '</div></div>' +
@@ -69,7 +69,7 @@
       '<div><span>Ara toplam (KDV hariç)</span><b>' + (bos ? '' : tl(mat)) + '</b></div><div><span>KDV %' + (bos ? '' : esc(o.kdv || 0)) + '</span><b>' + (bos ? '' : tl(kdv)) + '</b></div>' +
       '<div class="g"><span>Genel toplam</span><b>' + (bos ? '' : tl(top)) + '</b></div></div></div>' +
       (o.kosul ? '<p class="fs-k">' + esc(o.kosul).replace(/\n/g, '<br>') + '</p>' : '') +
-      '<div class="fs-imza"><div>Müşteri onayı (kaşe / imza)</div><div>Firma yetkilisi</div></div>';
+      '<div class="fs-imza"><div>' + (D.imza1 || 'Müşteri onayı (kaşe / imza)') + '</div><div>' + (D.imza2 || 'Firma yetkilisi') + '</div></div>';
     var nusha = function (ad) { return '<div class="fs-sayfa">' + ust + govde + '<div class="fs-nu">' + ad + '</div></div>'; };
     P.innerHTML = nusha('Müşteri nüshası') + (o.nusha === '2' ? nusha('Firma nüshası') : '');
   }

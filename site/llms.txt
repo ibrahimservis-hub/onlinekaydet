@@ -10,5 +10,19 @@
 - [Servis şablonları](https://onlinekaydet.com/sablonlar.html): Form, teklif, garanti ve mesaj şablonları
 - [E-ticaret bilgi bankası](https://onlinekaydet.com/e-ticaret-bilgi-bankasi.html): Site kurma ve e-ticaret rehberi
 
+## Ücretsiz araçlar (kayıt gerektirmez, tarayıcıda çalışır)
+- [Ücretsiz işletme araçları](https://onlinekaydet.com/ucretsiz-araclar.html): Tüm araçların listesi
+- [Servis fişi oluşturucu](https://onlinekaydet.com/servis-formu-sablonu.html): Servis fişi, PDF
+- [Fiyat teklifi oluşturucu](https://onlinekaydet.com/fiyat-teklifi-sablonu.html): Kalem, iskonto, KDV
+- [Proforma fatura oluşturucu](https://onlinekaydet.com/proforma-fatura.html): Ön fatura, PDF
+- [Tahsilat makbuzu oluşturucu](https://onlinekaydet.com/tahsilat-makbuzu.html): Tutar yazıyla
+- [Garanti belgesi oluşturucu](https://onlinekaydet.com/garanti-belgesi-sablonu.html): Bitiş tarihi otomatik
+- [Teslim tutanağı oluşturucu](https://onlinekaydet.com/teslim-tutanagi.html): Malzeme ve cihaz teslimi
+- [QR kod oluşturucu](https://onlinekaydet.com/qr-kod-olusturucu.html): Süresiz, PNG ve SVG
+- [Barkod oluşturucu](https://onlinekaydet.com/barkod-olusturucu.html): EAN-13, Code 128
+- [WhatsApp link oluşturma](https://onlinekaydet.com/whatsapp-link-olusturma.html): wa.me bağlantısı ve QR
+- [KDV hesaplama](https://onlinekaydet.com/kdv-hesaplama.html), [İskonto hesaplama](https://onlinekaydet.com/iskonto-hesaplama.html), [Kâr marjı hesaplama](https://onlinekaydet.com/kar-marji-hesaplama.html), [Yüzde hesaplama](https://onlinekaydet.com/yuzde-hesaplama.html)
+- [Stok takip aracı ve Excel şablonu](https://onlinekaydet.com/stok-takip-araci.html): Azalan stok uyarısı, formüllü Excel
+
 ## Diğer
 - [Site haritası](https://onlinekaydet.com/sitemap.xml)

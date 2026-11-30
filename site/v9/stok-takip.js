@@ -51,5 +51,21 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
     a.download = 'stok-listesi.csv'; document.body.appendChild(a); a.click(); a.remove();
   });
+
+  var xl = $('#st-xlsx');
+  if (xl) xl.addEventListener('click', function () {
+    var H = function (v) { return { v: v, s: 1 }; };
+    var rows = [[H('Ürün'), H('Kod'), H('Adet'), H('Min stok'), H('Alış fiyatı'), H('Satış fiyatı'), H('Stok değeri'), H('Durum'), null, H('Toplam stok değeri'), { f: 'SUM(G2:G500)', s: 2 }]];
+    var n = Math.max(urunler.length, 0);
+    for (var i = 0; i < Math.max(n, 100); i++) {
+      var u = urunler[i] || {}, r = i + 2;
+      rows.push([u.ad != null ? { v: u.ad } : null, u.kod ? { v: u.kod } : null, u.ad != null ? { v: u.adet } : null, u.ad != null ? { v: u.min } : null,
+        u.ad != null ? { v: u.alis, s: 2 } : null, u.ad != null ? { v: u.satis, s: 2 } : null,
+        { f: 'IF(A' + r + '="","",C' + r + '*E' + r + ')', s: 2 }, { f: 'IF(AND(A' + r + '<>"",D' + r + '>0,C' + r + '<=D' + r + '),"Azaldı","")' }]);
+    }
+    rows[1] = rows[1] || [];
+    rows[2] = rows[2] || [];
+    window.xlsxYaz && window.xlsxYaz(urunler.length ? 'stok-listem.xlsx' : 'stok-takip-sablonu.xlsx', 'Stok', rows, [34, 14, 10, 10, 14, 14, 16, 10, 3, 22, 16]);
+  });
   yukle(); ciz();
 })();
