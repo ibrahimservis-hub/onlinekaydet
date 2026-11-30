@@ -57,3 +57,5 @@
 .mm .mm-l>a:before{display:none}
 .mm .mm-l{padding-bottom:170px}
 .mm .mm-l details[open] summary:after{content:"−"!important}
+/* menüde Hemen arayın / WhatsApp düğmeleri yok; alttaki bar zaten ayrı */
+.mm .mm-c{display:none!important}
