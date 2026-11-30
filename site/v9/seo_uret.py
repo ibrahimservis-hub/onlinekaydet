@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Not: Bu betikle sektör sayfaları yeniden üretilirse ardından v9/seo_guclendir.py çalıştırılmalıdır (başlık ve ek içerikler).
 """Sektör x arama niyeti sayfaları. Veri: panel/sitegen.SECTORS + panel/sektor_cok2.R. Sayı/ödül/müşteri uydurulmaz."""
 import html, json, os
 E_=html.escape

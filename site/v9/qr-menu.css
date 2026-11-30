@@ -1,0 +1,62 @@
+/* QR menü: menü görünümü (önizleme + /m.html), düzenleyici ve masa kartı baskısı */
+.qm{--qm:#8a1c2b;background:#fbf8f3;color:#1d1a16;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100%}
+.qm-h{background:var(--qm);color:#fff;padding:30px 20px 24px;text-align:center}
+.qm-h h1{margin:0;font:700 26px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.qm-h p{margin:8px 0 0;font-size:14px;opacity:.88}
+.qm-h em{display:inline-block;font-style:normal;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.qm-ch{position:sticky;top:0;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fbf8f3;border-bottom:1px solid #ebe4d8;scrollbar-width:none}
+.qm-ch::-webkit-scrollbar{display:none}
+.qm-ch a{flex:none;color:var(--qm);text-decoration:none;font-size:14px;font-weight:600;border:1px solid #e3d9c9;border-radius:999px;padding:7px 14px;background:#fff;min-height:36px;display:inline-flex;align-items:center}
+.qm-b{padding:18px 20px 6px;scroll-margin-top:60px}
+.qm-b h2{margin:0 0 6px;font:700 19px/1.2 Georgia,"Times New Roman",serif;color:var(--qm);border-bottom:2px solid var(--qm);padding-bottom:6px}
+.qm-b ul{list-style:none;margin:0;padding:0}
+.qm-b li{padding:11px 0;border-bottom:1px dashed #e0d7c8}
+.qm-b li:last-child{border-bottom:0}
+.qm-u{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.qm-u b{font-weight:600;overflow-wrap:anywhere}
+.qm-u span{flex:none;font-weight:700;color:var(--qm);font-variant-numeric:tabular-nums}
+.qm-b li p{margin:3px 0 0;font-size:14px;color:#6a6255;line-height:1.4}
+.qm-bos{padding:30px 20px;color:#6a6255;text-align:center}
+/* düzenleyici */
+.qmd-b{border:1px solid #e1e4eb;border-radius:12px;padding:12px;margin-bottom:12px;background:#fafbfc}
+.qmd-bh{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin-bottom:8px}
+.qmd-bh input{font-weight:600}
+.qmd-u{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:6px;margin-bottom:4px}
+.qmd-n{margin:0 50px 10px 0}
+.qmd-n input{min-height:38px!important;font-size:14px!important}
+.qm-tel{background:#e9ebf0;border-radius:28px;padding:12px;max-width:360px;margin:0 auto;box-shadow:0 24px 48px -30px rgba(17,21,34,.5)}
+.qm-tel>div{border-radius:18px;overflow:auto;height:560px;background:#fbf8f3}
+.qm-cikis{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px;align-items:start;margin-top:18px;background:#fff;border:1px solid #d9dce6;border-radius:14px;padding:16px}
+.qm-kod{background:#fff;display:flex;justify-content:center}
+.qm-kod svg{width:100%;max-width:170px;height:auto}
+.qm-bag{font-size:13px;color:#4a5161;word-break:break-all;background:#f5f6f9;border-radius:8px;padding:8px 10px;max-height:72px;overflow:auto;margin:8px 0 0}
+.qm-durum{font-size:14px;margin:0;line-height:1.5}
+.qm-durum.u{color:#b42318}
+.qm-durum.i{color:#0f7a3b}
+.qm-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:560px){.qm-cikis{grid-template-columns:minmax(0,1fr)}.qm-kod svg{max-width:220px}.qm-tel>div{height:480px}.qmd-u{grid-template-columns:minmax(0,1fr) 80px 44px}}
+/* baskı: masa kartları (A4'te 4 kart) ve A4 menü */
+.qk-say{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8mm;height:275mm;break-after:page;page-break-after:always}
+.qk-say:last-child{break-after:auto;page-break-after:auto}
+.qk{border:1px dashed #999;border-radius:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8mm 6mm;font-family:Georgia,"Times New Roman",serif;color:#111}
+.qk b{font-size:15pt;overflow-wrap:anywhere}
+.qk strong{font-size:30pt;margin:2mm 0;color:var(--qm,#111)}
+.qk span{font:11pt Arial,sans-serif;color:#444}
+.qk svg{width:58mm;height:58mm;margin:4mm 0}
+.qk em{font:700 18pt Arial,sans-serif;font-style:normal;color:var(--qm,#111)}
+.qa4 .qm{background:#fff}
+.qa4 .qm-h{background:#fff;color:#111;border-bottom:3px solid var(--qm)}
+.qa4 .qm-ch{display:none}
+.qa4 .qm-b{break-inside:avoid-page}
+.qa4 .qm-b ul{columns:2;column-gap:10mm}
+.qa4 .qm-b li{break-inside:avoid}
+/* site genel başlık kurallarını önizleme ve baskıda sıfırla */
+.qm-tel .qm-h,#sf-baski .qm-h{background:var(--qm)!important;color:#fff!important;padding:26px 18px 20px!important;text-align:center!important}
+#sf-baski .qa4 .qm-h{background:#fff!important;color:#111!important}
+.qm-tel .qm-h h1,#sf-baski .qm-h h1{color:inherit!important;font:700 24px/1.15 Georgia,"Times New Roman",serif!important;margin:0!important;letter-spacing:-.01em!important;max-width:none!important}
+.qm-tel .qm-h p,#sf-baski .qm-h p{color:inherit!important;opacity:.88;margin:8px 0 0!important;font-size:14px!important;max-width:none!important}
+.qm-tel .qm-b h2,#sf-baski .qm-b h2{font:700 19px/1.2 Georgia,"Times New Roman",serif!important;color:var(--qm)!important;margin:0 0 6px!important;letter-spacing:0!important}
+.qm-tel .qm-b ul,#sf-baski .qm-b ul{list-style:none!important;margin:0!important;padding:0!important;max-width:none!important}
+.qm-tel .qm-b li,#sf-baski .qm-b li{margin:0!important;line-height:1.45!important}
+.qm-tel .qm-b li p,#sf-baski .qm-b li p{max-width:none!important;line-height:1.4!important}
+#sf-baski .qk b,#sf-baski .qk strong,#sf-baski .qk span,#sf-baski .qk em{display:block}

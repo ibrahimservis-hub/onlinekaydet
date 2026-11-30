@@ -19,10 +19,23 @@
 - [Garanti belgesi oluşturucu](https://onlinekaydet.com/garanti-belgesi-sablonu.html): Bitiş tarihi otomatik
 - [Teslim tutanağı oluşturucu](https://onlinekaydet.com/teslim-tutanagi.html): Malzeme ve cihaz teslimi
 - [QR kod oluşturucu](https://onlinekaydet.com/qr-kod-olusturucu.html): Süresiz, PNG ve SVG
+- [QR menü oluşturucu](https://onlinekaydet.com/qr-menu-olusturucu.html): Restoran ve kafe menüsü, masa numaralı kart, A4 fiyat listesi
 - [Barkod oluşturucu](https://onlinekaydet.com/barkod-olusturucu.html): EAN-13, Code 128
 - [WhatsApp link oluşturma](https://onlinekaydet.com/whatsapp-link-olusturma.html): wa.me bağlantısı ve QR
 - [KDV hesaplama](https://onlinekaydet.com/kdv-hesaplama.html), [İskonto hesaplama](https://onlinekaydet.com/iskonto-hesaplama.html), [Kâr marjı hesaplama](https://onlinekaydet.com/kar-marji-hesaplama.html), [Yüzde hesaplama](https://onlinekaydet.com/yuzde-hesaplama.html)
 - [Stok takip aracı ve Excel şablonu](https://onlinekaydet.com/stok-takip-araci.html): Azalan stok uyarısı, formüllü Excel
+
+## Programlar ve özellikler
+- [Personel takip programı](https://onlinekaydet.com/personel-takip-programi.html)
+- [İş takip programı](https://onlinekaydet.com/is-takip-programi.html)
+- [Cari hesap takip programı](https://onlinekaydet.com/cari-hesap-takip-programi.html)
+- [Teklif hazırlama programı](https://onlinekaydet.com/teklif-hazirlama-programi.html)
+- [Ön muhasebe programı](https://onlinekaydet.com/muhasebe-ve-stok.html)
+- [Stok takip programı](https://onlinekaydet.com/stok-siparis-programi.html)
+- [Müşteri takip programı (CRM)](https://onlinekaydet.com/musteri-takip-programi.html)
+- [Randevu sistemi](https://onlinekaydet.com/randevu-programi.html)
+- [Servis takip programı](https://onlinekaydet.com/servis-takip-programi.html)
+- [Hazır web sitesi](https://onlinekaydet.com/web-sitesi.html)
 
 ## Diğer
 - [Site haritası](https://onlinekaydet.com/sitemap.xml)
