@@ -2,7 +2,7 @@
 .z-hero .km-et{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:6px 14px 6px 6px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26;color:#fff;font:600 14px/1.2 var(--fb);text-decoration:none;transition:background .2s}
 .z-hero .km-et:hover{background:#ffffff22}
 .z-hero .km-et b{background:#7D4A78;color:#fff;border-radius:999px;padding:5px 11px;font-weight:700;letter-spacing:.01em}
-.z-hero h1 em{color:#ff8fb1}
+.z-hero h1 em{color:#D2A7C8}
 .z-hero .z-pnl{position:relative}
 .km-rz{position:absolute;left:-26px;top:-22px;z-index:3;width:124px;height:124px;border-radius:50%;background:#7D4A78;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 40px -12px #7D4A7899;transform:rotate(-8deg);text-decoration:none}
 .km-rz b{font:800 46px/.9 var(--fb)}
