@@ -22,6 +22,11 @@ with TestClient(s.app) as c:
         fm = await s.db.main().firms.find_one({"login_email": EMAIL}, {"_id": 0, "modules": 1})
         await s.db.main().firms.update_one({"login_email": EMAIL}, {"$set": {"modules": list(fm.get("modules") or ["servis", "site", "randevu", "muhasebe", "rapor", "sms", "pazarlama", "personel"]) + ["eticaret"]}})
     c.portal.call(setup)
+    async def sifre_tamam():                                   # demo hesabı ilk girişte şifre değiştirme penceresi açar; bu test onu konu almaz
+        f = await s.db.main().firms.find_one({"login_email": EMAIL}, {"_id": 0, "db": 1})
+        await s.db.firm(f["db"]).users.update_one({"email": EMAIL}, {"$unset": {"must_change": ""}})
+        s.speed._USERS.clear()
+    c.portal.call(sifre_tamam)
     async def fid_(): return (await s.db.main().firms.find_one({"login_email": EMAIL}, {"_id": 0, "id": 1}))["id"]
     FID = c.portal.call(fid_)
 port = socket.socket(); port.bind(("127.0.0.1", 0)); PORT = port.getsockname()[1]; port.close()

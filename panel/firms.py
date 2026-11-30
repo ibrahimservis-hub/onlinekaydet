@@ -237,15 +237,19 @@ def register(api_router, db, deps):
         return {"packages": out}
 
     _MOD = {}
+    import re as _re_d
+    _DEMO_DISA = _re_d.compile(r"^/api/(export-xlsx/|export/|analytics/export|yp/(invoices|orders|products)/export|yp/uyelik/export|yp/rapor/[^/]+/csv|governance/backups|security/kvkk/export|shop/channels/[^/]+/export\.csv)")
 
     async def gate(dbname, path):
         """Firmanın paketinde olmayan modülün API'sini kapatır. Modül listesi 30 sn önbellekte."""
         import time as _t
         e = _MOD.get(dbname)
         if not e or _t.monotonic() - e[0] > 30:
-            f = await db.main().firms.find_one({"db": dbname}, {"_id": 0, "modules": 1, "package": 1})
-            e = (_t.monotonic(), list(ALL_MODS) if (f or {}).get("package") == "kurumsal" else (f or {}).get("modules"))
+            f = await db.main().firms.find_one({"db": dbname}, {"_id": 0, "modules": 1, "package": 1, "demo": 1})
+            e = (_t.monotonic(), list(ALL_MODS) if (f or {}).get("package") == "kurumsal" else (f or {}).get("modules"), bool((f or {}).get("demo")))
             _MOD[dbname] = e
+        if e[2] and _DEMO_DISA.match(path):                # demo hesabı kayıtlarını dışarı alamaz; satın alınca demo=false olur, kilit kalkar
+            return "Demo hesabında kayıtlar dışa aktarılamaz. Paketinizi satın aldığınızda bu özellik açılır."
         mods = e[1]
         if mods is None:
             return None                                   # modül tanımı olmayan eski firma: kısıt yok

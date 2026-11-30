@@ -34,6 +34,11 @@ with TestClient(s.app) as c:
         assert c.get("/api/yp/customers", headers=R["H"]).status_code == 200
         r = c.get("/api/customers/yok", headers=R["H"]); assert r.status_code == 404, r.status_code
     t("müşteri kartı uçları (paralel okuma)", musteri)
+    def disa():
+        for u, m in (("/api/export-xlsx/customers", "get"), ("/api/export/customers", "get"), ("/api/yp/uyelik/export", "get"), ("/api/yp/products/export", "post"), ("/api/yp/orders/export", "post"), ("/api/governance/backups", "get")):
+            r = getattr(c, m)(u, headers=R["H"]); assert r.status_code == 403 and "satın" in r.json()["detail"], (u, r.status_code, r.text[:120])
+        assert c.get("/api/yp/customers", headers=R["H"]).status_code == 200
+    t("demo hesabı dışa aktaramaz", disa)
     def adsiz():
         r = c.post("/api/public/demo", json={"name": "Veli", "phone": "05329990002", "sector": "kuafor"}); assert r.status_code == 200, r.text
         lg = c.post("/api/auth/login", json={"email": r.json()["email"], "password": r.json()["password"]}).json()

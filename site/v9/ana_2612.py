@@ -87,8 +87,8 @@ def calistir():
     sss = sss.replace('<div class="z-sq">', '<div class="z-sq">' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % q for q in SSS_YENI), 1)
     yeni = acilis + HERO + ref + KAMP + et + videolar() + sektor + adim + usta + paket + gecis + sss
     # baş: başlık, açıklama, stil, betik, SSS verisi
-    bas = re.sub(r'<title>[^<]*</title>', '<title>OnlineKaydet: E-Ticaret Sitesi, Pazaryeri ve Servis Takip | İlk 6 Ay Ücretsiz</title>', bas, count=1)
-    ac = 'E-ticaret sitesi, Trendyol, Hepsiburada ve N11 siparişleri, stok, kasa, servis ve randevu tek panelde. Kampanya: ilk 6 ay ücretsiz, kurulum ücreti yok.'
+    bas = re.sub(r'<title>[^<]*</title>', '<title>Ücretsiz İnternet Sitesi ve E-Ticaret Sitesi | OnlineKaydet · İlk 6 Ay Ücretsiz</title>', bas, count=1)
+    ac = 'Ücretsiz internet sitesi ve e-ticaret sitesi: ilk 6 ay ücretsiz, kurulum ücreti yok, kart bilgisi istenmez. Trendyol, Hepsiburada ve N11 siparişleri, stok, kasa ve servis takibi tek panelde.'
     bas = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % ac, bas, count=1)
     bas = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % ac, bas, count=1)
     mm = re.search(r'<script type="application/ld\+json">(\{[^<]*"FAQPage"[^<]*\})</script>', bas)

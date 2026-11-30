@@ -36,8 +36,8 @@ with TestClient(s.app) as c:
     assert inv["n"] == 2 and abs(inv["toplam"] - 1800) < 0.01 and abs(inv["kdv"] - 300) < 0.01, inv
     r2 = c.post("/api/yp/orders/fatura", headers=H, json={"ids": ids}).json()
     assert r2["n"] == 0 and len(r2["skipped"]) == 2, r2
-    ex = c.post("/api/yp/invoices/export", headers=H, json={"ids": [x["id"] for x in inv["rows"]]}).json()
-    assert ex["n"] == 2 and "Fatura No" in ex["csv"]
+    ex = c.post("/api/yp/invoices/export", headers=H, json={"ids": [x["id"] for x in inv["rows"]]})
+    assert ex.status_code == 403 and "satın" in ex.json()["detail"], ex.text[:160]     # demo hesabı dışa aktaramaz
     d = c.post("/api/yp/invoices/durum", headers=H, json={"ids": [inv["rows"][0]["id"]], "state": "iptal"}).json()
     assert d["n"] == 1
     assert c.post("/api/yp/orders/fatura", headers=H, json={"ids": ids}).json()["n"] == 1
