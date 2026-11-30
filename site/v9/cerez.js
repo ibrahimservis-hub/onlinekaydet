@@ -22,3 +22,21 @@ function basla(){goster(false)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',basla);else basla();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cerez-ac]');if(a){e.preventDefault();goster(true)}});
 })();
+
+/* Ölçüm (GA4): window.OK_GA_ID boşken hiçbir şey yüklenmez. Yalnızca "olcum" onayı varsa yüklenir. */
+(function(){
+  function yukle(){
+    var id=window.OK_GA_ID;
+    if(!id||window.__okGa)return;
+    if(!(window.okCerez&&window.okCerez.izin('olcum')))return;
+    window.__okGa=true;
+    var s=document.createElement('script');
+    s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());gtag('config',id,{anonymize_ip:true});
+  }
+  yukle();
+  document.addEventListener('ok-cerez',yukle);
+})();
