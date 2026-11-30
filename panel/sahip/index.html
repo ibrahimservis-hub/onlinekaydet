@@ -430,10 +430,11 @@ const delDom=d=>{if(confirm(d+" bağlantısı silinsin mi?"))guard(async()=>{awa
 
 /* ---------- Otomasyon ---------- */
 const otoAc=(id,v)=>`<label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="${id}" ${v?"checked":""}> Açık</label>`;
-async function vOto(){const r=await api("/admin/otomasyon"),a=r.ayar,y=a.yayin,ss=a.saglik.son||{},c=a.cpanel;
+async function vOto(){const r=await api("/admin/otomasyon"),a=r.ayar,y=a.yayin,ss=a.saglik.son||{},c=a.cpanel;const dm=(await api("/admin/domains")).domains||[];const el=dm.filter(d=>d.asama==="elle"||(d.status==="beklemede"&&d.dns&&d.dns.root&&d.dns.root.ok));
+ const elHtml=el.length?`<div class="cd"><h3>cPanel'de elle eklenecek alan adları (${el.length})</h3><div class="sub">cPanel bağlı değilken DNS'i yönlenen alan adlarını cPanel › Alan Adları › <b>Takma Alan Adı (Alias)</b> bölümüne ekleyin (belge kökü onlinekaydet.com). Eklediğinizde sistem SSL'i kendiliğinden kontrol eder.</div><div class="bd" style="padding:0"><table><tr><th>Alan adı</th><th>Firma</th><th></th></tr>${el.map(d=>`<tr><td><b>${esc(d.domain)}</b></td><td>${esc(d.firm_name||"")}</td><td style="text-align:right"><button class="bt sm" onclick="chkDom('${esc(d.domain)}')">Kontrol et</button></td></tr>`).join("")}</table></div></div>`:"";
  const sg=Object.entries(ss).map(([k,v])=>`<tr><td><b>${esc(k.replace(/·/g,"."))}</b></td><td><span class="pl ${v.ok?"ok":"er"}">${v.ok?"Açık":"Erişilemiyor"}</span></td><td>${v.kod||esc(v.hata||"")}</td><td>${v.ms} ms</td><td>${v.ssl_gun==null?"—":`<span class="pl ${v.ssl_gun<=10?"er":v.ssl_gun<=20?"wa":"ok"}">${v.ssl_gun} gün</span>`}</td></tr>`).join("");
  const yr=y.son_sonuc||{};
- return shell("otomasyon",`
+ return shell("otomasyon",`${elHtml}
  <div class="cd"><h3>Otomatik yayın</h3><div class="sub">GitHub'daki <b>${esc(y.repo)}</b> deposunun <b>${esc(y.dal)}</b> dalı 5 dakikada bir kontrol edilir. Yeni commit gelince değişen site, panel ve tema dosyaları sunucuya yazılır; Python dosyalarından biri hatalıysa hiçbir dosya yazılmaz.</div><div class="bd">
   ${otoAc("oy_acik",y.acik)}
   <div class="row2" style="margin-top:10px"><div class="fd"><label>Son yayınlanan commit</label><input id="oy_sha" class="in" value="${esc(y.son_sha)}"></div><div class="fd"><label>GitHub erişim anahtarı (depo gizliyse)</label><input id="oy_tok" class="in" placeholder="${esc(y.token||"boş: herkese açık depo")}"></div></div>
