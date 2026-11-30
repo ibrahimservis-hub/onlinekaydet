@@ -104,3 +104,17 @@ body:has(.z-hero) header.ust .wrap,body:has(.z-hero) header.ust>div{background:t
 @media(max-width:900px){.z-hero .z-g{grid-template-columns:1fr;gap:12px}.z-hero .z-g>div{padding-bottom:12px}.z-hero .z-pnl{margin:0 -18px}.z-sk{grid-template-columns:1fr 1fr}.z-ad{grid-template-columns:1fr 1fr;gap:28px}}
 @media(max-width:640px){.z-hero{padding-top:44px}.z-hero h1{font-size:38px}.z-sk{grid-template-columns:1fr}.z-ad{grid-template-columns:1fr}.z-hero .z-pnl img{border-radius:12px 12px 0 0}}
 .z-mini a.z-on h3{color:#fff}
+
+/* fotoğraf ve video geri geldi */
+.z-hero .z-pnl{position:relative;margin:0 -140px 0 0;align-self:stretch;min-height:560px}
+.z-hero .z-pnl .z-ft{position:absolute;right:140px;top:0;width:calc(100% - 140px);height:calc(100% - 48px);aspect-ratio:auto;object-fit:cover;object-position:50% 36%;border-radius:18px;box-shadow:none;border:0}
+.z-hero .z-pnl .z-pv{position:absolute;left:0;bottom:0;width:66%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-radius:14px 14px 0 0;box-shadow:0 30px 80px #000a;border:1px solid #ffffff3d;border-bottom:0;background:#0b1220;z-index:1}
+.z-ad .z-vid{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:10px;border:1px solid var(--line);display:block;margin-bottom:18px;background:#0b1220}
+.z-vl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.z-vc{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.z-vc:hover{transform:translateY(-2px);box-shadow:0 18px 44px #0b122014}
+.z-vm{display:block;aspect-ratio:736/400;background:#030710}.z-vm .z-vid{width:100%;height:100%;object-fit:cover;display:block}
+.z-vc h3{font-size:22px;margin:18px 22px 6px}.z-vc p{margin:0 22px 22px;color:var(--mut);font-size:16px;line-height:1.5}
+@media(max-width:1100px){.z-hero .z-pnl{margin-right:-60px}.z-hero .z-pnl .z-ft{right:60px;width:calc(100% - 60px)}}
+@media(max-width:900px){.z-hero .z-pnl{margin:0 -18px;min-height:0;aspect-ratio:4/3.4}.z-hero .z-pnl .z-ft{right:18px;width:calc(100% - 36px);left:18px;height:calc(100% - 40px)}.z-hero .z-pnl .z-pv{left:18px;width:84%}.z-vl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.z-vid{animation:none}}
