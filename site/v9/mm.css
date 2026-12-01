@@ -77,3 +77,29 @@
 .mm .mm-in{display:flex;align-items:center;justify-content:center;min-height:50px;margin:0;border:1.5px solid #ffffff33;border-radius:14px;color:#fff;font:600 16px var(--fb,system-ui);text-decoration:none;padding:0}
 .mm .mm-l summary{border:0!important}
 .mm .mm-bt{margin:auto -22px 0!important;width:auto;box-sizing:border-box;align-self:stretch}
+
+/* ===== Mobil menü: onaylanan taslak (koyu, ikonlu çözüm ızgarası, ücretsiz kutusu) ===== */
+.mm .mm-sol{padding:6px 0 4px}
+.mm .mm-h{margin:0 0 12px;font:600 14px var(--fb,system-ui);color:#E3CDE2;letter-spacing:0}
+.mm .mm-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mm .mm-g a{display:flex;flex-direction:column;gap:10px;min-height:108px;padding:14px;border-radius:16px;background:#ffffff0a;border:1px solid #ffffff17;color:#fff;text-decoration:none;font:700 16px/1.25 var(--fb,system-ui)}
+.mm .mm-g a i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7D4A78,#8c1f44);color:#fff}
+.mm .mm-g a b{font:700 16px/1.25 var(--fb,system-ui)}
+.mm .mm-g a.mm-all{border-style:dashed;border-color:#7D4A78;background:transparent;justify-content:space-between}
+.mm .mm-g a.mm-all:after{content:none}
+.mm .mm-l{display:block;margin-top:10px;border-top:1px solid #ffffff1f}
+.mm .mm-l>a{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 2px;font:600 22px/1.1 var(--fd,system-ui);color:#fff;text-decoration:none;border-bottom:1px solid #ffffff1f}
+.mm .mm-l>a svg{color:#E3A6D8;flex:none}
+.mm .mm-fr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#7D4A78,#5e2f5a);color:#fff}
+.mm .mm-fr b{display:block;font:700 18px/1.2 var(--fd,system-ui)}
+.mm .mm-fr small{display:block;font:400 14px/1.3 var(--fb,system-ui);color:#f3d9ec;margin-top:2px}
+.mm .mm-fr a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:#fff;color:#7D4A78;font:700 15px var(--fb,system-ui);text-decoration:none}
+.mm .mm-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff17}
+.mm .mm-seg a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:11px;color:#fff;text-decoration:none;font:700 15px var(--fb,system-ui)}
+.mm .mm-seg a:first-child{background:#7D4A78}
+.mm .mm-sa{margin:14px 0 24px;font:400 14px var(--fb,system-ui);color:#b9bdc8}
+/* çözüm kartları: büyük harf ve harf aralığı yok, yazı beyaz */
+.mm .mm-g a,.mm .mm-g a b,.mm .mm-l>a,.mm .mm-fr b,.mm .mm-seg a{text-transform:none!important;letter-spacing:0!important;color:#fff}
+.mm .mm-g a.mm-all{color:#E3A6D8!important}
+.mm .mm-fr a{color:#7D4A78!important}
+.mm .mm-seg a:first-child{color:#fff!important}
