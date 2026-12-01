@@ -197,4 +197,8 @@ html:not([data-kon]) .kst,html:not([data-kon]) .kst2{display:none!important}
 /* mobil alt bar: Dijipak tarzı yüzen hap bar, ana buton vurgulu */
 .mbar{left:12px!important;right:12px!important;bottom:12px!important;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(10,14,30,.94)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.35);padding:6px!important}
 .mbar a{height:48px!important;border:0!important;border-radius:999px!important;background:transparent;color:#fff}
-.mbar a.f{background:var(--filiz)!important;color:var(--sahne)!important;font-weight:700}
+.mbar a.f{background:var(--kz-pink,#7D4A78)!important;color:#fff!important;font-weight:700;box-shadow:0 6px 18px rgba(125,74,120,.45)}
+.mbar a.f:active{transform:scale(.98)}
+.mbar a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* mobil menü alt kutusu: ana düğme mor (alt bar ile aynı dil) */
+.mn-c{background:var(--kz-pink,#7D4A78)!important;color:#fff!important;border-radius:999px}
