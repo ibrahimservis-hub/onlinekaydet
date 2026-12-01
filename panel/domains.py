@@ -186,7 +186,14 @@ def register(api_router, db, deps):
         f = await my_firm()
         if await db.main().firm_domains.find_one({"firm_id": f["id"]}, {"_id": 0, "domain": 1}):
             raise HTTPException(403, "Alan adı bir kez kaydedilir. Değiştirmek için bizimle iletişime geçin, yönetim panelinden düzeltilir.")
-        d = await add_domain(f, norm_domain(body.get("domain")), "firma")
+        dom = norm_domain(body.get("domain"))
+        # Firma kendi alan adını ancak taahhütname ve evrak başvurusu onaylandıysa, başvurduğu alan adı için ekler.
+        bs = await db.main().domain_basvuru.find_one({"firm_id": f["id"]}, {"_id": 0, "durum": 1, "alan_adi": 1})
+        if not bs or bs.get("durum") != "onay":
+            raise HTTPException(403, "Alan adı eklemek için önce taahhütname ve evrak başvurunuzun onaylanması gerekir. Alan adı sayfasındaki adımları tamamlayın.")
+        if bs.get("alan_adi") != dom:
+            raise HTTPException(422, "Başvurunuz %s alan adı için onaylandı; yalnız onu ekleyebilirsiniz." % bs.get("alan_adi"))
+        d = await add_domain(f, dom, "firma")
         return {"domain": pub(d), "help": instructions(d["domain"])}
 
     @api_router.post("/firm/domain/check")

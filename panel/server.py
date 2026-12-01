@@ -3113,6 +3113,7 @@ demo.register(api_router, db, {"hash_password": hash_password})
 import domains
 import kurumsal as _kur
 domains.register(api_router, db, {"require_admin": require_admin, "get_current_user": get_current_user, "themes": _kur.THEMES})
+import alan_basvuru; alan_basvuru.register(api_router, db, {"require_admin": require_admin, "get_current_user": get_current_user, "norm_domain": domains.norm_domain})
 import otomasyon
 otomasyon.register(api_router, db, {"require_admin": require_admin})
 import siteedit

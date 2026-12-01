@@ -86,29 +86,32 @@ def _demo_img(key, i):
     return ["/demo-foto/%s.jpg" % nm] if os.path.isfile(os.path.join(d, nm + ".jpg")) else []
 
 
+HESAP_ALAN = "hesap.onlinekaydet.com"       # yeni hesapların kullanıcı adı alanı ("demo" yazmaz)
+
+
+def kullanici_slug(*adlar):
+    """Firma ya da kişi adından kullanıcı adı: küçük harf, Türkçe karakter düz, yalnız harf-rakam-tire, en çok 24 karakter."""
+    import re as _re
+    tr = str.maketrans("çğıöşüÇĞİÖŞÜâîû", "cgiosucgiosuaiu")
+    for a in adlar:
+        t = str(a or "").translate(tr).lower()
+        t = _re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:24].strip("-")
+        if len(t) >= 2:
+            return t
+    return "hesap"
+
+
 async def rename_old_demos(db):
-    """Demo firmaları 'Demo 1', 'Demo 2'... adlarında tutar: biçimi bozuk veya tekrar eden adları düzeltir, firma ayarındaki adı eşitler."""
+    """Eski hesaplarda otomatik verilen 'Demo 12' firma adını, kullanıcının yazdığı firma adına (yoksa kendi adına) çevirir.
+    Giriş e-postası değişmez (kullanıcılar şifreyle girmeye devam eder); yalnız görünen ad düzelir, firma ayarındaki ad eşitlenir."""
     import re as _re
     try:
-        fl = await db.main().firms.find({"demo": True}, {"_id": 0}).sort("created_at", 1).to_list(5000)
-        seen, todo = set(), []
+        fl = await db.main().firms.find({"demo": True, "name": {"$regex": r"^Demo \d+$"}}, {"_id": 0}).to_list(5000)
         for f in fl:
-            m = _re.fullmatch(r"Demo (\d+)", f.get("name") or "")
-            if m and int(m.group(1)) not in seen:
-                seen.add(int(m.group(1)))
-            else:
-                todo.append(f)
-        names = {f["id"]: f.get("name") for f in fl}
-        n = 0
-        for f in todo:
-            n += 1
-            while n in seen:
-                n += 1
-            seen.add(n)
-            names[f["id"]] = f"Demo {n}"
-            await db.main().firms.update_one({"id": f["id"]}, {"$set": {"name": f"Demo {n}"}})
-        for f in fl:
-            nm = names[f["id"]]
+            nm = " ".join(str(f.get("demo_firma") or f.get("contact_name") or "").split())[:80]
+            if not nm or _re.fullmatch(r"Demo \d+", nm):
+                continue
+            await db.main().firms.update_one({"id": f["id"]}, {"$set": {"name": nm}})
             fdb = db.firm(f["db"])
             await fdb.app_settings.update_one({"_id": "global"}, {"$set": {"company_name": nm}}, upsert=True)
             await fdb.app_settings.update_one({"_id": "firm"}, {"$set": {"name": nm}}, upsert=True)
@@ -231,15 +234,14 @@ def register(api_router, db, deps):
         sec = sektor.SECTORS[key]
         fid = uuid.uuid4().hex[:12]
         tag = secrets.token_hex(3)
-        import re as _re2
-        _used = [int(m.group(1)) for x in await db.main().firms.find({"demo": True}, {"_id": 0, "name": 1}).to_list(5000) for m in [_re2.fullmatch(r"Demo (\d+)", x.get("name") or "")] if m]
-        n = (max(_used) if _used else 0) + 1
-        while await db.main().firms.find_one({"login_email": f"demo{n}@demo.onlinekaydet.com"}):
+        slug = kullanici_slug(payload.get("firm"), name)
+        email, n = f"{slug}@{HESAP_ALAN}", 1
+        while await db.main().firms.find_one({"login_email": email}) or await db.main().firm_logins.find_one({"email": email}):
             n += 1
-        email = f"demo{n}@demo.onlinekaydet.com"
+            email = f"{slug}-{n}@{HESAP_ALAN}"
         pw = "".join(random.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(8))
-        company = f"Demo {n}"
-        gorunen = " ".join(str(payload.get("firm") or "").split())[:80] or company      # panelde görünen ad: kullanıcının yazdığı firma
+        gorunen = " ".join(str(payload.get("firm") or "").split())[:80] or name      # panelde görünen ad: kullanıcının yazdığı firma, yoksa kendi adı
+        company = gorunen
         import sektor_dil as _sdm
         mods = list(firms.ALL_MODS)
         import site_kampanya
@@ -258,7 +260,7 @@ def register(api_router, db, deps):
         if brands:
             await fdb.brands.insert_many([dict(b) for b in brands])
         await fdb.app_settings.update_one({"_id": "global"}, {"$set": {
-            "company_name": gorunen, "company_phone": phone, "company_address": "Demo adres", "is_firm": True, "has_logo": False,
+            "company_name": gorunen, "company_phone": phone, "company_address": "", "is_firm": True, "has_logo": False,
             "tech_visibility": {"enabled": False, "hide_from": "22:00", "show_from": "07:00", "done_days": 36500}}}, upsert=True)
         try:
             _th = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "themes.json"), encoding="utf-8"))
@@ -278,7 +280,7 @@ def register(api_router, db, deps):
         # --- örnek veri: 2 usta, 5 müşteri, cihaz, 7 servis kaydı
         techs = []
         for i, (tn, tp) in enumerate((("Hasan Demir", "05320000001"), ("Murat Kaya", "05320000002"))):
-            te = f"usta{i + 1}.{tag}@demo.onlinekaydet.com"
+            te = f"usta{i + 1}.{slug}-{tag}@{HESAP_ALAN}"
             u = {"id": str(uuid.uuid4()), "email": te, "password_hash": hash_password(pw), "name": tn, "phone": tp, "role": "technician",
                  "commission_percent": 30.0, "is_active": True, "created_at": _now()}
             await fdb.users.insert_one(u)

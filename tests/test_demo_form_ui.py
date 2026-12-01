@@ -15,7 +15,7 @@ try:
         pg.route("**/api/public/demo/kod", lambda r: (calls.append(("kod", r.request.post_data_json)), js(r, {"ok": True, "kod": True})))
         def demo(r):
             b = r.request.post_data_json; calls.append(("demo", b))
-            js(r, {"ok": True, "email": "demo9@demo.onlinekaydet.com", "password": "abc12345", "tech_email": "usta1.x@demo.onlinekaydet.com", "days": 7, "panel": "/salon"}) if b.get("code") == "123456" else js(r, {"detail": "Doğrulama kodu hatalı"}, 422)
+            js(r, {"ok": True, "email": "ornek-firma@hesap.onlinekaydet.com", "password": "abc12345", "tech_email": "usta1.ornek-firma-x@hesap.onlinekaydet.com", "days": 7, "panel": "/salon"}) if b.get("code") == "123456" else js(r, {"detail": "Doğrulama kodu hatalı"}, 422)
         pg.route("**/api/public/demo", demo)
         pg.route("**/api/auth/login", lambda r: js(r, {"token": "tok123"}))
         pg.goto("http://127.0.0.1:8793/demo.html"); pg.wait_for_timeout(1200)
@@ -28,7 +28,7 @@ try:
         if "hatalı" not in pg.inner_text(".dform"): bad.append("yanlış kod mesajı yok")
         pg.fill("#d5", "123456"); pg.click(".dform a.bt"); pg.wait_for_timeout(1200)
         t = pg.inner_text(".dform")
-        if "demo9@demo.onlinekaydet.com" not in t or "abc12345" not in t: bad.append("hesap bilgisi görünmüyor: " + t[:120])
+        if "ornek-firma@hesap.onlinekaydet.com" not in t or "abc12345" not in t: bad.append("hesap bilgisi görünmüyor: " + t[:120])
         pg.click("#dgopanel"); pg.wait_for_timeout(800)
         if "/salon" not in pg.url: bad.append("panele gitmedi: " + pg.url)
         if errs: bad.append(errs[:2])

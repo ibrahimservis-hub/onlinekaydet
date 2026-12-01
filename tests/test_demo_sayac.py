@@ -44,7 +44,7 @@ with TestClient(s.app) as c:
         lg = c.post("/api/auth/login", json={"email": r.json()["email"], "password": r.json()["password"]}).json()
         import re
         b = c.get("/api/yp/boot", headers={"Authorization": "Bearer " + lg["token"]}).json()
-        assert re.fullmatch(r"Demo \d+", b["firm"]), b["firm"]
-    t("firma adı yazılmadıysa Demo N kalır", adsiz)
+        assert b["firm"] == "Veli" and "demo" not in r.json()["email"], (b["firm"], r.json()["email"])
+    t("firma adı yazılmadıysa kişinin adı görünür", adsiz)
 print("OK", len(ok), ok); print("FAIL", len(bad))
 for n, e in bad: print("--", n, e)

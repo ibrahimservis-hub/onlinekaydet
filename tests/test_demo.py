@@ -12,7 +12,7 @@ def t(n, f):
 with TestClient(s.app) as c:
     def a():
         r = c.post("/api/public/demo", json={"name": "Ibrahim Kargi", "phone": "05524165710", "sector": "Kombi"}); assert r.status_code == 200, r.text
-        S.update(r.json()); assert S["email"].endswith("@demo.onlinekaydet.com") and len(S["password"]) == 8
+        S.update(r.json()); assert S["email"].endswith("@hesap.onlinekaydet.com") and "demo" not in S["email"] and S["email"].startswith("ibrahim-kargi") and len(S["password"]) == 8
     t("demo açılır, giriş bilgisi döner", a)
     def b():
         r = c.post("/api/auth/login", json={"email": S["email"], "password": S["password"]}); assert r.status_code == 200, r.text
@@ -61,10 +61,10 @@ with TestClient(s.app) as c:
     def r():
         c.post("/api/public/demo", json={"name": "Zeynep Kaya", "phone": "05524165720", "sector": "Kombi"})
         async def go():
-            await s.db.main().firms.update_many({"demo": True}, {"$set": {"name": "Eski Ad Servis (Demo)"}})
+            await s.db.main().firms.update_many({"demo": True}, {"$set": {"name": "Demo 7"}})
             await s.demo.rename_old_demos(s.db)
             return sorted([f["name"] async for f in s.db.main().firms.find({"demo": True})])
-        names = c.portal.call(go); assert names and all(n.startswith("Demo ") for n in names) and len(set(names)) == len(names), names
-    t("eski demo adları 'Demo N'e çevrilir", r)
+        names = c.portal.call(go); assert names and not any(n.startswith("Demo ") for n in names), names
+    t("eski 'Demo N' adları gerçek ada çevrilir", r)
 print(f"GEÇTİ {len(ok)}/{len(ok)+len(bad)}")
 for x in bad: print("BAŞARISIZ", x)
