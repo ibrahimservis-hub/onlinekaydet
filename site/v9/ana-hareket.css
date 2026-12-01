@@ -32,3 +32,25 @@ a.z-sq:hover, .z-gc:hover, .z-vid:hover { transform: translateY(-2px); }
   .z-btn, .z-pnl img, a.z-sq, .z-gc, .z-vid { transition: none; }
   .z-btn:hover, .z-gc:hover, a.z-sq:hover, .z-vid:hover, .z-pnl:hover img { transform: none; }
 }
+
+/* Sürekli hareket: kayan pazaryeri şeridi, sırayla vurgulanan adımlar, süzülen rozet.
+   Azaltılmış hareket tercihinde hepsi durur. */
+.ek-kayan { overflow: hidden; border-block: 1px solid var(--line, #e5e0ea); padding: 14px 0; }
+.ek-kayan-iz { display: flex; gap: 14px; width: max-content; animation: ek-kay 38s linear infinite; }
+.ek-kayan:hover .ek-kayan-iz { animation-play-state: paused; }
+.ek-kayan-iz b { flex: none; font-weight: 600; padding: 8px 16px; border: 1px solid var(--line, #e5e0ea); border-radius: 999px; font-size: 15px; white-space: nowrap; background: #fff; }
+@keyframes ek-kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.z-ad > div { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease, opacity .45s ease; }
+.z-ad > div.ek-aktif { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(42,31,51,.14); }
+.z-ad:hover > div:not(.ek-aktif) { opacity: .72; }
+
+.z-pnl .km-rz { animation: ek-suzul 4.5s ease-in-out infinite; }
+@keyframes ek-suzul { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(-2deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ek-kayan-iz { animation: none; }
+  .z-ad > div, .z-ad > div.ek-aktif { transform: none; box-shadow: none; transition: none; }
+  .z-ad:hover > div:not(.ek-aktif) { opacity: 1; }
+  .z-pnl .km-rz { animation: none; }
+}
