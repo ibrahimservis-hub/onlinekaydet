@@ -36,6 +36,8 @@ with sync_playwright() as pw:
     pg.goto("http://127.0.0.1:%d/salon" % PORT); pg.wait_for_selector("#lf", timeout=15000)
     pg.fill("#lf input[name=email]", EMAIL); pg.fill("#lf input[name=password]", PW)
     pg.click("#lb"); pg.wait_for_selector("#app:not([hidden])", timeout=15000); pg.wait_for_timeout(400)
+    # ilk girişte "Hoş geldiniz: şifrenizi belirleyin" penceresi çıkar; test için "Sonra" ile kapatılır
+    pg.wait_for_timeout(300); pg.evaluate("(function(){var o=document.getElementById('ov');if(o&&!o.hidden){var b=o.querySelector('[data-a=close]');if(b)b.click()}})()"); pg.wait_for_timeout(200)
     def prod():
         H2 = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": EMAIL, "password": PW}).json()["token"]}
         return c.post("/api/yp/products", headers=H2, json={"name": "Deneme Lamba", "price": 500, "cost": 200, "stock": 7, "cat": "Ev"}).json()["id"]

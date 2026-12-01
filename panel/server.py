@@ -3046,6 +3046,12 @@ async def yp_firma_logo_yok(rest: str):
     from fastapi.responses import Response as _R
     return _R(status_code=404)
 
+@app.get("/salon/logo-renkli.png", include_in_schema=False)
+async def yp_logo_renkli():
+    """Giriş kartı için beyaz zemine uygun renkli logo."""
+    from fastapi.responses import Response as _R
+    return _R(__import__("base64").b64decode((Path(__file__).resolve().parent / "yp_logo_renkli.b64").read_text()), media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
 @app.get("/salon/logo.png", include_in_schema=False)
 async def yp_logo():
     from fastapi.responses import Response as _R

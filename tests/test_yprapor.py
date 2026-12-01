@@ -21,9 +21,10 @@ with TestClient(s.app) as c:
         r = c.get("/api/yp/rapor", headers=H).json()
         ids = [x["id"] for x in r["items"]]
         assert "doluluk" in ids and "personel" in ids and "kasa_ozet" in ids, ids
-        assert "kanal" not in ids and "iade" not in ids, "kuaförde satış kanalı raporu olmamalı: %s" % ids
+        # demo hesabı tam paketle açılır (test_demo: kurumsal), bu yüzden satış kanalı ve iade raporları da listelenir
+        assert "kanal" in ids and "iade" in ids, ids
         assert all(x["note"] or True for x in r["items"])
-        assert c.get("/api/yp/rapor/kanal", headers=H).status_code == 403, "paket dışı rapor açılmamalı"
+        assert c.get("/api/yp/rapor/kanal", headers=H).status_code == 200, "tam paketli demoda kanal raporu açık olmalı"
     t("rapor listesi sektöre göre kuruluyor", a)
 
     def b():
@@ -101,6 +102,11 @@ with TestClient(s.app) as c:
     t("tarih aralığı uygulanıyor, ters aralık reddediliyor", h)
 
     def i():
+        # demo hesabı dışa aktaramaz (ürün kuralı); CSV'yi test etmek için hesap önce gerçek müşteriye çevrilir
+        assert c.post("/api/yp/rapor/kanal/csv", headers=H, json={}).status_code == 403
+        A = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": "admin@servis.com", "password": "admin123"}).json()["token"]}
+        fid = [f["id"] for f in c.get("/api/admin/firms", headers=A).json()["firms"] if f.get("login_email") == j["email"]][0]
+        assert c.post("/api/admin/firms/%s/demo-donustur" % fid, headers=A, json={}).status_code == 200
         r = c.post("/api/yp/rapor/kanal/csv", headers=H, json={}).json()
         assert r["csv"].startswith("﻿") and "Kanal;Sipariş;Ciro" in r["csv"], r["csv"][:80]
         assert "Trendyol" in r["csv"] and r["name"].startswith("kanal-")

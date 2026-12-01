@@ -192,6 +192,8 @@ def register(api_router, db, deps):
             r = await fdb.users.delete_many({"role": "technician", "email": {"$regex": r"@(demo|hesap)\.onlinekaydet\.com$"}})
             silinen["users"] = getattr(r, "deleted_count", 0)
         await M().firms.update_one({"id": fid}, {"$set": {"demo": False, "converted_at": _now(), "converted_from_demo": True}})
+        import firms as _firms
+        _firms.mod_onbellek_temizle()   # demo kilidi hemen kalksın (önbellek 30 sn)
         return {"ok": True, "silinen": silinen}
 
     @api_router.delete("/admin/talepler/{lid}")

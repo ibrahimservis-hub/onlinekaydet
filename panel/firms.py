@@ -11,6 +11,12 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
+# Firma paketi/modül önbelleği (30 sn). Demo dönüşümü gibi değişikliklerden sonra mod_onbellek_temizle() çağrılır.
+_MOD = {}
+
+def mod_onbellek_temizle():
+    _MOD.clear()
+
 import base64
 
 from fastapi import Depends, HTTPException, Request, Response
@@ -236,7 +242,6 @@ def register(api_router, db, deps):
                         "modules": len(v.get("modules") or [])})
         return {"packages": out}
 
-    _MOD = {}
     import re as _re_d
     _DEMO_DISA = _re_d.compile(r"^/api/(export-xlsx/|export/|analytics/export|yp/(invoices|orders|products)/export|yp/uyelik/export|yp/rapor/[^/]+/csv|governance/backups|security/kvkk/export|shop/channels/[^/]+/export\.csv)")
 
