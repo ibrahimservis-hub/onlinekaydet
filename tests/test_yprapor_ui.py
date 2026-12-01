@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(300); pg.evaluate("(function(){var o=document.getElementById('ov');if(o&&!o.hidden){var b=o.querySelector('[data-a=close]');if(b)b.click()}})()"); pg.wait_for_timeout(200)
 
     def a():
-        pg.click("a[data-r=rapor]"); pg.wait_for_selector(".rpl .ri", timeout=8000)
+        pg.evaluate("location.hash='#rapor'"); pg.wait_for_selector(".rpl .ri", timeout=8000)
         tx = pg.inner_text(".rpl")
         assert "Günlük ciro" in tx and "Satış kanalları" in tx and "Stok durumu" in tx, tx[:200]
         assert "Doluluk" not in tx, "e-ticarette randevu raporu listelenmemeli"

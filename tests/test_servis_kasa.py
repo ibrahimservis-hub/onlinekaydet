@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     br = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"]); ctx = br.new_context(viewport={"width": 1440, "height": 900}); pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     pg.goto(U + "/salon"); pg.wait_for_selector("#lf", timeout=15000)
-    pg.fill("#lf input[name=email]", d["email"]); pg.fill("#lf input[name=password]", d["password"]); pg.click("#lb"); pg.wait_for_selector("#app:not([hidden])", timeout=15000)
+    pg.fill("#lf input[name=email]", d["email"]); pg.fill("#lf input[name=password]", d["password"]); pg.click("#lb"); pg.wait_for_selector("#app:not([hidden])", timeout=15000); pg.wait_for_timeout(600); pg.evaluate("(function(){var o=document.getElementById('ov');if(o&&!o.hidden){var b=o.querySelector('[data-a=close]');if(b)b.click()}})()"); pg.wait_for_timeout(300)
     for h_, k in (("skasa", "Kasa"), ("smusteri", "Müşteriler"), ("sekip", "Ekip"), ("stakvim", "Takvim"), ("srapor", "Raporlar")):
         t("menüde %s" % h_, pg.locator('#nav a[href="#%s"], #nav a[data-g]' % h_).count() >= 1)
     pg.goto(U + "/salon#skasa"); pg.wait_for_selector(".figs", timeout=8000); pg.wait_for_timeout(500)

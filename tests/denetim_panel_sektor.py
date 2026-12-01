@@ -25,7 +25,7 @@ users = {}
 with TestClient(boot.server.app) as c:
     for i, k in enumerate(KEYS):
         demo._RATE.clear()
-        r = c.post("/api/public/demo", json={"name": "Deneme Kisi", "phone": "0553%07d" % (5000 + i), "sector": k})
+        r = c.post("/api/public/demo", json={"name": "Deneme Kisi", "phone": "0553%07d" % (5000 + i), "sector": k}, headers={"X-Forwarded-For": "10.77.%d.%d" % (i // 250, i % 250 + 1)})
         if r.status_code != 200: note(k, "demo açılmadı %s" % r.text[:80]); continue
         users[k] = r.json()
 port = socket.socket(); port.bind(("127.0.0.1", 0)); PORT = port.getsockname()[1]; port.close()

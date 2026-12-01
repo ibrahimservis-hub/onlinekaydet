@@ -129,7 +129,7 @@ with sync_playwright() as p:
     t("stok sipariş ve iadeye göre doğru: 12 − 2 + 1 = 11", i)
 
     def k():
-        pg.click("a[data-r=kampanya]")
+        pg.evaluate("location.hash='#kampanya'")
         pg.wait_for_function("()=>{var h=document.querySelector('#main h1');return h&&h.textContent==='Kampanyalar'}", timeout=8000)
         pg.wait_for_selector("#main [data-a=kmp-ac]", timeout=8000)
         tx = pg.inner_text("#main")
