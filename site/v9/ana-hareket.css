@@ -1,0 +1,34 @@
+/* Ana sayfa hareketi: bir kez giriş, kaydırmada belirme, buton ve kart hover'ları.
+   JS yoksa ya da azaltılmış hareket istenmişse her şey doğrudan görünür. */
+@keyframes hz-yukari { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.hz-js .z-hero h1,
+.hz-js .z-hero .z-l,
+.hz-js .z-hero .z-row,
+.hz-js .z-hero .z-chips,
+.hz-js .z-hero .z-pnl { animation: hz-yukari .7s cubic-bezier(.2,.7,.2,1) both; }
+.hz-js .z-hero .z-l { animation-delay: .08s; }
+.hz-js .z-hero .z-row { animation-delay: .16s; }
+.hz-js .z-hero .z-chips { animation-delay: .22s; }
+.hz-js .z-hero .z-pnl { animation-delay: .12s; }
+
+.hz-js .hz-bekle { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.hz-js .hz-bekle.hz-gel { opacity: 1; transform: none; }
+
+.z-btn { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+.z-btn:hover { transform: translateY(-1px); }
+.z-btn:active { transform: translateY(0) scale(.98); }
+.z-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.z-pnl img { transition: transform .5s ease; border-radius: inherit; }
+.z-pnl:hover img { transform: scale(1.02); }
+
+a.z-sq, .z-sq details, .z-etf, .z-gc, .z-vid { transition: transform .2s ease, box-shadow .2s ease; }
+a.z-sq:hover, .z-gc:hover, .z-vid:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-js .z-hero h1, .hz-js .z-hero .z-l, .hz-js .z-hero .z-row, .hz-js .z-hero .z-chips, .hz-js .z-hero .z-pnl { animation: none; }
+  .hz-js .hz-bekle { opacity: 1; transform: none; transition: none; }
+  .z-btn, .z-pnl img, a.z-sq, .z-gc, .z-vid { transition: none; }
+  .z-btn:hover, .z-gc:hover, a.z-sq:hover, .z-vid:hover, .z-pnl:hover img { transform: none; }
+}
