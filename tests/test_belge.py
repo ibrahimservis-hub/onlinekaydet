@@ -15,7 +15,8 @@ with TestClient(s.app) as c:
     n = [0]
     def login(k):
         demo._RATE.clear(); n[0] += 1
-        r = c.post("/api/public/demo", json={"name": "Deneme Kisi", "phone": "0552418%04d" % (7000 + n[0]), "sector": k}); assert r.status_code == 200, r.text
+        # IP_TEK: her demo ayrı bağlantıdan açılır
+        r = c.post("/api/public/demo", json={"name": "Deneme Kisi", "phone": "0552418%04d" % (7000 + n[0]), "sector": k}, headers={"X-Forwarded-For": "10.7.7.%d" % n[0]}); assert r.status_code == 200, r.text
         d = r.json(); return {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": d["email"], "password": d["password"]}).json()["token"]}
     def akis(k, baslik):
         H = login(k); sc = c.get("/api/admin/kayit/schema", headers=H).json()

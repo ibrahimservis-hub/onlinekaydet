@@ -30,15 +30,20 @@ with TestClient(s.app) as c:
         assert c.put("/api/jobs/" + j["id"], headers=U, json={"status": "yolda"}).status_code == 200
     t("usta girişi: kendi işlerini görür ve ilerletir", d)
     def e():
-        assert c.post("/api/public/demo", json={"name": "A", "phone": "05524165710", "sector": "Kombi"}).status_code == 422
-        assert c.post("/api/public/demo", json={"name": "Ali Veli", "phone": "123", "sector": "Kombi"}).status_code == 422
-        assert c.post("/api/public/demo", json={"name": "Ali Veli", "phone": "05524165711", "sector": "uzay"}).status_code == 422
-        assert c.post("/api/public/demo", json={"name": "Bot", "phone": "05524165712", "sector": "Kombi", "website": "x"}).json() == {"ok": True}
+        # IP_TEK: aynı IP'den tek demo; negatif testler her biri ayrı IP ile gider
+        ip = iter("10.9.9.%d" % n for n in range(1, 50))
+        H = lambda: {"X-Forwarded-For": next(ip)}
+        assert c.post("/api/public/demo", json={"name": "A", "phone": "05524165710", "sector": "Kombi"}, headers=H()).status_code == 422
+        assert c.post("/api/public/demo", json={"name": "Ali Veli", "phone": "123", "sector": "Kombi"}, headers=H()).status_code == 422
+        assert c.post("/api/public/demo", json={"name": "Ali Veli", "phone": "05524165711", "sector": "uzay"}, headers=H()).status_code == 422
+        assert c.post("/api/public/demo", json={"name": "Bot", "phone": "05524165712", "sector": "Kombi", "website": "x"}, headers=H()).json() == {"ok": True}
     t("geçersiz ad/telefon/sektör 422, bot tuzağı sessiz", e)
     def f():
-        r = c.post("/api/public/demo", json={"name": "Ibrahim Kargi", "phone": "05524165710", "sector": "Klima"}); assert r.status_code == 200
-        r = c.post("/api/public/demo", json={"name": "Ibrahim Kargi", "phone": "05524165710", "sector": "Klima"}); assert r.status_code == 429, r.status_code
-    t("aynı telefonla günde en fazla 2 demo", f)
+        h = {"X-Forwarded-For": "10.8.8.8"}
+        r = c.post("/api/public/demo", json={"name": "Ibrahim Kargi", "phone": "05524165710", "sector": "Klima"}, headers=h); assert r.status_code == 200, r.text
+        # aynı bağlantıdan ikinci demo: IP_TEK ile 409 (giriş bilgisi hatırlatma adımı)
+        r = c.post("/api/public/demo", json={"name": "Ibrahim Kargi", "phone": "05524165710", "sector": "Klima"}, headers=h); assert r.status_code == 409, r.status_code
+    t("aynı bağlantıdan ikinci demo 409 (IP_TEK)", f)
     def g():
         A = c.post("/api/auth/login", json={"email": "admin@servis.com", "password": "admin123"}).json()["token"]
         L = c.get("/api/admin/leads", headers={"Authorization": "Bearer " + A}).json()

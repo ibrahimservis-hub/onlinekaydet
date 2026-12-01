@@ -185,10 +185,11 @@ def register(api_router, db, deps):
             for col in DEMO_ORNEK:
                 r = await getattr(fdb, col).delete_many({})
                 silinen[col] = getattr(r, "deleted_count", 0)
-            demo_ustalar = await fdb.users.find({"role": "technician", "email": {"$regex": r"@demo\.onlinekaydet\.com$"}}, {"_id": 0, "email": 1}).to_list(50)
+            # demo ustaları: eski (demo.) ve yeni (hesap.) hesap alanlarında oluşturulanların hepsi
+            demo_ustalar = await fdb.users.find({"role": "technician", "email": {"$regex": r"@(demo|hesap)\.onlinekaydet\.com$"}}, {"_id": 0, "email": 1}).to_list(50)
             for u in demo_ustalar:
                 await M().firm_logins.delete_many({"email": u["email"]})
-            r = await fdb.users.delete_many({"role": "technician", "email": {"$regex": r"@demo\.onlinekaydet\.com$"}})
+            r = await fdb.users.delete_many({"role": "technician", "email": {"$regex": r"@(demo|hesap)\.onlinekaydet\.com$"}})
             silinen["users"] = getattr(r, "deleted_count", 0)
         await M().firms.update_one({"id": fid}, {"$set": {"demo": False, "converted_at": _now(), "converted_from_demo": True}})
         return {"ok": True, "silinen": silinen}
