@@ -1027,7 +1027,7 @@ function fdOzet(bar){
  var on=[];
  box.querySelectorAll('select').forEach(function(s){if(s.options.length&&s.value!==s.options[0].value)on.push(s.options[s.selectedIndex].text.trim())});
  box.querySelectorAll('input[type=date]').forEach(function(d){if(d.value)on.push(d.value)});
- Array.prototype.forEach.call(box.querySelectorAll('.chip'),function(c,i){if(c.classList.contains('on')&&i>0)on.push(c.textContent.trim())});
+ box.querySelectorAll('.chip').forEach(function(c){var t=c.textContent.trim();if(c.classList.contains('on')&&!/^Hepsi/.test(t))on.push(t)});
  btn.querySelector('.fd-n').textContent=on.length?on.length:'';
  btn.querySelector('.fd-o').textContent=on.length?on.slice(0,3).join(', '):'';
 }
@@ -1035,11 +1035,18 @@ function fdKur(){
  var bars=document.querySelectorAll('.fbar');
  Array.prototype.forEach.call(bars,function(bar,idx){
   if(bar.querySelector(':scope > .fd-btn')||bar.closest('.fd-box')) return;
-  var s=bar.querySelector(':scope > input[type=search]');
-  if(!s){var prev=bar.previousElementSibling,pb=prev&&prev.classList.contains('fbar')&&prev.querySelector(':scope > .fd-box');
-   if(pb){pb.appendChild(bar);fdOzet(prev);return}}
-  var kids=Array.prototype.filter.call(bar.children,function(k){return k!==s});
-  if(!kids.length) return;
+  var s=bar.querySelector(':scope > input[type=search]'),host=bar,kids;
+  if(!s){
+   var prev=bar.previousElementSibling,pb=prev&&prev.classList.contains('fbar')&&prev.querySelector(':scope > .fd-box');
+   if(!bar.querySelector('.chip, select, input[type=date]')) return;
+   if(pb){pb.appendChild(bar);fdOzet(prev);return}
+   /* chips-only bar: wrap it so a re-render of the bar keeps the button and box */
+   host=document.createElement('div');host.className='fbar fd-wrap';
+   bar.parentNode.insertBefore(host,bar);kids=[bar];
+  } else {
+   kids=Array.prototype.filter.call(bar.children,function(k){return k!==s});
+   if(!kids.length||!bar.querySelector('.chip, select, input[type=date]')) return;
+  }
   var key=location.hash+'#'+idx;
   var box=document.createElement('div');box.className='fd-box';box.hidden=!FD_ACIK[key];
   kids.forEach(function(k){box.appendChild(k)});
@@ -1047,11 +1054,11 @@ function fdKur(){
   btn.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden)btn.classList.add('open');
   btn.innerHTML='Filtreler <span class="fd-n"></span><span class="fd-o"></span><span class="fd-ch" aria-hidden="true">&#9662;</span>';
   btn.onclick=function(){box.hidden=!box.hidden;FD_ACIK[key]=!box.hidden;btn.classList.toggle('open',!box.hidden);btn.setAttribute('aria-expanded',String(!box.hidden))};
-  bar.appendChild(btn);bar.appendChild(box);
-  bar.addEventListener('change',function(){fdOzet(bar)});
-  bar.addEventListener('input',function(){fdOzet(bar)});
-  bar.addEventListener('click',function(){setTimeout(function(){fdOzet(bar)},0)});
-  fdOzet(bar);
+  host.appendChild(btn);host.appendChild(box);
+  host.addEventListener('change',function(){fdOzet(host)});
+  host.addEventListener('input',function(){fdOzet(host)});
+  host.addEventListener('click',function(){setTimeout(function(){fdOzet(host)},0)});
+  fdOzet(host);
  });
 }
 var fdRaf=0;
