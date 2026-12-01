@@ -34,6 +34,8 @@ STATES = {"yeni": "Yeni sipariş", "onaylandi": "Onaylandı", "hazirlaniyor": "H
 FLOW = {"yeni": ("onaylandi", "iptal"), "onaylandi": ("hazirlaniyor", "kargoda", "iptal"),
         "hazirlaniyor": ("kargoda", "iptal"), "kargoda": ("teslim", "iptal"), "teslim": (), "iptal": ()}
 OPEN = ("yeni", "onaylandi", "hazirlaniyor", "kargoda")
+from logo_adres import logo_url
+
 CARGOS = {"aras": "Aras Kargo", "yurtici": "Yurtiçi Kargo", "mng": "MNG Kargo", "ptt": "PTT Kargo",
           "surat": "Sürat Kargo", "ups": "UPS", "sendeo": "Sendeo", "hepsijet": "HepsiJET",
           "trendyol_express": "Trendyol Express", "kolaygelsin": "Kolay Gelsin", "elden": "Elden teslim"}
@@ -106,6 +108,7 @@ def view(o):
     o["state_name"] = STATES.get(o.get("status"), o.get("status", ""))
     o["channel_name"] = dict(CHANNELS).get(o.get("channel"), (o.get("channel", ""), 0))[0]
     o["cargo_name"] = CARGOS.get((o.get("cargo") or {}).get("firm", ""), "")
+    o["cargo_logo"] = logo_url((o.get("cargo") or {}).get("firm", ""))
     o["next"] = [{"id": s, "name": STATES[s]} for s in FLOW.get(o.get("status"), ())]
     o["qty"] = sum(_int(i.get("qty"), 1) for i in o.get("items") or [])
     o["profit"] = order_profit(o)

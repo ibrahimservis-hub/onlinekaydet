@@ -2350,7 +2350,7 @@ V.siparis.load=async function(){var F=CUR.sf;
     +'<td>'+esc(o.channel_name||o.channel)+'</td><td class="r num">'+(o.qty||0)+'</td>'
     +'<td class="r"><b class="num">'+tl(o.total)+'</b></td>'
     +'<td><span class="tag '+st[1]+'">'+st[0]+'</span></td>'
-    +'<td>'+(o.cargo_name?esc(o.cargo_name)+'<div class="note">'+esc((o.cargo||{}).code||'')+'</div>':'<span class="note">—</span>')+'</td>'
+    +'<td>'+(o.cargo_name?(o.cargo_logo?'<img src="'+esc(o.cargo_logo)+'" alt="" loading="lazy" style="height:22px;max-width:70px;object-fit:contain;vertical-align:middle;margin-right:6px">':'')+esc(o.cargo_name)+'<div class="note">'+esc((o.cargo||{}).code||'')+'</div>':'<span class="note">—</span>')+'</td>'
     +'<td class="r"><button class="btn s" data-a="sip-ac" data-id="'+esc(o.id)+'">Aç</button></td></tr>'}).join('')
   +'</tbody></table><div class="sumline"><span><b style="color:var(--tx)">'+(r.total||rows.length)+'</b> sipariş</span>'
   +'<span>Toplam <b style="color:var(--tx)">'+tl(r.sum||0)+'</b></span></div>';
@@ -2377,7 +2377,7 @@ async function sipAc(id){var r=await api('/yp/orders/'+id),o=r.item;CUR.sip=o;
   +'<div><div class="card" style="margin:0"><div class="hd"><h2>Müşteri</h2></div><div class="pad">'
   +'<b>'+esc((o.customer||{}).name||'')+'</b><div class="note">'+esc(ftel((o.customer||{}).phone))+(o.customer&&o.customer.email?' · '+esc(o.customer.email):'')+'</div>'
   +'<p style="font-size:13.5px;line-height:1.55;margin:9px 0 0">'+esc((o.customer||{}).address||'—')+'<br>'+esc(((o.customer||{}).district||'')+' '+((o.customer||{}).city||''))+'</p></div></div>'
-  +'<div class="card" style="margin-top:14px"><div class="hd"><h2>Kargo</h2></div><div class="pad">'
+  +'<div class="card" style="margin-top:14px"><div class="hd"><h2>Kargo'+(o.cargo_logo?' <img src="'+esc(o.cargo_logo)+'" alt="" style="height:20px;max-width:64px;object-fit:contain;vertical-align:middle;margin-left:8px">':'')+'</h2></div><div class="pad">'
   +'<form id="cgf"><label>Pazaryeri sipariş no<input name="market_no" value="'+esc(o.market_no||'')+'" placeholder="Trendyol / Hepsiburada sipariş numarası"></label>'
   +'<label class="f">Firma<select name="firm"><option value="">Seçin</option>'
   +(CUR.cargos||[]).map(function(c){return '<option value="'+c.id+'"'+((o.cargo||{}).firm===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')
@@ -3310,7 +3310,7 @@ V.entegrasyon=async function(){var F=CUR.ef=CUR.ef||{q:'',group:'',state:''};
  $('#main').innerHTML=h;entCiz()};
 function entKart(i){var st=EST[i.state]||EST.yok,cl=i.state==='bagli'?'on2':(i.state==='hata'?'err':'');
  var bilgi=i.state==='hata'?i.err:(i.state==='bagli'?((i.mode==='canli'?'Canlı':'Test')+(i.last_ok?' · son işlem '+esc(i.last_ok.slice(5,16).replace('T',' ')):'')):'');
- return '<div class="e '+cl+'"><div class="tp3"><span class="lg2">'+entKisa(i.name)+'</span>'
+ return '<div class="e '+cl+'"><div class="tp3"><span class="lg2">'+(i.logo?'<img src="'+esc(i.logo)+'" alt="'+esc(i.name)+'" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:5px;border-radius:6px">':entKisa(i.name))+'</span>'
   +'<div style="flex:1"><b>'+esc(i.name)+'</b><small>'+esc(i.desc||'')+'</small></div></div>'
   +'<div class="ft2"><span class="st2 '+st[1]+'2">'+st[0]+'</span>'
   +'<span class="note" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(bilgi)+'</span>'

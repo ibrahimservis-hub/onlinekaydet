@@ -19,6 +19,8 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, HTTPException, Request
 
+from logo_adres import logo_url
+
 try:
     from zoneinfo import ZoneInfo
     TR = ZoneInfo("Europe/Istanbul")
@@ -296,7 +298,7 @@ def view(p, row, allowed):
     keys = row.get("keys") or {}
     on = bool(row.get("on")) and bool(row.get("ok"))
     return {"id": p["id"], "group": p["group"], "name": p["name"], "desc": p["desc"], "hint": p["hint"],
-            "can_test": p["can_test"], "allowed": allowed,
+            "logo": logo_url(p["id"]), "can_test": p["can_test"], "allowed": allowed,
             "fields": [dict(f, value=(mask(keys.get(f["key"])) if f["secret"] else _t(keys.get(f["key"]), 400)),
                             filled=bool(_t(keys.get(f["key"]), 400))) for f in p["fields"]],
             "on": bool(row.get("on")), "ok": bool(row.get("ok")), "state": "bagli" if on else

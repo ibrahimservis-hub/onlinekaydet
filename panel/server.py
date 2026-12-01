@@ -3029,6 +3029,23 @@ async def yp_sayfa():
     from fastapi.responses import HTMLResponse
     return HTMLResponse((Path(__file__).resolve().parent / "yp_ui.html").read_text(encoding="utf-8"), headers={"Cache-Control": "no-cache", "X-Robots-Tag": "noindex"})
 
+@app.get("/salon/logo/{slug}.png", include_in_schema=False)
+async def yp_firma_logo(slug: str):
+    """Entegrasyon ve kargo firması logoları (panel/logolar). Yalnız küçük harf, rakam ve tire kabul edilir."""
+    from fastapi.responses import FileResponse, Response as _R
+    if not re.fullmatch(r"[a-z0-9-]{1,40}", slug):
+        return _R(status_code=404)
+    f = Path(__file__).resolve().parent / "logolar" / (slug + ".png")
+    if not f.is_file():
+        return _R(status_code=404)
+    return FileResponse(f, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+@app.get("/salon/logo/{rest:path}", include_in_schema=False)
+async def yp_firma_logo_yok(rest: str):
+    """Geçersiz logo adresi (alt klasör, kaçış karakteri vb.): 404; genel yönlendirmeye düşmez."""
+    from fastapi.responses import Response as _R
+    return _R(status_code=404)
+
 @app.get("/salon/logo.png", include_in_schema=False)
 async def yp_logo():
     from fastapi.responses import Response as _R
