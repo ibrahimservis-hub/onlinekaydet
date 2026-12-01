@@ -663,6 +663,7 @@ var BASE_NAV=[['bugun','Bugün','home'],['takvim','Takvim','cal'],['randevu','Ra
 var NAV=BASE_NAV.slice(),EXTRA=['iade','bolum'];
 var ROL_NAV={accounting:['bugun','bildirim','duyuru','kasa','skasa','cek','musavir','rapor','srapor','musteri','smusteri','ekip','sekip','destek','gbildirim'],
  operations:['bugun','bildirim','duyuru','etiket','menusync','servis','stakvim','steklif','srandevu','satolye','takvim','randevu','is','musteri','uyelik','smusteri','ekip','sekip','skonum','sstok','rapor','srapor','destek','gbildirim'],
+ cashier:['bugun','bildirim','duyuru','takvim','randevu','kasa','skasa','hizli','siparis','urun','musteri','smusteri','destek','gbildirim'],
  site_editor:['site','icerik','popvitrin','dil','yonlendir','alanadi','duyuru','destek']};
 function rolNavFilter(){var ok=ROL_NAV[CUR.rol||''];if(!ok)return;var f=NAV.filter(function(x){return ok.indexOf(x[0])>-1});if(f.length)NAV=f}
 function buildNav(){try{buildNav0()}finally{rolNavFilter()}}
@@ -1018,7 +1019,9 @@ async function genelAna(){var r=await Promise.all([api('/yp/lisans').catch(funct
   if(c&&c.rows){var seri=gunSeri(14,function(m){c.rows.forEach(function(x){var d=String(x.at||'').slice(0,10);if(d in m&&x.type==='in')m[d]+=Number(x.amount||0)})}),tot=seri.reduce(function(a,x){return a+x.v},0);
   $('#main').insertAdjacentHTML('beforeend','<div class="card" style="margin-top:14px"><div class="hd"><h2>Son 14 gün ciro</h2><div class="sp"></div><span class="note">Toplam '+tl(tot)+(c.out?' · gider '+tl(c.out):'')+'</span></div><div class="pad">'+(tot?barSvg(seri,'Son 14 günün günlük cirosu'):'<div class="empty">Son 14 günde kasaya giren ödeme yok. Ödeme alındıkça grafik dolar.</div>')+'</div></div>')}}
 async function stokKart(){
- var r=await Promise.all([api('/yp/stok').catch(function(){return null}),api('/yp/talep-anahtar').catch(function(){return null})]),s=r[0],t=r[1];
+ if(CUR.rol==='cashier')return;
+ var r=await Promise.all([api('/yp/stok').catch(function(){return null}),(!CUR.rol||CUR.rol==='manager'?api('/yp/talep-anahtar').catch(function(){return null}):Promise.resolve(null))]),s=r[0],t=r[1];
+ if(!s&&!t)return;
  var low=(s&&s.low)||[],all=(s&&s.items)||[],h='';
  h+='<div class="pad"><div class="hd" style="padding:0 0 8px;border:0"><b>Az stok'+(low.length?' ('+low.length+')':'')+'</b><div class="sp"></div><button class="btn s" data-a="st-form">Parça ekle</button></div>';
  if(low.length){h+='<div class="tw"><table><tr><th>Parça</th><th class="r">Stok</th><th class="r">Min.</th></tr>'+low.slice(0,8).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td class="r">'+esc(x.qty)+'</td><td class="r">'+esc(x.min_qty)+'</td></tr>'}).join('')+'</table></div>'}
@@ -1610,7 +1613,7 @@ function gyCiz(c){var el=$('#gy');if(!el)return;var on=c.yorum_iste!==false;
  $('#gyf').onsubmit=async function(e){e.preventDefault();var u=this.url.value.trim(),er=$('#gye');er.hidden=true;
   if(u&&!/^https:\/\/\S+\.\S+/.test(u)){er.textContent='Bağlantı https:// ile başlamalı';er.hidden=false;return}
   try{var r=await api('/growth/settings',{method:'PUT',body:{google_review_url:u,yorum_iste:$('#gyt').classList.contains('on')}});CUR.gcfg=r;toast('Kaydedildi')}catch(x){er.textContent=x.message;er.hidden=false}}}
-var FU_ROL=[['manager','Müdür','Her bölüm; kullanıcı yönetimi hariç'],['accounting','Muhasebe','Kasa ve muhasebe; diğerlerini salt okur'],['operations','Operasyon','Servis, müşteri, ekip; kasa ve site yok'],['site_editor','Site editörü','Yalnızca web sitesi'],['viewer','Yalnızca görüntüleme','Her şeyi görür, hiçbir şeyi değiştiremez']];
+var FU_ROL=[['manager','Müdür','Her bölüm; kullanıcı yönetimi hariç'],['accounting','Muhasebe','Kasa ve muhasebe; diğerlerini salt okur'],['operations','Operasyon','Servis, müşteri, ekip; kasa ve site yok'],['cashier','Kasiyer','Kasa, hızlı satış, sipariş, randevu ödemesi; rapor ve ayar yok'],['site_editor','Site editörü','Yalnızca web sitesi'],['viewer','Yalnızca görüntüleme','Her şeyi görür, hiçbir şeyi değiştiremez']];
 async function fuLoad(){var el=$('#fusub');if(!el)return;try{var r=await api('/firm/users');CUR.fu=r;var cd=$('#fucard');if(cd)cd.hidden=!r.can_manage;if(!r.can_manage)return;
  el.innerHTML='<div class="note" style="margin-bottom:10px">Ana hesap: <b>'+esc(r.owner)+'</b> · en fazla '+r.max+' ek kullanıcı. Her kullanıcı kendi kullanıcı adı ve şifresiyle aynı panele girer; görebildiği bölümleri rolü belirler.</div>'
   +'<div class="tw"><table><tr><th>Ad</th><th>Kullanıcı adı</th><th>Rol</th><th>Durum</th><th></th></tr>'

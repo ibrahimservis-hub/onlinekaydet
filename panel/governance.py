@@ -40,6 +40,7 @@ ROLES = {
     "operations": "Operasyon",
     "site_editor": "Site editörü",
     "custom": "Özel yetki",
+    "cashier": "Kasiyer",
 }
 # alan -> "rw" | "r"
 ROLE_AREAS = {
@@ -49,6 +50,7 @@ ROLE_AREAS = {
     "operations": {"ops": "rw", "reports": "r", "settings": "r", "common": "rw"},
     "site_editor": {"site": "rw", "settings": "r", "common": "rw"},
     "custom": {},
+    "cashier": {"ops": "r", "settings": "r", "common": "rw"},   # yazma izinleri CASHIER_RW listesinden
 }
 ROLE_DESC = {
     "owner": "Her şey: finans, site, güvenlik, yedek, yönetici hesapları",
@@ -57,6 +59,7 @@ ROLE_DESC = {
     "operations": "İş, müşteri, usta, stok, mesaj; finans ve site yok",
     "site_editor": "Yalnızca Site Stüdyosu ve medya",
     "custom": "Yöneticinin tek tek seçtiği bölümler",
+    "cashier": "Kasa, hızlı satış, sipariş ve randevu ödemesi; rapor, ekip ve ayar yok, silemez",
 }
 
 
@@ -91,7 +94,22 @@ def area_of(path: str, method: str) -> str:
     return "ops"
 
 
+# Kasiyer: günlük tezgâh işleri. Yalnız bu uçlara yazar; raporlar ve kâr/ciro özetleri okunamaz.
+CASHIER_RW = re.compile(r"^/api/yp/(cash(/close)?|walkin|hizli/sat|orders(/[^/]+/status)?|appts(/[^/]+/(pay|stage))?)/?$")
+CASHIER_DENY = ("/api/yp/rapor", "/api/yp/report", "/api/yp/team", "/api/yp/stok", "/api/yp/talep-anahtar")
+
+
 def allowed(admin_role: str, path: str, method: str) -> bool:
+    if admin_role == "cashier":
+        if path.startswith(CASHIER_DENY):
+            return False
+        if method == "POST" and CASHIER_RW.match(path):
+            return True
+        if method == "GET" and path.rstrip("/") == "/api/finance/accounts":      # kasa ekranı hesap listesini okur
+            return True
+        if method in ("GET", "HEAD", "OPTIONS"):
+            return area_of(path, method) in ("ops", "common", "settings", "site") and not path.startswith(("/api/admin", "/api/studio"))
+        return area_of(path, method) == "common"
     perm = ROLE_AREAS.get(admin_role or "owner", ROLE_AREAS["owner"]).get(area_of(path, method))
     if not perm:
         return False
@@ -338,7 +356,7 @@ async def audit(db, user: dict, action: str, detail: str = "", ip: str = "", **e
 SITE_ED_OK = ("/api/brand", "/api/firm/", "/api/yp/content", "/api/yp/dil", "/api/yp/site", "/api/yp/popup", "/api/yp/popvitrin", "/api/yp/redirect",
               "/api/yp/yonlendir", "/api/yp/duyuru", "/api/yp/destek", "/api/yp/logo", "/api/yp/media", "/api/yp/promo", "/api/yp/book")
 FU_ROL = {}   # alt kullanıcı e-postası -> (rol, zaman)
-SUB_ROL_AD = {"manager": "Müdür", "accounting": "Muhasebe", "operations": "Operasyon", "site_editor": "Site editörü", "viewer": "Yalnızca görüntüleme"}
+SUB_ROL_AD = {"manager": "Müdür", "accounting": "Muhasebe", "operations": "Operasyon", "site_editor": "Site editörü", "cashier": "Kasiyer", "viewer": "Yalnızca görüntüleme"}
 
 
 async def fu_rol(db, email):

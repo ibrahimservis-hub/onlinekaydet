@@ -19,7 +19,7 @@ uid=requests.post(U+"/api/firm/users",headers=H,json={"email":"r@deneme.com","pa
 N={}
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
-    for rol in ("manager","accounting","operations","site_editor","viewer"):
+    for rol in ("manager","accounting","operations","cashier","site_editor","viewer"):
         requests.put(U+"/api/firm/users/"+uid,headers=H,json={"rol":rol}); None
         ctx=br.new_context(viewport={"width":1280,"height":900}); pg=ctx.new_page(); bad=[]; errs=[]
         pg.on("pageerror",lambda e:errs.append(str(e)))
@@ -35,5 +35,5 @@ with sync_playwright() as pw:
         N[rol]=len(rs)
         ctx.close()
 
-assert N["manager"]>N["accounting"]>0 and N["site_editor"]<N["operations"]<N["manager"] and N["viewer"]==N["manager"], N
+assert N["cashier"]>0 and N["manager"]>N["accounting"]>0 and N["site_editor"]<N["operations"]<N["manager"] and N["viewer"]==N["manager"], N
 print("OK menüler rol başına daralır, hiçbir ekranda 403 yok", N)

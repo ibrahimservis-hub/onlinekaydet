@@ -19,7 +19,7 @@ kendisi kuruyor; yeni bir sektör geldiğinde tanım yazmak yetiyor.
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 
 try:
     from zoneinfo import ZoneInfo
@@ -375,7 +375,12 @@ def register(api_router, db, deps):
         return {"ok": True, "qty": yeni}
 
     @api_router.get("/yp/talep-anahtar")
-    async def talep_anahtar(_: dict = Depends(adm)):
+    async def talep_anahtar(request: Request, _: dict = Depends(adm)):
+        fu = getattr(request.state, "fu", "")
+        if fu:                                          # gizli adres: alt kullanıcıdan yalnız müdür görür
+            import governance as _g
+            if await _g.fu_rol(db, fu) != "manager":
+                raise HTTPException(403, "Dış talep adresini yalnızca ana hesap ve müdür görür")
         d = await db.app_settings.find_one({"_id": "yp_talep"}, {"_id": 0}) or {}
         if not d.get("key"):
             d = {"key": uuid.uuid4().hex[:24]}

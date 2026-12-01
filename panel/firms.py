@@ -125,7 +125,7 @@ class SubIn(BaseModel):
     rol: Optional[str] = "manager"
 
 
-SUB_ROLES = ("manager", "accounting", "operations", "site_editor", "viewer")
+SUB_ROLES = ("manager", "accounting", "operations", "cashier", "site_editor", "viewer")
 
 
 class FirmSelf(BaseModel):
