@@ -6,6 +6,7 @@ import logging; logging.disable(logging.CRITICAL)
 from starlette.testclient import TestClient
 import demo, shop_sync
 demo.GUNLUK_LIMIT = 10 ** 6
+demo.IP_TEK = False  # bu test aynı IP ile birkaç demo açar
 s = boot.server; ok = bad = 0
 def t(n, c):
     global ok, bad

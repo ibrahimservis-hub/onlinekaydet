@@ -31,7 +31,7 @@ with TestClient(s.app) as c:
         S["sector"] = r["sector"]
         ids = {x["id"] for x in r["rows"]}
         assert "hero" in ids and "mobil_bar" in ids
-        assert "v_indirim" not in ids, "shop modülü kapalıyken ürün vitrini gelmemeli"
+        assert "v_indirim" in ids, "demo hesabı tüm modülleri açık alır, ürün vitrini gelmeli"
         assert "qr_menu" not in ids, "lokanta bölümü kuaförde görünmemeli"
         assert r["cats"] and sum(x["n"] for x in r["cats"]) == r["total"]
         assert c.get("/api/yp/blocks", headers=H, params={"q": "mobil"}).json()["rows"]

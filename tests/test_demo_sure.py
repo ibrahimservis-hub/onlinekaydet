@@ -11,8 +11,8 @@ with TestClient(s.app) as c:
     A = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": "admin@servis.com", "password": "admin123"}).json()["token"]}
     d = c.post("/api/public/demo", json={"name": "Sure Test", "phone": "05327770011", "sector": "kuafor"}).json()
     f = [x for x in c.get("/api/admin/firms", headers=A).json()["firms"] if x.get("demo")][0]
-    assert d["days"] == 7
-    gun = (datetime.fromisoformat(f["expires_at"]) - datetime.now(timezone.utc)).total_seconds() / 86400; assert 6.9 < gun < 7.1, gun
+    assert d["ucretsiz_ay"] == 6 and 178 <= d["days"] <= 186, d       # demo 6 ay (ücretsiz ay=6)
+    gun = (datetime.fromisoformat(f["expires_at"]) - datetime.now(timezone.utc)).total_seconds() / 86400; assert abs(gun - d["days"]) < 0.1, (gun, d["days"])
     lg = lambda: c.post("/api/auth/login", json={"email": d["email"], "password": d["password"]})
     tok = lg().json()["token"]; H = {"Authorization": "Bearer " + tok}
     assert c.get("/api/yp/boot", headers=H).status_code == 200
