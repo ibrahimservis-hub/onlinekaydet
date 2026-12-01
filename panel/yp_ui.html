@@ -865,8 +865,8 @@ var V={};
 var DW=[
  ['kasa','Bugün kasaya giren','Ciro','fig'],['randevu','Bugünkü randevular','Randevu','fig'],['tahsil','Tahsil edilecek','Kasa','fig'],['talep','Onay bekleyen talepler','Randevu','fig'],
  ['hafta','Bu hafta ciro','Ciro','fig'],['ay','Bu ay ciro','Ciro','fig'],['siparis','Mağaza siparişi ve cirosu','Mağaza','fig','urun'],['azstok','Az stoklu ürün','Mağaza','fig','urun'],
- ['sira','Sıradaki randevular','Liste','card'],['talepler','Siteden gelen talepler','Liste','card'],['doluluk','Ekip doluluğu','Liste','card']];
-var DWDEF=['kasa','randevu','tahsil','talep','sira','talepler','doluluk'];
+ ['sira','Sıradaki randevular','Liste','card'],['talepler','Siteden gelen talepler','Liste','card'],['doluluk','Ekip doluluğu','Liste','card'],['bakim','Bakım zamanı gelenler','Liste','card'],['kayip','Gelmeyen müşteriler','Liste','card']];
+var DWDEF=['kasa','randevu','tahsil','talep','sira','talepler','doluluk','bakim','kayip'];
 function dwAvail(){return DW.filter(function(w){return !w[4]||NAV.some(function(i){return i[0]===w[4]})})}
 function dwGet(){var l=Array.isArray(B.dash)?B.dash:null;if(!l){try{l=JSON.parse(ld('ypdash')||'null')}catch(e){}}var av=dwAvail().map(function(w){return w[0]});
  if(!Array.isArray(l))l=DWDEF.slice();return l.filter(function(k){return av.indexOf(k)>-1})}
@@ -900,7 +900,9 @@ V.bugun=async function(){
   has('hafta')?api('/yp/cash?a='+ra[0]+'&b='+ra[1]):Z(null),
   has('ay')?api('/yp/cash?a='+rm[0]+'&b='+rm[1]):Z(null),
   has('siparis')?api('/yp/orders/report/ozet').catch(function(){return null}):Z(null),
-  has('azstok')?api('/yp/products?limit=1').catch(function(){return null}):Z(null)]);
+  has('azstok')?api('/yp/products?limit=1').catch(function(){return null}):Z(null),
+  need('bakim')?api('/maintenance/due?ahead=30').catch(function(){return {items:[]}}):Z({items:[]}),
+  need('kayip')?api('/yp/customers?seg=kayip&limit=6').catch(function(){return {rows:[],counts:{}}}):Z({rows:[],counts:{}})]);
  var RH=null;try{RH=await api('/yp/rehber')}catch(e){}
  var all=r[0].rows,req=r[1].rows,cash=r[2];CUR.requests=req;
  var mine=all.filter(function(x){return x.stage!=='iptal'&&x.stage!=='talep'});
@@ -917,6 +919,10 @@ V.bugun=async function(){
   ay:function(){var c=r[4]||{};return fg('Bu ay ciro',tl(c.in||0),fd(rm[0],1)+' – '+fd(rm[1],1))},
   siparis:function(){var c=r[5];return c?fg('Mağaza',tl(c.ciro),c.n+' sipariş · sepet ortalaması '+tl(c.sepet)):fg('Mağaza','—','sipariş verisi alınamadı')},
   azstok:function(){var c=(r[6]||{}).counts||{};return fg('Az stoklu ürün',c.az_stok||0,(c.tukendi||0)+' ürün tükendi',c.az_stok?'color:var(--warn)':'')},
+  bakim:function(){var it=(r[7]||{}).items||[];var h='<div class="card"><div class="hd"><h2>Bakım zamanı gelenler</h2><div class="sp"></div><span class="note">'+it.length+' müşteri</span></div>';
+   return h+(it.length?it.slice(0,8).map(function(x){return '<div class="row" style="grid-template-columns:1fr auto"><div><div class="t" style="font-size:14.5px">'+esc(x.name||'')+'</div><div class="m">'+esc(x.device||'')+' · son bakım '+esc(fd(x.last,1))+'</div></div><b class="num" style="'+(x.overdue_days?'color:var(--warn)':'')+'">'+esc(x.overdue_days?x.overdue_days+' gün gecikti':fd(x.due,1))+'</b></div>'}).join(''):'<div class="empty">Bakım zamanı gelen müşteri yok.</div>')+'</div>';},
+  kayip:function(){var d=r[8]||{},c=d.counts||{},rows=d.rows||[];var h='<div class="card"><div class="hd"><h2>Gelmeyen müşteriler</h2><div class="sp"></div><span class="note">60 gündür gelmeyen: '+(c.kayip||0)+'</span></div>';
+   return h+(rows.length?rows.map(function(x){return '<div class="row" style="grid-template-columns:1fr auto"><div><div class="t" style="font-size:14.5px">'+esc(x.name||'')+'</div><div class="m">'+esc(x.phone||'')+' · '+(x.n||0)+' ziyaret</div></div><span class="note">son '+esc(x.last?fd(x.last,1):'—')+'</span></div>'}).join(''):'<div class="empty">Gelmeyen müşteri yok.</div>')+'</div>';},
   sira:function(){var h='<div class="card"><div class="hd"><h2>Sıradaki randevular</h2><div class="sp"></div><a href="#takvim">Takvimi aç</a></div>';
    return h+(q.length?q.map(function(x){var s=staffOf(x.staff_id)||{};var act=x.stage==='bekliyor'?['geldi','Geldi']:x.stage==='geldi'?['islemde','İşleme al']:null;
     return '<div class="row ap" style="grid-template-columns:54px 1fr auto auto"><b class="num">'+esc(x.time)+'</b><div><div class="t" style="font-size:14.5px">'+esc(x.name)+'</div><div class="m">'+svc(x)+' · '+esc(s.name||'')+'</div></div>'+tag(x.stage,x.balance)
