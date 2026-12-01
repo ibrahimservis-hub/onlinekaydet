@@ -1,0 +1,33 @@
+/* Ana sayfa ek bölümleri: entegrasyon şeridi, demo bandı, rehber kartları, sektör arama, mobil alt çubuk. */
+.ek-ent { padding: 18px 0; border-block: 1px solid var(--line, #e5e0ea); }
+.ek-ent .z-o { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; }
+.ek-ent span { font-size: 14px; color: var(--muted, #6b6475); }
+.ek-ent b { font-weight: 600; padding: 6px 14px; border: 1px solid var(--line, #e5e0ea); border-radius: 999px; font-size: 14px; }
+
+.ek-demo { padding: 40px 0; }
+.ek-demo .z-o { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
+.ek-demo h2 { margin: 0 0 4px; font-size: clamp(22px, 2.6vw, 30px); }
+.ek-demo p { margin: 0; color: var(--muted, #6b6475); }
+
+.ek-rehber { padding: 40px 0; }
+.ek-rehber h2 { margin: 0 0 18px; font-size: clamp(22px, 2.6vw, 30px); }
+.ek-rehber .ek-kartlar { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ek-rehber a { display: block; padding: 18px; border: 1px solid var(--line, #e5e0ea); border-radius: 14px; color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.ek-rehber a:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.08); }
+.ek-rehber a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.ek-rehber a span { font-size: 12px; text-transform: none; color: var(--muted, #6b6475); }
+.ek-rehber a b { display: block; margin-top: 6px; font-size: 16px; line-height: 1.35; }
+
+.ek-ara { display: block; width: 100%; max-width: 420px; margin: 0 0 18px; padding: 0 14px; min-height: 46px; border: 1px solid var(--line, #d0d5dd); border-radius: 10px; font: inherit; font-size: 16px; }
+.ek-gizli { display: none !important; }
+
+.ek-alt { display: none; }
+@media (max-width: 760px) {
+  .ek-rehber .ek-kartlar { grid-template-columns: minmax(0, 1fr); }
+  .ek-alt { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 18px rgba(0,0,0,.1); }
+  .ek-alt a { flex: 1; min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .ek-alt .ek-p { background: var(--accent, #7D4A78); color: #fff; }
+  .ek-alt .ek-s { border: 1px solid var(--line, #d0d5dd); color: inherit; }
+  body { padding-bottom: 76px; }
+}
+@media (prefers-reduced-motion: reduce) { .ek-rehber a { transition: none; } .ek-rehber a:hover { transform: none; } }
