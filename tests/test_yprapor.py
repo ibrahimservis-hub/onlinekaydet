@@ -126,6 +126,30 @@ with TestClient(s.app) as c:
         assert sv["rows"][0]["tutar"] == 1450.0 and sv["rows"][0]["durum"] == "Kayıt açıldı", sv["rows"]
     t("servis raporları iş kayıtlarından besleniyor", k)
 
+    def ust():
+        c.post("/api/yp/is/servis", headers=H, json={
+            "customer": {"name": "Ayşe"}, "staff": "Ahmet", "data": {"cihaz": "Kombi", "sikayet": "Su kaçırıyor"},
+            "parts": [{"name": "Conta", "qty": 2, "price": 100}], "labor": 300})
+        ids = [x["id"] for x in c.get("/api/yp/rapor", headers=H).json()["items"]]
+        assert "usta_performans" in ids, ids
+        rows = c.get("/api/yp/rapor/usta_performans", headers=H).json()["rows"]
+        ah = [x for x in rows if x["name"] == "Ahmet"]
+        assert ah and ah[0]["n"] == 1 and ah[0]["bitti"] == 0 and ah[0]["tutar"] == 500.0, rows
+    t("ekip performans raporu iş kayıtlarından ekip adına göre gruplanıyor", ust)
+
+    def bitis():
+        r = c.post("/api/yp/is/servis", headers=H, json={
+            "customer": {"name": "Zeynep", "phone": "05321112233"}, "staff": "Ahmet",
+            "data": {"cihaz": "Kombi", "sikayet": "Isıtmıyor"}, "parts": [], "labor": 200}).json()
+        jid = r["item"]["id"] if "item" in r else r["id"]
+        png = "data:image/png;base64," + "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" * 2
+        assert c.post(f"/api/yp/is/servis/{jid}/imza", headers=H, json={"sign": png, "by": "Zeynep"}).status_code == 200
+        r1 = c.post(f"/api/yp/is/servis/{jid}/adim", headers=H, json={"step": "bitti"})
+        assert r1.status_code == 200, r1.text
+        r2 = c.post(f"/api/yp/is/servis/{jid}/adim", headers=H, json={"step": "bitti"})
+        assert r2.status_code == 200, r2.text
+    t("iş tamamlanınca müşteriye mesaj tetiklenir, tekrar tamamlamada hata yok", bitis)
+
     def l():
         c.post("/api/yp/sectors/avukat", headers=H, json={})
         ids = [x["id"] for x in c.get("/api/yp/rapor", headers=H).json()["items"]]

@@ -1017,7 +1017,22 @@ async function genelAna(){var r=await Promise.all([api('/yp/lisans').catch(funct
  var top=$('#main .top');
   if(c&&c.rows){var seri=gunSeri(14,function(m){c.rows.forEach(function(x){var d=String(x.at||'').slice(0,10);if(d in m&&x.type==='in')m[d]+=Number(x.amount||0)})}),tot=seri.reduce(function(a,x){return a+x.v},0);
   $('#main').insertAdjacentHTML('beforeend','<div class="card" style="margin-top:14px"><div class="hd"><h2>Son 14 gün ciro</h2><div class="sp"></div><span class="note">Toplam '+tl(tot)+(c.out?' · gider '+tl(c.out):'')+'</span></div><div class="pad">'+(tot?barSvg(seri,'Son 14 günün günlük cirosu'):'<div class="empty">Son 14 günde kasaya giren ödeme yok. Ödeme alındıkça grafik dolar.</div>')+'</div></div>')}}
-(function(){var _o=V.bugun;V.bugun=async function(){if(B&&B.eski_panel){return servisAna()}await _o();await genelAna()}})();
+async function stokKart(){
+ var r=await Promise.all([api('/yp/stok').catch(function(){return null}),api('/yp/talep-anahtar').catch(function(){return null})]),s=r[0],t=r[1];
+ var low=(s&&s.low)||[],all=(s&&s.items)||[],h='';
+ h+='<div class="pad"><div class="hd" style="padding:0 0 8px;border:0"><b>Az stok'+(low.length?' ('+low.length+')':'')+'</b><div class="sp"></div><button class="btn s" data-a="st-form">Parça ekle</button></div>';
+ if(low.length){h+='<div class="tw"><table><tr><th>Parça</th><th class="r">Stok</th><th class="r">Min.</th></tr>'+low.slice(0,8).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td class="r">'+esc(x.qty)+'</td><td class="r">'+esc(x.min_qty)+'</td></tr>'}).join('')+'</table></div>'}
+ else h+='<div class="note">'+(all.length?'Stokta uyarı yok.':'Henüz parça eklenmedi. Parça eklediğinizde minimum stok altına düşünce burada görünür.')+'</div>';
+ h+='</div>';
+ if(t&&t.path){h+='<div class="pad" style="border-top:1px solid var(--line)"><b>Dış talep adresi</b><div class="note">Armut ve benzeri kanallardan gelen talepleri bu adrese POST edin (ad, telefon, cihaz, şikâyet). Gelen talep Servis listesinde açılır.</div><code style="word-break:break-all">'+esc(location.origin+t.path)+'</code></div>'}
+ $('#main').insertAdjacentHTML('beforeend','<div class="card" style="margin-top:14px"><div class="hd"><h2>Stok ve dış talepler</h2></div>'+h+'</div>');
+}
+function stokForm(){modal('Parça ekle','<div class="fm"><label>Parça adı<input id="stn" maxlength="120"></label><label>Stok adedi<input id="stq" type="number" min="0" value="0"></label><label>Minimum stok (uyarı eşiği)<input id="stm" type="number" min="0" value="0"></label><label>Birim fiyat ₺<input id="stp" type="number" min="0" value="0"></label></div><div class="mf"><button class="btn" data-a="close">Vazgeç</button><button class="btn p" data-a="st-kaydet">Kaydet</button></div>')}
+document.addEventListener('click',async function(ev){var b=ev.target.closest&&ev.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
+ if(a==='st-form'){stokForm();return}
+ if(a==='st-kaydet'){try{var ad=($('#stn')||{}).value||'';if(!ad.trim())throw new Error('Parça adı gerekli');await api('/yp/stok',{method:'POST',body:{name:ad,qty:+$('#stq').value||0,min_qty:+$('#stm').value||0,unit_price:+$('#stp').value||0}});closeM();toast('Parça eklendi');route()}catch(e){fail(e)}}
+});
+(function(){var _o=V.bugun;V.bugun=async function(){if(B&&B.eski_panel){return servisAna()}await _o();await genelAna();await stokKart()}})();
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-a=x-ana-yenile]');if(b)route()});
 /* ---------------- TAKVİM ---------------- */
 V.takvim=async function(){
@@ -3753,7 +3768,7 @@ V.is.load=async function(){var F=CUR.isf;
     +'<td><b>'+esc((x.customer||{}).name||'')+'</b><div class="note">'+esc(ftel((x.customer||{}).phone))+'</div></td>'
     +kol.slice(0,3).map(function(f){return '<td>'+esc((x.data||{})[f.key]||'—')+'</td>'}).join('')
     +(r.flow.money?'<td class="r"><b class="num">'+tl(x.total)+'</b></td>':'')
-    +'<td><span class="tag '+(son?(x.step==='iptal'?'r':'g'):'b')+'">'+esc(x.step_name)+'</span>'
+    +'<td><span class="tag '+(son?(x.step==='iptal'?'r':'g'):'b')+'">'+esc(x.step_name)+'</span>'+(x.tekrar?' <span class="tag r" title="Aynı telefon ve cihaz için 90 gün içinde ikinci iş">Tekrar arıza</span>':'')
     +(r.flow.sign?(x.signed?' <span class="st2 g2" title="İmzalı"></span>':' <span class="st2 y2" title="İmza alınmadı"></span>'):'')+'</td>'
     +'<td class="r"><button class="btn s" data-a="is-ac" data-id="'+esc(x.id)+'">Aç</button></td></tr>'}).join('')
   +'</tbody></table>'};

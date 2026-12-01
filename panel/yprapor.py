@@ -97,6 +97,11 @@ REPORTS = [
        C("tutar", "Tutar", "para", True), C("durum", "Durum")],
       ["servis"],
       note="Uzun süren işler genelde parça bekler; parça stoğu bu listeden çıkar."),
+    R("usta_performans", "Ekip performansı", "Kişi başına iş, tamamlanan ve ortalama süre", "servis",
+      [C("name", "Ekip"), C("n", "İş", "num", True), C("bitti", "Tamamlanan", "num", True),
+       C("gun", "Ort. süre (gün)", "num"), C("tutar", "Tutar", "para", True)],
+      ["servis"], chart="bar",
+      note="Tamamlanan iş sayısı ile ortalama süreye birlikte bakın: çok iş alıp uzatan kişi, az iş alıp hızlı bitiren kişiden farklıdır."),
     R("parca", "Parça kullanımı", "En çok kullanılan ve en pahalı parçalar", "servis",
       [C("name", "Parça"), C("qty", "Adet", "num", True), C("tutar", "Tutar", "para", True)],
       ["servis"], chart="bar",
@@ -355,6 +360,29 @@ def register(api_router, db, deps):
                 d["n"] += 1
                 d["son"] = max(d["son"], x.get("date") or "")
             return sorted(g.values(), key=lambda r: -r["n"])
+        if rid == "usta_performans":
+            isler = await db.yp_isler.find({"flow": {"$in": ["servis", "isemri"]},
+                                            "at": {"$gte": a, "$lte": b + "T99"}}, {"_id": 0}).to_list(20000)
+            import isakis as I
+            g = {}
+            for r in isler:
+                ad = (r.get("staff") or "").strip() or "Atanmamış"
+                d = g.setdefault(ad, {"name": ad, "n": 0, "bitti": 0, "_gun": 0, "tutar": 0.0})
+                d["n"] += 1
+                if r.get("step") == "bitti":
+                    d["bitti"] += 1
+                    try:
+                        d["_gun"] += (datetime.strptime(str(r.get("at2") or r.get("at"))[:10], "%Y-%m-%d")
+                                      - datetime.strptime(str(r.get("at"))[:10], "%Y-%m-%d")).days
+                    except ValueError:
+                        pass
+                _p, pt = I.parcalar(r.get("parts"))
+                d["tutar"] = round(d["tutar"] + pt + _n(r.get("labor")), 2)
+            rows = []
+            for d in g.values():
+                d["gun"] = round(d.pop("_gun") / d["bitti"], 1) if d["bitti"] else 0
+                rows.append(d)
+            return sorted(rows, key=lambda r: -r["bitti"])
         if rid in ("servis_sure", "parca"):
             isler = await db.yp_isler.find({"flow": {"$in": ["servis", "isemri"]},
                                             "at": {"$gte": a, "$lte": b + "T99"}}, {"_id": 0}).to_list(20000)

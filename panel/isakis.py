@@ -177,6 +177,38 @@ def view(fl, r):
     return r
 
 
+async def _stoktan_dus(db, parts):
+    """Tamamlanan işin parçaları stokta adıyla eşleşirse adetlerini düşer. Eşleşmeyen parça stoğu etkilemez."""
+    import re as _re
+    for p in parts:
+        ad = (p.get("name") or "").strip()
+        if not ad:
+            continue
+        x = await db.yp_stok.find_one({"name": {"$regex": "^" + _re.escape(ad) + "$", "$options": "i"}}, {"_id": 0})
+        if x:
+            await db.yp_stok.update_one({"id": x["id"]}, {"$set": {"qty": max(x.get("qty", 0) - max(int(p.get("qty") or 1), 1), 0)}})
+
+
+async def _tekrar_kumesi(db, flow_id):
+    """Aynı telefon ve aynı cihaz için 90 gün içinde ikinci kez açılan işlerin kimlikleri (tekrar arıza)."""
+    rows = await db.yp_isler.find({"flow": flow_id}, {"_id": 0, "id": 1, "at": 1, "data": 1, "customer": 1}).to_list(5000)
+    grup = {}
+    for r in rows:
+        tel = (r.get("customer") or {}).get("phone") or ""
+        cih = ((r.get("data") or {}).get("cihaz") or "").strip().lower()
+        if tel and cih:
+            grup.setdefault((tel, cih), []).append((str(r.get("at") or ""), r.get("id")))
+    out = set()
+    for kayitlar in grup.values():
+        kayitlar.sort()
+        for i in range(1, len(kayitlar)):
+            t_onc = datetime.fromisoformat(kayitlar[i - 1][0][:19]) if kayitlar[i - 1][0] else None
+            t_yeni = datetime.fromisoformat(kayitlar[i][0][:19]) if kayitlar[i][0] else None
+            if t_onc and t_yeni and (t_yeni - t_onc).days <= 90:
+                out.add(kayitlar[i][1])
+    return out
+
+
 def register(api_router, db, deps):
     adm = deps["require_admin"]
 
@@ -224,6 +256,9 @@ def register(api_router, db, deps):
             rows = [r for r in rows if r.get("step") == step]
         rows.sort(key=lambda r: r.get("at") or "", reverse=True)
         allr = await db.yp_isler.find({"flow": fl["id"]}, {"_id": 0, "step": 1}).to_list(5000)
+        tekrar = await _tekrar_kumesi(db, fl["id"])
+        for r in rows:
+            r["tekrar"] = (r.get("id") in tekrar)
         return {"flow": dict(fl, steps=[{"id": s, "name": ADIM.get(s, s)} for s in fl["steps"]]),
                 "items": [view(fl, r) for r in rows],
                 "counts": dict({s: len([r for r in allr if r.get("step") == s]) for s in fl["steps"]},
@@ -284,6 +319,16 @@ def register(api_router, db, deps):
         st = {"step": yeni, "at2": _now()}
         await db.yp_isler.update_one({"id": r["id"]}, {"$set": st, "$push": {"timeline": {
             "at": _now(), "step": yeni, "note": _t(payload.get("note"), 200) or ADIM.get(yeni, yeni)}}})
+        # Müşteriye "işiniz tamamlandı" mesajı: yalnız ilk tamamlanışta (aynı adım tekrar gelirse gitmez), telefonu olan müşteriye.
+        if yeni == "bitti" and r.get("step") != "bitti":
+            await _stoktan_dus(db, r.get("parts") or [])
+        cust = r.get("customer") or {}
+        if yeni == "bitti" and r.get("step") != "bitti" and cust.get("phone"):
+            import notify
+            ad = (cust.get("name") or "").split(" ")[0] or "Merhaba"
+            no = r.get("no") or ""
+            notify._bg(notify.send(db, "sms", cust["phone"],
+                                   f"{ad}, {no} numaralı işiniz tamamlandı.".strip(), kind="is_tamam", ref=r["id"]))
         return {"ok": True, "item": view(fl, await db.yp_isler.find_one({"id": r["id"]}, {"_id": 0}))}
 
     @api_router.post("/yp/is/{fid}/{rid}/imza")
@@ -299,6 +344,66 @@ def register(api_router, db, deps):
         st = {"sign": im, "sign_at": _now(), "sign_by": _t(payload.get("by"), 90) or (r.get("customer") or {}).get("name", "")}
         await db.yp_isler.update_one({"id": r["id"]}, {"$set": st})
         return {"ok": True, "item": view(fl, dict(r, **st))}
+
+    @api_router.get("/yp/stok")
+    async def stok_liste(_: dict = Depends(adm)):
+        rows = await db.yp_stok.find({}, {"_id": 0}).sort("name", 1).to_list(2000)
+        for x in rows:
+            x["low"] = x.get("min_qty", 0) > 0 and x.get("qty", 0) <= x.get("min_qty", 0)
+        return {"items": rows, "low": [x for x in rows if x["low"]]}
+
+    @api_router.post("/yp/stok")
+    async def stok_ekle(payload: dict, _: dict = Depends(adm)):
+        ad = _t(payload.get("name"), 120)
+        if not ad:
+            raise HTTPException(422, "Parça adı gerekli")
+        d = {"id": uuid.uuid4().hex[:12], "name": ad, "qty": max(_num(payload.get("qty")), 0),
+             "min_qty": max(_num(payload.get("min_qty")), 0), "unit_price": max(_num(payload.get("unit_price")), 0)}
+        await db.yp_stok.insert_one(dict(d))
+        return {"ok": True, "item": d}
+
+    @api_router.post("/yp/stok/{sid}/hareket")
+    async def stok_hareket(sid: str, payload: dict, _: dict = Depends(adm)):
+        delta = _num(payload.get("delta"))
+        if not delta:
+            raise HTTPException(422, "Miktar gerekli")
+        x = await db.yp_stok.find_one({"id": _t(sid, 24)}, {"_id": 0})
+        if not x:
+            raise HTTPException(404, "Parça bulunamadı")
+        yeni = max(x.get("qty", 0) + delta, 0)
+        await db.yp_stok.update_one({"id": x["id"]}, {"$set": {"qty": yeni}})
+        return {"ok": True, "qty": yeni}
+
+    @api_router.get("/yp/talep-anahtar")
+    async def talep_anahtar(_: dict = Depends(adm)):
+        d = await db.app_settings.find_one({"_id": "yp_talep"}, {"_id": 0}) or {}
+        if not d.get("key"):
+            d = {"key": uuid.uuid4().hex[:24]}
+            await db.app_settings.update_one({"_id": "yp_talep"}, {"$set": d}, upsert=True)
+        return {"key": d["key"], "path": "/api/public/yp/talep/" + d["key"]}
+
+    @api_router.post("/public/yp/talep/{key}")
+    async def dis_talep(key: str, payload: dict):
+        d = await db.app_settings.find_one({"_id": "yp_talep"}, {"_id": 0}) or {}
+        if not d.get("key") or key != d["key"]:
+            raise HTTPException(404, "Adres bulunamadı")
+        fl = BY_ID.get("servis")
+        if not fl:
+            raise HTTPException(422, "Servis akışı yok")
+        ad = _t(payload.get("name"), 90)
+        tel = "".join(ch for ch in str(payload.get("phone") or "") if ch.isdigit())[-11:]
+        if not ad or len(tel) < 10:
+            raise HTTPException(422, "Ad ve telefon gerekli")
+        dd = clean(fl, {"cihaz": _t(payload.get("cihaz"), 120) or "Belirtilmedi",
+                        "sikayet": _t(payload.get("sikayet"), 1500) or "Dış talep"})
+        n = await db.yp_isler.count_documents({"flow": fl["id"]})
+        r = {"id": uuid.uuid4().hex[:12], "flow": fl["id"], "no": "%s-%s-%04d" % (fl["id"][:3].upper(), _now()[:4], n + 1),
+             "customer": {"name": ad, "phone": tel, "address": _t(payload.get("address"), 300)},
+             "data": dd, "parts": [], "labor": 0.0, "step": fl["steps"][0], "staff": "",
+             "sign": "", "at": _now(), "source": _t(payload.get("kaynak"), 40) or "Dış talep",
+             "timeline": [{"at": _now(), "step": fl["steps"][0], "note": "dış talep geldi"}]}
+        await db.yp_isler.insert_one(dict(r))
+        return {"ok": True, "no": r["no"]}
 
     @api_router.delete("/yp/is/{fid}/{rid}")
     async def sil(fid: str, rid: str, _: dict = Depends(adm)):
