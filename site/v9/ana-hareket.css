@@ -55,3 +55,9 @@ a.z-sq:hover, .z-gc:hover, .z-vid:hover { transform: translateY(-2px); }
   .z-ad:hover > div:not(.ek-aktif) { opacity: 1; }
   .z-pnl .km-rz { animation: none; }
 }
+/* Kayan şeritteki logolar Entegrasyonlar sayfasındaki gruba gider */
+a.ek-lg { text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
+a.ek-lg:hover { border-color: #b98fb3; transform: translateY(-2px); }
+a.ek-lg:focus-visible { outline: 3px solid #7D4A78; outline-offset: 2px; }
+.ek-kayan:hover .ek-kayan-iz, .ek-kayan:focus-within .ek-kayan-iz { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { a.ek-lg { transition: none; } }
