@@ -1,0 +1,38 @@
+/* Dil: Türkçe / İngilizce. İngilizce, Google Translate ile tarayıcıda otomatik çevrilir.
+   Çeviri yalnızca kullanıcı İngilizce'yi seçince yüklenir; Türkçe ziyaretçiye üçüncü taraf betik gitmez. */
+(function(){
+ var TEL='tel:+905444444004';
+ var host=location.hostname;
+ function gt(){var m=document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);return m?decodeURIComponent(m[1]):'';}
+ var en=/\/en$/.test(gt());
+ function setDil(to){
+  var exp='expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  var paths=['/'];
+  ['',';domain=.'+host,';domain='+host].forEach(function(d){
+   if(to==='en'){document.cookie='googtrans=/tr/en;path=/'+d;}
+   else{document.cookie='googtrans=;'+exp+';path=/'+d;}
+  });
+  location.reload();
+ }
+ function ekle(){
+  var bar=document.querySelector('.ust .bar');if(!bar)return;
+  var hm=bar.querySelector('.hm');
+  var box=document.createElement('div');box.className='dl-box';
+  box.innerHTML='<button class="dl-lg" type="button" aria-label="'+(en?'Türkçeye geç':'Switch to English')+'">'+(en?'Aa | EN':'Aa | TR')+'</button>'+
+   '<a class="dl-ph" href="'+TEL+'" aria-label="Hemen arayın"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>';
+  if(hm)bar.insertBefore(box,hm);else bar.appendChild(box);
+  box.querySelector('.dl-lg').addEventListener('click',function(){setDil(en?'tr':'en')});
+ }
+ if(document.readyState!=='loading')ekle();else document.addEventListener('DOMContentLoaded',ekle);
+ if(en){
+  var st=document.createElement('style');
+  st.textContent='.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important;position:static!important}#gt-el{display:none}';
+  document.head.appendChild(st);
+  window.googleTranslateElementInit=function(){
+   new google.translate.TranslateElement({pageLanguage:'tr',includedLanguages:'en,tr',autoDisplay:false},'gt-el');
+  };
+  var d=document.createElement('div');d.id='gt-el';document.body.appendChild(d);
+  var s=document.createElement('script');s.src='https://translate.google.com/translate_element.js?cb=googleTranslateElementInit';s.async=true;document.body.appendChild(s);
+  document.documentElement.setAttribute('lang','en');
+ }
+})();
