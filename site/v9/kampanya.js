@@ -6,7 +6,7 @@ var off=0,end=0,tm=0,tries=0;
 function set(k,v){document.querySelectorAll('[data-k="'+k+'"]').forEach(function(e){if(v!=null&&v!=='')e.textContent=v})}
 var KEYS=['strip','l1','l2','em','lead','bt','bb','bs','cta'],MAP={bt:'badge_top',bb:'badge_big',bs:'badge_sub'};
 function ready(){document.documentElement.setAttribute('data-kok','1');kisisel()}
-/* Demo başvurusu yapmış ziyaretçi: genel kampanya şeridi yerine kısa bir "demo bitiş" şeridi. Son 30 günden önce yalnız ilk açılışta,
+/* Demo başvurusu yapmış ziyaretçi: genel kampanya şeridi yerine kısa bir "örnek bitiş" şeridi. Son 30 günden önce yalnız ilk açılışta,
    son 30 günde günde bir kez görünür; sonra kapanır. */
 function kisisel(){var st,b;try{st=JSON.parse(localStorage.getItem('ok-demo')||'null')}catch(e){st=null}
  if(!st||!st.b)return;b=+st.b;var left=Math.ceil((b-Date.now())/864e5);
@@ -19,7 +19,7 @@ function kisisel(){var st,b;try{st=JSON.parse(localStorage.getItem('ok-demo')||'
  if(!window.__okDemoGor){strips.forEach(function(x){x.remove()});document.documentElement.removeAttribute('data-kon');return}
  var tar=new Date(b).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
  strips.forEach(function(x){if(x.getAttribute('data-kisisel'))return;x.setAttribute('data-kisisel','1');x.classList.add('kb');
-  x.innerHTML='<div class="kb-in" style="min-height:44px;justify-content:center;gap:14px"><span class="kb-x" style="flex:0 1 auto"><span><b>Demo hesabınız açık</b> '+tar+' tarihine kadar, '+left+' gün kaldı.</span></span><a href="/salon" style="color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap">Panele gir</a></div><button type="button" aria-label="Şeridi kapat" style="position:absolute;right:8px;top:8px;width:28px;height:28px;background:transparent;border:0;color:#ffffffb3;font-size:20px;cursor:pointer">×</button>';
+  x.innerHTML='<div class="kb-in" style="min-height:44px;justify-content:center;gap:14px"><span class="kb-x" style="flex:0 1 auto"><span><b>Örnek hesabınız açık</b> '+tar+' tarihine kadar, '+left+' gün kaldı.</span></span><a href="/salon" style="color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap">Panele gir</a></div><button type="button" aria-label="Şeridi kapat" style="position:absolute;right:8px;top:8px;width:28px;height:28px;background:transparent;border:0;color:#ffffffb3;font-size:20px;cursor:pointer">×</button>';
   x.querySelector('button').onclick=function(){x.remove();document.documentElement.removeAttribute('data-kon')}})}
 function paint(c){KEYS.forEach(function(k){set(k,c[MAP[k]||k])});if(c.accent)document.documentElement.style.setProperty('--ka',c.accent)}
 function kv(c){return c&&(!c.always||c.ucretsiz_ay>0)}
