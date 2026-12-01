@@ -304,6 +304,11 @@ def register(api_router, db, deps):
             raise HTTPException(422, "Eksik evrak: " + ", ".join(eksik))
         await db.main().domain_basvuru.update_one({"firm_id": f["id"]}, {"$set": {"durum": "inceleme", "gonderim_at": _now(), "red_nedeni": ""},
                                                                           "$push": {"log": {"at": _now(), "olay": "gonderildi", "by": user.get("email", "")}}})
+        try:                                              # sahibe bildirim: yönetici uyarı kanalları + kayıtlı cihazlar; hata başvuruyu bozmaz
+            import notify
+            await notify.notify_owner_t(db.main(), "Yeni alan adı başvurusu: %s · %s — evrakları incelemeniz bekleniyor (Yönetim › Alan adları)" % (f.get("name", ""), b.get("alan_adi", "")), kind="alan_basvuru")
+        except Exception:                                 # noqa: BLE001
+            pass
         return await gorunum(f)
 
     # ------------------------------------------------------------ sahip

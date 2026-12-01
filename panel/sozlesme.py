@@ -82,6 +82,12 @@ def madde_listesi(f, fy, sat, mus, modul_adlari, bugun, bitis, no):
             "Müşteri; kullanıcı adı ve şifresinin gizliliğinden, panele girdiği verilerin doğruluğundan ve hukuka uygunluğundan, kendi müşterilerine ait kişisel verileri "
             "6698 sayılı KVKK'ya uygun işlemekten sorumludur. Hizmeti yasa dışı amaçla, sistemin güvenliğini bozacak veya başkalarının haklarını ihlal edecek şekilde kullanamaz; "
             "erişim bilgilerini üçüncü kişilerle paylaşamaz ve hizmeti izinsiz yeniden satamaz.",
+            "Müşteri; Türkiye'de satışı yasak veya izne tabi olan ürünleri (uyuşturucu ve uyarıcı maddeler, ruhsatsız silah ve mühimmat, patlayıcılar, sahte veya kaçak mal, "
+            "reçeteye tabi ilaç ve izinsiz sağlık ürünleri, kaçak tütün ve alkol, yasa dışı bahis ve benzeri hukuka aykırı mal ve hizmetleri) hizmet üzerinden, "
+            "kendi alan adında veya bağlı pazaryerlerinde satamaz, listeleyemez ve tanıtamaz. Müşteri kendi alan adını bağlamak için ayrıca “Alan Adı Taahhütnamesi”ni imzalayıp "
+            "vergi levhası ve yetkili kimlik fotokopisiyle iletir; bu evraklar OnlineKaydet tarafından incelenip onaylanmadan alan adı bağlanmaz. "
+            "Aykırılığın tespiti halinde OnlineKaydet, önceden bildirimde bulunmaksızın ilgili içeriği, siteyi ve alan adı bağlantısını kaldırabilir veya hizmeti askıya alıp sözleşmeyi feshedebilir; "
+            "bu halde ödenen bedel iade edilmez ve doğan her türlü hukuki ve cezai sorumluluk Müşteri'ye aittir.",
         ]),
         ("7. KİŞİSEL VERİLER VE GİZLİLİK", [
             "Müşteri'nin panele girdiği veriler bakımından Müşteri “veri sorumlusu”, OnlineKaydet “veri işleyen”dir. OnlineKaydet bu verileri yalnızca Hizmeti sunmak amacıyla işler, "
