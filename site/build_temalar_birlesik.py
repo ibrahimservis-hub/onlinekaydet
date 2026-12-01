@@ -17,7 +17,7 @@ s = s[:a] + s[b:]
 # 2) kartlar
 def card(t):
     n = H.escape(t['name']); sn = nm(t['sector'])
-    return ('<article class="tk" data-s="%s" data-p="%d" data-m="0" data-n="%s"><a class="tk-i" href="/tema-onizleme/%s.html" target="_blank" rel="noopener" aria-label="%s temasını yeni sekmede aç">%s<span class="tk-d tk-live"><iframe src="/tema-onizleme/%s.html" loading="lazy" tabindex="-1" scrolling="no" title="%s önizleme" data-live="1"></iframe></span><span class="tk-o">Temayı incele ↗</span></a><div class="tk-f"><div><b>%s</b><small>%s</small></div><a class="tk-b" href="index.html#kayit">Teklif alın</a></div></article>'
+    return ('<article class="tk" data-s="%s" data-p="%d" data-m="0" data-n="%s"><a class="tk-i" href="/tema-onizleme/%s.html" target="_blank" rel="noopener" aria-label="%s temasını yeni sekmede aç">%s<span class="tk-d tk-live"><iframe src="/tema-onizleme/%s.html" loading="lazy" tabindex="-1" scrolling="no" title="%s önizleme" data-live="1"></iframe></span><span class="tk-o">Temayı incele ↗</span></a><div class="tk-f"><div><b>%s</b><small>%s</small></div><a class="tk-b" href="/#kayit">Teklif alın</a></div></article>'
             % (t['sector'], 1 if t.get('premium') else 0, H.escape((t['name'] + ' ' + sn).lower()), t['slug'], n,
                '<span class="tk-bd">Premium</span>' if t.get('premium') else '', t['slug'], n, n, H.escape(sn)))
 cards = ''.join(card(t) for t in sorted(new, key=lambda t: (nm(t['sector']), t['slug'])))

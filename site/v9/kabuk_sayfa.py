@@ -37,7 +37,7 @@ def sss_html(sss):
 
 
 def hero(yol, ad, h1, lead, acts):
-    cr = '<a href="index.html">Ana sayfa</a> / ' + ''.join('<a href="%s">%s</a> / ' % (u, E(a)) for a, u in yol) + E(ad)
+    cr = '<a href="/">Ana sayfa</a> / ' + ''.join('<a href="%s">%s</a> / ' % (u, E(a)) for a, u in yol) + E(ad)
     bt = ''.join('<a class="bt%s" href="%s">%s</a>' % ('' if i == 0 else ' l', u, E(a)) for i, (a, u) in enumerate(acts))
     return ('<div class="pgh"><div class="w"><div><nav class="crumb" aria-label="Sayfa yolu">%s</nav><h1>%s</h1><p>%s</p>'
             '<div class="acts">%s</div></div></div></div>') % (cr, E(h1), lead, bt)

@@ -35,7 +35,7 @@ def page(fn, title, desc, crumb, h1, lead, body, acts=None, ld=None, extra_head=
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
     if ld: head += '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
     head += CSS_LINKS + extra_head
-    hero = ('<main id="icerik">\n<div class="pgh"><div class="w"><div><nav class="crumb" aria-label="Sayfa yolu"><a href="index.html">Ana sayfa</a> / %s</nav>'
+    hero = ('<main id="icerik">\n<div class="pgh"><div class="w"><div><nav class="crumb" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> / %s</nav>'
             '<h1>%s</h1><p>%s</p><div class="acts">%s</div></div></div></div>\n' % (crumb, h1, lead, acts))
     out = head + PRE + hero + body + '\n</main>' + POST
     out = apply_chrome(out)

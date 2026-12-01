@@ -23,7 +23,7 @@ def page(fn, title, desc, crumb, h1, lead, body, acts=None, ld=None):
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)
     if ld: h = h.replace('</head>', '<script type="application/ld+json">%s</script></head>' % json.dumps(ld, ensure_ascii=False), 1)
     i = h.index(A0) + len(A0); j = h.index(A1)
-    hero = ('<div class="pgh"><div class="w"><div><nav class="crumb" aria-label="Sayfa yolu"><a href="index.html">Ana sayfa</a> / %s</nav>'
+    hero = ('<div class="pgh"><div class="w"><div><nav class="crumb" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> / %s</nav>'
             '<h1>%s</h1><p>%s</p><div class="acts">%s</div></div></div></div>\n' % (crumb, h1, lead, acts))
     open(fn, 'w', encoding='utf-8').write(h[:i] + hero + body + h[j:])
     return fn
