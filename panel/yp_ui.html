@@ -1219,7 +1219,7 @@ V.site=async function(){
  preview();var dv='web';try{dv=localStorage.ypdev||'web'}catch(_){}setDev(dv);var gn='';try{gn=localStorage.ypgenis||''}catch(_){}pvGenis(!!gn)};
 async function siteTab(){var el=$('#sl');if(!el)return;var t=ST.tab;
  document.querySelectorAll('[data-a=sitetab]').forEach(function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
- if(t==='tasarim'){el.innerHTML=stTema()+logoCard()+stPromo()+stBook()}
+ if(t==='tasarim'){el.innerHTML=stTema()+logoCard()+ogCard()+stPromo()+stBook();ogYukle()}
  else if(t==='gorsel'){el.innerHTML=mediaCards();loadThemeImgs()}
  else if(t==='bilgi'){el.innerHTML=stBilgi()}
  else if(t==='yasal'){el.innerHTML='<div class="card"><div class="pad note">Yükleniyor…</div></div>';await yasalCiz()}
@@ -1309,6 +1309,9 @@ function drawBlocks(){var b=CUR.blocks;$('#bl').innerHTML=b.map(function(x,i){re
 
 var SOC=[['instagram','Instagram'],['facebook','Facebook'],['x','X (Twitter)'],['youtube','YouTube'],['tiktok','TikTok'],['linkedin','LinkedIn']];
 function imgSrc(k){var d=(CUR.profFull&&CUR.profFull.imgs||{})[k];return d||('/api/public/site-img/'+k)}
+function ogCard(){return '<div class="card"><div class="hd"><h2>Özel günler</h2></div><div class="pad" style="display:grid;gap:8px"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="ogac" style="margin-top:3px"><span>Millî bayramlarda logomun yanında dalgalanan Türk bayrağı, 10 Kasım ve millî yas günlerinde gri logo ile siyah fular görünsün<br><span class="note">23 Nisan, 19 Mayıs, 15 Temmuz, 30 Ağustos ve 29 Ekim\'de bayrak; 10 Kasım\'da yas görünümü. Tarihi gelince kendiliğinden açılır.</span></span></label></div></div>'}
+async function ogYukle(){var c=$('#ogac');if(!c)return;try{var r=await api('/firm/ozel-gun');c.checked=!!r.acik}catch(e){c.closest('.card').hidden=true}}
+document.addEventListener('change',async function(e){var c=e.target;if(!c||c.id!=='ogac')return;try{await api('/firm/ozel-gun',{method:'PUT',body:{acik:c.checked}});toast(c.checked?'Özel gün süslemesi açık':'Özel gün süslemesi kapalı')}catch(x){c.checked=!c.checked;fail(x)}});
 function logoCard(){var p=CUR.prof||{},lg=(CUR.profFull||{}).logo||'';return '<div class="card"><div class="hd"><h2>Logo</h2><div class="sp"></div><span class="note">Üst menüde görünür</span></div><div class="lgbox"><div class="lp">'+(lg?'<img src="'+esc(lg)+'" alt="Logo">':'<span class="note">Logo yok</span>')+'</div><div style="display:grid;gap:8px"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn s p upl">Logo yükle<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-up="logo" aria-label="Logo yükle"></span>'+(lg?'<button class="btn s d" data-a="logodel">Kaldır</button>':'')+'</div><label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="lgonly" data-a="lgonly" style="width:auto;margin:0;min-height:0" '+(p.logo_only?'checked':'')+'> Sitede yalnızca logo görünsün (firma adı yazısı olmasın)</label><div class="note">Şeffaf PNG veya SVG en iyi sonucu verir. Logo sitenin üst menüsünde görünür.</div></div></div></div>'}
 function mediaCards(){var p=CUR.prof,pf=CUR.profFull||{},lg=pf.logo||'';
  function grid(kind,max){var a=p[kind]||[];return '<div class="ph">'+a.map(function(x,i){return '<div class="it" draggable="true" data-dk="'+kind+'" data-di="'+i+'"><img src="'+esc(imgSrc(x.k))+'" alt="Fotoğraf '+(i+1)+'" loading="lazy" draggable="false"><span class="no">'+(i+1)+'</span><button class="x" data-a="phdel" data-kind="'+kind+'" data-i="'+i+'" aria-label="Fotoğrafı sil">×</button><span class="mv"><button data-a="phmv" data-kind="'+kind+'" data-i="'+i+'" data-d="-1" aria-label="Öne al"'+(i?'':' disabled')+'>◀</button><button data-a="phmv" data-kind="'+kind+'" data-i="'+i+'" data-d="1" aria-label="Geriye al"'+(i<a.length-1?'':' disabled')+'>▶</button></span></div>'}).join('')+'</div>'+(a.length<max?'':'')}
@@ -4516,4 +4519,4 @@ document.addEventListener('click',async function(ev){var b=ev.target.closest&&ev
 
 /* başlangıç */
 (async function(){TOK=ld('ypt')||ld('token');if(!TOK){showLogin();return}await start()})();
-</script></body></html>
+</script><script src="/api/public/ozelgun.js" data-k="panel" data-logo=".rail .logo img, .tbar .tlogo" data-yer=".tbar" defer></script></body></html>

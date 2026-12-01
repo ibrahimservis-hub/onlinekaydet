@@ -1284,6 +1284,8 @@ def credit(h: str) -> str:
         return h
     h = re.sub(r'<div class="spx-credit-w"[^>]*>.*?</div>', "", h, flags=re.S)
     h, n = _CREDIT_RX.subn(lambda m: CREDIT_LINK, h)
+    if "ozelgun.js" not in h:                              # özel günler: bayrak / yas fuları (firma kendi panelinden kapatabilir)
+        h = h.replace("</body>", '<script src="/api/public/ozelgun.js" data-k="musteri" defer></script></body>', 1)
     if n == 0 or "spx-credit" not in h:
         h = h.replace("</body>", '<div class="spx-credit-w" style="text-align:center!important;padding:14px 12px!important;font-size:13px!important;color:inherit;display:block!important;visibility:visible!important;opacity:1!important">' + CREDIT_LINK + "</div></body>", 1)
     return h
