@@ -39,7 +39,7 @@ a.z-sq:hover, .z-gc:hover, .z-vid:hover { transform: translateY(-2px); }
 .ek-kayan-iz { display: flex; gap: 0; width: max-content; animation: ek-kay 38s linear infinite; }
 .ek-kayan:hover .ek-kayan-iz { animation-play-state: paused; }
 .ek-kayan-iz .ek-lg { flex: none; min-width: 180px; margin-right: 14px; display: inline-flex; align-items: center; justify-content: center; height: 64px; padding: 0 14px; border: 1px solid #e6e1ea; border-radius: 12px; background: #fff; }
-.ek-kayan-iz .ek-lg img { height: 40px; width: auto; max-width: 150px; }
+.ek-kayan-iz .ek-lg img { display: block; width: 140px; height: 40px; object-fit: contain; }
 @keyframes ek-kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .z-ad > div { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease, opacity .45s ease; }
