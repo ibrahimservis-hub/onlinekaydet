@@ -202,3 +202,8 @@ html:not([data-kon]) .kst,html:not([data-kon]) .kst2{display:none!important}
 .mbar a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* mobil menü alt kutusu: ana düğme mor (alt bar ile aynı dil) */
 .mn-c{background:var(--kz-pink,#7D4A78)!important;color:#fff!important;border-radius:999px}
+
+/* menü açıkken logo görünsün (Dijipak düzeni): üst bar, logo solda, kapat sağda */
+.ust:has(.hm[aria-expanded="true"]) .logo{visibility:visible!important}
+/* alt bar menünün üstünde kalsın */
+.mbar{z-index:95}
