@@ -117,9 +117,21 @@ def register(api_router, db, deps):
         out.sort(key=lambda x: x["due"])
         return out
 
+    _cache = {}                                  # bakım hesabı tüm servis işlerini tarar: kısa süre önbellekte tut
+    async def compute_cached(ahead=30):
+        import time
+        k = (tenant.current(), int(ahead)); hit = _cache.get(k)          # firma başına ayrı önbellek
+        if hit and time.time() - hit[0] < 300:
+            return hit[1]
+        out = await compute(int(ahead)); _cache[k] = (time.time(), out); return out
+
+    def _bust():
+        for k in [k for k in _cache if k[0] == tenant.current()]:
+            _cache.pop(k, None)
+
     @api_router.get("/maintenance/due")
     async def due(ahead: int = 30, _: dict = Depends(require_admin)):
-        return {"months": await months(), "items": await compute(max(0, min(120, ahead)))}
+        return {"months": await months(), "items": await compute_cached(max(0, min(120, ahead)))}
 
     @api_router.post("/maintenance/remind")
     async def remind(payload: dict, _: dict = Depends(require_admin)):
@@ -147,6 +159,7 @@ def register(api_router, db, deps):
             await db.maintenance_reminders.update_one({"key": r["key"]}, {"$set": {
                 "key": r["key"], "token": tok, "customer_id": r["customer_id"], "device": r["device"], "device_type": r["device_type"], "brand": r["brand"], "device_id": r.get("device_id", ""),
                 "last": r["last"], "ad": _first(r["name"]), "sent_at": _now() if ok else old.get("sent_at", ""), "last_try": _now()}}, upsert=True)
+        _bust()
         return {"sent": sent, "failed": failed, "links": links}
 
     async def make_job(r, user, when="", source="bakim_hatirlatma", note="Yıllık bakım"):
@@ -173,6 +186,7 @@ def register(api_router, db, deps):
             raise HTTPException(404, "Kayıt bulunamadı (zaten servis kaydı olabilir)")
         job = await make_job(r, user, note="Yıllık bakım (yönetim kaydı)", source="bakim_yonetim")
         await db.maintenance_reminders.update_one({"key": r["key"]}, {"$set": {"key": r["key"], "job_id": job["id"], "job_at": _now()}}, upsert=True)
+        _bust()
         return {"ok": True, "job_id": job["id"], "job_number": job.get("job_number")}
 
     @api_router.post("/maintenance/skip")
@@ -182,6 +196,7 @@ def register(api_router, db, deps):
         if not r:
             raise HTTPException(404, "Kayıt bulunamadı")
         await db.customers.update_one({"id": r["customer_id"]}, {"$set": {"bakim_optout": True}})
+        _bust()
         return {"ok": True}
 
     # ------------------------------------------------------------------ müşteri bağlantısı
