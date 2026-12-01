@@ -1,0 +1,126 @@
+# OnlineKaydet entegrasyon listesi (logo toplamak için)
+
+Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 97 entegrasyon, 8 grup.
+
+Durum notları:
+- **Bağlanabilir:** panelde bilgileri girip bağlantıyı "Test et" ile denediğinizde çalışır.
+- **Hazırlanıyor:** bilgiler kaydedilir, otomatik bağlantı henüz açık değil. Bunların logosunu siteye "entegre" diye koymayın.
+- **İzin gerekir:** platformun onayı olmadan açılmaz.
+
+Logo kullanımında her markanın kendi marka kurallarına uyun. Bazı firmalar logo kullanımı için izin ister.
+
+## 1. Sanal POS ve ödeme
+- iyzico (Bağlanabilir)
+- PayTR (Bağlanabilir)
+- Param (Bağlanabilir)
+- Sipay (Bağlanabilir)
+- Craftgate (Bağlanabilir)
+- Paratika (Bağlanabilir)
+- Paynet (Bağlanabilir)
+- Moka United (Bağlanabilir)
+- Lidio (Bağlanabilir)
+- Netahsilat (Bağlanabilir)
+- Stripe (Bağlanabilir, yurt dışı kartlar)
+- Banka sanal POS'ları (Garanti, İş Bankası, Yapı Kredi, Akbank, Ziraat, Halkbank, QNB, Denizbank, Vakıfbank, Kuveyt Türk, Albaraka, TEB): banka logoları, ayrı ayrı
+- Not: "Havale / EFT" ve "Kapıda ödeme" sağlayıcı değil, logo gerekmez.
+
+## 2. Kargo
+- Aras Kargo (Bağlanabilir)
+- Yurtiçi Kargo (Bağlanabilir)
+- MNG Kargo (Bağlanabilir)
+- PTT Kargo (Bağlanabilir)
+- Sürat Kargo (Bağlanabilir)
+- UPS (Bağlanabilir)
+- Sendeo (Bağlanabilir)
+- HepsiJET (Bağlanabilir)
+- Kolay Gelsin (Bağlanabilir)
+- Geliver (Bağlanabilir, tek anlaşmayla birden çok kargo)
+- Kargoist (Bağlanabilir, karşılaştırma)
+- Kargola (Bağlanabilir, karşılaştırma)
+- PTS (Bağlanabilir)
+- HTS (Bağlanabilir)
+- Pozitif Lojistik (Bağlanabilir)
+- Basit Kargo (Bağlanabilir)
+- DHL (Bağlanabilir)
+
+## 3. E-fatura ve e-arşiv
+- Paraşüt (Bağlanabilir)
+- BirFatura (Bağlanabilir)
+- Uyumsoft (Bağlanabilir)
+- İzibiz (Bağlanabilir)
+- NES Bilgi (Bağlanabilir)
+- EDM Bilişim (Bağlanabilir)
+- QNB eFinans (Bağlanabilir)
+- Bizim Hesap (Bağlanabilir)
+- Logo İşbaşı (Bağlanabilir)
+- GİB e-Arşiv portalı: kurum logosu, gerekmez.
+
+## 4. Muhasebe ve ERP
+- Nebim V3 (Bağlanabilir)
+- Logo (Tiger / GO) (Bağlanabilir)
+- Mikro (Bağlanabilir)
+- Netsis (Bağlanabilir)
+- DIA (Bağlanabilir)
+- Akinsoft (Bağlanabilir)
+- Hitit (Bağlanabilir)
+- WebTicari (Bağlanabilir)
+- Evobulut (Bağlanabilir)
+- JBI (Bağlanabilir)
+- KolayBi (Bağlanabilir)
+- Flap ERP (Bağlanabilir)
+- ASB (Bağlanabilir)
+- Sentez (Bağlanabilir)
+- ETA (Bağlanabilir)
+- Zirve (Bağlanabilir)
+- Luca (Bağlanabilir)
+- Canias (Bağlanabilir)
+
+## 5. SMS, WhatsApp ve e-posta
+- Netgsm (Bağlanabilir)
+- İleti Merkezi (Bağlanabilir)
+- Verimor (Bağlanabilir)
+- Mutlucell (Bağlanabilir)
+- MasGSM (Bağlanabilir)
+- Kobikom (Bağlanabilir)
+- WhatsApp Business (Bağlanabilir)
+- E-posta (SMTP): genel, logo gerekmez.
+
+## 6. Pazaryeri ve yemek platformları
+- Trendyol (Bağlanabilir)
+- Hepsiburada (Bağlanabilir)
+- N11 (Bağlanabilir)
+- Çiçeksepeti (Bağlanabilir)
+- PttAVM (Bağlanabilir)
+- Pazarama (Bağlanabilir)
+- Trendyol Yemek (Bağlanabilir, 1-2 dakikada bir sipariş çeker)
+- Yemeksepeti (İzin gerekir)
+- Getir Yemek (İzin gerekir)
+- Migros Yemek (İzin gerekir)
+- Amazon TR (Hazırlanıyor)
+- İdefix (Hazırlanıyor)
+- Modanisa (Hazırlanıyor)
+- Temu (Hazırlanıyor)
+
+## 7. Ölçüm, reklam ve giriş
+- Google Analytics 4 (Bağlanabilir)
+- Google Search Console (Bağlanabilir)
+- Google Ads (Bağlanabilir)
+- Meta Pixel (Bağlanabilir)
+- TikTok Pixel (Bağlanabilir)
+- Google Merchant (Bağlanabilir)
+- Google Takvim (Bağlanabilir)
+- Facebook / Instagram Katalog (Bağlanabilir)
+- Instagram (Bağlanabilir, gönderiler)
+- Google ile giriş (Bağlanabilir)
+- Facebook ile giriş (Bağlanabilir)
+
+## 8. Diğer
+- Google İşletme Profili (Bağlanabilir, yorumlar)
+- UYAP (Bağlanabilir, duruşma ve dosya takibi)
+- Canlı destek (Bağlanabilir)
+- Webhook / API (Bağlanabilir)
+- Zoom / Google Meet (Bağlanabilir)
+
+---
+
+Toplam: 97 entegrasyon. Hazırlanıyor olanlar: Amazon TR, İdefix, Modanisa, Temu. İzin bekleyenler: Yemeksepeti, Getir Yemek, Migros Yemek.
