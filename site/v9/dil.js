@@ -41,7 +41,7 @@
    new google.translate.TranslateElement({pageLanguage:'tr',includedLanguages:'en,tr',autoDisplay:false},'gt-el');
   };
   var d=document.createElement('div');d.id='gt-el';document.body.appendChild(d);
-  var s=document.createElement('script');s.src='https://translate.google.com/translate_element.js?cb=googleTranslateElementInit';s.async=true;document.body.appendChild(s);
+  var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;document.body.appendChild(s);
   document.documentElement.setAttribute('lang','en');
  }
 })();

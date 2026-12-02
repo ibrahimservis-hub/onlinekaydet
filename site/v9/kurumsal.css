@@ -314,3 +314,20 @@ html body .ust .logo img.lg-mark,html body .nxh .logo img.lg-mark{display:none!i
  html.mnu-open .ust,html.mnu-open .nxh{background:#2E1A2E!important;backdrop-filter:none!important;box-shadow:none!important;padding:8px 0!important;border-bottom:1px solid rgba(255,255,255,.08)}
  html.mnu-open .ust .bar,html.mnu-open .nxh .bar{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:4px 0 4px 0!important}
 }
+
+/* Mobil menü açıkken üstteki boşluklar kapatıldı: üst satır sıkı, menü içeriği hemen altından başlar */
+@media(max-width:1060px){
+ html.mnu-open .ust,html.mnu-open .nxh{padding:4px 0!important;margin:0!important}
+ html.mnu-open .ust .bar,html.mnu-open .nxh .bar{padding:2px 0!important;min-height:0!important}
+ html.mnu-open .mm,html.mnu-open .mmenu.mm,html.mnu-open .nxm.mm{padding-top:62px!important}
+ html.mnu-open .mm .mm-sol{margin-top:0!important}
+ html.mnu-open .mm .mm-h:first-child{margin-top:6px!important}
+}
+
+/* Masaüstü: üst şeritte yalnızca dil düğmesi (TR/EN); telefon düğmesi masaüstünde gösterilmez */
+@media(min-width:1061px){
+ .ust .dl-box,.nxh .dl-box{display:flex;margin-left:0;order:90}
+ .dl-box .dl-ph{display:none}
+ .dl-lg{height:40px;padding:0 14px;font-size:14px}
+ .dl-lg em{font-style:normal;color:#E3A6D8;padding-left:8px;margin-left:8px;border-left:1.5px solid rgba(255,255,255,.25)}
+}
