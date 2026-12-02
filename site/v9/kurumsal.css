@@ -308,3 +308,9 @@ html body .ust .logo img.lg-mark,html body .nxh .logo img.lg-mark{display:none!i
  html.mnu-open .logo img.lg-mark{display:block!important;width:57px!important;height:40px!important;aspect-ratio:auto!important;max-width:none!important;object-fit:contain!important}
  html.mnu-open .dl-box,html.mnu-open .ust .dl-box,html.mnu-open .nxh .dl-box{display:none!important}
 }
+
+/* Mobil menü açıkken üst satır: yuvarlak kutu yok, menü ile aynı zemin; logo küçük işaret, sağda kapat */
+@media(max-width:1060px){
+ html.mnu-open .ust,html.mnu-open .nxh{background:#2E1A2E!important;backdrop-filter:none!important;box-shadow:none!important;padding:8px 0!important;border-bottom:1px solid rgba(255,255,255,.08)}
+ html.mnu-open .ust .bar,html.mnu-open .nxh .bar{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:4px 0 4px 0!important}
+}
