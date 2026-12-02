@@ -211,10 +211,31 @@ def yayin_plani(a, eski, yeni):
     return [(p, l) for p, l in yaz if l], sil
 
 
+def _arsiv(a, sha):
+    """Commit'in tüm dosyalarını tek istekte (tar.gz) indirir: {depo_yolu: bayt}.
+    Dosya başına istek yerine tek istek; yüzlerce dosyalı yayın web isteği zaman aşımına takılmaz."""
+    import io, tarfile
+    h = {"Accept": "application/vnd.github+json", "User-Agent": "onlinekaydet-yayin"}
+    if a["yayin"].get("token"):
+        h["Authorization"] = "Bearer " + a["yayin"]["token"]
+    r = _get_dene("https://api.github.com/repos/%s/tarball/%s" % (a["yayin"]["repo"], sha), h, 120, "GitHub arşivi")
+    dosyalar = {}
+    with tarfile.open(fileobj=io.BytesIO(r.content), mode="r:gz") as tf:
+        for m in tf.getmembers():
+            if m.isfile():
+                kok, _, yol = m.name.partition("/")          # GitHub: <sahip-depo-sha>/<yol>
+                dosyalar[yol] = tf.extractfile(m).read()
+    return dosyalar
+
+
 def yayin_uygula(a, sha, plan):
     """Dosyaları indirir, denetler, sonra hepsini yazar. Hata olursa hiçbir dosya yazılmaz."""
-    with ThreadPoolExecutor(8) as ex:
-        icerik = list(ex.map(lambda x: _ham(a, sha, x[0]), plan))
+    paket = _arsiv(a, sha)
+    icerik = []
+    for gp, lp in plan:
+        if gp not in paket:
+            raise RuntimeError("Arşivde dosya yok: %s" % gp)
+        icerik.append(paket[gp])
     for (gp, lp), b in zip(plan, icerik):
         if lp.endswith(".py"):
             try:
