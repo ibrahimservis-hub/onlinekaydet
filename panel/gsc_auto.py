@@ -32,7 +32,7 @@ import notify
 log = logging.getLogger("gsc_auto")
 SCOPE = "https://www.googleapis.com/auth/webmasters"
 API = "https://searchconsole.googleapis.com"
-DEFAULTS = {"auto": True, "interval_h": 24, "sitemaps": [], "inspect_per_run": 40, "analytics": True, "cron_key": "",
+DEFAULTS = {"auto": True, "interval_h": 24, "sitemaps": [], "inspect_per_run": 40, "analytics": True, "yayin_sonrasi": True, "cron_key": "",
             "last_run": "", "last_result": {}, "last_error": "", "last_error_day": ""}
 
 
@@ -141,7 +141,7 @@ def register(api_router, db, deps):
             "connected": bool(g.get("gsc_refresh_token")),
             "property": g.get("gsc_site") or "",
             "site_url": cfg["site_url"],
-            "config": {k: c[k] for k in ("auto", "interval_h", "sitemaps", "inspect_per_run", "analytics")},
+            "config": {k: c[k] for k in ("auto", "interval_h", "sitemaps", "inspect_per_run", "analytics", "yayin_sonrasi")},
             "last_run": c["last_run"], "last_result": c["last_result"], "last_error": c["last_error"],
             "cron_url": f"{PANEL_URL}/api/public/gsc/cron?k={c['cron_key']}",
             "redirect_uri": f"{PANEL_URL}/api/public/gsc/oauth/callback",
@@ -155,6 +155,8 @@ def register(api_router, db, deps):
             upd["auto"] = bool(payload["auto"])
         if "analytics" in payload:
             upd["analytics"] = bool(payload["analytics"])
+        if "yayin_sonrasi" in payload:
+            upd["yayin_sonrasi"] = bool(payload["yayin_sonrasi"])
         if "interval_h" in payload:
             upd["interval_h"] = max(6, min(168, int(payload["interval_h"] or 24)))
         if "inspect_per_run" in payload:
@@ -293,11 +295,16 @@ def register(api_router, db, deps):
             raise RuntimeError("Sitemap gönderilemedi: " + errs[0])
         return sms
 
-    async def job_inspect(cfg, g, conf, rep, sms):
+    async def job_inspect(cfg, g, conf, rep, sms, only=None):
         n = int(conf["inspect_per_run"])
+        if only:
+            n = max(n, min(len(only), 80))          # yayında değişen sayfalar kota payından bağımsız, en fazla 80
         if n <= 0:
             return
-        urls, checked = await asyncio.to_thread(collect_urls, sms or [cfg["site_url"] + "/sitemap.xml"])
+        if only:
+            urls, checked = list(only), []
+        else:
+            urls, checked = await asyncio.to_thread(collect_urls, sms or [cfg["site_url"] + "/sitemap.xml"])
         rep["sitemap_files"] = checked
         rep["sitemap_urls"] = len(urls)
         if not urls:
@@ -337,6 +344,44 @@ def register(api_router, db, deps):
             await asyncio.sleep(0.15)
         rep["inspected"] = done
         rep["inspect_failed"] = bad
+
+    async def yayin_sonrasi(yollar):
+        """Yayın bitince çağrılır: sitemap'i hemen Google'a gönderir, değişen sayfaları öncelikle denetler.
+        Yalnızca sayfa dosyaları (.html) ve sitemap/robots değişimi dikkate alınır; hata yayını etkilemez."""
+        try:
+            c = await get_conf()
+            if not c.get("yayin_sonrasi"):
+                return
+            cfg, g = await google()
+            if not g.get("gsc_refresh_token"):
+                return
+            site_url = cfg["site_url"].rstrip("/")
+            sayfalar = []
+            for yol in yollar:
+                if not yol.startswith("site/"):
+                    continue
+                r_ = yol[len("site/"):]
+                if r_.endswith("index.html") and r_.count("/") == 0:
+                    sayfalar.append(site_url + "/")
+                elif r_.endswith(".html") and not r_.startswith(("tema-onizleme/", "v7/")) and not r_.endswith("-onizleme.html"):
+                    sayfalar.append(site_url + "/" + r_)
+            sayfalar = list(dict.fromkeys(sayfalar))
+            site_degisti = any(y in ("site/sitemap.xml", "site/robots.txt") for y in yollar)
+            if not sayfalar and not site_degisti:
+                return
+            rep = {"at": _now(), "kaynak": "yayin", "degisen_sayfa": len(sayfalar)}
+            sms = await job_sitemaps(cfg, g, c, rep)
+            if sayfalar:
+                await job_inspect(cfg, g, c, rep, sms or c["sitemaps"], only=sayfalar[:80])
+            await save({"last_run": rep["at"], "last_result": rep, "last_error": ""})
+        except Exception as e:                          # noqa: BLE001
+            log.warning("gsc yayin_sonrasi: %s", e)
+            try:
+                await save({"last_run": _now(), "last_error": "Yayın sonrası gönderim: " + str(e)[:240]})
+            except Exception:                           # noqa: BLE001
+                pass
+
+    globals()["YAYIN_SONRASI"] = yayin_sonrasi
 
     async def run(parts=("sitemap", "inspect", "analytics")):
         cfg, g = await google()

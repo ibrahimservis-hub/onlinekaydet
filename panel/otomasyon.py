@@ -291,6 +291,13 @@ async def yayin_calistir(db, zorla=False):
                  "yazilan": len(yazilan), "ornek": yazilan[:12], "silinen_depoda": sil[:12], "yeniden_baslatma": yeniden}
         await db.main().app_settings.update_one({"_id": SID}, {"$set": {"yayin.son_sha": sha, "yayin.son_sonuc": sonuc, "yayin.son_hata": ""}})
         if yazilan:
+            try:                                    # Google'a yayın bildirimi: sitemap + değişen sayfaların denetimi (arka planda)
+                import gsc_auto
+                kanca = getattr(gsc_auto, "YAYIN_SONRASI", None)
+                if kanca:
+                    asyncio.create_task(kanca(list(yazilan)))
+            except Exception as ex:                 # noqa: BLE001
+                log.warning("yayin sonrasi gsc: %s", ex)
             await notify.notify_owner(db.main(), "Yayın tamam: %s · %d dosya%s" % (sha[:8], len(yazilan), " · uygulama yeniden başlıyor" if yeniden else ""), "yayin")
         return {"durum": "yayinlandi", **sonuc}
     except Exception as e:                          # noqa: BLE001
