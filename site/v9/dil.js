@@ -26,6 +26,13 @@
   [].forEach.call(document.querySelectorAll('[data-dil]'),function(b){var on=(b.getAttribute('data-dil')==='en')===en;b.setAttribute('aria-pressed',on?'true':'false');b.addEventListener('click',function(){var t=b.getAttribute('data-dil');if((t==='en')!==en)setDil(t)})});
  }
  if(document.readyState!=='loading')ekle();else document.addEventListener('DOMContentLoaded',ekle);
+ /* menü açık mı: html.mnu-open (logo küçülür, dil düğmesi gizlenir) */
+ function menuIzle(){
+  var mm=document.querySelector('.mm');if(!mm)return;
+  var sync=function(){document.documentElement.classList.toggle('mnu-open',mm.classList.contains('ac'))};
+  new MutationObserver(sync).observe(mm,{attributes:true,attributeFilter:['class']});sync();
+ }
+ if(document.readyState!=='loading')menuIzle();else document.addEventListener('DOMContentLoaded',menuIzle);
  if(en){
   var st=document.createElement('style');
   st.textContent='.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important;position:static!important}#gt-el{display:none}';

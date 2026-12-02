@@ -214,20 +214,17 @@ html:not([data-kon]) .kst,html:not([data-kon]) .kst2{display:none!important}
 .dl-lg{border-radius:999px;padding:0 16px}
 .dl-ph{width:46px;border-radius:50%;color:#7EC8F5}
 .dl-lg:focus-visible,.dl-ph:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.ust:has(.hm[aria-expanded="true"]) .dl-box{display:flex!important}
 @media(min-width:1061px){.dl-box{display:none}}
 /* küçük ekranda dil, telefon ve menü düğmeleri aynı satıra sığsın */
 .dl-lg{white-space:nowrap;height:42px;padding:0 12px;font-size:14px}
 .dl-ph{height:42px;width:42px}
 .dl-box{gap:8px}
-@media(max-width:430px){.ust .logo img{max-width:132px!important;height:auto!important}.ust .bar{gap:8px!important;padding-left:12px!important}.dl-box{gap:6px}}
 
 /* ===================================================================
    MOBİL MENÜ + ALT BAR — Dijipak düzeni (son blok, öncekileri ezer)
    =================================================================== */
 @media(max-width:1060px){
  /* üst satır: logo | Aa TR | telefon | menü — hepsi çerçeveli daire */
- .ust .bar,.nxh .bar{gap:8px!important}
  .ust .hm,.nxh .hm,.hm[aria-expanded="true"]{position:relative!important;top:auto!important;right:auto!important;display:block!important;flex:none;width:46px!important;height:46px!important;margin:0!important;border-radius:50%!important;border:1.5px solid rgba(255,255,255,.22)!important;background:transparent!important;box-shadow:none!important}
  .ust .hm:before,.ust .hm:after,.nxh .hm:before,.nxh .hm:after,.hm[aria-expanded="true"]:before,.hm[aria-expanded="true"]:after{background:#fff!important;left:13px!important;right:13px!important;height:2px!important}
  .hm[aria-expanded="false"]:before{top:17px!important;transform:none!important}
@@ -243,7 +240,7 @@ html:not([data-kon]) .kst,html:not([data-kon]) .kst2{display:none!important}
  /* menü açıkken üst satır aynı kalır, çizgiyle menüden ayrılır */
  .ust:has(.hm[aria-expanded="true"]),.nxh:has(.hm[aria-expanded="true"]){z-index:96!important}
  .ust:has(.hm[aria-expanded="true"]) .bar,.nxh:has(.hm[aria-expanded="true"]) .bar{background:#2E1A2E!important;border-radius:0!important;border:0!important;border-bottom:1px solid #ffffff1f!important}
- .ust:has(.hm[aria-expanded="true"]) .logo,.nxh:has(.hm[aria-expanded="true"]) .logo,.nxh:has(.hm[aria-expanded="true"]) .dl-box,.ust:has(.hm[aria-expanded="true"]) .dl-box{visibility:visible!important;display:flex}
+ .ust:has(.hm[aria-expanded="true"]) .logo,.nxh:has(.hm[aria-expanded="true"]) .logo,.ust:has(.hm[aria-expanded="true"]) .dl-box{visibility:visible!important;display:flex}
  .nxh:has(.hm[aria-expanded="true"]) .gir,.nxh:has(.hm[aria-expanded="true"]) .nxbt{display:none!important}
 
  /* menü gövdesi */
@@ -278,12 +275,8 @@ html:not([data-kon]) .kst,html:not([data-kon]) .kst2{display:none!important}
 
 @media(max-width:1060px){
  html body:has(.mm.ac) div.mbar.mbar,html body.kilit div.mbar.mbar{display:grid!important}
- .ust .logo,.nxh .logo{flex:0 1 auto!important;min-width:0!important;width:auto!important;margin-right:auto}
- .ust .logo img,.nxh .logo img{width:auto!important;max-width:138px!important;height:auto!important}
  .dl-box{margin-left:auto}
- .ust .bar,.nxh .bar{flex-wrap:nowrap!important;padding:10px 10px 10px 14px!important}
 }
-@media(max-width:380px){.ust .logo img,.nxh .logo img{max-width:112px!important}.dl-lg,.dl-ph,html body .ust .hm,html body .nxh .hm{height:42px!important}.dl-ph,html body .ust .hm,html body .nxh .hm{width:42px!important}}
 @media(max-width:1060px){html body .ek-alt,html body .kmb{display:none!important}}
 @media(max-width:1060px){html body .mm .mm-l{padding-bottom:0!important;margin-bottom:0!important}}
 /* çözüm kartları: 3D ikon, kutusuz (Dijipak düzeni) */
@@ -291,3 +284,27 @@ html body .mm .mm-g a i{background:none!important;width:64px!important;height:64
 html body .mm .mm-g a i img{width:60px!important;height:60px!important;display:block;object-fit:contain}
 /* mobil üst satır: logonun yanında Aa|TR ve telefon düğmesi yok; dil menünün içindeki DİL bölümünden seçilir */
 @media(max-width:1060px){html body .ust .dl-box,html body .nxh .dl-box{display:none!important}}
+
+/* logo: mobilde eski boyut; menü açılınca küçük işaret (logo-mark-s.png) */
+.lg-mark{display:none}
+@media(max-width:1060px){
+ .ust:has(.hm[aria-expanded="true"]) .logo img:not(.lg-mark){display:none!important}
+ .ust:has(.hm[aria-expanded="true"]) .logo .lg-mark{display:block!important;height:40px!important;width:auto!important}
+}
+html body .ust .logo img.lg-mark,html body .nxh .logo img.lg-mark{display:none!important}
+@media(max-width:1060px){
+ html body .ust:has(.hm[aria-expanded="true"]) .logo img.lg-mark,html body .nxh:has(.hm[aria-expanded="true"]) .logo img.lg-mark{display:block!important;height:40px!important;width:auto!important;max-width:none!important}
+}
+@media(max-width:1060px){html body .nxh:has(.hm[aria-expanded="true"]) .logo img:not(.lg-mark),html body .ust:has(.hm[aria-expanded="true"]) .logo img:not(.lg-mark){display:none!important}}
+@media(max-width:1060px){html body .ust .logo img.lg-mark,html body .nxh .logo img.lg-mark{width:57px!important;height:40px!important;aspect-ratio:auto!important;object-fit:contain!important;max-width:none!important}}
+/* menü açıkken (başlıkta .ac) logo küçük işarete geçer */
+@media(max-width:1060px){
+ html body .ust.ac .logo img:not(.lg-mark),html body .nxh.ac .logo img:not(.lg-mark){display:none!important}
+ html body .ust.ac .logo img.lg-mark,html body .nxh.ac .logo img.lg-mark{display:block!important;width:57px!important;height:40px!important;aspect-ratio:auto!important;max-width:none!important;object-fit:contain!important}
+}
+/* menü açıkken (html.mnu-open): logo küçük işarete geçer, dil düğmesi gizlenir */
+@media(max-width:1060px){
+ html.mnu-open .logo img:not(.lg-mark){display:none!important}
+ html.mnu-open .logo img.lg-mark{display:block!important;width:57px!important;height:40px!important;aspect-ratio:auto!important;max-width:none!important;object-fit:contain!important}
+ html.mnu-open .dl-box,html.mnu-open .ust .dl-box,html.mnu-open .nxh .dl-box{display:none!important}
+}
