@@ -2,6 +2,6 @@
 .ek-odeme { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 14px 16px 6px; }
 .ek-odeme img { height: 28px; width: auto; max-width: 96px; background: #fff; border-radius: 8px; padding: 6px 10px; box-sizing: content-box; }
 .ek-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 28px; }
-.ek-izgara > div { display: flex; align-items: center; justify-content: center; min-height: 72px; background: #fff; border: 1px solid #e6e1ea; border-radius: 12px; padding: 10px; }
+.ek-izgara > div { display: flex; align-items: center; justify-content: center; min-height: 72px; background: #fff; border: 1px solid var(--p-e6e1ea,#e6e1ea); border-radius: 12px; padding: 10px; }
 .ek-izgara img { max-height: 44px; width: auto; max-width: 130px; height: auto; }
 .ek-izgara h3 { width: 100%; margin: 22px 0 0; font-size: 15px; }

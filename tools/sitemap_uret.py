@@ -118,6 +118,7 @@ def normal_ozet(icerik):
     """İçerik olmayan değişiklikleri (etiket kodu, önbellek sürümü, boşluk) çıkarıp özet alır."""
     t = _GTM.sub("", icerik)
     t = _STUB.sub("", t)
+    t = re.sub(r"<script>/\*renk\*/.*?</script>", "", t, flags=re.S)
     t = _SURUM.sub("", t)
     t = re.sub(r"\s+", " ", t)
     return hashlib.sha1(t.encode("utf-8")).hexdigest()[:12]

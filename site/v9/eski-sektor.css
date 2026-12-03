@@ -55,7 +55,7 @@
 .eski .set{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .eski .set>div{border-radius:20px;padding:22px 24px}
 .eski .set>div:first-child{background:#ffffff;box-shadow:0 12px 30px #59677b3a}
-.eski .set>div:last-child{color:#2b3340;background:#F6ECF6;box-shadow:0 14px 34px #3f495755}
+.eski .set>div:last-child{color:#2b3340;background:var(--p-f6ecf6,#f6ecf6);box-shadow:0 14px 34px #3f495755}
 .eski .set h3{font-size:16px;margin-bottom:12px;color:var(--n)}
 .eski .set>div:last-child h3{color:#2b3340}
 .eski .set h3[style]{margin-top:24px!important}
@@ -69,7 +69,7 @@
 .eski .note2{margin-top:12px;font-size:13px;color:#e0e4e9}
 
 /* akış */
-.eski .sq{background:#F6ECF6;color:#2b3340}
+.eski .sq{background:var(--p-f6ecf6,#f6ecf6);color:#2b3340}
 .eski .sq .sh.one h2{color:#2b3340}
 .eski .seq{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:q}
 .eski .seq li{counter-increment:q;position:relative}
@@ -79,11 +79,11 @@
 .eski .seq li:not(:last-child):after{content:"";position:absolute;top:22px;left:62px;right:-12px;height:2px;background:#98a4b5}
 .eski .seq time{display:block;font-weight:800;font-size:18px;color:#a0abbb}
 .eski .seq b{display:block;font-size:16px;margin:2px 0 4px}
-.eski .seq p{font-size:14px;color:#F6ECF6}
+.eski .seq p{font-size:14px;color:var(--p-f6ecf6,#f6ecf6)}
 
 /* paket bandı */
 .eski .ctab{padding:36px 0}
-.eski .cta2{display:flex;align-items:center;justify-content:space-between;gap:28px;border-radius:22px;padding:28px 36px;color:#2b3340;background:#F6ECF6;box-shadow:0 16px 40px #59677b4d}
+.eski .cta2{display:flex;align-items:center;justify-content:space-between;gap:28px;border-radius:22px;padding:28px 36px;color:#2b3340;background:var(--p-f6ecf6,#f6ecf6);box-shadow:0 16px 40px #59677b4d}
 .eski .cta2>div{min-width:0}.eski .cta2 h2{font-size:28px;line-height:1.15}.eski .cta2 p{margin-top:8px;color:#2b3340;max-width:620px}
 .eski .cta2 .pill{flex:none;padding:14px 28px;font-size:15px}
 
@@ -150,4 +150,4 @@
  .eski .sh.one h2,.eski .sss h2{font-size:25px}
  .eski .dkk .big{font-size:26px}
 }
-@media(max-width:1060px){.eski .dkk{background:#F6ECF6}}
+@media(max-width:1060px){.eski .dkk{background:var(--p-f6ecf6,#f6ecf6)}}
