@@ -96,3 +96,6 @@
 @media(max-width:640px){.sx-saat{top:38px}.sx-saat b{font-size:46px}.sx-ms{top:122px}.sx-bd{padding:9px 10px}.sx-bd p{font-size:12.5px}.sx-gen .sx-ms{transform:translateY(-44px)}}
 .sx-az .sx-saat{transform:translateY(-26px) scale(.62)}.sx-az .sx-ms{transform:translateY(-58px)}
 .sx-gen .sx-saat small{opacity:0}
+
+/* sayfalara taşınan seçicide sayfa içi .g kuralı ile çakışmayı önler */
+.sx-ls .sx-dr{display:block!important;width:auto!important;grid-template-columns:none!important;gap:0!important;margin:0!important;justify-self:end}
