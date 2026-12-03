@@ -61,7 +61,7 @@ VARSAYILAN = {
     "firma_tarama": {"acik": True, "son": ""},
     "demo": {"acik": True},
     "lisans": {"acik": True},
-    "indexnow": {"acik": True, "anahtar": "", "son": ""},
+    "indexnow": {"acik": True, "anahtar": "", "son": "", "ana_acik": True, "ana_alan": "onlinekaydet.com", "ana_son": {}},
 }
 GIZLI = (("yayin", "token"), ("cpanel", "token"))
 
@@ -269,6 +269,51 @@ def yayin_uygula(a, sha, plan):
     return yazilan, yeniden
 
 
+def indexnow_ana(a, yazilan, docroot=None, post=None):
+    """Yayında değişen sayfaları IndexNow ile Bing/Yandex'e hemen bildirir (platformun kendi alan adı).
+    Yalnızca haritada (sitemap-*.xml) yer alan, yani dizinlenebilir sayfalar gider; önizleme/noindex sayfalar gitmez.
+    Doğrulama dosyası (<anahtar>.txt) sitenin kök klasörüne yazılır."""
+    from urllib.parse import urlparse
+    ix = a["indexnow"]
+    if not ix.get("acik") or not ix.get("ana_acik", True) or not ix.get("anahtar"):
+        return {"durum": "kapali"}
+    alan = ix.get("ana_alan") or "onlinekaydet.com"
+    docroot = docroot or _hedef_kokler()["docroot"]
+    if not os.path.isdir(docroot):
+        return {"durum": "kok_yok"}
+    anahtar = ix["anahtar"]
+    kf = os.path.join(docroot, anahtar + ".txt")
+    try:
+        mevcut = open(kf, encoding="utf-8").read().strip() if os.path.isfile(kf) else ""
+    except OSError:
+        mevcut = ""
+    if mevcut != anahtar:
+        with open(kf, "w", encoding="utf-8") as fh:
+            fh.write(anahtar)
+    izinli = set()
+    import glob as _glob
+    for f in _glob.glob(os.path.join(docroot, "sitemap-*.xml")):
+        if f.endswith(("-gorsel.xml", "-video.xml")):
+            continue
+        try:
+            txt = open(f, encoding="utf-8").read()
+        except OSError:
+            continue
+        for u in re.findall(r"<url><loc>([^<]+)</loc>", txt):
+            izinli.add(urlparse(u).path or "/")
+    urls = []
+    for gp in yazilan:
+        if gp.startswith("site/") and gp.endswith(".html") and "/" not in gp[5:]:
+            yol = "/" if gp == "site/index.html" else "/" + gp[5:]
+            if yol in izinli:
+                urls.append("https://%s%s" % (alan, yol))
+    if not urls:
+        return {"durum": "degisen_yok"}
+    body = {"host": alan, "key": anahtar, "keyLocation": "https://%s/%s.txt" % (alan, anahtar), "urlList": urls[:500]}
+    r = (post or requests.post)("https://api.indexnow.org/indexnow", json=body, timeout=20)
+    return {"durum": "gitti" if r.status_code in (200, 202) else "hata", "kod": r.status_code, "adet": len(body["urlList"])}
+
+
 async def yayin_calistir(db, zorla=False):
     a = await ayar(db)
     y = a["yayin"]
@@ -298,6 +343,11 @@ async def yayin_calistir(db, zorla=False):
                     asyncio.create_task(kanca(list(yazilan)))
             except Exception as ex:                 # noqa: BLE001
                 log.warning("yayin sonrasi gsc: %s", ex)
+            try:                                    # Bing/Yandex: değişen sayfalar IndexNow ile hemen bildirilir
+                ixs = await asyncio.to_thread(indexnow_ana, a, list(yazilan))
+                await kaydet(db, "indexnow.ana_son", {"at": _now(), **ixs})
+            except Exception as ex:                 # noqa: BLE001
+                log.warning("yayin sonrasi indexnow: %s", ex)
             await notify.notify_owner(db.main(), "Yayın tamam: %s · %d dosya%s" % (sha[:8], len(yazilan), " · uygulama yeniden başlıyor" if yeniden else ""), "yayin")
         return {"durum": "yayinlandi", **sonuc}
     except Exception as e:                          # noqa: BLE001

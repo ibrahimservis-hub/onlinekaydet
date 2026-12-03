@@ -32,7 +32,7 @@ import notify
 log = logging.getLogger("gsc_auto")
 SCOPE = "https://www.googleapis.com/auth/webmasters"
 API = "https://searchconsole.googleapis.com"
-DEFAULTS = {"auto": True, "interval_h": 24, "sitemaps": [], "inspect_per_run": 40, "analytics": True, "yayin_sonrasi": True, "cron_key": "",
+DEFAULTS = {"auto": True, "interval_h": 24, "sitemaps": [], "inspect_per_run": 40, "analytics": True, "yayin_sonrasi": True, "sitemap_saglik": {}, "saglik_imza": "", "cron_key": "",
             "last_run": "", "last_result": {}, "last_error": "", "last_error_day": ""}
 
 
@@ -95,6 +95,38 @@ def discover_sitemaps(site_url):
     return list(dict.fromkeys(out))
 
 
+def index_cocuklari(sm):
+    """Sitemap index ise alt harita adresleri (değilse boş liste)."""
+    try:
+        r = _get(sm, timeout=20)
+    except Exception:                                   # noqa: BLE001
+        return []
+    if r.status_code != 200 or "<sitemapindex" not in r.text[:2000].lower():
+        return []
+    return [_html.unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", r.text)][:30]
+
+
+def saglik_ozeti(liste, beklenen=()):
+    """Google'daki sitemap listesinden sorunları çıkarır: [(ciddiyet, metin)]. Saf fonksiyon (test edilebilir)."""
+    sorun = []
+    yol = {x["path"]: x for x in liste}
+    for ad in beklenen:
+        if ad not in yol:
+            sorun.append(("bilgi", "Google'a henüz gönderilmemiş: " + ad))
+    for x in liste:
+        k = x["path"].rsplit("/", 1)[-1]
+        if x.get("errors"):
+            sorun.append(("hata", "%s: %d hata" % (k, x["errors"])))
+        if x.get("warnings"):
+            sorun.append(("uyari", "%s: %d uyarı" % (k, x["warnings"])))
+        gonderilen = sum(c.get("submitted", 0) for c in x.get("contents", []))
+        if not x.get("pending") and not x.get("is_index") and x.get("last_downloaded") and gonderilen == 0:
+            sorun.append(("bilgi", "%s: Google içinde adres görmedi" % k))
+        if not x.get("pending") and x.get("last_submitted") and not x.get("last_downloaded"):
+            sorun.append(("bilgi", "%s: Google henüz indirmedi" % k))
+    return sorun
+
+
 def register(api_router, db, deps):
     PANEL_URL = os.environ.get("PANEL_PUBLIC_URL", "https://bayi.servisplus.net.tr")
     require_admin = deps["require_admin"]
@@ -145,7 +177,7 @@ def register(api_router, db, deps):
             "last_run": c["last_run"], "last_result": c["last_result"], "last_error": c["last_error"],
             "cron_url": f"{PANEL_URL}/api/public/gsc/cron?k={c['cron_key']}",
             "redirect_uri": f"{PANEL_URL}/api/public/gsc/oauth/callback",
-            "inspected": total, "indexed": ok,
+            "inspected": total, "indexed": ok, "sitemap_health": c.get("sitemap_saglik") or {},
         }
 
     @api_router.put("/admin/gsc/config")
@@ -252,21 +284,43 @@ def register(api_router, db, deps):
             await db.app_settings.update_one({"_id": "mkt"}, {"$set": {"google.gsc_site": auto}}, upsert=True)
         return {"sites": lst, "auto": auto, "selected": g.get("gsc_site") or auto}
 
+    def _norm_sm(s, parent=""):
+        return {"path": s.get("path"), "parent": parent, "is_index": bool(s.get("isSitemapsIndex")), "last_submitted": s.get("lastSubmitted", ""),
+                "last_downloaded": s.get("lastDownloaded", ""), "pending": s.get("isPending", False),
+                "errors": int(s.get("errors", 0) or 0), "warnings": int(s.get("warnings", 0) or 0),
+                "contents": [{"type": c.get("type"), "submitted": int(c.get("submitted", 0) or 0), "indexed": int(c.get("indexed", 0) or 0)} for c in s.get("contents", [])]}
+
+    async def sitemap_oku(cfg, g):
+        """Google'daki tüm sitemap'ler; index ise alt haritaları altına eklenir."""
+        site = g.get("gsc_site") or cfg["site_url"] + "/"
+        base = f"/webmasters/v3/sites/{quote(site, safe='')}/sitemaps"
+        r = await api_call("GET", base)
+        need_ok(r)
+        out = []
+        for s_ in r.json().get("sitemap", []):
+            out.append(_norm_sm(s_))
+            if s_.get("isSitemapsIndex"):
+                try:
+                    rc = await api_call("GET", base + "?sitemapIndex=" + quote(s_.get("path", ""), safe=""))
+                    if rc.status_code == 200:
+                        out += [_norm_sm(c_, s_.get("path", "")) for c_ in rc.json().get("sitemap", [])]
+                except Exception:                       # noqa: BLE001
+                    pass
+        seen, uniq = set(), []
+        for x in out:
+            if x["path"] in seen:
+                continue
+            seen.add(x["path"])
+            uniq.append(x)
+        return uniq
+
     @api_router.get("/admin/gsc/sitemaps")
     async def sitemaps(_: dict = adm):
         cfg, g = await google()
-        site = g.get("gsc_site") or cfg["site_url"] + "/"
         try:
-            r = await api_call("GET", f"/webmasters/v3/sites/{quote(site, safe='')}/sitemaps")
+            return await sitemap_oku(cfg, g)
         except Exception as e:                          # noqa: BLE001
             raise HTTPException(502, str(e)[:250])
-        need_ok(r)
-        out = []
-        for s in r.json().get("sitemap", []):
-            out.append({"path": s.get("path"), "last_submitted": s.get("lastSubmitted", ""), "last_downloaded": s.get("lastDownloaded", ""),
-                        "pending": s.get("isPending", False), "errors": int(s.get("errors", 0) or 0), "warnings": int(s.get("warnings", 0) or 0),
-                        "contents": [{"type": c.get("type"), "submitted": int(c.get("submitted", 0) or 0), "indexed": int(c.get("indexed", 0) or 0)} for c in s.get("contents", [])]})
-        return out
 
     @api_router.delete("/admin/gsc/sitemaps")
     async def sitemap_delete(path: str, _: dict = adm):
@@ -284,7 +338,10 @@ def register(api_router, db, deps):
             return []
         site = g.get("gsc_site") or cfg["site_url"] + "/"
         sent, errs = [], []
-        for sm in sms:
+        tum = list(sms)
+        for sm in sms:                                   # index ise alt haritalar da ayrıca gönderilir (Google'da ayrı satır görünür)
+            tum += [c for c in await asyncio.to_thread(index_cocuklari, sm) if c not in tum]
+        for sm in tum[:40]:
             r = await api_call("PUT", f"/webmasters/v3/sites/{quote(site, safe='')}/sitemaps/{quote(sm, safe='')}")
             if r.status_code in (200, 204):
                 sent.append(sm)
@@ -294,6 +351,29 @@ def register(api_router, db, deps):
         if errs and not sent:
             raise RuntimeError("Sitemap gönderilemedi: " + errs[0])
         return sms
+
+    async def job_saglik(cfg, g, conf, rep):
+        """Google'daki sitemap durumunu okur; hata/uyarı varsa kaydeder ve (değiştiyse) sahibe bildirir."""
+        liste = await sitemap_oku(cfg, g)
+        beklenen = []
+        for sm in (conf["sitemaps"] or await asyncio.to_thread(discover_sitemaps, cfg["site_url"])):
+            beklenen += await asyncio.to_thread(index_cocuklari, sm)
+        sorun = saglik_ozeti(liste, beklenen)
+        ozet = {"at": _now(), "toplam": len(liste), "hata": sum(1 for k, _ in sorun if k == "hata"), "uyari": sum(1 for k, _ in sorun if k == "uyari"), "bilgi": sum(1 for k, _ in sorun if k == "bilgi"),
+                "sorunlar": [{"k": k, "m": m} for k, m in sorun][:30],
+                "gonderilen": sum(c.get("submitted", 0) for x in liste if not x["is_index"] for c in x["contents"] if c.get("type") == "web"),
+                "dizinde": sum(c.get("indexed", 0) for x in liste if not x["is_index"] for c in x["contents"] if c.get("type") == "web")}
+        rep["saglik"] = {k: ozet[k] for k in ("toplam", "hata", "uyari")}
+        alarm = [(k, m) for k, m in sorun if k in ("hata", "uyari")]          # "bilgi" (Google henüz işlemedi) bildirim üretmez
+        imza = "|".join(sorted(m for _, m in alarm))
+        upd = {"sitemap_saglik": ozet}
+        if imza and imza != conf.get("saglik_imza", ""):
+            try:
+                await notify.notify_owner(db, "Google'daki site haritalarında sorun var: " + "; ".join(m for _, m in alarm[:4]), kind="gsc_sitemap")
+            except Exception:                           # noqa: BLE001
+                pass
+        upd["saglik_imza"] = imza
+        await save(upd)
 
     async def job_inspect(cfg, g, conf, rep, sms, only=None):
         n = int(conf["inspect_per_run"])
@@ -366,7 +446,7 @@ def register(api_router, db, deps):
                 elif r_.endswith(".html") and not r_.startswith(("tema-onizleme/", "v7/")) and not r_.endswith("-onizleme.html"):
                     sayfalar.append(site_url + "/" + r_)
             sayfalar = list(dict.fromkeys(sayfalar))
-            site_degisti = any(y in ("site/sitemap.xml", "site/robots.txt") for y in yollar)
+            site_degisti = any(y == "site/robots.txt" or (y.startswith("site/sitemap") and y.endswith(".xml")) for y in yollar)
             if not sayfalar and not site_degisti:
                 return
             rep = {"at": _now(), "kaynak": "yayin", "degisen_sayfa": len(sayfalar)}
@@ -383,7 +463,7 @@ def register(api_router, db, deps):
 
     globals()["YAYIN_SONRASI"] = yayin_sonrasi
 
-    async def run(parts=("sitemap", "inspect", "analytics")):
+    async def run(parts=("sitemap", "saglik", "inspect", "analytics")):
         cfg, g = await google()
         conf = await get_conf()
         rep = {"at": _now()}
@@ -399,6 +479,11 @@ def register(api_router, db, deps):
         sms = []
         if "sitemap" in parts:
             sms = await job_sitemaps(cfg, g, conf, rep)
+        if "saglik" in parts:
+            try:
+                await job_saglik(cfg, g, conf, rep)
+            except Exception as e:                      # noqa: BLE001
+                rep["saglik_error"] = str(e)[:200]
         if "inspect" in parts:
             await job_inspect(cfg, g, conf, rep, sms or conf["sitemaps"])
         if "analytics" in parts and conf["analytics"]:
@@ -427,7 +512,7 @@ def register(api_router, db, deps):
 
     @api_router.post("/admin/gsc/run")
     async def run_now(payload: dict, _: dict = adm):
-        parts = [p for p in (payload.get("parts") or ["sitemap", "inspect", "analytics"]) if p in ("sitemap", "inspect", "analytics")]
+        parts = [p for p in (payload.get("parts") or ["sitemap", "saglik", "inspect", "analytics"]) if p in ("sitemap", "saglik", "inspect", "analytics")]
         try:
             return await run_safe(tuple(parts))
         except Exception as e:                          # noqa: BLE001
@@ -439,7 +524,7 @@ def register(api_router, db, deps):
         if not secrets.compare_digest(k or "x", c["cron_key"]):
             raise HTTPException(403, "Yetkisiz")
         try:
-            rep = await run_safe(("sitemap", "inspect", "analytics"))
+            rep = await run_safe(("sitemap", "saglik", "inspect", "analytics"))
             return {"ok": True, "submitted": (rep.get("sitemaps") or {}).get("submitted"), "inspected": rep.get("inspected", 0)}
         except Exception as e:                          # noqa: BLE001
             return {"ok": False, "error": str(e)[:200]}
@@ -486,7 +571,7 @@ def register(api_router, db, deps):
             if last and datetime.fromisoformat(last) > datetime.now(timezone.utc) - timedelta(hours=int(c["interval_h"])):
                 return
             await save({"last_run": _now()})              # çifte çalışmayı önle
-            await run_safe(("sitemap", "inspect", "analytics"))
+            await run_safe(("sitemap", "saglik", "inspect", "analytics"))
         except Exception as e:                          # noqa: BLE001
             log.warning("gsc auto: %s", e)
 
