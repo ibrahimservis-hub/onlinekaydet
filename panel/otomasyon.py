@@ -859,14 +859,28 @@ def register(api_router, db, deps):
     async def o_get(_: dict = Depends(require_admin)):
         sahip_mi()
         a = await ayar(db)
-        return {"ayar": maskeli(a), "asama": ASAMA}
+        return {"ayar": maskeli(a), "asama": ASAMA, "cron_anahtar": imza(a["anahtar"], "cron")}
+
+    @api_router.get("/public/otomasyon/cron")
+    async def o_cron(k: str = ""):
+        """cPanel Cron'dan 5 dakikada bir çağrılır: uygulamayı uyanık tutar ve yayını (GitHub) kontrol edip uygular.
+        Diğer otomatik işler (sağlık, yedek, hatırlatma) arka planda kendi aralıklarıyla çalışır."""
+        a = await ayar(db)
+        if not hmac.compare_digest(k or "x", imza(a["anahtar"], "cron")):
+            raise HTTPException(403, "Yetkisiz")
+        try:
+            y = await yayin_calistir(db)
+        except Exception as e:                      # noqa: BLE001
+            y = {"durum": "hata", "hata": str(e)[:160]}
+        asyncio.create_task(hook(db))
+        return {"ok": True, "yayin": y.get("durum"), "sha": y.get("sha", "")}
 
     @api_router.put("/admin/otomasyon")
     async def o_put(body: dict, _: dict = Depends(require_admin)):
         sahip_mi()
         a = await ayar(db)
         izin = {"yayin": ("acik", "repo", "dal", "token", "son_sha"), "cpanel": ("host", "port", "kullanici", "token"), "saglik": ("acik",),
-                "yedek": ("acik", "sakla"), "firma_tarama": ("acik",), "demo": ("acik",), "lisans": ("acik",), "indexnow": ("acik",)}
+                "yedek": ("acik", "sakla"), "firma_tarama": ("acik",), "demo": ("acik",), "lisans": ("acik",), "indexnow": ("acik", "ana_acik")}
         set_ = {}
         for g, alanlar in izin.items():
             for k in alanlar:
@@ -875,7 +889,7 @@ def register(api_router, db, deps):
                 v = body[g][k]
                 if (g, k) in GIZLI and (not v or str(v).startswith("••••")):
                     continue
-                if k == "acik":
+                if k in ("acik", "ana_acik"):
                     v = bool(v)
                 elif k in ("port", "sakla"):
                     v = max(1, min(65535, int(v or 0)))

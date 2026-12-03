@@ -475,6 +475,7 @@ async function vOto(){const r=await api("/admin/otomasyon"),a=r.ayar,y=a.yayin,s
  <div class="cd"><h3>Otomatik yayın</h3><div class="sub">GitHub'daki <b>${esc(y.repo)}</b> deposunun <b>${esc(y.dal)}</b> dalı 5 dakikada bir kontrol edilir. Yeni commit gelince değişen site, panel ve tema dosyaları sunucuya yazılır; Python dosyalarından biri hatalıysa hiçbir dosya yazılmaz.</div><div class="bd">
   ${otoAc("oy_acik",y.acik)}
   <div class="row2" style="margin-top:10px"><div class="fd"><label>Son yayınlanan commit</label><input id="oy_sha" class="in" value="${esc(y.son_sha)}"></div><div class="fd"><label>GitHub erişim anahtarı (depo gizliyse)</label><input id="oy_tok" class="in" placeholder="${esc(y.token||"boş: herkese açık depo")}"></div></div>
+  <div class="mu sm" style="margin-top:8px">Uygulama boştayken uyuyabildiği için kontrolün düzenli çalışması için cPanel › Cron Jobs › <b>5 dakikada bir</b> şu komutu ekleyin:<input class="in" readonly onclick="this.select()" style="margin-top:4px;font-family:monospace;font-size:12px" value="curl -s -o /dev/null -m 120 '${location.origin}/api/public/otomasyon/cron?k=${esc(r.cron_anahtar||"")}'"></div>
   <div class="mu sm">Son kontrol: ${y.son_kontrol?esc(y.son_kontrol.replace("T"," ").slice(0,16)):"—"}${yr.sha?` · son yayın ${esc(yr.sha)} (${yr.yazilan} dosya) ${esc(yr.mesaj||"")}`:""}</div>
   ${y.son_hata?`<div class="note er" style="margin-top:8px">${esc(y.son_hata)}</div>`:""}
   <div style="display:flex;gap:8px;margin-top:10px"><button class="bt o" onclick="otoKaydet()">Kaydet</button><button class="bt" onclick="otoYayin()">Şimdi yayınla</button></div></div></div>
@@ -490,15 +491,21 @@ async function vOto(){const r=await api("/admin/otomasyon"),a=r.ayar,y=a.yayin,s
   <tr><td><b>Firma taramaları</b><div class="mu sm">Anket, randevu hatırlatma, satış sonrası hatırlatma ve Google yorum isteği her firmada çalışır.</div></td><td>${otoAc("of_acik",a.firma_tarama.acik)}</td><td><button class="bt sm" onclick="otoIs('firma')">Şimdi çalıştır</button></td></tr>
   <tr><td><b>Demo → satış mesajları</b><div class="mu sm">Kısa demoda 3. ve 6. gün; kampanyalı ücretsiz dönemde 3. gün, bitişe 30 ve 7 gün kala, son gün ve süre bitince SMS. Bağlantı demo hesabını satın almaya çevirir, kayıtlar korunur.</div></td><td>${otoAc("od_acik",a.demo.acik)}</td><td><button class="bt sm" onclick="otoIs('demo')">Şimdi çalıştır</button></td></tr>
   <tr><td><b>Lisans yenileme hatırlatması</b><div class="mu sm">Bitime 30, 14, 7, 3, 1 gün kala ve bittiği gün firmaya SMS ve e-posta, yenileme bağlantısıyla.</div></td><td>${otoAc("ol_acik",a.lisans.acik)}</td><td><button class="bt sm" onclick="otoIs('lisans')">Şimdi çalıştır</button></td></tr>
-  <tr><td><b>Müşteri siteleri: IndexNow</b><div class="mu sm">Yayındaki müşteri sitelerinin sitemap adresleri günde bir kez Bing ve Yandex'e bildirilir.</div></td><td>${otoAc("oi_acik",a.indexnow.acik)}</td><td><button class="bt sm" onclick="otoIs('indexnow')">Şimdi gönder</button></td></tr>
+  <tr><td><b>Müşteri siteleri: IndexNow</b><div class="mu sm">Yayındaki müşteri sitelerinin sitemap adresleri günde bir kez, onlinekaydet.com'un değişen sayfaları ise her yayında Bing ve Yandex'e bildirilir.</div></td><td>${otoAc("oi_acik",a.indexnow.acik)}<label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px"><input type="checkbox" id="oi_ana" ${a.indexnow.ana_acik!==false?"checked":""}> onlinekaydet.com yayında</label></td><td><button class="bt sm" onclick="otoIs('indexnow')">Şimdi gönder</button></td></tr>
  </table><div style="padding:12px 14px"><button class="bt o" onclick="otoKaydet()">Kaydet</button></div></div></div>`,"Otomasyon","Yayın, alan adı, sağlık, yedek ve hatırlatmalar");}
 const ck=id=>$("#"+id)?$("#"+id).checked:undefined;
-const otoKaydet=()=>guard(async()=>{const b={yayin:{acik:ck("oy_acik"),son_sha:$("#oy_sha").value.trim()},cpanel:{kullanici:$("#oc_k").value.trim(),host:$("#oc_h").value.trim(),port:$("#oc_p").value.trim()},
- saglik:{acik:ck("os_acik")},yedek:{acik:ck("oe_acik")},firma_tarama:{acik:ck("of_acik")},demo:{acik:ck("od_acik")},lisans:{acik:ck("ol_acik")},indexnow:{acik:ck("oi_acik")}};
+const otoKaydet=()=>guard(async()=>{const sh=$("#oy_sha"),b={yayin:{acik:ck("oy_acik")},cpanel:{kullanici:$("#oc_k").value.trim(),host:$("#oc_h").value.trim(),port:$("#oc_p").value.trim()},
+ saglik:{acik:ck("os_acik")},yedek:{acik:ck("oe_acik")},firma_tarama:{acik:ck("of_acik")},demo:{acik:ck("od_acik")},lisans:{acik:ck("ol_acik")},indexnow:{acik:ck("oi_acik"),ana_acik:ck("oi_ana")}};
+ if(sh&&sh.value.trim()!==sh.defaultValue.trim())b.yayin.son_sha=sh.value.trim();
  if($("#oy_tok").value.trim())b.yayin.token=$("#oy_tok").value.trim();if($("#oc_t").value.trim())b.cpanel.token=$("#oc_t").value.trim();
  await api("/admin/otomasyon",{method:"PUT",body:b})},"Kaydedildi");
-const otoYayin=()=>guard(async()=>{toast("Yayın kontrol ediliyor…");const r=await api("/admin/otomasyon/yayin",{method:"POST"});
- toast({guncel:"Sunucu güncel",yayinlandi:"Yayınlandı: "+(r.yazilan||0)+" dosya",hata:"Hata: "+(r.hata||""),kapali:"Kapalı",baska_islem_suruyor:"Başka bir yayın sürüyor"}[r.durum]||r.durum,r.durum==="hata")});
+const otoYayin=async()=>{const bt=event&&event.currentTarget;if(bt)bt.disabled=true;toast("Yayın kontrol ediliyor… (30 sn kadar sürebilir)");
+ const M={guncel:"Sunucu zaten güncel",yayinlandi:"Yayınlandı",hata:"Hata",kapali:"Otomatik yayın kapalı (üstteki Açık kutusunu işaretleyip Kaydet)",baska_islem_suruyor:"Başka bir yayın sürüyor, 1-2 dk sonra tekrar deneyin"};
+ try{const r=await api("/admin/otomasyon/yayin",{method:"POST"});
+  toast((M[r.durum]||r.durum)+(r.durum==="yayinlandi"?": "+(r.yazilan||0)+" dosya"+(r.yeniden_baslatma?" · uygulama yeniden başlıyor, ekran 15 sn sonra yenilenir":""):"")+(r.hata?": "+r.hata:""),r.durum==="hata");
+  setTimeout(()=>render(true),r.yeniden_baslatma?15000:300)}
+ catch(e){toast("Bağlantı kesildi: uygulama yeniden başlıyor olabilir. 15 sn sonra durum kontrol edilir.",1);setTimeout(()=>render(true),15000)}
+ finally{if(bt)bt.disabled=false}};
 const otoCp=()=>guard(async()=>{const r=await api("/admin/otomasyon/cpanel-test",{method:"POST"});toast(r.ok?`cPanel bağlı: ${r.alan_sayisi} alan adı, ${r.ssl_sayisi} sertifika`:"cPanel: "+r.hata,!r.ok)});
 const otoSaglik=()=>guard(async()=>{toast("Kontrol ediliyor…");await api("/admin/otomasyon/saglik",{method:"POST"})},"Kontrol tamam");
 const otoIs=n=>guard(async()=>{const r=await api("/admin/otomasyon/calistir/"+n,{method:"POST"});toast("Tamam"+(r.sonuc!=null?": "+r.sonuc:""))});
