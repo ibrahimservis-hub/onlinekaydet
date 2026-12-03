@@ -47,4 +47,4 @@
 - [Hazır web sitesi](https://onlinekaydet.com/web-sitesi.html)
 
 ## Diğer
-- [Site haritası](https://onlinekaydet.com/sitemap.xml)
+- [Site haritası (bölümlü)](https://onlinekaydet.com/sitemap.xml)
