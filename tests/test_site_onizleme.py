@@ -1,0 +1,66 @@
+"""Ana sayfadaki site oluşturma alanı: istek çözümleme, önizleme uyarlama, talep gönderme."""
+import json, subprocess, sys, time, os
+from playwright.sync_api import sync_playwright
+KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
+ok, bad = [], []
+def t(ad, f):
+    try: f(); ok.append(ad); print("  ✓", ad)
+    except Exception as e: bad.append(ad); print("  ✗", ad, repr(e)[:300])
+srv = subprocess.Popen([sys.executable, "-m", "http.server", "8798", "--bind", "127.0.0.1"], cwd=KOK, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1)
+B = "http://127.0.0.1:8798"
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 900})
+        errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("**/googletagmanager.com/**", lambda r: r.abort())
+        pg.goto(B + "/index.html?renk=erik"); pg.wait_for_function("window.SiteKur")
+        coz = lambda s, f="": pg.evaluate("([s,f])=>SiteKur.coz(s,f)", [s, f])
+        def c1():
+            r = coz("Çankaya'da bir çiçekçi sitesi istiyorum"); assert (r["tema"], r["ilce"], r["il"]) == ("15", "Çankaya", "Ankara"), r
+        def c2():
+            r = coz("Kadıköy'de kuaför salonu için site"); assert (r["tema"], r["ilce"], r["il"]) == ("07", "Kadıköy", "İstanbul"), r
+        def c3():
+            r = coz("İzmir'de diş kliniği, adı \"Gülümse Diş\" olsun"); assert r["tema"] == "09" and r["firma"] == "Gülümse Diş" and r["il"] == "İzmir", r
+        def c4():
+            r = coz("Yenimahalle kombi klima servisi"); assert r["tema"] == "01" and r["il"] == "Ankara", r
+        def c5():
+            r = coz("bir şey yapsın", "Mavi Ev"); assert r["tema"] == "" and r["firma"] == "Mavi Ev", r
+        def c6():
+            r = coz("Keçiören'de pastane ve fırın"); assert r["tema"] == "16" and r["ilce"] == "Keçiören", r
+        for n, f in [("çiçekçi + Çankaya", c1), ("kuaför + Kadıköy", c2), ("diş kliniği + tırnaklı firma adı", c3), ("kombi + Yenimahalle", c4), ("sektör bulunamazsa tema boş, firma alanı korunur", c5), ("pastane + Keçiören", c6)]: t(n, f)
+        def akis():
+            pg.fill("#sk-t", "Çankaya'da bir çiçekçi sitesi istiyorum"); pg.fill("#sk-f", "")
+            pg.click("#sk-form button[type=submit]"); pg.wait_for_url("**/site-onizleme.html*")
+            assert "t=15" in pg.url and "Çankaya" in pg.url or "%C3%87ankaya" in pg.url, pg.url
+            pg.wait_for_selector("#fr.h", timeout=15000)
+            fr = pg.frame_locator("#fr"); fr.locator("body").wait_for()
+            txt = pg.frame(url="**/tema-onizleme/**").evaluate("document.body.innerText")
+            assert "Çankaya Çiçekçilik" in txt and "Çankaya / Ankara" in txt, txt[:300]
+            assert "Bahar Çiçek" not in txt and "Bornova" not in txt and "0532" not in txt
+            lg = pg.frame(url="**/tema-onizleme/**").evaluate("document.querySelector('svg.lgo text')?.textContent")
+            assert lg == "Çankaya Çiçekçilik", lg
+        t("form → önizleme sayfası → tema kişiselleştirilir (ad, yer, telefon, logo)", akis)
+        def bos():
+            pg.goto(B + "/index.html?renk=erik"); pg.fill("#sk-t", "ab"); pg.click("#sk-form button[type=submit]")
+            assert "yazın" in pg.inner_text("#sk-form .sk-er") and "site-onizleme" not in pg.url
+        t("çok kısa istek uyarı verir, sayfa değişmez", bos)
+        def secici():
+            pg.goto(B + "/index.html?renk=erik"); pg.fill("#sk-t", "bir şey yapsın"); pg.click("#sk-form button[type=submit]"); pg.wait_for_url("**/site-onizleme.html*")
+            assert pg.locator("#gr a").count() == 20 and pg.locator("#sec").is_visible()
+        t("sektör bulunamazsa 20 temalı seçim ekranı açılır", secici)
+        def talep():
+            got = {}
+            def h(route):
+                got["b"] = json.loads(route.request.post_data); route.fulfill(status=200, content_type="application/json", body='{"ok":true,"id":"x"}')
+            pg.route("**/api/public/lead", h)
+            pg.goto(B + "/site-onizleme.html?t=15&f=&i=%C3%87ankaya&l=Ankara&m=deneme"); pg.wait_for_selector("#fr.h", timeout=15000)
+            pg.click("#ac"); pg.fill("#fa", "Ayşe Yılmaz"); pg.fill("#ft", "05321234567"); pg.click("#fg")
+            pg.wait_for_selector("#ok")
+            d = got["b"]; assert d["form"] == "site-onizleme" and d["city"] == "Ankara" and d["extra"]["tema"] == "Bahar Çiçek" and d["name"] == "Ayşe Yılmaz", d
+        t("talep /api/public/lead'e doğru alanlarla gider", talep)
+        t("sayfada JavaScript hatası yok", lambda: (_ for _ in ()).throw(AssertionError(errs)) if errs else None)
+        b.close()
+finally:
+    srv.terminate()
+print("OK %d FAIL %d" % (len(ok), len(bad))); sys.exit(1 if bad else 0)
