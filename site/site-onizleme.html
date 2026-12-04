@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.ico">
 <style>
 :root{--ink:var(--p-2e1a2e,#2e1a2e);--org:var(--p-7d4a78,#7d4a78);--soft:var(--p-ebd8ec,#ebd8ec);--line:var(--p-e3cde2,#e3cde2);--bg:var(--p-f2e4f3,#f2e4f3);--fb:"Space Grotesk",system-ui,sans-serif;--fd:"Jost",system-ui,sans-serif}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--fb)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--fb)}
 a{color:inherit}
 .ob{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ob .lg{font:700 18px/1 var(--fd);text-decoration:none;letter-spacing:-.01em}
@@ -36,7 +36,7 @@ a{color:inherit}
 .fk .ac .bp{background:var(--org);border-color:var(--org);color:#fff}
 .fk .er{color:#a3173a;font-size:13px;min-height:18px;margin-top:8px}.fk small{display:block;color:#5d6270;margin-top:10px;font-size:12px}
 .hp{position:absolute;left:-9999px}
-@media(max-width:700px){.ob{padding:8px 12px}.ob .ay{display:none}.ob .bl{order:5;flex-basis:100%}}
+@media(max-width:700px){.ob{padding:8px 10px;gap:8px;flex-wrap:nowrap}.ob .lg{font-size:16px}.ob .rz,.ob .ay,.ob .bl{display:none}.ob select{flex:1;min-width:0;max-width:none;text-overflow:ellipsis;padding:0 8px}.ob .bp{padding:0 12px;white-space:nowrap}.zem.m{padding:8px 0}}
 @media(prefers-reduced-motion:reduce){.zem iframe{transition:none}}
 </style></head>
 <body>
@@ -88,7 +88,7 @@ a{color:inherit}
   $('tm').onchange=function(){location.href=adres(this.value)};
   var fr=$('fr');
   fr.addEventListener('load',function(){
-    try{S.uyarla(fr.contentDocument,c)}catch(e){}
+    try{S.uyarla(fr.contentDocument,c);var st=fr.contentDocument.createElement('style');st.textContent='a.back{display:none!important}';fr.contentDocument.head.appendChild(st)}catch(e){}
     fr.classList.add('h');
   });
   fr.src='/tema-onizleme/yeni/'+c.tema+'/index.html';
