@@ -14,7 +14,7 @@ try:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 900})
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route("**/googletagmanager.com/**", lambda r: r.abort())
-        pg.goto(B + "/index.html?renk=erik"); pg.wait_for_function("window.SiteKur")
+        pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
         coz = lambda s, f="": pg.evaluate("([s,f])=>SiteKur.coz(s,f)", [s, f])
         def c1():
             r = coz("Çankaya'da bir çiçekçi sitesi istiyorum"); assert (r["tema"], r["ilce"], r["il"]) == ("15", "Çankaya", "Ankara"), r
@@ -42,11 +42,11 @@ try:
             assert lg == "Çankaya Çiçekçilik", lg
         t("form → önizleme sayfası → tema kişiselleştirilir (ad, yer, telefon, logo)", akis)
         def bos():
-            pg.goto(B + "/index.html?renk=erik"); pg.fill("#sk-t", "ab"); pg.click("#sk-form button[type=submit]")
+            pg.goto(B + "/site-olustur.html?renk=erik"); pg.fill("#sk-t", "ab"); pg.click("#sk-form button[type=submit]")
             assert "yazın" in pg.inner_text("#sk-form .sk-er") and "site-onizleme" not in pg.url
         t("çok kısa istek uyarı verir, sayfa değişmez", bos)
         def secici():
-            pg.goto(B + "/index.html?renk=erik"); pg.fill("#sk-t", "bir şey yapsın"); pg.click("#sk-form button[type=submit]"); pg.wait_for_url("**/site-onizleme.html*")
+            pg.goto(B + "/site-olustur.html?renk=erik"); pg.fill("#sk-t", "bir şey yapsın"); pg.click("#sk-form button[type=submit]"); pg.wait_for_url("**/site-onizleme.html*")
             assert pg.locator("#gr a").count() == 20 and pg.locator("#sec").is_visible()
         t("sektör bulunamazsa 20 temalı seçim ekranı açılır", secici)
         def talep():
