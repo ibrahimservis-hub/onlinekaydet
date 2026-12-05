@@ -138,7 +138,7 @@ async def hesap_coz(db, h):
 
 # ====================================================================== 1. OTOMATİK YAYIN
 KOKLER = {"site": "docroot", "panel": "app", "themes": "themes"}
-UZANTI = (".py", ".js", ".html", ".json", ".css", ".txt", ".svg", ".xml", ".webp", ".png", ".jpg", ".jpeg", ".woff2", ".mp4", ".ico", ".webmanifest")
+UZANTI = (".py", ".js", ".html", ".json", ".css", ".txt", ".svg", ".xml", ".webp", ".png", ".jpg", ".jpeg", ".woff2", ".mp4", ".webm", ".ico", ".webmanifest", ".b64")
 HARIC = re.compile(r"^(panel/(backups|__pycache__|tmp|kariyer_cv)/|panel/firm_domains\.json$|.*\.bak-deploy$|.*/\.)")
 
 

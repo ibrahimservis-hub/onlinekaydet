@@ -671,6 +671,7 @@ var tl=function(n){return Number(n||0).toLocaleString('tr-TR',{maximumFractionDi
 function fid(f){return f.getAttribute?f.getAttribute('id'):''}
 function fval(f,k){var el=f.elements?f.elements[k]:null;return el?el.value:''}
 var TOK='',B=null,ROUTE='bugun',CUR={};
+function HRS(){return (B&&B.hours)||{start:'09:00',end:'19:00',closed:[]}}
 var BASE_NAV=[['bugun','Bugün','home'],['takvim','Takvim','cal'],['randevu','Randevular','list'],['musteri','Müşteriler','users'],['uyelik','Üyelik','users'],['kasa','Kasa','wallet'],['ekip','Ekip','team'],['rapor','Raporlar','chart'],['site','Web Sitem','web'],['dil','Diller','web'],['duyuru','Duyuru','bell'],['yonlendir','Yönlendirmeler','web'],['alanadi','Alan adı','web'],['is','İş kayıtları','wrench'],['icerik','İçerikler','docs'],['bildirim','Bildirimler','bell'],['entegrasyon','Entegrasyonlar','plug'],['ayar','Ayarlar','gear'],['destek','Destek','life']];
 var NAV=BASE_NAV.slice(),EXTRA=['iade','bolum'];
 var ROL_NAV={accounting:['bugun','bildirim','duyuru','kasa','skasa','cek','musavir','rapor','srapor','musteri','smusteri','ekip','sekip','destek','gbildirim'],
@@ -720,7 +721,7 @@ function sureDoldu(m){if(document.getElementById('sureDoldu'))return;var d=docum
  d.style.cssText='position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;padding:24px;text-align:center;font-family:inherit';
  d.innerHTML='<div style="max-width:420px"><h2 style="margin:0 0 10px;font-size:24px">Kullanım süreniz doldu</h2><p style="color:#555;line-height:1.5;margin:0 0 18px">Lisans süreniz sona erdi. Devam etmek için bizimle iletişime geçin, hesabınızı birlikte açalım.</p><a href="tel:05444444004" style="display:block;padding:14px;border-radius:6px;background:#00265b;color:#fff;font-weight:600;text-decoration:none;margin-bottom:10px">Bizi arayın: 0544 444 40 04</a><a href="https://onlinekaydet.com/fiyatlar.html" style="display:block;padding:14px;border-radius:6px;border:1px solid #cfd8e4;color:#00265b;font-weight:600;text-decoration:none">Paketleri inceleyin</a></div>';
  document.body.appendChild(d)}
-function toast(m,bad){var t=$('#toast');t.textContent=m;t.className=bad?'bad':'';t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},bad?5000:2600)}
+function toast(m,bad){if(!B&&bad&&/Cannot read prop/i.test(String(m)))return;var t=$('#toast');t.textContent=m;t.className=bad?'bad':'';t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},bad?5000:2600)}
 function fail(e){toast(e&&e.message||'Hata',true)}
 /* tarih */
 function pd(s){var a=s.split('-');return new Date(Date.UTC(+a[0],+a[1]-1,+a[2]))}
@@ -968,7 +969,7 @@ V.bugun=async function(){
  var mine=all.filter(function(x){return x.stage!=='iptal'&&x.stage!=='talep'});
  var done=mine.filter(function(x){return x.stage==='tamamlandi'}).length;
  var q=mine.filter(function(x){return ['bekliyor','geldi','islemde'].indexOf(x.stage)>-1||(x.stage==='tamamlandi'&&x.balance>0)});
- var open=B.hours.closed.indexOf(wd(t))>-1?'bugün kapalı':'salon '+B.hours.start+' – '+B.hours.end+' açık';
+ var open=HRS().closed.indexOf(wd(t))>-1?'bugün kapalı':'salon '+HRS().start+' – '+HRS().end+' açık';
  var fg=function(a,b,c,st){return '<div class="fig"><small>'+a+'</small><b class="num"'+(st?' style="'+st+'"':'')+'>'+b+'</b><span>'+c+'</span></div>'};
  var W={
   kasa:function(){return fg('Bugün kasaya giren',tl(cash.in),cash.rows.filter(function(x){return x.type==='in'}).length+' ödeme')},
@@ -989,7 +990,7 @@ V.bugun=async function(){
     +'<div style="display:flex;gap:6px">'+(act?'<button class="btn s" data-a="stage" data-id="'+x.id+'" data-to="'+act[0]+'">'+act[1]+'</button>':'')+(x.balance>0&&(x.stage==='islemde'||x.stage==='tamamlandi')?'<button class="btn s p" data-a="pay" data-id="'+x.id+'">Ödeme al</button>':'')+'<button class="btn s" data-a="open" data-id="'+x.id+'">Aç</button></div></div>'}).join(''):'<div class="empty">Bugün sırada randevu yok.</div>')+'</div>'},
   talepler:function(){var h='<div class="card"><div class="hd"><h2>Siteden gelen talepler</h2></div>';
    return h+(req.length?req.slice(0,6).map(function(x){return '<div class="row" style="grid-template-columns:1fr"><div><div class="t" style="font-size:14.5px">'+esc(x.name)+'</div><div class="m">'+esc(fd(x.date,1))+' '+esc(x.time)+' · '+esc(x.want||'')+(x.note?' · '+esc(x.note):'')+'</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s p" data-a="accept" data-id="'+x.id+'">Onayla</button><button class="btn s" data-a="reject" data-id="'+x.id+'">Reddet</button></div></div>'}).join(''):'<div class="empty">Bekleyen talep yok.</div>')+'</div>'},
-  doluluk:function(){var span=Math.max(mn(B.hours.end)-mn(B.hours.start),60);
+  doluluk:function(){var span=Math.max(mn(HRS().end)-mn(HRS().start),60);
    return '<div class="card"><div class="hd"><h2>'+esc(B.terms.kisiler)+' doluluğu</h2></div><div class="pad" style="display:grid;gap:12px">'+(actives().map(function(s){var m=mine.filter(function(x){return x.staff_id===s.id});var mins=m.reduce(function(a,x){return a+x.dur},0);var p=Math.min(100,Math.round(mins/span*100));
     return '<div><div style="display:flex;gap:8px;align-items:center;margin-bottom:5px"><span class="av" style="background:'+s.color+';width:24px;height:24px;font-size:10px">'+ini(s.name)+'</span><b style="font-size:13.5px">'+esc(s.name)+'</b><span class="note" style="margin-left:auto">'+m.length+' randevu · %'+p+'</span></div><div class="bar"><i style="width:'+p+'%;background:'+s.color+'"></i></div></div>'}).join('')||'<div class="note">Önce Ekip bölümünden kişi ekleyin.</div>')+'</div></div>'}};
  var kind=function(k){return DW.filter(function(w){return w[0]===k})[0][3]};
@@ -1072,10 +1073,10 @@ document.addEventListener('click',async function(ev){var b=ev.target.closest&&ev
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-a=x-ana-yenile]');if(b)route()});
 /* ---------------- TAKVİM ---------------- */
 V.takvim=async function(){
- var d=CUR.day||B.today;CUR.day=d;var PX=64,s0=Math.floor(mn(B.hours.start)/60)*60,e0=Math.ceil(mn(B.hours.end)/60)*60,H=(e0-s0)/60;
+ var d=CUR.day||B.today;CUR.day=d;var PX=64,s0=Math.floor(mn(HRS().start)/60)*60,e0=Math.ceil(mn(HRS().end)/60)*60,H=(e0-s0)/60;
  var rows=(await api('/yp/appts?a='+d)).rows.filter(function(x){return x.stage!=='iptal'});
  var cols=actives(),un=rows.filter(function(x){return !x.staff_id});
- var closed=B.hours.closed.indexOf(wd(d))>-1,w=wd(d);
+ var closed=HRS().closed.indexOf(wd(d))>-1,w=wd(d);
  var h=head('Takvim',fd(d)+(closed?' · salon kapalı':''),'<button class="btn" data-a="day" data-v="-1" aria-label="Önceki gün">‹</button><button class="btn" data-a="day" data-v="0">Bugün</button><button class="btn" data-a="day" data-v="1" aria-label="Sonraki gün">›</button><input type="date" id="dpick" value="'+d+'" class="btn" style="padding:0 10px">'+NEWB);
  var allc=cols.map(function(s){return {id:s.id,name:s.name,sub:s.title,color:s.color,off:(s.off||[]).indexOf(w)>-1}});
  if(un.length)allc.push({id:'',name:'Atanmamış',sub:'onay bekleyen',color:'#a45a06',off:false});
@@ -1091,7 +1092,7 @@ V.takvim=async function(){
  $('#main').innerHTML=h+'<div class="card calw">'+g+'</div><p class="note" style="margin-top:10px">Boş bir saate dokunursanız o kişiye randevu açılır. Siteden alınan randevular da bu takvime düşer.</p>';
  $('#dpick').onchange=function(){if(this.value){CUR.day=this.value;V.takvim().catch(fail)}}};
 /* ---------------- RANDEVU FORMU ---------------- */
-function timeOpts(sel){var o='',a=mn(B.hours.start),b=mn(B.hours.end);for(var m=a;m<=b;m+=15){var t=hm(m);o+='<option'+(t===sel?' selected':'')+'>'+t+'</option>'}if(sel&&mn(sel)>b||sel&&mn(sel)<a||(sel&&mn(sel)%15))o='<option selected>'+esc(sel)+'</option>'+o;return o}
+function timeOpts(sel){var o='',a=mn(HRS().start),b=mn(HRS().end);for(var m=a;m<=b;m+=15){var t=hm(m);o+='<option'+(t===sel?' selected':'')+'>'+t+'</option>'}if(sel&&mn(sel)>b||sel&&mn(sel)<a||(sel&&mn(sel)%15))o='<option selected>'+esc(sel)+'</option>'+o;return o}
 function apptForm(p){p=p||{};var items=p.items||[];var sel={};items.forEach(function(i){sel[i.name]=i});
  var svs=(B.services||[]).filter(function(s){return s.active!==false});items.forEach(function(i){if(!svs.some(function(s){return s.name===i.name}))svs.push({name:i.name,price:i.price,dur:i.dur})});
  var st=actives();
@@ -1681,7 +1682,7 @@ document.addEventListener('click',async function(ev){
  else if(a==='stage'){var to=t.dataset.to;if((to==='iptal'||to==='gelmedi')&&!await ask('Randevu "'+(STG[to][0])+'" olarak işaretlensin mi?','Evet'))return;await api('/yp/appts/'+id+'/stage',{method:'POST',body:{to:to}});closeM();toast('Güncellendi');refresh()}
  else if(a==='pay'){var v3=await openAppt(id);closeM();payForm(v3)}
  else if(a==='day'){var n=+t.dataset.v;CUR.day=n?add(CUR.day||B.today,n):B.today;V.takvim().catch(fail)}
- else if(a==='slot'){if(ev.target.closest('.ev')||t.classList.contains('off'))return;var rc=t.getBoundingClientRect(),s0=Math.floor(mn(B.hours.start)/60)*60,m=s0+Math.round(((ev.clientY-rc.top)/64*60)/15)*15;m=Math.max(mn(B.hours.start),Math.min(m,mn(B.hours.end)));if(!t.dataset.s){toast('Önce kişi seçilen bir sütuna dokunun',true);return}apptForm({date:CUR.day,time:hm(m),staff_id:t.dataset.s})}
+ else if(a==='slot'){if(ev.target.closest('.ev')||t.classList.contains('off'))return;var rc=t.getBoundingClientRect(),s0=Math.floor(mn(HRS().start)/60)*60,m=s0+Math.round(((ev.clientY-rc.top)/64*60)/15)*15;m=Math.max(mn(HRS().start),Math.min(m,mn(HRS().end)));if(!t.dataset.s){toast('Önce kişi seçilen bir sütuna dokunun',true);return}apptForm({date:CUR.day,time:hm(m),staff_id:t.dataset.s})}
  else if(a==='cust'){modal('Müşteri','<p class="note" style="padding:18px 0">Yükleniyor…</p>',1);try{await custCard(t.dataset.p)}catch(e){closeM();throw e}}
  else if(a==='rfilt'){CUR.rf[t.dataset.k]=t.dataset.v;CUR.rf.n=80;V.randevu().catch(fail)}
  else if(a==='rmore'){CUR.rf.n+=80;await V.randevu.load()}
