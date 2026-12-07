@@ -130,18 +130,18 @@ try:
         def yer20():
             kotu = []
             for n in ["01", "07", "18", "19"]:
-                pg.goto(B + "/site-onizleme.html?t=%s&f=&i=%%C3%%87ankaya&l=Ankara&m=x&o=randevu,galeri&r=mavi" % n); pg.wait_for_selector("#fr.h", timeout=15000)
+                pg.goto(B + "/site-onizleme.html?t=%s&f=&i=%%C3%%87ankaya&l=Ankara&m=x&o=randevu,galeri&r=okyanus" % n); pg.wait_for_selector("#fr.h", timeout=15000)
                 txt = pg.frame(url="**/tema-onizleme/**").evaluate("document.documentElement.innerText + [...document.querySelectorAll('[data-ilce],option')].map(e=>e.getAttribute('data-ilce')||e.value).join(' ')")
                 if "İzmir" in txt or "Bornova" in txt or "Karşıyaka" in txt: kotu.append(n)
             assert not kotu, kotu
         t("İzmir/Bornova sabit yazıları seçilen yere çevrilir (kombi, kuaför, lokanta, emlak)", yer20)
         def renk():
-            pg.goto(B + "/site-onizleme.html?t=01&f=&i=%C3%87ankaya&l=Ankara&m=x&r=mavi"); pg.wait_for_selector("#fr.h", timeout=15000)
+            pg.goto(B + "/site-onizleme.html?t=01&f=&i=%C3%87ankaya&l=Ankara&m=x&r=okyanus"); pg.wait_for_selector("#fr.h", timeout=15000)
             ac = pg.frame(url="**/tema-onizleme/**").evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()")
-            assert ac == "#1d5fd0", ac
-            pg.click("#rk button[data-k=bordo]")
+            assert ac == "#0b3d91", ac
+            pg.click("#rk button[data-k=dogal-toprak]")
             ac = pg.frame(url="**/tema-onizleme/**").evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()")
-            assert ac == "#8e2438", ac
+            assert ac == "#5e7350", ac
         t("renk seçimi temaya uygulanır, canlı değişir", renk)
         def ozel():
             r = coz("Çankaya'da kuaför, online randevu ve galeri olsun"); assert r["o"] == ["randevu", "galeri"], r
