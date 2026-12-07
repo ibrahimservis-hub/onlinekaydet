@@ -8,6 +8,8 @@ KABUK = (KOK / "usta-uygulamasi.html").read_text(encoding="utf-8")
 E = html.escape
 
 def blok(b, i):
+    if b.get("html"):
+        return '<section class="eo eo-tek%s"><div class="w eo-g"><div class="eo-m">%s</div></div></section>' % (" t" if i % 2 == 0 else "", b["html"])
     ters = " ters" if i % 2 else ""
     ps = "".join("<p>%s</p>" % p for p in b["p"])
     ul = "".join("<li>%s</li>" % x for x in b.get("l", []))
@@ -36,7 +38,7 @@ def sayfa(d):
         {"@type": "ListItem", "position": 2, "name": "E-ticaret", "item": "https://onlinekaydet.com/e-ticaret.html"},
         {"@type": "ListItem", "position": 3, "name": d["kisa"], "item": "https://onlinekaydet.com/" + dosya}]}
     ek = ('<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'
-          '<link rel="stylesheet" href="/v9/eticaret-ozellik.css?v=1">') % (json.dumps(faq, ensure_ascii=False), json.dumps(bc, ensure_ascii=False))
+          '<link rel="stylesheet" href="/v9/eticaret-ozellik.css?v=2">') % (json.dumps(faq, ensure_ascii=False), json.dumps(bc, ensure_ascii=False))
     s = s.replace("</head>", ek + "</head>", 1)
     i = s.find("<main"); j = s.find("</main>")
     m = s[i:j]

@@ -16,7 +16,7 @@ SUT = [
            ('IdeaSoft, ikas, Ticimax', '/turk-e-ticaret-altyapilarindan-gecis.html')]),
  ('Kaynaklar', [('Blog', '/blog.html'), ('Bilgi bankası', '/bilgi-bankasi.html'), ('E-ticaret rehberleri', '/e-ticaret-bilgi-bankasi.html'),
            ('Entegrasyonlar', '/entegrasyonlar.html'), ('Sözlük', '/sozluk.html'), ('Hesaplama araçları', '/hesaplama-araclari.html'),
-           ('Yasal metin oluşturucu', '/yasal-metin-olusturucu.html'), ('Destek', '/destek.html')]),
+           ('Pazaryeri komisyonları', '/pazaryeri-komisyon-oranlari.html'), ('Destek', '/destek.html')]),
  ('Kurumsal', [('Hakkımızda', '/hakkimizda.html'), ('Kariyer', '/kariyer.html'), ('İletişim', '/iletisim.html'), ('Bayilik', '/bayilik.html'),
            ('Altyapı ve teknoloji', '/altyapi-ve-teknoloji.html'), ('Veri güvenliği', '/bilgi-ve-veri-guvenligi.html'),
            ('KVKK ve gizlilik', '/kvkk.html')]),

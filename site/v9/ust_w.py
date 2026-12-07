@@ -157,6 +157,7 @@ KAYNAK = [
  ('Bilgi bankası', 'Adım adım kullanım', '/bilgi-bankasi.html', 'help'),
  ('E-ticaret rehberleri', 'Satışa başlamadan önce', '/e-ticaret-bilgi-bankasi.html', 'cart'),
  ('Hesaplama araçları', 'Komisyon, KDV, kâr marjı, desi', '/hesaplama-araclari.html', 'calc'),
+ ('Pazaryeri komisyonları', 'Trendyol, Hepsiburada, n11, Etsy', '/pazaryeri-komisyon-oranlari.html', 'chart'),
  ('Ücretsiz araçlar', 'QR kod, WhatsApp linki, barkod', '/ucretsiz-araclar.html', 'tool'),
  ('Yasal metin oluşturucu', 'Mesafeli satış, iade, KVKK', '/yasal-metin-olusturucu.html', 'receipt'),
  ('Destek', 'Sorunuz mu var?', '/destek.html', 'head'),
