@@ -23,6 +23,86 @@
     { n: '19', ad: 'Anahtar Emlak', marka: 'Anahtar Emlak', ek: 'Emlak', sektor: 'Emlak ofisi', k: 'emlak emlakci gayrimenkul daire konut satilik kiralik' },
     { n: '20', ad: 'Direksiyon', marka: 'Direksiyon', ek: 'Sürücü Kursu', sektor: 'Sürücü kursu', k: 'surucu kursu direksiyon ehliyet kurs' }
   ];
+  var SEKTORLER = [
+    { s: "aile-danisman", ad: "Aile Danışmanlığı", n: "12", k: "aile danismani yasam kocu koc evlilik" },
+    { s: "anaokulu", ad: "Anaokulu", n: "20", k: "anaokulu kres cocuk okul oncesi" },
+    { s: "arac-kiralama", ad: "Araç Kiralama", n: "04", k: "rent a car arac kiralama oto kiralama" },
+    { s: "asansor", ad: "Asansör Bakım", n: "06", k: "asansor bakim revizyon" },
+    { s: "avukat", ad: "Avukatlık Bürosu", n: "19", k: "avukat hukuk dava vekil" },
+    { s: "ayakkabi-tamir", ad: "Ayakkabı Tamiri", n: "17", k: "ayakkabi tamir boya cilalama" },
+    { s: "beyaz-esya", ad: "Beyaz Eşya Servisi", n: "02", k: "" },
+    { s: "bilgisayar-kursu", ad: "Kodlama Kursu", n: "20", k: "bilgisayar kursu kodlama yazilim egitim" },
+    { s: "bilgisayar", ad: "Bilgisayar Servisi", n: "17", k: "bilgisayar laptop notebook servis" },
+    { s: "bocek-ilaclama", ad: "Böcek İlaçlama", n: "05", k: "bocek ilaclama haşere hasere fare zararli" },
+    { s: "cam-dograma", ad: "Cam ve Doğrama", n: "03", k: "cam dograma pvc pencere alüminyum aluminyum" },
+    { s: "catering", ad: "Catering", n: "16", k: "catering organizasyon yemek ikram" },
+    { s: "cicekci", ad: "Çiçekçilik", n: "15", k: "" },
+    { s: "cilingir", ad: "Çilingir", n: "03", k: "cilingir anahtar kapi acma kilit" },
+    { s: "dil-okulu", ad: "Dil Okulu", n: "20", k: "dil okulu ingilizce almanca yabanci dil kurs" },
+    { s: "dis-klinigi", ad: "Diş Kliniği", n: "09", k: "" },
+    { s: "diyetisyen", ad: "Diyetisyen", n: "11", k: "" },
+    { s: "dj-muzik", ad: "DJ ve Sahne", n: "18", k: "dj sahne muzik ses isik ekipman" },
+    { s: "dovme-studyo", ad: "Dövme Stüdyosu", n: "08", k: "dovme piercing studyo" },
+    { s: "dugun-salonu", ad: "Düğün Salonu", n: "18", k: "dugun salonu nikah salon davet" },
+    { s: "elektrik", ad: "Elektrik Servisi", n: "03", k: "" },
+    { s: "elektronik", ad: "Elektronik Servisi", n: "17", k: "elektronik tv televizyon tamir" },
+    { s: "emlakci", ad: "Emlak Ofisi", n: "19", k: "" },
+    { s: "estetik-merkezi", ad: "Estetik Merkezi", n: "08", k: "estetik lazer botoks dolgu" },
+    { s: "eticaret", ad: "E-Ticaret", n: "14", k: "e ticaret eticaret online magaza" },
+    { s: "etut-merkezi", ad: "Etüt Merkezi", n: "20", k: "etut dershane kurs lgs yks" },
+    { s: "evcil-hayvan", ad: "Pet Kuaför ve Pansiyon", n: "10", k: "evcil hayvan pet kuafor pansiyon kopek kedi" },
+    { s: "fizyoterapi", ad: "Fizyoterapi", n: "12", k: "fizyoterapi fizik tedavi rehabilitasyon" },
+    { s: "fotografci", ad: "Fotoğrafçı", n: "14", k: "fotografci fotograf cekim stüdyo studyo video" },
+    { s: "gunes-enerjisi", ad: "Güneş Enerjisi", n: "03", k: "gunes enerjisi solar panel ges" },
+    { s: "guvenlik", ad: "Güvenlik ve Kamera", n: "03", k: "guvenlik kamera alarm cctv" },
+    { s: "guzellik", ad: "Güzellik Salonu", n: "08", k: "" },
+    { s: "hali-yikama", ad: "Halı Yıkama", n: "05", k: "" },
+    { s: "havuz-bakim", ad: "Havuz Bakımı", n: "05", k: "havuz bakim havuz temizlik" },
+    { s: "jenerator", ad: "Jeneratör Servisi", n: "03", k: "jenerator ups servis" },
+    { s: "klima", ad: "Klima Servisi", n: "01", k: "" },
+    { s: "kombi", ad: "Kombi Servisi", n: "01", k: "" },
+    { s: "kuafor", ad: "Kuaför", n: "07", k: "" },
+    { s: "kuru-temizleme", ad: "Kuru Temizleme", n: "05", k: "kuru temizleme camasirhane utu" },
+    { s: "kurye", ad: "Kurye", n: "06", k: "kurye teslimat moto kurye" },
+    { s: "kuyumcu-saat", ad: "Kuyumcu ve Saatçi", n: "14", k: "kuyumcu saat tamir altin takı taki" },
+    { s: "lastikci", ad: "Lastikçi", n: "04", k: "" },
+    { s: "lokanta", ad: "Lokanta", n: "18", k: "" },
+    { s: "market", ad: "Market", n: "14", k: "market bakkal manav sanal market" },
+    { s: "matbaa", ad: "Matbaa", n: "14", k: "matbaa reklam baski tabela" },
+    { s: "mimar", ad: "Mimarlık Ofisi", n: "19", k: "mimar ic mimar mimarlik dekorasyon" },
+    { s: "mobilya", ad: "Mobilya ve Marangoz", n: "14", k: "mobilya marangoz dolap mutfak" },
+    { s: "muhasebe", ad: "Mali Müşavirlik", n: "19", k: "muhasebe mali musavir smmm vergi" },
+    { s: "muzik-kursu", ad: "Müzik Kursu", n: "20", k: "muzik kursu gitar piyano resim sanat kurs" },
+    { s: "nakliye", ad: "Nakliyat", n: "06", k: "" },
+    { s: "optik", ad: "Optik", n: "14", k: "optik gozluk lens" },
+    { s: "oto-cekici", ad: "Oto Çekici", n: "04", k: "cekici oto kurtarma yol yardim" },
+    { s: "oto-kaplama", ad: "Oto Kaplama", n: "04", k: "oto kaplama seramik pasta cila oto kuafor" },
+    { s: "oto-servis", ad: "Oto Servis", n: "04", k: "" },
+    { s: "oto-yikama", ad: "Oto Yıkama", n: "04", k: "" },
+    { s: "ozel-ders", ad: "Özel Ders", n: "20", k: "ozel ders mentor ogretmen" },
+    { s: "pastane", ad: "Pastane", n: "16", k: "" },
+    { s: "peyzaj", ad: "Peyzaj", n: "15", k: "peyzaj bahce cim agac" },
+    { s: "psikolog", ad: "Psikolog", n: "12", k: "" },
+    { s: "spa-hamam", ad: "Spa ve Hamam", n: "08", k: "spa hamam masaj sauna" },
+    { s: "spor-salonu", ad: "Spor Salonu", n: "13", k: "" },
+    { s: "src-kursu", ad: "SRC Kursu", n: "20", k: "src belgesi kurs" },
+    { s: "su-aritma", ad: "Su Arıtma", n: "03", k: "su aritma filtre aritma servisi" },
+    { s: "surucu-kursu", ad: "Sürücü Kursu", n: "20", k: "" },
+    { s: "tadilat", ad: "Tadilat ve Boya", n: "03", k: "tadilat boya badana tamirat renovasyon" },
+    { s: "tekstil", ad: "Tekstil", n: "14", k: "tekstil kumas konfeksiyon" },
+    { s: "telefon-tamir", ad: "Telefon Tamiri", n: "17", k: "" },
+    { s: "temizlik", ad: "Temizlik Şirketi", n: "05", k: "" },
+    { s: "tercume", ad: "Tercüme Bürosu", n: "19", k: "tercume ceviri yeminli" },
+    { s: "terzi", ad: "Terzi", n: "14", k: "terzi tadilat dikis" },
+    { s: "tesisat", ad: "Tesisat Servisi", n: "03", k: "" },
+    { s: "tirnak-studyo", ad: "Tırnak Stüdyosu", n: "08", k: "tirnak kirpik kas studyo manikur" },
+    { s: "transfer", ad: "Transfer", n: "06", k: "transfer vip tasimacilik havalimani" },
+    { s: "tur-organizasyon", ad: "Tur ve Organizasyon", n: "18", k: "tur organizasyon etkinlik gezi" },
+    { s: "veteriner", ad: "Veteriner", n: "10", k: "" },
+    { s: "yazici-servis", ad: "Yazıcı Servisi", n: "17", k: "yazici fotokopi toner servis" },
+    { s: "yoga-dans", ad: "Yoga ve Dans", n: "13", k: "yoga dans okulu pilates" },
+    { s: "yuzme-kursu", ad: "Yüzme Kursu", n: "13", k: "yuzme kursu havuz yuzme" }
+  ];
   var ILCE = { 'çankaya': 'Ankara', 'keçiören': 'Ankara', 'yenimahalle': 'Ankara', 'mamak': 'Ankara', 'etimesgut': 'Ankara', 'sincan': 'Ankara', 'altındağ': 'Ankara', 'pursaklar': 'Ankara', 'gölbaşı': 'Ankara', 'polatlı': 'Ankara', 'kadıköy': 'İstanbul', 'beşiktaş': 'İstanbul', 'üsküdar': 'İstanbul', 'şişli': 'İstanbul', 'ataşehir': 'İstanbul', 'maltepe': 'İstanbul', 'kartal': 'İstanbul', 'pendik': 'İstanbul', 'bakırköy': 'İstanbul', 'beylikdüzü': 'İstanbul', 'esenyurt': 'İstanbul', 'sarıyer': 'İstanbul', 'fatih': 'İstanbul', 'bağcılar': 'İstanbul', 'başakşehir': 'İstanbul', 'bornova': 'İzmir', 'karşıyaka': 'İzmir', 'konak': 'İzmir', 'buca': 'İzmir', 'bayraklı': 'İzmir', 'çiğli': 'İzmir', 'gaziemir': 'İzmir', 'nilüfer': 'Bursa', 'osmangazi': 'Bursa', 'yıldırım': 'Bursa', 'muratpaşa': 'Antalya', 'konyaaltı': 'Antalya', 'kepez': 'Antalya', 'seyhan': 'Adana', 'çukurova': 'Adana', 'selçuklu': 'Konya', 'meram': 'Konya', 'karatay': 'Konya', 'şahinbey': 'Gaziantep', 'şehitkamil': 'Gaziantep' };
   var IZMIR = ['Bornova', 'Konak', 'Karşıyaka', 'Buca', 'Bayraklı', 'Çiğli'];
   var ILCELER = { 'Ankara': ['Çankaya', 'Keçiören', 'Yenimahalle', 'Mamak', 'Etimesgut', 'Sincan'], 'İstanbul': ['Kadıköy', 'Beşiktaş', 'Üsküdar', 'Şişli', 'Ataşehir', 'Bakırköy'], 'İzmir': IZMIR, 'Bursa': ['Nilüfer', 'Osmangazi', 'Yıldırım', 'Mudanya', 'Gemlik', 'İnegöl'], 'Antalya': ['Muratpaşa', 'Konyaaltı', 'Kepez', 'Lara', 'Alanya', 'Manavgat'], 'Adana': ['Seyhan', 'Çukurova', 'Yüreğir', 'Sarıçam', 'Ceyhan', 'Kozan'], 'Konya': ['Selçuklu', 'Meram', 'Karatay', 'Ereğli', 'Akşehir', 'Beyşehir'], 'Gaziantep': ['Şahinbey', 'Şehitkamil', 'Nizip', 'İslahiye', 'Oğuzeli', 'Araban'] };
@@ -61,6 +141,17 @@
   }
   function baslik(s) { return String(s || '').split(' ').map(function (k) { return bas(k.toLocaleLowerCase('tr')); }).join(' '); }
 
+  var GENEL = /^(salon|salonu|servis|servisi|kurs|kursu|okul|okulu|studyo|merkezi|merkez|ofisi|ofis|buro|burosu|bakim|ve|ile|icin|site|sitesi|organizasyon|temizlik|tamir|tamiri|sahne|ekipman|yikama|kaplama|musteri|market)$/;
+  function sektorBul(metin) {
+    var t = ' ' + dz(metin) + ' ', en = null, skor = 0;
+    SEKTORLER.forEach(function (x) {
+      var p = 0;
+      (x.k + ' ' + x.ad).split(' ').forEach(function (w) { w = dz(w); if (w.length > 2 && !GENEL.test(w) && t.indexOf(w) > -1) p += w.length > 4 ? 2 : 1; });
+      if (t.indexOf(dz(x.ad)) > -1) p += 3;
+      if (p > skor) { skor = p; en = x; }
+    });
+    return en;
+  }
   function temaBul(metin) {
     var t = ' ' + dz(metin) + ' ', en = null, skor = 0;
     TEMALAR.forEach(function (th) {
@@ -93,19 +184,21 @@
     return OZEL.filter(function (o) { return o.a.split(' ').some(function (w) { return w.length > 3 && t.indexOf(w) > -1; }); }).map(function (o) { return o.k; });
   }
   function coz(metin, firmaAlan, sec) {
-    var th = temaBul(metin), yer = yerBul(metin), firma = (firmaAlan || '').trim() || firmaBul(metin);
+    var sk = sektorBul(metin), th = sk ? TEMALAR.filter(function (x) { return x.n === sk.n; })[0] : temaBul(metin), yer = yerBul(metin), firma = (firmaAlan || '').trim() || firmaBul(metin);
     sec = sec || {};
     var o = (sec.o && sec.o.length) ? sec.o : ozelBul(metin);
-    return { tema: th ? th.n : '', firma: firma.slice(0, 40), ilce: yer.ilce, il: yer.il, o: o, r: sec.r || '', rSecildi: !!sec.r, s: sec.s || '', y: sec.y || '' };
+    return { tema: th ? th.n : '', sek: sk ? sk.s : '', firma: firma.slice(0, 40), ilce: yer.ilce, il: yer.il, o: o, r: sec.r || '', rSecildi: !!sec.r, s: sec.s || '', y: sec.y || '' };
   }
+  function sekt(c) { return c && c.sek ? SEKTORLER.filter(function (x) { return x.s === c.sek; })[0] : null; }
   function ad(c) { // firma yazılmadıysa yer + sektör kısaltmasından ad türet
     var th = TEMALAR.filter(function (x) { return x.n === c.tema; })[0];
     if (c.firma) return c.firma;
     if (!th) return '';
-    return c.ilce ? c.ilce + ' ' + th.ek : th.marka;
+    var sx = sekt(c);
+    return c.ilce ? c.ilce + ' ' + (sx ? sx.ad : th.ek) : (sx ? sx.ad : th.marka);
   }
   function url(c, metin) {
-    var q = ['t=' + encodeURIComponent(c.tema || ''), 'f=' + encodeURIComponent(c.firma || ''), 'i=' + encodeURIComponent(c.ilce || ''), 'l=' + encodeURIComponent(c.il || ''), 'm=' + encodeURIComponent(String(metin || '').slice(0, 400)), 'o=' + encodeURIComponent((c.o || []).join(',')), 'r=' + encodeURIComponent(c.r || ''), 's=' + encodeURIComponent(c.s || ''), 'y=' + encodeURIComponent(c.y || ''), 'rs=' + (c.rSecildi ? 1 : '')];
+    var q = ['t=' + encodeURIComponent(c.tema || ''), 'k=' + encodeURIComponent(c.sek || ''), 'f=' + encodeURIComponent(c.firma || ''), 'i=' + encodeURIComponent(c.ilce || ''), 'l=' + encodeURIComponent(c.il || ''), 'm=' + encodeURIComponent(String(metin || '').slice(0, 400)), 'o=' + encodeURIComponent((c.o || []).join(',')), 'r=' + encodeURIComponent(c.r || ''), 's=' + encodeURIComponent(c.s || ''), 'y=' + encodeURIComponent(c.y || ''), 'rs=' + (c.rSecildi ? 1 : '')];
     return '/site-onizleme.html?' + q.join('&');
   }
 
@@ -208,7 +301,7 @@
     var th = TEMALAR.filter(function (x) { return x.n === c.tema; })[0];
     if (!th || !doc || !doc.body) return;
     var yeni = ad(c), yer = c.ilce && c.il ? c.ilce + ' / ' + c.il : (c.ilce || c.il || '');
-    var esk = th.marka, escHtml = esk.replace(/&/g, '&amp;');
+    var sx = sekt(c), esk = th.marka, escHtml = esk.replace(/&/g, '&amp;');
     var bol = bolgeler(c), nere = c.il || c.ilce || '', harita = {};
     IZMIR.forEach(function (x, i) { harita[x] = bol[i % bol.length]; });
     var izRe = new RegExp('\\b(' + IZMIR.join('|') + ')\\b', 'g');
@@ -216,6 +309,7 @@
       s = s.split(esk).join(yeni).split(escHtml).join(yeni);
       s = s.replace(/Atatürk Cad\. No:12,\s*/g, '').replace(/Bornova \/ İzmir/g, yer || 'Şehrinizde');
       s = s.replace(/0532 000 00 00/g, 'Hemen arayın');
+      if (sx && sx.ad !== th.ek) { s = s.split(th.sektor).join(sx.ad).split(th.ek).join(sx.ad); }
       if (yer) { s = s.replace(izRe, function (x) { return harita[x]; }); s = s.replace(/İzmir genelinde/g, (nere || 'Şehir') + ' genelinde').replace(/İzmir/g, nere); }
       return s;
     }
@@ -242,7 +336,7 @@
     });
   }
 
-  window.SiteKur = { STILLER: STILLER, FONTLAR: FONTLAR, varsayStil: varsayStil, stilUygula: stilUygula, TEMALAR: TEMALAR, PALET: PALET, OZEL: OZEL, HEP: HEP, coz: coz, ad: ad, url: url, uyarla: uyarla, renkUygula: renkUygula, baslik: baslik };
+  window.SiteKur = { SEKTORLER: SEKTORLER, sekt: sekt, STILLER: STILLER, FONTLAR: FONTLAR, varsayStil: varsayStil, stilUygula: stilUygula, TEMALAR: TEMALAR, PALET: PALET, OZEL: OZEL, HEP: HEP, coz: coz, ad: ad, url: url, uyarla: uyarla, renkUygula: renkUygula, baslik: baslik };
 
   /* Ana sayfadaki form */
   var f = document.getElementById('sk-form');

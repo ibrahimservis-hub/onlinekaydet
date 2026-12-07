@@ -78,11 +78,11 @@ a{color:inherit}
     <small>Bilgileriniz yalnızca sizinle iletişim için kullanılır (KVKK).</small>
   </form>
 </div>
-<script src="/v9/site-kur.js?v=3"></script>
+<script src="/v9/site-kur.js?v=4"></script>
 <script>
 (function(){
   var S=window.SiteKur,q=new URLSearchParams(location.search);
-  var c={tema:q.get('t')||'',firma:q.get('f')||'',ilce:q.get('i')||'',il:q.get('l')||'',o:(q.get('o')||'').split(',').filter(Boolean),r:q.get('r')||'',rSecildi:q.get('rs')==='1',s:q.get('s')||'',y:q.get('y')||''},mesaj=q.get('m')||'';
+  var c={tema:q.get('t')||'',sek:q.get('k')||'',firma:q.get('f')||'',ilce:q.get('i')||'',il:q.get('l')||'',o:(q.get('o')||'').split(',').filter(Boolean),r:q.get('r')||'',rSecildi:q.get('rs')==='1',s:q.get('s')||'',y:q.get('y')||''},mesaj=q.get('m')||'';
   var $=function(i){return document.getElementById(i)};
   function adres(t){return '/site-onizleme.html?t='+t+'&f='+encodeURIComponent(c.firma)+'&i='+encodeURIComponent(c.ilce)+'&l='+encodeURIComponent(c.il)+'&m='+encodeURIComponent(mesaj)+'&o='+encodeURIComponent(c.o.join(','))+'&r='+encodeURIComponent(c.r)+'&s='+encodeURIComponent(c.s)+'&y='+encodeURIComponent(c.y)+'&rs=1'}
   var th=S.TEMALAR.filter(function(x){return x.n===c.tema})[0];
@@ -96,7 +96,7 @@ a{color:inherit}
   var yer=c.ilce&&c.il?c.ilce+' / '+c.il:(c.ilce||c.il);
   $('ob').hidden=false;$('zem').hidden=false;
   $('bl').innerHTML='<span></span><small></small>';
-  $('bl').firstChild.textContent=S.ad(c);$('bl').lastChild.textContent=th.sektor+(yer?' · '+yer:'');
+  $('bl').firstChild.textContent=S.ad(c);var sxd=S.sekt(c);$('bl').lastChild.textContent=(sxd?sxd.ad:th.sektor)+(yer?' · '+yer:'');
   document.title=S.ad(c)+' · site önizlemesi | OnlineKaydet';
   $('tm').innerHTML=S.TEMALAR.map(function(x){return '<option value="'+x.n+'"'+(x.n===c.tema?' selected':'')+'>'+x.sektor+'</option>'}).join('');
   $('tm').onchange=function(){location.href=adres(this.value)};
@@ -133,7 +133,7 @@ a{color:inherit}
   $('ff').addEventListener('submit',function(e){
     e.preventDefault();var g=$('fg'),er=$('fe');er.textContent='';g.disabled=true;
     fetch('/api/public/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      name:$('fa').value,phone:$('ft').value,website:this.website.value,form:'site-onizleme',sector:th.sektor,city:c.il||c.ilce,firm:S.ad(c),
+      name:$('fa').value,phone:$('ft').value,website:this.website.value,form:'site-onizleme',sector:(sxd?sxd.ad:th.sektor),city:c.il||c.ilce,firm:S.ad(c),
       src:{page:location.pathname},extra:{mesaj:mesaj,tema:th.ad,firma:S.ad(c),ilce:c.ilce,il:c.il,ozellikler:c.o.join(','),renk:c.r||'tema'}})})
     .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.detail||'Gönderilemedi');return j})})
     .then(function(){$('ff').innerHTML='<h2>Talebiniz alındı</h2><p>Sizi kısa süre içinde arayacağız. Önizlemeye bakmaya devam edebilirsiniz.</p><div class="ac"><button type="button" class="bp" id="ok">Kapat</button></div>';$('ok').onclick=function(){fm.classList.remove('a')}})

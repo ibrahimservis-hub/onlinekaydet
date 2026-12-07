@@ -29,6 +29,23 @@ try:
         def c6():
             r = coz("Keçiören'de pastane ve fırın"); assert r["tema"] == "16" and r["ilce"] == "Keçiören", r
         for n, f in [("çiçekçi + Çankaya", c1), ("kuaför + Kadıköy", c2), ("diş kliniği + tırnaklı firma adı", c3), ("kombi + Yenimahalle", c4), ("sektör bulunamazsa tema boş, firma alanı korunur", c5), ("pastane + Keçiören", c6)]: t(n, f)
+        def c7():
+            ornek = {"Mamak'ta avukat sitesi": ("19","avukat"), "Bornova'da çilingir": ("03","cilingir"), "Çankaya'da yoga ve dans okulu": ("13","yoga-dans"),
+                     "Kadıköy'de dövme stüdyosu": ("08","dovme-studyo"), "Etimesgut'ta halı yıkama": ("05","hali-yikama"), "Bursa'da düğün salonu": ("18","dugun-salonu"),
+                     "Konya'da veteriner kliniği": ("10","veteriner"), "Sincan'da oto çekici": ("04","oto-cekici"), "Ankara'da tercüme bürosu": ("19","tercume")}
+            for m,(tm,sk) in ornek.items():
+                r = coz(m); assert (r["tema"], r["sek"]) == (tm, sk), (m, r)
+            assert pg.evaluate("SiteKur.SEKTORLER.length") == 78
+            import os as _o
+            for x in pg.evaluate("SiteKur.SEKTORLER.map(x=>x.s)"): assert _o.path.exists(_o.path.join(KOK, "sektor-"+x+".html")), x
+        t("78 sektör çözümleme", c7)
+        def c8():
+            pg.goto(B + "/site-onizleme.html?t=19&k=avukat&f=&i=Mamak&l=Ankara&m=x&r=&s=sakin&y=guclu"); pg.wait_for_function("document.querySelector('iframe') && document.querySelector('iframe').contentDocument.body.innerText.length>500")
+            time.sleep(1.5)
+            assert "Avukatlık Bürosu" in pg.inner_text("#bl"), pg.inner_text("#bl")
+            assert "Mamak Avukatlık Bürosu" in pg.evaluate("document.querySelector('iframe').contentDocument.body.innerText"), "iframe adı"
+            pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
+        t("sektör adı önizlemede", c8)
         def akis():
             pg.fill("#sk-t", "Çankaya'da bir çiçekçi sitesi istiyorum"); pg.fill("#sk-f", "")
             pg.click("#sk-form button[type=submit]"); pg.wait_for_url("**/site-onizleme.html*")
