@@ -331,3 +331,16 @@ html body .ust .logo img.lg-mark,html body .nxh .logo img.lg-mark{display:none!i
  .dl-lg{height:40px;padding:0 14px;font-size:14px}
  .dl-lg em{font-style:normal;color:var(--p-e3a6d8,#e3a6d8);padding-left:8px;margin-left:8px;border-left:1.5px solid rgba(255,255,255,.25)}
 }
+
+/* mobil alt çubuk: sade kurumsal; tam genişlik, düz zemin, ince çizgi, eşit sütunlar, tek dolu ana düğme */
+@media(max-width:1060px){
+ html body div.mbar.mbar{left:0!important;right:0!important;bottom:0!important;grid-template-columns:1fr 1fr 1.5fr!important;gap:0!important;padding:0 0 env(safe-area-inset-bottom)!important;border:0!important;border-top:1px solid #dfe3ec!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ html body div.mbar.mbar a.mb-i{flex-direction:row!important;gap:8px!important;min-height:56px!important;padding:0 8px!important;color:#14213d!important;font:600 15px var(--fb,system-ui)!important;border-right:1px solid #dfe3ec!important}
+ html body div.mbar.mbar a.mb-i{border-radius:0!important}
+ html body div.mbar.mbar a.mb-i:active{background:#f1f3f8!important}
+ html body div.mbar.mbar .mb-ic svg{width:20px!important;height:20px!important}
+ html body div.mbar.mbar .mb-dot{display:none!important}
+ html body div.mbar.mbar a.f{height:56px!important;min-height:56px;padding:0 12px!important;border-radius:0!important;background:var(--kz-pink,var(--p-7d4a78,#7d4a78))!important;box-shadow:none!important;font:600 15px var(--fb,system-ui)!important}
+ html body div.mbar.mbar a.f:active{filter:brightness(.92);transform:none}
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+}
