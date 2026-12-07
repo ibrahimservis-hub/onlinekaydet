@@ -99,7 +99,7 @@ W['06'] = dict(
 W['07'] = dict(
     fonts=['Bodoni+Moda:opsz,wght@6..96,500;6..96,700', 'Jost:wght@400;500;600'],
     fh='"Bodoni Moda",serif', fb='Jost,sans-serif',
-    v='--bg:#f7f5f0;--ink:#151515;--mut:#5a5650;--line:#ddd8cf;--sf:#efebe3;--ac:#b3261e;--onac:#fff;--dk:#151515;--ondk:#f7f5f0;--ac2:#1d4e89;--hw:700;--ht:-.025em;--rad:2px;--hg:#f7f5f0',
+    v='--bg:#f7f5f0;--ink:#151515;--mut:#5a5650;--line:#ddd8cf;--sf:#efebe3;--ac:#b3261e;--onac:#fff;--dk:#151515;--ondk:#f7f5f0;--ac2:#1d4e89;--hw:700;--ht:-.025em;--rad:2px;--hg:#f7f5f0;--hbg:#151515;--hink2:#f7f5f0',
     hero='F', hdr='hc', rec=dict(cards='k-ledger', why='y-side', whyb='', st='s-big', gl='g-mos', ab=''),
     wg='''<div class="wg wg07"><div class="wg-t">Bugünün defteri<small>Boş saatler açık</small></div>''' +
     ch('usta', [('Elif',), ('Murat',), ('Selin',), ('Can',)], into='1') +
@@ -187,7 +187,7 @@ W['16'] = dict(
 
 W['17'] = dict(
     fonts=['Red+Hat+Display:wght@500;700;900', 'Red+Hat+Mono:wght@500'], fh='"Red Hat Display",sans-serif', fb='"Red Hat Display",sans-serif', fx='"Red Hat Mono",monospace',
-    v='--bg:#f1f3f5;--ink:#0b0f14;--mut:#4f5a66;--line:#d7dde3;--sf:#ffffff;--ac:#2f5bff;--onac:#fff;--dk:#0b0f14;--ondk:#eef1f5;--ac2:#7d9bff;--hw:900;--ht:-.035em;--rad:14px;--hg:#0b0f14;--hink:#eef1f5;--hmut:#a7b2bf;--flab:#a7b2bf;--fline:#2a323c;--fbg:#151b22;--fink:#eef1f5',
+    v='--bg:#f1f3f5;--ink:#0b0f14;--mut:#4f5a66;--line:#d7dde3;--sf:#ffffff;--ac:#2f5bff;--onac:#fff;--dk:#0b0f14;--ondk:#eef1f5;--ac2:#7d9bff;--hw:900;--ht:-.035em;--rad:14px;--hg:#0b0f14;--hbg:#0b0f14;--hink2:#eef1f5;--hink:#eef1f5;--hmut:#a7b2bf;--flab:#a7b2bf;--fline:#2a323c;--fbg:#151b22;--fink:#eef1f5',
     hero='A', hdr='hp', rec=dict(cards='k-bento', why='y-side', whyb='sf', st='s-line', gl='g-film', ab=''),
     wg='''<div class="wg wg17"><div class="wg-t">Anında fiyat<small>Orijinal parça</small></div>''' +
     ch('marka', [('iPhone', None, '1.35'), ('Samsung', None, '1.1'), ('Xiaomi', None, '.85'), ('Huawei', None, '.9')], into='0') +
