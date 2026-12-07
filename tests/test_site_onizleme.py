@@ -57,13 +57,15 @@ try:
         t("versiyon 1-2-3: hero yerleşimi değişir", c9)
         def c10():
             pg.goto(B + "/site-onizleme.html?t=09&k=&f=&i=Mamak&l=Ankara&m=x&o=&r=&s=sakin&y=&rs=&v="); pg.wait_for_selector("#sxl a")
-            assert pg.evaluate("document.querySelectorAll('#sxl a').length") == 20
+            assert pg.evaluate("document.querySelectorAll('#sxl a').length") == 78
             assert pg.evaluate("document.querySelector('#sxl [aria-selected=true]').textContent") == "Diş Kliniği"
             w = lambda: pg.evaluate("document.querySelector('#fr').getBoundingClientRect().width")
             pg.click("#gt"); time.sleep(.3); assert w() == 390, w()
             pg.click("#gp"); time.sleep(.3); assert w() == 820, w()
             pg.click("#gm"); time.sleep(.3); assert w() > 1000, w()
-            pg.click("#sxl a:nth-child(2)"); pg.wait_for_url("**t=02**"); 
+            pg.click("#sxl a[href*='k=avukat']"); pg.wait_for_url("**k=avukat**"); pg.wait_for_selector("#sxl [aria-selected=true]")
+            assert pg.evaluate("document.querySelector('#sxl [aria-selected=true]').textContent") == "Avukatlık Bürosu"
+            assert "t=19" in pg.url, pg.url
             pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
         t("sektör sekmeleri ve mobil/tablet/masaüstü", c10)
         def akis():

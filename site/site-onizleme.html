@@ -89,7 +89,7 @@ a{color:inherit}
     <small>Bilgileriniz yalnızca sizinle iletişim için kullanılır (KVKK).</small>
   </form>
 </div>
-<script src="/v9/site-kur.js?v=7"></script>
+<script src="/v9/site-kur.js?v=8"></script>
 <script>
 (function(){
   var S=window.SiteKur,q=new URLSearchParams(location.search);
@@ -112,7 +112,8 @@ a{color:inherit}
   $('tm').innerHTML=S.TEMALAR.map(function(x){return '<option value="'+x.n+'"'+(x.n===c.tema?' selected':'')+'>'+x.sektor+'</option>'}).join('');
   $('tm').onchange=function(){location.href=adres(this.value)};
   $('sx').hidden=false;
-  $('sxl').innerHTML=S.TEMALAR.map(function(x){return '<a role="tab" href="'+adres(x.n)+'" aria-selected="'+(x.n===c.tema)+'">'+x.ek+'</a>'}).join('');
+  var aktif=c.sek||(S.SEKTORLER.filter(function(x){return x.n===c.tema&&x.ad===th.ek})[0]||S.SEKTORLER.filter(function(x){return x.n===c.tema})[0]||{}).s;
+  $('sxl').innerHTML=S.SEKTORLER.map(function(x){return '<a role="tab" href="'+adres(x.n).replace(/&k=[^&]*/,'')+'&k='+x.s+'" aria-selected="'+(x.s===aktif)+'">'+x.ad+'</a>'}).join('');
   try{var ak=$('sxl').querySelector('[aria-selected=true]');if(ak)$('sxl').scrollLeft=Math.max(0,ak.offsetLeft-80)}catch(e){}
   var fr=$('fr');
   fr.addEventListener('load',function(){
