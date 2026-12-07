@@ -3096,7 +3096,7 @@ import sahip_ek; sahip_ek.register(api_router, db, {"require_admin": require_adm
 sp_ext.register(api_router, db, {"require_admin": require_admin, "get_current_user": get_current_user, "verify_password": verify_password,
                                  "JWT_SECRET": JWT_SECRET, "JWT_ALGORITHM": JWT_ALGORITHM})
 import markets_hub
-markets_hub.register(api_router, db, {"require_admin": require_admin})
+markets_hub.register(api_router, db, {"require_admin": require_admin, "JWT_SECRET": JWT_SECRET})
 import gsc_auto
 import spx4
 spx4.register(api_router, db, {"require_admin": require_admin})

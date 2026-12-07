@@ -676,6 +676,86 @@ def register(api_router, db, deps):
                 sent = {"ok": False, "message": str(e)[:160]}
         return {"ok": True, "status": loc, "platform": sent}
 
+    ETSY_SCOPE = "transactions_r transactions_w listings_r listings_w shops_r"
+    PANEL_URL = os.environ.get("PANEL_PUBLIC_URL", "https://bayi.servisplus.net.tr")
+    JWT_SECRET = deps["JWT_SECRET"]
+
+    @api_router.get("/admin/market/etsy/oauth-url")
+    async def etsy_oauth_url(_: dict = adm):
+        """Etsy ile tek tıkla bağlan: PKCE'li yetkilendirme adresi. Geri dönüş adresi tek ve sabittir (Etsy uygulamasına aynen yazılmalıdır)."""
+        import hashlib, secrets, jwt
+        from urllib.parse import urlencode
+        import tenant as _t
+        c = await shop_sync.market_cfg(db, "etsy")
+        if not c.get("api_key"):
+            raise HTTPException(400, "Önce Etsy keystring (API anahtarı) ve shared secret'ı kaydedin.")
+        ver = secrets.token_urlsafe(64)[:96]
+        nonce = secrets.token_urlsafe(16)
+        await db.app_settings.update_one({"_id": "etsy_oauth"}, {"$set": {nonce: {"v": ver, "t": time.time()}}}, upsert=True)
+        chal = base64.urlsafe_b64encode(hashlib.sha256(ver.encode()).digest()).decode().rstrip("=")
+        state = jwt.encode({"t": "etsy", "n": nonce, "d": _t.current(), "exp": int(time.time()) + 900}, JWT_SECRET, algorithm="HS256")
+        redir = f"{PANEL_URL}/api/public/etsy/oauth/callback"
+        q = urlencode({"response_type": "code", "redirect_uri": redir, "scope": ETSY_SCOPE, "client_id": c["api_key"], "state": state,
+                       "code_challenge": chal, "code_challenge_method": "S256"})
+        return {"url": "https://www.etsy.com/oauth/connect?" + q, "redirect_uri": redir}
+
+    @api_router.get("/public/etsy/oauth/callback")
+    async def etsy_oauth_cb(request: Request):
+        import html as _html, jwt
+        import tenant as _t
+        from fastapi.responses import HTMLResponse
+        code, state, err = request.query_params.get("code", ""), request.query_params.get("state", ""), request.query_params.get("error", "")
+
+        def page(msg, good):
+            col = "#15803d" if good else "#b91c1c"
+            return HTMLResponse("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+                                f"<body style='font-family:system-ui;text-align:center;padding:60px 20px'><h2 style='color:{col}'>{_html.escape(msg)}</h2>"
+                                "<p>Bu pencereyi kapatıp panele dönebilirsiniz.</p>"
+                                "<script>try{window.opener&&window.opener.postMessage('etsy-connected','*')}catch(e){}</script></body>")
+        if err or not code:
+            return page("Bağlantı iptal edildi: " + (err or "kod gelmedi"), False)
+        try:
+            st = jwt.decode(state, JWT_SECRET, algorithms=["HS256"])
+            assert st.get("t") == "etsy" and st.get("d")
+        except Exception:                                              # noqa: BLE001
+            return page("Oturum süresi doldu, panelden yeniden deneyin.", False)
+        tk = _t.set_firm(st["d"])
+        try:
+            rec = ((await db.app_settings.find_one({"_id": "etsy_oauth"}, {"_id": 0})) or {}).get(st["n"])
+            if not rec or time.time() - float(rec.get("t") or 0) > 900:
+                return page("Bağlantı isteği bulunamadı veya süresi doldu; panelden yeniden deneyin.", False)
+            await db.app_settings.update_one({"_id": "etsy_oauth"}, {"$unset": {st["n"]: ""}})
+            c = await shop_sync.market_cfg(db, "etsy")
+            redir = f"{PANEL_URL}/api/public/etsy/oauth/callback"
+            cd, data = await shop_sync.http("POST", "https://api.etsy.com/v3/public/oauth/token", {"Content-Type": "application/x-www-form-urlencoded"},
+                                            {"__form__": {"grant_type": "authorization_code", "client_id": c.get("api_key"), "redirect_uri": redir, "code": code, "code_verifier": rec["v"]}})
+            data = data if isinstance(data, dict) else {}
+            rt, at = data.get("refresh_token"), data.get("access_token")
+            if cd >= 300 or not rt or not at:
+                return page("Etsy yetkilendirmesi tamamlanamadı: " + str(data)[:140], False)
+            uid = str(at).split(".")[0]
+            c2 = dict(c, refresh_token=rt, access_token=at)
+            hdr = {"x-api-key": f"{c.get('api_key')}:{c.get('api_secret') or ''}", "Authorization": "Bearer " + at}
+            sc, sd = await shop_sync.http("GET", f"{ETSY}/users/{uid}/shops", hdr, None)
+            sid = str((sd or {}).get("shop_id") or ((sd or {}).get("results") or [{}])[0].get("shop_id") or "") if isinstance(sd, dict) else ""
+            if not sid:
+                sid = str(c.get("shop_id") or "")
+            fields = {"refresh_token": rt, **({"shop_id": sid} if sid else {})}
+            row = await db.yp_integrations.find_one({"id": "etsy"}, {"_id": 0, "keys": 1})
+            sp = await db.app_settings.find_one({"_id": "sp_modules", "config.etsy": {"$exists": True}}, {"_id": 1})
+            if sp:
+                await db.app_settings.update_one({"_id": "sp_modules"}, {"$set": {f"config.etsy.{k}": v for k, v in fields.items()}})
+            if row is not None:
+                await db.yp_integrations.update_one({"id": "etsy"}, {"$set": {f"keys.{k}": v for k, v in fields.items()}})
+            if not sp and row is None:
+                await db.app_settings.update_one({"_id": "sp_modules"}, {"$set": {f"config.etsy.{k}": v for k, v in {**c, **fields}.items()}}, upsert=True)
+            _ETOK.pop((c.get("api_key"), c.get("shop_id")), None)
+            return page("Etsy dükkânınız bağlandı ✓" + ("" if sid else " (dükkân numarasını elle girin)"), True)
+        except Exception as e:                                         # noqa: BLE001
+            return page("Etsy bağlantı hatası: " + str(e)[:140], False)
+        finally:
+            _t.reset(tk)
+
     @api_router.get("/admin/market/status")
     async def status(_: dict = adm):
         d = await db.app_settings.find_one({"_id": "sp_modules"}, {"_id": 0}) or {}

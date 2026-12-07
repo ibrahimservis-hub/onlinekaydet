@@ -79,6 +79,26 @@ with TestClient(s.app) as c:
         assert put[1].endswith("/listings/777/inventory") and b["products"][0]["sku"] == "ET-1", put
         o = b["products"][0]["offerings"][0]; assert o["quantity"] == 10 and o["price"] == 25.0, o
     t("stok: envanter okunur, miktar değişir, fiyat korunur, tamamı geri yazılır", push)
+    def oauth():
+        from urllib.parse import urlparse, parse_qs
+        r = c.get("/api/admin/market/etsy/oauth-url", headers=O); assert r.status_code == 200, r.text
+        q = parse_qs(urlparse(r.json()["url"]).query)
+        assert q["code_challenge_method"] == ["S256"] and q["client_id"] == ["KS"] and "transactions_w" in q["scope"][0], q
+        CALLS.clear()
+        async def tokfake(method, url, headers, body=None):
+            CALLS.append((method, url, headers, body))
+            if "oauth/token" in url: return 200, {"access_token": "42.abc", "refresh_token": "RT9", "expires_in": 3600}
+            if "/users/42/shops" in url: return 200, {"shop_id": 777001, "shop_name": "X"}
+            return 200, {}
+        shop_sync.HTTP["fn"] = tokfake
+        rr = c.get("/api/public/etsy/oauth/callback", params={"code": "CODE1", "state": q["state"][0]}); assert "bağlandı" in rr.text, rr.text[:300]
+        tk = next(x for x in CALLS if "oauth/token" in x[1])[3]["__form__"]; assert tk["grant_type"] == "authorization_code" and tk["code_verifier"] and tk["code"] == "CODE1", tk
+        async def go():
+            d = await s.db.firm(S["db"]).app_settings.find_one({"_id": "sp_modules"}, {"_id": 0}); return d["config"]["etsy"]
+        e = c.portal.call(go); assert e["refresh_token"] == "RT9" and e["shop_id"] == "777001" and e["api_key"] == "KS", e
+        bad_ = c.get("/api/public/etsy/oauth/callback", params={"code": "X", "state": "bozuk"}); assert "süresi doldu" in bad_.text
+        shop_sync.HTTP["fn"] = fake_http
+    t("Etsy ile bağlan: PKCE adresi, geri dönüşte token alınır, shop_id ve refresh token yazılır, bozuk state reddedilir", oauth)
 print("\nGEÇTİ" if not bad else "\nHATA", f"{len(ok)}/{len(ok)+len(bad)}")
 for n in ok: print(" +", n)
 for n, e in bad: print(" -", n, e)

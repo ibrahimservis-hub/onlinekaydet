@@ -3454,7 +3454,12 @@ async function entAc(id){var r=await api('/yp/integrations/'+id);CUR.ent=r.item;
   +'<div class="pad">'+r.uses.map(function(u){return '<div class="row" style="padding:8px 0;border-top:1px solid var(--line)">'
    +'<div><b>'+esc(u.name)+'</b><div class="m">'+esc(u.desc)+'</div></div></div>'}).join('')
   +'<div class="note" style="margin-top:8px">Bağlantıyı kapatırsanız bunlar çalışmaz.</div></div></div>':'';
- modal(r.item.name,entForm(r.item)+kul)}
+ var etb=id==='etsy'?'<div class="card" style="margin:14px 0 0"><div class="hd"><h2>Etsy ile bağlan</h2></div><div class="pad"><div class="m">Keystring ve shared secret\'ı kaydettikten sonra bu düğme sizi Etsy\'e götürür; izin verince yenileme anahtarı ve dükkân numarası kendiliğinden yazılır. Etsy uygulamanızın geri dönüş adresine şunu ekleyin: <b id="etru">…</b></div><button type="button" class="p" id="etbag" style="margin-top:10px">Etsy ile bağlan</button></div></div>':'';
+ modal(r.item.name,entForm(r.item)+etb+kul);
+ if(id==='etsy'){var bt=document.getElementById('etbag');
+  api('/admin/market/etsy/oauth-url').then(function(x){var e=document.getElementById('etru');if(e)e.textContent=x.redirect_uri}).catch(function(){});
+  if(bt)bt.onclick=function(){api('/admin/market/etsy/oauth-url').then(function(x){window.open(x.url,'etsyb','width=520,height=720')}).catch(function(e){toast((e&&e.message)||'Önce keystring ve secret kaydedin',true)})}}}
+window.addEventListener('message',function(ev){if(ev.data==='etsy-connected'){toast('Etsy bağlandı');closeM();V.entegrasyon()}});
 async function entKayit(){var r=await api('/yp/integrations/log/son');
  modal('İşlem kaydı',(r.items||[]).length?'<div class="logwrap">'+r.items.map(function(x){
   var bad=/hata/i.test(x.event);
