@@ -234,3 +234,13 @@ footer.alt .kol>div:nth-child(2) h3{grid-column:1/-1}
 @media(max-width:700px){footer.alt .kol>div:nth-child(4){grid-column:span 2}}
 
 :where(img[height]){height:auto}
+
+/* özellik ve taşıma şeridi (footer) */
+.ozl{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:32px;padding:32px 0 40px;border-top:1px solid #1c2333}
+.ozl h3{font:600 20px var(--fd);color:#fff;padding-bottom:14px;margin-bottom:10px;border-bottom:1px solid #263047}
+.ozl .lst{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
+.ozl .lst:has(a:nth-child(3):last-child),.ozl .lst:has(a:nth-child(5):last-child){grid-template-columns:1fr}
+.ozl a{display:block;text-decoration:none;padding:8px 0;font-size:16px;color:#c9ccd6;transition:color .2s}
+.ozl a:hover{color:#fff}
+@media(max-width:1060px){.ozl{grid-template-columns:1fr 1fr}.ozl>div:first-child{grid-column:1/-1}}
+@media(max-width:640px){.ozl{grid-template-columns:1fr;gap:22px}.ozl .lst{grid-template-columns:1fr}.ozl h3{font-size:18px}.ozl a{font-size:15px;padding:10px 0}}
