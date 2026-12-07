@@ -62,3 +62,5 @@
 .cj .btn{transition:transform .2s,box-shadow .25s,translate .25s}.cj .btn:active{transform:scale(.96)}
 .cj .hr{--sx:50%;--sy:40%;position:relative}
 .cj[data-mom=spot] .hr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(420px circle at var(--sx) var(--sy),rgba(255,255,255,.14),transparent 65%);mix-blend-mode:soft-light}
+/* ortalı hero başlık bloğu kapsayıcıda ortalansın (.ct margin:0 hatası) */
+.h .w.ct{margin-left:auto;margin-right:auto}
