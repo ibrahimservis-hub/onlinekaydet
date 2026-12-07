@@ -117,7 +117,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 35%,transparent) transparent}
 .hA .tx{padding:clamp(48px,7vw,110px) clamp(28px,4vw,72px) clamp(48px,6vw,90px) max(var(--gut),calc((100vw - var(--max))/2));display:flex;flex-direction:column;justify-content:center;gap:22px;background:var(--hg,var(--bg));color:var(--hink,var(--ink));position:relative;z-index:2}
 .hA .md{position:relative;min-height:420px}
 .hA .md .bgv{position:absolute;inset:0}
-.hA{position:relative}.hA>.wg{position:absolute;left:calc(50.5% - 110px);bottom:clamp(24px,4vw,56px);width:min(440px,40%);z-index:3}
+.hA{position:relative}.hA>.wg{position:absolute;left:calc(50.5% + clamp(20px,3vw,48px));bottom:clamp(24px,4vw,56px);width:min(440px,40%);z-index:3}
 .hA .fm{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hA .fm .b{grid-column:1/-1;justify-self:start}
 /* B: dev yazı, karartılmış tam ekran görüntü, alt panel */
@@ -136,7 +136,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 35%,transparent) transparent}
 .hC .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hC .tx{display:grid;gap:22px}
 .hC .ob{position:relative}
-.hC .ph{position:absolute;inset:auto -8% -14% auto;width:58%;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;z-index:-1;rotate:4deg}
+.hC .ph{position:absolute;inset:auto -10% -22% auto;width:72%;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;z-index:-1;rotate:4deg}
 .hC .fm{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hC .fm .b{grid-column:1/-1;justify-self:start}
 /* D: kemer çerçeve */
@@ -414,3 +414,6 @@ details p{padding:0 0 22px;color:var(--mut);max-width:62ch}
   .mb a.p{background:var(--ac);color:var(--onac)}
   .back{bottom:76px}
 }
+
+.h .tx .b.p,.h .bt .b.p{background:var(--hbtn,var(--ac));color:var(--onhbtn,var(--onac))}
+.hasm>a::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;rotate:45deg;margin:0 2px 3px 8px}

@@ -30,7 +30,7 @@ W = {}
 W['01'] = dict(
     fonts=['Barlow+Condensed:wght@600;700;800', 'Barlow:wght@400;500;600', 'Share+Tech+Mono'],
     fh='"Barlow Condensed",sans-serif', fb='Barlow,sans-serif', fx='"Share Tech Mono",monospace',
-    v='--bg:#eef1f3;--ink:#0f1720;--mut:#4d5965;--line:#cfd6dc;--sf:#ffffff;--ac:#ff5a1f;--onac:#fff;--dk:#0f1720;--ondk:#eef1f3;--ac2:#ff8a5c;--hw:800;--ht:-.01em;--rad:6px;--hg:#ff5a1f;--hink:#0f1720;--hmut:#3a1607;--flab:#3a1607;--fline:transparent',
+    v='--bg:#eef1f3;--ink:#0f1720;--mut:#4d5965;--line:#cfd6dc;--sf:#ffffff;--ac:#ff5a1f;--onac:#fff;--dk:#0f1720;--ondk:#eef1f3;--ac2:#ff8a5c;--hw:800;--ht:-.01em;--rad:6px;--hg:#ff5a1f;--hbtn:#0f1720;--onhbtn:#fff;--hink:#0f1720;--hmut:#3a1607;--flab:#3a1607;--fline:transparent',
     hero='A', hdr='', rec=dict(cards='k-ledger', why='y-rule', whyb='sf', st='s-line', gl='g-film', ab='a-bleed'),
     wg='''<div class="wg wg01"><div class="wg-t">Ekrandaki kod ne diyor?<small>Örnek hata kodları</small></div>
 <div class="g01"><svg class="gau" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="8"/><path d="M10 64a50 50 0 0 1 72-45" fill="none" stroke="var(--ac)" stroke-width="8"/><line class="ndl" x1="60" y1="64" x2="60" y2="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="64" r="5" fill="currentColor"/></svg><div class="lcd ou" id="k01">Kodu seçin, anlamı burada görünür.</div></div>
@@ -254,7 +254,7 @@ def uret(n):
     pre = s.new_tag('link', rel='preconnect', href='https://fonts.gstatic.com'); pre['crossorigin'] = ''
     head.append(pre)
     head.append(s.new_tag('link', rel='stylesheet', href=font_link(w['fonts'])))
-    head.append(s.new_tag('link', rel='stylesheet', href='../dunya.css?v=1'))
+    head.append(s.new_tag('link', rel='stylesheet', href='../dunya.css?v=2'))
     stl = s.new_tag('style'); stl.string = 'body[data-w]{%s;--fh:%s;--fb:%s;%s}%s' % (w['v'], w['fh'], w['fb'], ('--fx:' + w['fx']) if w.get('fx') else '', w['css'])
     head.append(stl)
     body['data-w'] = n
@@ -267,6 +267,9 @@ def uret(n):
     # üst menü
     hdr = body.select_one('header.top')
     hdr['class'] = ['top'] + ([w['hdr']] if w['hdr'] else [])
+    for sp in hdr.select('.hasm'):
+        for t in sp.find_all(string=True, recursive=False):
+            t.replace_with(t.replace('▾', '').strip())
     # kahraman
     main = body.select_one('main')
     h = main.select_one('section.h')
@@ -330,7 +333,7 @@ def uret(n):
     yft = BeautifulSoup('<footer class="dwf"><div class="w fg">%s%s</div><div class="w big" aria-hidden="true">%s</div><div class="w cp">%s</div></footer>' % (ilk, digher, marka, cp.decode_contents() if cp else ''), 'html.parser')
     ft.replace_with(yft)
     # betik
-    sc = s.new_tag('script', src='../dunya.js?v=1'); sc['defer'] = ''
+    sc = s.new_tag('script', src='../dunya.js?v=2'); sc['defer'] = ''
     body.append(sc)
     html = '<!doctype html>\n' + str(s).replace('<!DOCTYPE html>', '').replace('<!doctype html>', '').lstrip()
     open(os.path.join(OUT, n, 'index.html'), 'w', encoding='utf-8').write(html)

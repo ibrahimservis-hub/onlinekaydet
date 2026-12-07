@@ -44,6 +44,8 @@
     $$('[data-ch] button[aria-pressed=true]', wg).forEach(function (b) { f *= (+b.getAttribute('data-f') || 1); });
     c.textContent = tl((taban + birim * n) * f);
   }
+  /* fiyatlı gruplarda ilk seçenek seçili başlar */
+  $$('.wg [data-ch]').forEach(function (g) { if (g.querySelector('button[data-f]') && !g.querySelector('[aria-pressed=true]')) { var b = g.querySelector('button:not([disabled])'); if (b) b.setAttribute('aria-pressed', 'true'); } });
   $$('.wg').forEach(hesap);
   /* sepete ekle */
   $$('[data-sepet]').forEach(function (b) {
