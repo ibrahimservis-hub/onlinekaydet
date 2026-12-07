@@ -7,7 +7,7 @@ Kullanım: python3 site/v9/ust_w.py"""
 import os, re, glob
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 'w5'
+V = 'w7'
 TEL = '+905444444004'
 WA = 'https://wa.me/905444444004?text=' + 'Merhaba%2C%20OnlineKaydet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 
