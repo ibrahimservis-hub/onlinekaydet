@@ -59,6 +59,27 @@ try:
             pg.wait_for_selector("#ok")
             d = got["b"]; assert d["form"] == "site-onizleme" and d["city"] == "Ankara" and d["extra"]["tema"] == "Bahar Çiçek" and d["name"] == "Ayşe Yılmaz", d
         t("talep /api/public/lead'e doğru alanlarla gider", talep)
+        def yer20():
+            kotu = []
+            for n in ["01", "07", "18", "19"]:
+                pg.goto(B + "/site-onizleme.html?t=%s&f=&i=%%C3%%87ankaya&l=Ankara&m=x&o=randevu,galeri&r=mavi" % n); pg.wait_for_selector("#fr.h", timeout=15000)
+                txt = pg.frame(url="**/tema-onizleme/**").evaluate("document.documentElement.innerText + [...document.querySelectorAll('[data-ilce],option')].map(e=>e.getAttribute('data-ilce')||e.value).join(' ')")
+                if "İzmir" in txt or "Bornova" in txt or "Karşıyaka" in txt: kotu.append(n)
+            assert not kotu, kotu
+        t("İzmir/Bornova sabit yazıları seçilen yere çevrilir (kombi, kuaför, lokanta, emlak)", yer20)
+        def renk():
+            pg.goto(B + "/site-onizleme.html?t=01&f=&i=%C3%87ankaya&l=Ankara&m=x&r=mavi"); pg.wait_for_selector("#fr.h", timeout=15000)
+            ac = pg.frame(url="**/tema-onizleme/**").evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()")
+            assert ac == "#1d5fd0", ac
+            pg.click("#rk button[data-k=bordo]")
+            ac = pg.frame(url="**/tema-onizleme/**").evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()")
+            assert ac == "#8e2438", ac
+        t("renk seçimi temaya uygulanır, canlı değişir", renk)
+        def ozel():
+            r = coz("Çankaya'da kuaför, online randevu ve galeri olsun"); assert r["o"] == ["randevu", "galeri"], r
+            pg.goto(B + "/site-onizleme.html?t=07&f=&i=&l=&m=x&o=randevu,fiyat"); pg.wait_for_selector("#fr.h", timeout=15000); pg.click("#nl")
+            assert pg.locator("#drl li").count() == 2 and pg.locator("#drh li").count() == 4
+        t("istenen özellikler algılanır ve 'Neler olacak' panelinde listelenir", ozel)
         t("sayfada JavaScript hatası yok", lambda: (_ for _ in ()).throw(AssertionError(errs)) if errs else None)
         b.close()
 finally:

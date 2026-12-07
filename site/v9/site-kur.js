@@ -24,6 +24,31 @@
     { n: '20', ad: 'Direksiyon', marka: 'Direksiyon', ek: 'Sürücü Kursu', sektor: 'Sürücü kursu', k: 'surucu kursu direksiyon ehliyet kurs' }
   ];
   var ILCE = { 'çankaya': 'Ankara', 'keçiören': 'Ankara', 'yenimahalle': 'Ankara', 'mamak': 'Ankara', 'etimesgut': 'Ankara', 'sincan': 'Ankara', 'altındağ': 'Ankara', 'pursaklar': 'Ankara', 'gölbaşı': 'Ankara', 'polatlı': 'Ankara', 'kadıköy': 'İstanbul', 'beşiktaş': 'İstanbul', 'üsküdar': 'İstanbul', 'şişli': 'İstanbul', 'ataşehir': 'İstanbul', 'maltepe': 'İstanbul', 'kartal': 'İstanbul', 'pendik': 'İstanbul', 'bakırköy': 'İstanbul', 'beylikdüzü': 'İstanbul', 'esenyurt': 'İstanbul', 'sarıyer': 'İstanbul', 'fatih': 'İstanbul', 'bağcılar': 'İstanbul', 'başakşehir': 'İstanbul', 'bornova': 'İzmir', 'karşıyaka': 'İzmir', 'konak': 'İzmir', 'buca': 'İzmir', 'bayraklı': 'İzmir', 'çiğli': 'İzmir', 'gaziemir': 'İzmir', 'nilüfer': 'Bursa', 'osmangazi': 'Bursa', 'yıldırım': 'Bursa', 'muratpaşa': 'Antalya', 'konyaaltı': 'Antalya', 'kepez': 'Antalya', 'seyhan': 'Adana', 'çukurova': 'Adana', 'selçuklu': 'Konya', 'meram': 'Konya', 'karatay': 'Konya', 'şahinbey': 'Gaziantep', 'şehitkamil': 'Gaziantep' };
+  var IZMIR = ['Bornova', 'Konak', 'Karşıyaka', 'Buca', 'Bayraklı', 'Çiğli'];
+  var ILCELER = { 'Ankara': ['Çankaya', 'Keçiören', 'Yenimahalle', 'Mamak', 'Etimesgut', 'Sincan'], 'İstanbul': ['Kadıköy', 'Beşiktaş', 'Üsküdar', 'Şişli', 'Ataşehir', 'Bakırköy'], 'İzmir': IZMIR, 'Bursa': ['Nilüfer', 'Osmangazi', 'Yıldırım', 'Mudanya', 'Gemlik', 'İnegöl'], 'Antalya': ['Muratpaşa', 'Konyaaltı', 'Kepez', 'Lara', 'Alanya', 'Manavgat'], 'Adana': ['Seyhan', 'Çukurova', 'Yüreğir', 'Sarıçam', 'Ceyhan', 'Kozan'], 'Konya': ['Selçuklu', 'Meram', 'Karatay', 'Ereğli', 'Akşehir', 'Beyşehir'], 'Gaziantep': ['Şahinbey', 'Şehitkamil', 'Nizip', 'İslahiye', 'Oğuzeli', 'Araban'] };
+  var PALET = [
+    { k: 'tema', ad: 'Temanın kendi rengi' },
+    { k: 'kirmizi', ad: 'Kırmızı', ac: '#c0392b', dk: '#2a1210', sf: '#f8eeec', ad2: '#e8604f' },
+    { k: 'turuncu', ad: 'Turuncu', ac: '#c2410c', dk: '#2a170c', sf: '#f9f0e8', ad2: '#f0803c' },
+    { k: 'altin', ad: 'Altın', ac: '#9a6b12', dk: '#241c0c', sf: '#f8f3e6', ad2: '#d9a441' },
+    { k: 'yesil', ad: 'Yeşil', ac: '#1b7a4b', dk: '#0f2a1d', sf: '#ebf5ef', ad2: '#4cc08a' },
+    { k: 'petrol', ad: 'Petrol', ac: '#0f766e', dk: '#0c2a29', sf: '#e9f4f3', ad2: '#3cc4b8' },
+    { k: 'mavi', ad: 'Mavi', ac: '#1d5fd0', dk: '#0e1f3d', sf: '#eaf0fb', ad2: '#5b97f2' },
+    { k: 'mor', ad: 'Mor', ac: '#7d3c98', dk: '#23102d', sf: '#f4ecf8', ad2: '#b779d4' },
+    { k: 'bordo', ad: 'Bordo', ac: '#8e2438', dk: '#2a0f16', sf: '#f8ecee', ad2: '#d25a72' },
+    { k: 'antrasit', ad: 'Antrasit', ac: '#2b3440', dk: '#12161b', sf: '#eef0f3', ad2: '#8a99ad' }
+  ];
+  var OZEL = [
+    { k: 'randevu', ad: 'Online randevu', ac: 'Müşteri tarih ve saat seçip randevu alır, size bildirim düşer.', a: 'randevu rezervasyon' },
+    { k: 'siparis', ad: 'Online sipariş ve ödeme', ac: 'Ürün veya hizmet sepete eklenir, kartla ödenir.', a: 'siparis odeme sepet satis e-ticaret eticaret kredi karti' },
+    { k: 'fiyat', ad: 'Fiyat listesi', ac: 'Hizmet ve ürün fiyatları düzenlenebilir bir listede durur.', a: 'fiyat liste ucret tarife' },
+    { k: 'galeri', ad: 'Fotoğraf galerisi', ac: 'Yaptığınız işlerin fotoğrafları albümlerde gösterilir.', a: 'galeri foto resim portfolyo calisma' },
+    { k: 'whatsapp', ad: 'WhatsApp hattı', ac: 'Ziyaretçi tek dokunuşla size WhatsApp’tan yazar.', a: 'whatsapp watsap mesaj' },
+    { k: 'blog', ad: 'Blog ve SEO yazıları', ac: 'Google’da bulunmanızı sağlayan bilgi yazıları eklenir.', a: 'blog yazi makale seo google' },
+    { k: 'yorum', ad: 'Müşteri yorumları', ac: 'Memnun müşterilerin gerçek yorumları sitede yer alır.', a: 'yorum degerlendirme referans' },
+    { k: 'harita', ad: 'Harita ve yol tarifi', ac: 'Adresiniz haritada gösterilir, yol tarifi tek dokunuşla açılır.', a: 'harita adres konum yol tarifi' }
+  ];
+  var HEP = ['Telefonda ve bilgisayarda düzgün açılır', 'Ücretsiz güvenli bağlantı (https)', 'Google’a uygun yapı (SEO)', 'Kendi yönetim paneliniz'];
   var ILLER = ['Adana', 'Adıyaman', 'Afyonkarahisar', 'Ağrı', 'Aksaray', 'Amasya', 'Ankara', 'Antalya', 'Ardahan', 'Artvin', 'Aydın', 'Balıkesir', 'Bartın', 'Batman', 'Bayburt', 'Bilecik', 'Bingöl', 'Bitlis', 'Bolu', 'Burdur', 'Bursa', 'Çanakkale', 'Çankırı', 'Çorum', 'Denizli', 'Diyarbakır', 'Düzce', 'Edirne', 'Elazığ', 'Erzincan', 'Erzurum', 'Eskişehir', 'Gaziantep', 'Giresun', 'Gümüşhane', 'Hakkari', 'Hatay', 'Iğdır', 'Isparta', 'İstanbul', 'İzmir', 'Kahramanmaraş', 'Karabük', 'Karaman', 'Kars', 'Kastamonu', 'Kayseri', 'Kırıkkale', 'Kırklareli', 'Kırşehir', 'Kilis', 'Kocaeli', 'Konya', 'Kütahya', 'Malatya', 'Manisa', 'Mardin', 'Mersin', 'Muğla', 'Muş', 'Nevşehir', 'Niğde', 'Ordu', 'Osmaniye', 'Rize', 'Sakarya', 'Samsun', 'Siirt', 'Sinop', 'Sivas', 'Şanlıurfa', 'Şırnak', 'Tekirdağ', 'Tokat', 'Trabzon', 'Tunceli', 'Uşak', 'Van', 'Yalova', 'Yozgat', 'Zonguldak'];
 
   function dz(s) { // arama için sadeleştir: küçük harf, Türkçe karakterleri ASCII'ye
@@ -63,9 +88,15 @@
       String(metin).match(/([A-ZÇĞİÖŞÜ][\wçğıöşüÇĞİÖŞÜ&']+(?:\s+[A-ZÇĞİÖŞÜ][\wçğıöşüÇĞİÖŞÜ&']+){0,3})\s+(?:adında|isimli|adlı|isminde)/);
     return m ? m[1].trim() : '';
   }
-  function coz(metin, firmaAlan) {
+  function ozelBul(metin) {
+    var t = ' ' + dz(metin) + ' ';
+    return OZEL.filter(function (o) { return o.a.split(' ').some(function (w) { return w.length > 3 && t.indexOf(w) > -1; }); }).map(function (o) { return o.k; });
+  }
+  function coz(metin, firmaAlan, sec) {
     var th = temaBul(metin), yer = yerBul(metin), firma = (firmaAlan || '').trim() || firmaBul(metin);
-    return { tema: th ? th.n : '', firma: firma.slice(0, 40), ilce: yer.ilce, il: yer.il };
+    sec = sec || {};
+    var o = (sec.o && sec.o.length) ? sec.o : ozelBul(metin);
+    return { tema: th ? th.n : '', firma: firma.slice(0, 40), ilce: yer.ilce, il: yer.il, o: o, r: sec.r || '' };
   }
   function ad(c) { // firma yazılmadıysa yer + sektör kısaltmasından ad türet
     var th = TEMALAR.filter(function (x) { return x.n === c.tema; })[0];
@@ -74,29 +105,51 @@
     return c.ilce ? c.ilce + ' ' + th.ek : th.marka;
   }
   function url(c, metin) {
-    var q = ['t=' + encodeURIComponent(c.tema || ''), 'f=' + encodeURIComponent(c.firma || ''), 'i=' + encodeURIComponent(c.ilce || ''), 'l=' + encodeURIComponent(c.il || ''), 'm=' + encodeURIComponent(String(metin || '').slice(0, 400))];
+    var q = ['t=' + encodeURIComponent(c.tema || ''), 'f=' + encodeURIComponent(c.firma || ''), 'i=' + encodeURIComponent(c.ilce || ''), 'l=' + encodeURIComponent(c.il || ''), 'm=' + encodeURIComponent(String(metin || '').slice(0, 400)), 'o=' + encodeURIComponent((c.o || []).join(',')), 'r=' + encodeURIComponent(c.r || '')];
     return '/site-onizleme.html?' + q.join('&');
   }
 
   /* Önizleme sayfasındaki iframe'e uygula: adı, yeri ve örnek telefonu kişiselleştir */
+  function bolgeler(c) { // kullanıcının ilinden altı ilçe/semt; yazdığı ilçe başa gelir
+    var il = c.il || (c.ilce && ILCE[c.ilce.toLocaleLowerCase('tr')]) || '';
+    var l = (ILCELER[il] || ['Merkez', 'Çarşı', 'Yeni Mahalle', 'Cumhuriyet Mah.', 'Atatürk Mah.', 'Sanayi']).slice();
+    if (c.ilce) { l = l.filter(function (x) { return dz(x) !== dz(c.ilce); }); l.unshift(c.ilce); }
+    return l.slice(0, 6);
+  }
+  function renkUygula(doc, key) {
+    if (!doc || !doc.head) return;
+    var e = doc.getElementById('sk-renk'); if (e) e.remove();
+    var p = PALET.filter(function (x) { return x.k === key; })[0];
+    if (!p || !p.ac) return;
+    var koyu = false;
+    try { var m = (doc.defaultView.getComputedStyle(doc.body).backgroundColor || '').match(/\d+/g) || [255, 255, 255]; koyu = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 110; } catch (x) { }
+    var ac = koyu ? p.ad2 : p.ac;
+    var css = ':root{--ac:' + ac + '!important;--act:' + ac + '!important;' + (koyu ? '' : '--dk:' + p.dk + '!important;--sf:' + p.sf + '!important;') + '}';
+    var st = doc.createElement('style'); st.id = 'sk-renk'; st.textContent = css; doc.head.appendChild(st);
+  }
   function uyarla(doc, c) {
     var th = TEMALAR.filter(function (x) { return x.n === c.tema; })[0];
     if (!th || !doc || !doc.body) return;
     var yeni = ad(c), yer = c.ilce && c.il ? c.ilce + ' / ' + c.il : (c.ilce || c.il || '');
     var esk = th.marka, escHtml = esk.replace(/&/g, '&amp;');
+    var bol = bolgeler(c), nere = c.il || c.ilce || '', harita = {};
+    IZMIR.forEach(function (x, i) { harita[x] = bol[i % bol.length]; });
+    var izRe = new RegExp('\\b(' + IZMIR.join('|') + ')\\b', 'g');
     function degis(s) {
       s = s.split(esk).join(yeni).split(escHtml).join(yeni);
       s = s.replace(/Atatürk Cad\. No:12,\s*/g, '').replace(/Bornova \/ İzmir/g, yer || 'Şehrinizde');
       s = s.replace(/0532 000 00 00/g, 'Hemen arayın');
+      if (yer) { s = s.replace(izRe, function (x) { return harita[x]; }); s = s.replace(/İzmir genelinde/g, (nere || 'Şehir') + ' genelinde').replace(/İzmir/g, nere); }
       return s;
     }
     var w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT), n, liste = [];
     while ((n = w.nextNode())) { if (n.parentNode && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) liste.push(n); }
     liste.forEach(function (x) { var v = degis(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; });
-    doc.querySelectorAll('[aria-label],[alt],[title],[placeholder]').forEach(function (e) {
-      ['aria-label', 'alt', 'title', 'placeholder'].forEach(function (a) { var v = e.getAttribute(a); if (v && degis(v) !== v) e.setAttribute(a, degis(v)); });
+    doc.querySelectorAll('[aria-label],[alt],[title],[placeholder],[data-ilce],option[value]').forEach(function (e) {
+      ['aria-label', 'alt', 'title', 'placeholder', 'data-ilce', 'value'].forEach(function (a) { var v = e.getAttribute(a); if (v && degis(v) !== v) e.setAttribute(a, degis(v)); });
     });
     doc.title = degis(doc.title);
+    renkUygula(doc, c.r);
     // logo: simgeyi koru, harfleri firma adıyla yaz
     doc.querySelectorAll('svg.lgo').forEach(function (svg) {
       var gs = svg.querySelectorAll(':scope > g'), harf = gs[gs.length - 1];
@@ -111,7 +164,7 @@
     });
   }
 
-  window.SiteKur = { TEMALAR: TEMALAR, coz: coz, ad: ad, url: url, uyarla: uyarla, baslik: baslik };
+  window.SiteKur = { TEMALAR: TEMALAR, PALET: PALET, OZEL: OZEL, HEP: HEP, coz: coz, ad: ad, url: url, uyarla: uyarla, renkUygula: renkUygula, baslik: baslik };
 
   /* Ana sayfadaki form */
   var f = document.getElementById('sk-form');
@@ -123,7 +176,8 @@
       var m = ta.value.trim();
       if (m.length < 6) { er.textContent = 'Nasıl bir site istediğinizi bir cümleyle yazın.'; ta.focus(); return; }
       er.textContent = '';
-      location.href = url(coz(m, fa.value), m);
+      var sec = { o: [].slice.call(f.querySelectorAll('[name=ozel]:checked')).map(function (x) { return x.value; }), r: (f.querySelector('[name=renk]:checked') || {}).value || '' };
+      location.href = url(coz(m, fa.value, sec), m);
     });
   }
 })();
