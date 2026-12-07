@@ -7,7 +7,7 @@ Kullanım: python3 site/v9/ust_w.py"""
 import os, re, glob
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 'w2'
+V = 'w5'
 TEL = '+905444444004'
 WA = 'https://wa.me/905444444004?text=' + 'Merhaba%2C%20OnlineKaydet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 
@@ -89,13 +89,21 @@ URUN = [  # sol sekme, ikon, [(ad, açıklama, link, ikon)]
    ('Temalar', '20 canlı tema, sektörünüze göre', '/temalar.html', 'layout'),
    ('Site kur', 'İsteğinizi yazın, önizlemesini görün', '/site-olustur.html', 'pen'),
    ('Alan adı bağlama', 'Kendi adresinizle yayına çıkın', '/bilgi-alan-adi.html', 'link')]),
- ('E-ticaret', 'cart', [
+ ('Mağaza yönetimi', 'cart', [
    ('E-ticaret sitesi', 'Ürün, sepet, ödeme ve kargo', '/e-ticaret.html', 'cart'),
    ('Ürün yönetimi', 'Varyant, barkod, kategori, stok', '/urun-yonetimi.html', 'box'),
    ('Sipariş yönetimi', 'Site ve pazaryeri siparişleri tek listede', '/siparis-yonetimi.html', 'list'),
-   ('Kampanya ve kupon', 'İndirim, kupon, sepet kampanyası', '/kampanya-ve-kupon.html', 'tag'),
-   ('Pazarlama araçları', 'Bülten, bildirim, sadakat', '/e-ticaret-pazarlama-araclari.html', 'mega'),
+   ('Sipariş risk puanı', 'Sahte ve riskli siparişi önceden görün', '/siparis-risk-puani.html', 'info'),
+   ('Buybox ve otomatik fiyat', 'Rakip fiyatına göre, sınırlarınız içinde', '/buybox-otomatik-fiyat.html', 'chart'),
    ('E-ticaret SEO', 'Google ve görsel arama ayarları', '/e-ticaret-seo.html', 'search')]),
+ ('Pazarlama', 'mega', [
+   ('Kampanya ve kupon', 'X al Y öde, sepet indirimi, kupon', '/kampanya-ve-kupon.html', 'tag'),
+   ('Sepet hatırlatma', 'Yarım kalan siparişe WhatsApp ve SMS', '/terk-edilen-sepet-hatirlatma.html', 'cart'),
+   ('Gelince haber ver', 'Stoğa girince, fiyat düşünce mesaj', '/stoga-gelince-haber-ver.html', 'chat'),
+   ('Popup ve duyuru', 'Ürün vitrini, duyuru bandı ve penceresi', '/popup-ve-duyuru.html', 'layout'),
+   ('Benzer ürün önerileri', 'Birlikte alınanlar ve benzerleri', '/benzer-urun-onerileri.html', 'grid'),
+   ('Çarkıfelek', 'Ziyaretçi çevirsin, kupon kazansın', '/carkifelek-kupon.html', 'star'),
+   ('Pazarlama araçları', 'Bülten, bildirim, sadakat', '/e-ticaret-pazarlama-araclari.html', 'mega')]),
  ('Randevu ve servis', 'cal', [
    ('Randevu ve iş takibi', 'Takvim, görev, hatırlatma', '/is-takibi.html', 'cal'),
    ('Servis takip programı', 'İş emri, servis formu, imza', '/servis-takip-programi.html', 'wrench'),
@@ -111,6 +119,7 @@ URUN = [  # sol sekme, ikon, [(ad, açıklama, link, ikon)]
    ('Kargo', 'Gönderi ve takip numarası', '/kargo-entegrasyonu.html', 'truck'),
    ('Muhasebe ve ERP', 'Ön muhasebe bağlantıları', '/muhasebe-erp-entegrasyonu.html', 'wallet'),
    ('SMS, WhatsApp, e-posta', 'Bildirim ve hatırlatma', '/sms-whatsapp-eposta-entegrasyonu.html', 'chat'),
+   ('Akakçe ve Cimri', 'Fiyat karşılaştırma XML beslemesi', '/akakce-cimri-entegrasyonu.html', 'search'),
    ('Ölçüm ve reklam', 'Analytics, Meta, Google Ads', '/olcum-reklam-entegrasyonu.html', 'chart'),
    ('Açık API', 'Kendi yazılımınızı bağlayın', '/acik-api-ve-entegrasyon.html', 'plug'),
    ('Tüm entegrasyonlar', 'Hepsini bir arada görün', '/entegrasyonlar.html', 'grid')]),
@@ -118,8 +127,13 @@ URUN = [  # sol sekme, ikon, [(ad, açıklama, link, ikon)]
    ('Bayi (B2B) sipariş', 'Bayilerinize özel fiyat ve sipariş', '/b2b-bayi-siparis-sistemi.html', 'users'),
    ('Bayilik programı', 'OnlineKaydet satın, kazanın', '/bayilik.html', 'brief')]),
  ('Sitenizi taşıyın', 'swap', [
-   ('Altyapı geçişi', 'Ürün, müşteri ve sipariş taşıma', '/e-ticaret-altyapi-gecisi.html', 'swap'),
-   ('XML ile ürün aktarma', 'Tedarikçi ve eski site ürünleri', '/bilgi-xml-ile-urun-aktarma.html', 'box'),
+   ('Altyapı geçişi', 'Excel, XML ve bağlantıdan aktarma', '/e-ticaret-altyapi-gecisi.html', 'swap'),
+   ("Shopify'dan geçiş", 'Ürün CSV, varyantlar, adresler', '/shopify-dan-gecis.html', 'store'),
+   ("WooCommerce'ten geçiş", 'Eklenti ve sunucu derdi olmadan', '/woocommerce-ten-gecis.html', 'store'),
+   ("OpenCart'tan geçiş", 'Eklenti dosyası ya da XML', '/opencart-tan-gecis.html', 'store'),
+   ("PrestaShop'tan geçiş", 'CSV ve kombinasyonlar', '/prestashop-tan-gecis.html', 'store'),
+   ('IdeaSoft, ikas, Ticimax', 'T-Soft, QukaSoft, SoftTR ve diğerleri', '/turk-e-ticaret-altyapilarindan-gecis.html', 'store'),
+   ('XML ile ürün aktarma', 'Adım adım rehber', '/bilgi-xml-ile-urun-aktarma.html', 'box'),
    ('Alan adı bağlama', 'Adresiniz aynı kalır', '/bilgi-alan-adi.html', 'link')]),
 ]
 SEKTOR = [
@@ -144,6 +158,7 @@ KAYNAK = [
  ('E-ticaret rehberleri', 'Satışa başlamadan önce', '/e-ticaret-bilgi-bankasi.html', 'cart'),
  ('Hesaplama araçları', 'Komisyon, KDV, kâr marjı, desi', '/hesaplama-araclari.html', 'calc'),
  ('Ücretsiz araçlar', 'QR kod, WhatsApp linki, barkod', '/ucretsiz-araclar.html', 'tool'),
+ ('Yasal metin oluşturucu', 'Mesafeli satış, iade, KVKK', '/yasal-metin-olusturucu.html', 'receipt'),
  ('Destek', 'Sorunuz mu var?', '/destek.html', 'head'),
 ]
 KURUM = [
@@ -236,7 +251,7 @@ SHEET = ('<div class="uw-sh" id="uwsh" hidden><div class="uw-sh-bg" data-uw-kapa
          '<div class="uw-sh-c"><a href="tel:%s">%s Hemen arayın</a><a href="%s" target="_blank" rel="noopener">%s WhatsApp</a></div>'
          '</div></div>') % (
     i('x'),
-    sh_grp('Ürün', [x for g in URUN for x in g[2][:3]][:16]), sh_grp('Sektörler', SEKTOR),
+    sh_grp('Ürün', [x for g in URUN for x in g[2][:2]]), sh_grp('Sektörler', SEKTOR),
     i('right'), i('right'), i('right'),
     sh_grp('Kaynaklar', KAYNAK), sh_grp('Kurumsal', KURUM),
     i('user'), i('callin'), TEL, i('tel'), WA, WA_SVG)

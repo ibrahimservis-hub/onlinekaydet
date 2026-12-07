@@ -42,6 +42,27 @@ sh&&sh.addEventListener('click',function(e){if(e.target.closest('[data-uw-kapat]
 addEventListener('resize',function(){if(innerWidth>1100)shKapa()});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){kapatHepsi();shKapa()}});
 
+// talep formu (pencere ve sayfa içi)
+function baglaForm(f,bitti){
+ var r=f.querySelector('.uw-md-r'),go=f.querySelector('.uw-md-go');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();r.className='uw-md-r';
+  var ad=f.name.value.trim(),tel=f.phone.value.replace(/\D/g,'');
+  if(tel.length===12&&tel.indexOf('90')===0)tel=tel.slice(2);
+  if(tel.length===10&&tel[0]==='5')tel='0'+tel;
+  if(ad.length<2){r.className='uw-md-r er';r.textContent='Lütfen adınızı yazın.';f.name.focus();return}
+  if(!/^05\d{9}$/.test(tel)){r.className='uw-md-r er';r.textContent='Telefon numarası 5xx xxx xx xx biçiminde olmalı.';f.phone.focus();return}
+  if(!f.kvkk.checked){r.className='uw-md-r er';r.textContent='Aranmak için aydınlatma metnini onaylayın.';f.kvkk.focus();return}
+  var p={name:ad,phone:tel,form:'sizi-arayalim',website:f.website.value,extra:{konu:f.konu?f.konu.value:''}};
+  go.disabled=true;go.textContent='Gönderiliyor…';
+  var gonder=window.OKLead?window.OKLead.send(p):fetch((window.OK_API||'')+'/api/public/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign(p,{src:{page:location.pathname}}))}).then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error(j.detail||'Gönderilemedi');return j})});
+  gonder.then(function(){bitti&&bitti();f.classList.add('bitti');r.className='uw-md-r ok';r.textContent='Teşekkürler '+ad.split(' ')[0]+', talebinizi aldık. Mesai saatlerinde sizi arayacağız.';try{(window.dataLayer=window.dataLayer||[]).push({event:'sizi_arayalim'})}catch(_){}})
+   .catch(function(x){r.className='uw-md-r er';r.textContent=(x&&x.message)||'Gönderilemedi, lütfen tekrar deneyin.'})
+   .then(function(){go.disabled=false;go.textContent='Beni arayın'});
+ });
+}
+d.querySelectorAll('form[data-uw-lead]').forEach(function(f){baglaForm(f)});
+
 // sizi arayalım
 var md=d.getElementById('arayalim');
 function mdAc(){if(!md)return;shKapa();kapatHepsi();md.classList.remove('bitti');var r=md.querySelector('.uw-md-r');r.textContent='';r.className='uw-md-r';
@@ -51,21 +72,7 @@ function mdKapa(){if(!md)return;md.close?md.close():md.removeAttribute('open')}
 d.addEventListener('click',function(e){var t=e.target.closest('[data-uw-ara],a[href="#arayalim"],a[href$="/#arayalim"]');if(t&&md){e.preventDefault();mdAc()}});
 if(md){
  md.addEventListener('click',function(e){if(e.target===md||e.target.closest('[data-uw-mx]'))mdKapa()});
- var f=md.querySelector('form'),r=md.querySelector('.uw-md-r'),go=md.querySelector('.uw-md-go');
- f.addEventListener('submit',function(e){
-  e.preventDefault();r.className='uw-md-r';
-  var ad=f.name.value.trim(),tel=f.phone.value.replace(/\D/g,'');
-  if(tel.length===10&&tel[0]==='5')tel='0'+tel;
-  if(ad.length<2){r.className='uw-md-r er';r.textContent='Lütfen adınızı yazın.';f.name.focus();return}
-  if(!/^05\d{9}$/.test(tel)){r.className='uw-md-r er';r.textContent='Telefon numarası 5xx xxx xx xx biçiminde olmalı.';f.phone.focus();return}
-  if(!f.kvkk.checked){r.className='uw-md-r er';r.textContent='Aranmak için aydınlatma metnini onaylayın.';f.kvkk.focus();return}
-  var p={name:ad,phone:tel,form:'sizi-arayalim',website:f.website.value,extra:{konu:f.konu.value}};
-  go.disabled=true;go.textContent='Gönderiliyor…';
-  var gonder=window.OKLead?window.OKLead.send(p):fetch((window.OK_API||'')+'/api/public/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign(p,{src:{page:location.pathname}}))}).then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error(j.detail||'Gönderilemedi');return j})});
-  gonder.then(function(){md.classList.add('bitti');r.className='uw-md-r ok';r.textContent='Teşekkürler '+ad.split(' ')[0]+', talebinizi aldık. Mesai saatlerinde sizi arayacağız.';try{(window.dataLayer=window.dataLayer||[]).push({event:'sizi_arayalim'})}catch(_){}})
-   .catch(function(x){r.className='uw-md-r er';r.textContent=(x&&x.message)||'Gönderilemedi, lütfen tekrar deneyin.'})
-   .then(function(){go.disabled=false;go.textContent='Beni arayın'});
- });
+ var mf=md.querySelector('form');mf&&baglaForm(mf,function(){md.classList.add('bitti')});
  if(location.hash==='#arayalim')setTimeout(mdAc,300);
 }
 
