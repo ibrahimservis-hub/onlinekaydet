@@ -1,0 +1,55 @@
+/* Canlılık katmanı: 20 temanın hepsinde ortak. Her temaya farklı giriş + farklı an atanır (canli.js). */
+/* — yerleşim düzeltmeleri — */
+.h-poster .pt{padding-right:clamp(24px,4vw,64px)}
+.h-poster .pi{max-width:620px;width:100%}
+.h-poster .pt h1{font-size:clamp(38px,4.6vw,72px);line-height:1.02}
+.h-split h1,.h-arch h1,.h-tall h1,.h-frame h1{text-wrap:balance}
+/* — dokunuş katmanı: tüm temalarda — */
+.cj .card,.cj .pc,.cj .zn-c,.cj blockquote{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.cj .card:hover,.cj .pc:hover,.cj .zn-c:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(0,0,0,.35)}
+.cj .card img,.cj .pc img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cj .card:hover img,.cj .pc:hover img{transform:scale(1.045)}
+.cj .card,.cj .pc{overflow:hidden}
+.cj .card::after,.cj .pc::after,.cj .zn-c::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ac,#e86949) 22%,transparent),transparent 70%)}
+.cj .card:hover::after,.cj .pc:hover::after,.cj .zn-c:hover::after{opacity:1}
+.cj .b{transition:transform .2s,box-shadow .25s,background-color .25s,translate .25s}
+.cj .b:active{transform:scale(.96)}
+.cj .b.p:hover{box-shadow:0 14px 26px -12px color-mix(in srgb,var(--ac,#e86949) 70%,#000)}
+.cj nav a,.cj footer a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+.cj nav a:hover,.cj footer a:hover{background-size:100% 1.5px}
+.cj-pb{position:fixed;left:0;top:0;right:0;height:3px;z-index:9999;background:var(--ac,#e86949);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+/* — hero girişi: 5 farklı biçim — */
+.cj .cj-e{opacity:0;translate:0 26px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1),filter .9s,clip-path .9s cubic-bezier(.2,.7,.2,1),scale .9s;transition-delay:calc(var(--i,0)*90ms + 120ms)}
+.cj[data-ent=wipe] .cj-e{translate:0 0;clip-path:inset(0 100% 0 0)}
+.cj[data-ent=blur] .cj-e{translate:0 0;filter:blur(14px)}
+.cj[data-ent=slide] .cj-e{translate:-48px 0}
+.cj[data-ent=scale] .cj-e{translate:0 0;scale:.92}
+.cj .cj-e.cj-on{opacity:1;translate:0 0;filter:none;scale:1;clip-path:inset(0 0 0 0)}
+.cj .cj-m{opacity:0;scale:1.08;transition:opacity 1.2s,scale 1.8s cubic-bezier(.2,.7,.2,1)}
+.cj .cj-m.cj-on{opacity:1;scale:1}
+.cj .pv,.cj .hpic{translate:0 var(--py,0px)}
+/* — gelen blok (an) başlığı — */
+.cj-an{position:relative;overflow:hidden}
+/* an 1: kelime kelime aydınlanan cümle */
+.cj-wp{font-size:clamp(22px,2.6vw,38px)!important;line-height:1.25!important;font-weight:700;letter-spacing:-.015em;max-width:30ch}
+.cj-wp span{opacity:.18;transition:opacity .35s}
+.cj-wp span.on{opacity:1}
+/* an 2: dev yazı şeridi */
+.cj-bm{padding:clamp(28px,5vw,60px) 0;background:var(--dk,#111);overflow:hidden;white-space:nowrap}
+.cj-bm div{display:inline-flex;gap:.7em;animation:cjbm 38s linear infinite;font-size:clamp(46px,8vw,120px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.cj-bm span{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.cj-bm span:nth-child(3n){color:var(--ac,#e86949);-webkit-text-stroke:0}
+.cj-bm:hover div{animation-play-state:paused}
+@keyframes cjbm{to{transform:translateX(-50%)}}
+/* an 3: imleci izleyen ışık (hero) */
+.cj .h{--sx:50%;--sy:40%}
+.cj[data-mom=spot] .h::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(420px circle at var(--sx) var(--sy),rgba(255,255,255,.16),transparent 65%);mix-blend-mode:soft-light}
+/* an 4: sayaçlı bant vurgusu */
+.cj .nm b{font-variant-numeric:tabular-nums}
+.cj[data-mom=count] .nm .rv1{transition:transform .5s}
+.cj[data-mom=count] .nm .rv1:hover{transform:translateY(-6px)}
+/* görüntü açılışı (tüm temalar, kart görselleri) */
+.cj .cj-w{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.cj .cj-w.cj-on{clip-path:inset(0)}
+@media (prefers-reduced-motion:reduce){.cj .cj-e,.cj .cj-m,.cj .cj-w{opacity:1!important;translate:none!important;clip-path:none!important;filter:none!important;scale:1!important;transition:none!important}.cj-bm div{animation:none}.cj-pb{display:none}.cj .pv,.cj .hpic{translate:none}}
+@media (max-width:760px){.cj-bm div{font-size:44px}.cj .card:hover,.cj .pc:hover{transform:none}}
