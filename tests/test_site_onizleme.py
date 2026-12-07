@@ -68,6 +68,18 @@ try:
             assert "t=19" in pg.url, pg.url
             pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
         t("sektör sekmeleri ve mobil/tablet/masaüstü", c10)
+        def c11():
+            kotu = []
+            for k, t_ in [("yoga-dans", "01"), ("muhasebe", "15"), ("tirnak-studyo", "04"), ("mimar", "07"), ("kurye", "18"), ("market", "19")]:
+                pg.goto(B + "/site-onizleme.html?t=%s&k=%s&f=&i=Mamak&l=Ankara&m=x&o=&r=&s=sakin&y=&rs=&v=" % (t_, k)); pg.wait_for_selector("#fr.h", timeout=15000)
+                time.sleep(.5)
+                V = pg.evaluate("window.SektorVeri['%s']" % k)
+                d = pg.frame(url="**/tema-onizleme/**").evaluate("({h:(document.querySelector('h1')||{}).textContent, imgs:[...document.querySelectorAll('img[src*=pexels]')].map(i=>i.src).join(' '), t:document.body.innerText})")
+                ids_ok = any(str(i) in d["imgs"] for i in V["f"][1:4])
+                if V["h"] not in (d["h"] or "") or V["k"][0][0] not in d["t"] or not ids_ok: kotu.append((k, t_, d["h"], ids_ok))
+            assert not kotu, kotu
+            pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
+        t("sektöre özel başlık, hizmet ve gerçek fotoğraflar uygulanır", c11)
         def akis():
             pg.fill("#sk-t", "Çankaya'da bir çiçekçi sitesi istiyorum"); pg.fill("#sk-f", "")
             pg.click("#sk-form button[type=submit]"); pg.wait_for_url("**/site-onizleme.html*")

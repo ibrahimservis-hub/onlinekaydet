@@ -351,6 +351,62 @@
     var f = FONTLAR.filter(function (x) { return x.k === VAR_FONT[v]; })[0];
     if (f && (!c.y || c.y === 'tema')) { c.y = f.k; }
   }
+
+  /* Sektör kaplaması: temanın kendi sektörü değilse, sektöre özel fotoğraf ve metni yerleştirir */
+  function foto(id, w, h) { return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=' + w + '&h=' + h + '&fit=crop'; }
+  function sektorKapla(doc, sx, th) {
+    var V = window.SektorVeri && sx && window.SektorVeri[sx.s];
+    if (!V || sx.ad === th.ek || doc.body.getAttribute('data-sk-sek')) return;
+    doc.body.setAttribute('data-sk-sek', sx.s);
+    var F = V.f, fi = 0;
+    function sonraki() { return F[(fi++) % F.length]; }
+    // hero: video yerine sektör fotoğrafı, başlık ve giriş
+    var hero = doc.querySelector('section.h, .h');
+    if (hero) {
+      var hf = F[0];
+      hero.querySelectorAll('video').forEach(function (v) {
+        v.pause && v.pause();
+        [].slice.call(v.querySelectorAll('source')).forEach(function (so) { so.remove(); });
+        v.removeAttribute('src'); v.setAttribute('poster', foto(hf, 1600, 900));
+        v.style.objectFit = 'cover';
+      });
+      hero.querySelectorAll('img').forEach(function (im, i) {
+        if (/pexels/.test(im.getAttribute('src') || '')) { var id = F[i % 3]; im.setAttribute('src', foto(id, 1000, 1000)); im.removeAttribute('srcset'); }
+      });
+      hero.querySelectorAll('[style*="images.pexels.com"]').forEach(function (e) {
+        e.style.backgroundImage = e.style.backgroundImage.replace(/url\([^)]*pexels[^)]*\)/, 'url(' + foto(hf, 1600, 900) + ')');
+      });
+      var h1 = hero.querySelector('h1'); if (h1) { h1.textContent = V.h; }
+      var lead = hero.querySelector('.lead, p'); if (lead) lead.textContent = V.g;
+    }
+    // hizmet kartları: .cards > .card, .prg > .pc, .cat > a
+    var kartlar = [].slice.call(doc.querySelectorAll('.cards > *, .prg > .pc, .cat > a')).filter(function (e) { return !hero || !hero.contains(e); });
+    var ilk = kartlar.filter(function (e) { return e.parentNode === (kartlar[0] && kartlar[0].parentNode); });
+    ilk.forEach(function (k, i) {
+      var d = V.k[i % V.k.length], id = F[(i + 1) % F.length];
+      var im = k.querySelector('img');
+      if (im) { im.setAttribute('src', foto(id, 700, 500)); im.setAttribute('alt', d[0]); }
+      else if (k.style && /pexels/.test(k.getAttribute('style') || '')) k.style.backgroundImage = k.style.backgroundImage.replace(/url\([^)]*\)(?!.*url)/, 'url(' + foto(id, 600, 700) + ')');
+      var h3 = k.querySelector('h3, b'); if (h3) h3.textContent = d[0];
+      var p = k.querySelector('p'); if (p) p.textContent = d[1];
+      var fb = k.querySelector('.pr b, div > b'); if (fb) fb.textContent = d[2];
+      if (k.getAttribute('data-n')) { k.setAttribute('data-n', d[0]); k.setAttribute('data-p', d[2]); k.setAttribute('data-img', foto(id, 300, 360)); }
+    });
+    // "neden biz" kutuları
+    doc.querySelectorAll('.zn-g').forEach(function (g) {
+      [].slice.call(g.querySelectorAll('.zn-c')).forEach(function (c, i) {
+        var d = V.n[i % V.n.length], h = c.querySelector('h3'), p = c.querySelector('p');
+        if (h) h.textContent = d[0]; if (p) p.textContent = d[1];
+      });
+    });
+    // kalan Pexels görselleri (galeri vb.) sektör fotoğraflarıyla dönsün
+    var kalan = [].slice.call(doc.querySelectorAll('img[src*="images.pexels.com"]')).filter(function (im) { return !(hero && hero.contains(im)) && !ilk.some(function (k) { return k.contains(im); }); });
+    kalan.forEach(function (im, i) {
+      var m = (im.getAttribute('src') || '').match(/w=(\d+)&h=(\d+)/);
+      im.setAttribute('src', foto(F[(i + 2) % F.length], m ? m[1] : 700, m ? m[2] : 500));
+    });
+  }
+
   function uyarla(doc, c) {
     var th = TEMALAR.filter(function (x) { return x.n === c.tema; })[0];
     if (!th || !doc || !doc.body) return;
@@ -377,6 +433,7 @@
     varyantUygula(doc, c);
     renkUygula(doc, c.r);
     stilUygula(doc, c);
+    sektorKapla(doc, sx, th);
     // logo: simgeyi koru, harfleri firma adıyla yaz
     doc.querySelectorAll('svg.lgo').forEach(function (svg) {
       var gs = svg.querySelectorAll(':scope > g'), harf = gs[gs.length - 1];
