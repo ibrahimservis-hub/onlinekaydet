@@ -306,9 +306,28 @@
   var VAR_AD = { 'giant': 'Tam ekran', 'split': 'Bölünmüş', 'poster': 'Afiş' };
   var VAR_FONT = { '2': 'serif', '3': 'modern' };
   var VAR_R = { '1': '', '2': '4px', '3': '22px' };
+  function dongu(a, cur, adim) { var i = a.indexOf(cur); return a[((i < 0 ? 0 : i) + adim) % a.length]; }
+  function sayfaVaryant(doc, v) { // üst menü, başlık düzeni, kart biçimi, alt bilgi: sayfanın geri kalanı da versiyona göre değişir
+    var adim = v === '2' ? 1 : 2, i;
+    var hd = doc.querySelector('header.top');
+    if (hd) { var nv = ['nv-pill', 'nv-centered']; var cur = nv.filter(function (k) { return hd.classList.contains(k); })[0];
+      if (cur) { hd.classList.remove(cur); hd.classList.add(v === '2' ? dongu(nv, cur, 1) : cur); } }
+    var K = ['k-tiles', 'k-rows', 'k-nums'];
+    doc.querySelectorAll('.cards').forEach(function (e) {
+      var cur = K.filter(function (k) { return e.classList.contains(k); })[0];
+      if (cur) { e.classList.remove(cur); e.classList.add(dongu(K, cur, adim)); } });
+    var HD = ['', 'center', 'split', 'num'];
+    doc.querySelectorAll('.sec .hd').forEach(function (e, n) {
+      HD.forEach(function (k) { if (k) e.classList.remove(k); });
+      var k = v === '2' ? (n % 2 ? 'num' : 'center') : (n % 2 ? 'center' : 'split'); e.classList.add(k); });
+    if (v === '2') doc.querySelectorAll('.sec').forEach(function (e, n) { e.classList.toggle('sf', n % 2 === 1); });
+    var ft = doc.querySelector('footer');
+    if (ft) { if (ft.classList.contains('f-light')) { ft.classList.remove('f-light'); ft.classList.add('f-big'); } else if (ft.classList.contains('f-big')) { ft.classList.remove('f-big'); ft.classList.add('f-light'); } }
+  }
   function varyantUygula(doc, c) {
     var v = String(c && c.v || '1');
     if (v === '1' || !doc || !doc.body) return;
+    if (!doc.body.getAttribute('data-sk-pv')) { doc.body.setAttribute('data-sk-pv', v); try { sayfaVaryant(doc, v); } catch (x) { } }
     var h = doc.querySelector('section.h'); if (!h || h.getAttribute('data-sk-v')) return;
     var m = (h.className.match(/h-([a-z]+)/) || [])[1], alt = VARYANT[m]; if (!alt) return;
     var yer = alt[v === '2' ? 0 : 1];
