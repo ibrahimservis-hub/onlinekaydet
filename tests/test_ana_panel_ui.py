@@ -74,9 +74,9 @@ with sync_playwright() as pw:
     t("seçim kalıcı, varsayılana dön", c2)
     def d():
         pg.click("[data-a=dw-ac]")
-        for k in ["kasa","randevu","tahsil","talep","hafta","ay","siparis","azstok","sira","talepler","doluluk"]:
-            if pg.locator("#dwl [data-k=%s] input:checked" % k).count(): pg.uncheck("#dwl [data-k=%s] input" % k)
-        pg.click("[data-a=dw-kaydet]"); pg.wait_for_timeout(600)
+        for k in pg.evaluate("Array.from(document.querySelectorAll('#dwl .dwr')).filter(r=>r.querySelector('input').checked).map(r=>r.dataset.k)"):
+            pg.uncheck("#dwl [data-k=%s] input" % k)
+        pg.click("[data-a=dw-kaydet]"); pg.wait_for_function("document.querySelector('#main').innerText.indexOf('kutu seçilmedi')>-1", timeout=8000)
         assert "kutu seçilmedi" in pg.inner_text("#main")
         pg.click("[data-a=dw-ac]"); pg.click("[data-a=dw-sifir]")
     t("hepsi kapalıyken boş durum", d)

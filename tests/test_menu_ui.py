@@ -29,14 +29,17 @@ U = "http://127.0.0.1:%d" % PORT
 d = requests.post(U + "/api/public/demo", json={"name": "Mehmet", "phone": "05321110099", "sector": "lokanta"}).json()
 O = {"Authorization": "Bearer " + requests.post(U + "/api/auth/login", json={"email": d["email"], "password": d["password"]}).json()["token"]}
 requests.put(U + "/api/yp/integrations/trendyol_yemek", headers=O, json={"on": True, "keys": {"seller_id": "123", "api_key": "k", "api_secret": "s"}})
+print("YS", requests.put(U + "/api/yp/integrations/yemeksepeti", headers=O, json={"on": True, "keys": {"webhook_key": "abc123", "token": "t"}}).text[:200])
 with sync_playwright() as pw:
     br = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     pg = br.new_page(viewport={"width": 1366, "height": 1000}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(U + "/salon"); pg.wait_for_selector("#lf"); pg.fill("#lf input[name=email]", d["email"]); pg.fill("#lf input[name=password]", d["password"]); pg.click("#lb"); pg.wait_for_selector("#app:not([hidden])")
     def urun():
-        pg.evaluate("location.hash='#urun'"); pg.wait_for_selector("[data-a=urun-yeni]", timeout=8000)
-        pg.click("[data-a=urun-yeni]"); pg.wait_for_selector("#ue-yemek", timeout=8000)
-        pg.fill("input[name=name]", "Adana Kebap"); pg.fill("input[name=price]", "260")
+        pg.wait_for_function("NAV.some(function(i){return i[0]==='urun'})", timeout=15000); pg.evaluate("location.hash='#urun'"); pg.wait_for_function("ROUTE==='urun'&&document.querySelector('#main h1')&&document.querySelector('#main h1').innerText.trim()!=='Bugün'&&document.querySelector('#main [data-a=urun-yeni]')", timeout=15000)
+        pg.click("[data-a=urun-yeni]"); pg.wait_for_selector("#ue-yemek", state="attached", timeout=8000)
+        pg.fill("input[name=name]", "Adana Kebap")
+        pg.click(".uenav [data-a=ue-git][data-v=fiyat]"); pg.fill("input[name=price]", "260")
+        pg.click(".uenav [data-a=ue-git][data-v=yemek]"); pg.wait_for_selector("#ue-yemek", state="visible", timeout=8000)
         pg.fill("input[name=food_bolum]", "Kebaplar"); pg.fill("input[name=food_hazirlik]", "20")
         pg.check("[data-al=gluten]")
         pg.click("[data-a=ue-fgekle]"); pg.fill("[data-fg=ad]", "Yan ürün"); pg.fill("[data-fg=min]", "1")
@@ -59,7 +62,7 @@ with sync_playwright() as pw:
         assert f["channels"].get("trendyol_yemek"), f["channels"]
     t("kaydedilir: bölüm, alerjen, seçenek grubu ve fiyatı", kaydet)
     def ekran():
-        pg.evaluate("location.hash='#menusync'"); pg.wait_for_selector("#main table.gr", timeout=8000)
+        pg.wait_for_function("NAV.some(function(i){return i[0]==='menusync'})", timeout=15000); pg.evaluate("location.hash='#menusync'"); pg.wait_for_selector("#main table.gr", timeout=10000)
         assert "Adana Kebap" in pg.inner_text("#main") and "Farklı" in pg.inner_text("#main"), pg.inner_text("#main")[:300]
         pg.screenshot(path="/tmp/et/ui-menu-sync.png")
     t("Menü gönder ekranı platformla farkı gösterir", ekran)
