@@ -28,3 +28,4 @@
 .sk-rk input:checked+i{box-shadow:0 0 0 3px var(--ink)}.sk-rk label:hover i{transform:scale(1.08)}
 .sk-sr{position:absolute;left:-9999px}
 @media(prefers-reduced-motion:reduce){.sk-rk i,.sk-ch span{transition:none}}
+.sk-su{display:grid!important;place-items:center;background:conic-gradient(#c0392b,#c2410c,#9a6b12,#1b7a4b,#0f766e,#1d5fd0,#7d3c98,#c0392b);color:#fff;font:700 15px var(--fb);font-style:normal}
