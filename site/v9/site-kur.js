@@ -187,7 +187,7 @@
     var sk = sektorBul(metin), th = sk ? TEMALAR.filter(function (x) { return x.n === sk.n; })[0] : temaBul(metin), yer = yerBul(metin), firma = (firmaAlan || '').trim() || firmaBul(metin);
     sec = sec || {};
     var o = (sec.o && sec.o.length) ? sec.o : ozelBul(metin);
-    return { tema: th ? th.n : '', sek: sk ? sk.s : '', firma: firma.slice(0, 40), ilce: yer.ilce, il: yer.il, o: o, r: sec.r || '', rSecildi: !!sec.r, s: sec.s || '', y: sec.y || '' };
+    return { tema: th ? th.n : '', sek: sk ? sk.s : '', firma: firma.slice(0, 40), ilce: yer.ilce, il: yer.il, o: o, r: sec.r || '', rSecildi: !!sec.r, s: sec.s || '', y: sec.y || '', v: sec.v || '' };
   }
   function sekt(c) { return c && c.sek ? SEKTORLER.filter(function (x) { return x.s === c.sek; })[0] : null; }
   function ad(c) { // firma yazılmadıysa yer + sektör kısaltmasından ad türet
@@ -198,7 +198,7 @@
     return c.ilce ? c.ilce + ' ' + (sx ? sx.ad : th.ek) : (sx ? sx.ad : th.marka);
   }
   function url(c, metin) {
-    var q = ['t=' + encodeURIComponent(c.tema || ''), 'k=' + encodeURIComponent(c.sek || ''), 'f=' + encodeURIComponent(c.firma || ''), 'i=' + encodeURIComponent(c.ilce || ''), 'l=' + encodeURIComponent(c.il || ''), 'm=' + encodeURIComponent(String(metin || '').slice(0, 400)), 'o=' + encodeURIComponent((c.o || []).join(',')), 'r=' + encodeURIComponent(c.r || ''), 's=' + encodeURIComponent(c.s || ''), 'y=' + encodeURIComponent(c.y || ''), 'rs=' + (c.rSecildi ? 1 : '')];
+    var q = ['t=' + encodeURIComponent(c.tema || ''), 'k=' + encodeURIComponent(c.sek || ''), 'f=' + encodeURIComponent(c.firma || ''), 'i=' + encodeURIComponent(c.ilce || ''), 'l=' + encodeURIComponent(c.il || ''), 'm=' + encodeURIComponent(String(metin || '').slice(0, 400)), 'o=' + encodeURIComponent((c.o || []).join(',')), 'r=' + encodeURIComponent(c.r || ''), 's=' + encodeURIComponent(c.s || ''), 'y=' + encodeURIComponent(c.y || ''), 'rs=' + (c.rSecildi ? 1 : ''), 'v=' + encodeURIComponent(c.v || '')];
     return '/site-onizleme.html?' + q.join('&');
   }
 
@@ -297,6 +297,41 @@
       if (h1 && !h1.children.length) { var w = h1.textContent.trim().split(/\s+/); h1.textContent = ''; w.forEach(function (k, i) { var sp = doc.createElement('span'); sp.className = 'sk-w'; sp.style.setProperty('--i', i); sp.textContent = k + (i < w.length - 1 ? ' ' : ''); h1.appendChild(sp); }); }
     }
   }
+
+  /* Versiyon 1-2-3: aynı temanın hero yerleşimi, yazı çifti ve köşe yuvarlaklığı değişir (Wesiva V1/V2/V3 gibi) */
+  var VARYANT = { // tema hero sınıfı → alternatif yerleşimler
+    giant: ['split', 'poster'], over: ['split', 'poster'], split: ['giant', 'poster'], poster: ['giant', 'split'],
+    arch: ['giant', 'split'], tall: ['giant', 'split'], frame: ['giant', 'split'], bento: ['giant', 'split']
+  };
+  var VAR_AD = { 'giant': 'Tam ekran', 'split': 'Bölünmüş', 'poster': 'Afiş' };
+  var VAR_FONT = { '2': 'serif', '3': 'modern' };
+  var VAR_R = { '1': '', '2': '4px', '3': '22px' };
+  function varyantUygula(doc, c) {
+    var v = String(c && c.v || '1');
+    if (v === '1' || !doc || !doc.body) return;
+    var h = doc.querySelector('section.h'); if (!h || h.getAttribute('data-sk-v')) return;
+    var m = (h.className.match(/h-([a-z]+)/) || [])[1], alt = VARYANT[m]; if (!alt) return;
+    var yer = alt[v === '2' ? 0 : 1];
+    var h1 = h.querySelector('h1'), lead = h.querySelector('.lead'), form = h.querySelector('form.fm'), row = h.querySelector('.row');
+    var vid = h.querySelector('video.bgv'), img = h.querySelector('img');
+    if (!h1) return;
+    var medya = vid ? vid.outerHTML : (img ? img.outerHTML : '');
+    var act = form ? form.outerHTML : (row ? row.outerHTML : '');
+    if (form && yer === 'giant') act = act.replace('class="fm"', 'class="fm dk"');
+    var t = '<h1>' + h1.innerHTML + '</h1>' + (lead ? '<p class="lead">' + lead.innerHTML + '</p>' : '');
+    var html;
+    if (yer === 'giant') html = medya + '<div class="shade b"></div><div class="w in">' + t + act + '</div>';
+    else if (yer === 'split') html = '<div class="w g2"><div class="htx in">' + t + act + '</div><div class="hpic">' + medya + '</div></div>';
+    else html = '<div class="pt"><div class="pi in">' + t + act + '</div></div><div class="pv">' + medya + '</div>';
+    h.className = 'h h-' + yer; h.setAttribute('data-sk-v', v); h.innerHTML = html;
+    h.querySelectorAll('.in').forEach(function (e) { e.classList.add('go'); });
+    h.querySelectorAll('video').forEach(function (e) { try { e.muted = true; e.play(); } catch (x) { } });
+    var st = doc.getElementById('sk-var') || doc.createElement('style'); st.id = 'sk-var';
+    st.textContent = ':root{--r:' + (VAR_R[v] || '12px') + '!important}.h[data-sk-v] .pi,.h-giant[data-sk-v]>.w.in,.h-split[data-sk-v] .htx{padding-top:clamp(84px,9vw,112px)}';
+    doc.head.appendChild(st);
+    var f = FONTLAR.filter(function (x) { return x.k === VAR_FONT[v]; })[0];
+    if (f && (!c.y || c.y === 'tema')) { c.y = f.k; }
+  }
   function uyarla(doc, c) {
     var th = TEMALAR.filter(function (x) { return x.n === c.tema; })[0];
     if (!th || !doc || !doc.body) return;
@@ -320,6 +355,7 @@
       ['aria-label', 'alt', 'title', 'placeholder', 'data-ilce', 'value'].forEach(function (a) { var v = e.getAttribute(a); if (v && degis(v) !== v) e.setAttribute(a, degis(v)); });
     });
     doc.title = degis(doc.title);
+    varyantUygula(doc, c);
     renkUygula(doc, c.r);
     stilUygula(doc, c);
     // logo: simgeyi koru, harfleri firma adıyla yaz
@@ -336,7 +372,7 @@
     });
   }
 
-  window.SiteKur = { SEKTORLER: SEKTORLER, sekt: sekt, STILLER: STILLER, FONTLAR: FONTLAR, varsayStil: varsayStil, stilUygula: stilUygula, TEMALAR: TEMALAR, PALET: PALET, OZEL: OZEL, HEP: HEP, coz: coz, ad: ad, url: url, uyarla: uyarla, renkUygula: renkUygula, baslik: baslik };
+  window.SiteKur = { VAR_AD: VAR_AD, varyantUygula: varyantUygula, SEKTORLER: SEKTORLER, sekt: sekt, STILLER: STILLER, FONTLAR: FONTLAR, varsayStil: varsayStil, stilUygula: stilUygula, TEMALAR: TEMALAR, PALET: PALET, OZEL: OZEL, HEP: HEP, coz: coz, ad: ad, url: url, uyarla: uyarla, renkUygula: renkUygula, baslik: baslik };
 
   /* Ana sayfadaki form */
   var f = document.getElementById('sk-form');

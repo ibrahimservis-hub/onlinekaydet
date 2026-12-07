@@ -37,7 +37,8 @@ a{color:inherit}
 .fk .er{color:#a3173a;font-size:13px;min-height:18px;margin-top:8px}.fk small{display:block;color:#5d6270;margin-top:10px;font-size:12px}
 .hp{position:absolute;left:-9999px}
 
-.ob select{max-width:190px;text-overflow:ellipsis}.ob .bl{min-width:120px}@media(max-width:1500px){.ob .rz{display:none}}@media(max-width:1600px){.ob .ay{display:none}}.ob #tm{max-width:150px}.ob .rk{display:flex;gap:6px;align-items:center}.ob .rk button{min-height:0;width:24px;height:24px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.ob select{max-width:190px;text-overflow:ellipsis}.ob .bl{min-width:120px}@media(max-width:1500px){.ob .rz{display:none}}@media(max-width:1600px){.ob .ay{display:none}}@media(max-width:1400px){.ob .bl{display:none}.ob #stl{max-width:96px}.ob #tm{max-width:130px}}.ob #tm{max-width:150px}.ob .rk{display:flex;gap:6px;align-items:center}.ob .rk button{min-height:0;width:24px;height:24px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.ob .vv{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.ob .vv button{min-height:36px;min-width:34px;border:0;border-radius:0;background:#fff;font-weight:700}.ob .vv button[aria-pressed=true]{background:var(--ink);color:#fff}
 .ob .rk button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .dr{position:fixed;right:16px;bottom:16px;z-index:9;width:min(360px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 50px rgba(0,0,0,.28);padding:18px;display:none}
 .dr.a{display:block}.dr h2{font:700 18px/1.2 var(--fd);margin:0 0 4px}.dr p{margin:0 0 12px;color:#4a3f4a;font-size:13.5px}
@@ -55,7 +56,7 @@ a{color:inherit}
   <label class="sr" for="tm" style="position:absolute;left:-9999px">Tema</label>
   <select id="tm" aria-label="Başka bir tema dene"></select>
   <div class="rk" id="rk" role="group" aria-label="Site rengi"></div>
-  <select id="stl" aria-label="Hareket stili"></select><button type="button" id="kr" title="Başka bir stil dene">Karıştır</button><button type="button" id="nl">Neler olacak?</button>
+  <div class="vv" id="vv" role="group" aria-label="Versiyon"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><select id="stl" aria-label="Hareket stili"></select><button type="button" id="kr" title="Başka bir stil dene">Karıştır</button><button type="button" id="nl">Neler olacak?</button>
   <div class="ay" role="group" aria-label="Görünüm"><button type="button" id="gm" aria-pressed="true">Bilgisayar</button><button type="button" id="gt" aria-pressed="false">Telefon</button></div>
   <button type="button" class="bp" id="ac">Bu siteyi kuralım</button>
 </header>
@@ -78,13 +79,13 @@ a{color:inherit}
     <small>Bilgileriniz yalnızca sizinle iletişim için kullanılır (KVKK).</small>
   </form>
 </div>
-<script src="/v9/site-kur.js?v=4"></script>
+<script src="/v9/site-kur.js?v=5"></script>
 <script>
 (function(){
   var S=window.SiteKur,q=new URLSearchParams(location.search);
-  var c={tema:q.get('t')||'',sek:q.get('k')||'',firma:q.get('f')||'',ilce:q.get('i')||'',il:q.get('l')||'',o:(q.get('o')||'').split(',').filter(Boolean),r:q.get('r')||'',rSecildi:q.get('rs')==='1',s:q.get('s')||'',y:q.get('y')||''},mesaj=q.get('m')||'';
+  var c={tema:q.get('t')||'',sek:q.get('k')||'',v:q.get('v')||'',firma:q.get('f')||'',ilce:q.get('i')||'',il:q.get('l')||'',o:(q.get('o')||'').split(',').filter(Boolean),r:q.get('r')||'',rSecildi:q.get('rs')==='1',s:q.get('s')||'',y:q.get('y')||''},mesaj=q.get('m')||'';
   var $=function(i){return document.getElementById(i)};
-  function adres(t){return '/site-onizleme.html?t='+t+'&f='+encodeURIComponent(c.firma)+'&i='+encodeURIComponent(c.ilce)+'&l='+encodeURIComponent(c.il)+'&m='+encodeURIComponent(mesaj)+'&o='+encodeURIComponent(c.o.join(','))+'&r='+encodeURIComponent(c.r)+'&s='+encodeURIComponent(c.s)+'&y='+encodeURIComponent(c.y)+'&rs=1'}
+  function adres(t){return '/site-onizleme.html?t='+t+'&f='+encodeURIComponent(c.firma)+'&i='+encodeURIComponent(c.ilce)+'&l='+encodeURIComponent(c.il)+'&m='+encodeURIComponent(mesaj)+'&o='+encodeURIComponent(c.o.join(','))+'&r='+encodeURIComponent(c.r)+'&s='+encodeURIComponent(c.s)+'&y='+encodeURIComponent(c.y)+'&rs=1'+(t===c.tema?'&k='+encodeURIComponent(c.sek||'')+'&v='+encodeURIComponent(c.v||''):'')}
   var th=S.TEMALAR.filter(function(x){return x.n===c.tema})[0];
   if(!th){
     $('sec').hidden=false;document.title='Tema seçin | OnlineKaydet';
@@ -114,6 +115,9 @@ a{color:inherit}
   $('stl').innerHTML=S.STILLER.map(function(x){return '<option value="'+x.k+'"'+(x.k===c.s?' selected':'')+'>'+x.ad+'</option>'}).join('');
   function yenile(){try{S.renkUygula(fr.contentDocument,c.r);S.stilUygula(fr.contentDocument,c)}catch(e){}urlTazele();
     [].forEach.call($('rk').children,function(x){x.setAttribute('aria-pressed',(c.r||'tema')===x.getAttribute('data-k'))});$('stl').value=c.s}
+  function vIsaret(){[].forEach.call($('vv').children,function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v')===(c.v||'1'))})}
+  $('vv').onclick=function(e){var b=e.target.closest('button');if(!b||(c.v||'1')===b.getAttribute('data-v'))return;c.v=b.getAttribute('data-v')==='1'?'':b.getAttribute('data-v');vIsaret();urlTazele();try{fr.contentWindow.location.reload()}catch(x){fr.src=fr.src}};
+  vIsaret();
   $('stl').onchange=function(){c.s=this.value;yenile()};
   $('kr').onclick=function(){c.s='';c.y='';c.r='';c.rSecildi=false;S.varsayStil(c);yenile()};
   yenile();

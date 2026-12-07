@@ -46,6 +46,15 @@ try:
             assert "Mamak Avukatlık Bürosu" in pg.evaluate("document.querySelector('iframe').contentDocument.body.innerText"), "iframe adı"
             pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
         t("sektör adı önizlemede", c8)
+        def c9():
+            for n in ("01","04","07","15"):
+                for v in ("2","3"):
+                    pg.goto(B + f"/site-onizleme.html?t={n}&k=&f=&i=Mamak&l=Ankara&m=x&o=&r=&s=sakin&y=&rs=&v={v}")
+                    pg.wait_for_function("document.querySelector('iframe').contentDocument.querySelector('section.h[data-sk-v]')", timeout=8000)
+                    r = pg.evaluate("(()=>{var h=document.querySelector('iframe').contentDocument.querySelector('section.h');return [h.getAttribute('data-sk-v'),!!h.querySelector('h1'),!!h.querySelector('.b'),document.querySelector('#vv [aria-pressed=true]').dataset.v]})()")
+                    assert r == [v, True, True, v], (n, v, r)
+            pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
+        t("versiyon 1-2-3: hero yerleşimi değişir", c9)
         def akis():
             pg.fill("#sk-t", "Çankaya'da bir çiçekçi sitesi istiyorum"); pg.fill("#sk-f", "")
             pg.click("#sk-form button[type=submit]"); pg.wait_for_url("**/site-onizleme.html*")
