@@ -24,13 +24,13 @@ import shop_channels as ch
 
 log = logging.getLogger("markets_hub")
 
-ALL = ["trendyol", "hepsiburada", "n11", "ciceksepeti", "pazarama", "pttavm"]
+ALL = ["trendyol", "hepsiburada", "n11", "ciceksepeti", "pazarama", "pttavm", "etsy"]
 # Yemek platformları (restoran/lokanta): siparişler aynı sipariş listesine düşer; ürün listesi/stok gönderimi yoktur.
 FOOD = {"yemeksepeti": "Yemeksepeti", "trendyol_yemek": "Trendyol Yemek", "getir_yemek": "Getir Yemek", "migros_yemek": "Migros Yemek"}
 ALL = ALL + list(FOOD)
-PREFIX = {"trendyol": "TY", "hepsiburada": "HB", "n11": "N11", "ciceksepeti": "CS", "pazarama": "PZ", "pttavm": "PTT",
+PREFIX = {"trendyol": "TY", "hepsiburada": "HB", "n11": "N11", "ciceksepeti": "CS", "pazarama": "PZ", "pttavm": "PTT", "etsy": "ET",
           "yemeksepeti": "YS", "trendyol_yemek": "TYY", "getir_yemek": "GY", "migros_yemek": "MY"}
-VERIFIED = {"trendyol": True, "hepsiburada": True, "n11": True, "ciceksepeti": False, "pazarama": False, "pttavm": False,
+VERIFIED = {"trendyol": True, "hepsiburada": True, "n11": True, "ciceksepeti": False, "pazarama": False, "pttavm": False, "etsy": False,
             "yemeksepeti": False, "trendyol_yemek": False, "getir_yemek": False, "migros_yemek": False}
 
 
@@ -78,7 +78,130 @@ async def _pazarama_token(c: dict) -> str:
     return tok
 
 
+ETSY = "https://openapi.etsy.com/v3/application"
+_ETOK = {}                       # Etsy erişim anahtarı önbelleği
+_ESKU = {}                       # Etsy: dükkân -> (zaman, {stok kodu: ilan no})
+
+
+async def etsy_token(c: dict) -> str:
+    """Etsy erişim anahtarı (1 saat geçerli). Yenileme anahtarı her yenilemede değişir; yeni değer c['refresh_token']'a yazılır ve etsy_persist ile saklanır."""
+    key = (c.get("api_key"), c.get("shop_id"))
+    hit = _ETOK.get(key)
+    if hit and hit[1] > time.time():
+        return hit[0]
+    rt = c.get("refresh_token")
+    if not rt:
+        if c.get("access_token"):
+            return c["access_token"]
+        raise RuntimeError("Etsy yenileme anahtarı yok; Etsy hesabını yeniden bağlayın")
+    code, data = await shop_sync.http("POST", "https://api.etsy.com/v3/public/oauth/token", {"Content-Type": "application/x-www-form-urlencoded"},
+                                      {"__form__": {"grant_type": "refresh_token", "client_id": c["api_key"], "refresh_token": rt}})
+    tok = (data or {}).get("access_token") if isinstance(data, dict) else None
+    if code >= 300 or not tok:
+        raise RuntimeError(f"Etsy anahtarı alınamadı ({code}): {str(data)[:120]}")
+    _ETOK[key] = (tok, time.time() + min(int(_f((data or {}).get("expires_in"), 3600)), 3600) - 120)
+    new = (data or {}).get("refresh_token")
+    if new and new != rt:
+        c["refresh_token"] = new
+        c["_rt_new"] = True
+    return tok
+
+
+async def etsy_persist(db, c: dict):
+    """Yenilenen Etsy yenileme anahtarını, ayarın okunduğu yere geri yazar (yoksa bir sonraki yenileme başarısız olur)."""
+    if not c.pop("_rt_new", False):
+        return
+    rt = c.get("refresh_token")
+    r = await db.app_settings.update_one({"_id": "sp_modules", "config.etsy": {"$exists": True}}, {"$set": {"config.etsy.refresh_token": rt}})
+    if not getattr(r, "matched_count", 1):
+        await db.yp_integrations.update_one({"id": "etsy"}, {"$set": {"keys.refresh_token": rt}})
+    _ETOK.pop((c.get("api_key"), c.get("shop_id")), None)
+
+
+def _money(m, kur=1.0):
+    if isinstance(m, dict):
+        return round(_f(m.get("amount")) / (_f(m.get("divisor"), 100) or 100) * kur, 2)
+    return round(_f(m) * kur, 2)
+
+
+def _etsy_flat(r: dict, kur: float = 1.0) -> dict:
+    """Etsy makbuzu (receipt) -> ortak sipariş biçimi. Para birimi dükkân para birimidir; ayarda 'kur' (TL karşılığı) varsa TL'ye çevrilir."""
+    st = str(r.get("status") or "").lower()
+    status = "canceled" if "cancel" in st or "refund" in st else ("delivered" if st == "completed" and r.get("is_shipped") else ("shipped" if r.get("is_shipped") else "paid"))
+    lines = [{"sku": t.get("sku") or "", "title": t.get("title") or "", "quantity": t.get("quantity") or 1, "price": _money(t.get("price"), kur)}
+             for t in (r.get("transactions") or []) if isinstance(t, dict)]
+    return {"orderNumber": r.get("receipt_id"), "status": status, "lines": lines, "totalPrice": _money(r.get("grandtotal"), kur),
+            "customerName": r.get("name") or "", "customerEmail": r.get("buyer_email") or "",
+            "shippingAddress": {"fullAddress": ", ".join(x for x in (r.get("first_line"), r.get("second_line")) if x), "city": r.get("city") or "",
+                                "district": r.get("state") or ""},
+            "orderDate": r.get("created_timestamp")}
+
+
+async def _etsy_listing_map(c: dict, hdr: dict) -> dict:
+    """{stok kodu: ilan no} — etkin ilanlardan, 1 saat önbellekli."""
+    key = c.get("shop_id")
+    hit = _ESKU.get(key)
+    if hit and hit[0] > time.time():
+        return hit[1]
+    out, offset = {}, 0
+    while offset < 2000:
+        code, data = await shop_sync.http("GET", f"{ETSY}/shops/{c['shop_id']}/listings?state=active&limit=100&offset={offset}&includes=Inventory", hdr, None)
+        if code >= 300:
+            raise RuntimeError(f"Etsy ilan listesi {code}: {str(data)[:160]}")
+        res = (data or {}).get("results") or []
+        for li in res:
+            inv = li.get("inventory") or {}
+            skus = [p.get("sku") for p in (inv.get("products") or [])] + list(li.get("skus") or [])
+            for s in skus:
+                if s:
+                    out[str(s)] = li.get("listing_id")
+        if len(res) < 100:
+            break
+        offset += 100
+    _ESKU[key] = (time.time() + 3600, out)
+    return out
+
+
+async def etsy_push(c: dict, prods: list) -> tuple:
+    """Stok (ve istenirse fiyat) gönderimi. Etsy envanteri tümüyle değiştirir: önce ilanın envanteri okunur, yalnız ilgili stok kodlarının
+    miktarı değişir, hepsi geri yazılır. Miktar 0 olan ilan Etsy'de pasife alınır."""
+    hdr = await headers("etsy", c)
+    mp = await _etsy_listing_map(c, hdr)
+    want, miss = {}, []
+    for p in prods:
+        s = str(p.get("sku") or p.get("barcode") or "")
+        if s in mp:
+            want.setdefault(mp[s], {})[s] = p
+        else:
+            miss.append(s)
+    kur = _f(c.get("kur"), 1.0) or 1.0
+    for lid, items in want.items():
+        code, inv = await shop_sync.http("GET", f"{ETSY}/listings/{lid}/inventory", hdr, None)
+        if code >= 300:
+            return code, inv
+        body_prods = []
+        for pr in (inv or {}).get("products") or []:
+            offs = []
+            for o in pr.get("offerings") or []:
+                price = _money(o.get("price"))
+                u = items.get(str(pr.get("sku") or ""))
+                if u is not None and str(c.get("fiyat_gonder") or "").lower() in ("1", "true", "evet", "on"):
+                    price = round(ch.channel_price(u, "etsy") / kur, 2)
+                offs.append({"price": price, "quantity": int(ch.channel_stock(u, "etsy")) if u is not None else int(o.get("quantity") or 0),
+                             "is_enabled": bool(o.get("is_enabled", True)), **({"readiness_state_id": o["readiness_state_id"]} if o.get("readiness_state_id") else {})})
+            body_prods.append({"sku": pr.get("sku") or "", "property_values": [{k: v for k, v in pv.items() if k in ("property_id", "property_name", "scale_id", "value_ids", "values")}
+                                                                            for pv in pr.get("property_values") or []], "offerings": offs})
+        body = {"products": body_prods, "price_on_property": inv.get("price_on_property") or [], "quantity_on_property": inv.get("quantity_on_property") or [],
+                "sku_on_property": inv.get("sku_on_property") or []}
+        code, data = await shop_sync.http("PUT", f"{ETSY}/listings/{lid}/inventory", hdr, body)
+        if code >= 300:
+            return code, data
+    return 200, {"updated": len(want), "not_found": miss}
+
+
 async def headers(mk: str, c: dict) -> dict:
+    if mk == "etsy":
+        return {"x-api-key": f"{c['api_key']}:{c.get('api_secret') or ''}", "Authorization": "Bearer " + await etsy_token(c), "Content-Type": "application/json"}
     if mk in ("trendyol", "hepsiburada", "n11"):
         return shop_sync._headers(mk, c)
     if mk == "trendyol_yemek":                                     # developers.tgoapps.com/docs/authorization
@@ -116,6 +239,8 @@ def order_request(mk: str, c: dict) -> tuple:
         m, u, b = "POST", "https://apis.ciceksepeti.com/api/v1/Order/GetOrders", {"PageSize": 50, "Page": 0}
     elif mk == "pazarama":
         m, u, b = "POST", "https://isortagimapi.pazarama.com/order/getOrdersForApi", {"pageSize": 50, "pageNumber": 1, "startDate": since.strftime("%Y-%m-%dT%H:%M:%S"), "endDate": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")}
+    elif mk == "etsy":
+        m, u, b = "GET", f"{ETSY}/shops/{c.get('shop_id')}/receipts?limit=50&sort_on=created&sort_order=desc&was_paid=true", None
     elif mk == "trendyol_yemek":
         m, u, b = "GET", f"{tgo_base(c)}/suppliers/{c.get('seller_id')}/packages?size=50&packageModificationStartDate={int(since.timestamp() * 1000)}", None
     elif mk in ("getir_yemek", "migros_yemek", "yemeksepeti"):
@@ -171,7 +296,7 @@ def rows_of(data):
         return data
     if not isinstance(data, dict):
         return []
-    for k in ("content", "items", "data", "shipmentPackages", "packages", "orders", "orderList", "result", "supplierOrderListWithBranch"):
+    for k in ("content", "items", "data", "shipmentPackages", "packages", "orders", "orderList", "results", "result", "supplierOrderListWithBranch"):
         v = data.get(k)
         if isinstance(v, list):
             return v
@@ -289,7 +414,11 @@ async def fetch(mk: str, c: dict) -> list:
     code, data = await shop_sync.http(m, u, await headers(mk, c), b)
     if code >= 300:
         raise RuntimeError(f"{mk} yanıtı {code}: {str(data)[:200]}")
-    return rows_of(data)
+    rows = rows_of(data)
+    if mk == "etsy":
+        kur = _f(c.get("kur"), 1.0) or 1.0
+        rows = [_etsy_flat(r, kur) for r in rows if isinstance(r, dict)]
+    return rows
 
 
 async def _product_id(db, cache: dict, code: str):
@@ -385,6 +514,8 @@ async def pull(db, mk: str) -> dict:
         await _set_state(db, mk, since=since.isoformat())
     try:
         rows = await fetch(mk, c)
+        if mk == "etsy":
+            await etsy_persist(db, c)
         res = await ingest(db, mk, rows, since)
     except Exception as e:                                         # noqa: BLE001
         await _set_state(db, mk, last=_now(), error=str(e)[:200])

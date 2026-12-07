@@ -67,6 +67,8 @@ def connected(mk: str, c: dict) -> bool:
         return bool(c.get("client_id") and c.get("client_secret"))
     if mk == "pttavm":
         return bool(c.get("api_key") and c.get("access_token"))
+    if mk == "etsy":
+        return bool(c.get("api_key") and c.get("api_secret") and c.get("shop_id") and (c.get("refresh_token") or c.get("access_token")))
     if mk == "trendyol_yemek":
         return bool(c.get("seller_id") and c.get("api_key") and c.get("api_secret"))
     if mk in ("getir_yemek", "migros_yemek"):
@@ -646,7 +648,11 @@ async def process_queue(db, limit=100):
                 err = "Pazaryeri bağlantı bilgileri eksik"
             elif prods:
                 try:
-                    if mk in ("ciceksepeti", "pazarama", "pttavm"):
+                    if mk == "etsy":
+                        import markets_hub
+                        code, data = await markets_hub.etsy_push(c, prods)
+                        await markets_hub.etsy_persist(db, c)
+                    elif mk in ("ciceksepeti", "pazarama", "pttavm"):
                         import markets_hub
                         u_, b_ = markets_hub.stock_request(mk, c, prods)
                         code, data = await http(c.get("stock_method") or ("PUT" if mk == "ciceksepeti" else "POST"), u_, await markets_hub.headers(mk, c), b_)

@@ -26,7 +26,7 @@ except Exception:                                                  # noqa: BLE00
 CHANNELS = {"site": ("Kendi sitem", 0.0), "trendyol": ("Trendyol", 18.0), "hepsiburada": ("Hepsiburada", 14.0),
             "n11": ("N11", 13.0), "ciceksepeti": ("Çiçeksepeti", 15.0), "amazon_tr": ("Amazon TR", 15.0),
             "pttavm": ("PttAVM", 10.0), "pazarama": ("Pazarama", 12.0), "idefix": ("İdefix", 15.0),
-            "modanisa": ("Modanisa", 20.0), "temu": ("Temu", 10.0),
+            "modanisa": ("Modanisa", 20.0), "temu": ("Temu", 10.0), "etsy": ("Etsy", 13.0),
             # yemek platformları: komisyon firmaya göre değişir; entegrasyon ayarından girilir (boşsa 0)
             "yemeksepeti": ("Yemeksepeti", 0.0), "trendyol_yemek": ("Trendyol Yemek", 0.0),
             "getir_yemek": ("Getir Yemek", 0.0), "migros_yemek": ("Migros Yemek", 0.0)}

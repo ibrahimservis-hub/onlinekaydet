@@ -19,6 +19,7 @@ MARKETS = {
     "ciceksepeti": {"name": "Çiçeksepeti", "live": True},
     "pazarama": {"name": "Pazarama", "live": True},
     "pttavm": {"name": "PttAVM", "live": True},
+    "etsy": {"name": "Etsy", "live": True},
 }
 KDV_RATES = (0, 1, 10, 20)
 
@@ -37,7 +38,8 @@ _BASIC = [("barcode", "Barkod"), ("sku", "Stok kodu"), ("name", "Ürün adı"), 
           ("images", "En az 1 görsel"), ("description", "Açıklama"), ("price", "Fiyat"), ("kdv", "KDV oranı")]
 for _mk, _nm in (("ciceksepeti", "Çiçeksepeti"), ("pazarama", "Pazarama"), ("pttavm", "PttAVM")):
     REQUIRED[_mk] = [(a, b.replace("{m}", _nm)) for a, b in _BASIC] + [("attrs", "Kategorinin zorunlu özellikleri")]
-TITLE_MAX = {"trendyol": 100, "hepsiburada": 200, "n11": 255, "ciceksepeti": 150, "pazarama": 200, "pttavm": 200}
+REQUIRED["etsy"] = [("sku", "Stok kodu (SKU); Etsy ürünüyle eşleşme için"), ("name", "Ürün adı"), ("price", "Fiyat")]
+TITLE_MAX = {"etsy": 140, "trendyol": 100, "hepsiburada": 200, "n11": 255, "ciceksepeti": 150, "pazarama": 200, "pttavm": 200}
 
 
 def _now() -> str:
