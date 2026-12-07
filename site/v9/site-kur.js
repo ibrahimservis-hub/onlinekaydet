@@ -327,11 +327,31 @@
     var ft = doc.querySelector('footer');
     if (ft) { if (ft.classList.contains('f-light')) { ft.classList.remove('f-light'); ft.classList.add('f-big'); } else if (ft.classList.contains('f-big')) { ft.classList.remove('f-big'); ft.classList.add('f-light'); } }
   }
+  /* Dünya temaları: 1/2/3 versiyon heroyu başka kompozisyona taşır (öğeler taşınır, olay bağları korunur) */
+  function dunyaVaryant(doc, h, v) {
+    var L = ['A', 'B', 'C', 'D', 'E', 'F'], m = (h.className.match(/\bh([A-F])\b/) || [])[1];
+    if (!m) return false;
+    var t = L[(L.indexOf(m) + (v === '2' ? 2 : 4)) % 6];
+    var h1 = h.querySelector('h1'), lead = h.querySelector('.lead'), act = h.querySelector('form.fm') || h.querySelector('.row'), vid = h.querySelector('video'), wg = h.querySelector('.wg');
+    function el(tag, cls, kids) { var e = doc.createElement(tag); if (cls) e.className = cls; (kids || []).forEach(function (k) { if (k) e.appendChild(k); }); return e; }
+    var w, tx;
+    h.innerHTML = '';
+    if (t === 'A') { h.appendChild(el('div', 'tx', [h1, lead, act])); h.appendChild(el('div', 'md', [vid])); if (wg) h.appendChild(wg); }
+    else if (t === 'B') { if (vid) h.appendChild(vid); h.appendChild(el('div', 'w', [h1, el('div', 'bt', [el('div', '', [lead, act]), wg])])); }
+    else if (t === 'C') { h.appendChild(el('div', 'w', [el('div', 'tx', [h1, lead, act]), el('div', 'ob', [wg, el('div', 'ph', [vid])])])); }
+    else if (t === 'D') { h.appendChild(el('div', 'w', [el('div', 'tx', [h1, lead, wg, act]), el('div', 'fr', [vid])])); }
+    else if (t === 'E') { h.appendChild(el('div', 'w g', [el('div', 'tx', [h1, lead, act]), wg])); h.appendChild(el('div', 'strip', [vid])); }
+    else { h.appendChild(el('div', 'w', [h1, el('div', 'g', [el('div', 'ins', [vid]), el('div', '', [lead, act]), wg])])); }
+    h.className = 'h h' + t + ' on'; h.setAttribute('data-sk-v', v);
+    if (vid) { try { vid.muted = true; vid.play(); } catch (x) { } }
+    return true;
+  }
   function varyantUygula(doc, c) {
     var v = String(c && c.v || '1');
     if (v === '1' || !doc || !doc.body) return;
     if (!doc.body.getAttribute('data-sk-pv')) { doc.body.setAttribute('data-sk-pv', v); try { sayfaVaryant(doc, v); } catch (x) { } }
     var h = doc.querySelector('section.h'); if (!h || h.getAttribute('data-sk-v')) return;
+    if (dunyaVaryant(doc, h, v)) return;
     var m = (h.className.match(/h-([a-z]+)/) || [])[1], alt = VARYANT[m]; if (!alt) return;
     var yer = alt[v === '2' ? 0 : 1];
     var h1 = h.querySelector('h1'), lead = h.querySelector('.lead'), form = h.querySelector('form.fm'), row = h.querySelector('.row');
