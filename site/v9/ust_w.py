@@ -7,7 +7,7 @@ Kullanım: python3 site/v9/ust_w.py"""
 import os, re, glob
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 'w7'
+V = 'w8'
 TEL = '+905444444004'
 WA = 'https://wa.me/905444444004?text=' + 'Merhaba%2C%20OnlineKaydet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 
@@ -83,7 +83,8 @@ URUN = [  # sol sekme, ikon, [(ad, açıklama, link, ikon)]
    ('Neden OnlineKaydet?', 'İddialı olduğumuz alanlar', '/neden-onlinekaydet.html', 'star'),
    ('Tüm özellikler', 'Paket paket karşılaştırma', '/ozellikler.html', 'grid'),
    ('Tüm çözümler', 'İşinize göre hazır çözümler', '/cozumler.html', 'layout'),
-   ('Altyapı ve teknoloji', 'Sunucu, yedek, güvenlik', '/altyapi-ve-teknoloji.html', 'server')]),
+   ('Altyapı ve teknoloji', 'Sunucu, yedek, güvenlik', '/altyapi-ve-teknoloji.html', 'server'),
+   ('Özel projeler ve otomasyon', 'Entegrasyon, bot, rapor, portal', '/ozel-projeler-ve-otomasyon.html', 'link')]),
  ('Web sitesi', 'globe', [
    ('Web sitesi', 'Tema ve bölüm editörü, kod yazmadan', '/web-sitesi.html', 'globe'),
    ('Temalar', '20 canlı tema, sektörünüze göre', '/temalar.html', 'layout'),

@@ -35,7 +35,7 @@ def sayfa(d):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in d["sss"]]}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://onlinekaydet.com/"},
-        {"@type": "ListItem", "position": 2, "name": "E-ticaret", "item": "https://onlinekaydet.com/e-ticaret.html"},
+        {"@type": "ListItem", "position": 2, "name": d.get("ust", ("E-ticaret", "/e-ticaret.html"))[0], "item": "https://onlinekaydet.com" + d.get("ust", ("E-ticaret", "/e-ticaret.html"))[1]},
         {"@type": "ListItem", "position": 3, "name": d["kisa"], "item": "https://onlinekaydet.com/" + dosya}]}
     ek = ('<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'
           '<link rel="stylesheet" href="/v9/eticaret-ozellik.css?v=2">') % (json.dumps(faq, ensure_ascii=False), json.dumps(bc, ensure_ascii=False))
@@ -44,8 +44,9 @@ def sayfa(d):
     m = s[i:j]
     a = m.find("</defs></svg>") + len("</defs></svg>")
     ust = ('<div class="pgh"><div class="w"><div><nav class="crumb" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> / '
-           '<a href="/e-ticaret.html">E-ticaret</a> / %s</nav><h1>%s</h1><p>%s</p><div class="acts"><a class="bt" href="/demo.html">7 gün ücretsiz deneyin</a>'
-           '<a class="bt l" href="/fiyatlar.html">Paketleri görün</a></div></div></div></div>') % (E(d["kisa"]), d["h1"], d["giris"])
+           '<a href="%s">%s</a> / %s</nav><h1>%s</h1><p>%s</p><div class="acts"><a class="bt" href="%s">%s</a>'
+           '<a class="bt l" href="%s">%s</a></div></div></div></div>') % (d.get("ust", ("E-ticaret", "/e-ticaret.html"))[1], d.get("ust", ("E-ticaret", "/e-ticaret.html"))[0], E(d["kisa"]), d["h1"], d["giris"],
+           *d.get("act", ("/demo.html", "7 gün ücretsiz deneyin", "/fiyatlar.html", "Paketleri görün")))
     ozet = '<section class="eo-oz"><div class="w"><div class="eo-ozg">%s</div></div></section>' % "".join(
         "<div><b>%s</b><span>%s</span></div>" % x for x in d["ozet"])
     govde = "".join(blok(b, k) for k, b in enumerate(d["bloklar"]))
@@ -54,9 +55,10 @@ def sayfa(d):
     ilg = '<section class="eo-ilg"><div class="w"><h2>İlgili sayfalar</h2><div class="eo-ilgg">%s</div></div></section>' % "".join(
         '<a href="/%s"><b>%s</b><span>%s</span></a>' % (h, E(t), E(x)) for h, t, x in d["ilgili"])
     kayit = m[m.find('<section id="kayit"'):]
-    kayit = kayit.replace("Servis işinizi bu hafta düzene sokalım", "Mağazanızı bu hafta açalım").replace(
+    kayit = kayit.replace("Servis işinizi bu hafta düzene sokalım", d.get("kayit_h", "Mağazanızı bu hafta açalım")).replace(
         "Formu doldurun, sektörünüze göre kurulumu birlikte planlayalım. 7 gün ücretsiz.",
-        "Formu doldurun; ürün aktarımını, ödeme ve kargo bağlantılarını birlikte planlayalım. 7 gün ücretsiz.")
+        d.get("kayit_p", "Formu doldurun; ürün aktarımını, ödeme ve kargo bağlantılarını birlikte planlayalım. 7 gün ücretsiz.")).replace(
+        "Formu doldurun, sektörünüze göre kurulumu birlikte planlayalım. İlk 6 ay ücretsiz.", d["kayit_p"] if d.get("kayit_p") else "Formu doldurun, sektörünüze göre kurulumu birlikte planlayalım. İlk 6 ay ücretsiz.")
     m2 = m[:a] + '<div class="eski"><div id="icerik">' + ust + ozet + govde + sss + ilg + kayit
     s = s[:i] + m2 + s[j:]
     (KOK / dosya).write_text(s, encoding="utf-8")

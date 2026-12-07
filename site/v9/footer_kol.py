@@ -3,7 +3,7 @@
 SUT = [
  ('Ürün', [('Çözümler', '/cozumler.html'), ('Web sitesi', '/web-sitesi.html'), ('E-ticaret', '/e-ticaret.html'),
            ('Randevu ve iş takibi', '/is-takibi.html'), ('Muhasebe ve stok', '/muhasebe-ve-stok.html'),
-           ('Temalar', '/temalar.html'), ('Paketler', '/fiyatlar.html')]),
+           ('Özel projeler', '/ozel-projeler-ve-otomasyon.html'), ('Temalar', '/temalar.html'), ('Paketler', '/fiyatlar.html')]),
  ('E-ticaret özellikleri', [('Sepet hatırlatma', '/terk-edilen-sepet-hatirlatma.html'), ('Gelince haber ver', '/stoga-gelince-haber-ver.html'),
            ('Popup ve duyuru', '/popup-ve-duyuru.html'), ('Benzer ürün önerileri', '/benzer-urun-onerileri.html'),
            ('Çarkıfelek', '/carkifelek-kupon.html'), ('Akakçe ve Cimri', '/akakce-cimri-entegrasyonu.html'),
