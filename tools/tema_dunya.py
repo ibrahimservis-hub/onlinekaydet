@@ -87,7 +87,7 @@ W['05'] = dict(
 W['06'] = dict(
     fonts=['Big+Shoulders+Display:wght@700;800;900', 'Big+Shoulders+Stencil+Display:wght@800', 'Archivo:wght@400;500;600'],
     fh='"Big Shoulders Display",sans-serif', fb='Archivo,sans-serif', fx='"Big Shoulders Stencil Display",sans-serif',
-    v='--bg:#f4ede3;--ink:#1d1a16;--mut:#5e5446;--line:#dccfbd;--sf:#e9dccb;--ac:#ff6a00;--onac:#1d1a16;--dk:#1d1a16;--ondk:#f4ede3;--ac2:#ff9a4d;--hw:900;--ht:-.01em;--rad:4px;--hg:#f4ede3;--h1s:clamp(52px,7.4vw,116px);--h1l:.9',
+    v='--bg:#f4ede3;--ink:#1d1a16;--mut:#5e5446;--line:#dccfbd;--sf:#e9dccb;--ac:#ff6a00;--onac:#1d1a16;--dk:#1d1a16;--ondk:#f4ede3;--ac2:#ff9a4d;--hw:900;--ht:-.01em;--rad:4px;--hg:#f4ede3;--h1s:clamp(52px,7.4vw,116px);--h1l:.98',
     hero='C', hdr='', rec=dict(cards='k-rail', why='y-rule', whyb='dkb', st='s-line', gl='g-film', ab='a-bleed'),
     wg='''<div class="wg wg06"><div class="lbl"><span class="stn">KIRILACAK</span><span class="stn s2">BU TARAF ÜSTE</span></div>
 <div class="rt"><label><span>Nereden</span><input data-into="0" placeholder="Bornova"></label><svg viewBox="0 0 80 20" aria-hidden="true"><path d="M2 10h70" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" class="ys"/><path d="M68 4l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><label><span>Nereye</span><input data-into="1" placeholder="Karşıyaka"></label></div>''' +
@@ -155,7 +155,7 @@ W['12'] = dict(
 
 W['13'] = dict(
     fonts=['Anton', 'Work+Sans:wght@400;500;600'], fh='Anton,sans-serif', fb='"Work Sans",sans-serif',
-    v='--bg:#1b1d1f;--ink:#f1f0ec;--mut:#a9a8a2;--line:#33363a;--sf:#232629;--ac:#ff3b30;--onac:#fff;--dk:#111214;--ondk:#f1f0ec;--ac2:#ffcc00;--hw:400;--ht:0;--rad:6px;--fbg:#ffffff;--fink:#111;--h1s:clamp(64px,11vw,190px);--h1l:.88',
+    v='--bg:#1b1d1f;--ink:#f1f0ec;--mut:#a9a8a2;--line:#33363a;--sf:#232629;--ac:#ff3b30;--onac:#fff;--dk:#111214;--ondk:#f1f0ec;--ac2:#ffcc00;--hw:400;--ht:0;--rad:6px;--fbg:#ffffff;--fink:#111;--h1s:clamp(64px,10vw,172px);--h1l:1',
     hero='B', hdr='hd2', rec=dict(cards='k-bento', why='y-rule', whyb='', st='s-line', gl='g-film', ab='a-bleed'),
     wg='''<div class="wg wg13"><div class="wg-t">Haftalık program<small>Bir derse dokunun</small></div><div class="tt"><span></span><span>Pzt</span><span>Çar</span><span>Cum</span>''' +
     ch('ders', [('<s>07:30</s>Reformer', 'Reformer', None, None), ('<s>07:30</s>Mat', 'Mat pilates'), ('<s>07:30</s>Reformer', 'Reformer'), ('<s>18:00</s>Fonksiyonel', 'Fonksiyonel'), ('<s>18:00</s>Reformer', 'Reformer', None, None, 1), ('<s>18:00</s>Mobilite', 'Mobilite'), ('<s>19:30</s>Mat', 'Mat pilates'), ('<s>19:30</s>Fonksiyonel', 'Fonksiyonel'), ('<s>19:30</s>Reformer', 'Reformer')], into='0') + '</div></div>',
