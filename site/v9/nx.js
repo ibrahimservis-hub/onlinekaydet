@@ -2,7 +2,7 @@
 (function(){
 var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 // üst menü: kaydırınca daralır; hamburger tam ekran menü
-var ust=$('#ust'),mm=$('#mmenu'),hm=$('.ust .hm');
+var _o=function(){return document.createElement('i')},ust=$('#ust')||_o(),mm=$('#mmenu')||_o(),hm=$('.ust .hm')||_o();
 addEventListener('scroll',function(){ust.classList.toggle('kc',scrollY>20)},{passive:true});
 function kapat(){ust.classList.remove('ac');mm.classList.remove('ac');hm.setAttribute('aria-expanded','false');hm.setAttribute('aria-label','Menüyü aç');document.body.style.overflow=''}
 hm.addEventListener('click',function(){var a=!mm.classList.contains('ac');if(!a)return kapat();ust.classList.add('ac');mm.classList.add('ac');hm.setAttribute('aria-expanded','true');hm.setAttribute('aria-label','Menüyü kapat');document.body.style.overflow='hidden'});

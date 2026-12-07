@@ -15,7 +15,7 @@
   location.reload();
  }
  function ekle(){
-  var bar=document.querySelector('.ust .bar,.nxh .bar');if(!bar)return;
+  var bar=document.querySelector('.ust .bar,.nxh .bar');if(!bar){var ar=document.querySelector('.uw-ann-r');if(ar){var lb=en?'Türkçe':'English',mk=function(c){var b=document.createElement('button');b.type='button';b.className=c;b.textContent=lb;b.setAttribute('lang',en?'tr':'en');b.addEventListener('click',function(){setDil(en?'tr':'en')});return b};var sp=document.createElement('span');sp.className='uw-sep';sp.setAttribute('aria-hidden','true');ar.insertBefore(sp,ar.firstChild);ar.insertBefore(mk('uw-ann-cb uw-dl'),ar.firstChild);var sb=document.querySelector('.uw-sh-bt');if(sb)sb.appendChild(mk('uw-b uw-b-ln uw-dl'))}return}
   var hm=bar.querySelector('.hm');
   var box=document.createElement('div');box.className='dl-box';
   box.innerHTML='<button class="dl-lg" type="button" aria-label="'+(en?'Türkçeye geç':'Switch to English')+'">'+(en?'Aa<em>EN</em>':'Aa<em>TR</em>')+'</button>'+
