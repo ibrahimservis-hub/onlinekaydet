@@ -21,6 +21,15 @@ a{color:inherit}
 .zem iframe{border:0;background:#fff;width:100%;height:100%;opacity:0;transition:opacity .25s}
 .zem.m{padding:16px 0}.zem.m iframe{width:390px;max-width:100%;border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .zem iframe.h{opacity:1}
+.sx{display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid var(--line);padding:6px 14px}.sx[hidden]{display:none}
+.sxl{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}.sxl::-webkit-scrollbar{display:none}
+.sxl a{flex:none;min-height:34px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.sxl a:hover{border-color:var(--ink)}.sxl a[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sx .ay{display:flex!important;gap:4px;flex:none}.sx .ay button{min-height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:13px;font-weight:600}.sx .ay button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.zem.t{padding:16px 0}.zem.t iframe{width:820px;max-width:100%;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+@media(min-width:701px){.ob #tm{display:none}}
+@media(max-width:700px){.sx{padding:6px 10px}.sx .ay{display:none!important}}
+
 .sec{max-width:1040px;margin:0 auto;padding:36px 20px;overflow:auto}
 .sec h1{font:700 30px/1.15 var(--fd);margin:0 0 8px}.sec p{color:#4a3f4a;margin:0 0 22px}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
@@ -57,9 +66,10 @@ a{color:inherit}
   <select id="tm" aria-label="Başka bir tema dene"></select>
   <div class="rk" id="rk" role="group" aria-label="Site rengi"></div>
   <div class="vv" id="vv" role="group" aria-label="Versiyon"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><select id="stl" aria-label="Hareket stili"></select><button type="button" id="kr" title="Başka bir stil dene">Karıştır</button><button type="button" id="nl">Neler olacak?</button>
-  <div class="ay" role="group" aria-label="Görünüm"><button type="button" id="gm" aria-pressed="true">Bilgisayar</button><button type="button" id="gt" aria-pressed="false">Telefon</button></div>
+  
   <button type="button" class="bp" id="ac">Bu siteyi kuralım</button>
 </header>
+<nav class="sx" id="sx" hidden aria-label="Sektör ve görünüm"><div class="sxl" id="sxl" role="tablist" aria-label="Sektörler"></div><div class="ay" role="group" aria-label="Görünüm"><button type="button" id="gt" aria-pressed="false">Mobil</button><button type="button" id="gp" aria-pressed="false">Tablet</button><button type="button" id="gm" aria-pressed="true">Masaüstü</button></div></nav>
 <main class="zem" id="zem" hidden><iframe id="fr" title="Site önizlemesi"></iframe></main>
 <section class="sec" id="sec" hidden>
   <h1>İsteğinize en yakın temayı seçin</h1>
@@ -79,7 +89,7 @@ a{color:inherit}
     <small>Bilgileriniz yalnızca sizinle iletişim için kullanılır (KVKK).</small>
   </form>
 </div>
-<script src="/v9/site-kur.js?v=6"></script>
+<script src="/v9/site-kur.js?v=7"></script>
 <script>
 (function(){
   var S=window.SiteKur,q=new URLSearchParams(location.search);
@@ -101,6 +111,9 @@ a{color:inherit}
   document.title=S.ad(c)+' · site önizlemesi | OnlineKaydet';
   $('tm').innerHTML=S.TEMALAR.map(function(x){return '<option value="'+x.n+'"'+(x.n===c.tema?' selected':'')+'>'+x.sektor+'</option>'}).join('');
   $('tm').onchange=function(){location.href=adres(this.value)};
+  $('sx').hidden=false;
+  $('sxl').innerHTML=S.TEMALAR.map(function(x){return '<a role="tab" href="'+adres(x.n)+'" aria-selected="'+(x.n===c.tema)+'">'+x.ek+'</a>'}).join('');
+  try{var ak=$('sxl').querySelector('[aria-selected=true]');if(ak)$('sxl').scrollLeft=Math.max(0,ak.offsetLeft-80)}catch(e){}
   var fr=$('fr');
   fr.addEventListener('load',function(){
     try{S.uyarla(fr.contentDocument,c);var st=fr.contentDocument.createElement('style');st.textContent='a.back{display:none!important}';fr.contentDocument.head.appendChild(st)}catch(e){}
@@ -127,8 +140,8 @@ a{color:inherit}
   $('drl').innerHTML=oz.map(function(x){return '<li><b>'+x.ad+'</b><span>'+x.ac+'</span></li>'}).join('');
   $('drh').innerHTML=S.HEP.map(function(x){return '<li>'+x+'</li>'}).join('');
   $('nl').onclick=function(){$('dr').classList.toggle('a')};$('drx').onclick=function(){$('dr').classList.remove('a')};
-  function gor(m){$('zem').classList.toggle('m',m);$('gm').setAttribute('aria-pressed',!m);$('gt').setAttribute('aria-pressed',m)}
-  $('gm').onclick=function(){gor(false)};$('gt').onclick=function(){gor(true)};
+  function gor(m){var k=m===true?'m':(m==='t'?'t':'');$('zem').classList.toggle('m',k==='m');$('zem').classList.toggle('t',k==='t');$('gm').setAttribute('aria-pressed',k==='');$('gt').setAttribute('aria-pressed',k==='m');$('gp').setAttribute('aria-pressed',k==='t')}
+  $('gm').onclick=function(){gor(false)};$('gt').onclick=function(){gor(true)};$('gp').onclick=function(){gor('t')};
   var fm=$('fm');
   $('ac').onclick=function(){fm.classList.add('a');$('fa').focus()};
   $('fk').onclick=function(){fm.classList.remove('a')};
