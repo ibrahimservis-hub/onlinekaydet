@@ -53,3 +53,12 @@
 .cj .cj-w.cj-on{clip-path:inset(0)}
 @media (prefers-reduced-motion:reduce){.cj .cj-e,.cj .cj-m,.cj .cj-w{opacity:1!important;translate:none!important;clip-path:none!important;filter:none!important;scale:1!important;transition:none!important}.cj-bm div{animation:none}.cj-pb{display:none}.cj .pv,.cj .hpic{translate:none}}
 @media (max-width:760px){.cj-bm div{font-size:44px}.cj .card:hover,.cj .pc:hover{transform:none}}
+
+/* — eski temalar (hr hero, sv2 kartlar) — */
+.cj .sv2 a,.cj .tl{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.cj .sv2 a:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(0,0,0,.35)}
+.cj .sv2 a::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ac,#e86949) 18%,transparent),transparent 70%)}
+.cj .sv2 a:hover::after{opacity:1}
+.cj .btn{transition:transform .2s,box-shadow .25s,translate .25s}.cj .btn:active{transform:scale(.96)}
+.cj .hr{--sx:50%;--sy:40%;position:relative}
+.cj[data-mom=spot] .hr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(420px circle at var(--sx) var(--sy),rgba(255,255,255,.14),transparent 65%);mix-blend-mode:soft-light}
