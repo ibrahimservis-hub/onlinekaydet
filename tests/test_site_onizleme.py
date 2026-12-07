@@ -80,6 +80,23 @@ try:
             assert not kotu, kotu
             pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
         t("sektöre özel başlık, hizmet ve gerçek fotoğraflar uygulanır", c11)
+        def c12():
+            pg.goto(B + "/site-onizleme.html?t=15&k=&f=&i=Mamak&l=Ankara&m=x&o=&r=&s=sakin&y=&g=retro&rs=")
+            pg.wait_for_selector("#fr.h", timeout=15000); time.sleep(.6)
+            fr = pg.frame(url="**/tema-onizleme/**")
+            assert fr.evaluate("document.body.classList.contains('tdl-retro')")
+            assert "Shrikhand" in fr.evaluate("getComputedStyle(document.querySelector('h2')).fontFamily")
+            assert pg.evaluate("document.querySelectorAll('#gs option').length") == 21
+            kotu = []
+            for k in pg.evaluate("TasarimDil.LISTE.map(x=>x.k)"):
+                pg.select_option("#gs", k); time.sleep(.15)
+                if not fr.evaluate("document.body.classList.contains('tdl-%s') && !!document.getElementById('tdl-css')" % k): kotu.append(k)
+            pg.select_option("#gs", ""); time.sleep(.15)
+            assert not fr.evaluate("document.body.className.includes('tdl')")
+            assert not kotu, kotu
+            pg.goto(B + "/site-olustur.html?renk=erik"); pg.wait_for_function("window.SiteKur")
+            assert pg.evaluate("SiteKur.coz('retro tarzı bir çiçekçi sitesi','',{}).g") == "retro"
+        t("20 tasarım dili uygulanır, seçilir, kaldırılır ve metinden algılanır", c12)
         def akis():
             pg.fill("#sk-t", "Çankaya'da bir çiçekçi sitesi istiyorum"); pg.fill("#sk-f", "")
             pg.click("#sk-form button[type=submit]"); pg.wait_for_url("**/site-onizleme.html*")

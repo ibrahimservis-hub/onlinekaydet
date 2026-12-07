@@ -187,7 +187,7 @@
     var sk = sektorBul(metin), th = sk ? TEMALAR.filter(function (x) { return x.n === sk.n; })[0] : temaBul(metin), yer = yerBul(metin), firma = (firmaAlan || '').trim() || firmaBul(metin);
     sec = sec || {};
     var o = (sec.o && sec.o.length) ? sec.o : ozelBul(metin);
-    return { tema: th ? th.n : '', sek: sk ? sk.s : '', firma: firma.slice(0, 40), ilce: yer.ilce, il: yer.il, o: o, r: sec.r || '', rSecildi: !!sec.r, s: sec.s || '', y: sec.y || '', v: sec.v || '' };
+    return { tema: th ? th.n : '', sek: sk ? sk.s : '', firma: firma.slice(0, 40), ilce: yer.ilce, il: yer.il, o: o, r: sec.r || '', rSecildi: !!sec.r, s: sec.s || '', y: sec.y || '', g: sec.g || gBul(metin), v: sec.v || '' };
   }
   function sekt(c) { return c && c.sek ? SEKTORLER.filter(function (x) { return x.s === c.sek; })[0] : null; }
   function ad(c) { // firma yazılmadıysa yer + sektör kısaltmasından ad türet
@@ -197,8 +197,10 @@
     var sx = sekt(c);
     return c.ilce ? c.ilce + ' ' + (sx ? sx.ad : th.ek) : (sx ? sx.ad : th.marka);
   }
+  var G_ANAHTAR = [['minimalizm', /minimal/], ['maksimalizm', /maksimal/], ['futuristik', /f[uü]t[uü]ristik|gelecek/], ['vektor', /vekt[oö]r/], ['kolaj', /kolaj/], ['retro', /retro|nostalji/], ['siberpunk', /siberpunk|cyberpunk/], ['popart', /pop\s?art/], ['cam', /cam efekt|glass/], ['kil', /\bkil\b|clay/], ['piksel', /piksel|pixel/], ['editoryal', /editoryal|dergi/], ['y2k', /y2k/], ['isvicre', /isvi[cç]re|swiss/], ['surreal', /s[uü]rreal/], ['bohem', /bohem/], ['viktoryen', /viktoryen|victorian/], ['grafiti', /grafiti|graffiti/], ['aurora', /aurora/], ['elyazisi', /el yaz[iı]s[iı]|elyaz[iı]s[iı]/]];
+  function gBul(m) { var t = String(m || '').toLocaleLowerCase('tr'); for (var i = 0; i < G_ANAHTAR.length; i++) if (G_ANAHTAR[i][1].test(t)) return G_ANAHTAR[i][0]; return ''; }
   function url(c, metin) {
-    var q = ['t=' + encodeURIComponent(c.tema || ''), 'k=' + encodeURIComponent(c.sek || ''), 'f=' + encodeURIComponent(c.firma || ''), 'i=' + encodeURIComponent(c.ilce || ''), 'l=' + encodeURIComponent(c.il || ''), 'm=' + encodeURIComponent(String(metin || '').slice(0, 400)), 'o=' + encodeURIComponent((c.o || []).join(',')), 'r=' + encodeURIComponent(c.r || ''), 's=' + encodeURIComponent(c.s || ''), 'y=' + encodeURIComponent(c.y || ''), 'rs=' + (c.rSecildi ? 1 : ''), 'v=' + encodeURIComponent(c.v || '')];
+    var q = ['t=' + encodeURIComponent(c.tema || ''), 'k=' + encodeURIComponent(c.sek || ''), 'f=' + encodeURIComponent(c.firma || ''), 'i=' + encodeURIComponent(c.ilce || ''), 'l=' + encodeURIComponent(c.il || ''), 'm=' + encodeURIComponent(String(metin || '').slice(0, 400)), 'o=' + encodeURIComponent((c.o || []).join(',')), 'r=' + encodeURIComponent(c.r || ''), 's=' + encodeURIComponent(c.s || ''), 'y=' + encodeURIComponent(c.y || ''), 'g=' + encodeURIComponent(c.g || ''), 'rs=' + (c.rSecildi ? 1 : ''), 'v=' + encodeURIComponent(c.v || '')];
     return '/site-onizleme.html?' + q.join('&');
   }
 
@@ -252,6 +254,7 @@
   function stilUygula(doc, c) {
     if (!doc || !doc.head || !doc.body) return;
     var win = doc.defaultView, st = c.s || 'sakin';
+    if (window.TasarimDil) window.TasarimDil.uygula(doc, c.g || '');
     if (win.__skm) { win.__skm.forEach(function (f) { try { f(); } catch (e) { } }); }
     win.__skm = [];
     ['sk-stil', 'sk-yazi', 'sk-yaziL'].forEach(function (i) { var e = doc.getElementById(i); if (e) e.remove(); });
@@ -469,7 +472,7 @@
       var m = ta.value.trim();
       if (m.length < 6) { er.textContent = 'Nasıl bir site istediğinizi bir cümleyle yazın.'; ta.focus(); return; }
       er.textContent = '';
-      var sec = { o: [].slice.call(f.querySelectorAll('[name=ozel]:checked')).map(function (x) { return x.value; }), r: (f.querySelector('[name=renk]:checked') || {}).value === 'surpriz' ? '' : ((f.querySelector('[name=renk]:checked') || {}).value || ''), s: (f.querySelector('[name=stil]:checked') || {}).value || '' };
+      var sec = { o: [].slice.call(f.querySelectorAll('[name=ozel]:checked')).map(function (x) { return x.value; }), r: (f.querySelector('[name=renk]:checked') || {}).value === 'surpriz' ? '' : ((f.querySelector('[name=renk]:checked') || {}).value || ''), s: (f.querySelector('[name=stil]:checked') || {}).value || '', g: (f.querySelector('[name=tasarim]:checked') || {}).value || '' };
       location.href = url(coz(m, fa.value, sec), m);
     });
   }

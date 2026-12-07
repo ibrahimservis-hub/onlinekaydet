@@ -65,7 +65,7 @@ a{color:inherit}
   <label class="sr" for="tm" style="position:absolute;left:-9999px">Tema</label>
   <select id="tm" aria-label="Başka bir tema dene"></select>
   <div class="rk" id="rk" role="group" aria-label="Site rengi"></div>
-  <div class="vv" id="vv" role="group" aria-label="Versiyon"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><select id="stl" aria-label="Hareket stili"></select><button type="button" id="kr" title="Başka bir stil dene">Karıştır</button><button type="button" id="nl">Neler olacak?</button>
+  <div class="vv" id="vv" role="group" aria-label="Versiyon"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><select id="stl" aria-label="Hareket stili"></select><select id="gs" aria-label="Tasarım dili"></select><button type="button" id="kr" title="Başka bir stil dene">Karıştır</button><button type="button" id="nl">Neler olacak?</button>
   
   <button type="button" class="bp" id="ac">Bu siteyi kuralım</button>
 </header>
@@ -89,13 +89,13 @@ a{color:inherit}
     <small>Bilgileriniz yalnızca sizinle iletişim için kullanılır (KVKK).</small>
   </form>
 </div>
-<script src="/v9/sektor-veri.js?v=1"></script><script src="/v9/site-kur.js?v=10"></script>
+<script src="/v9/sektor-veri.js?v=1"></script><script src="/v9/tasarim-dil.js?v=2"></script><script src="/v9/site-kur.js?v=11"></script>
 <script>
 (function(){
   var S=window.SiteKur,q=new URLSearchParams(location.search);
-  var c={tema:q.get('t')||'',sek:q.get('k')||'',v:q.get('v')||'',firma:q.get('f')||'',ilce:q.get('i')||'',il:q.get('l')||'',o:(q.get('o')||'').split(',').filter(Boolean),r:q.get('r')||'',rSecildi:q.get('rs')==='1',s:q.get('s')||'',y:q.get('y')||''},mesaj=q.get('m')||'';
+  var c={tema:q.get('t')||'',sek:q.get('k')||'',v:q.get('v')||'',firma:q.get('f')||'',ilce:q.get('i')||'',il:q.get('l')||'',o:(q.get('o')||'').split(',').filter(Boolean),r:q.get('r')||'',rSecildi:q.get('rs')==='1',s:q.get('s')||'',y:q.get('y')||'',g:q.get('g')||''},mesaj=q.get('m')||'';
   var $=function(i){return document.getElementById(i)};
-  function adres(t){return '/site-onizleme.html?t='+t+'&f='+encodeURIComponent(c.firma)+'&i='+encodeURIComponent(c.ilce)+'&l='+encodeURIComponent(c.il)+'&m='+encodeURIComponent(mesaj)+'&o='+encodeURIComponent(c.o.join(','))+'&r='+encodeURIComponent(c.r)+'&s='+encodeURIComponent(c.s)+'&y='+encodeURIComponent(c.y)+'&rs=1'+(t===c.tema?'&k='+encodeURIComponent(c.sek||'')+'&v='+encodeURIComponent(c.v||''):'')}
+  function adres(t){return '/site-onizleme.html?t='+t+'&f='+encodeURIComponent(c.firma)+'&i='+encodeURIComponent(c.ilce)+'&l='+encodeURIComponent(c.il)+'&m='+encodeURIComponent(mesaj)+'&o='+encodeURIComponent(c.o.join(','))+'&r='+encodeURIComponent(c.r)+'&s='+encodeURIComponent(c.s)+'&y='+encodeURIComponent(c.y)+'&g='+encodeURIComponent(c.g||'')+'&rs=1'+(t===c.tema?'&k='+encodeURIComponent(c.sek||'')+'&v='+encodeURIComponent(c.v||''):'')}
   var th=S.TEMALAR.filter(function(x){return x.n===c.tema})[0];
   if(!th){
     $('sec').hidden=false;document.title='Tema seçin | OnlineKaydet';
@@ -128,10 +128,12 @@ a{color:inherit}
   /* stil: hareket + yazı + karıştır */
   $('stl').innerHTML=S.STILLER.map(function(x){return '<option value="'+x.k+'"'+(x.k===c.s?' selected':'')+'>'+x.ad+'</option>'}).join('');
   function yenile(){try{S.renkUygula(fr.contentDocument,c.r);S.stilUygula(fr.contentDocument,c)}catch(e){}urlTazele();
-    [].forEach.call($('rk').children,function(x){x.setAttribute('aria-pressed',(c.r||'tema')===x.getAttribute('data-k'))});$('stl').value=c.s}
+    [].forEach.call($('rk').children,function(x){x.setAttribute('aria-pressed',(c.r||'tema')===x.getAttribute('data-k'))});$('stl').value=c.s;$('gs').value=c.g||''}
   function vIsaret(){[].forEach.call($('vv').children,function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v')===(c.v||'1'))})}
   $('vv').onclick=function(e){var b=e.target.closest('button');if(!b||(c.v||'1')===b.getAttribute('data-v'))return;c.v=b.getAttribute('data-v')==='1'?'':b.getAttribute('data-v');vIsaret();urlTazele();try{fr.contentWindow.location.reload()}catch(x){fr.src=fr.src}};
   vIsaret();
+  $('gs').innerHTML='<option value="">Tasarım dili: temanın kendisi</option>'+TasarimDil.LISTE.map(function(x){return '<option value="'+x.k+'"'+(x.k===c.g?' selected':'')+'>'+x.ad+'</option>'}).join('');
+  $('gs').onchange=function(){c.g=this.value;yenile()};
   $('stl').onchange=function(){c.s=this.value;yenile()};
   $('kr').onclick=function(){c.s='';c.y='';c.r='';c.rSecildi=false;S.varsayStil(c);yenile()};
   yenile();
