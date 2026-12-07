@@ -399,6 +399,15 @@
         if (h) h.textContent = d[0]; if (p) p.textContent = d[1];
       });
     });
+    // temanın kendi sektörüne ait kalıntılar: marka şeridi, arıza/servis dili
+    doc.querySelectorAll('section.br, .br').forEach(function (e) { e.remove(); });
+    var MAP = [[/Marka seçin/g, 'Adınız'], [/Arıza nedir\?/g, 'Ne istiyorsunuz?'], [/Arıza bildir/g, 'Randevu al'], [/Servis iste/g, 'Randevu al'], [/Servis talebi/g, 'Randevu'], [/Servis takip/g, 'Hizmetler'], [/Servis iste →/g, 'Randevu al →'], [/Arıza kaydı/g, 'Talep'], [/Servis çağır/g, 'Randevu al']];
+    var tw = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT), tn, tl = [];
+    while ((tn = tw.nextNode())) { if (tn.parentNode && !/^(SCRIPT|STYLE)$/.test(tn.parentNode.nodeName)) tl.push(tn); }
+    tl.forEach(function (x) { var v = x.nodeValue; MAP.forEach(function (m) { v = v.replace(m[0], m[1]); }); if (v !== x.nodeValue) x.nodeValue = v; });
+    doc.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(function (e) {
+      ['placeholder', 'aria-label', 'alt', 'title'].forEach(function (a) { var v = e.getAttribute(a); if (!v) return; var o = v; MAP.forEach(function (m) { v = v.replace(m[0], m[1]); }); if (v !== o) e.setAttribute(a, v); });
+    });
     // kalan Pexels görselleri (galeri vb.) sektör fotoğraflarıyla dönsün
     var kalan = [].slice.call(doc.querySelectorAll('img[src*="images.pexels.com"]')).filter(function (im) { return !(hero && hero.contains(im)) && !ilk.some(function (k) { return k.contains(im); }); });
     kalan.forEach(function (im, i) {
