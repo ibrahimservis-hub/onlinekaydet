@@ -409,10 +409,13 @@ details p{padding:0 0 22px;color:var(--mut);max-width:62ch}
   .nm .w,.mp2,.ba{grid-template-columns:1fr}
   .pk{grid-template-columns:1fr}.pk>*{border-right:0;border-bottom:1px solid var(--line)}
   .dwf .fg{grid-template-columns:1fr}
-  .mb{display:grid;grid-template-columns:1fr 1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg);border-top:1px solid var(--line)}
-  .mb a{display:grid;place-items:center;height:60px;font-weight:600;font-size:15px}
-  .mb a.p{background:var(--ac);color:var(--onac)}
-  .back{bottom:76px}
+  .mb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .mb a{display:grid;place-items:center;height:54px;font-weight:600;font-size:14px;letter-spacing:0;border-right:1px solid var(--line);transition:background .15s}
+  .mb a:last-child{border-right:0}
+  .mb a:active{background:var(--line)}
+  .mb a.p{background:var(--ac);color:var(--onac);border-right:0}
+  .mb a.p:active{filter:brightness(.92)}
+  .back{bottom:72px}
 }
 
 .h .tx .b.p,.h .bt .b.p{background:var(--hbtn,var(--ac));color:var(--onhbtn,var(--onac))}

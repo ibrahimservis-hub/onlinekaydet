@@ -108,16 +108,13 @@
   var ILCELER = { 'Ankara': ['Çankaya', 'Keçiören', 'Yenimahalle', 'Mamak', 'Etimesgut', 'Sincan'], 'İstanbul': ['Kadıköy', 'Beşiktaş', 'Üsküdar', 'Şişli', 'Ataşehir', 'Bakırköy'], 'İzmir': IZMIR, 'Bursa': ['Nilüfer', 'Osmangazi', 'Yıldırım', 'Mudanya', 'Gemlik', 'İnegöl'], 'Antalya': ['Muratpaşa', 'Konyaaltı', 'Kepez', 'Lara', 'Alanya', 'Manavgat'], 'Adana': ['Seyhan', 'Çukurova', 'Yüreğir', 'Sarıçam', 'Ceyhan', 'Kozan'], 'Konya': ['Selçuklu', 'Meram', 'Karatay', 'Ereğli', 'Akşehir', 'Beyşehir'], 'Gaziantep': ['Şahinbey', 'Şehitkamil', 'Nizip', 'İslahiye', 'Oğuzeli', 'Araban'] };
   var PALET = [
     { k: 'tema', ad: 'Temanın kendi rengi' },
-    { k: 'kirmizi', ad: 'Kırmızı', ac: '#c0392b', dk: '#2a1210', sf: '#f8eeec', ad2: '#e8604f' },
-    { k: 'turuncu', ad: 'Turuncu', ac: '#c2410c', dk: '#2a170c', sf: '#f9f0e8', ad2: '#f0803c' },
-    { k: 'altin', ad: 'Altın', ac: '#9a6b12', dk: '#241c0c', sf: '#f8f3e6', ad2: '#d9a441' },
-    { k: 'yesil', ad: 'Yeşil', ac: '#1b7a4b', dk: '#0f2a1d', sf: '#ebf5ef', ad2: '#4cc08a' },
-    { k: 'petrol', ad: 'Petrol', ac: '#0f766e', dk: '#0c2a29', sf: '#e9f4f3', ad2: '#3cc4b8' },
-    { k: 'mavi', ad: 'Mavi', ac: '#1d5fd0', dk: '#0e1f3d', sf: '#eaf0fb', ad2: '#5b97f2' },
-    { k: 'mor', ad: 'Mor', ac: '#7d3c98', dk: '#23102d', sf: '#f4ecf8', ad2: '#b779d4' },
-    { k: 'bordo', ad: 'Bordo', ac: '#8e2438', dk: '#2a0f16', sf: '#f8ecee', ad2: '#d25a72' },
-    { k: 'antrasit', ad: 'Antrasit', ac: '#2b3440', dk: '#12161b', sf: '#eef0f3', ad2: '#8a99ad' }
+    { k: 'gece-neon', ad: 'Gece Neon', ac: '#7c3aed', dk: '#0f172a', sf: '#ede9fe', ad2: '#22d3ee' },
+    { k: 'dogal-toprak', ad: 'Doğal Toprak', ac: '#5e7350', dk: '#2e3a2f', sf: '#f8f6ee', ad2: '#c96f4f' },
+    { k: 'okyanus', ad: 'Okyanus Esintisi', ac: '#0b3d91', dk: '#071f4d', sf: '#e8f6ff', ad2: '#7fe7d6' },
+    { k: 'gun-batimi', ad: 'Gün Batımı', ac: '#a5478f', dk: '#4d3a4d', sf: '#f4e8e8', ad2: '#d59cc5' },
+    { k: 'modern-sade', ad: 'Modern Sade', ac: '#0066cc', dk: '#1d1d1f', sf: '#f5f5f7', ad2: '#2f8cff' }
   ];
+
   var OZEL = [
     { k: 'randevu', ad: 'Online randevu', ac: 'Müşteri tarih ve saat seçip randevu alır, size bildirim düşer.', a: 'randevu rezervasyon' },
     { k: 'siparis', ad: 'Online sipariş ve ödeme', ac: 'Ürün veya hizmet sepete eklenir, kartla ödenir.', a: 'siparis odeme sepet satis e-ticaret eticaret kredi karti' },

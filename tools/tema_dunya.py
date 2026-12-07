@@ -254,7 +254,7 @@ def uret(n):
     pre = s.new_tag('link', rel='preconnect', href='https://fonts.gstatic.com'); pre['crossorigin'] = ''
     head.append(pre)
     head.append(s.new_tag('link', rel='stylesheet', href=font_link(w['fonts'])))
-    head.append(s.new_tag('link', rel='stylesheet', href='../dunya.css?v=2'))
+    head.append(s.new_tag('link', rel='stylesheet', href='../dunya.css?v=3'))
     stl = s.new_tag('style'); stl.string = 'body[data-w]{%s;--fh:%s;--fb:%s;%s}%s' % (w['v'], w['fh'], w['fb'], ('--fx:' + w['fx']) if w.get('fx') else '', w['css'])
     head.append(stl)
     body['data-w'] = n
