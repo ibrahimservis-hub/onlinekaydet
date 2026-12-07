@@ -1,0 +1,20 @@
+/* Mobil alt gezinme: Ticimax tarzı, eşit genişlikte beş sekme (üstte simge, altta yazı), ortada yükseltilmiş ana eylem */
+.mbn{display:none}
+.mbar{display:none!important}
+@media(max-width:900px){
+ html body nav.mbn{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:120;background:#fff;border-top:1px solid #e3e6ee;padding:0 2px env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(16,28,51,.06)}
+ .mbn .mbn-i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:8px 2px 6px;background:none;border:0;color:#4b5365;font:600 11px/1.1 var(--fb,system-ui,sans-serif);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative}
+ .mbn .mbn-i svg{width:24px;height:24px;display:block}
+ .mbn .mbn-i:active{background:#f3f5fa}
+ .mbn .mbn-i.on{color:var(--kz-pink,var(--p-7d4a78,#7d4a78))}
+ .mbn .mbn-i.on:before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--kz-pink,var(--p-7d4a78,#7d4a78))}
+ .mbn .mbn-c{color:var(--kz-pink,var(--p-7d4a78,#7d4a78))}
+ .mbn .mbn-c span{display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--kz-pink,var(--p-7d4a78,#7d4a78));color:#fff;border:4px solid #fff;box-shadow:0 3px 10px rgba(16,28,51,.22)}
+ .mbn .mbn-c svg{width:24px;height:24px}
+ .mbn .mbn-c b{font-weight:600;margin-top:-2px}
+ .mbn .mbn-i:focus-visible{outline:2px solid var(--kz-pink,var(--p-7d4a78,#7d4a78));outline-offset:-3px}
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
+ html body:has(.mm.ac) nav.mbn{display:none}
+ .ckb{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:340px){.mbn .mbn-i{font-size:10px}}
