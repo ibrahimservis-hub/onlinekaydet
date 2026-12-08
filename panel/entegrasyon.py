@@ -145,6 +145,13 @@ CATALOG = [
                                           F("kur", "1 birim dükkân para biriminin TL karşılığı", False, False, "Boşsa 1 alınır; siparişler TL'ye çevrilir"),
                                           F("fiyat_gonder", "Fiyatı da gönder (1 = evet)", False, False, "Boşsa yalnız stok gönderilir")],
       "Sipariş ve stok (SKU ile eşleşir)", "Etsy geliştirici hesabında uygulama oluşturup keystring ve shared secret alın; yetkilendirmeden gelen refresh token'ı yazın."),
+    # --- ekip bildirimi (Slack / Teams)
+    P("slack", "sms", "Slack", [F("webhook_url", "Gelen web kancası (webhook) adresi", True, ipucu="https://hooks.slack.com/services/... biçiminde"),
+                                F("olaylar", "Hangi bildirimler gitsin", False, False, "siparis, stok, hata, basvuru; boşsa hepsi")],
+      "Sipariş, düşük stok ve hata bildirimleri kanalınıza düşer", "Slack'te Uygulamalar > Incoming Webhooks ile bir kanal için adres oluşturun."),
+    P("teams", "sms", "Microsoft Teams", [F("webhook_url", "Web kancası (webhook) adresi", True, ipucu="Teams kanalında İş Akışları (Workflows) ile oluşturulan adres"),
+                                         F("olaylar", "Hangi bildirimler gitsin", False, False, "siparis, stok, hata, basvuru; boşsa hepsi")],
+      "Sipariş, düşük stok ve hata bildirimleri kanalınıza düşer", "Teams kanalında ... > İş Akışları > 'Bir web kancası isteği alındığında kanala gönder' şablonuyla adres oluşturun."),
     # --- e-ticaret altyapısı
     P("shopify", "eticaret", "Shopify", [F("shop_domain", "Mağaza adresi", ipucu="Örnek: magaza.myshopify.com"), F("access_token", "Admin API erişim anahtarı", True, ipucu="Özel uygulama (custom app) oluşturup okuma/yazma izinleriyle alın: siparişler ve envanter"),
                                           F("location_id", "Stok konumu numarası", zorunlu=False, ipucu="Boşsa ilk konum kullanılır"),
@@ -287,6 +294,10 @@ def check(pid, keys, mode="test"):
         return False, "Dönüşüm kimliği AW- ile başlamalı (örnek: AW-123456789)"
     if pid in ("meta_pixel", "tiktok_pixel") and not v("id").isdigit():
         return False, "Piksel kimliği yalnız rakamlardan oluşur"
+    if pid in ("slack", "teams"):
+        import ekip_bildirim
+        if not ekip_bildirim.valid_url(pid, v("webhook_url")):
+            return False, ("Adres https://hooks.slack.com/... ile başlamalı" if pid == "slack" else "Adres Teams'in verdiği https web kancası adresi olmalı")
     if pid == "havale":
         iban = v("iban").replace(" ", "").upper()
         if not re.match(r"^TR\d{24}$", iban):

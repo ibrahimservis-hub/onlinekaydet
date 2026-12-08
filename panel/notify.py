@@ -403,6 +403,11 @@ async def push_admins(db, title: str, body: str = "", url: str = "/admin"):
         await fieldops.push_to(db, admins, title, (body or "")[:240], url)
     except Exception as e:                              # noqa: BLE001
         log.warning("push_admins: %s", e)
+    try:
+        import ekip_bildirim
+        await ekip_bildirim.post(db, body or title, "siparis" if "sipariş" in title.lower() else "basvuru", title)
+    except Exception as e:                              # noqa: BLE001
+        log.warning("ekip bildirimi: %s", e)
 
 
 async def notify_owner(db, text: str, kind: str = "system"):
@@ -414,6 +419,11 @@ async def notify_owner(db, text: str, kind: str = "system"):
         await fieldops.push_to(db, admins, "ServisPlus", text[:200], "/admin")
     except Exception as e:                              # noqa: BLE001
         log.warning("yönetici push: %s", e)
+    try:
+        import ekip_bildirim                             # Slack / Teams kanalı
+        await ekip_bildirim.post(db, text, kind)
+    except Exception as e:                              # noqa: BLE001
+        log.warning("ekip bildirimi: %s", e)
     cfg = await get_settings(db)
     a = cfg["admin_alert"]
     if not a.get("enabled"):

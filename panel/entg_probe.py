@@ -165,7 +165,18 @@ def _facebook_catalog(row):
     return True, "", "Bağlantı çalışıyor.%s" % ek
 
 
-PROBES = {"meta_pixel": _meta_pixel, "facebook_catalog": _facebook_catalog, "verimor": _verimor, "iletimerkezi": _iletimerkezi, "trendyol": _trendyol,
+def _ekip(row, mk):
+    import ekip_bildirim
+    url = _a(row, "webhook_url")
+    if not ekip_bildirim.valid_url(mk, url):
+        return False, "Web kancası adresi geçersiz", ""
+    r = _istek("POST", url, json=ekip_bildirim.payload(mk, "Bağlantı denemesi: OnlineKaydet bildirimleri bu kanala düşecek."))
+    if r.status_code >= 300:
+        return False, "%s yanıtı %s" % (ekip_bildirim.PLATFORMS[mk], r.status_code), ""
+    return True, "", "Kanala deneme mesajı gönderildi."
+
+
+PROBES = {"slack": lambda row: _ekip(row, "slack"), "teams": lambda row: _ekip(row, "teams"), "meta_pixel": _meta_pixel, "facebook_catalog": _facebook_catalog, "verimor": _verimor, "iletimerkezi": _iletimerkezi, "trendyol": _trendyol,
           "smtp": _smtp, "whatsapp": _whatsapp}
 
 YOK = ("Bilgiler kaydedildi ve alanlar denetlendi. Bu sağlayıcının ücretsiz sorgulanabilen "

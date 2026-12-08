@@ -1,6 +1,6 @@
 # OnlineKaydet entegrasyon listesi (logo toplamak için)
 
-Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 104 entegrasyon, 9 grup.
+Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 106 entegrasyon, 9 grup.
 
 Durum notları:
 - **Bağlanabilir:** panelde bilgileri girip bağlantıyı "Test et" ile denediğinizde çalışır.
@@ -83,6 +83,8 @@ Logo kullanımında her markanın kendi marka kurallarına uyun. Bazı firmalar 
 - MasGSM (Bağlanabilir)
 - Kobikom (Bağlanabilir)
 - WhatsApp Business (Bağlanabilir)
+- Slack (Bağlanabilir: ekip kanalına sipariş, düşük stok ve hata bildirimi)
+- Microsoft Teams (Bağlanabilir: aynısı)
 - E-posta (SMTP): genel, logo gerekmez.
 
 ## 6. Pazaryeri ve yemek platformları
