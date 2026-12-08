@@ -3620,8 +3620,13 @@ if _FE:
         """Tema örnek ürünlerinin gerçek fotoğrafları (themes/img/p)."""
         import re as _r3
         p = Path(__file__).resolve().parent.parent / "themes" / "img" / "p" / (name + ".jpg")
-        if not _r3.fullmatch(r"[a-z]{3,12}[1-3]", name) or not p.is_file():
+        if not _r3.fullmatch(r"[a-z]{3,12}[1-3]", name):
             return JSONResponse({"detail": "Bulunamadı"}, status_code=404)
+        if not p.is_file():
+            # Fotoğraf dosyası yoksa kırık görsel yerine nötr bir kutu döner (sahte fotoğraf üretilmez)
+            svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">'
+                   '<rect width="400" height="300" fill="#e9ecef"/></svg>')
+            return _Resp(svg.encode(), media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
         return _Resp(p.read_bytes(), media_type="image/jpeg", headers={"Cache-Control": "public, max-age=604800"})
 
     @app.get("/demo-foto/{name}.jpg", include_in_schema=False)
