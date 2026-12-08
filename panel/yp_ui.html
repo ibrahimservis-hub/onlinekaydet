@@ -3170,7 +3170,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]
  else if(a==='usel-sil')ask(SEL.urun.length+' ürün silinsin mi? Bu işlem geri alınamaz.','Sil').then(function(){
   uBulk({op:'delete'},'{n} ürün silindi').catch(fail)});
  else if(a==='usel-disa')api('/yp/products/export',{method:'POST',body:{ids:SEL.urun}}).then(function(r){
-  csvIndir(r.name,r.csv);toast(r.n+' ürün Excel dosyasına aktarıldı')}).catch(fail);
+  (r.xlsx?xlsxIndir(r.xlsx_name,r.xlsx):csvIndir(r.name,r.csv));toast(r.n+' ürün Excel dosyasına aktarıldı')}).catch(fail);
  /* sipariş toplu */
  else if(a==='ssel-kargofis'||a==='ssel-sipfis'||a==='ssel-etiket')api('/yp/orders/print',{method:'POST',
   body:{ids:SEL.siparis,kind:a==='ssel-kargofis'?'kargo':a==='ssel-etiket'?'etiket':'siparis'}}).then(function(r){
@@ -3184,7 +3184,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]
  else if(a==='fat-disa'){var f=fatSec();if(!f.length)return toast('Önce fatura seçin',true);api('/yp/invoices/export',{method:'POST',body:{ids:f}}).then(function(r){csvIndir(r.name,r.csv);toast(r.n+' fatura dosyaya aktarıldı')}).catch(fail)}
  else if(a==='fat-hazir'||a==='fat-iptal'){var g=fatSec();if(!g.length)return toast('Önce fatura seçin',true);api('/yp/invoices/durum',{method:'POST',body:{ids:g,state:a==='fat-hazir'?'hazir':'iptal'}}).then(function(r){toast(r.msg);faturaListe()}).catch(fail)}
  else if(a==='ssel-disa')api('/yp/orders/export',{method:'POST',body:{ids:SEL.siparis}}).then(function(r){
-  csvIndir(r.name,r.csv);toast(r.n+' sipariş Excel dosyasına aktarıldı')}).catch(fail);
+  (r.xlsx?xlsxIndir(r.xlsx_name,r.xlsx):csvIndir(r.name,r.csv));toast(r.n+' sipariş Excel dosyasına aktarıldı')}).catch(fail);
 });
 /* ---- Popup ürün vitrini ---- */
 var PV={};

@@ -576,6 +576,7 @@ CSS = (
     "@media(max-width:820px){.bky-mb{display:flex}body{padding-bottom:64px}}"
     ".bky-dr{position:fixed;inset:0;background:rgba(8,14,24,.5);z-index:2147481800}"
     ".bky-dr[hidden]{display:none}"
+    "@media(max-width:820px){body:has(.bky-dr:not([hidden])) .bky-mb{transform:translateY(120%);opacity:0;pointer-events:none}}"
     ".bky-dr-i{position:absolute;top:0;bottom:0;left:0;width:min(86vw,370px);background:#fff;padding:18px 16px;overflow:auto}"
     ".bky-dr-sag .bky-dr-i{left:auto;right:0}"
     ".bky-dr-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:25px;cursor:pointer;line-height:1;color:#667085}"

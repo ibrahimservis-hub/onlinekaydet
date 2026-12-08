@@ -561,8 +561,29 @@ def register(api_router, db, deps):
                 o.get("qty"), o.get("subtotal"), o.get("discount"), o.get("ship_fee"), o.get("total"),
                 o.get("profit"), CARGOS.get(cg.get("firm", ""), ""), cg.get("code"),
                 "Ödendi" if o.get("paid") else "Bekliyor", o.get("note")]))
+        import rapor_xlsx as X
+        cols = [{"key": "no", "label": "Sipariş no"}, {"key": "tarih", "label": "Tarih"}, {"key": "durum", "label": "Durum"},
+                {"key": "kanal", "label": "Kanal"}, {"key": "musteri", "label": "Müşteri"}, {"key": "tel", "label": "Telefon"},
+                {"key": "il", "label": "İl"}, {"key": "adres", "label": "Adres"}, {"key": "urunler", "label": "Ürünler"},
+                {"key": "adet", "label": "Adet", "type": "num", "sum": True}, {"key": "ara", "label": "Ara toplam", "type": "para", "sum": True},
+                {"key": "indirim", "label": "İndirim", "type": "para", "sum": True}, {"key": "kargo", "label": "Kargo", "type": "para", "sum": True},
+                {"key": "toplam", "label": "Toplam", "type": "para", "sum": True}, {"key": "kar", "label": "Net kâr", "type": "para", "sum": True},
+                {"key": "kfirma", "label": "Kargo firması"}, {"key": "takip", "label": "Takip no"},
+                {"key": "odeme", "label": "Ödeme"}, {"key": "not", "label": "Not"}]
+        xr = []
+        for o in rows:
+            c = o.get("customer") or {}
+            cg = o.get("cargo") or {}
+            xr.append({"no": o.get("no"), "tarih": str(o.get("at") or "")[:16].replace("T", " "), "durum": o.get("state_name"),
+                       "kanal": o.get("channel_name"), "musteri": c.get("name"), "tel": c.get("phone"), "il": c.get("city"),
+                       "adres": c.get("address"),
+                       "urunler": " + ".join("%s x%d" % (i.get("name"), _int(i.get("qty"), 1)) for i in o.get("items") or []),
+                       "adet": o.get("qty"), "ara": o.get("subtotal"), "indirim": o.get("discount"), "kargo": o.get("ship_fee"),
+                       "toplam": o.get("total"), "kar": o.get("profit"), "kfirma": CARGOS.get(cg.get("firm", ""), ""),
+                       "takip": cg.get("code"), "odeme": "Ödendi" if o.get("paid") else "Bekliyor", "not": o.get("note")})
         return {"ok": True, "n": len(rows), "name": "siparisler-%s.csv" % _now()[:10],
-                "csv": "\ufeff" + "\n".join(lines)}
+                "csv": "\ufeff" + "\n".join(lines),
+                "xlsx": await X.liste_xlsx(db, "Siparişler", cols, xr), "xlsx_name": "siparisler-%s.xlsx" % _now()[:10]}
 
     # ------------------------------------------------------------ iade
     @api_router.get("/yp/returns")

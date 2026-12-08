@@ -135,4 +135,19 @@ def register(api_router, db, deps):
                 w.writerow([r["no"], r["at"][:10], r.get("order_no", ""), b.get("name", ""), b.get("tckn", ""), b.get("address", ""), ln["name"],
                             ("%g" % ln["qty"]).replace(".", ","), ("%g" % ln["vat"]).replace(".", ","), ("%.2f" % ln["matrah"]).replace(".", ","),
                             ("%.2f" % ln["kdv"]).replace(".", ","), ("%.2f" % ln["total"]).replace(".", ",")])
-        return {"ok": True, "n": len(rows), "name": "faturalar-%s.csv" % datetime.now(TR).strftime("%Y%m%d"), "csv": "﻿" + buf.getvalue()}
+        import rapor_xlsx as X
+        cols = [{"key": "no", "label": "Fatura No"}, {"key": "tarih", "label": "Tarih"}, {"key": "sno", "label": "Sipariş No"},
+                {"key": "alici", "label": "Alıcı"}, {"key": "tckn", "label": "TCKN/VKN"}, {"key": "adres", "label": "Adres"},
+                {"key": "urun", "label": "Ürün"}, {"key": "adet", "label": "Adet", "type": "num"},
+                {"key": "kdvo", "label": "KDV %", "type": "yuzde"}, {"key": "matrah", "label": "Matrah", "type": "para", "sum": True},
+                {"key": "kdv", "label": "KDV", "type": "para", "sum": True}, {"key": "toplam", "label": "Toplam", "type": "para", "sum": True}]
+        xr = []
+        for r in rows:
+            b = r.get("buyer") or {}
+            for ln in r["lines"]:
+                xr.append({"no": r["no"], "tarih": r["at"][:10], "sno": r.get("order_no", ""), "alici": b.get("name", ""),
+                           "tckn": b.get("tckn", ""), "adres": b.get("address", ""), "urun": ln["name"], "adet": ln["qty"],
+                           "kdvo": ln["vat"], "matrah": ln["matrah"], "kdv": ln["kdv"], "toplam": ln["total"]})
+        ad = datetime.now(TR).strftime("%Y%m%d")
+        return {"ok": True, "n": len(rows), "name": "faturalar-%s.csv" % ad, "csv": "﻿" + buf.getvalue(),
+                "xlsx": await X.liste_xlsx(db, "Faturalar", cols, xr), "xlsx_name": "faturalar-%s.xlsx" % ad}

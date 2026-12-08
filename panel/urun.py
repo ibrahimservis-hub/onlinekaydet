@@ -651,8 +651,20 @@ def register(api_router, db, deps):
                 r.get("stock"), r.get("low_at", 5), (r.get("profit") or {}).get("net"), r.get("margin"),
                 "Yayında" if r.get("status") != "draft" else "Taslak",
                 ", ".join(CHANNELS[k][0] for k in r.get("channels_on") or [] if k in CHANNELS)]))
+        import rapor_xlsx as X
+        cols = [{"key": "name", "label": "Ürün adı"}, {"key": "sku", "label": "Stok kodu"}, {"key": "barcode", "label": "Barkod"},
+                {"key": "cat", "label": "Kategori"}, {"key": "brand", "label": "Marka"},
+                {"key": "cost", "label": "Alış", "type": "para"}, {"key": "price", "label": "Satış", "type": "para"},
+                {"key": "sale_price", "label": "İndirimli", "type": "para"}, {"key": "vat", "label": "KDV", "type": "yuzde"},
+                {"key": "stock", "label": "Stok", "type": "num", "sum": True}, {"key": "low_at", "label": "Az stok eşiği", "type": "num"},
+                {"key": "kar", "label": "Kâr", "type": "para"}, {"key": "margin", "label": "Kâr oranı %", "type": "yuzde"},
+                {"key": "durum", "label": "Durum"}, {"key": "kanal", "label": "Açık kanallar"}]
+        xr = [dict(r, kar=(r.get("profit") or {}).get("net"), durum="Yayında" if r.get("status") != "draft" else "Taslak",
+                   kanal=", ".join(CHANNELS[k][0] for k in r.get("channels_on") or [] if k in CHANNELS),
+                   sale_price=r.get("sale_price") or 0, low_at=r.get("low_at", 5)) for r in rows]
         return {"ok": True, "n": len(rows), "name": "urunler-%s.csv" % _now()[:10],
-                "csv": "\ufeff" + "\n".join(lines)}
+                "csv": "\ufeff" + "\n".join(lines),
+                "xlsx": await X.liste_xlsx(db, "Ürünler", cols, xr), "xlsx_name": "urunler-%s.xlsx" % _now()[:10]}
 
     @api_router.post("/yp/products/{pid}/profit")
     async def profit_calc(pid: str, payload: dict, _: dict = Depends(adm)):

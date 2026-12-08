@@ -243,7 +243,7 @@ def register(api_router, db, deps):
         return {"packages": out}
 
     import re as _re_d
-    _DEMO_DISA = _re_d.compile(r"^/api/(export-xlsx/|export/|analytics/export|yp/(invoices|orders|products)/export|yp/uyelik/export|yp/rapor/[^/]+/csv|governance/backups|security/kvkk/export|shop/channels/[^/]+/export\.csv)")
+    _DEMO_DISA = _re_d.compile(r"^/api/(export-xlsx/|export/|analytics/export|yp/(invoices|orders|products)/export|yp/uyelik/export|yp/rapor/[^/]+/(csv|xlsx)|yp/rapor-paket/xlsx|governance/backups|security/kvkk/export|shop/channels/[^/]+/export\.csv)")
 
     async def gate(dbname, path):
         """Firmanın paketinde olmayan modülün API'sini kapatır. Modül listesi 30 sn önbellekte."""

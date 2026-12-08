@@ -14,10 +14,18 @@ def t(n, f):
 def kitap(r):
     return load_workbook(io.BytesIO(base64.b64decode(r["xlsx"])))
 
+
+def gercek(c):
+    A = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": "admin@servis.com", "password": "admin123"}).json()["token"]}
+    fid = [f for f in c.get("/api/admin/firms", headers=A).json()["firms"] if f.get("demo")][-1]["id"]
+    assert c.post("/api/admin/firms/%s/demo-donustur" % fid, headers=A, json={"temizle": False}).status_code == 200
+    c.cookies.clear()
+
 with TestClient(s.app) as c:
     j = c.post("/api/public/demo", json={"name": "Ayşe", "phone": "05524165755", "sector": "Kuaför"}).json()
     H = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": j["email"], "password": j["password"]}).json()["token"]}
     c.post("/api/yp/sectors/eticaret", headers=H, json={})
+    gercek(c)
     pid = c.post("/api/yp/products", headers=H, json={"name": "Keten Gömlek", "price": 900, "cost": 400, "stock": 20}).json()["id"]
     c.post("/api/yp/products", headers=H, json={"name": "Satılmayan Kazak", "price": 1200, "cost": 700, "stock": 5})
     for n2, ad in enumerate(["=HYPERLINK(\"http://x\",\"t\")", "Ali Veli", "Zeynep"]):

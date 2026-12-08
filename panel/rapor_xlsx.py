@@ -141,3 +141,30 @@ def kitap(sayfalar, terms=None, yemek=False, baslik="", firma="", aralik=""):
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
+
+
+async def baglam(db):
+    """İşletmenin sektör terimleri, yemek firması mı, firma adı (liste dışa aktarımları için)."""
+    sec = ""
+    try:
+        import blocks
+        _m, sec, _e = await blocks.firma_modulleri(db)
+    except Exception:                                              # noqa: BLE001
+        d = await db.app_settings.find_one({"_id": "yp_pack"}, {"_id": 0}) or {}
+        sec = d.get("sector") or ""
+    try:
+        import yp
+        terms = yp.terms(sec)
+    except Exception:                                              # noqa: BLE001
+        terms = {}
+    g = await db.app_settings.find_one({"_id": "global"}, {"_id": 0, "company_name": 1}) or {}
+    return terms, sec in ("lokanta", "kafe", "pastane", "restoran"), (g.get("company_name") or "").strip()
+
+
+async def liste_xlsx(db, baslik, cols, rows):
+    """Liste dışa aktarımı için tek sayfalı gerçek .xlsx; base64 metin döner."""
+    import base64
+    terms, yemek, firma = await baglam(db)
+    veri = kitap([(baslik, cols, rows, "")], terms, yemek, baslik=baslik, firma=firma,
+                 aralik=datetime.now().strftime("%d.%m.%Y"))
+    return base64.b64encode(veri).decode("ascii")
