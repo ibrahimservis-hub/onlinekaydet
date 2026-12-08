@@ -1,6 +1,6 @@
 # OnlineKaydet entegrasyon listesi (logo toplamak için)
 
-Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 114 entegrasyon, 10 grup.
+Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 128 entegrasyon, 10 grup.
 
 Durum notları:
 - **Bağlanabilir:** panelde bilgileri girip bağlantıyı "Test et" ile denediğinizde çalışır.
@@ -117,6 +117,12 @@ Logo kullanımında her markanın kendi marka kurallarına uyun. Bazı firmalar 
 - Oplog (Bağlanabilir: onaylı mağaza siparişi depoya gider; toplama, paketleme, kargo ve takip numarası panele döner; iptal depoya iletilir; stok isteğe bağlı olarak depodan çekilir)
 - HepsiLojistik (Hazırlanıyor: API uçları doğrulanamadı)
 - Not: gerçek hesapla denenmedi, sahte HTTP ile sınandı. Pazaryeri siparişleri depoya gönderilmez, yalnız mağaza siparişleri gider.
+
+## 6d. Yeni eklenenler (hepsi Hazırlanıyor: bilgi kaydedilir, otomatik bağlantı yok)
+- Kargo: Navlungo, BOVO, Bolt Kargo, Interline Express, Ceva Logistics, Packupp, Scotty
+- e-Fatura: Trendyol e-Faturam, Hepsiburada e-Faturam, Digital Planet, E-Logo Fatura
+- ERP: SAP Business One, Billbee, Giz ERP
+- Not: Navlungo ve Billbee'nin herkese açık API belgesi var (Billbee her uygulama için ayrı API anahtarı veriyor); Trendyol/Hepsiburada e-Faturam ve diğerleri için herkese açık belge bulunamadı. Logoyu "entegre" diye koymayın.
 
 ## 7. Ölçüm, reklam ve giriş
 - Google Analytics 4 (Bağlanabilir)
