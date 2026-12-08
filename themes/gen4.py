@@ -5,6 +5,7 @@ gen3'ün bileşenlerini kullanır; yalnızca yeni sektörlerin temalarını yaza
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gen3
+import mobil_katman
 from g3 import content, content_ek, tools, tools_ek, tools_cok, shop, recipes_p
 from g3.recipes import mk
 
@@ -153,6 +154,7 @@ def main():
         for a, b in VOCAB_ALL + VOCAB.get(r['sector'], []) + _ex:
             html = html.replace(a, b)
         html = _fonts_link(re.sub(r'data:image/jpeg;base64,(?!/9j/)', 'data:image/svg+xml;base64,', html))
+        html = mobil_katman.apply(html)
         open(os.path.join(gen3.OUT, r['slug'] + '.html'), 'w', encoding='utf-8').write(html)
         themes.append(dict(slug=r['slug'], sector=r['sector'], dark=r['pal'][3], accent=r['pal'][4], soft=r['pal'][2], radius=r['r'], name=r['nm'], premium=True))
         print(f"{r['slug']:28s} {len(html) // 1024:5d} KB  {r['style']}")
