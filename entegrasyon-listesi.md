@@ -1,6 +1,6 @@
 # OnlineKaydet entegrasyon listesi (logo toplamak için)
 
-Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 97 entegrasyon, 8 grup.
+Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 104 entegrasyon, 9 grup.
 
 Durum notları:
 - **Bağlanabilir:** panelde bilgileri girip bağlantıyı "Test et" ile denediğinizde çalışır.
@@ -100,6 +100,14 @@ Logo kullanımında her markanın kendi marka kurallarına uyun. Bazı firmalar 
 - İdefix (Hazırlanıyor)
 - Modanisa (Hazırlanıyor)
 - Temu (Hazırlanıyor)
+
+## 6b. E-ticaret altyapısı (mevcut sitenizi bağlayın)
+- Shopify (Bağlanabilir: sipariş ve stok, SKU ile eşleşir)
+- WooCommerce (Bağlanabilir: sipariş ve stok)
+- ikas (Bağlanabilir: yalnız sipariş çekme; stok gönderimi yok)
+- Ticimax (Hazırlanıyor)
+- T-Soft (Hazırlanıyor)
+- Not: gerçek hesapla denenmedi, sahte HTTP ile sınandı. Logoyu "entegre" diye koymadan önce canlı hesapta deneyin.
 
 ## 7. Ölçüm, reklam ve giriş
 - Google Analytics 4 (Bağlanabilir)

@@ -33,6 +33,7 @@ GROUPS = [("pos", "Sanal POS ve ödeme", "Kredi kartıyla tahsilat"),
           ("erp", "Muhasebe ve ERP", "Stok, cari ve fatura aktarımı"),
           ("sms", "SMS ve bildirim", "Randevu, sipariş ve kampanya mesajları"),
           ("pazaryeri", "Pazaryeri", "Ürün, sipariş ve stok senkronu"),
+          ("eticaret", "E-ticaret altyapısı", "Mevcut e-ticaret sitenizi bağlayın: sipariş çekilir, stok gönderilir"),
           ("olcum", "Ölçüm ve reklam", "Ziyaretçi ve dönüşüm takibi"),
           ("diger", "Diğer", "")]
 
@@ -144,6 +145,20 @@ CATALOG = [
                                           F("kur", "1 birim dükkân para biriminin TL karşılığı", False, False, "Boşsa 1 alınır; siparişler TL'ye çevrilir"),
                                           F("fiyat_gonder", "Fiyatı da gönder (1 = evet)", False, False, "Boşsa yalnız stok gönderilir")],
       "Sipariş ve stok (SKU ile eşleşir)", "Etsy geliştirici hesabında uygulama oluşturup keystring ve shared secret alın; yetkilendirmeden gelen refresh token'ı yazın."),
+    # --- e-ticaret altyapısı
+    P("shopify", "eticaret", "Shopify", [F("shop_domain", "Mağaza adresi", ipucu="Örnek: magaza.myshopify.com"), F("access_token", "Admin API erişim anahtarı", True, ipucu="Özel uygulama (custom app) oluşturup okuma/yazma izinleriyle alın: siparişler ve envanter"),
+                                          F("location_id", "Stok konumu numarası", zorunlu=False, ipucu="Boşsa ilk konum kullanılır"),
+                                          F("fiyat_gonder", "Fiyatı da gönder (1 = evet)", False, False, "Boşsa yalnız stok gönderilir")],
+      "Sipariş ve stok (SKU ile eşleşir)", "Shopify yönetiminde Ayarlar > Uygulamalar > Uygulama geliştir bölümünden özel uygulama açın; read_orders, read_products, write_inventory, write_products izinlerini verin."),
+    P("woocommerce", "eticaret", "WooCommerce", [F("site_url", "Site adresi", ipucu="Örnek: www.siteniz.com (https gerekir)"), F("api_key", "Consumer key", True), F("api_secret", "Consumer secret", True),
+                                                  F("fiyat_gonder", "Fiyatı da gönder (1 = evet)", False, False, "Boşsa yalnız stok gönderilir")],
+      "Sipariş ve stok (SKU ile eşleşir)", "WooCommerce > Ayarlar > Gelişmiş > REST API bölümünden okuma/yazma yetkili anahtar oluşturun."),
+    P("ikas", "eticaret", "ikas", [F("store", "Mağaza adı", ipucu="magaza.myikas.com adresindeki magaza"), F("client_id", "Client ID", True), F("client_secret", "Client secret", True)],
+      "Sipariş çekme (stok gönderimi bu sürümde yok)", "ikas yönetiminde Ayarlar > Uygulamalar bölümünden özel uygulama oluşturup siparişleri okuma izni verin."),
+    P("ticimax", "eticaret", "Ticimax", [F("site_url", "Site adresi", ipucu="Örnek: www.siteniz.com"), F("uye_kodu", "Web servis üye kodu", True, ipucu="Ticimax'in verdiği servis şifresi")],
+      "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil."),
+    P("tsoft", "eticaret", "T-Soft", [F("site_url", "Site adresi", ipucu="Örnek: www.siteniz.com"), F("user", "Web servis kullanıcı adı"), F("pass", "Web servis şifresi", True)],
+      "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil."),
     P("idefix", "pazaryeri", "İdefix", MAGAZA, "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil."),
     P("modanisa", "pazaryeri", "Modanisa", MAGAZA, "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil."),
     P("temu", "pazaryeri", "Temu", MAGAZA, "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil."),
@@ -403,7 +418,7 @@ def register(api_router, db, deps):
                     {"name": "Kargo fişi", "desc": "Takip numarası ve barkod", "on": True}]
         if p["group"] == "efatura":
             out.append({"name": "Fatura kesme", "desc": "Sipariş teslim edilince", "on": True})
-        if p["group"] == "pazaryeri":
+        if p["group"] in ("pazaryeri", "eticaret"):
             out += [{"name": "Stok senkronu", "desc": "Satış olunca diğer kanallara bildirilir", "on": True},
                     {"name": "Sipariş aktarımı", "desc": "Pazaryeri siparişleri panele düşer", "on": True}]
         return out[:12]

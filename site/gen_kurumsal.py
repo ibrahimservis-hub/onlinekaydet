@@ -64,7 +64,7 @@ GRUPLAR = [
          ("Pazaryerleri", "Ürünlerinizi pazaryerlerine gönderin, gelen siparişleri tek listede görün.", "/bilgi-pazaryerine-gonderme.html"),
          ("Yemek platformları", "Yemeksepeti, Trendyol Yemek, Getir Yemek ve Migros Yemek siparişleri listeye kendiliğinden düşer.", "/bilgi-yemek-siparisleri.html"),
          ("SMS, WhatsApp ve e-posta", "Randevu, sipariş ve kargo bildirimleri müşteriye otomatik gider.", "/entegrasyonlar.html"),
-         ("Bağlanabilen tüm entegrasyonlar", "97 entegrasyon, 8 grup. Bilgileri siz girersiniz; bağlantıyı panel kurar.", "/entegrasyonlar.html"),
+         ("Bağlanabilen tüm entegrasyonlar", "104 entegrasyon, 9 grup. Bilgileri siz girersiniz; bağlantıyı panel kurar.", "/entegrasyonlar.html"),
          ("Açık API", "Kendi sisteminizle konuşması için API ve webhook bağlantıları.", "/acik-api-ve-entegrasyon.html"),
      ]),
     ("is", "Randevu ve iş takibi", "Randevudan tahsilata işi kaybetmeden yürütün",
@@ -118,7 +118,7 @@ def neden():
         ("Hızlı kurulum", "Demo hesabınız dakikalar içinde açılır. Sektörünüzü seçersiniz; tema, listeler ve ayarlar hazır gelir, kalanını birlikte tamamlarız."),
         ("Tek panel", "Web sitesi, e-ticaret, randevu, kasa ve stok aynı hesapta. Veriyi bir yerden öbürüne taşımazsınız."),
         ("Sektörünüzün diliyle", "78 sektör için ayrı terimler, listeler ve temalar. Kuaförde randevu, lokantada sipariş, serviste iş emri."),
-        ("97 entegrasyon", "Pazaryeri, yemek platformu, kargo, SMS ve ödeme bağlantıları panelden kurulur."),
+        ("104 entegrasyon", "Pazaryeri, yemek platformu, kargo, SMS ve ödeme bağlantıları panelden kurulur."),
         ("Otomatik bildirim", "Randevu hatırlatma, sipariş ve kargo mesajı, terk edilen sepete WhatsApp hatırlatması kendiliğinden gider."),
     ]
     body += '<section><div class="kzw"><p class="kzet">01 // İddialı olduğumuz alanlar</p><h2>Küçük işletme için gerçekten işe yarayan altı şey.</h2><div class="kzbig" style="margin-top:36px">%s</div></div></section>' % "".join(
@@ -146,7 +146,7 @@ def neden():
              '<div class="kzcta"><a class="kzbtn p" href="/demo.html">7 gün ücretsiz deneyin</a><a class="kzbtn" href="/cozumler.html">Tüm çözümler</a></div></div></section>')
     body += FORM
     shell("neden-onlinekaydet.html", "Neden OnlineKaydet? Türkiye'deki sunucu, hızlı kurulum, tek panel",
-          "Web sitesi, e-ticaret, randevu ve muhasebe tek panelde. Türkiye'deki sunucu, hızlı kurulum, 97 entegrasyon ve sektörünüzün diliyle çalışan panel.", "Neden OnlineKaydet", body)
+          "Web sitesi, e-ticaret, randevu ve muhasebe tek panelde. Türkiye'deki sunucu, hızlı kurulum, 104 entegrasyon ve sektörünüzün diliyle çalışan panel.", "Neden OnlineKaydet", body)
 
 
 # ------------------------------------------------------------------ KARİYER

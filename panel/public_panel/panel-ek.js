@@ -5588,7 +5588,7 @@
 
   /* ===== Mağaza v2: ödeme yöntemleri, yasal metinler, kanal & stok, yeni ürün ===== */
   var MG = { mk: 'trendyol', view: 'urun', st: '', q: '', pg: 1, sel: {}, edit: '' };
-  var MGM = [['trendyol', 'Trendyol'], ['hepsiburada', 'Hepsiburada'], ['n11', 'N11'], ['ciceksepeti', 'Çiçeksepeti'], ['pazarama', 'Pazarama'], ['pttavm', 'PttAVM'], ['etsy', 'Etsy']];
+  var MGM = [['trendyol', 'Trendyol'], ['hepsiburada', 'Hepsiburada'], ['n11', 'N11'], ['ciceksepeti', 'Çiçeksepeti'], ['pazarama', 'Pazarama'], ['pttavm', 'PttAVM'], ['etsy', 'Etsy'], ['shopify', 'Shopify'], ['woocommerce', 'WooCommerce'], ['ikas', 'ikas']];
   window.__spxMk = function (mk, view) { MG.mk = mk; MG.view = view || 'map'; MG.pg = 1; open('kanal'); };
   var MGST = { yayinda: ['ok', 'Yayında'], hazir: ['ok', 'Hazır'], eksik: ['wa', 'Eksik'], hata: ['er', 'Hata'], kapali: ['mu', 'Kapalı'] };
   function mgCss() {
@@ -5694,7 +5694,7 @@
     Promise.all([call('GET', '/shop/catalog?' + u), call('GET', '/shop/channels'), call('GET', '/shop/categories')]).then(function (rs) {
       var r = rs[0], cn = rs[1].channels || [], cats = rs[2] || [], mk = r.markets, nm = { site: 'Site' };
       mk.forEach(function (m) { nm[m.id] = m.name; });
-      var short = { site: 'Site', trendyol: 'Trendyol', hepsiburada: 'Hepsiburada', n11: 'N11', ciceksepeti: 'Çiçeksepeti', pazarama: 'Pazarama', pttavm: 'PttAVM', etsy: 'Etsy' };
+      var short = { site: 'Site', trendyol: 'Trendyol', hepsiburada: 'Hepsiburada', n11: 'N11', ciceksepeti: 'Çiçeksepeti', pazarama: 'Pazarama', pttavm: 'PttAVM', etsy: 'Etsy', shopify: 'Shopify', woocommerce: 'WooCommerce', ikas: 'ikas' };
       var catl = Array.isArray(cats) ? cats : (cats.items || cats.categories || []);
       var h = '<div class="spx-card"><div class="ul-bar"><label style="flex:1;min-width:180px">Ara<input id="ul_q" value="' + esc(UL.q) + '" placeholder="Ürün adı, barkod, stok kodu, marka"></label>' +
         '<label>Kategori<select id="ul_cat"><option value="">Tümü</option>' + catl.map(function (c) { return '<option value="' + esc(c.name) + '"' + (UL.cat === c.name ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></label>' +

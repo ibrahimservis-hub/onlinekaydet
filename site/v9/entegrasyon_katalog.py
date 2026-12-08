@@ -12,8 +12,12 @@ GR = {"pos": ("Sanal POS ve ödeme", "Kartla, havale ile ya da kapıda ödeme al
       "sms": ("SMS, WhatsApp ve e-posta", "Müşteriye randevu, sipariş ve kampanya mesajı gönderin."),
       "pazaryeri": ("Pazaryeri ve yemek platformları", "Ürün, sipariş ve stok eşleme; yemek siparişleri tek listede."),
       "olcum": ("Ölçüm, reklam ve giriş", "Ziyaretçi takibi, reklam dönüşümü ve sosyal giriş."),
+      "eticaret": ("E-ticaret altyapısı", "Mevcut e-ticaret sitenizi bağlayın: siparişler panele düşer, stok sitenize gider."),
       "diger": ("Diğer", "İşletmeye özel bağlantılar.")}
-ORD = ["pos", "kargo", "efatura", "erp", "sms", "pazaryeri", "olcum", "diger"]
+ORD = ["pos", "kargo", "efatura", "erp", "sms", "pazaryeri", "eticaret", "olcum", "diger"]
+LNK = {"pos": "/sanal-pos-entegrasyonu.html", "kargo": "/kargo-entegrasyonu.html", "efatura": "/e-fatura-e-arsiv-entegrasyonu.html",
+       "erp": "/muhasebe-erp-entegrasyonu.html", "sms": "/sms-whatsapp-eposta-entegrasyonu.html", "pazaryeri": "/pazaryeri-entegrasyonu.html",
+       "olcum": "/olcum-reklam-entegrasyonu.html", "diger": "/diger-entegrasyonlar.html"}
 by = {g: [x for x in en.CATALOG if x["group"] == g] for g in ORD}
 def ini(n):
     w = re.sub(r"[^A-Za-zÇĞİÖŞÜçğıöşü0-9 ]", "", n).split()
@@ -36,7 +40,8 @@ tot = sum(len(v) for v in by.values())
 o = ['<!--EKB-->', CSS, '<section class="ek" id="katalog"><div class="w"><div class="ekh"><div><h2>Bağlanabilen tüm entegrasyonlar</h2><p>Panelin Bağlantı ekranındaki listenin tamamı: %d entegrasyon, %d grup. Her biri için bilgileri siz girersiniz; bağlantıyı panelde “Test et” ile denersiniz.</p></div></div>' % (tot, len(ORD))]
 o.append('<div class="ekc" role="group" aria-label="Entegrasyon türü"><button type="button" data-f="" aria-pressed="true">Hepsi (%d)</button>' % tot + "".join('<button type="button" data-f="%s" aria-pressed="false">%s (%d)</button>' % (g, E(GR[g][0]), len(by[g])) for g in ORD) + '</div>')
 for g in ORD:
-    o.append('<div class="ekg" data-g="%s"><h3>%s</h3><p>%s</p><div class="ekl">' % (g, E(GR[g][0]), E(GR[g][1])))
+    h3 = ('<a href="%s">%s</a>' % (LNK[g], E(GR[g][0]))) if g in LNK else E(GR[g][0])
+    o.append('<div class="ekg" data-g="%s"><h3>%s</h3><p>%s</p><div class="ekl">' % (g, h3, E(GR[g][1])))
     for x in by[g]:
         o.append('<div class="eki"><b class="ik" aria-hidden="true">%s</b><div><strong>%s</strong><span>%s</span></div></div>' % (ini(x["name"]), E(x["name"]), E(x.get("desc") or "")))
     o.append('</div></div>')

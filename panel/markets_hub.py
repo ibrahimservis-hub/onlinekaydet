@@ -28,10 +28,15 @@ ALL = ["trendyol", "hepsiburada", "n11", "ciceksepeti", "pazarama", "pttavm", "e
 # Yemek platformları (restoran/lokanta): siparişler aynı sipariş listesine düşer; ürün listesi/stok gönderimi yoktur.
 FOOD = {"yemeksepeti": "Yemeksepeti", "trendyol_yemek": "Trendyol Yemek", "getir_yemek": "Getir Yemek", "migros_yemek": "Migros Yemek"}
 ALL = ALL + list(FOOD)
+# E-ticaret altyapıları (Shopify, WooCommerce, ikas): müşterinin mevcut sitesi; sipariş çekilir, stok gönderilir.
+import eticaret_hub
+ALL = ALL + list(eticaret_hub.LIVE)
 PREFIX = {"trendyol": "TY", "hepsiburada": "HB", "n11": "N11", "ciceksepeti": "CS", "pazarama": "PZ", "pttavm": "PTT", "etsy": "ET",
-          "yemeksepeti": "YS", "trendyol_yemek": "TYY", "getir_yemek": "GY", "migros_yemek": "MY"}
+          "yemeksepeti": "YS", "trendyol_yemek": "TYY", "getir_yemek": "GY", "migros_yemek": "MY",
+          **eticaret_hub.PREFIX}
 VERIFIED = {"trendyol": True, "hepsiburada": True, "n11": True, "ciceksepeti": False, "pazarama": False, "pttavm": False, "etsy": False,
-            "yemeksepeti": False, "trendyol_yemek": False, "getir_yemek": False, "migros_yemek": False}
+            "yemeksepeti": False, "trendyol_yemek": False, "getir_yemek": False, "migros_yemek": False,
+            "shopify": False, "woocommerce": False, "ikas": False}
 
 
 def _name(mk: str) -> str:
@@ -408,6 +413,8 @@ async def _set_state(db, mk: str, **kw):
 
 
 async def fetch(mk: str, c: dict) -> list:
+    if mk in eticaret_hub.LIVE:
+        return await eticaret_hub.fetch(mk, c)
     m, u, b = order_request(mk, c)
     if not u:                                                       # yalnızca webhook ile sipariş alan platform (Yemeksepeti)
         return []
