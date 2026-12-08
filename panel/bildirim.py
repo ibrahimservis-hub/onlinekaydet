@@ -304,11 +304,12 @@ def register(api_router, db, deps):
             raise HTTPException(404, "Bildirim bulunamadı")
         _, _mods, akis = await ayar()
         t = _t(payload.get("text"), 900) or default_text(e, akis)
-        if payload.get("sade"):
-            t = sadelestir(t)
         d = ornek(e["id"], await firma_adi())
         metin = render(t, d)
-        return {"ok": True, "text": metin, "sms": sms_info(metin), "raw": t}
+        if payload.get("sade"):
+            # Sadeleştirme doldurulmuş metne uygulanır; firma adı gibi değişkenlerdeki Türkçe harfler de sadeleşir
+            metin = sadelestir(metin)
+        return {"ok": True, "text": metin, "sms": sms_info(metin), "raw": sadelestir(t) if payload.get("sade") else t}
 
     @api_router.post("/yp/notify/{eid}/sifirla")
     async def sifirla(eid: str, _: dict = Depends(adm)):
