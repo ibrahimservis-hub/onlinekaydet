@@ -691,6 +691,7 @@ function buildNav0(){var m=(B&&B.modules)||[],ins=[['etiket','Etiket tasarımı'
  else if(m.indexOf('shop')>-1||m.indexOf('stok')>-1)ins.push(['urun','Ürünler','store']);
  if(!yemekFirma()&&(m.indexOf('shop')>-1||m.indexOf('stok')>-1))ins.push(['kategori','Kategoriler','list']);
  if(m.indexOf('siparis')>-1)ins.push(['siparis','Siparişler','truck']);
+ if(m.indexOf('shop')>-1)ins.push(['magsip','Mağaza siparişleri','truck']);
  if(yemekFirma())ins.push(['menusync','Menüyü pazaryerine gönder','store']);
  if(m.indexOf('kampanya')>-1)ins.push(['kampanya','Kampanyalar','tag']);
  if(m.indexOf('shop')>-1)ins.push(['eplus','Satış araçları','chart']);
@@ -887,7 +888,7 @@ var NAVG=[['bugun','Bugün','home',['bugun','bildirim','duyuru']],
  ['servis','Servis','wrench',['servis','stakvim','steklif','srandevu','satolye','takvim','randevu','is']],
  ['musteri','Müşteriler','users',['smusteri','musteri','uyelik']],
  ['urun','Ürün ve stok','box',['urun','kategori','hizli','stokek','sstok','etiket','menusync']],
- ['satis','Satış kanalları','store',['siparis','kampanya','iade','pazaryeri','kanal','eplus','xml','ihracat','bayi','ortak','markaseo','musterimail','apikey']],
+ ['satis','Satış kanalları','store',['siparis','magsip','kampanya','iade','pazaryeri','kanal','eplus','xml','ihracat','bayi','ortak','markaseo','musterimail','apikey']],
  ['para','Para','wallet',['kasa','skasa','cek','musavir','rapor','srapor']],
  ['ekip','Ekip','team',['ekip','sekip','skonum']],
  ['site','Web sitem','web',['site','icerik','popvitrin','dil','yonlendir','alanadi']],
@@ -2811,6 +2812,25 @@ var KTIP=[['x_al_y_ode','X al Y öde','3 al 2 öde — en ucuz olan bedava'],
  ['urun','Ürün / kategori indirimi','Kazak kategorisi %20'],
  ['kargo','Bedava kargo','1.000 ₺ üzeri kargo bizden'],
  ['kupon','Kupon kodu','HOSGELDIN yazana %10']];
+V.magsip=async function(){
+ var L=await api('/shop/orders');
+ var st={odeme_bekliyor:'Ödeme bekliyor',odeme_bildirildi:'Ödeme bildirildi',onaylandi:'Onaylandı',hazirlaniyor:'Hazırlanıyor',kargoda:'Kargoda',teslim_edildi:'Teslim edildi',iptal:'İptal'};
+ var ok=function(u){return /^https:\/\//i.test(u||'')};
+ var rows=(L||[]).map(function(o){
+  var c=o.customer||{},f=o.fulfillment||{},nv=f.navlungo||{},er=f.navlungo_err||null,kargo='';
+  var items=(o.items||[]).map(function(i){return esc(i.qty)+'× '+esc(i.name)}).join(', ');
+  if(ok(nv.barcode_url))kargo+='<a class="btn" style="padding:3px 9px;font-size:12px" href="'+esc(nv.barcode_url)+'" target="_blank" rel="noopener noreferrer">Etiketi yazdır</a> ';
+  if(ok(nv.tracking_url))kargo+='<a href="'+esc(nv.tracking_url)+'" target="_blank" rel="noopener noreferrer">Takip</a>';
+  if(!kargo&&er)kargo='<span class="note">Kargo hatası: '+esc(er.error||'')+'</span>';
+  if(!kargo)kargo='<span class="note">Henüz yok</span>';
+  var key=esc(((o.order_no||'')+' '+(c.name||'')+' '+(c.phone||'')).toLowerCase());
+  return '<tr data-s="'+key+'"><td>'+esc(o.order_no)+'</td><td><b>'+esc(c.name||'')+'</b><div class="note">'+esc(c.phone||'')+'</div></td><td>'+items+'</td><td>'+esc(st[o.status]||o.status)+'</td><td><b>'+tlx(o.total)+'</b></td><td>'+kargo+'</td><td class="note">'+esc(String(o.created_at||'').slice(0,10))+'</td></tr>';
+ }).join('');
+ var h=head('Mağaza siparişleri','Sitenizden gelen siparişler. Navlungo kargo etiketi ve takip bağlantısı burada görünür.');
+ h+='<div class="card"><div class="fbar"><input type="search" id="msq" placeholder="Sipariş no, müşteri, telefon ara" oninput="magsipF()"></div><div style="overflow:auto"><table id="msT"><tr><th>No</th><th>Müşteri</th><th>Ürünler</th><th>Durum</th><th>Tutar</th><th>Kargo</th><th>Tarih</th></tr>'+(rows||'<tr><td colspan="7" class="note" style="padding:16px">Henüz mağaza siparişi yok.</td></tr>')+'</table></div></div>';
+ $('#main').innerHTML=h;
+};
+function magsipF(){var q=(($('#msq')||{}).value||'').toLowerCase();document.querySelectorAll('#msT tr[data-s]').forEach(function(tr){tr.style.display=tr.getAttribute('data-s').indexOf(q)>-1?'':'none'})}
 V.kampanya=async function(){var r=await api('/yp/campaigns');CUR.kamp=r.items||[];
  var h=head('Kampanyalar','Bir sepete birden fazla kampanya uyarsa müşteri lehine olan uygulanır.',
   '<button class="btn" data-a="kmp-dene">Kampanya dene</button><button class="btn p" data-a="kmp-yeni"><svg class="i"><use href="#plus"/></svg>Kampanya kur</button>');
