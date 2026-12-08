@@ -2698,6 +2698,10 @@ async def _setup_schema():
     await security.ensure_indexes(db)
     await studio.ensure_indexes(db)
     await finance.ensure_indexes(db)
+    try:
+        await db.main().api_keys.create_index("hash", unique=True)
+    except Exception:                                   # noqa: BLE001
+        pass
     await insights.ensure_indexes(db)
     await crm360.ensure_indexes(db)
     await atolye.ensure_indexes(db)
@@ -3019,6 +3023,8 @@ isakis.register(api_router, db, {"require_admin": require_admin})
 
 import yprapor
 yprapor.register(api_router, db, {"require_admin": require_admin})
+import apikey
+apikey.register(api_router, db, {"require_admin": require_admin})
 
 import cerez
 cerez.register(api_router, db, {"require_admin": require_admin})
@@ -3173,6 +3179,12 @@ async def _firm_ctx(request: Request, call_next):
     """Firma jetonu taşıyan istekleri firmanın veritabanına yönlendirir (en dış katman olmalı)."""
     from fastapi.responses import JSONResponse as _JR
     ft = None
+    if request.url.path.startswith("/api/v1/"):
+        # API anahtarıyla gelen istek: anahtar çözülür, izinli uca yönlendirilir (apikey.py); hata/MCP cevabı doğrudan döner.
+        import apikey as _ak
+        _r = await _ak.gecis(request, db, create_access_token)
+        if _r is not None:
+            return _r
     # Herkese açık bağlantılar: yolda <firma_id>~<jeton> varsa istek o firmanın veritabanına gider, ön ek yoldan çıkarılır.
     _m = re.search(r"/([0-9a-f]{12})~", request.url.path)
     if _m and request.url.path.startswith(("/api/public/", "/takip/", "/cihaz/", "/bakim/", "/odeme/", "/teklif/", "/portal/", "/demo/")):

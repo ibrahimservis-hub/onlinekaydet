@@ -703,6 +703,7 @@ function buildNav0(){var m=(B&&B.modules)||[],ins=[['etiket','Etiket tasarımı'
  if(m.indexOf('shop')>-1||m.indexOf('pazaryeri')>-1)ins.push(['kanal','Pazaryeri ürünleri','store']);
  if(!yemekFirma()&&m.indexOf('shop')>-1)ins.push(['markaseo','Marka ve SEO','tag']);
  if(m.indexOf('shop')>-1||m.indexOf('siparis')>-1)ins.push(['musterimail','Müşteri e-postaları','users']);
+ if(m.indexOf('shop')>-1||m.indexOf('siparis')>-1||m.indexOf('pazaryeri')>-1)ins.push(['apikey','API ve MCP','plug']);
  NAV=BASE_NAV.slice();
  if(!(B&&B.work_flows))NAV=NAV.filter(function(x){return x[0]!=='is'});
  if(!ins.length)return;
@@ -886,7 +887,7 @@ var NAVG=[['bugun','Bugün','home',['bugun','bildirim','duyuru']],
  ['servis','Servis','wrench',['servis','stakvim','steklif','srandevu','satolye','takvim','randevu','is']],
  ['musteri','Müşteriler','users',['smusteri','musteri','uyelik']],
  ['urun','Ürün ve stok','box',['urun','kategori','hizli','stokek','sstok','etiket','menusync']],
- ['satis','Satış kanalları','store',['siparis','kampanya','iade','pazaryeri','kanal','eplus','xml','ihracat','bayi','ortak','markaseo','musterimail']],
+ ['satis','Satış kanalları','store',['siparis','kampanya','iade','pazaryeri','kanal','eplus','xml','ihracat','bayi','ortak','markaseo','musterimail','apikey']],
  ['para','Para','wallet',['kasa','skasa','cek','musavir','rapor','srapor']],
  ['ekip','Ekip','team',['ekip','sekip','skonum']],
  ['site','Web sitem','web',['site','icerik','popvitrin','dil','yonlendir','alanadi']],
@@ -913,7 +914,7 @@ function hbGoster(t){var d=HB[t];if(!d)return;var ex=d.ex;var ip=document.queryS
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hbtn');if(!b)return;e.preventDefault();e.stopPropagation();hbGoster(b.getAttribute('data-hk'))},true);
 var hbZaman=null;new MutationObserver(function(){clearTimeout(hbZaman);hbZaman=setTimeout(function(){hbTara(document)},120)}).observe(document.body,{childList:true,subtree:true});
 hbTara(document);
-function route(){closeM();var h=(location.hash||'#bugun').slice(1)||'bugun';var mm=document.getElementById('main');if(mm)mm.setAttribute('data-nolx',['urun','kategori','markaseo','musterimail','siparis','kampanya','eplus','xml','popvitrin','bayi','ortak','iade','pazaryeri'].indexOf(h)>-1?'1':'');if(!NAV.some(function(i){return i[0]===h})&&EXTRA.indexOf(h)<0)h=NAV[0][0];ROUTE=h;UE=null;UEDIRTY=false;var pvo=document.getElementById('bxpvo');if(pvo)pvo.hidden=true;
+function route(){closeM();var h=(location.hash||'#bugun').slice(1)||'bugun';var mm=document.getElementById('main');if(mm)mm.setAttribute('data-nolx',['urun','kategori','markaseo','musterimail','apikey','siparis','kampanya','eplus','xml','popvitrin','bayi','ortak','iade','pazaryeri'].indexOf(h)>-1?'1':'');if(!NAV.some(function(i){return i[0]===h})&&EXTRA.indexOf(h)<0)h=NAV[0][0];ROUTE=h;UE=null;UEDIRTY=false;var pvo=document.getElementById('bxpvo');if(pvo)pvo.hidden=true;
  document.querySelectorAll('[data-rs]').forEach(function(a){var on=a.dataset.rs.split(',').indexOf(h)>-1;a.classList.toggle('on',on);if(on&&a.dataset.g)a.setAttribute('href','#'+h)});scrollTo(0,0);
  var g=grOf(h),tb=$('#tabs');$('#gt').textContent=g?g.ad:'';if(g&&g.rs.length>1){tb.hidden=false;var rs=g.rs,LM=7,lnk=function(r){return '<a href="#'+r[0]+'" data-r="'+r[0]+'"'+(r[0]===h?' class="on"':'')+'>'+esc(r[1])+'</a>'};
   if(rs.length>LM+1){var ana=rs.slice(0,LM),ek=rs.slice(LM);var ai=ek.filter(function(r){return r[0]===h});if(ai.length){ana=rs.slice(0,LM-1).concat(ai);ek=rs.filter(function(r){return ana.indexOf(r)<0})}
@@ -4133,6 +4134,31 @@ function rapGrafik(ch){
   bars+='<div class="bar" style="height:'+yuk+'%" title="'+esc(ch.x[i])+': '+tl(v)+'">'
    +'<i>'+(n<=12?tl(v):'')+'</i><span>'+esc(String(ch.x[i]).slice(-5))+'</span></div>'}
  return '<div class="gr2b">'+bars+'</div><div class="note" style="margin:-8px 0 14px">'+esc(s0.name)+'</div>'}
+
+
+/* ---- API ve MCP: anahtar yönetimi ---- */
+var AK={};
+V.apikey=async function(){var r=await api('/yp/api-keys');AK=r;apikeyCiz()};
+function apikeyCiz(){var r=AK,base=location.origin+'/api/v1';
+ var h=head('API ve MCP','Programınız ya da yapay zekâ asistanınız ürün, sipariş ve raporlarınıza anahtarınızla bağlanır.','<button class="btn p" data-a="ak-yeni"><svg class="i"><use href="#plus"/></svg>Yeni anahtar</button>');
+ h+='<div class="card"><div class="pad"><h3 style="margin:0 0 8px">Anahtarlarınız</h3>'+(r.items.length?'<div class="tw"><table class="t"><tr><th>Ad</th><th>İzin</th><th>Anahtar</th><th>Son kullanım</th><th></th></tr>'+r.items.map(function(k){
+   return '<tr'+(k.revoked?' style="opacity:.5"':'')+'><td>'+esc(k.name)+'</td><td>'+(k.scope==='write'?'Okuma ve yazma':'Yalnız okuma')+'</td><td class="num">'+esc(k.prefix)+'…</td><td class="num">'+esc(k.revoked?'İptal edildi':(k.last_used||'').replace('T',' ').slice(0,16)||'Henüz kullanılmadı')+'</td><td class="r">'+(k.revoked?'':'<button class="btn s d" data-a="ak-iptal" data-id="'+esc(k.id)+'">İptal et</button>')+'</td></tr>'}).join('')+'</table></div>':'<p class="note" style="margin:0">Henüz anahtar yok. “Yeni anahtar” ile ilkini oluşturun.</p>')+'<p class="note" style="margin:10px 0 0">Anahtar yalnız oluşturulduğu anda tam görünür; kaybederseniz iptal edip yenisini üretin. Dakikada en çok '+r.limit+' istek yapılabilir.</p></div></div>';
+ var curl='curl '+base+'/orders?status=acik \\\n  -H "Authorization: Bearer okp_ANAHTARINIZ"';
+ var mcp='{\n  "mcpServers": {\n    "onlinekaydet": {\n      "type": "http",\n      "url": "'+location.origin+'/api/v1/mcp",\n      "headers": { "Authorization": "Bearer okp_ANAHTARINIZ" }\n    }\n  }\n}';
+ h+='<div class="card" style="margin-top:16px"><div class="pad"><h3 style="margin:0 0 8px">Programdan bağlanma (API)</h3><p class="note" style="margin:0 0 8px">Adres: <b class="num">'+esc(base)+'</b></p><pre class="num" style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;margin:0">'+esc(curl)+'</pre>'
+  +'<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Kullanılabilir uçlar ('+r.routes.length+')</summary><div class="tw" style="margin-top:8px"><table class="t"><tr><th>Yöntem</th><th>Yol</th><th>İzin</th></tr>'+r.routes.map(function(x){return '<tr><td class="num">'+x.method+'</td><td class="num">'+esc(x.path)+'</td><td>'+(x.scope==='write'?'Yazma':'Okuma')+'</td></tr>'}).join('')+'</table></div><p class="note" style="margin:8px 0 0">Silme ucu yoktur: anahtarla hiçbir kayıt silinemez.</p></details></div></div>';
+ h+='<div class="card" style="margin-top:16px"><div class="pad"><h3 style="margin:0 0 8px">Yapay zekâ asistanına bağlama (MCP)</h3><p class="note" style="margin:0 0 8px">MCP destekleyen bir asistanın ayarlarına şunu ekleyin; asistan ürünlerinizi, siparişlerinizi ve raporlarınızı sizin yerinize okuyup güncelleyebilir. Yalnız okuma anahtarı verirseniz asistan hiçbir şeyi değiştiremez.</p><pre class="num" style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;margin:0">'+esc(mcp)+'</pre><div style="margin-top:8px"><button class="btn s" data-a="ak-kopya" data-t="mcp">Ayarı kopyala</button></div>'
+  +'<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Asistanın kullanabileceği işler ('+r.tools.length+')</summary><ul style="margin:8px 0 0;padding-left:18px">'+r.tools.map(function(x){return '<li style="margin:3px 0"><b class="num">'+esc(x.name)+'</b> — '+esc(x.description)+'</li>'}).join('')+'</ul></details></div></div>';
+ AK.mcpTxt=mcp;$('#main').innerHTML=h}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-a^="ak-"]');if(!b)return;var a=b.dataset.a;
+ if(a==='ak-yeni')modal('Yeni API anahtarı','<form id="akf"><label class="f">Ad<input name="name" maxlength="60" placeholder="Örn. Muhasebe programı" required></label><label class="f">İzin<select name="scope"><option value="read">Yalnız okuma (önerilen)</option><option value="write">Okuma ve yazma (ürün, stok, sipariş durumu)</option></select></label><div class="mf"><button type="button" class="btn" data-a="close">Vazgeç</button><button class="btn p">Oluştur</button></div></form>');
+ else if(a==='ak-iptal')ask('Bu anahtarı kullanan program ya da asistan bağlantısını kaybeder. İptal edilsin mi?','İptal et').then(function(){return api('/yp/api-keys/'+b.dataset.id,{method:'DELETE'})}).then(function(){toast('Anahtar iptal edildi');return V.apikey()}).catch(function(e){if(e)fail(e)});
+ else if(a==='ak-kopya'){try{navigator.clipboard.writeText(AK.mcpTxt).then(function(){toast('Kopyalandı')})}catch(e){toast('Metni elle kopyalayın',true)}}
+ else if(a==='ak-kopyakey'){try{navigator.clipboard.writeText(b.dataset.k).then(function(){toast('Anahtar kopyalandı')})}catch(e){toast('Anahtarı elle kopyalayın',true)}}});
+document.addEventListener('submit',function(ev){if(ev.target.id!=='akf')return;ev.preventDefault();var f=ev.target;
+ api('/yp/api-keys',{method:'POST',body:{name:f.name.value,scope:f.scope.value}}).then(function(k){
+  modal('Anahtarınız hazır','<p class="note" style="margin:0 0 8px">Bu anahtarı şimdi kopyalayın; güvenliğiniz için bir daha tam gösterilmez.</p><p class="num" style="word-break:break-all;background:#f1f5f9;padding:10px;border-radius:8px;font-weight:700">'+esc(k.key)+'</p><div class="mf"><button class="btn" data-a="ak-kopyakey" data-k="'+esc(k.key)+'">Kopyala</button><button class="btn p" data-a="close">Tamam</button></div>');
+  return V.apikey()}).catch(fail)});
 
 /* rapor olayları */
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
