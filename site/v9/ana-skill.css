@@ -1,0 +1,13 @@
+/* Ana sayfa hareket katmanı stilleri (ana-skill.js ile birlikte). Düzeni değiştirmez; yalnızca ek öğeler ve etkiler. */
+.sk-ilerleme{position:fixed;left:0;top:0;height:3px;width:100%;z-index:9999;background:var(--p-7d4a78,#7d4a78);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.z-hero h1 em .sk-k{background:linear-gradient(100deg,var(--skc) 0%,var(--skc) 38%,#fff 50%,var(--skc) 62%,var(--skc) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sk-parla 6s ease-in-out 1.6s infinite}
+@keyframes sk-parla{0%,55%{background-position:100% 0}100%{background-position:-60% 0}}
+.sk-phs{position:absolute;left:-34px;top:400px;z-index:4;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.sk-ph{margin:0;width:122px;border-radius:20px;border:5px solid #0f1a16;background:#fff;box-shadow:0 26px 48px -20px #000b;overflow:hidden}
+.sk-ph img{display:block;width:100%;height:auto}
+.sk-ph2{width:110px;margin-bottom:-14px}.sk-ph3{width:104px}
+@media(max-width:1100px){.sk-ph{display:none}}
+.sk-spot{--mx:50%;--my:50%}
+@media(hover:hover){.sk-spot:hover{background-image:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.22),transparent 65%)}}
+.z-h2 .sk-k2{display:inline-block;will-change:transform,filter,opacity}
+@media(prefers-reduced-motion:reduce){.sk-ilerleme,.sk-ph{display:none}.z-hero h1 em .sk-k{animation:none;-webkit-text-fill-color:currentColor;background:none}}
