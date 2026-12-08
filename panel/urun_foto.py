@@ -21,7 +21,9 @@ _IDS = {
     "ev":        [36551673, 408847, 1146568],         # avize, sarkıt lamba
     "bilgisayar":[7596072, 57007, 28675583],          # RAM, kart, anakart
     "tesisat":   [12196323, 13083039, 861414],        # musluk, batarya
-    "pompa":     [28240873, 6929715, 38540001],       # su pompası
+    "pompa":     [12259051, 28240873, 31355851],       # motorlu su pompası
+    "kombi":     [7859953, 32979605, 36152008],       # kombi, vana, kazan
+    "klima":     [3964736, 24828656, 10380749],       # klima dış ünitesi
     "elektronik":[163100, 343457, 36169774],          # devre kartı, entegre
     "telefon":   [1028674, 4387770, 17800265],        # akıllı telefon + şarj
     "parca":     [6432109, 19841115, 6870318],        # yedek parça, röle
