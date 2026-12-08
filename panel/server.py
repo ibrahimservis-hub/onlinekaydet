@@ -3025,6 +3025,8 @@ import yprapor
 yprapor.register(api_router, db, {"require_admin": require_admin})
 import apikey
 apikey.register(api_router, db, {"require_admin": require_admin})
+import gorsel_studyo
+gorsel_studyo.register(api_router, db, {"require_admin": require_admin, "get_object": get_object, "put_object": put_object, "app_name": APP_NAME})
 
 import cerez
 cerez.register(api_router, db, {"require_admin": require_admin})
