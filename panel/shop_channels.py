@@ -20,6 +20,7 @@ MARKETS = {
     "pazarama": {"name": "Pazarama", "live": True},
     "pttavm": {"name": "PttAVM", "live": True},
     "etsy": {"name": "Etsy", "live": True},
+    "beymen": {"name": "Beymen", "live": True},
     "shopify": {"name": "Shopify", "live": True},
     "woocommerce": {"name": "WooCommerce", "live": True},
     "ikas": {"name": "ikas", "live": True},
@@ -44,8 +45,9 @@ for _mk, _nm in (("ciceksepeti", "Çiçeksepeti"), ("pazarama", "Pazarama"), ("p
     REQUIRED[_mk] = [(a, b.replace("{m}", _nm)) for a, b in _BASIC] + [("attrs", "Kategorinin zorunlu özellikleri")]
 for _mk in ("shopify", "woocommerce", "ikas", "ozon"):
     REQUIRED[_mk] = [("sku", "Stok kodu (SKU); sitedeki ürünle eşleşme için"), ("name", "Ürün adı"), ("price", "Fiyat")]
+REQUIRED["beymen"] = [(a, b.replace("{m}", "Beymen")) for a, b in _BASIC] + [("attrs", "Kategorinin zorunlu özellikleri")]
 REQUIRED["etsy"] = [("sku", "Stok kodu (SKU); Etsy ürünüyle eşleşme için"), ("name", "Ürün adı"), ("price", "Fiyat")]
-TITLE_MAX = {"ozon": 500, "shopify": 255, "woocommerce": 255, "ikas": 255, "etsy": 140, "trendyol": 100, "hepsiburada": 200, "n11": 255, "ciceksepeti": 150, "pazarama": 200, "pttavm": 200}
+TITLE_MAX = {"ozon": 500, "shopify": 255, "woocommerce": 255, "ikas": 255, "etsy": 140, "beymen": 200, "trendyol": 100, "hepsiburada": 200, "n11": 255, "ciceksepeti": 150, "pazarama": 200, "pttavm": 200}
 
 
 def _now() -> str:

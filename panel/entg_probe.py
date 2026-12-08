@@ -198,7 +198,19 @@ def _navlungo(row):
     return True, "", "Navlungo oturumu açıldı."
 
 
-PROBES = {"navlungo": _navlungo, "oplog": _oplog, "slack": lambda row: _ekip(row, "slack"), "teams": lambda row: _ekip(row, "teams"), "meta_pixel": _meta_pixel, "facebook_catalog": _facebook_catalog, "verimor": _verimor, "iletimerkezi": _iletimerkezi, "trendyol": _trendyol,
+def _beymen(row):
+    test = _a(row, "env").lower() in ("test", "stage", "deneme")
+    base = "https://stage-partner-api.beymen.com" if test else "https://partner-api.beymen.com"
+    tok = base64.b64encode(("%s:%s" % (_a(row, "api_key"), _a(row, "api_secret"))).encode()).decode()
+    r = _istek("GET", base + "/products", params={"size": 1}, headers={"Authorization": "Basic " + tok, "Accept-Language": "tr"})
+    if r.status_code == 401:
+        return False, "Beymen API Key ya da API Password kabul edilmedi. Ortamı (canlı/test) da kontrol edin.", ""
+    if r.status_code >= 400:
+        return False, "Beymen yanıt vermedi (kod %s)." % r.status_code, ""
+    return True, "", "Beymen bağlantısı doğrulandı."
+
+
+PROBES = {"beymen": _beymen, "navlungo": _navlungo, "oplog": _oplog, "slack": lambda row: _ekip(row, "slack"), "teams": lambda row: _ekip(row, "teams"), "meta_pixel": _meta_pixel, "facebook_catalog": _facebook_catalog, "verimor": _verimor, "iletimerkezi": _iletimerkezi, "trendyol": _trendyol,
           "smtp": _smtp, "whatsapp": _whatsapp}
 
 YOK = ("Bilgiler kaydedildi ve alanlar denetlendi. Bu sağlayıcının ücretsiz sorgulanabilen "

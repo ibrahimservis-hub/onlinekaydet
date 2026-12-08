@@ -72,6 +72,8 @@ def connected(mk: str, c: dict) -> bool:
     if mk in ("shopify", "woocommerce", "ikas", "ozon"):
         import eticaret_hub
         return eticaret_hub.connected(mk, c)
+    if mk == "beymen":
+        return bool(c.get("api_key") and c.get("api_secret"))
     if mk == "trendyol_yemek":
         return bool(c.get("seller_id") and c.get("api_key") and c.get("api_secret"))
     if mk in ("getir_yemek", "migros_yemek"):
@@ -654,6 +656,9 @@ async def process_queue(db, limit=100):
                     if mk in ("shopify", "woocommerce", "ikas", "ozon"):
                         import eticaret_hub
                         code, data = await eticaret_hub.push(mk, c, prods)
+                    elif mk == "beymen":
+                        import markets_hub
+                        code, data = await markets_hub.beymen_push(c, prods)
                     elif mk == "etsy":
                         import markets_hub
                         code, data = await markets_hub.etsy_push(c, prods)

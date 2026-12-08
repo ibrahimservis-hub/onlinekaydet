@@ -31,12 +31,13 @@ ALL = ALL + list(FOOD)
 # E-ticaret altyapıları (Shopify, WooCommerce, ikas): müşterinin mevcut sitesi; sipariş çekilir, stok gönderilir.
 import eticaret_hub
 ALL = ALL + list(eticaret_hub.LIVE)
+ALL = ALL + ["beymen"]                                       # Beymen Partner API (partner-docs.beymen.com)
 PREFIX = {"trendyol": "TY", "hepsiburada": "HB", "n11": "N11", "ciceksepeti": "CS", "pazarama": "PZ", "pttavm": "PTT", "etsy": "ET",
           "yemeksepeti": "YS", "trendyol_yemek": "TYY", "getir_yemek": "GY", "migros_yemek": "MY",
-          **eticaret_hub.PREFIX}
+          "beymen": "BY", **eticaret_hub.PREFIX}
 VERIFIED = {"trendyol": True, "hepsiburada": True, "n11": True, "ciceksepeti": False, "pazarama": False, "pttavm": False, "etsy": False,
             "yemeksepeti": False, "trendyol_yemek": False, "getir_yemek": False, "migros_yemek": False,
-            "shopify": False, "woocommerce": False, "ikas": False, "ozon": False}
+            "shopify": False, "woocommerce": False, "ikas": False, "ozon": False, "beymen": False}
 
 
 def _name(mk: str) -> str:
@@ -217,6 +218,9 @@ async def headers(mk: str, c: dict) -> dict:
         return {"Authorization": c.get("token") or "", "x-api-key": c.get("token") or "", "Content-Type": "application/json"}
     if mk == "yemeksepeti":
         return {"Authorization": "Bearer " + (c.get("token") or ""), "Content-Type": "application/json"}
+    if mk == "beymen":                                             # partner-docs.beymen.com: Basic Base64(ApiKey:ApiPassword)
+        return {"Authorization": "Basic " + base64.b64encode(f"{c['api_key']}:{c['api_secret']}".encode()).decode(),
+                "Accept-Language": "tr", "Content-Type": "application/json"}
     if mk == "ciceksepeti":
         return {"x-api-key": c["api_key"], "Content-Type": "application/json"}
     if mk == "pazarama":
@@ -368,6 +372,128 @@ def _tgo_flat(r: dict) -> dict:
     return r
 
 
+# =================================================================== Beymen
+BEYMEN_DURUM = {1: "NewOrder", 2: "ReadyToShip", 4: "Shipped", 8: "DeliveredToCustomer", 16: "Cancelled", 32: "Divided"}
+_BSKU = {}                       # Beymen: (firma anahtarı, barkod) -> (zaman, ürün kimliği)
+
+
+def beymen_base(c: dict) -> str:
+    return "https://stage-partner-api.beymen.com" if str(c.get("env") or c.get("ortam") or "").lower() in ("stage", "test", "deneme") else "https://partner-api.beymen.com"
+
+
+def _beymen_flat(r: dict) -> dict:
+    """Beymen siparişi -> ortak biçim. Durum yalnız sayısal shipmentStatus'tur; kalemler shipmentLines içindedir."""
+    lines = []
+    for ln in r.get("shipmentLines") or []:
+        if not isinstance(ln, dict):
+            continue
+        pr = ln.get("product") or {}
+        if "cancel" in str(ln.get("status") or "").lower() or "iptal" in str(ln.get("status") or "").lower():
+            continue
+        lines.append({"barcode": pr.get("barcode") or pr.get("stockCode") or "", "quantity": ln.get("quantity") or 1,
+                      "productName": pr.get("name") or "", "price": ln.get("price") or 0})
+    ad = r.get("shipmentAddress") or {}
+    return dict(r, lines=lines, status=BEYMEN_DURUM.get(r.get("shipmentStatus"), str(r.get("shipmentStatus") or "")),
+                customerPhone=ad.get("phone") or "", customerEmail=ad.get("email") or "")
+
+
+async def beymen_fetch(c: dict) -> list:
+    """Sipariş listesi sayfa sayfa (en çok 5 sayfa x 50). Tarih süzgeci gönderilmez: biçimi dokümanda yazılı değil."""
+    base, hdr, out = beymen_base(c), await headers("beymen", c), []
+    for page in range(5):
+        code, data = await shop_sync.http("GET", f"{base}/orders?size=50&page={page}", hdr, None)
+        if code >= 300:
+            raise RuntimeError(f"beymen yanıtı {code}: {str(data)[:200]}")
+        items = (data or {}).get("items") if isinstance(data, dict) else None
+        out += [_beymen_flat(r) for r in (items or []) if isinstance(r, dict)]
+        if not items or page + 1 >= int((data or {}).get("pageCount") or 0):
+            break
+    return out
+
+
+async def _beymen_ids(c: dict, hdr: dict, barcodes: list) -> dict:
+    """{barkod: Beymen ürün kimliği}; 1 saat önbellekli. Ürün listesi barkodla süzülür."""
+    base, out, now = beymen_base(c), {}, time.time()
+    for b in dict.fromkeys(str(x) for x in barcodes if x):
+        hit = _BSKU.get((c.get("api_key"), b))
+        if hit and hit[0] > now:
+            out[b] = hit[1]
+            continue
+        code, data = await shop_sync.http("GET", f"{base}/products?size=1&barcode={b}", hdr, None)
+        if code >= 300:
+            raise RuntimeError(f"Beymen ürün sorgusu {code}: {str(data)[:160]}")
+        it = ((data or {}).get("items") or [None])[0] if isinstance(data, dict) else None
+        pid = (it or {}).get("id") or (it or {}).get("productId")
+        if pid:
+            out[b] = pid
+            _BSKU[(c.get("api_key"), b)] = (now + 3600, pid)
+    return out
+
+
+async def beymen_push(c: dict, prods: list) -> tuple:
+    """Stok (ve ayarda fiyat_gonder=1 ise fiyat) gönderimi. Beymen ürün kimliğiyle çalışır: barkoddan bulunur, bulunamayanlar atlanır ve bildirilir.
+    Yalnız stok: ürün başına PUT /products/{id}/price-stock. Fiyatla birlikte: POST /batch/products/price-stock (en çok 1000 kalem)."""
+    hdr, base = await headers("beymen", c), beymen_base(c)
+    ids = await _beymen_ids(c, hdr, [p.get("barcode") or p.get("sku") for p in prods])
+    miss = [str(p.get("barcode") or p.get("sku")) for p in prods if str(p.get("barcode") or p.get("sku")) not in ids]
+    fiyat = str(c.get("fiyat_gonder") or "").lower() in ("1", "true", "evet", "on")
+    pr = [(ids[str(p.get("barcode") or p.get("sku"))], p) for p in prods if str(p.get("barcode") or p.get("sku")) in ids]
+    sent = 0
+    if fiyat:
+        for i in range(0, len(pr), 1000):
+            items = []
+            for pid, p in pr[i:i + 1000]:
+                price = round(ch.channel_price(p, "beymen"), 2)
+                items.append({"productId": pid, "quantity": min(max(int(ch.channel_stock(p, "beymen")), 0), 1000000),
+                              "salesPrice": round(max(float(p.get("old_price") or 0), price), 2), "platformPrice": price})
+            code, data = await shop_sync.http("POST", f"{base}/batch/products/price-stock", hdr, {"items": items})
+            if code >= 300:
+                return code, data
+            sent += len(items)
+    else:
+        for pid, p in pr:
+            code, data = await shop_sync.http("PUT", f"{base}/products/{pid}/price-stock", hdr, {"stockRequest": {"stock": {"count": max(int(ch.channel_stock(p, "beymen")), 0)}}})
+            if code >= 300:
+                return code, data
+            sent += 1
+    return 200, {"updated": sent, "not_found": miss}
+
+
+BEYMEN_ISLEM = {"hazirlaniyor": "picking", "kargoda": 4, "teslim": 8, "iptal": "cancel"}
+
+
+async def beymen_durum(db, c: dict, ext: str, d: str, payload: dict) -> dict:
+    """Beymen'e sipariş durumu bildirir: hazırlanıyor=picking, kargoda/teslim=shipment/status (takip numarası ister), iptal=status/cancel (stok yok nedeniyle)."""
+    if d not in BEYMEN_ISLEM:
+        return {"ok": False, "message": "Durum: " + ", ".join(BEYMEN_ISLEM)}
+    doc = await db.sp_market_orders.find_one({"market": "beymen", "key": ext}, {"_id": 0, "raw": 1}) or {}
+    raw = doc.get("raw") or {}
+    oid = raw.get("id") or raw.get("mpOrderId")
+    if not oid:
+        return {"ok": False, "message": "Sipariş kimliği bulunamadı (sipariş Beymen'den çekilmemiş)"}
+    base, hdr = f"{beymen_base(c)}/orders/{oid}", await headers("beymen", c)
+    if d == "hazirlaniyor":
+        req = ("PUT", base + "/status/picking", None)
+    elif d == "iptal":
+        body = [{"productId": ln.get("productId"), "quantity": ln.get("quantity") or 1, "cancelReasonStatus": int(_f(payload.get("neden"), 2)) or 2, "shipmentLineStatus": 32}
+                for ln in raw.get("shipmentLines") or [] if isinstance(ln, dict)]
+        req = ("PUT", base + "/status/cancel", {"products": body})
+    else:
+        tn = str(payload.get("takip_no") or raw.get("shipmentTrackingNumber") or "").strip()
+        cg = str(payload.get("kargo_kodu") or c.get("kargo_kodu") or "").strip()
+        if not tn or not cg:
+            return {"ok": False, "message": "Takip numarası ve kargo firması kodu (ör. YRTICI) gerekli"}
+        body = {"trackingNumber": tn, "cargoCompanyCode": cg, "status": BEYMEN_ISLEM[d]}
+        if payload.get("takip_url"):
+            body["trackingUrl"] = str(payload["takip_url"])[:300]
+        req = ("PUT", base + "/shipment/status", body)
+    try:
+        code, data = await shop_sync.http(req[0], req[1], hdr, req[2])
+        return {"ok": code < 300, "status": code, "message": "" if code < 300 else str(data)[:160]}
+    except Exception as e:                                         # noqa: BLE001
+        return {"ok": False, "message": str(e)[:160]}
+
+
 def normalize(mk: str, r: dict) -> dict:
     if mk == "yemeksepeti":
         r = _ys_flat(r)
@@ -415,6 +541,8 @@ async def _set_state(db, mk: str, **kw):
 async def fetch(mk: str, c: dict) -> list:
     if mk in eticaret_hub.LIVE:
         return await eticaret_hub.fetch(mk, c)
+    if mk == "beymen":
+        return await beymen_fetch(c)
     m, u, b = order_request(mk, c)
     if not u:                                                       # yalnızca webhook ile sipariş alan platform (Yemeksepeti)
         return []
@@ -689,6 +817,26 @@ def register(api_router, db, deps):
             except Exception as e:                                 # noqa: BLE001
                 sent = {"ok": False, "message": str(e)[:160]}
         return {"ok": True, "status": loc, "platform": sent}
+
+    @api_router.post("/admin/market/beymen/siparis/{no}/durum")
+    async def beymen_durum_ep(no: str, payload: dict, _: dict = adm):
+        """Beymen siparişinin durumunu Beymen'e bildirir (hazırlanıyor, kargoda, teslim, iptal) ve panelde günceller. Beymen kabul etmezse panel değişmez."""
+        d = str(payload.get("durum") or "")
+        o = await db.shop_orders.find_one({"order_no": no, "source": "beymen"}, {"_id": 0, "id": 1})
+        if not o:
+            raise HTTPException(status_code=404, detail="Sipariş bulunamadı")
+        c = await shop_sync.market_cfg(db, "beymen")
+        if not connected("beymen", c):
+            raise HTTPException(status_code=400, detail="Beymen bağlantı bilgileri eksik")
+        res = await beymen_durum(db, c, no.split("-", 1)[-1], d, payload)
+        if not res.get("ok"):
+            raise HTTPException(status_code=422 if not res.get("status") else 502, detail=res.get("message") or "Beymen durumu kabul etmedi")
+        loc = {"hazirlaniyor": "hazirlaniyor", "kargoda": "kargoda", "teslim": "teslim_edildi", "iptal": "iptal"}[d]
+        upd = {"status": loc, "updated_at": _now()}
+        if payload.get("takip_no"):
+            upd["tracking_no"] = str(payload["takip_no"])[:80]
+        await db.shop_orders.update_one({"id": o["id"]}, {"$set": upd, "$push": {"history": {"status": loc, "at": _now(), "by": "panel"}}})
+        return {"ok": True, "status": loc, "platform": res}
 
     ETSY_SCOPE = "transactions_r transactions_w listings_r listings_w shops_r"
     PANEL_URL = os.environ.get("PANEL_PUBLIC_URL", "https://bayi.servisplus.net.tr")

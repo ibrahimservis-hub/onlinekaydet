@@ -14,7 +14,7 @@ except Exception:                                                  # noqa: BLE00
     TR = timezone(timedelta(hours=3))
 
 ON = {"yemeksepeti": "YS", "trendyol_yemek": "TYY", "getir_yemek": "GY", "migros_yemek": "MY", "trendyol": "TY", "hepsiburada": "HB",
-      "n11": "N11", "ciceksepeti": "CS", "pazarama": "PZ", "pttavm": "PTT", "etsy": "ET", "shopify": "SH", "woocommerce": "WC", "ikas": "IK", "ozon": "OZ", "site": "SP"}
+      "n11": "N11", "ciceksepeti": "CS", "pazarama": "PZ", "pttavm": "PTT", "etsy": "ET", "beymen": "BY", "shopify": "SH", "woocommerce": "WC", "ikas": "IK", "ozon": "OZ", "site": "SP"}
 DURUM = {"onaylandi": "onaylandi", "hazirlaniyor": "hazirlaniyor", "kargoda": "kargoda", "teslim_edildi": "teslim", "iptal": "iptal"}
 
 
