@@ -119,10 +119,13 @@ Logo kullanımında her markanın kendi marka kurallarına uyun. Bazı firmalar 
 - Not: gerçek hesapla denenmedi, sahte HTTP ile sınandı. Pazaryeri siparişleri depoya gönderilmez, yalnız mağaza siparişleri gider.
 
 ## 6d. Yeni eklenenler (hepsi Hazırlanıyor: bilgi kaydedilir, otomatik bağlantı yok)
-- Kargo: Navlungo, BOVO, Bolt Kargo, Interline Express, Ceva Logistics, Packupp, Scotty
+- Kargo: BOVO, Bolt Kargo, Interline Express, Ceva Logistics, Packupp, Scotty
 - e-Fatura: Trendyol e-Faturam, Hepsiburada e-Faturam, Digital Planet, E-Logo Fatura
 - ERP: SAP Business One, Billbee, Giz ERP
-- Not: Navlungo ve Billbee'nin herkese açık API belgesi var (Billbee her uygulama için ayrı API anahtarı veriyor); Trendyol/Hepsiburada e-Faturam ve diğerleri için herkese açık belge bulunamadı. Logoyu "entegre" diye koymayın.
+- Not: Billbee'nin herkese açık API belgesi var (Billbee her uygulama için ayrı API anahtarı veriyor); Trendyol/Hepsiburada e-Faturam ve diğerleri için herkese açık belge bulunamadı. Logoyu "entegre" diye koymayın.
+
+## 6e. Kargo aracı (canlı)
+- Navlungo (Bağlanabilir: onaylı mağaza siparişi için gönderi açılır; takip numarası, durum ve iptal otomatik; kapıda ödeme desteklenir). Gerçek hesapla denenmedi. Depoya (Oplog) giden siparişlere dokunmaz.
 
 ## 7. Ölçüm, reklam ve giriş
 - Google Analytics 4 (Bağlanabilir)

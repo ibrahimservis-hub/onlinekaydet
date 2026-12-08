@@ -548,6 +548,8 @@ async def pull_all(db) -> int:
     try:
         import depo_hub
         n += await depo_hub.tum_firma_tur(db)                      # depo (3PL): sipariş gönder, durum ve stok çek
+        import kargo_hub
+        n += await kargo_hub.tum_firma_tur(db)                     # kargo aracı: gönderi aç, durum çek, iptal ilet
     except Exception as e:                                         # noqa: BLE001
         log.warning("depo turu: %s", e)
     return n

@@ -187,7 +187,18 @@ def _oplog(row):
     return True, "", "Oplog bağlantısı doğrulandı."
 
 
-PROBES = {"oplog": _oplog, "slack": lambda row: _ekip(row, "slack"), "teams": lambda row: _ekip(row, "teams"), "meta_pixel": _meta_pixel, "facebook_catalog": _facebook_catalog, "verimor": _verimor, "iletimerkezi": _iletimerkezi, "trendyol": _trendyol,
+def _navlungo(row):
+    test = _a(row, "ortam").lower() in ("test", "staging", "deneme", "qa")
+    url = ("https://domestic-api-qa.navlungo.com/v2.1" if test else "https://domestic-api.navlungo.com/v2.1") + "/auth/api"
+    r = _istek("POST", url, json={"username": _a(row, "user"), "password": _a(row, "pass")})
+    if r.status_code in (401, 422):
+        return False, "Navlungo kullanıcı adı ya da şifreyi kabul etmedi. Ortamı (canlı/test) da kontrol edin.", ""
+    if r.status_code >= 400:
+        return False, "Navlungo yanıt vermedi (kod %s)." % r.status_code, ""
+    return True, "", "Navlungo oturumu açıldı."
+
+
+PROBES = {"navlungo": _navlungo, "oplog": _oplog, "slack": lambda row: _ekip(row, "slack"), "teams": lambda row: _ekip(row, "teams"), "meta_pixel": _meta_pixel, "facebook_catalog": _facebook_catalog, "verimor": _verimor, "iletimerkezi": _iletimerkezi, "trendyol": _trendyol,
           "smtp": _smtp, "whatsapp": _whatsapp}
 
 YOK = ("Bilgiler kaydedildi ve alanlar denetlendi. Bu sağlayıcının ücretsiz sorgulanabilen "

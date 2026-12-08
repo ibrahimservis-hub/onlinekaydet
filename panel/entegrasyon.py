@@ -198,7 +198,14 @@ CATALOG = [
     P("hepsilojistik", "depo", "HepsiLojistik", [F("merchant_id", "Satıcı numarası (Merchant ID)"), F("client_id", "Client ID", True), F("client_secret", "Client secret", True)],
       "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil."),
     # --- hazırlanıyor: kargo, e-fatura ve ERP (bilgi kaydedilir, otomatik bağlantı henüz yok)
-    P("navlungo", "kargo", "Navlungo", [F("user", "API kullanıcı adı"), F("pass", "API şifresi", True), F("platform", "Platform adı", zorunlu=False)], "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil.", test=False),
+    P("navlungo", "kargo", "Navlungo", [F("user", "API kullanıcı adı"), F("pass", "API şifresi", True),
+                                        F("carrier_id", "Taşıyıcı numarası (carrier_id)", ipucu="Navlungo panelinde anlaşmalı taşıyıcının numarası"),
+                                        F("adres_id", "Gönderici adres numarası", ipucu="Navlungo Adres Defterindeki gönderici adresinin numarası"),
+                                        F("ortam", "Ortam", zorunlu=False, ipucu="Boşsa canlı; deneme için test yazın"),
+                                        F("tur", "Teslimat türü (1 = aynı gün, boş = standart)", False, False),
+                                        F("desi", "Varsayılan desi", zorunlu=False, ipucu="Boşsa 1"),
+                                        F("ulke", "Ülke adı", zorunlu=False, ipucu="Boşsa Türkiye")],
+      "Onaylanan sipariş için gönderi açılır; takip numarası ve durum siparişe yazılır, iptal iletilir", "Navlungo panelinden (domestic.navlungo.com) API kullanıcısı oluşturun; taşıyıcı ve gönderici adres numaralarını panelden alın."),
     P("bovo", "kargo", "BOVO", KARGOF, "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil.", test=False),
     P("bolt_kargo", "kargo", "Bolt Kargo", KARGOF, "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil.", test=False),
     P("interline", "kargo", "Interline Express", KARGOF, "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil.", test=False),
@@ -332,6 +339,11 @@ def check(pid, keys, mode="test"):
         import ekip_bildirim
         if not ekip_bildirim.valid_url(pid, v("webhook_url")):
             return False, ("Adres https://hooks.slack.com/... ile başlamalı" if pid == "slack" else "Adres Teams'in verdiği https web kancası adresi olmalı")
+    if pid == "navlungo":
+        if not (v("carrier_id").isdigit() and v("adres_id").isdigit()):
+            return False, "Taşıyıcı ve gönderici adres numaraları yalnız rakamlardan oluşur"
+        if v("tur") not in ("", "1", "2"):
+            return False, "Teslimat türü boş, 1 (aynı gün) ya da 2 (standart) olmalı"
     if pid == "oplog" and v("ortam") and v("ortam").lower() not in ("staging", "test", "deneme", "canli", "canlı"):
         return False, "Ortam boş (canlı) ya da staging olmalı"
     if pid == "havale":
