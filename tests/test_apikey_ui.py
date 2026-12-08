@@ -70,6 +70,10 @@ with sync_playwright() as pw:
     t("anahtar iptal ediliyor", d)
 
     def e():
+        # demo hesabında Excel dışa aktarımı kilitlidir (bilinçli); indirme testi için firma gerçeğe çevrilir
+        A = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": "admin@servis.com", "password": "admin123"}).json()["token"]}
+        fid = [f for f in c.get("/api/admin/firms", headers=A).json()["firms"] if f.get("demo")][-1]["id"]
+        assert c.post("/api/admin/firms/%s/demo-donustur" % fid, headers=A, json={"temizle": False}).status_code == 200
         pg.evaluate("location.hash='#rapor'"); pg.wait_for_selector(".rpl .ri", timeout=8000)
         with pg.expect_download(timeout=15000) as dl:
             pg.click("[data-a=rap-paket]")

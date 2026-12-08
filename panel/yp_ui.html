@@ -2813,7 +2813,9 @@ var KTIP=[['x_al_y_ode','X al Y öde','3 al 2 öde — en ucuz olan bedava'],
  ['kargo','Bedava kargo','1.000 ₺ üzeri kargo bizden'],
  ['kupon','Kupon kodu','HOSGELDIN yazana %10']];
 V.magsip=async function(){
- var L=await api('/shop/orders');
+ var L;
+ try{L=await api('/shop/orders')}
+ catch(e){$('#main').innerHTML=head('Mağaza siparişleri','')+'<div class="card"><div class="pad note">Mağaza siparişlerini görmek için yönetici yetkisi gerekiyor. Yetkiniz varsa sayfayı yenileyip tekrar deneyin.</div></div>';return}
  var st={odeme_bekliyor:'Ödeme bekliyor',odeme_bildirildi:'Ödeme bildirildi',onaylandi:'Onaylandı',hazirlaniyor:'Hazırlanıyor',kargoda:'Kargoda',teslim_edildi:'Teslim edildi',iptal:'İptal'};
  var ok=function(u){return /^https:\/\//i.test(u||'')};
  var rows=(L||[]).map(function(o){
