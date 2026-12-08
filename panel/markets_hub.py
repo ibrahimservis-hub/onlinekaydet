@@ -545,6 +545,11 @@ async def pull_all(db) -> int:
             n += 1
         except Exception as e:                                     # noqa: BLE001
             log.warning("otomatik çekim %s: %s", mk, e)
+    try:
+        import depo_hub
+        n += await depo_hub.tum_firma_tur(db)                      # depo (3PL): sipariş gönder, durum ve stok çek
+    except Exception as e:                                         # noqa: BLE001
+        log.warning("depo turu: %s", e)
     return n
 
 

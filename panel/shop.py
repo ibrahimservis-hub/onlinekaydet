@@ -721,6 +721,12 @@ def register(api_router, db, deps):
                     pass
         return {**o, **upd}
 
+    try:                                                           # depo (Oplog) durum ve takip bilgisini aynı akıştan yazar: stok iadesi ve müşteri bildirimi dahil
+        import depo_hub
+        depo_hub.HOOK["set"] = lambda _oid, _p: update_order(_oid, _p, {})
+    except Exception:                                              # noqa: BLE001
+        pass
+
     @api_router.delete("/shop/orders/{oid}")
     async def delete_order(oid: str, _: dict = Depends(require_admin)):
         o = await db.shop_orders.find_one({"id": oid}, {"_id": 0})

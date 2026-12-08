@@ -176,7 +176,18 @@ def _ekip(row, mk):
     return True, "", "Kanala deneme mesajı gönderildi."
 
 
-PROBES = {"slack": lambda row: _ekip(row, "slack"), "teams": lambda row: _ekip(row, "teams"), "meta_pixel": _meta_pixel, "facebook_catalog": _facebook_catalog, "verimor": _verimor, "iletimerkezi": _iletimerkezi, "trendyol": _trendyol,
+def _oplog(row):
+    ortam = _a(row, "ortam").lower()
+    url = ("https://api.staging.oplog.one" if ortam in ("staging", "test", "deneme") else "https://api.oplog.one") + "/openapi/v1/Stocks"
+    r = _istek("GET", url, headers={"X-Tenant-Id": _a(row, "tenant_id"), "Authorization": "Bearer " + _a(row, "token")})
+    if r.status_code in (401, 403):
+        return False, "Oplog bilgileri kabul etmedi. Tenant kimliği, StaticToken ve ortamı (canlı/staging) kontrol edin.", ""
+    if r.status_code >= 400:
+        return False, "Oplog yanıt vermedi (kod %s)." % r.status_code, ""
+    return True, "", "Oplog bağlantısı doğrulandı."
+
+
+PROBES = {"oplog": _oplog, "slack": lambda row: _ekip(row, "slack"), "teams": lambda row: _ekip(row, "teams"), "meta_pixel": _meta_pixel, "facebook_catalog": _facebook_catalog, "verimor": _verimor, "iletimerkezi": _iletimerkezi, "trendyol": _trendyol,
           "smtp": _smtp, "whatsapp": _whatsapp}
 
 YOK = ("Bilgiler kaydedildi ve alanlar denetlendi. Bu sağlayıcının ücretsiz sorgulanabilen "

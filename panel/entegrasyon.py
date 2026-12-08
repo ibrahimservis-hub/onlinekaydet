@@ -34,6 +34,7 @@ GROUPS = [("pos", "Sanal POS ve ödeme", "Kredi kartıyla tahsilat"),
           ("sms", "SMS ve bildirim", "Randevu, sipariş ve kampanya mesajları"),
           ("pazaryeri", "Pazaryeri", "Ürün, sipariş ve stok senkronu"),
           ("eticaret", "E-ticaret altyapısı", "Mevcut e-ticaret sitenizi bağlayın: sipariş çekilir, stok gönderilir"),
+          ("depo", "Depo ve fulfillment", "Siparişleri depoya iletin; toplama, paketleme ve kargo durumu panele döner"),
           ("olcum", "Ölçüm ve reklam", "Ziyaretçi ve dönüşüm takibi"),
           ("diger", "Diğer", "")]
 
@@ -186,6 +187,16 @@ CATALOG = [
       "Siparişler 1-2 dakikada bir kendiliğinden listenize gelir. Getir'den entegrasyon erişimi gerekir."),
     P("migros_yemek", "pazaryeri", "Migros Yemek", [F("token", "Erişim anahtarı", True), F("orders_url", "Sipariş adresi", ipucu="Migros'un size verdiği sipariş adresi"), F("komisyon", "Komisyon oranı % (kâr hesabı için)", zorunlu=False, tip="number")],
       "Siparişler 1-2 dakikada bir kendiliğinden listenize gelir. Migros'tan entegrasyon erişimi gerekir."),
+    # --- depo ve fulfillment
+    P("oplog", "depo", "Oplog", [F("tenant_id", "Tenant kimliği (X-Tenant-Id)"), F("token", "Statik anahtar (StaticToken)", True, ipucu="OPLOG.ONE panelinde Integrations > OpenAPI bölümünde entegrasyonu kurunca verilir"),
+                                 F("ortam", "Ortam", zorunlu=False, ipucu="Boşsa canlı; deneme hesabı için staging yazın"),
+                                 F("stok_cek", "Depo stoğunu ürün stoğuna işle (1 = evet)", False, False, "Boşsa stok değişmez"),
+                                 F("varsayilan_eposta", "Müşteri e-postası yoksa kullanılacak adres", zorunlu=False, ipucu="Oplog her siparişte e-posta ister"),
+                                 F("kanal", "Satış kanalı adı", zorunlu=False, ipucu="Boşsa onlinekaydet"),
+                                 F("ulke", "Ülke adı (Oplog'un beklediği yazım)", zorunlu=False, ipucu="Boşsa Turkey")],
+      "Onaylanan siparişler depoya gider; toplama, paketleme, kargo ve takip numarası panele döner", "OPLOG.ONE panelinde Integrations > OpenAPI bölümünden entegrasyonu kurun; verilen Tenant kimliği ve StaticToken'ı girin. Hesabınız yoksa onboarding@oplog.io adresinden staging hesabı isteyebilirsiniz."),
+    P("hepsilojistik", "depo", "HepsiLojistik", [F("merchant_id", "Satıcı numarası (Merchant ID)"), F("client_id", "Client ID", True), F("client_secret", "Client secret", True)],
+      "Hazırlanıyor: bilgileriniz kaydedilir, otomatik bağlantı henüz açık değil."),
     # --- ölçüm ve reklam
     P("gtm", "olcum", "Google Etiket Yöneticisi (GTM)", [F("id", "Kapsayıcı kimliği", ipucu="GTM- ile başlar")],
       "Tüm etiketleri tek yerden yönetin. Açıksa GA4 ve Ads etiketlerini bu kapsayıcıdan kurun; ikisini birden girerseniz sayfa iki kez ölçülür.", test=False),
@@ -306,6 +317,8 @@ def check(pid, keys, mode="test"):
         import ekip_bildirim
         if not ekip_bildirim.valid_url(pid, v("webhook_url")):
             return False, ("Adres https://hooks.slack.com/... ile başlamalı" if pid == "slack" else "Adres Teams'in verdiği https web kancası adresi olmalı")
+    if pid == "oplog" and v("ortam") and v("ortam").lower() not in ("staging", "test", "deneme", "canli", "canlı"):
+        return False, "Ortam boş (canlı) ya da staging olmalı"
     if pid == "havale":
         iban = v("iban").replace(" ", "").upper()
         if not re.match(r"^TR\d{24}$", iban):

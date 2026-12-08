@@ -364,7 +364,7 @@ _SHOP_BLOCKS = ["v_indirim", "v_coksatan", "v_yeni", "v_kategori", "v_marka", "v
 _SHOP_MOD = ["shop", "stok", "siparis", "iade", "kampanya", "pazaryeri", "kargo", "efatura", "uyelik"]
 _SHOP_INT = ["iyzico", "paytr", "param", "sipay", "craftgate", "banka_pos",
              "trendyol", "hepsiburada", "n11", "ciceksepeti", "amazon_tr", "pttavm", "pazarama",
-             "idefix", "modanisa", "temu", "etsy", "shopify", "woocommerce", "ikas", "ticimax", "tsoft", "ozon", "temu_global", "aliexpress", "teknosa", "boyner", "ecza1",
+             "idefix", "modanisa", "temu", "etsy", "shopify", "woocommerce", "ikas", "ticimax", "tsoft", "ozon", "temu_global", "aliexpress", "teknosa", "boyner", "ecza1", "oplog", "hepsilojistik",
              "yurtici", "aras", "mng", "ptt", "surat", "ups", "sendeo", "hepsijet", "kolaygelsin",
              "parasut", "birfatura", "uyumsoft", "izibiz", "nes", "edm", "qnb_efinans", "gib_earsiv",
              "nebim", "logo", "mikro", "netsis", "dia", "akinsoft",

@@ -1,6 +1,6 @@
 # OnlineKaydet entegrasyon listesi (logo toplamak için)
 
-Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 112 entegrasyon, 9 grup.
+Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 114 entegrasyon, 10 grup.
 
 Durum notları:
 - **Bağlanabilir:** panelde bilgileri girip bağlantıyı "Test et" ile denediğinizde çalışır.
@@ -112,6 +112,11 @@ Logo kullanımında her markanın kendi marka kurallarına uyun. Bazı firmalar 
 - Ticimax (Hazırlanıyor)
 - T-Soft (Hazırlanıyor)
 - Not: gerçek hesapla denenmedi, sahte HTTP ile sınandı. Logoyu "entegre" diye koymadan önce canlı hesapta deneyin.
+
+## 6c. Depo ve fulfillment
+- Oplog (Bağlanabilir: onaylı mağaza siparişi depoya gider; toplama, paketleme, kargo ve takip numarası panele döner; iptal depoya iletilir; stok isteğe bağlı olarak depodan çekilir)
+- HepsiLojistik (Hazırlanıyor: API uçları doğrulanamadı)
+- Not: gerçek hesapla denenmedi, sahte HTTP ile sınandı. Pazaryeri siparişleri depoya gönderilmez, yalnız mağaza siparişleri gider.
 
 ## 7. Ölçüm, reklam ve giriş
 - Google Analytics 4 (Bağlanabilir)

@@ -13,8 +13,9 @@ GR = {"pos": ("Sanal POS ve ödeme", "Kartla, havale ile ya da kapıda ödeme al
       "pazaryeri": ("Pazaryeri ve yemek platformları", "Ürün, sipariş ve stok eşleme; yemek siparişleri tek listede."),
       "olcum": ("Ölçüm, reklam ve giriş", "Ziyaretçi takibi, reklam dönüşümü ve sosyal giriş."),
       "eticaret": ("E-ticaret altyapısı", "Mevcut e-ticaret sitenizi bağlayın: siparişler panele düşer, stok sitenize gider."),
+      "depo": ("Depo ve fulfillment", "Siparişleri depoya iletin; toplama, paketleme ve kargo durumu panele döner."),
       "diger": ("Diğer", "İşletmeye özel bağlantılar.")}
-ORD = ["pos", "kargo", "efatura", "erp", "sms", "pazaryeri", "eticaret", "olcum", "diger"]
+ORD = ["pos", "kargo", "efatura", "erp", "sms", "pazaryeri", "eticaret", "depo", "olcum", "diger"]
 LNK = {"pos": "/sanal-pos-entegrasyonu.html", "kargo": "/kargo-entegrasyonu.html", "efatura": "/e-fatura-e-arsiv-entegrasyonu.html",
        "erp": "/muhasebe-erp-entegrasyonu.html", "sms": "/sms-whatsapp-eposta-entegrasyonu.html", "pazaryeri": "/pazaryeri-entegrasyonu.html",
        "olcum": "/olcum-reklam-entegrasyonu.html", "diger": "/diger-entegrasyonlar.html"}
