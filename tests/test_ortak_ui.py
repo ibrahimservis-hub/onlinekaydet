@@ -1,6 +1,7 @@
 """Tarayıcıda: Ortaklar ekranı (ortak ekle, link, komisyon, ödeme)."""
 import sys, os, threading, time, socket
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 import uvicorn

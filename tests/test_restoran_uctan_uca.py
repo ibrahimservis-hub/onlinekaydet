@@ -1,6 +1,7 @@
 """Restoran (lokanta) uçtan uca: demo /salon'a gider, eski panel bağlantısı yok, 4 platform bağlanır, siparişler listeye/rapora/kasaya düşer, durum akışı, tekrar sipariş yazılmaz, sahip paneli görür."""
 import sys, os, threading, time
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 import uvicorn, requests as rq

@@ -1,6 +1,7 @@
 """Popup ürün vitrini: ayar API, kural seçimi, sitede pencere (gecikme, kapatınca tekrar çıkmaz), panel ekranı."""
 import sys, os, re, threading, time, socket
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 from starlette.testclient import TestClient

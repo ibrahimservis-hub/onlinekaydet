@@ -1,6 +1,7 @@
 """Özel günler: bayramda bayrak, 10 Kasım / millî yasta gri logo + siyah fular; sahip ayarları, firma kapatma, her yerde betik."""
 import sys, os, threading, time, socket, functools, http.server
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 import uvicorn

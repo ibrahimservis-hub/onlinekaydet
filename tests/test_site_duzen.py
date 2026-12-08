@@ -1,6 +1,7 @@
 """Web Sitem: bilgi sekmesi 4 ayrı bölüm; kayan fotoğraf sırası ◀ ▶ ile değişiyor ve kaydediliyor."""
 import sys, os, threading, time, socket
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 from starlette.testclient import TestClient
@@ -33,6 +34,7 @@ with TestClient(s.app) as c:
         pg.goto("http://127.0.0.1:%d/salon" % P); pg.wait_for_selector("#lf")
         pg.fill("#lf input[name=email]", "sd@x.com"); pg.fill("#lf input[name=password]", "sifre12345"); pg.click("#lb")
         pg.wait_for_selector("#app:not([hidden])"); pg.wait_for_timeout(1200)
+        ilk_giris_kapat(pg)
         pg.evaluate("location.hash='#site'"); pg.wait_for_selector("[data-a=sitetab]", timeout=15000)
         pg.click("[data-a=sitetab][data-t=bilgi]"); pg.wait_for_selector(".bsec", timeout=8000)
         def a(): assert len(pg.query_selector_all(".bsec")) == 4 and not errs, errs

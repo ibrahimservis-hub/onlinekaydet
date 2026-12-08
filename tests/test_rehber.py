@@ -1,6 +1,7 @@
 """Başlangıç rehberi: sektöre göre adımlar, gerçek veriden tamamlanma, gizleme ve ekran."""
 import sys, os, threading, time, socket
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 from starlette.testclient import TestClient
@@ -62,6 +63,7 @@ with TestClient(s.app) as c:
             pg.goto("http://127.0.0.1:%d/salon" % P); pg.wait_for_selector("#lf")
             pg.fill("#lf input[name=email]", "re@x.com"); pg.fill("#lf input[name=password]", "sifre12345"); pg.click("#lb")
             pg.wait_for_selector("#app:not([hidden])"); pg.wait_for_timeout(1500)
+            ilk_giris_kapat(pg)
             pg.screenshot(path="/tmp/rh_%s.png" % tag)
             def ui(): 
                 assert pg.query_selector(".rh"), "rehber kartı yok"

@@ -1,6 +1,7 @@
 """/salon Servis kayıtları (kombi demo): liste, yeni kayıt, usta atama, durum, tamamla (parça + işçilik), iptal, arama; eski panel bağlantısı hâlâ var (servis)."""
 import sys, os, threading, time
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 import uvicorn, requests as rq

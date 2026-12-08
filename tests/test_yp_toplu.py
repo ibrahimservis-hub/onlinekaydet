@@ -1,11 +1,13 @@
 """Toplu işlemler: ürün ve siparişte çoklu seçim, fiş yazdırma, Excel'e aktarma."""
 import sys, os, threading, time, socket
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 import uvicorn
 from starlette.testclient import TestClient
 from playwright.sync_api import sync_playwright
+from ilk_giris import gercek_firma
 
 s = boot.server
 ok, bad = [], []
@@ -90,6 +92,7 @@ with TestClient(s.app) as c:
     t("toplu kargo fişi ve sipariş fişi yazdırmaya hazır geliyor", f)
 
     def g():
+        gercek_firma(c)  # dışa aktarım demo hesapta kilitli
         r = c.post("/api/yp/orders/export", headers=H, json={"ids": O}).json()
         assert r["n"] == 4 and r["name"].endswith(".csv")
         assert r["csv"].startswith("﻿"), "Excel Türkçe karakter için BOM ister"

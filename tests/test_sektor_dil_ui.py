@@ -1,6 +1,7 @@
 """Tarayıcıda: Sektör değişince panel metinleri işe uygun olur (randevu → iş emri/seans/dosya; salon → işletme)."""
 import sys, os, threading, time, socket
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 import uvicorn

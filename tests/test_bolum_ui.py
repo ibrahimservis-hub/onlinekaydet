@@ -1,6 +1,7 @@
 """Bölüm ekle ekranı tarayıcıda: katalog, arama, ekleme, sıralama, bilgisayar/telefon ayarı, kaldırma."""
 import sys, os, threading, time, socket
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 import uvicorn
@@ -199,6 +200,7 @@ with sync_playwright() as pw:
         yeni = pg.evaluate("BX.rows.map(function(x){return x.iid})")
         assert yeni != ad and yeni[-1] == ad[-2], "sıra değişmeli"
         pg.reload(); pg.wait_for_selector("#app:not([hidden])", timeout=15000)
+        ilk_giris_kapat(pg)
         bolumeGit()
         assert pg.evaluate("BX.rows.map(function(x){return x.iid})") == yeni, "sıra sunucuda kalmalı"
     t("yukarı/aşağı sırayı değiştirir ve sunucuda kalır", sira)

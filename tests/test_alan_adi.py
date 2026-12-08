@@ -1,6 +1,7 @@
 """Alan adı bağlama: /salon'da Alan adı ekranı (ekle, DNS kontrol, kaldır), DNS yönlenmeyen alan adı yayına girmez, sahip onayıyla yayına girer ve Host ile firmanın sitesi açılır."""
 import sys, os, threading, time
 sys.path.insert(0, os.path.dirname(__file__)); import boot
+from ilk_giris import ilk_giris_kapat
 os.environ["BACKGROUND_JOBS"] = "0"
 import logging; logging.disable(logging.CRITICAL)
 import uvicorn, requests as rq
