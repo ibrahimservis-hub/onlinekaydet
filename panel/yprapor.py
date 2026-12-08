@@ -45,6 +45,12 @@ REPORTS = [
        C("oran", "Kâr oranı", "yuzde")],
       ["siparis"], chart="bar",
       note="Komisyon düşülmüş kâra bakın: cirosu yüksek kanal her zaman kârlı değildir."),
+    R("siparis_liste", "Sipariş listesi", "Her sipariş tek satır: tarih, müşteri, kanal, tutar, kâr", "satis",
+      [C("no", "Sipariş no"), C("day", "Tarih", "date"), C("musteri", "Müşteri"), C("kanal", "Kanal"),
+       C("durum", "Durum"), C("adet", "Adet", "num", True), C("tutar", "Tutar", "para", True),
+       C("kar", "Net kâr", "para", True)],
+      ["siparis"],
+      note="İptal edilen siparişler listelenmez ve toplamlara katılmaz. Net kâr; alış fiyatı, KDV, kanal komisyonu ve kargo gideri düşülerek hesaplanır."),
     R("urun_satis", "En çok satanlar", "Adet ve kâr olarak", "satis",
       [C("name", "Ürün"), C("qty", "Adet", "num", True), C("ciro", "Ciro", "para", True),
        C("kar", "Kâr", "para", True), C("oran", "Kâr oranı", "yuzde")],
@@ -183,8 +189,19 @@ def register(api_router, db, deps):
         rows = await db.yp_orders.find({"at": {"$gte": a, "$lte": b + "T99"}}, {"_id": 0}).to_list(20000)
         return [o for o in rows if o.get("status") != "iptal"]
 
-    async def hesap(rid, a, b):
+    async def hesap(rid, a, b, lim=None):
         import siparis as S
+        if rid == "siparis_liste":
+            from urun import CHANNELS
+            rows = []
+            for o in sorted(await siparisler(a, b), key=lambda r: str(r.get("at"))):
+                c = o.get("customer") or {}
+                rows.append({"no": o.get("no", ""), "day": str(o.get("at"))[:10], "musteri": c.get("name", ""),
+                             "kanal": dict(CHANNELS).get(o.get("channel", "site"), (o.get("channel", ""), 0))[0],
+                             "durum": S.STATES.get(o.get("status"), o.get("status", "")),
+                             "adet": sum(int(i.get("qty") or 1) for i in o.get("items") or []),
+                             "tutar": round(_n(o.get("total")), 2), "kar": S.order_profit(o)})
+            return rows
         if rid == "ciro_gun":
             g = {}
             for o in await siparisler(a, b):
@@ -246,7 +263,7 @@ def register(api_router, db, deps):
                     from urun import profit
                     d["kar"] = round(d["kar"] + profit(line, _n(it.get("cost")) * q,
                                                        _n(it.get("vat"), 20.0), kom, 0.0)["net"], 2)
-            rows = sorted(g.values(), key=lambda r: -r["qty"])[:50]
+            rows = sorted(g.values(), key=lambda r: -r["qty"])[:lim or 50]
             for r in rows:
                 r["oran"] = _pct(r["kar"], r["ciro"])
             return rows
@@ -299,7 +316,7 @@ def register(api_router, db, deps):
                     durum = " · ".join(d2) or "Normal"
                 rows.append({"name": p.get("name", ""), "stock": st,
                              "deger": round(st * _n(p.get("cost")), 2), "satis": sat, "durum": durum})
-            return sorted(rows, key=lambda r: (r["satis"], -r["deger"]))[:200]
+            return sorted(rows, key=lambda r: (r["satis"], -r["deger"]))[:lim or 200]
         if rid == "musteri_ozet":
             ilk, ay = {}, {}
             tum = await db.bookings.find({}, {"_id": 0, "phone": 1, "date": 1, "stage": 1}).to_list(50000)
@@ -476,6 +493,8 @@ def register(api_router, db, deps):
         r = BY_ID.get(str(rid)[:30])
         if not r:
             raise HTTPException(404, "Rapor bulunamadı")
+        if r not in await hangi():
+            raise HTTPException(403, "Bu rapor paketinizde yok")
         b = _d(payload.get("to"), _now().date().isoformat())
         a = _d(payload.get("frm"), (_now() - timedelta(days=29)).date().isoformat())
         rows = await hesap(r["id"], a, b)
@@ -486,5 +505,65 @@ def register(api_router, db, deps):
             out.append(";".join(cell(x.get(c["key"])) for c in r["cols"]))
         return {"ok": True, "n": len(rows), "name": "%s-%s-%s.csv" % (r["id"], a, b),
                 "csv": "﻿" + "\n".join(out)}
+
+    # ---------------------------------------------------------- Excel (.xlsx)
+    async def baglam():
+        mods, sec = await modul()
+        try:
+            import yp
+            terms = yp.terms(sec)
+        except Exception:                                          # noqa: BLE001
+            terms = {}
+        g = await db.app_settings.find_one({"_id": "global"}, {"_id": 0, "company_name": 1}) or {}
+        return terms, sec in ("lokanta", "kafe", "pastane", "restoran"), (g.get("company_name") or "").strip()
+
+    def aralik(payload):
+        b = _d(payload.get("to"), _now().date().isoformat())
+        a = _d(payload.get("frm"), (_now() - timedelta(days=29)).date().isoformat())
+        if a > b:
+            raise HTTPException(422, "Başlangıç tarihi bitişten sonra olamaz")
+        return a, b
+
+    def b64(data):
+        import base64
+        return base64.b64encode(data).decode("ascii")
+
+    @api_router.post("/yp/rapor/{rid}/xlsx")
+    async def xlsx_tek(rid: str, payload: dict, _: dict = Depends(adm)):
+        import rapor_xlsx as X
+        r = BY_ID.get(str(rid)[:30])
+        if not r:
+            raise HTTPException(404, "Rapor bulunamadı")
+        if r not in await hangi():
+            raise HTTPException(403, "Bu rapor paketinizde yok")
+        a, b = aralik(payload or {})
+        rows = await hesap(r["id"], a, b, lim=20000)
+        terms, yemek, firma = await baglam()
+        data = X.kitap([(r["name"], r["cols"], rows, r.get("note", ""))], terms, yemek,
+                       baslik=r["name"], firma=firma, aralik="%s – %s" % (a, b))
+        return {"ok": True, "n": len(rows), "name": "%s-%s-%s.xlsx" % (X.dosya_adi(r["id"]), a, b), "xlsx": b64(data)}
+
+    PAKET = (("siparis_liste", "Siparişler"), ("urun_satis", "Ürün kârı"), ("kanal", "Kanallar"),
+             ("ciro_gun", "Günlük ciro"), ("stok", "Stok"), ("stok_devir", "Stok devri"), ("iade", "İadeler"))
+
+    @api_router.post("/yp/rapor-paket/xlsx")
+    async def xlsx_paket(payload: dict, _: dict = Depends(adm)):
+        """Tek dosyada işletmenin açık olan sipariş, kâr ve stok raporları (her biri ayrı sayfa)."""
+        import rapor_xlsx as X
+        a, b = aralik(payload or {})
+        acik = {r["id"] for r in await hangi()}
+        terms, yemek, firma = await baglam()
+        sayfalar, n = [], 0
+        for rid, ad in PAKET:
+            if rid not in acik:
+                continue
+            r = BY_ID[rid]
+            rows = await hesap(rid, a, b, lim=20000)
+            n += len(rows)
+            sayfalar.append((ad, r["cols"], rows, r.get("note", "")))
+        if not sayfalar:
+            raise HTTPException(404, "Paketinizde dışa aktarılacak sipariş veya stok raporu yok")
+        data = X.kitap(sayfalar, terms, yemek, baslik="Satış, kâr ve stok raporu", firma=firma, aralik="%s – %s" % (a, b))
+        return {"ok": True, "n": n, "sheets": [s[0] for s in sayfalar], "name": "rapor-paketi-%s-%s.xlsx" % (a, b), "xlsx": b64(data)}
 
     return api_router

@@ -3108,6 +3108,7 @@ async function faturaListe(){var r=await api('/yp/invoices');CUR.fatura=r.rows;
  +(r.rows.length?'<div class="tw"><table><tr><th></th><th>Fatura no</th><th>Sipariş</th><th>Alıcı</th><th class="r">Tutar</th><th>Durum</th></tr>'+r.rows.map(function(x){return '<tr><td><input type="checkbox" class="fsel" value="'+x.id+'"></td><td>'+esc(x.no)+'</td><td>'+esc(x.order_no)+'</td><td>'+esc((x.buyer||{}).name||'')+'</td><td class="r num">'+tl(x.total)+'</td><td>'+({taslak:'Taslak',hazir:'Kesildi',iptal:'İptal'}[x.state]||x.state)+'</td></tr>'}).join('')+'</table></div>':'<div class="note">Henüz fatura yok. Siparişleri seçip “Fatura oluştur”a basın.</div>')
  +'<div class="mf" style="flex-wrap:wrap"><button type="button" class="btn" data-a="fat-hepsi">Tümünü seç</button><button type="button" class="btn" data-a="fat-disa">Dosyaya aktar</button><button type="button" class="btn" data-a="fat-hazir">Kesildi işaretle</button><button type="button" class="btn" data-a="fat-iptal">Taslağı iptal et</button></div>')}
 function fatSec(){return [].slice.call(document.querySelectorAll('.fsel:checked')).map(function(e){return e.value})}
+function xlsxIndir(name,b64){var bin=atob(b64),arr=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)arr[q]=bin.charCodeAt(q);var u=URL.createObjectURL(new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),an=document.createElement('a');an.href=u;an.download=name||'rapor.xlsx';document.body.appendChild(an);an.click();setTimeout(function(){URL.revokeObjectURL(u);an.remove()},500)}
 function csvIndir(name,csv){var b=new Blob([csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b);
  var a2=document.createElement('a');a2.href=u;a2.download=name||'liste.csv';document.body.appendChild(a2);a2.click();
  setTimeout(function(){URL.revokeObjectURL(u);a2.remove()},800)}
@@ -4091,7 +4092,7 @@ V.rapor=async function(){var F=CUR.rpf=CUR.rpf||{rid:'',k:'30',frm:'',to:''};
   liste+=CUR.raps.filter(function(x){return x.group===g.id}).map(function(x){
     return '<button class="ri '+(x.id===F.rid?'on':'')+'" data-a="rap-sec" data-v="'+x.id+'" title="'+esc(x.desc)+'">'+esc(x.name)+'</button>'}).join('')});
  var h=head('Raporlar','İşletmenize uyan raporlar',
-  '<button class="btn" data-a="rap-csv">Excel\'e aktar</button><button class="btn" data-a="rap-yazdir">Yazdır</button>');
+  '<button class="btn" data-a="rap-xlsx">Excel (.xlsx)</button><button class="btn" data-a="rap-paket">Tüm satış ve stok raporları</button><button class="btn" data-a="rap-csv">CSV</button><button class="btn" data-a="rap-yazdir">Yazdır</button>');
  h+='<div class="rpw"><div class="rpl stabs" role="tablist">'+liste+'</div><div id="rapgov"><div class="empty">Yükleniyor…</div></div></div>';
  $('#main').innerHTML=h;await V.rapor.load()};
 V.rapor.load=async function(){var F=CUR.rpf,g=F.frm?[F.frm,F.to]:rapGun(F.k);
@@ -4136,6 +4137,9 @@ function rapGrafik(ch){
 /* rapor olayları */
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
  if(a==='rap-sec'){CUR.rpf.rid=b.dataset.v;V.rapor().catch(fail)}
+ else if(a==='rap-xlsx'||a==='rap-paket'){var g0=CUR.rpf.frm?[CUR.rpf.frm,CUR.rpf.to]:rapGun(CUR.rpf.k),pk=a==='rap-paket';
+  b.disabled=true;api(pk?'/yp/rapor-paket/xlsx':'/yp/rapor/'+CUR.rpf.rid+'/xlsx',{method:'POST',body:{frm:g0[0],to:g0[1]}}).then(function(r){
+   xlsxIndir(r.name,r.xlsx);toast(pk?(r.sheets.length+' sayfalı Excel dosyası hazır'):(r.n+' satır Excel dosyasına aktarıldı'))}).catch(fail).then(function(){b.disabled=false})}
  else if(a==='rap-csv'){var g=CUR.rpf.frm?[CUR.rpf.frm,CUR.rpf.to]:rapGun(CUR.rpf.k);
   api('/yp/rapor/'+CUR.rpf.rid+'/csv',{method:'POST',body:{frm:g[0],to:g[1]}}).then(function(r){
    csvIndir(r.name,r.csv);toast(r.n+' satır Excel dosyasına aktarıldı')}).catch(fail)}
