@@ -1,6 +1,6 @@
 # OnlineKaydet entegrasyon listesi (logo toplamak için)
 
-Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 128 entegrasyon, 10 grup.
+Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 140 entegrasyon, 10 grup.
 
 Durum notları:
 - **Bağlanabilir:** panelde bilgileri girip bağlantıyı "Test et" ile denediğinizde çalışır.
@@ -126,6 +126,9 @@ Logo kullanımında her markanın kendi marka kurallarına uyun. Bazı firmalar 
 
 ## 6e. Kargo aracı (canlı)
 - Navlungo (Bağlanabilir: onaylı mağaza siparişi için gönderi açılır; takip numarası, durum ve iptal otomatik; kapıda ödeme desteklenir). Gerçek hesapla denenmedi. Depoya (Oplog) giden siparişlere dokunmaz.
+
+## 6f. Pazaryerleri (Hazırlanıyor)
+- Novadan, Toptan TR, Unishop, Sefamerve, Hipicon, Milagron, Farmazon, MediaMarkt, LC Waikiki, FLO, Beymen, Hepsiburada Global. Herkese açık satıcı API belgesi bulunamadığı için yalnız bilgi kaydı yapılır; otomatik bağlantı açık değil.
 
 ## 7. Ölçüm, reklam ve giriş
 - Google Analytics 4 (Bağlanabilir)
