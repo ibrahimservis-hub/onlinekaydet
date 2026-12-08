@@ -3623,6 +3623,10 @@ if _FE:
         if not _r3.fullmatch(r"[a-z]{3,12}[1-3]", name):
             return JSONResponse({"detail": "Bulunamadı"}, status_code=404)
         if not p.is_file():
+            from urun_foto import FOTO as _FOTO
+            if name in _FOTO:
+                from starlette.responses import RedirectResponse as _Red
+                return _Red(_FOTO[name], status_code=302, headers={"Cache-Control": "public, max-age=86400"})
             # Fotoğraf dosyası yoksa kırık görsel yerine nötr bir kutu döner (sahte fotoğraf üretilmez)
             svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">'
                    '<rect width="400" height="300" fill="#e9ecef"/></svg>')
