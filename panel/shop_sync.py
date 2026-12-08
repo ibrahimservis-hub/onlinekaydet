@@ -69,7 +69,7 @@ def connected(mk: str, c: dict) -> bool:
         return bool(c.get("api_key") and c.get("access_token"))
     if mk == "etsy":
         return bool(c.get("api_key") and c.get("api_secret") and c.get("shop_id") and (c.get("refresh_token") or c.get("access_token")))
-    if mk in ("shopify", "woocommerce", "ikas"):
+    if mk in ("shopify", "woocommerce", "ikas", "ozon"):
         import eticaret_hub
         return eticaret_hub.connected(mk, c)
     if mk == "trendyol_yemek":
@@ -651,7 +651,7 @@ async def process_queue(db, limit=100):
                 err = "Pazaryeri bağlantı bilgileri eksik"
             elif prods:
                 try:
-                    if mk in ("shopify", "woocommerce", "ikas"):
+                    if mk in ("shopify", "woocommerce", "ikas", "ozon"):
                         import eticaret_hub
                         code, data = await eticaret_hub.push(mk, c, prods)
                     elif mk == "etsy":

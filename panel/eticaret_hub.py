@@ -15,8 +15,8 @@ import time
 import shop_sync
 import shop_channels as ch
 
-LIVE = {"shopify": "Shopify", "woocommerce": "WooCommerce", "ikas": "ikas"}
-PREFIX = {"shopify": "SH", "woocommerce": "WC", "ikas": "IK"}
+LIVE = {"shopify": "Shopify", "woocommerce": "WooCommerce", "ikas": "ikas", "ozon": "Ozon"}
+PREFIX = {"shopify": "SH", "woocommerce": "WC", "ikas": "IK", "ozon": "OZ"}
 SHOPIFY_VER = "2026-01"
 _TOK = {}                      # ikas erişim anahtarı önbelleği
 _SKU = {}                      # (platform, site) -> (bitiş, {sku: kayıt})
@@ -55,6 +55,8 @@ def connected(mk: str, c: dict) -> bool:
         return bool(_host(c.get("site_url") or "") and c.get("api_key") and c.get("api_secret"))
     if mk == "ikas":
         return bool(ikas_store(c) and c.get("client_id") and c.get("client_secret"))
+    if mk == "ozon":
+        return bool(c.get("client_id") and c.get("api_key"))
     return False
 
 
@@ -256,6 +258,67 @@ def _ikas_flat(o: dict) -> dict:
             "orderDate": o.get("orderedAt")}
 
 
+# ---------------------------------------------------------------- Ozon (Seller API)
+OZON = "https://api-seller.ozon.ru"
+
+
+def _ozon_headers(c: dict) -> dict:
+    return {"Client-Id": str(c["client_id"]).strip(), "Api-Key": str(c["api_key"]).strip(), "Content-Type": "application/json"}
+
+
+def _ozon_flat(p: dict, kur: float = 1.0) -> dict:
+    st = str(p.get("status") or "").lower()
+    status = "cancelled" if "cancel" in st else ("delivered" if st == "delivered" else ("shipped" if st in ("delivering", "driver_pickup", "sent_by_seller") else "paid"))
+    cu = p.get("customer") or {}
+    ad = p.get("addressee") or {}
+    addr = cu.get("address") or {}
+    lines = [{"sku": ln.get("offer_id") or "", "title": ln.get("name") or "", "quantity": ln.get("quantity") or 1, "price": round(_f(ln.get("price")) * kur, 2)}
+             for ln in (p.get("products") or [])]
+    return {"orderNumber": p.get("posting_number"), "status": status, "lines": lines,
+            "totalPrice": round(sum(x["price"] * x["quantity"] for x in lines), 2),
+            "customerName": cu.get("name") or ad.get("name") or "", "customerPhone": cu.get("phone") or ad.get("phone") or "",
+            "shippingAddress": {"fullAddress": addr.get("address_tail") or "", "city": addr.get("city") or "", "district": addr.get("district") or ""},
+            "orderDate": p.get("in_process_at") or p.get("created_at")}
+
+
+async def _ozon_warehouse(c: dict) -> int:
+    if c.get("warehouse_id"):
+        return int(c["warehouse_id"])
+    code, data = await shop_sync.http("POST", f"{OZON}/v1/warehouse/list", _ozon_headers(c), {})
+    rows = ((data or {}).get("result") if isinstance(data, dict) else None) or []
+    if code >= 300 or not rows:
+        raise RuntimeError(f"Ozon depo listesi alınamadı ({code}): {str(data)[:160]}")
+    return int(rows[0]["warehouse_id"])
+
+
+async def _ozon_fetch(c: dict) -> list:
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc)
+    body = {"dir": "DESC", "filter": {"since": (now - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ"), "to": (now + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")},
+            "limit": 50, "offset": 0, "with": {"analytics_data": False, "financial_data": False}}
+    code, data = await shop_sync.http("POST", f"{OZON}/v3/posting/fbs/list", _ozon_headers(c), body)
+    if code >= 300:
+        raise RuntimeError(f"Ozon yanıtı {code}: {str(data)[:200]}")
+    kur = _f(c.get("kur"), 1.0) or 1.0
+    return [_ozon_flat(p, kur) for p in (((data or {}).get("result") or {}).get("postings")) or [] if isinstance(p, dict)]
+
+
+async def _ozon_push(c: dict, prods: list) -> tuple:
+    wh = await _ozon_warehouse(c)
+    stocks = [{"offer_id": str(p.get("sku") or p.get("barcode")), "stock": int(ch.channel_stock(p, "ozon")), "warehouse_id": wh} for p in prods if (p.get("sku") or p.get("barcode"))]
+    done, errs = 0, []
+    for i in range(0, len(stocks), 100):                    # Ozon: istek başına en çok 100 kayıt
+        code, data = await shop_sync.http("POST", f"{OZON}/v2/products/stocks", _ozon_headers(c), {"stocks": stocks[i:i + 100]})
+        if code >= 300:
+            return code, data
+        for r in ((data or {}).get("result") or []) if isinstance(data, dict) else []:
+            if r.get("updated"):
+                done += 1
+            else:
+                errs.append({"offer_id": r.get("offer_id"), "errors": r.get("errors")})
+    return 200, {"updated": done, "errors": errs}
+
+
 # ---------------------------------------------------------------- dış arayüz
 async def fetch(mk: str, c: dict) -> list:
     """Son siparişler, ortak biçimde."""
@@ -267,6 +330,8 @@ async def fetch(mk: str, c: dict) -> list:
         if code >= 300:
             raise RuntimeError(f"WooCommerce yanıtı {code}: {str(data)[:200]}")
         return [_woo_flat(o) for o in (data if isinstance(data, list) else []) if isinstance(o, dict)]
+    if mk == "ozon":
+        return await _ozon_fetch(c)
     if mk == "ikas":
         hdr = {"Authorization": "Bearer " + await _ikas_token(c), "Content-Type": "application/json"}
         code, data = await shop_sync.http("POST", IKAS_GQL, hdr, {"query": _IK_ORDERS})
@@ -282,4 +347,6 @@ async def push(mk: str, c: dict, prods: list) -> tuple:
         return await _shopify_push(c, prods)
     if mk == "woocommerce":
         return await _woo_push(c, prods)
+    if mk == "ozon":
+        return await _ozon_push(c, prods)
     return 200, {"skipped": "bu platformda stok gönderimi henüz açık değil"}

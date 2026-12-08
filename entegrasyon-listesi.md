@@ -1,6 +1,6 @@
 # OnlineKaydet entegrasyon listesi (logo toplamak için)
 
-Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 106 entegrasyon, 9 grup.
+Kaynak: `site/entegrasyonlar.html` ve panelin Bağlantı ekranı. Toplam 112 entegrasyon, 9 grup.
 
 Durum notları:
 - **Bağlanabilir:** panelde bilgileri girip bağlantıyı "Test et" ile denediğinizde çalışır.
@@ -102,6 +102,8 @@ Logo kullanımında her markanın kendi marka kurallarına uyun. Bazı firmalar 
 - İdefix (Hazırlanıyor)
 - Modanisa (Hazırlanıyor)
 - Temu (Hazırlanıyor)
+- Ozon (Bağlanabilir: sipariş ve stok)
+- Temu Global, AliExpress, Teknosa, Boyner, Ecza1 (Hazırlanıyor)
 
 ## 6b. E-ticaret altyapısı (mevcut sitenizi bağlayın)
 - Shopify (Bağlanabilir: sipariş ve stok, SKU ile eşleşir)

@@ -23,6 +23,7 @@ MARKETS = {
     "shopify": {"name": "Shopify", "live": True},
     "woocommerce": {"name": "WooCommerce", "live": True},
     "ikas": {"name": "ikas", "live": True},
+    "ozon": {"name": "Ozon", "live": True},
 }
 KDV_RATES = (0, 1, 10, 20)
 
@@ -41,10 +42,10 @@ _BASIC = [("barcode", "Barkod"), ("sku", "Stok kodu"), ("name", "Ürün adı"), 
           ("images", "En az 1 görsel"), ("description", "Açıklama"), ("price", "Fiyat"), ("kdv", "KDV oranı")]
 for _mk, _nm in (("ciceksepeti", "Çiçeksepeti"), ("pazarama", "Pazarama"), ("pttavm", "PttAVM")):
     REQUIRED[_mk] = [(a, b.replace("{m}", _nm)) for a, b in _BASIC] + [("attrs", "Kategorinin zorunlu özellikleri")]
-for _mk in ("shopify", "woocommerce", "ikas"):
+for _mk in ("shopify", "woocommerce", "ikas", "ozon"):
     REQUIRED[_mk] = [("sku", "Stok kodu (SKU); sitedeki ürünle eşleşme için"), ("name", "Ürün adı"), ("price", "Fiyat")]
 REQUIRED["etsy"] = [("sku", "Stok kodu (SKU); Etsy ürünüyle eşleşme için"), ("name", "Ürün adı"), ("price", "Fiyat")]
-TITLE_MAX = {"shopify": 255, "woocommerce": 255, "ikas": 255, "etsy": 140, "trendyol": 100, "hepsiburada": 200, "n11": 255, "ciceksepeti": 150, "pazarama": 200, "pttavm": 200}
+TITLE_MAX = {"ozon": 500, "shopify": 255, "woocommerce": 255, "ikas": 255, "etsy": 140, "trendyol": 100, "hepsiburada": 200, "n11": 255, "ciceksepeti": 150, "pazarama": 200, "pttavm": 200}
 
 
 def _now() -> str:

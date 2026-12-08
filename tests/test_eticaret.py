@@ -10,7 +10,7 @@ def t(n, f):
     try: f(); ok.append(n)
     except Exception as e: import traceback; bad.append((n, traceback.format_exc()[-700:]))
 def tok(c, e, p): r = c.post("/api/auth/login", json={"email": e, "password": p}); assert r.status_code == 200, r.text; return {"Authorization": "Bearer " + r.json()["token"]}
-CALLS = []; DATA = {"shop": [], "woo": [], "ikas": []}
+CALLS = []; DATA = {"shop": [], "woo": [], "ikas": [], "ozon": []}
 def now(): return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 120))
 async def fake_http(method, url, headers, body=None):
     CALLS.append((method, url, headers, body))
@@ -24,6 +24,10 @@ async def fake_http(method, url, headers, body=None):
     if "/wp-json/wc/v3/orders" in url: return 200, DATA["woo"]
     if "/wp-json/wc/v3/products?sku=" in url: return 200, [{"id": 41, "parent_id": 0}]
     if "/wp-json/wc/v3/products/" in url and method == "PUT": return 200, {"id": 41}
+    if "api-seller.ozon.ru" in url:
+        if "/v3/posting/fbs/list" in url: return 200, {"result": {"postings": DATA["ozon"], "has_next": False}}
+        if "/v1/warehouse/list" in url: return 200, {"result": [{"warehouse_id": 2222, "name": "FBS"}]}
+        if "/v2/products/stocks" in url: return 200, {"result": [{"offer_id": x["offer_id"], "updated": True, "errors": []} for x in body["stocks"]]}
     if "oauth/token" in url: return 200, {"access_token": "IKTOK", "expires_in": 3600}
     if "api.myikas.com" in url: return 200, {"data": {"listOrder": {"data": DATA["ikas"]}}}
     return 200, {}
@@ -39,7 +43,8 @@ with TestClient(s.app) as c:
             await s.db.firm(f["db"]).app_settings.update_one({"_id": "sp_modules"}, {"$set": {"config": {
                 "shopify": {"shop_domain": "demo", "access_token": "shpat_x", "fiyat_gonder": "1"},
                 "woocommerce": {"site_url": "https://demo.com/", "api_key": "ck_1", "api_secret": "cs_1"},
-                "ikas": {"store": "demo", "client_id": "ci", "client_secret": "cs"}}}}, upsert=True)
+                "ikas": {"store": "demo", "client_id": "ci", "client_secret": "cs"},
+                "ozon": {"client_id": "777", "api_key": "OZKEY", "kur": "0.4"}}}}, upsert=True)
         c.portal.call(go)
     setcfg()
     def prod(sku):
@@ -48,7 +53,7 @@ with TestClient(s.app) as c:
     def stock(pid):
         async def go(): return (await s.db.firm(S["db"]).shop_products.find_one({"id": pid}, {"_id": 0, "stock": 1}))["stock"]
         return c.portal.call(go)
-    S["sh"] = prod("SH-1"); S["wc"] = prod("WC-1"); S["ik"] = prod("IK-1")
+    S["sh"] = prod("SH-1"); S["wc"] = prod("WC-1"); S["ik"] = prod("IK-1"); S["oz"] = prod("OZ-1")
     def shop_order(st="UNFULFILLED", cancelled=None):
         return {"id": "gid://o/1", "name": "#1001", "createdAt": now(), "cancelledAt": cancelled, "displayFinancialStatus": "PAID", "displayFulfillmentStatus": st, "email": "a@b.com", "phone": "",
                 "totalPriceSet": {"shopMoney": {"amount": "200.00"}}, "customer": {"firstName": "Ali", "lastName": "Veli", "email": "a@b.com", "phone": None},
@@ -107,15 +112,34 @@ with TestClient(s.app) as c:
         g = [x for x in CALLS if "api.myikas.com" in x[1]][-1]; assert g[2]["Authorization"] == "Bearer IKTOK", g
         DATA["ikas"][0]["status"] = "CANCELLED"; c.post("/api/admin/market/ikas/pull-orders", headers=O); assert stock(S["ik"]) == 10, stock(S["ik"])
     t("ikas siparişi gelir, stok düşer, iptalde geri gelir", ik)
+    def oz():
+        DATA["ozon"] = []; c.post("/api/admin/market/ozon/pull-orders", headers=O)
+        DATA["ozon"] = [{"posting_number": "0001-1", "status": "awaiting_packaging", "in_process_at": now(), "products": [{"offer_id": "OZ-1", "name": "Kupa", "price": "500.00", "quantity": 2, "sku": 1}],
+                         "customer": {"name": "Ivan", "phone": "7000", "address": {"city": "Moskva", "district": "Tverskoy", "address_tail": "ul 1"}}}]
+        j = c.post("/api/admin/market/ozon/pull-orders", headers=O).json(); assert j["new"] == 1, j
+        assert stock(S["oz"]) == 8, stock(S["oz"])
+        g = [x for x in CALLS if "/v3/posting/fbs/list" in x[1]][-1]; assert g[2]["Client-Id"] == "777" and g[2]["Api-Key"] == "OZKEY", g
+        DATA["ozon"][0]["status"] = "cancelled"; c.post("/api/admin/market/ozon/pull-orders", headers=O); assert stock(S["oz"]) == 10, stock(S["oz"])
+    t("Ozon siparişi gelir (Client-Id/Api-Key), stok düşer, iptalde geri gelir", oz)
+    def oz_push():
+        CALLS.clear()
+        async def go():
+            c_ = await shop_sync.market_cfg(s.db.firm(S["db"]), "ozon")
+            p = await s.db.firm(S["db"]).shop_products.find_one({"id": S["oz"]}, {"_id": 0})
+            import shop_channels as ch
+            return await eticaret_hub.push("ozon", c_, [u for u in ch.units(p, "ozon")])
+        code, data = c.portal.call(go); assert code == 200 and data["updated"] == 1, (code, data)
+        b = next(x for x in CALLS if "/v2/products/stocks" in x[1])[3]["stocks"][0]; assert b == {"offer_id": "OZ-1", "stock": 10, "warehouse_id": 2222}, b
+    t("Ozon stok gönderimi: ilk depo bulunur, offer_id ile yazılır", oz_push)
     def listed():
         r = c.get("/api/admin/market/status", headers=O)
         ids = {x["id"]: x for x in (r.json().get("markets") or r.json())} if r.status_code == 200 else {}
-        assert {"shopify", "woocommerce", "ikas"} <= set(ids) and ids["shopify"]["connected"], ids.keys()
+        assert {"shopify", "woocommerce", "ikas", "ozon"} <= set(ids) and ids["shopify"]["connected"], ids.keys()
     t("pazaryeri durum listesinde üç platform bağlı görünür", listed)
     def katalog():
         r = c.get("/api/yp/integrations", headers=O); assert r.status_code == 200, r.text
         j = r.json(); items = j.get("items") or j; ids = {x["id"] for x in items}
-        assert {"shopify", "woocommerce", "ikas", "ticimax", "tsoft"} <= ids, ids
+        assert {"shopify", "woocommerce", "ikas", "ticimax", "tsoft", "ozon", "temu_global", "aliexpress", "teknosa", "boyner", "ecza1"} <= ids, ids
     t("entegrasyon kataloğunda e-ticaret grubu (5 platform) var", katalog)
 print("\nGEÇTİ" if not bad else "\nHATA", f"{len(ok)}/{len(ok)+len(bad)}")
 for n in ok: print(" +", n)

@@ -36,7 +36,7 @@ PREFIX = {"trendyol": "TY", "hepsiburada": "HB", "n11": "N11", "ciceksepeti": "C
           **eticaret_hub.PREFIX}
 VERIFIED = {"trendyol": True, "hepsiburada": True, "n11": True, "ciceksepeti": False, "pazarama": False, "pttavm": False, "etsy": False,
             "yemeksepeti": False, "trendyol_yemek": False, "getir_yemek": False, "migros_yemek": False,
-            "shopify": False, "woocommerce": False, "ikas": False}
+            "shopify": False, "woocommerce": False, "ikas": False, "ozon": False}
 
 
 def _name(mk: str) -> str:
