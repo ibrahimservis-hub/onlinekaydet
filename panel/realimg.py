@@ -30,7 +30,7 @@ KINDS = [  # (tür, js düzenli ifadesi: küçük harfli ad + kategori)
 ]
 MARK = "window.okReal=function"
 PRELUDE = ("<script>" + MARK + "(n,c,k){var l=(String(n||'')+' '+String(c||'')).toLowerCase().replace(/İ/g,'i'),s=String(n||'')+String(c||''),h=0,i,R=["
-           + ",".join("[/%s/,'%s']" % (rx, k) for k, rx in KINDS) + "];for(i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;"
+           + ",".join("[/%s/,'%s']" % (rx, k) for k, rx in KINDS) + ",[/./,'hediye']];for(i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;"
            "for(i=0;i<R.length;i++)if(R[i][0].test(l))return '<img class=\"okpimg\" loading=\"lazy\" alt=\"'+String(n||'Ürün').replace(/\"/g,'')+'\" src=\"/tema-urun/'+R[i][1]+((h+(k||0))%3+1)+'.jpg\" style=\"width:100%;height:100%;object-fit:cover;display:block\">';return ''};</script>")
 HEAD = "function okPimg(n,c){"
 PATCH = "function okPimg(n,c){var Z=window.okReal&&window.okReal(n,c);if(Z)return Z;"
