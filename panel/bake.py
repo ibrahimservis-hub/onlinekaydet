@@ -137,26 +137,29 @@ def meta_tag(soup, name: str, val: str, prop=False):
     m["content"] = val
 
 
+HERO_JS = ("(function(){var r=document.currentScript&&document.currentScript.previousElementSibling;if(!r)return;""var S=r.querySelectorAll('.spc-slide'),D=r.querySelectorAll('.spc-dots i'),n=S.length;if(n<2)return;""var i=0,t=null,ms=(+r.getAttribute('data-interval')||5)*1000,""auto=r.getAttribute('data-autoplay')==='1'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);""function go(k){i=(k+n)%n;for(var j=0;j<n;j++){S[j].classList.toggle('on',j===i);if(D[j])D[j].classList.toggle('on',j===i)}}""function play(){if(auto&&!t)t=setInterval(function(){go(i+1)},ms)}function stop(){clearInterval(t);t=null}""r.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b){go(i+(+b.getAttribute('data-d')));return}""var d=e.target.closest('[data-i]');if(d)go(+d.getAttribute('data-i'))});""r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',play);r.addEventListener('focusin',stop);r.addEventListener('focusout',play);play()})();")
+
 def hero_html(h: dict, api: str) -> str:
     slides = [h["slides"][0]] if h.get("mode") == "single" else h["slides"]
     H = int(h.get("height") or 440)
     ov = h.get("overlay", 0.35)
     q = lambda s: htmlmod.escape(str(s or ""), quote=True)
-    out = '<div class="spc-hero" style="height:%dpx;max-height:%dpx">' % (H, H)
+    auto = "1" if h.get("autoplay", True) else "0"
+    out = '<div class="spc-hero" style="height:%dpx;max-height:%dpx" data-autoplay="%s" data-interval="%s">' % (H, H, auto, int(h.get("interval") or 5))
     for i, s in enumerate(slides):
         tag = "h1" if i == 0 else "h2"
         img = ""
         if s.get("image"):
             img = '<img src="%s" alt="%s"%s>' % (q(media_abs(s["image"], api)), q(s.get("alt") or s.get("title")), ' fetchpriority="high"' if i == 0 else ' loading="lazy"')
-        title = "<%s>%s</%s>" % (tag, s["title"], tag) if s.get("title") else ""
-        text = "<p>%s</p>" % s["text"] if s.get("text") else ""
-        cta = '<a class="spc-btn" href="%s">%s</a>' % (q(s["cta_url"]), s["cta_text"]) if s.get("cta_text") and s.get("cta_url") else ""
+        title = "<%s>%s</%s>" % (tag, q(s["title"]), tag) if s.get("title") else ""
+        text = "<p>%s</p>" % q(s["text"]) if s.get("text") else ""
+        cta = '<a class="spc-btn" href="%s">%s</a>' % (q(s["cta_url"]), q(s["cta_text"])) if s.get("cta_text") and s.get("cta_url") else ""
         out += ('<div class="spc-slide%s">%s<div class="spc-ov" style="background:linear-gradient(180deg,rgba(0,0,0,0) 20%%,rgba(7,20,45,%s) 100%%)"></div>'
                 '<div class="spc-txt">%s%s%s</div></div>') % (" on" if i == 0 else "", img, ov, title, text, cta)
     if len(slides) > 1:
         out += ('<button class="spc-nav" data-d="-1" style="left:12px" aria-label="Önceki">‹</button><button class="spc-nav" data-d="1" style="right:12px" aria-label="Sonraki">›</button>'
                 '<div class="spc-dots">' + "".join('<i data-i="%d"%s></i>' % (i, ' class="on"' if i == 0 else "") for i in range(len(slides))) + "</div>")
-    return out + "</div>"
+    return out + "</div><script>" + HERO_JS + "</script>"
 
 
 # ------------------------------------------------------------------ bir sayfaya içerik işleme
