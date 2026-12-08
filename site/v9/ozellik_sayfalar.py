@@ -111,20 +111,20 @@ def uret(page, B, SON, CTA):
              ('Kur nereden geliyor?', 'T.C. Merkez Bankası günlük kur dosyasından alınır; ulaşılamazsa son kaydedilen değer gösterilir.')])
 
     # ---------------------------------------------------------------- açık API
-    ozellik('acik-api-ve-entegrasyon.html', 'Açık API ve Entegrasyon | OnlineKaydet',
-            'Kendi yazılımınızı panele bağlayın: API anahtarıyla ürün, fiyat ve stok okuyun, güncelleyin. Okuma ve yazma yetkili ayrı anahtarlar.',
-            'Açık API', 'Açık API', 'ERP, muhasebe ya da kendi yazdığınız araçla ürün, fiyat ve stok verisini alın ve güncelleyin.',
-            [('Anahtar bazlı erişim', 'Her yazılım için ayrı anahtar üretirsiniz. Anahtar yalnız oluşturulurken görünür.'),
-             ('Okuma ve yazma yetkisi', 'Varsayılan anahtar yalnız okur. Yazma yetkisi bilerek açılır ve yalnız fiyat ile stok günceller.'),
-             ('Ürün listesi', 'Sayfalı liste, arama, barkod ya da stok koduyla tek ürün.'),
-             ('Hız sınırı', 'Anahtar başına dakikada 120 istek; aşılırsa istek reddedilir.'),
-             ('Anında iptal', 'İptal edilen anahtar bir sonraki istekte reddedilir.'),
-             ('Stok senkronu', 'API ile yapılan değişiklik mağaza ve bağlı pazaryerlerine de yansır.')],
-            ['Anahtarlar sunucuda düz metin olarak saklanmaz', 'İstek başlığı: X-API-Key', 'Sipariş ve müşteri verisi API’de yoktur; yalnız ürün, fiyat, stok'],
-            [('Sipariş verisini API ile alabilir miyim?', 'Şu an hayır. API yalnız ürün, fiyat ve stok içindir.'),
-             ('Webhook var mı?', 'Hayır, şu an yok.'),
-             ('Dokümantasyon nerede?', 'Panelde API anahtarları sayfasında adresler ve örnek istekler görünür.')],
-            ek='<div class="yz" style="margin-top:20px"><h2 style="margin-top:0">Örnek istek</h2><pre style="white-space:pre-wrap;font-size:13px;background:#f6f8fb;padding:14px;border-radius:8px">GET /urunler?q=süt&amp;adet=50\nPUT /urunler/869111   {"fiyat": 31.5, "stok": 12}\nX-API-Key: ok_…</pre><p class="sxy">Tam adres, panelde API anahtarları sayfasında firmanıza özel olarak gösterilir.</p></div>')
+    ozellik('acik-api-ve-entegrasyon.html', 'Açık API ve MCP: Ürün, Sipariş ve Rapor Verisi | OnlineKaydet',
+            'Kendi yazılımınızı ya da Claude gibi MCP destekli bir asistanı panele bağlayın: API anahtarıyla ürün, sipariş ve raporları okuyun, ürün ve sipariş kaydedin. Silme yok, hız sınırı var.',
+            'Açık API ve MCP', 'Açık API ve MCP', 'ERP, muhasebe ya da kendi yazdığınız araçla ürün, sipariş ve rapor verisini alın; ürün ve sipariş kaydedin. MCP destekli bir yapay zekâ asistanı da aynı anahtarla çalışır.',
+            [('Anahtar bazlı erişim', 'Her yazılım için ayrı anahtar üretirsiniz. Anahtar yalnız oluşturulurken görünür; en fazla 10 etkin anahtar tutulur.'),
+             ('Okuma ve yazma yetkisi', 'Varsayılan anahtar yalnız okur. Yazma yetkisi bilerek açılır; ürün ve sipariş kaydeder, sipariş durumunu değiştirir.'),
+             ('Ürün, sipariş, rapor', 'Ürün ve siparişi listeleyin, tek kaydı alın, yenisini ekleyin ya da güncelleyin. Panelde açık olan raporları okuyun.'),
+             ('MCP sunucusu', 'Aynı anahtarla, MCP destekli asistanlara 9 araç açılır: ürün, sipariş ve rapor işleri.'),
+             ('Silme yok, hız sınırı var', 'API ile kayıt silinemez. Anahtar başına dakikada 120 istek; aşılırsa istek reddedilir.'),
+             ('Anında iptal', 'İptal edilen anahtar bir sonraki istekte reddedilir. Panelin kendi kuralları API için de geçerlidir.')],
+            ['Anahtarlar sunucuda düz metin olarak saklanmaz, yalnız özeti tutulur', 'Adres: /api/v1; başlık: Authorization: Bearer okp_… (X-API-Key de kabul edilir)', 'Müşteri kayıtları ve ayarlar API’de yoktur; ürün, sipariş ve raporlar vardır'],
+            [('Webhook var mı?', 'Hayır, şu an yok. Değişiklikleri istek göndererek sorgularsınız.'),
+             ('MCP nedir, nasıl bağlanır?', 'MCP, yapay zekâ asistanlarının dış araçları kullanmasını sağlayan açık bir protokoldür. Panelde API ve MCP sayfasında hazır bağlantı ayarı görünür; anahtarınızı oraya yazarsınız.'),
+             ('Dokümantasyon nerede?', 'Panelde API ve MCP sayfasında firmanıza özel adresler ve örnek istekler görünür.')],
+            ek='<div class="yz" style="margin-top:20px"><h2 style="margin-top:0">Örnek istek</h2><pre style="white-space:pre-wrap;font-size:13px;background:#f6f8fb;padding:14px;border-radius:8px">GET /api/v1/products\nGET /api/v1/orders\nPOST /api/v1/orders/{id}/status\nGET /api/v1/reports\nAuthorization: Bearer okp_…</pre><p class="sxy">MCP adresi: /api/v1/mcp. Tam adres, panelde API ve MCP sayfasında firmanıza özel olarak gösterilir.</p></div>')
 
     # ---------------------------------------------------------------- merkez sayfa
     HIC = ['e-İrsaliye, e-SMM ve e-Müstahsil makbuzu: şu an yok', 'E-imza (nitelikli elektronik imza): yok; teklif onayı bağlantıyla alınır', 'Çevrimdışı (internetsiz) satış: yok',
@@ -142,7 +142,7 @@ def uret(page, B, SON, CTA):
              ('Depo, lot ve SKT', '/stok-sayim-lot-skt-takibi.html', 'Çoklu depo, son kullanma uyarısı, sayım ve toplu fiyat.'),
              ('Mali müşavir paneli', '/mali-musavir-paneli.html', 'Süreli, salt okunur bağlantı ve CSV.'),
              ('E-ihracat proforma', '/e-ihracat-proforma.html', 'Döviz cinsinden proforma, GTİP ve menşei.'),
-             ('Açık API', '/acik-api-ve-entegrasyon.html', 'Ürün, fiyat ve stoğu kendi yazılımınızdan yönetin.'),
+             ('Açık API', '/acik-api-ve-entegrasyon.html', 'Ürün, sipariş ve raporları kendi yazılımınızdan ya da MCP destekli bir asistanla yönetin.'),
              ('Şikayet ve öneri formu', '/sikayet-ve-oneri.html', 'Müşteri geri bildirimleri panelde toplanır.')])) + '</div>'
          + '<div class="yz" style="margin-top:22px"><h2 style="margin-top:0">Henüz bulunmayanlar</h2><p>Eksiğimizi saklamıyoruz:</p>' + ul(HIC) + '</div>'
          + '<p class="sxy" style="margin-top:18px">Ücretsiz <a href="/hesaplama-araclari.html">hesaplama araçları</a>: KDV, kâr marjı, vade farkı, taksit, pazaryeri net kazanç, desi ve daha fazlası.</p></div></section>'
