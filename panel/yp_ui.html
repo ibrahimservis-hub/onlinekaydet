@@ -2493,20 +2493,40 @@ function iadeForm(o){
   +'<label class="f" style="margin-top:12px">İade sebebi<select name="reason"><option value="bedeni olmadi">Bedeni olmadı</option><option value="kusurlu urun">Kusurlu ürün</option><option value="yanlis urun">Yanlış ürün</option><option value="begenmedim">Beğenmedim</option><option value="gec teslim">Geç teslim</option><option value="diger">Diğer</option></select></label>'
   +'<label class="f">Açıklama<textarea name="detail" rows="2"></textarea></label>'
   +'<div class="mf"><button type="button" class="btn" data-a="close">Vazgeç</button><button class="btn p">İade talebini kaydet</button></div></form>'}
+function iadeKabul(x){
+ var h='<form id="ikf"><table class="gr"><thead><tr><th>Ürün</th><th class="r">Talep</th><th class="r">Kabul edilen</th></tr></thead><tbody>'
+  +(x.items||[]).map(function(it,i){return '<tr><td>'+esc(it.name||it.product||'')+'</td><td class="r">'+it.qty+'</td><td class="r"><input type="number" min="0" max="'+it.qty+'" step="1" value="'+it.qty+'" name="k'+i+'" style="width:90px"></td></tr>'}).join('')
+  +'</tbody></table><label class="fl">Not (kısmi onay ve red için zorunlu)<textarea name="note" rows="3" maxlength="400"></textarea></label>'
+  +'<label class="fl">Fotoğraf ekle (en fazla 4, her biri en fazla 350 KB)<input type="file" name="foto" accept="image/*" multiple></label>'
+  +'<div class="fbar"><button class="btn p" type="submit">Kaydet</button></div></form>';
+ modal('İade kabulü · '+x.no,h);
+ var f=$('#ikf');
+ f.onsubmit=function(e){e.preventDefault();
+  var items=[],talep=0,kabul=0;
+  (x.items||[]).forEach(function(it,i){var t=+it.qty||0,q=Math.max(0,Math.min(t,+f.elements['k'+i].value||0));talep+=t;kabul+=q;items.push({i:i,qty:q})});
+  var note=f.elements.note.value.trim();
+  if(kabul<talep&&!note){toast('Kısmi onay ve red için not yazın');return}
+  var files=Array.prototype.slice.call(f.elements.foto.files||[]).slice(0,4);
+  if(files.some(function(z){return z.size>350000})){toast('Fotoğraf 350 KB’tan büyük olamaz');return}
+  Promise.all(files.map(function(z){return new Promise(function(res){var rd=new FileReader();rd.onload=function(){res(rd.result)};rd.readAsDataURL(z)})}))
+   .then(function(fotolar){return api('/yp/returns/'+x.id+'/kabul',{method:'POST',body:{items:items,note:note,fotolar:fotolar}})})
+   .then(function(){closeM();toast(kabul===talep?'İade onaylandı, stok geri eklendi':(kabul?'Kısmi onay kaydedildi, kabul edilen adet stoğa eklendi':'İade reddedildi'));V.iade()}).catch(fail)};
+}
 V.iade=async function(){var r=await api('/yp/returns');CUR.iadeler=r.items||[];
  var h=head('İadeler','Onayladığınız iadede stok geri eklenir, tamamlandığında ücret iadesi kaydedilir.','<button class="btn" data-a="go-siparis">Siparişler</button>');
  var c=r.counts||{};
- h+='<div class="card"><div class="fbar chips">'+[['','Hepsi',c.hepsi],['talep','Talep',c.talep],['onay','Onaylandı',c.onay],['tamam','Tamamlandı',c.tamam],['red','Reddedildi',c.red]].map(function(s){
+ h+='<div class="card"><div class="fbar chips">'+[['','Hepsi',c.hepsi],['talep','Talep',c.talep],['onay','Onaylandı',c.onay],['kismi','Kısmi onay',c.kismi],['tamam','Tamamlandı',c.tamam],['red','Reddedildi',c.red]].map(function(s){
   return '<button class="chip '+((CUR.ist||'')===s[0]?'on':'')+'" data-a="iseg" data-v="'+s[0]+'">'+s[1]+'<small>'+(s[2]||0)+'</small></button>'}).join('')+'</div>';
  var rows=CUR.iadeler.filter(function(x){return !CUR.ist||x.state===CUR.ist});
  h+=rows.length?'<table class="gr"><thead><tr><th>İade</th><th>Sipariş</th><th>Müşteri</th><th>Ürün</th><th class="r">Tutar</th><th>Durum</th><th></th></tr></thead><tbody>'
   +rows.map(function(x){var cl=x.state==='tamam'?'g':(x.state==='red'?'r':(x.state==='onay'?'b':'y'));
    return '<tr><td><span class="onum">'+esc(x.no)+'</span><div class="note">'+esc((x.at||'').slice(0,10))+'</div></td>'
     +'<td><span class="onum">'+esc(x.order_no)+'</span></td><td>'+esc(x.customer||'')+'</td>'
-    +'<td>'+esc((x.items||[]).map(function(i){return i.name+' ×'+i.qty}).join(', '))+'<div class="note">'+esc(x.reason||'')+'</div></td>'
+    +'<td>'+esc((x.items||[]).map(function(i){return i.name+' ×'+i.qty}).join(', '))+'<div class="note">'+esc(x.reason||'')+(x.kabul_note?'<div class="note">Not: '+esc(x.kabul_note)+'</div>':'')+'</div></td>'
     +'<td class="r"><b class="num">'+tl(x.refund)+'</b></td><td><span class="tag '+cl+'">'+esc(x.state_name||x.state)+'</span></td>'
-    +'<td class="r">'+(x.state==='talep'?'<button class="btn s" data-a="iade-durum" data-id="'+esc(x.id)+'" data-v="onay">Onayla</button> <button class="btn s" data-a="iade-durum" data-id="'+esc(x.id)+'" data-v="red">Reddet</button>'
-      :(x.state==='onay'?'<button class="btn s" data-a="iade-durum" data-id="'+esc(x.id)+'" data-v="tamam">Ücreti iade ettim</button>':''))+'</td></tr>'}).join('')
+    +'<td class="r">'+(x.state==='talep'?'<button class="btn s" data-a="iade-kabul" data-id="'+esc(x.id)+'">Kabul et</button>'
+      :'')+(x.foto_n?' <button class="btn s" data-a="iade-foto" data-id="'+esc(x.id)+'">Fotoğraflar ('+x.foto_n+')</button>':'')
+      +((x.state==='onay'||x.state==='kismi')?' <button class="btn s" data-a="iade-durum" data-id="'+esc(x.id)+'" data-v="tamam">Ücreti iade ettim</button>':'')+'</td></tr>'}).join('')
   +'</tbody></table>':'<div class="empty">İade talebi yok.</div>';
  $('#main').innerHTML=h+'</div>'};
 
@@ -2990,6 +3010,8 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]
  else if(a==='sip-iade-liste'){CUR.ist='';V.iade().catch(fail)}
  else if(a==='go-siparis'){V.siparis().catch(fail)}
  else if(a==='iseg'){CUR.ist=b.dataset.v;V.iade().catch(fail)}
+ else if(a==='iade-kabul'){var kx=(CUR.iadeler||[]).filter(function(z){return z.id===b.dataset.id})[0];if(kx)iadeKabul(kx)}
+ else if(a==='iade-foto'){api('/yp/returns/'+b.dataset.id+'/fotolar').then(function(fr){modal('İade fotoğrafları',(fr.fotolar||[]).map(function(s){return '<img src="'+s+'" alt="İade fotoğrafı" style="max-width:100%;margin:6px 0;border-radius:8px">'}).join('')||'<div class="empty">Fotoğraf yok.</div>')}).catch(fail)}
  else if(a==='iade-durum'){var id=b.dataset.id,v2=b.dataset.v;
    var send=function(){api('/yp/returns/'+id+'/state',{method:'POST',body:{state:v2}}).then(function(){toast(v2==='onay'?'İade onaylandı, stok geri eklendi':'Güncellendi');V.iade()}).catch(fail)};
    if(v2==='onay')ask('İade onaylansın mı? Ürünler stoğa geri eklenir ve açık pazaryerlerine bildirilir.','Onayla').then(send);else send()}

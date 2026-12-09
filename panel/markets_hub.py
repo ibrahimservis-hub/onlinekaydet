@@ -42,7 +42,7 @@ VERIFIED = {"trendyol": True, "hepsiburada": True, "n11": True, "ciceksepeti": F
 
 def _name(mk: str) -> str:
     return FOOD.get(mk) or ch.MARKETS[mk]["name"]
-INTERVAL = int(os.environ.get("MARKET_PULL_S", "90"))
+INTERVAL = int(os.environ.get("MARKET_PULL_S", "60"))   # aktif pazaryerleri her 60 saniyede bir taranır
 _TOK = {}                      # Pazarama erişim anahtarı önbelleği
 
 

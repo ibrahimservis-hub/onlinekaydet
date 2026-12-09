@@ -39,7 +39,7 @@ from logo_adres import logo_url
 CARGOS = {"aras": "Aras Kargo", "yurtici": "Yurtiçi Kargo", "mng": "MNG Kargo", "ptt": "PTT Kargo",
           "surat": "Sürat Kargo", "ups": "UPS", "sendeo": "Sendeo", "hepsijet": "HepsiJET",
           "trendyol_express": "Trendyol Express", "kolaygelsin": "Kolay Gelsin", "elden": "Elden teslim"}
-RSTATES = {"talep": "İade talebi", "onay": "Onaylandı", "red": "Reddedildi", "tamam": "Tamamlandı"}
+RSTATES = {"talep": "İade talebi", "onay": "Onaylandı", "kismi": "Kısmi onay", "red": "Reddedildi", "tamam": "Tamamlandı"}
 RREASONS = ("bedeni olmadi", "kusurlu urun", "yanlis urun", "begenmedim", "gec teslim", "diger")
 SORTS = {"yeni": [("seq", -1)], "eski": [("seq", 1)], "tutar": [("total", -1)], "tutar_a": [("total", 1)]}
 
@@ -591,7 +591,7 @@ def register(api_router, db, deps):
         f = {}
         if state in RSTATES:
             f["state"] = state
-        rows = await db.yp_returns.find(f, {"_id": 0}).to_list(2000)
+        rows = await db.yp_returns.find(f, {"_id": 0, "fotolar": 0}).to_list(2000)
         qq = _t(q, 60).upper()
         if qq:
             rows = [r for r in rows if qq in (r.get("no", "") + r.get("order_no", "")).upper()]
@@ -640,6 +640,62 @@ def register(api_router, db, deps):
         await db.yp_returns.insert_one(dict(r))
         return {"ok": True, "item": r}
 
+    async def _iade_kabul(r, girdi, note, fotolar):
+        """İade kabulü: her satırda kabul edilen adet girilir. Tamamı kabul edilirse onay, bir kısmı
+        kabul edilirse kısmi onay, hiçbiri kabul edilmezse red olur. Kısmi onay ve red notsuz kaydedilmez.
+        Yalnız kabul edilen adet kadar stok geri eklenir; stok girişi pazaryerlerine de bildirilir."""
+        if r.get("state", "talep") != "talep":
+            raise HTTPException(422, "Yalnızca talep aşamasındaki iade kabul edilebilir")
+        kabul = {}
+        for g in (girdi or [])[:80]:
+            try:
+                i = int((g or {}).get("i"))
+            except (TypeError, ValueError):
+                raise HTTPException(422, "İade satırı geçersiz")
+            if not 0 <= i < len(r.get("items") or []):
+                raise HTTPException(422, "İade satırı geçersiz")
+            kabul[i] = max(0, min(_int((g or {}).get("qty"), 0), _int(r["items"][i].get("qty"), 1)))
+        items = [dict(it, kabul_qty=kabul.get(i, 0)) for i, it in enumerate(r.get("items") or [])]
+        talep = sum(_int(it.get("qty"), 1) for it in items)
+        kabul_top = sum(it["kabul_qty"] for it in items)
+        yeni = "red" if kabul_top == 0 else ("onay" if kabul_top == talep else "kismi")
+        not_t = _t(note, 400)
+        if yeni != "onay" and not not_t:
+            raise HTTPException(422, "Kısmi onay ve red için not zorunlu")
+        foto_t = []
+        if len(fotolar or []) > 4:
+            raise HTTPException(422, "Bir iadeye en fazla 4 fotoğraf eklenebilir")
+        for f in (fotolar or []):
+            if not isinstance(f, str) or not f.startswith("data:image/") or len(f) > 500000:
+                raise HTTPException(422, "Fotoğraf en fazla 4 adet olabilir; her biri JPG, PNG ya da WEBP ve 350 KB'a kadar olmalı")
+            foto_t.append(f)
+        refund = round(sum(_num(it.get("price")) * it["kabul_qty"] for it in items), 2)
+        st = {"state": yeni, "items": items, "refund": refund, "kabul_at": _now(), "kabul_note": not_t,
+              "foto_n": len(foto_t), "fotolar": foto_t}
+        # durum geçişi atomik: aynı iade iki kez kabul edilip stok iki kez eklenemez
+        res = await db.yp_returns.update_one({"id": r["id"], "state": "talep"}, {"$set": st, "$push": {"timeline": {
+            "at": _now(), "by": "panel", "state": yeni, "note": not_t or RSTATES[yeni]}}})
+        if not res.modified_count:
+            raise HTTPException(409, "İade bu sırada değiştirildi; sayfayı yenileyip tekrar deneyin")
+        for it in items:
+            if it["kabul_qty"] and it.get("product"):
+                await give_stock(db, it["product"], it["kabul_qty"], "iade", r["no"], it.get("variant_id", ""))
+        return {"ok": True, "item": await db.yp_returns.find_one({"id": r["id"]}, {"_id": 0, "fotolar": 0})}
+
+    @api_router.post("/yp/returns/{rid}/kabul")
+    async def ret_kabul(rid: str, payload: dict, _=Depends(require_admin)):
+        r = await db.yp_returns.find_one({"id": _t(rid, 24)}, {"_id": 0})
+        if not r:
+            raise HTTPException(404, "İade bulunamadı")
+        return await _iade_kabul(r, payload.get("items") or [], payload.get("note"), payload.get("fotolar") or [])
+
+    @api_router.get("/yp/returns/{rid}/fotolar")
+    async def ret_fotolar(rid: str, _=Depends(require_admin)):
+        r = await db.yp_returns.find_one({"id": _t(rid, 24)}, {"_id": 0, "fotolar": 1})
+        if not r:
+            raise HTTPException(404, "İade bulunamadı")
+        return {"fotolar": r.get("fotolar") or []}
+
     @api_router.post("/yp/returns/{rid}/state")
     async def ret_state(rid: str, payload: dict, _=Depends(require_admin)):
         r = await db.yp_returns.find_one({"id": _t(rid, 24)}, {"_id": 0})
@@ -649,14 +705,20 @@ def register(api_router, db, deps):
         if new not in RSTATES:
             raise HTTPException(422, "İade durumu geçersiz")
         cur = r.get("state", "talep")
-        allow = {"talep": ("onay", "red"), "onay": ("tamam",), "red": (), "tamam": ()}
+        allow = {"talep": ("onay", "red"), "kismi": ("tamam",), "onay": ("tamam",), "red": (), "tamam": ()}
         if new != cur and new not in allow.get(cur, ()):
             raise HTTPException(422, "%s durumundan %s durumuna geçilemez" % (RSTATES[cur], RSTATES[new]))
-        if new == "onay":
-            # onayda ürün rafa döner: stok geri eklenir ve açık pazaryerlerine bildirilir
-            for it in r.get("items") or []:
-                if it.get("product"):
-                    await give_stock(db, it["product"], it["qty"], "iade", r["no"], it.get("variant_id", ""))
+        if new in ("onay", "red") and cur == "talep":
+            # tam onay: tüm adetler kabul edilir; red: hiçbiri kabul edilmez (not zorunlu)
+            full = [{"i": i, "qty": it.get("qty", 1)} for i, it in enumerate(r.get("items") or [])]
+            res = await _iade_kabul(r, full if new == "onay" else [], payload.get("note"), [])
+            if new == "onay":
+                try:
+                    import musteri_mail, notify
+                    notify._bg(musteri_mail.yp_olay(db, "iade_onaylandi", await get_order(r["order"]), res["item"]))
+                except Exception:                                  # noqa: BLE001
+                    pass
+            return res
         st = {"state": new}
         if new == "tamam":
             st["refund_at"] = _now()
