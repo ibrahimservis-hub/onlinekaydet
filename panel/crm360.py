@@ -618,8 +618,9 @@ def register(api_router, db, deps):
     async def acc_trends(months: int = 12, _: dict = Depends(require_admin)):
         months = max(3, min(months, 36))
         start = (datetime.now(TR).replace(day=1) - timedelta(days=31 * (months - 1))).replace(day=1).strftime("%Y-%m")
-        txs = await db.cash_transactions.find({"type": {"$in": ["gelir", "gider", "manuel"]}}, {"_id": 0, "type": 1, "amount": 1, "date": 1, "category": 1}).to_list(200000)
-        m = defaultdict(lambda: {"gelir": 0.0, "gider": 0.0, "jobs": 0})
+        # Servis geliri brüt (müşteriden tahsil edilen) olarak yazılır; ustaya giden prim bu gelirin gideridir.
+        txs = await db.cash_transactions.find({"type": {"$in": ["gelir", "gider", "manuel", "teknisyen_prim"]}}, {"_id": 0, "type": 1, "amount": 1, "date": 1, "category": 1}).to_list(200000)
+        m = defaultdict(lambda: {"gelir": 0.0, "gider": 0.0, "prim": 0.0, "jobs": 0})
         cats = defaultdict(float)
         for t in txs:
             k = _month(t.get("date"))
@@ -630,6 +631,9 @@ def register(api_router, db, deps):
             elif t["type"] == "gider":
                 m[k]["gider"] += _f(t["amount"])
                 cats[t.get("category") or "Diğer"] += _f(t["amount"])
+            elif t["type"] == "teknisyen_prim":
+                m[k]["prim"] += _f(t["amount"])
+                cats["Usta primi"] += _f(t["amount"])
         for j in await _load(months * 31):
             k = _month(j.get("completed_at"))
             if k in m and j.get("status") in DONE:
@@ -638,12 +642,14 @@ def register(api_router, db, deps):
         prev = None
         for k in sorted(m):
             v = m[k]
-            net = v["gelir"] - v["gider"]
-            rows.append({"month": k, "income": round(v["gelir"], 2), "expense": round(v["gider"], 2), "net": round(net, 2), "margin_pct": round(net * 100 / v["gelir"], 1) if v["gelir"] else 0,
+            gider = v["gider"] + v["prim"]
+            net = v["gelir"] - gider
+            rows.append({"month": k, "income": round(v["gelir"], 2), "expense": round(gider, 2), "usta_primi": round(v["prim"], 2), "gider_disi": round(v["gider"], 2),
+                         "net": round(net, 2), "margin_pct": round(net * 100 / v["gelir"], 1) if v["gelir"] else 0,
                          "jobs": v["jobs"], "avg_ticket": round(v["gelir"] / v["jobs"], 2) if v["jobs"] else 0,
                          "growth_pct": round((v["gelir"] - prev) * 100 / prev, 1) if prev else None})
             prev = v["gelir"] or prev
-        tot = {"income": round(sum(r["income"] for r in rows), 2), "expense": round(sum(r["expense"] for r in rows), 2)}
+        tot = {"income": round(sum(r["income"] for r in rows), 2), "expense": round(sum(r["expense"] for r in rows), 2), "usta_primi": round(sum(r["usta_primi"] for r in rows), 2)}
         tot["net"] = round(tot["income"] - tot["expense"], 2)
         return {"months": rows, "total": tot, "expense_by_category": sorted(({"category": k, "amount": round(v, 2)} for k, v in cats.items()), key=lambda x: -x["amount"])[:12]}
 
