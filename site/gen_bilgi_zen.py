@@ -58,17 +58,45 @@ DM = (['Demo hesabınız için ad, telefon ve firma adı yeterlidir.', 'Birkaç 
   ['Demoyu açıp hiç gezmemek.', 'Yalnız yönetim panelini denemek, usta uygulamasını atlamak.'],
   [('Demo ne kadar süre açık kalır?', 'Demo hesabı 7 gün açık kalır.'), ('Kart bilgisi gerekir mi?', 'Kayıt ve kart bilgisi gerekmez.')])
 P['iletisim.html'] = IL; P['demo.html'] = DM
-def blok(h, s, q):
-    return ('<!--BZ-->' + STIL + sec('Başlamadan önce', L(h)) + sec('Sık yapılan hatalar', L(s), tint=True) + QA(q) + '<!--/BZ-->')
+MUH = """<h3>1. Kasa hareketi girin</h3>
+<p>Gelir ve giderleri kasa hareketi olarak ayrı ayrı girin. Virman iki hesap arasında para aktarır ve toplam bakiyeyi değiştirmez. İş kaydına bağlı gelir kasa bakiyesini doğrudan artırmaz; nakit girişi, teknisyen firmaya ödeme yaptığında (teknisyen ödemesi) kasaya işlenir.</p>
+<h3>2. Teknisyen hesabını takip edin</h3>
+<p>İş bedelinden firmanın payı teknisyen borcu olarak yazılır. Teknisyen bu borcu ödediğinde teknisyen ödemesi kaydedilir. Teknisyenin kendi payı (prim) kâr-zarar tablosunda gider olarak görünür.</p>
+<h3>3. Müşteri carisini izleyin</h3>
+<p>Müşteri Carisi ekranında her müşterinin bakiyesi açılış bakiyesi artı borç eksi tahsilat olarak hesaplanır. Bakiyesi sıfır olan müşteriler listede görünmez. Bir müşterinin ekstresini tarih aralığıyla açıp CSV olarak indirebilirsiniz; dosya noktalı virgülle ayrılır ve Excel’de Türkçe karakterlerle açılır.</p>
+<h3>4. Açılış bakiyesini (devir) girin</h3>
+<p>Sisteme geçtiğiniz gün her müşterinin mevcut borcunu ya da alacağını devir bakiyesi olarak girin. Aktif bir dönem kilidi varken devir bakiyesi değiştirilemez.</p>
+<h3>5. Ay kapanışında dönemi kilitleyin</h3>
+<p>Dönem kilidi (ay kapanışı) alanına kilit tarihini girin. Bu tarihe kadar olan kasa hareketleri eklenemez, değiştirilemez ve silinemez. Kapanmış bir ayda yanlışlıkla değişiklik yapılmasını bu engeller.</p>
+<h3>6. Nakit akış tahminine bakın</h3>
+<p>Nakit Akış Tahmini ekranında 7 ile 180 gün arasında bir ufuk seçin. Vade günü ve maaş günü ayarları ödemelerin zamanını belirler. Tahmin açılış nakdini kasa hareketlerinden ve teknisyen ödemelerinden alır; açık müşteri bakiyeleri nakit sayılmaz. En düşük bakiyeyi ve riskli haftayı gösterir.</p>
+<h3>7. Kâr ve KDV’yi kontrol edin</h3>
+<p>Aylık kâr-zarar tablosunda Usta primi ayrı bir sütun olarak görünür ve giderlere dahil edilir. Satışta fiyatlar KDV dahil girildiyse KDV oradan ayrıştırılır; faturalı giderlerdeki KDV indirilecek KDV olarak hesaplanır.</p>
+"""
+STK = """<p>Sayım sırasında satış durdurulmaz. Sistem oturum açıldığı andaki stoğu dondurur, sayım sürerken yapılan satışlar kayıtta kalır ve kapanışta yalnızca sayım farkı uygulanır.</p>
+<h3>1. Oturumu açın</h3>
+<p>Depo ve sayım ekranındaki Stok sayımı kartında Yeni sayım oturumu başlat düğmesine basın. Aynı anda yalnızca bir açık oturum olabilir. Tek oturumda en fazla 10.000 ürün sayılır; daha büyük depoyu kategoriye göre bölerek sayın. Oturumu yalnızca yönetici hesapları açabilir ve kapatabilir.</p>
+<h3>2. Sayın ve kaydedin</h3>
+<p>Sayımı kaydet ile sayanın adını ve her ürünün sayılan miktarını girin. Bir ürünün ikinci sayımını ilk sayanla aynı kişi yapamaz. İki sayım aynı miktarı verir ve farklı kişilerce girilirse ürün Doğrulandı olur. Miktarlar farklıysa ürün Uyuşmazlık durumuna geçer.</p>
+<h3>3. Uyuşmazlıkları çözün</h3>
+<p>Uyuşmazlık satırında Çöz’e basın, nihai miktarı ve gerekçeyi yazın. Gerekçe zorunludur. Çözülen satır bir daha sayılamaz.</p>
+<h3>4. Sayımı tamamlayın</h3>
+<p>Sayımı tamamla ve stokları düzelt düğmesi yalnızca her satır Doğrulandı ya da Çözüldü olduğunda çalışır. Henüz sayılmamış ürünler varsa Yalnız sayılan ürünlerle kapat seçeneğiyle onları oturumdan çıkarabilirsiniz; bu ürünlerin stoku değişmez. Her ürün için fark, nihai miktar eksi sayım anındaki defter stoğu olarak hesaplanır ve yalnızca bu fark uygulanır. Her düzeltme “sayım” kaynağıyla stok hareketi olarak kaydedilir. Stoğu sayımdan bağımsız olarak doğrudan değiştirme yolu kapalıdır; düzeltme yalnızca oturum üzerinden yapılır.</p>
+<h3>5. Tutanağı alın, gerekirse iptal edin</h3>
+<p>Tutanak düğmesi oturumun CSV dökümünü verir. Açık bir oturum İptal et ile kapatılabilir ve bu işlem stoğa dokunmaz. Tamamlanmış bir oturum iptal edilemez.</p>
+"""
+REHBER = {'bilgi-kasa-ve-muhasebe.html': sec('Muhasebe: işlemler adım adım', MUH, sid='muhasebe-adimlar') + sec('Stok sayımı: adım adım', STK, tint=True, sid='stok-sayimi-adimlar')}
+def blok(h, s, q, g=''):
+    return ('<!--BZ-->' + STIL + g + sec('Başlamadan önce', L(h)) + sec('Sık yapılan hatalar', L(s), tint=True) + QA(q) + '<!--/BZ-->')
 def isle(fn):
     t = open(fn, encoding='utf-8').read()
     t = re.sub(r'<!--BZ-->.*?<!--/BZ-->', '', t, flags=re.S)
     t = re.sub(r'<script type="application/ld\+json" data-bz>.*?</script>', '', t, flags=re.S)
-    h, s, q = P[fn]
+    h, s, q = P[fn]; g = REHBER.get(fn, '')
     if 'Diğer rehberler' in t: i = t.rindex('<section', 0, t.index('Diğer rehberler'))
     elif '<section id="kayit"' in t: i = t.index('<section id="kayit"')
     else: i = t.index('</main>')
-    t = t[:i] + blok(h, s, q) + t[i:]
+    t = t[:i] + blok(h, s, q, g) + t[i:]
     t = t.replace('</head>', ldq(q) + '</head>', 1)
     open(fn, 'w', encoding='utf-8').write(t)
 if __name__ == '__main__':
