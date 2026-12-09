@@ -297,7 +297,7 @@ BILGI_TEMIZ = [
 ARAMA_KUTU = ('<form action="/bilgi-bankasi.html" class="araf" role="search" style="margin:14px 0">'
               '<input type="search" name="q" placeholder="Bilgi bankasında ara" aria-label="Bilgi bankasında ara">'
               '<button class="btn dolu" type="submit">Ara</button></form>')
-TOC_JS = ('<script>(function(){var h=[].slice.call(document.querySelectorAll("main h2"));if(h.length<3)return;'
+TOC_JS = ('<script>(function(){var h=[].slice.call(document.querySelectorAll("main h2")).filter(function(x){return !/Diğer rehberler|İlgili sayfalar|Sık sorulan|Teklif|Hemen|Bu rehber/.test(x.textContent)});if(h.length<3)return;'
           'var n=document.createElement("nav");n.className="bbtoc";n.setAttribute("aria-label","Bu sayfada");'
           'n.innerHTML="<b>Bu sayfada</b>";var ul=document.createElement("ol");h.forEach(function(x,i){'
           'if(!x.id)x.id="adim-"+(i+1);var li=document.createElement("li"),a=document.createElement("a");'

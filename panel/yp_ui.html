@@ -2745,7 +2745,7 @@ V.apiek=async function(){var r=await api('/yp/api-anahtar');var h=head('API anah
 
 V.gbildirim=async function(){var r=await api('/yp/geri-bildirim');var T={sikayet:'Şikayet',oneri:'Öneri',tesekkur:'Teşekkür'};var h=head('Şikayet ve öneriler','Web sitenizdeki form buraya düşer. '+(r.yeni?'<b>'+r.yeni+' yeni</b>':''),'');
  h+=ekCard('Gelenler',r.rows.length?r.rows.map(function(x){return '<div class="row" style="grid-template-columns:1fr auto;gap:10px"><div><div class="t">'+(T[x.tur]||x.tur)+' · '+esc(x.ad||'İsimsiz')+' <small class="note">'+esc(x.iletisim)+'</small></div><div style="margin:4px 0">'+esc(x.mesaj)+'</div><div class="m">'+esc(x.created_at.slice(0,16).replace('T',' '))+' · Durum: '+esc(x.durum)+(x.cevap?' · Cevap: '+esc(x.cevap):'')+'</div></div><div style="display:grid;gap:6px"><button class="btn s" data-a="ek-gb" data-id="'+x.id+'" data-d="inceleniyor">İnceleniyor</button><button class="btn p" data-a="ek-gb" data-id="'+x.id+'" data-d="cozuldu">Çözüldü</button></div></div>'}).join(''):'<div class="note">Henüz kayıt yok.</div>');
- $('#main').innerHTML=h};
+ var ro=await api('/yp/rehber-oy').catch(function(){return {rows:[]}});h+=ekCard('Rehberler: yardımcı oldu mu?',ro.rows.length?'<table class="tb" style="width:100%"><tr><th>Rehber</th><th>Evet</th><th>Hayır</th></tr>'+ro.rows.map(function(x){return '<tr><td>'+esc(x.slug)+'</td><td>'+x.evet+'</td><td>'+x.hayir+'</td></tr>'}).join('')+'</table>':'<div class="m">Henüz oy yok.</div>');$('#main').innerHTML=h};
 
 function ekV(id){return ($('#'+id)||{}).value||''}
 function syDur(d){return {bekliyor:'Bekliyor',sayildi:'Sayıldı, doğrulama bekliyor',dogrulandi:'Doğrulandı',uyusmazlik:'Uyuşmazlık',cozuldu:'Çözüldü'}[d]||d}
