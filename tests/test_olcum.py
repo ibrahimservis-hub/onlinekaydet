@@ -37,6 +37,8 @@ chk(call("PUT", "/yp/integrations/meta_pixel", json={"keys": {"id": "12345678901
 chk(call("PUT", "/yp/integrations/tiktok_pixel", json={"keys": {"id": "123456789"}}).json().get("ok") is True, "tiktok kaydet")
 chk(call("PUT", "/yp/integrations/search_console", json={"keys": {"id": "abc_DEF-123"}}).json().get("ok") is True, "gsc kaydet")
 
+_th = next(x["slug"] for x in call("GET", "/brand").json()["themes"] if not x.get("premium"))
+chk(call("PUT", "/brand", json={"theme": _th}).status_code == 200, "tema seçimi")
 r = site("index.html")
 chk(r.status_code == 200, "ana sayfa %s" % r.status_code)
 h = r.text

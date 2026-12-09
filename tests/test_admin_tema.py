@@ -30,6 +30,17 @@ with TestClient(s.app) as c:
     def no_token_for_firm_user():
         r = c.post(f"/api/admin/firms/{F}/scoped-token", headers=O); assert r.status_code in (401, 403), r.status_code
     t("firma kullanıcısı başka firma için jeton alamaz", no_token_for_firm_user)
+    def content_roundtrip():
+        html = "<!DOCTYPE html><html><head><title>Test</title></head><body><main><h1>Yönetimden değişen başlık</h1><p>" + "Metin. " * 20 + "</p></main></body></html>"
+        r = c.put("/api/site/edit", headers=FT, json={"html": html, "page": ""}); assert r.status_code == 200, r.text
+        g = c.get("/api/site/edit", headers=FT).json(); assert "Yönetimden değişen başlık" in g.get("html", ""), "kaydedilen içerik geri gelmiyor"
+    t("admin firma adına ana sayfa içeriğini kaydeder ve geri okur", content_roundtrip)
+    def logo_roundtrip():
+        png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+        r = c.put("/api/site/logo", headers=FT, json={"data": png}); assert r.status_code == 200, r.text
+        assert c.get("/api/site/logo", headers=FT).json().get("data") == png, "logo geri gelmiyor"
+        assert c.get("/api/site/logo", headers=O).json().get("data") == png, "müşteri logoyu görmüyor"
+    t("admin firma logosunu değiştirir, müşteri görür", logo_roundtrip)
 print("OK", len(ok)); [print(" +", n) for n in ok]
 for n, e in bad: print(" FAIL", n, e)
 sys.exit(1 if bad else 0)

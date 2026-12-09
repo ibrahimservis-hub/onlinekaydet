@@ -53,7 +53,9 @@ with TestClient(s.app) as c:
     def mus():
         r = c.post("/api/yp/musavir", headers=O, json={"ad": "Ali Bey", "gun": 7}); assert r.status_code == 200, r.text
         yol = r.json()["yol"]
-        o = c.get(yol + "/ozet?ay=2026-11"); assert o.status_code == 200 and o.json()["gelir"] >= 1500.5, o.text
+        o = c.get(yol + "/ozet?ay=2026-11"); assert o.status_code == 200 and o.json()["gelir"] >= 1300, o.text
+        from datetime import datetime as _dt; _bu = _dt.now().strftime("%Y-%m")  # tahsilat tarih verilmezse bugüne yazılır
+        o = c.get(yol + "/ozet?ay=" + _bu); assert o.status_code == 200 and o.json()["gelir"] >= 1500.5, o.text
         assert "Tarih;Tür" in c.get(yol + "/csv?ay=2026-11").text
         assert "Mali müşavir" in c.get(yol + "?ay=2026-11").text
         assert c.get("/api/public/musavir/yanlis/ozet").status_code == 404

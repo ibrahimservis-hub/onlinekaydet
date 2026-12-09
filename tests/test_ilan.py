@@ -16,7 +16,7 @@ with TestClient(s.app) as c:
     F = r.json()["id"]; O = tok(c, "em@x.com", "sifre12345")
     async def setup():
         f = await s.db.main().firms.find_one({"id": F}, {"_id": 0, "db": 1})
-        await s.db.firm(f["db"]).app_settings.update_one({"_id": "brand"}, {"$set": {"theme": "n121-lux-emlakci"}}, upsert=True)
+        await s.db.firm(f["db"]).app_settings.update_one({"_id": "brand"}, {"$set": {"theme": "c05-emlak"}}, upsert=True)
         await s.db.main().firm_domains.insert_one({"id": "dv9", "domain": "emlak-test.com", "firm_id": F, "db": f["db"], "status": "yayinda"})
     c.portal.call(setup)
     import domains; domains._cache["t"] = 0

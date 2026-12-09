@@ -17,6 +17,8 @@ d = rq.post(U + "/public/demo", json={"name": "Marka Test", "phone": "0553100088
 tok = rq.post(U + "/auth/login", json={"email": d["email"], "password": d["password"]}).json()["token"]
 H = {"Authorization": "Bearer " + tok}
 fid = str(_jwt.decode(tok, options={"verify_signature": False}).get("firm")).rsplit("_f_", 1)[-1]
+_th = next(x["slug"] for x in rq.get(U + "/brand", headers=H).json()["themes"] if not x.get("premium"))
+rq.put(U + "/brand", headers=H, json={"theme": _th})  # site yayını için tema seçili olmalı
 ok = fail = 0
 def chk(c, m):
     global ok, fail
