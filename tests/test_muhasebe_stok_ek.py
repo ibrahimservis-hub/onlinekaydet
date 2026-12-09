@@ -84,7 +84,14 @@ with TestClient(s.app) as c:
     def sayim():
         r = c.post("/api/yp/stok/sayim", headers=O, json={"items": [{"barcode": "869111", "sayilan": 10}, {"barcode": "yok", "sayilan": 1}]}).json()
         assert r["farklar"][0]["fark"] == -4 and not r["uygulandi"] and r["eksik_toplam"] == 4, r
-        r = c.post("/api/yp/stok/sayim", headers=O, json={"uygula": True, "items": [{"barcode": "869111", "sayilan": 10}]}).json(); assert r["duzeltilen"] == 1
+        onceki = c.get("/api/yp/hizli/bul?kod=SUT1", headers=O).json()["urun"]["stock"]
+        r = c.post("/api/yp/stok/sayim", headers=O, json={"uygula": True, "items": [{"barcode": "869111", "sayilan": 10}]}); assert r.status_code == 409, "doğrudan düzeltme kapalı olmalı"
+        assert c.get("/api/yp/hizli/bul?kod=SUT1", headers=O).json()["urun"]["stock"] == onceki, "denetimsiz düzeltme stoğu değiştirmemeli"
+        # düzeltme yalnızca doğrulanmış sayım oturumuyla yapılır: iki farklı sayan, 10 adet
+        oid = c.post("/api/yp/stok/sayim-oturum", headers=O, json={"name": "Test sayımı"}).json()["id"]
+        c.post("/api/yp/stok/sayim-oturum/%s/say" % oid, headers=O, json={"sayan": "Ali", "items": [{"barcode": "869111", "miktar": 10}]})
+        c.post("/api/yp/stok/sayim-oturum/%s/say" % oid, headers=O, json={"sayan": "Veli", "items": [{"barcode": "869111", "miktar": 10}]})
+        assert c.post("/api/yp/stok/sayim-oturum/%s/tamamla" % oid, headers=O, json={"sadece_sayilanlar": True}).status_code == 200
         assert c.get("/api/yp/hizli/bul?kod=SUT1", headers=O).json()["urun"]["stock"] == 10
     t("sayım", sayim)
     def toplu():

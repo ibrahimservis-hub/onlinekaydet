@@ -224,6 +224,9 @@ def register(api_router, db, deps):
                 continue
             farklar.append({"product": p["id"], "ad": p.get("name", ""), "sistem": sistem, "sayilan": sayilan, "fark": sayilan - sistem})
         uygula = bool(payload.get("uygula"))
+        if uygula:
+            # doğrudan stok düzeltmesi denetimsiz olduğu için kapatıldı: düzeltme yalnızca doğrulanmış sayım oturumuyla yapılır
+            raise HTTPException(409, "Doğrudan stok düzeltmesi kapalı. Sayım oturumu açıp doğrulanmış sayımla tamamlayın (/yp/stok/sayim-oturum).")
         uygulanan = 0
         if uygula:
             ref = _id()
