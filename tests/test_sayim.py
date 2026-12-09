@@ -12,6 +12,7 @@ def tok(c, e, p): r = c.post("/api/auth/login", json={"email": e, "password": p}
 with TestClient(s.app) as c:
     A = tok(c, "admin@servis.com", "admin123")
     r = c.post("/api/admin/firms", headers=A, json={"name": "Sayim Test", "email": "sayim@x.com", "password": "sifre12345", "package": "tam", "sector": "eticaret"}); assert r.status_code == 200, r.text
+    F_ID = r.json()["id"]
     O = tok(c, "sayim@x.com", "sifre12345")
     for body in ({"name": "Süt", "price": 30, "stock": 10, "barcode": "SAY1", "sku": "S1", "cost": 12.5},
                  {"name": "Peynir", "price": 90, "stock": 4, "barcode": "SAY2", "sku": "S2", "cost": 40}):
@@ -44,7 +45,7 @@ with TestClient(s.app) as c:
     def kapat():
         oid = holder["id"]
         r = c.post("/api/yp/stok/sayim-oturum/%s/tamamla" % oid, headers=O, json={}); assert r.status_code == 200, r.text
-        j = r.json(); assert j["duzeltilen"] == 2, j; assert j["kayma_adet"] == 0, j
+        j = r.json(); assert j["duzeltilen"] == 2, j; assert j["satis_sirasinda"] == 0, j
         det = c.get("/api/yp/stok/sayim-oturum/%s" % oid, headers=O).json()
         assert det["status"] == "tamamlandi" and det["kapsam"] == "tam"
         p1 = c.get("/api/yp/hizli/bul?kod=SAY1", headers=O).json()["urun"]["stock"]; p2 = c.get("/api/yp/hizli/bul?kod=SAY2", headers=O).json()["urun"]["stock"]
@@ -74,10 +75,28 @@ with TestClient(s.app) as c:
         r = c.post("/api/yp/stok/sayim-oturum/%s/tamamla" % oid, headers=O, json={"sadece_sayilanlar": True}); assert r.status_code == 200, r.text
         assert c.get("/api/yp/stok/sayim-oturum/%s" % oid, headers=O).json()["kapsam"] == "kismi"
     t("kısmi sayım: yalnız sayılan ürünlerle kapanır", kismi)
+    def satis_devam():
+        """Sayım açıkken satış sürer; sayımdan sonra yapılan satış kapanışta korunur, yalnız sayım farkı uygulanır."""
+        oid = c.post("/api/yp/stok/sayim-oturum", headers=O, json={"name": "Satış sırasında"}).json()["id"]
+        c.post("/api/yp/stok/sayim-oturum/%s/say" % oid, headers=O, json={"sayan": "Ali", "items": [{"barcode": "SAY1", "miktar": 9}]})
+        c.post("/api/yp/stok/sayim-oturum/%s/say" % oid, headers=O, json={"sayan": "Veli", "items": [{"barcode": "SAY1", "miktar": 9}]})
+        async def sat():
+            from stok_ek import _stok_log
+            f = await s.db.main().firms.find_one({"id": F_ID}, {"_id": 0, "db": 1}); d = s.db.firm(f["db"])
+            pr = await d.yp_products.find_one({"barcode": "SAY1"}, {"_id": 0, "id": 1, "stock": 1})
+            await d.yp_products.update_one({"barcode": "SAY1"}, {"$inc": {"stock": -2}})
+            await _stok_log(d, pr["id"], -2, pr["stock"], pr["stock"] - 2, "satis", "siparis-1")
+        c.portal.call(sat)
+        assert c.get("/api/yp/hizli/bul?kod=SAY1", headers=O).json()["urun"]["stock"] == 7, "sayım sırasında satış yapılabilmeli"
+        r = c.post("/api/yp/stok/sayim-oturum/%s/tamamla" % oid, headers=O, json={"sadece_sayilanlar": True}); assert r.status_code == 200, r.text
+        j = r.json(); assert j["satis_sirasinda"] == 1, j
+        assert c.get("/api/yp/hizli/bul?kod=SAY1", headers=O).json()["urun"]["stock"] == 7, "sayılan 9, sonra 2 satış: 7 olmalı"
+    t("sayım açıkken satış sürer; sayım sonrası satış kapanışta korunur", satis_devam)
     def iptal():
+        onceki = c.get("/api/yp/hizli/bul?kod=SAY1", headers=O).json()["urun"]["stock"]
         r = c.post("/api/yp/stok/sayim-oturum", headers=O, json={"name": "İptal"}); oid = r.json()["id"]
         assert c.post("/api/yp/stok/sayim-oturum/%s/iptal" % oid, headers=O).status_code == 200
-        assert c.get("/api/yp/hizli/bul?kod=SAY1", headers=O).json()["urun"]["stock"] == 9, "iptal stok değiştirmemeli"
+        assert c.get("/api/yp/hizli/bul?kod=SAY1", headers=O).json()["urun"]["stock"] == onceki, "iptal stok değiştirmemeli"
     t("açık oturum iptal edilir, stok değişmez", iptal)
     def yetki():
         c.cookies.clear(); assert c.get("/api/yp/stok/sayim-oturum").status_code in (401, 403)

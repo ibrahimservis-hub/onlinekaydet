@@ -42,7 +42,7 @@ def _totals(lines):
         if ln.get("nihai") is None:
             continue
         adet_say += 1
-        fark = ln["nihai"] - ln["sistem"]
+        fark = ln["nihai"] - ln.get("defter", ln["sistem"])
         deger = fark * _f(ln.get("maliyet"))
         if fark < 0:
             eksik += -fark; eksik_deger += -deger
@@ -128,6 +128,7 @@ def register(api_router, db, deps):
             if ln["durum"] == "cozuldu":
                 hatalar.append({"kod": kod, "hata": "Çözülmüş satır yeniden sayılamaz"}); continue
             ln["sayimlar"].append({"sayan": sayan, "miktar": miktar, "at": _now()})
+            ln["sayim_zaman"] = ln["sayimlar"][-1]["at"]
             ln["durum"] = _durum(ln)
             ln["nihai"] = miktar if ln["durum"] == "dogrulandi" else None
             kaydedilen += 1
@@ -167,23 +168,31 @@ def register(api_router, db, deps):
         bekleyen = [ln for ln in o["lines"] if ln["durum"] not in ("dogrulandi", "cozuldu")]
         if bekleyen:
             raise HTTPException(422, "%d satır henüz doğrulanmadı veya çözülmedi (ör. %s)" % (len(bekleyen), bekleyen[0].get("ad", "")))
-        duzeltilen, kayma = 0, []
+        duzeltilen, satis_sirasinda = 0, 0
+        basla = o.get("created_at") or ""
+        sayilan_ids = [ln["product"] for ln in o["lines"] if ln["nihai"] is not None]
+        hareketler = await db.yp_stock_log.find({"product": {"$in": sayilan_ids}, "source": {"$ne": "sayim"}},
+                                                {"_id": 0, "product": 1, "delta": 1, "at": 1}).to_list(500000) if sayilan_ids else []
         for ln in o["lines"]:
             if ln["nihai"] is None:
                 continue
-            p = await db.yp_products.find_one({"id": ln["product"]}, {"_id": 0, "stock": 1})
-            if not p:
-                continue
-            current = _i(p.get("stock")) or 0
-            if current != ln["sistem"]:
-                kayma.append({"ad": ln["ad"], "donuk": ln["sistem"], "guncel": current})
-            if current != ln["nihai"]:
-                await db.yp_products.update_one({"id": ln["product"]}, {"$set": {"stock": ln["nihai"]}})
-                await _stok_log(db, ln["product"], ln["nihai"] - current, current, ln["nihai"], "sayim", oid)
+            zaman = ln.get("sayim_zaman") or basla
+            # sayım anındaki defter stoğu: açılış anlık görüntüsü + sayımdan önceki hareketler
+            ln["defter"] = ln["sistem"] + sum(h["delta"] for h in hareketler if h["product"] == ln["product"] and basla < h.get("at", "") <= zaman)
+            if any(h["product"] == ln["product"] and h.get("at", "") > zaman for h in hareketler):
+                satis_sirasinda += 1   # sayım sonrasında yapılan satışlar korunur, yalnız sayım farkı uygulanır
+            fark = ln["nihai"] - ln["defter"]
+            if fark:
+                p = await db.yp_products.find_one({"id": ln["product"]}, {"_id": 0, "stock": 1})
+                if not p:
+                    continue
+                current = _i(p.get("stock")) or 0
+                await db.yp_products.update_one({"id": ln["product"]}, {"$inc": {"stock": fark}})
+                await _stok_log(db, ln["product"], fark, current, current + fark, "sayim", oid)
                 duzeltilen += 1
         t = _totals(o["lines"])
         await db.stok_oturum.update_one({"id": oid}, {"$set": {"status": "tamamlandi", "closed_at": _now(), "closed_by": user.get("name") or user.get("email", ""), "totals": t, "lines": o["lines"], "kapsam": "kismi" if payload.get("sadece_sayilanlar") else "tam"}})
-        return {"ok": True, "duzeltilen": duzeltilen, "totals": t, "kayma": kayma[:200], "kayma_adet": len(kayma)}
+        return {"ok": True, "duzeltilen": duzeltilen, "totals": t, "satis_sirasinda": satis_sirasinda}
 
     @api_router.post("/yp/stok/sayim-oturum/{oid}/iptal")
     async def oturum_iptal(oid: str, _: dict = adm):
