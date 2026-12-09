@@ -56,6 +56,26 @@ def _dt(s):
         return None
 
 
+def _day(s):
+    d = _dt(s)
+    return d.astimezone(TR).strftime("%Y-%m-%d") if d else ""
+
+
+def _ckey(name, phone):
+    """Müşteri kimliği: telefonun son 10 hanesi; telefon yoksa ada göre."""
+    d = re.sub(r"\D", "", str(phone or ""))
+    if len(d) >= 10:
+        return "t" + d[-10:]
+    return "a" + re.sub(r"\s+", " ", str(name or "").strip().lower())
+
+
+async def _period_locked(dt_str):
+    """Dönem kilidi: kilitli ay (ve öncesi) için kayıt eklenemez, değiştirilemez."""
+    m = _month(dt_str) if dt_str else ""
+    lk = await _DB["app_settings"].find_one({"_id": "period_lock"}, {"_id": 0}) or {}
+    return bool(m and lk.get("until") and m <= lk["until"])
+
+
 def _month(s):
     d = _dt(s)
     return d.astimezone(TR).strftime("%Y-%m") if d else ""
@@ -171,6 +191,8 @@ def score_techs(techs, jobs_period, all_jobs, tech_debt_old):
 
 
 def register(api_router, db, deps):
+    global _DB
+    _DB = db
     require_admin = deps["require_admin"]
     get_current_user = deps["get_current_user"]
 
@@ -669,6 +691,123 @@ def register(api_router, db, deps):
         rows.sort(key=lambda r: -r["age_days"])
         return {"rows": rows, "total": round(sum(r["open"] for r in rows), 2), "buckets": {k: round(v, 2) for k, v in b.items()}}
 
+    @api_router.get("/accounting/donem-kilidi")
+    async def donem_kilidi_get(_: dict = Depends(require_admin)):
+        lk = await db.app_settings.find_one({"_id": "period_lock"}, {"_id": 0}) or {}
+        return {"until": lk.get("until", "")}
+
+    @api_router.put("/accounting/donem-kilidi")
+    async def donem_kilidi_put(payload: dict, user: dict = Depends(require_admin)):
+        """Ay kapanışı: verilen aya kadar (dahil) olan dönemdeki tahsilat ve kasa kayıtları değiştirilemez."""
+        until = str(payload.get("until") or "").strip()
+        if until and not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", until):
+            raise HTTPException(422, "Dönem YYYY-AA biçiminde olmalı")
+        cur = (await db.app_settings.find_one({"_id": "period_lock"}, {"_id": 0}) or {}).get("until", "")
+        if until and cur and until < cur:
+            raise HTTPException(422, "Kilit geri alınamaz; yalnızca ileri alınabilir")
+        await db.app_settings.update_one({"_id": "period_lock"}, {"$set": {"until": until, "by": user.get("email", ""), "at": _now()}}, upsert=True)
+        return {"until": until}
+
+    def _cari_lines(key, jobs, opening):
+        """Bir müşterinin hareketleri: iş borçları ve her tahsilat (kayıtsız eski tahsilatlar tek satır)."""
+        lines = []
+        for j in jobs:
+            if _ckey(j.get("customer_name"), j.get("customer_phone")) != key:
+                continue
+            tot = _f(j.get("total_amount"))
+            if tot > 0:
+                lines.append({"date": _day(j.get("completed_at")), "at": j.get("completed_at") or "", "belge": j.get("job_number") or "", "aciklama": "Servis / iş borcu", "borc": round(tot, 2), "alacak": 0.0})
+            log = j.get("collection_log") or []
+            for e in log:
+                lines.append({"date": _day(e.get("at")), "at": e.get("at") or "", "belge": j.get("job_number") or "", "aciklama": "Tahsilat" + (" — " + e["note"] if e.get("note") else ""), "borc": 0.0, "alacak": round(_f(e.get("amount")), 2)})
+            if not log and _f(j.get("collected_amount")) > 0:
+                lines.append({"date": _day(j.get("collection_at") or j.get("completed_at")), "at": j.get("collection_at") or j.get("completed_at") or "", "belge": j.get("job_number") or "", "aciklama": "Tahsilat (kayıt öncesi)", "borc": 0.0, "alacak": round(_f(j.get("collected_amount")), 2)})
+        lines.sort(key=lambda x: x["at"])
+        return lines
+
+    async def _cari_jobs():
+        return await db.service_jobs.find({"status": {"$in": list(DONE)}}, {"_id": 0, "id": 1, "job_number": 1, "customer_name": 1, "customer_phone": 1, "total_amount": 1, "collected_amount": 1, "completed_at": 1, "collection_at": 1, "collection_log": 1}).to_list(50000)
+
+    @api_router.get("/accounting/musteri-cari")
+    async def cari_list(_: dict = Depends(require_admin)):
+        jobs = await _cari_jobs()
+        ac = {a["_id"]: a for a in await db.cari_acilis.find({}, {"_id": 1, "amount": 1, "date": 1}).to_list(10000)}
+        agg = {}
+        for j in jobs:
+            k = _ckey(j.get("customer_name"), j.get("customer_phone"))
+            r = agg.setdefault(k, {"key": k, "name": j.get("customer_name") or "", "phone": j.get("customer_phone") or "", "borc": 0.0, "tahsilat": 0.0, "son": "", "eski_gun": 0})
+            if not r["name"] and j.get("customer_name"):
+                r["name"] = j["customer_name"]
+            if not r["phone"] and j.get("customer_phone"):
+                r["phone"] = j["customer_phone"]
+            tot, col = _f(j.get("total_amount")), _f(j.get("collected_amount"))
+            r["borc"] += max(tot, 0)
+            r["tahsilat"] += sum(_f(e.get("amount")) for e in (j.get("collection_log") or [])) if j.get("collection_log") else col
+            last = max([x for x in [j.get("completed_at") or "", j.get("collection_at") or ""] + [e.get("at", "") for e in (j.get("collection_log") or [])] if x] or [""])
+            if last > r["son"]:
+                r["son"] = last
+            if tot - col > 0.5:
+                d = _dt(j.get("completed_at"))
+                age = (datetime.now(timezone.utc) - d).days if d else 0
+                r["eski_gun"] = max(r["eski_gun"], age)
+        for k, a in ac.items():
+            if k not in agg:
+                agg[k] = {"key": k, "name": "", "phone": "", "borc": 0.0, "tahsilat": 0.0, "son": "", "eski_gun": 0}
+            agg[k]["acilis"] = round(_f(a.get("amount")), 2)
+        rows = []
+        for r in agg.values():
+            acilis = _f(r.get("acilis"))
+            bak = round(acilis + r["borc"] - r["tahsilat"], 2)
+            rows.append({**r, "borc": round(r["borc"], 2), "tahsilat": round(r["tahsilat"], 2), "acilis": round(acilis, 2), "bakiye": bak})
+        rows = [x for x in rows if abs(x["bakiye"]) > 0.005]                 # yalnızca bakiyesi olan müşteriler
+        rows.sort(key=lambda x: -x["bakiye"])
+        return {"rows": rows, "total": round(sum(x["bakiye"] for x in rows), 2), "alacak": round(sum(x["bakiye"] for x in rows if x["bakiye"] > 0), 2)}
+
+    @api_router.get("/accounting/musteri-cari/{key}/ekstre")
+    async def cari_ekstre(key: str, start: str = "", end: str = "", format: str = "json", _: dict = Depends(require_admin)):
+        jobs = await _cari_jobs()
+        ac = await db.cari_acilis.find_one({"_id": key}, {"_id": 0}) or {}
+        opening_amt = _f(ac.get("amount"))
+        lines = _cari_lines(key, jobs, opening_amt)
+        devir = opening_amt
+        shown = []
+        for x in lines:
+            if start and x["date"] and x["date"] < start:
+                devir += x["borc"] - x["alacak"]
+                continue
+            if end and x["date"] and x["date"] > end:
+                continue
+            shown.append(x)
+        run = devir
+        out = [{"date": start or "", "at": "", "belge": "", "aciklama": "Devir / açılış bakiyesi", "borc": 0.0, "alacak": 0.0, "bakiye": round(devir, 2)}]
+        for x in shown:
+            run = run + x["borc"] - x["alacak"]
+            out.append({**{k: v for k, v in x.items() if k != "at"}, "bakiye": round(run, 2)})
+        toplam_borc = round(sum(x["borc"] for x in shown), 2)
+        toplam_alacak = round(sum(x["alacak"] for x in shown), 2)
+        if format == "csv":
+            import csv, io
+            from fastapi.responses import Response as _R
+            buf = io.StringIO()
+            w = csv.writer(buf, delimiter=";")
+            w.writerow(["Tarih", "Belge", "Açıklama", "Borç", "Alacak", "Bakiye"])
+            for x in out:
+                w.writerow([x["date"], x["belge"], x["aciklama"], f'{x["borc"]:.2f}'.replace(".", ","), f'{x["alacak"]:.2f}'.replace(".", ","), f'{x["bakiye"]:.2f}'.replace(".", ",")])
+            return _R(buf.getvalue().encode("utf-8-sig"), media_type="text/csv; charset=utf-8",
+                      headers={"Content-Disposition": 'attachment; filename="cari-ekstre-%s.csv"' % key, "Cache-Control": "no-store"})
+        return {"key": key, "rows": out, "borc": toplam_borc, "alacak": toplam_alacak, "kapanis": round(run, 2), "acilis": round(opening_amt, 2), "ac_tarih": ac.get("date", "")}
+
+    @api_router.put("/accounting/musteri-cari/{key}/acilis")
+    async def cari_acilis_put(key: str, payload: dict, _: dict = Depends(require_admin)):
+        amt = _f(payload.get("amount"))
+        d = str(payload.get("date") or "").strip()
+        if d and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            raise HTTPException(422, "Tarih YYYY-AA-GG biçiminde olmalı")
+        if await _DB.app_settings.find_one({"_id": "period_lock", "until": {"$nin": ["", None]}}, {"_id": 1}):
+            raise HTTPException(423, "Dönem kilitli: devir bakiyesi değiştirilemez")
+        await db.cari_acilis.update_one({"_id": key}, {"$set": {"amount": round(amt, 2), "date": d, "at": _now()}}, upsert=True)
+        return {"ok": True, "amount": round(amt, 2)}
+
     @api_router.get("/accounting/job-lookup")
     async def job_lookup(number: str, _: dict = Depends(require_admin)):
         j = await db.service_jobs.find_one({"job_number": {"$regex": "^" + re.escape(number.strip()) + "$", "$options": "i"}},
@@ -679,9 +818,11 @@ def register(api_router, db, deps):
 
     @api_router.put("/accounting/jobs/{jid}/collection")
     async def set_collection(jid: str, payload: dict, user: dict = Depends(require_admin)):
-        job = await db.service_jobs.find_one({"id": jid}, {"_id": 0, "id": 1, "total_amount": 1, "collected_amount": 1, "job_number": 1, "customer_name": 1})
+        job = await db.service_jobs.find_one({"id": jid}, {"_id": 0, "id": 1, "total_amount": 1, "collected_amount": 1, "job_number": 1, "customer_name": 1, "collection_log": 1, "collection_at": 1})
         if not job:
             raise HTTPException(404, "İş bulunamadı")
+        if await _period_locked(_now()):
+            raise HTTPException(423, "Bu dönem kilitli: tahsilat kaydedilemez")
         total = _f(job.get("total_amount"))
         mode = payload.get("mode")
         add = _f(payload.get("amount"))
@@ -695,7 +836,11 @@ def register(api_router, db, deps):
                 raise HTTPException(422, "Tutar girin")
         upd["collection_note"] = str(payload.get("note") or "")[:200]
         upd["collection_at"] = _now()
-        await db.service_jobs.update_one({"id": jid}, {"$set": upd})
+        ops = {"$set": upd}
+        delta = round(_f(upd.get("collected_amount", _f(job.get("collected_amount")))) - _f(job.get("collected_amount")), 2)
+        if mode != "veresiye" and abs(delta) > 0.004:                       # her tahsilat tarihli kayıt olarak saklanır (cari ekstre)
+            ops["$push"] = {"collection_log": {"id": str(uuid.uuid4()), "at": upd["collection_at"], "amount": delta, "mode": mode, "note": upd["collection_note"]}}
+        await db.service_jobs.update_one({"id": jid}, ops)
         return {"ok": True, **upd}
 
 

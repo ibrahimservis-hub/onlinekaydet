@@ -2088,6 +2088,8 @@ async def update_cash(tx_id: str, payload: dict, _: dict = Depends(require_admin
         raise HTTPException(status_code=404, detail="Hareket bulunamadı")
     if tx.get("job_id"):
         raise HTTPException(status_code=400, detail="Servis kaydından oluşan hareket doğrudan düzenlenemez; servis kaydını düzenleyin.")
+    if await crm360._period_locked(tx.get("date")) or (payload.get("date") and await crm360._period_locked(payload.get("date"))):
+        raise HTTPException(status_code=423, detail="Bu dönem kilitli: hareket değiştirilemez")
     upd = {k: v for k, v in payload.items() if k in ("amount", "description", "date", "technician_id", "type", "account_id", "category", "payment_method", "party", "staff_id", "receipt_no", "vat_rate", "has_invoice", "invoice_no")}
     if "amount" in upd:
         try:
@@ -2111,6 +2113,8 @@ async def delete_cash(tx_id: str, _: dict = Depends(require_admin)):
         raise HTTPException(status_code=404, detail="Hareket bulunamadı")
     if tx.get("job_id"):
         raise HTTPException(status_code=400, detail="Servis kaydından oluşan hareket silinemez; servis kaydını düzenleyin veya silin.")
+    if await crm360._period_locked(tx.get("date")):
+        raise HTTPException(status_code=423, detail="Bu dönem kilitli: hareket silinemez")
     await db.cash_transactions.delete_one({"id": tx_id})
     return {"ok": True}
 
@@ -2124,6 +2128,8 @@ async def create_cash(payload: CashTxCreate, user: dict = Depends(require_admin)
             raise HTTPException(status_code=400, detail="Seçilen teknisyen bulunamadı")
     doc["id"] = str(uuid.uuid4())
     doc["date"] = doc.get("date") or now_iso()
+    if await crm360._period_locked(doc["date"]):
+        raise HTTPException(status_code=423, detail="Bu dönem kilitli: hareket eklenemez")
     doc["created_by"] = user["id"]
     await db.cash_transactions.insert_one(doc)
     doc.pop("_id", None)

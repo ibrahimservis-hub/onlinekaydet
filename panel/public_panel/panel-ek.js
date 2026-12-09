@@ -321,9 +321,9 @@
   function body() { return $('#spx-body') || document.createElement('div'); }
   function draw() {
     Array.prototype.forEach.call($('#spx-tabs').children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') === TAB); });
-    var hh = $('#spx-h'); if (hh) hh.textContent = ({ kayit: (KY.sc && KY.sc.plural) || 'Kayıtlar', ilan: 'İlanlar', kursiyer: 'Kursiyerler', program: 'Programlar', kaynak: 'Araç / Salon / Masa', rezervasyon: 'Rezervasyonlar', hasta: 'Hasta / müşteri dosyaları', firmalar: 'Firmalar', sitem: 'Sitem — Web Siteniz', siteduz: 'Gelişmiş Düzenleme', domain: 'Alan Adı & Site', paket: 'Paketim', mgayar: 'Mağaza Ayarları', daha: 'Daha Fazlası', bildirim: 'Bildirimler', memnun: 'Müşteri Memnuniyeti', vade: 'Usta Borç Vadesi', harita: 'Günün İş Haritası', moduller: 'Aç/Kapat & Entegrasyonlar', seo: 'SEO · 301 · 404', yeni: 'Yeni Sipariş Gir', pazar: 'Pazaryerleri', yetki: 'Kullanıcılar & Yetkiler', gsc: 'Google Search Console', urunler: 'Ürünler', kanal: 'Ürünler', urunekle: 'Ürün Ekle / Düzenle', m360: 'Müşteri 360', kaynak: 'Kaynak & Arama Analizi', ustapuan: 'Usta Puanlama', ustagecmis: 'Usta İş Geçmişi', cari: 'Cari & Trend', tahsilat: 'Teknisyen Tahsilat', atolye: 'Atölye (Cihaz Teslim Alma)', sohbet: 'Canlı Sohbet', canli: 'Canlı Ziyaretçiler', wa: 'WhatsApp & Bildirim Ayarları', onay: 'Onay Bekleyenler', rapor: 'Rapor Merkezi', kurulum: 'Kurulum Durumu' })[TAB];
+    var hh = $('#spx-h'); if (hh) hh.textContent = ({ kayit: (KY.sc && KY.sc.plural) || 'Kayıtlar', ilan: 'İlanlar', mcari: 'Müşteri Carisi', kursiyer: 'Kursiyerler', program: 'Programlar', kaynak: 'Araç / Salon / Masa', rezervasyon: 'Rezervasyonlar', hasta: 'Hasta / müşteri dosyaları', firmalar: 'Firmalar', sitem: 'Sitem — Web Siteniz', siteduz: 'Gelişmiş Düzenleme', domain: 'Alan Adı & Site', paket: 'Paketim', mgayar: 'Mağaza Ayarları', daha: 'Daha Fazlası', bildirim: 'Bildirimler', memnun: 'Müşteri Memnuniyeti', vade: 'Usta Borç Vadesi', harita: 'Günün İş Haritası', moduller: 'Aç/Kapat & Entegrasyonlar', seo: 'SEO · 301 · 404', yeni: 'Yeni Sipariş Gir', pazar: 'Pazaryerleri', yetki: 'Kullanıcılar & Yetkiler', gsc: 'Google Search Console', urunler: 'Ürünler', kanal: 'Ürünler', urunekle: 'Ürün Ekle / Düzenle', m360: 'Müşteri 360', kaynak: 'Kaynak & Arama Analizi', ustapuan: 'Usta Puanlama', ustagecmis: 'Usta İş Geçmişi', cari: 'Cari & Trend', tahsilat: 'Teknisyen Tahsilat', atolye: 'Atölye (Cihaz Teslim Alma)', sohbet: 'Canlı Sohbet', canli: 'Canlı Ziyaretçiler', wa: 'WhatsApp & Bildirim Ayarları', onay: 'Onay Bekleyenler', rapor: 'Rapor Merkezi', kurulum: 'Kurulum Durumu' })[TAB];
     body().innerHTML = 'Yükleniyor…';
-    ({ kayit: drawKayit, ilan: drawIlan, kursiyer: function () { drawMod('kursiyer'); }, program: function () { drawMod('program'); }, kaynak: function () { drawMod('kaynak'); }, rezervasyon: function () { drawMod('rezervasyon'); }, hasta: function () { drawMod('hasta'); }, firmalar: drawFirmalar, sitem: drawSitem, siteduz: drawSiteEd, domain: drawDomain, paket: drawPaket, mgayar: drawMgAyar, daha: drawDaha, bildirim: drawBildirim, memnun: drawMemnun, vade: drawVade, harita: drawHarita, moduller: drawMod, seo: drawSeo, yeni: drawNew, pazar: drawMkt, yetki: drawUsers, gsc: drawGsc, urunler: drawUrunler, kanal: drawKanal, urunekle: drawUrunEkle, m360: drawM360, kaynak: drawKaynak, ustapuan: drawUstaPuan, ustagecmis: drawUstaGecmis, cari: drawCari, tahsilat: drawTahsilat, atolye: drawAtolye, sohbet: drawSohbet, canli: drawCanli, wa: drawWa, onay: drawOnay, rapor: drawRapor, kurulum: drawKurulum })[TAB]();
+    ({ kayit: drawKayit, ilan: drawIlan, kursiyer: function () { drawMod('kursiyer'); }, program: function () { drawMod('program'); }, kaynak: function () { drawMod('kaynak'); }, rezervasyon: function () { drawMod('rezervasyon'); }, hasta: function () { drawMod('hasta'); }, firmalar: drawFirmalar, sitem: drawSitem, siteduz: drawSiteEd, domain: drawDomain, paket: drawPaket, mgayar: drawMgAyar, daha: drawDaha, bildirim: drawBildirim, memnun: drawMemnun, vade: drawVade, mcari: drawMCari, harita: drawHarita, moduller: drawMod, seo: drawSeo, yeni: drawNew, pazar: drawMkt, yetki: drawUsers, gsc: drawGsc, urunler: drawUrunler, kanal: drawKanal, urunekle: drawUrunEkle, m360: drawM360, kaynak: drawKaynak, ustapuan: drawUstaPuan, ustagecmis: drawUstaGecmis, cari: drawCari, tahsilat: drawTahsilat, atolye: drawAtolye, sohbet: drawSohbet, canli: drawCanli, wa: drawWa, onay: drawOnay, rapor: drawRapor, kurulum: drawKurulum })[TAB]();
   }
 
 
@@ -1816,6 +1816,85 @@
     }).catch(function (e) { body().innerHTML = '<div class="spx-card">Yüklenemedi: ' + esc(e.message) + '</div>'; });
   }
 
+
+  /* --- Müşteri carisi: müşteri bazında bakiye, tarih aralıklı ekstre, devir bakiyesi, dönem kilidi --- */
+  var MC = { key: '', name: '', start: '', end: '' };
+  var mcEnc = function (x) { return encodeURIComponent(x); };
+  var mcDate = function (iso) { return iso ? String(iso).slice(0, 10).split('-').reverse().join('.') : ''; };
+  function mcTable(rows, q) {
+    q = String(q || '').toLowerCase();
+    rows = rows.filter(function (r) { return !q || (r.name + ' ' + r.phone).toLowerCase().indexOf(q) > -1; });
+    if (!rows.length) return '<small style="color:#64748b">' + (q ? 'Aramayla eşleşen müşteri yok.' : 'Bakiyesi olan müşteri yok. İş tamamlanıp tahsilat girildiğinde burada görünür.') + '</small>';
+    return tbl(['Müşteri', 'Borç', 'Tahsilat', 'Devir', 'Bakiye', 'Son hareket', 'Gecikme'], rows.map(function (r) {
+      return tr_([
+        '<b>' + esc(r.name || '—') + '</b><small style="display:block;color:#64748b">' + esc(r.phone || '') + '</small>',
+        TLf(r.borc), TLf(r.tahsilat), TLf(r.acilis),
+        '<b style="color:' + (r.bakiye > 0 ? '#b45309' : '#15803d') + '">' + TLf(r.bakiye) + '</b>',
+        mcDate(r.son),
+        r.eski_gun > 30 ? '<b style="color:#dc2626">' + r.eski_gun + ' gün</b>' : (r.eski_gun ? r.eski_gun + ' gün' : '—')
+      ], 'data-mk="' + esc(r.key) + '" data-mn="' + esc(r.name) + '"');
+    }));
+  }
+  function drawMCari() {
+    body().onclick = mcClick;
+    if (MC.key) return drawMCariEkstre();
+    Promise.all([call('GET', '/accounting/musteri-cari'), call('GET', '/accounting/donem-kilidi')]).then(function (a) {
+      var d = a[0], lk = a[1];
+      var h = grid([
+        stat('Toplam alacak', TLf(d.alacak), d.rows.length + ' müşteride açık bakiye'),
+        stat('Net bakiye', TLf(d.total), 'tüm müşteriler'),
+        stat('Dönem kilidi', lk.until ? esc(lk.until) + ' ve öncesi' : 'Kapalı', lk.until ? 'bu dönemler değiştirilemez' : 'tüm dönemler açık')
+      ]);
+      h += '<div class="spx-card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><b style="margin-right:auto">Müşteri carileri</b><input id="mc_q" placeholder="Müşteri ara" style="max-width:240px"></div><div id="mc_list">' + mcTable(d.rows, '') + '</div></div>';
+      h += '<div class="spx-card"><b>Dönem kilidi (ay kapanışı)</b><small style="display:block;color:#64748b;margin:4px 0 8px">Seçilen aya kadar olan tahsilat, kasa ve devir kayıtları değiştirilemez. Kilidi ileri almak serbesttir; geri almak için kilidi kaldırıp yeniden kurun.</small><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label>Son kilitli ay<input type="month" id="mc_lk" value="' + esc(lk.until || '') + '"></label><button class="spx-b" data-mlock="set">Kilitle</button><button class="spx-b" data-mlock="clear">Kilidi kaldır</button></div></div>';
+      body().innerHTML = h;
+      var q = $('#mc_q'); if (q) q.oninput = function () { $('#mc_list').innerHTML = mcTable(d.rows, q.value); };
+    }).catch(fail);
+  }
+  function drawMCariEkstre() {
+    var qs = '?start=' + mcEnc(MC.start || '') + '&end=' + mcEnc(MC.end || '');
+    call('GET', '/accounting/musteri-cari/' + mcEnc(MC.key) + '/ekstre' + qs).then(function (e) {
+      var h = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><button class="spx-b" data-mb="1">← Müşteriler</button><b style="font-size:15px">' + esc(MC.name || 'Müşteri') + '</b></div>';
+      h += grid([
+        stat('Dönem borcu', TLf(e.borc), 'iş ve devir hareketleri'),
+        stat('Dönem tahsilatı', TLf(e.alacak), 'ödemeler'),
+        stat('Kapanış bakiyesi', TLf(e.kapanis), e.kapanis > 0 ? 'müşteriden alacak' : (e.kapanis < 0 ? 'müşteriye borç' : 'hesap kapalı'))
+      ]);
+      h += '<div class="spx-card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">' +
+        '<label>Başlangıç<input type="date" id="mc_s" value="' + esc(MC.start) + '"></label>' +
+        '<label>Bitiş<input type="date" id="mc_e" value="' + esc(MC.end) + '"></label>' +
+        '<button class="spx-b" data-mapply="1">Filtrele</button><button class="spx-b" data-mcsv="1">CSV indir</button></div>' +
+        '<small style="color:#64748b;display:block;margin-top:6px">Başlangıç tarihinden önceki hareketler devir bakiyesi olarak toplanır.</small></div>';
+      h += '<div class="spx-card"><b>Ekstre</b>' + tbl(['Tarih', 'Belge', 'Açıklama', 'Borç', 'Alacak', 'Bakiye'], e.rows.map(function (r) {
+        return tr_([esc(mcDate(r.date)), esc(r.belge || ''), esc(r.aciklama), r.borc ? TLf(r.borc) : '', r.alacak ? TLf(r.alacak) : '', '<b>' + TLf(r.bakiye) + '</b>']);
+      })) + '</div>';
+      h += '<div class="spx-card"><b>Devir bakiyesi</b><small style="display:block;color:#64748b;margin:4px 0 8px">Sisteme geçmeden önceki borç için girin. Pozitif tutar müşterinin size borcu demektir. Kilitli dönem varken değiştirilemez.</small><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label>Tutar (₺)<input type="number" id="mc_ao" value="' + (e.acilis || 0) + '" step="0.01"></label><button class="spx-b" data-macilis="1">Kaydet</button></div></div>';
+      body().innerHTML = h;
+    }).catch(fail);
+  }
+  function mcClick(ev) {
+    var t = ev.target.closest('[data-mk],[data-mb],[data-mapply],[data-mcsv],[data-macilis],[data-mlock]');
+    if (!t) return;
+    if (t.hasAttribute('data-mk')) { MC.key = t.getAttribute('data-mk'); MC.name = t.getAttribute('data-mn') || ''; MC.start = ''; MC.end = ''; return drawMCari(); }
+    if (t.hasAttribute('data-mb')) { MC.key = ''; return drawMCari(); }
+    if (t.hasAttribute('data-mapply')) { MC.start = $('#mc_s').value; MC.end = $('#mc_e').value; return drawMCari(); }
+    if (t.hasAttribute('data-mcsv')) {
+      var u = API + '/accounting/musteri-cari/' + mcEnc(MC.key) + '/ekstre?format=csv&start=' + mcEnc(MC.start || '') + '&end=' + mcEnc(MC.end || '');
+      return fetch(u, { headers: { Authorization: 'Bearer ' + LS.get('token', '') } }).then(function (r) { if (!r.ok) throw new Error('CSV indirilemedi'); return r.blob(); }).then(function (b) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cari-ekstre-' + String(MC.name || 'musteri').replace(/[^\w\-]+/g, '_') + '.csv';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      }).catch(fail);
+    }
+    if (t.hasAttribute('data-macilis')) {
+      return call('PUT', '/accounting/musteri-cari/' + mcEnc(MC.key) + '/acilis', { amount: +$('#mc_ao').value || 0 }).then(function () { toast('Devir bakiyesi kaydedildi'); drawMCari(); }).catch(fail);
+    }
+    if (t.hasAttribute('data-mlock')) {
+      var v = t.getAttribute('data-mlock') === 'clear' ? '' : ($('#mc_lk') ? $('#mc_lk').value : '');
+      if (t.getAttribute('data-mlock') === 'set' && !v) { toast('Kilitlenecek ayı seçin'); return; }
+      return call('PUT', '/accounting/donem-kilidi', { until: v }).then(function () { toast(v ? v + ' dönemi kilitlendi' : 'Kilit kaldırıldı'); drawMCari(); }).catch(fail);
+    }
+  }
+
   /* --- yeni sade menü --- */
   var IC = {
     chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
@@ -1832,7 +1911,7 @@
     ['', [['/admin', 'Genel Bakış'], ['ek:rapor', 'Rapor Merkezi', 'chart'], ['ek:onay', 'Onay Bekleyenler', 'user'], ['ek:kurulum', 'Kurulum Durumu', 'gear']]],
     ['Servis', [['ek:kayit', 'Kayıtlar', 'user'], ['/admin/jobs', 'Servis Kayıtları'], ['/admin/appointments', 'Randevular'], ['/admin/quotes', 'Fiyat Teklifleri'], ['/admin/warranty', 'Garanti Talepleri'], ['/admin/customers', 'Müşteriler'], ['ek:m360', 'Müşteri 360', 'user'], ['ek:atolye', 'Atölye (Cihaz Teslim)', 'gear'], ['ek:harita', 'Günün İş Haritası', 'search'], ['/admin/parts', 'Yedek Parça'], ['/admin/diagnosis', 'Arıza Rehberi'], ['/admin/brands', 'Markalar']]],
     ['Ustalar', [['/admin/technicians', 'Teknisyenler'], ['/admin/dealers', 'Bayilik Başvuruları'], ['ek:ustapuan', 'Usta Puanlama', 'user'], ['ek:ustagecmis', 'Usta İş Geçmişi', 'user'], ['/admin/performance', 'Performans'], ['/admin/team', 'Ekip Merkezi'], ['/admin/announcements', 'Duyurular']]],
-    ['Muhasebe', [['/admin/accounting', 'Para Durumu'], ['ek:tahsilat', 'Ustadan Para Aldım', 'cart'], ['ek:cari', 'Ustaların Borç Durumu', 'cart'], ['ek:vade', 'Geciken Usta Borçları', 'cart'], ['ek:memnun', 'Müşteri Memnuniyeti', 'user'], ['/admin/reports', 'Raporlar']]],
+    ['Muhasebe', [['/admin/accounting', 'Para Durumu'], ['ek:tahsilat', 'Ustadan Para Aldım', 'cart'], ['ek:cari', 'Ustaların Borç Durumu', 'cart'], ['ek:mcari', 'Müşteri Carisi', 'user'], ['ek:vade', 'Geciken Usta Borçları', 'cart'], ['ek:memnun', 'Müşteri Memnuniyeti', 'user'], ['/admin/reports', 'Raporlar']]],
     ['Mağaza & Satış', [['/admin/shop', 'Mağaza'], ['ek:yeni', 'Yeni Sipariş Gir', 'plus'], ['ek:mgayar', 'Mağaza Ayarları', 'gear'], ['ek:pazar', 'Pazaryerleri', 'cart'], ['ek:kanal', 'Ürünler', 'cart'], ['/admin/coupons', 'Kuponlar']]],
     ['Sektöre Özel', [['ek:kursiyer', 'Kursiyerler', 'user'], ['ek:program', 'Programlar', 'gear'], ['ek:kaynak', 'Araç / Salon / Masa', 'cart'], ['ek:rezervasyon', 'Rezervasyonlar', 'cart'], ['ek:hasta', 'Hasta / müşteri dosyaları', 'user']]],
     ['Web Sitesi', [['/admin/site-features', 'Site Özellikleri'], ['ek:sitem', 'Sitem (Web Sitesi)', 'gear'], ['ek:siteduz', 'Gelişmiş Düzenleme', 'gear'], ['ek:ilan', 'İlanlar', 'shop'], ['ek:domain', 'Alan Adı & Site', 'gear'], ['ek:moduller', 'Aç/Kapat & Entegrasyonlar', 'gear'], ['ek:seo', 'SEO · 301 · 404', 'search'], ['/admin/site-studio', 'Site Stüdyosu'], ['/admin/media', 'Medya Kütüphanesi'], ['/admin/integration', 'Site Entegrasyonu']]],
@@ -1857,7 +1936,7 @@
   var OWNER_ONLY = { 'ek:yetki': 1, 'ek:firmalar': 1, '/admin/security': 1, '/admin/governance': 1, '/admin/users': 1 };
   function me() { try { return JSON.parse(LS.get('user', '{}')) || {}; } catch (e) { return {}; } }
   /* Menü öğesi -> paket modülü (firmanın paketinde olmayan modüller menüde gizlenir; sunucu da kapıyı ayrıca kapatır) */
-  var MODKEY = { '/admin/accounting': 'muhasebe', 'ek:tahsilat': 'muhasebe', 'ek:cari': 'muhasebe', 'ek:vade': 'muhasebe', '/admin/reports': 'rapor', 'ek:rapor': 'rapor', 'ek:memnun': 'rapor',
+  var MODKEY = { '/admin/accounting': 'muhasebe', 'ek:tahsilat': 'muhasebe', 'ek:cari': 'muhasebe', 'ek:mcari': 'muhasebe', 'ek:vade': 'muhasebe', '/admin/reports': 'rapor', 'ek:rapor': 'rapor', 'ek:memnun': 'rapor',
     '/admin/performance': 'rapor', '/admin/shop': 'magaza', 'ek:yeni': 'magaza', 'ek:mgayar': 'magaza', 'ek:pazar': 'magaza', 'ek:urunler': 'magaza', 'ek:kanal': 'magaza', 'ek:urunekle': 'magaza', 'ek:marka': 'magaza', '/admin/parts': 'magaza',
     '/admin/site-features': 'site', 'ek:moduller': 'site', 'ek:seo': 'site', 'ek:domain': 'site', 'ek:sitem': 'site', 'ek:siteduz': 'site', '/admin/site-studio': 'site', '/admin/media': 'site', '/admin/visitors': 'site', 'ek:canli': 'site',
     '/admin/marketing': 'pazarlama', '/admin/growth': 'pazarlama', '/admin/coupons': 'pazarlama', 'ek:kaynak': 'pazarlama', 'ek:gsc': 'pazarlama', 'ek:wa': 'sms',
