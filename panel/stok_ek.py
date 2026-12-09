@@ -497,6 +497,28 @@ def register(api_router, db, deps):
         await db.geri_bildirim.insert_one(dict(d))
         return {"ok": True, "takip_no": d["id"][:8].upper()}
 
+    # ------------------------------------------------------------ rehber: "yardımcı oldu mu?"
+    @api_router.post("/public/rehber-oy")
+    async def rehber_oy(payload: dict, request: Request):
+        ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
+        _limit("ro:" + ip, 30, 3600)
+        slug = str(payload.get("slug") or "").strip()[:80]
+        if not slug.replace("-", "").isalnum():
+            raise HTTPException(422, "Geçersiz rehber")
+        yardimci = bool(payload.get("yardimci"))
+        await db.rehber_oy.insert_one({"id": _id(), "slug": slug, "yardimci": yardimci, "created_at": _now()})
+        return {"ok": True}
+
+    @api_router.get("/yp/rehber-oy")
+    async def rehber_oy_ozet(_: dict = adm):
+        rows = await db.rehber_oy.aggregate([{"$group": {"_id": {"slug": "$slug", "y": "$yardimci"}, "n": {"$sum": 1}}}]).to_list(2000)
+        o = {}
+        for r in rows:
+            k = r["_id"]["slug"]
+            e = o.setdefault(k, {"slug": k, "evet": 0, "hayir": 0})
+            e["evet" if r["_id"]["y"] else "hayir"] += r["n"]
+        return {"rows": sorted(o.values(), key=lambda x: -(x["evet"] + x["hayir"]))}
+
     @api_router.get("/yp/geri-bildirim")
     async def gb_list(durum: str = "", _: dict = adm):
         q = {"durum": durum} if durum else {}

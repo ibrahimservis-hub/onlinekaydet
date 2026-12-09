@@ -310,14 +310,54 @@ def bilgi_temizle(s, name):
         s = re.sub(a, b, s, flags=re.S)
     if name.startswith('bilgi-') and name != 'bilgi-bankasi.html' and 'class="araf" role="search" style="margin:14px 0"' not in s:
         s = re.sub(r'(</h1>)', lambda m: m.group(1) + ARAMA_KUTU, s, count=1)
+    if name.startswith('bilgi-') and name != 'bilgi-bankasi.html' and 'class="rhoy"' not in s:
+        slug = name[:-5]
+        kutu = ('<section class="sec"><div class="w"><div class="rhoy" data-slug="%s" style="margin:8px 0 28px;padding:18px 20px;border-radius:14px;background:var(--p-f6ecf6,#f6ecf6)">'
+                '<p style="margin:0 0 10px"><b>Bu rehber yardımcı oldu mu?</b></p><div style="display:flex;gap:8px;flex-wrap:wrap">'
+                '<button type="button" class="btn bos" data-v="1">Evet</button><button type="button" class="btn bos" data-v="0">Hayır</button></div>'
+                '<p class="rhoy-m" aria-live="polite" style="margin:10px 0 0;font-size:14px"></p></div></div></section>') % slug
+        js = ('<script>(function(){var k=document.querySelector(".rhoy");if(!k)return;k.addEventListener("click",function(e){'
+              'var b=e.target.closest("[data-v]");if(!b)return;var m=k.querySelector(".rhoy-m");'
+              'k.querySelectorAll("[data-v]").forEach(function(x){x.disabled=true});'
+              'fetch((window.OK_API||"")+"/api/public/rehber-oy",{method:"POST",headers:{"Content-Type":"application/json"},'
+              'body:JSON.stringify({slug:k.dataset.slug,yardimci:b.dataset.v==="1"})}).then(function(r){if(!r.ok)throw 0;'
+              'm.textContent="Teşekkürler, geri bildiriminiz kaydedildi."}).catch(function(){m.textContent="Kaydedilemedi, lütfen tekrar deneyin.";'
+              'k.querySelectorAll("[data-v]").forEach(function(x){x.disabled=false})})})})();</script>')
+        anc = '<section class="sec"><div class="w"><h2 style="margin-top:0">Diğer rehberler'
+        if anc in s:
+            s = s.replace(anc, kutu + anc, 1)
+        s = s.replace('</body>', js + '</body>', 1)
     if name.startswith('bilgi-') and name != 'bilgi-bankasi.html' and 'class="bbtoc"' not in s and 'bbtoc' not in s:
         s = s.replace('</body>', TOC_JS + '</body>', 1)
     return s
 
 
+# Bilgi amaçlı sayfalar: satış şeridi, teklif ve alt satış barı gösterilmez
+BILGI_EK = {'hakkimizda.html', 'iletisim.html', 'kariyer.html', 'ara.html', '404.html', 'm.html', 'sikayet-ve-oneri.html',
+            'yasal-metin-olusturucu.html', 'hesaplama-araclari.html', 'ucretsiz-araclar.html', 'desi-hesaplama.html',
+            'kdv-hesaplama.html', 'iskonto-hesaplama.html', 'kar-marji-hesaplama.html', 'komisyon-hesaplama.html',
+            'yuzde-hesaplama.html', 'barkod-olusturucu.html', 'qr-kod-olusturucu.html', 'qr-menu-olusturucu.html',
+            'whatsapp-link-olusturma.html', 'carkifelek-kupon.html', 'kampanya-ve-kupon.html', 'sablonlar.html',
+            'fiyat-teklifi-sablonu.html', 'servis-formu-sablonu.html', 'garanti-belgesi-sablonu.html',
+            'teslim-tutanagi.html', 'tahsilat-makbuzu.html', 'proforma-fatura.html', 'musteri-mesaj-sablonlari.html',
+            'sozluk.html', 'hata-kodlari.html', 'site-haritasi.html', 'sss.html', 'destek.html'}
+
+
+MBN_YENI = ('<nav class="mbn" aria-label="Hızlı gezinme"><a class="mbn-cta" href="/demo.html">Ücretsiz başlayın</a></nav>')
+
+
+def mbn_ayarla(s, name):
+    # Ticimax tarzı alt bar: satış sayfalarında tek tam genişlikte düğme; bilgi sayfalarında bar yok
+    if bilgi_sayfa(name):
+        return re.sub(r'<nav class="mbn".*?</nav>', '', s, flags=re.S)
+    return re.sub(r'<nav class="mbn".*?</nav>', lambda m: MBN_YENI, s, flags=re.S)
+
+
 def bilgi_sayfa(name):
     n = os.path.basename(name or '')
-    return n in BILGI_SAYFA or n.startswith('bilgi-') or n.startswith('blog-')
+    if n in BILGI_SAYFA or n in BILGI_EK or n.startswith(('bilgi-', 'blog')):
+        return True
+    return 'hesaplama' in n or 'sablon' in n
 SON = '<!--uwx-->' + MODAL + FAB + '<!--/uwx-->'
 HEAD = '<link rel="stylesheet" href="/v9/ust-w.css?v=%s"><script src="/v9/ust-w.js?v=%s" defer></script>' % (V, V)
 
@@ -355,6 +395,7 @@ if __name__ == '__main__':
             atl.append(b); continue
         if bilgi_sayfa(b):
             y = bilgi_temizle(y, b)
+        y = mbn_ayarla(y, b)
         if y != t:
             open(f, 'w', encoding='utf-8').write(y); n += 1
     print('güncellendi', n, 'atlandı', atl)
