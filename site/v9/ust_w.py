@@ -286,6 +286,35 @@ BILGI_SAYFA = {'bilgi-bankasi.html', 'sss.html', 'destek.html', 'sozluk.html', '
                'e-ticaret-bilgi-bankasi.html', 'site-haritasi.html', 'blog.html'}
 
 
+BILGI_TEMIZ = [
+    (r'<a class="uw-b uw-b-dk" href="/demo\.html">Ücretsiz başlayın(?: <svg.*?</svg>)?</a>', '<a class="uw-b uw-b-dk" href="/bilgi-bankasi.html">Bilgi bankası</a>'),
+    (r'<a class="btn fil" href="/demo\.html">Ücretsiz deneyin</a><a class="btn bos" href="#teklif">Teklif alın</a>', ''),
+    (r'<a class="btn bos" href="#teklif">Teklif alın</a>', ''),
+    (r'<a class="btn fil" href="/demo\.html">Ücretsiz deneyin</a>', ''),
+    (r'<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Hemen deneyin</h2>.*?</section>', ''),
+    (r'<section class="son" id="teklif">.*?</section>', ''),
+]
+ARAMA_KUTU = ('<form action="/bilgi-bankasi.html" class="araf" role="search" style="margin:14px 0">'
+              '<input type="search" name="q" placeholder="Bilgi bankasında ara" aria-label="Bilgi bankasında ara">'
+              '<button class="btn dolu" type="submit">Ara</button></form>')
+TOC_JS = ('<script>(function(){var h=[].slice.call(document.querySelectorAll("main h2"));if(h.length<3)return;'
+          'var n=document.createElement("nav");n.className="bbtoc";n.setAttribute("aria-label","Bu sayfada");'
+          'n.innerHTML="<b>Bu sayfada</b>";var ul=document.createElement("ol");h.forEach(function(x,i){'
+          'if(!x.id)x.id="adim-"+(i+1);var li=document.createElement("li"),a=document.createElement("a");'
+          'a.href="#"+x.id;a.textContent=x.textContent;li.appendChild(a);ul.appendChild(li)});n.appendChild(ul);'
+          'var k=document.querySelector("main h1");if(k)k.insertAdjacentElement("afterend",n)})();</script>')
+
+def bilgi_temizle(s, name):
+    # bilgi sayfalarında satış çağrıları (ücretsiz başla, teklif, satış bandı) yer almaz
+    for a, b in BILGI_TEMIZ:
+        s = re.sub(a, b, s, flags=re.S)
+    if name.startswith('bilgi-') and name != 'bilgi-bankasi.html' and 'class="araf" role="search" style="margin:14px 0"' not in s:
+        s = re.sub(r'(</h1>)', lambda m: m.group(1) + ARAMA_KUTU, s, count=1)
+    if name.startswith('bilgi-') and name != 'bilgi-bankasi.html' and 'class="bbtoc"' not in s and 'bbtoc' not in s:
+        s = s.replace('</body>', TOC_JS + '</body>', 1)
+    return s
+
+
 def bilgi_sayfa(name):
     n = os.path.basename(name or '')
     return n in BILGI_SAYFA or n.startswith('bilgi-') or n.startswith('blog-')
@@ -324,6 +353,8 @@ if __name__ == '__main__':
         y = isle(t, b)
         if y is None:
             atl.append(b); continue
+        if bilgi_sayfa(b):
+            y = bilgi_temizle(y, b)
         if y != t:
             open(f, 'w', encoding='utf-8').write(y); n += 1
     print('güncellendi', n, 'atlandı', atl)

@@ -165,8 +165,8 @@ def bb_gövde():
     js = ('<script>(function(){var q=document.getElementById("bbq"),ch=document.querySelectorAll(".bbchip"),gs=document.querySelectorAll(".bbg"),sy=document.getElementById("bbsay"),cur="";'
           'function uygula(){var t=(q.value||"").trim().toLowerCase(),say=0;gs.forEach(function(g){var n=0;g.querySelectorAll("a").forEach(function(a){var ok=(!cur||g.dataset.grp===cur)&&(!t||(a.dataset.q||"").indexOf(t)>-1);a.style.display=ok?"":"none";if(ok)n++});g.style.display=n?"":"none";say+=n});'
           'sy.textContent=t||cur?say+" rehber bulundu":"";}'
-          'ch.forEach(function(b){b.addEventListener("click",function(){ch.forEach(function(x){x.classList.remove("on")});b.classList.add("on");cur=b.dataset.grp;uygula()})});q.addEventListener("input",uygula);})();</script>')
-    return tools + grp + '</div></section>' + js
+          'ch.forEach(function(b){b.addEventListener("click",function(){ch.forEach(function(x){x.classList.remove("on")});b.classList.add("on");cur=b.dataset.grp;uygula()})});q.addEventListener("input",uygula);var p0=new URLSearchParams(location.search).get("q");if(p0){q.value=p0;uygula()}})();</script>')
+    return tools + grp + js + '</div></section>'
 h = re.sub(r'<div class="bk">.*?</div></div></section>', lambda m: bb_gövde(), bb, 1, flags=re.S)
 wr("bilgi-bankasi.html", h)
 
@@ -195,7 +195,7 @@ main = ('<main><section class="pb" id="icerik"><div class="w"><div><p class="kr"
   '<div class="bk2">' + "".join('<a href="/%s.html">%s</a>' % (sl, E(t)) for t, sl in TOPICS) + '</div></div></section>'
   '<section class="sec sss" id="sss"><div class="w g"><div class="b1"><p class="et">Sık sorulanlar</p><h2>Sık sorulan sorular</h2></div><div class="lst">' +
   "".join('<div class="q%s"><h3>%s</h3><p>%s</p></div>' % (" ac" if i == 0 else "", E(q), E(a)) for i, (q, a) in enumerate(faq)) + '</div></div></section>'
-  '<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Hâlâ takıldınız mı?</h2><p>Ekran görüntüsüyle birlikte WhatsApp’tan yazın ya da telefonla arayın; kurulum ve kullanım sorularına yardımcı oluruz.</p><p><a class="btn dolu" href="tel:+905444444004">Hemen arayın</a> <a class="btn bos" href="https://wa.me/905444444004" rel="noopener" target="_blank">WhatsApp’tan yazın</a></p></div></div></section></main>')
+  '<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Hâlâ takıldınız mı?</h2><p>Ekran görüntüsüyle birlikte WhatsApp’tan yazın ya da telefonla arayın; kurulum ve kullanım sorularına yardımcı oluruz.</p><p><a class="btn dolu" href="tel:+905444444004">Hemen arayın</a> <a class="btn bos" href="https://wa.me/905444444004" rel="noopener" target="_blank">WhatsApp’tan yazın</a></p></div></div></section>')
 a = shell2.index("<main>"); b = shell2.index('<section class="son" id="teklif">')
 h = shell2[:a] + main + shell2[b:]
 h = re.sub(r"<title>.*?</title>", "<title>Destek ve Rehberler | OnlineKaydet</title>", h, 1, flags=re.S)
