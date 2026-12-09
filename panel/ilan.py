@@ -134,6 +134,45 @@ def register(api_router, db, deps):
             r["img_count"] = len((await db.listings.find_one({"id": r["id"]}, {"_id": 0, "images": 1}) or {}).get("images") or [])
         return rows
 
+    @api_router.get("/admin/listings/export.zip")
+    async def admin_export(durum: str = "yayinda", _: dict = Depends(require_admin)):
+        """Dış ilan sitelerine (ör. sahibinden) manuel yükleme için: ilanlar XML + resimler, tek ZIP.
+        Resim ve XML aynı klasör düzeninde; ilanlar.xml içindeki <resim> adları resimler/ klasöründeki dosyalara karşılık gelir."""
+        import io
+        import zipfile
+        from xml.sax.saxutils import escape as X
+        q = {} if durum == "tum" else {"status": "yayinda"}
+        rows = await db.listings.find(q, {"_id": 0}).sort("created_at", -1).to_list(2000)
+        buf = io.BytesIO()
+        xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<ilanlar>']
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for r in rows:
+                names = []
+                for i, img in enumerate((r.get("images") or [])[:MAX_IMG], 1):
+                    m = re.match(r"data:image/(png|jpeg|jpg|webp|gif);base64,(.+)$", str(img), re.S)
+                    if not m:
+                        continue
+                    ext = "jpg" if m.group(1) in ("jpeg", "jpg") else m.group(1)
+                    fn = "%s-%d.%s" % (r["id"][:8], i, ext)
+                    z.writestr("resimler/" + fn, base64.b64decode(m.group(2)))
+                    names.append(fn)
+                def e(tag, val):
+                    return "<%s>%s</%s>" % (tag, X(str(val if val is not None else "")), tag)
+                xml.append('<ilan id="%s">' % X(r["id"]))
+                xml += [e("baslik", r.get("title")), e("aciklama", r.get("description")), e("islem", r.get("kind")),
+                        e("islem_etiketi", KINDS.get(r.get("kind"), "")), e("kategori", r.get("category")),
+                        '<fiyat para="TRY">%s</fiyat>' % X(str(int(r.get("price") or 0))),
+                        e("il", r.get("city")), e("ilce", r.get("district")), e("mahalle", r.get("neighborhood")),
+                        e("oda_sayisi", r.get("rooms")), e("m2", int(r.get("m2") or 0)), e("kat", r.get("floor")),
+                        e("bina_yasi", r.get("age")), e("isitma", r.get("heating")), e("durum", r.get("status")),
+                        "<ozellikler>" + "".join(e("ozellik", f) for f in (r.get("features") or [])) + "</ozellikler>",
+                        "<resimler>" + "".join(e("resim", n) for n in names) + "</resimler>"]
+                xml.append("</ilan>")
+            xml.append("</ilanlar>")
+            z.writestr("ilanlar.xml", "\n".join(xml))
+        return Response(buf.getvalue(), media_type="application/zip",
+                        headers={"Content-Disposition": 'attachment; filename="ilanlar.zip"', "Cache-Control": "no-store"})
+
     @api_router.get("/admin/listings/{lid}")
     async def admin_one(lid: str, _: dict = Depends(require_admin)):
         d = await db.listings.find_one({"id": lid}, {"_id": 0})
