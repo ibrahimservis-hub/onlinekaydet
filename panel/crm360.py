@@ -12,6 +12,7 @@ from datetime import datetime, timezone, timedelta
 from typing import Optional
 
 from fastapi import Depends, HTTPException, Request
+from finance import deltas
 
 try:
     from zoneinfo import ZoneInfo
@@ -807,6 +808,87 @@ def register(api_router, db, deps):
             raise HTTPException(423, "Dönem kilitli: devir bakiyesi değiştirilemez")
         await db.cari_acilis.update_one({"_id": key}, {"$set": {"amount": round(amt, 2), "date": d, "at": _now()}}, upsert=True)
         return {"ok": True, "amount": round(amt, 2)}
+
+    @api_router.get("/accounting/nakit-akis")
+    async def nakit_akis(days: int = 90, vade_gun: int = 30, maas_gun: int = 5, _: dict = Depends(require_admin)):
+        """Önümüzdeki günler için nakit akış tahmini: kasa açılışı + tahsil edilecek iş alacakları,
+        portföydeki ve ödenecek çek/senetler, aktif sabit giderler ve personel maaşları. Haftalık kovalar, koşan bakiye."""
+        days = max(7, min(int(days or 90), 180)); vade_gun = max(0, min(int(vade_gun or 30), 180)); maas_gun = max(1, min(int(maas_gun or 5), 28))
+        today = datetime.now(TR).date(); end = today + timedelta(days=days)
+        dflt = (await db.accounts.find_one({"is_default": True}, {"_id": 0, "id": 1}) or {}).get("id", "")
+        accs = await db.accounts.find({}, {"_id": 0, "id": 1, "opening_balance": 1, "is_active": 1}).to_list(200)
+        txs = await db.cash_transactions.find({}, {"_id": 0, "type": 1, "amount": 1, "account_id": 1, "from_account_id": 1, "to_account_id": 1, "job_id": 1, "technician_id": 1}).to_list(200000)
+        cash_open = sum(float(a.get("opening_balance", 0) or 0) for a in accs)
+        for tx in txs:
+            cash_open += sum(deltas(tx, dflt).values())
+        ev = []
+        def clamp(d): return max(d, today)
+        # 1) ustalardan beklenen şirket payı: teknisyen borcu - ödemesi (pozitif bakiye). Müşteriden tahsilat ustada kalır,
+        #    şirkete nakit olarak ustanın ödemesiyle girer; bu yüzden müşteri veresiye bakiyesi kasa girişi sayılmaz.
+        ub = defaultdict(lambda: {"borc": 0.0, "odeme": 0.0})
+        for t in txs:
+            if t.get("technician_id"):
+                if t.get("type") == "teknisyen_borc": ub[t["technician_id"]]["borc"] += _f(t.get("amount"))
+                if t.get("type") == "teknisyen_odeme": ub[t["technician_id"]]["odeme"] += _f(t.get("amount"))
+        usta_beklenen = round(sum(max(v["borc"] - v["odeme"], 0) for v in ub.values()), 2)
+        if usta_beklenen > 0.5:
+            ev.append({"date": clamp(today + timedelta(days=vade_gun)).isoformat(), "kind": "usta_borc", "label": "Ustalardan beklenen şirket payı", "amount": usta_beklenen})
+        # 2) çek/senet: portföydeki alacaklar (giriş) ve ödenecek borçlar (çıkış)
+        for c in await db.cek_senet.find({"status": {"$in": ["portfoy", "bekliyor"]}}, {"_id": 0}).to_list(5000):
+            try: due = clamp(datetime.fromisoformat(c["due"]).date())
+            except Exception: continue
+            if due > end: continue
+            amt = _f(c.get("amount"))
+            if c.get("direction") == "alacak":
+                ev.append({"date": due.isoformat(), "kind": "cek_alacak", "label": "Portföy çek/senet · " + (c.get("party") or c.get("note") or ""), "amount": round(amt, 2)})
+            else:
+                ev.append({"date": due.isoformat(), "kind": "cek_borc", "label": "Ödenecek çek/senet · " + (c.get("party") or c.get("note") or ""), "amount": -round(amt, 2)})
+        # 3) sabit giderler: her ayın gün_ayı, bugünden itibaren
+        rec = await db.recurring_expenses.find({"is_active": True}, {"_id": 0}).to_list(300)
+        for k in range(days + 1):
+            d = today + timedelta(days=k)
+            for r in rec:
+                if int(r.get("day_of_month") or 1) == d.day:
+                    ev.append({"date": d.isoformat(), "kind": "sabit_gider", "label": "Sabit gider · " + (r.get("title") or ""), "amount": -round(_f(r.get("amount")), 2)})
+        # 4) personel maaşları: maaş günü; bu ay zaten ödendiyse bu ayki ödeme atlanır
+        staff = await db.staff.find({"is_active": {"$ne": False}, "salary": {"$gt": 0}}, {"_id": 0, "id": 1, "name": 1, "salary": 1}).to_list(500)
+        month = today.strftime("%Y-%m")
+        paid = {t.get("staff_id") for t in await db.cash_transactions.find({"category": "Maaş", "staff_id": {"$nin": [None, ""]}}, {"_id": 0, "staff_id": 1, "period": 1, "date": 1}).to_list(50000)
+                if (t.get("period") or _day(t.get("date")))[:7] == month}
+        for k in range(days + 1):
+            d = today + timedelta(days=k)
+            if d.day != maas_gun: continue
+            for st in staff:
+                if d.strftime("%Y-%m") == month and st["id"] in paid: continue
+                ev.append({"date": d.isoformat(), "kind": "maas", "label": "Maaş · " + (st.get("name") or ""), "amount": -round(_f(st.get("salary")), 2)})
+        ev.sort(key=lambda x: (x["date"], x["kind"]))
+        # haftalık kovalar ve koşan bakiye
+        nweeks = (days + 6) // 7
+        buckets = []
+        bal = cash_open; low = {"amount": bal, "date": today.isoformat()}
+        for w in range(nweeks):
+            ws, we = today + timedelta(days=7 * w), min(today + timedelta(days=7 * w + 6), end)
+            inflow = sum(e["amount"] for e in ev if ws.isoformat() <= e["date"] <= we.isoformat() and e["amount"] > 0)
+            outflow = sum(e["amount"] for e in ev if ws.isoformat() <= e["date"] <= we.isoformat() and e["amount"] < 0)
+            bal = bal + inflow + outflow
+            buckets.append({"from": ws.isoformat(), "to": we.isoformat(), "in": round(inflow, 2), "out": round(-outflow, 2), "net": round(inflow + outflow, 2), "closing": round(bal, 2)})
+            if bal < low["amount"]:
+                low = {"amount": round(bal, 2), "date": we.isoformat()}
+        risk = next((b for b in buckets if b["closing"] < 0), None)
+        return {
+            "today": today.isoformat(), "end": end.isoformat(), "opening": round(cash_open, 2),
+            "buckets": buckets, "closing": round(bal, 2),
+            "in_total": round(sum(e["amount"] for e in ev if e["amount"] > 0), 2),
+            "out_total": round(-sum(e["amount"] for e in ev if e["amount"] < 0), 2),
+            "lowest": low, "risk_week": risk,
+            "items": [e for e in ev][:200],
+            "assumptions": {"vade_gun": vade_gun, "maas_gun": maas_gun, "days": days,
+                            "notlar": ["İş alacağı, tamamlanma tarihine vade günü eklenerek tahsil tarihi sayılır.",
+                                       "Geçmiş vadeli kalemler bugün tahsil/ödeme kabul edilir.",
+                                       "Müşteri veresiye bakiyesi kasaya ustalar üzerinden girer; doğrudan giriş sayılmaz, ustaların açık borcu vade gününde beklenir.",
+                                       "Teknisyen prim ve borçları nakit hareketi olmadığı için ayrıca dahil edilmez.",
+                                       "Bu ay maaşı ödenmiş personel için bu ayki maaş atlanır."]},
+        }
 
     @api_router.get("/accounting/job-lookup")
     async def job_lookup(number: str, _: dict = Depends(require_admin)):

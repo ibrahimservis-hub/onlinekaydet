@@ -321,9 +321,9 @@
   function body() { return $('#spx-body') || document.createElement('div'); }
   function draw() {
     Array.prototype.forEach.call($('#spx-tabs').children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') === TAB); });
-    var hh = $('#spx-h'); if (hh) hh.textContent = ({ kayit: (KY.sc && KY.sc.plural) || 'Kayıtlar', ilan: 'İlanlar', mcari: 'Müşteri Carisi', kursiyer: 'Kursiyerler', program: 'Programlar', kaynak: 'Araç / Salon / Masa', rezervasyon: 'Rezervasyonlar', hasta: 'Hasta / müşteri dosyaları', firmalar: 'Firmalar', sitem: 'Sitem — Web Siteniz', siteduz: 'Gelişmiş Düzenleme', domain: 'Alan Adı & Site', paket: 'Paketim', mgayar: 'Mağaza Ayarları', daha: 'Daha Fazlası', bildirim: 'Bildirimler', memnun: 'Müşteri Memnuniyeti', vade: 'Usta Borç Vadesi', harita: 'Günün İş Haritası', moduller: 'Aç/Kapat & Entegrasyonlar', seo: 'SEO · 301 · 404', yeni: 'Yeni Sipariş Gir', pazar: 'Pazaryerleri', yetki: 'Kullanıcılar & Yetkiler', gsc: 'Google Search Console', urunler: 'Ürünler', kanal: 'Ürünler', urunekle: 'Ürün Ekle / Düzenle', m360: 'Müşteri 360', kaynak: 'Kaynak & Arama Analizi', ustapuan: 'Usta Puanlama', ustagecmis: 'Usta İş Geçmişi', cari: 'Cari & Trend', tahsilat: 'Teknisyen Tahsilat', atolye: 'Atölye (Cihaz Teslim Alma)', sohbet: 'Canlı Sohbet', canli: 'Canlı Ziyaretçiler', wa: 'WhatsApp & Bildirim Ayarları', onay: 'Onay Bekleyenler', rapor: 'Rapor Merkezi', kurulum: 'Kurulum Durumu' })[TAB];
+    var hh = $('#spx-h'); if (hh) hh.textContent = ({ kayit: (KY.sc && KY.sc.plural) || 'Kayıtlar', ilan: 'İlanlar', mcari: 'Müşteri Carisi', nakit: 'Nakit Akış Tahmini', kursiyer: 'Kursiyerler', program: 'Programlar', kaynak: 'Araç / Salon / Masa', rezervasyon: 'Rezervasyonlar', hasta: 'Hasta / müşteri dosyaları', firmalar: 'Firmalar', sitem: 'Sitem — Web Siteniz', siteduz: 'Gelişmiş Düzenleme', domain: 'Alan Adı & Site', paket: 'Paketim', mgayar: 'Mağaza Ayarları', daha: 'Daha Fazlası', bildirim: 'Bildirimler', memnun: 'Müşteri Memnuniyeti', vade: 'Usta Borç Vadesi', harita: 'Günün İş Haritası', moduller: 'Aç/Kapat & Entegrasyonlar', seo: 'SEO · 301 · 404', yeni: 'Yeni Sipariş Gir', pazar: 'Pazaryerleri', yetki: 'Kullanıcılar & Yetkiler', gsc: 'Google Search Console', urunler: 'Ürünler', kanal: 'Ürünler', urunekle: 'Ürün Ekle / Düzenle', m360: 'Müşteri 360', kaynak: 'Kaynak & Arama Analizi', ustapuan: 'Usta Puanlama', ustagecmis: 'Usta İş Geçmişi', cari: 'Cari & Trend', tahsilat: 'Teknisyen Tahsilat', atolye: 'Atölye (Cihaz Teslim Alma)', sohbet: 'Canlı Sohbet', canli: 'Canlı Ziyaretçiler', wa: 'WhatsApp & Bildirim Ayarları', onay: 'Onay Bekleyenler', rapor: 'Rapor Merkezi', kurulum: 'Kurulum Durumu' })[TAB];
     body().innerHTML = 'Yükleniyor…';
-    ({ kayit: drawKayit, ilan: drawIlan, kursiyer: function () { drawMod('kursiyer'); }, program: function () { drawMod('program'); }, kaynak: function () { drawMod('kaynak'); }, rezervasyon: function () { drawMod('rezervasyon'); }, hasta: function () { drawMod('hasta'); }, firmalar: drawFirmalar, sitem: drawSitem, siteduz: drawSiteEd, domain: drawDomain, paket: drawPaket, mgayar: drawMgAyar, daha: drawDaha, bildirim: drawBildirim, memnun: drawMemnun, vade: drawVade, mcari: drawMCari, harita: drawHarita, moduller: drawMod, seo: drawSeo, yeni: drawNew, pazar: drawMkt, yetki: drawUsers, gsc: drawGsc, urunler: drawUrunler, kanal: drawKanal, urunekle: drawUrunEkle, m360: drawM360, kaynak: drawKaynak, ustapuan: drawUstaPuan, ustagecmis: drawUstaGecmis, cari: drawCari, tahsilat: drawTahsilat, atolye: drawAtolye, sohbet: drawSohbet, canli: drawCanli, wa: drawWa, onay: drawOnay, rapor: drawRapor, kurulum: drawKurulum })[TAB]();
+    ({ kayit: drawKayit, ilan: drawIlan, kursiyer: function () { drawMod('kursiyer'); }, program: function () { drawMod('program'); }, kaynak: function () { drawMod('kaynak'); }, rezervasyon: function () { drawMod('rezervasyon'); }, hasta: function () { drawMod('hasta'); }, firmalar: drawFirmalar, sitem: drawSitem, siteduz: drawSiteEd, domain: drawDomain, paket: drawPaket, mgayar: drawMgAyar, daha: drawDaha, bildirim: drawBildirim, memnun: drawMemnun, vade: drawVade, mcari: drawMCari, nakit: drawNakit, harita: drawHarita, moduller: drawMod, seo: drawSeo, yeni: drawNew, pazar: drawMkt, yetki: drawUsers, gsc: drawGsc, urunler: drawUrunler, kanal: drawKanal, urunekle: drawUrunEkle, m360: drawM360, kaynak: drawKaynak, ustapuan: drawUstaPuan, ustagecmis: drawUstaGecmis, cari: drawCari, tahsilat: drawTahsilat, atolye: drawAtolye, sohbet: drawSohbet, canli: drawCanli, wa: drawWa, onay: drawOnay, rapor: drawRapor, kurulum: drawKurulum })[TAB]();
   }
 
 
@@ -1895,6 +1895,46 @@
     }
   }
 
+
+  /* --- Nakit akış tahmini: 90 gün, haftalık kova, risk uyarısı, kalem listesi --- */
+  var NK = { vade: 30, maas: 5 };
+  var NK_KIND = { usta_borc: 'Usta payı', cek_borc: 'Çek/senet ödemesi', sabit_gider: 'Sabit gider', maas: 'Maaş' };
+  function drawNakit() {
+    body().onclick = nkClick;
+    call('GET', '/accounting/nakit-akis?days=90&vade_gun=' + NK.vade + '&maas_gun=' + NK.maas).then(function (f) {
+      var low = f.lowest || {}, risk = f.risk_week;
+      var h = '<div class="spx-card" style="margin-bottom:14px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">' +
+        '<label>Usta ödemesi vadesi (gün)<input type="number" id="nk_v" min="0" max="180" value="' + NK.vade + '" style="max-width:110px"></label>' +
+        '<label>Maaş günü (ayın)<input type="number" id="nk_m" min="1" max="28" value="' + NK.maas + '" style="max-width:110px"></label>' +
+        '<button class="spx-b" data-nkapply="1">Hesapla</button></div>' +
+        '<small style="color:#64748b;display:block;margin-top:6px">Tahmin, kasa açılışı ile bugünden 90 güne kadar bilinen çek/senet, sabit gider, maaş ve usta payı hareketlerinden üretilir.</small></div>';
+      if (risk) h += '<div class="spx-card" style="border-left:4px solid #dc2626;margin-bottom:14px"><b style="color:#dc2626">Nakit açığı riski</b><div style="margin-top:4px">' + esc(risk.from.split('-').reverse().join('.')) + ' haftasında kasa ' + TLf(risk.closing) + ' seviyesine düşüyor. Tahsilat ve ödeme tarihlerini gözden geçirin.</div></div>';
+      h += grid([
+        stat('Açılış kasası', TLf(f.opening), 'bugün'),
+        stat('90 gün sonu', TLf(f.closing), f.closing >= f.opening ? 'tahmini artış' : 'tahmini azalış'),
+        stat('En düşük bakiye', TLf(low.amount), low.date ? mcDate(low.date) + ' itibarıyla' : ''),
+        stat('Beklenen giriş / çıkış', TLf(f.in_total) + ' / ' + TLf(f.out_total), '90 gün')
+      ]);
+      var max = Math.max.apply(null, [1].concat(f.buckets.map(function (b) { return Math.abs(b.closing); })));
+      h += '<div class="spx-card"><b>Haftalık kapanış bakiyesi</b>' + tbl(['Hafta', 'Giriş', 'Çıkış', 'Net', 'Kapanış', ''], f.buckets.map(function (b) {
+        var w = Math.round(Math.abs(b.closing) / max * 100);
+        return tr_([mcDate(b.from) + ' – ' + mcDate(b.to), TLf(b.in), TLf(b.out), TLf(b.net), '<b style="color:' + (b.closing < 0 ? '#dc2626' : '#15803d') + '">' + TLf(b.closing) + '</b>',
+          '<div style="background:#eef2f6;border-radius:4px;height:8px;width:140px"><div style="height:8px;border-radius:4px;width:' + w + '%;background:' + (b.closing < 0 ? '#dc2626' : '#2563eb') + '"></div></div>']);
+      })) + '</div>';
+      h += '<div class="spx-card"><b>Kalemler</b><small style="display:block;color:#64748b;margin-bottom:6px">Yaklaşan ilk 200 hareket, tarihe göre.</small>' + tbl(['Tarih', 'Tür', 'Açıklama', 'Tutar'], f.items.map(function (it) {
+        return tr_([mcDate(it.date), esc(NK_KIND[it.kind] || it.kind), esc(it.label), '<b style="color:' + (it.amount < 0 ? '#dc2626' : '#15803d') + '">' + TLf(it.amount) + '</b>']);
+      })) + '</div>';
+      h += '<div class="spx-card"><b>Varsayımlar</b><ul style="margin:6px 0 0 18px;color:#475569;font-size:13px">' + f.assumptions.notlar.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+      body().innerHTML = h;
+    }).catch(fail);
+  }
+  function nkClick(ev) {
+    var t = ev.target.closest('[data-nkapply]'); if (!t) return;
+    NK.vade = Math.max(0, Math.min(180, +$('#nk_v').value || 0));
+    NK.maas = Math.max(1, Math.min(28, +$('#nk_m').value || 5));
+    drawNakit();
+  }
+
   /* --- yeni sade menü --- */
   var IC = {
     chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
@@ -1911,7 +1951,7 @@
     ['', [['/admin', 'Genel Bakış'], ['ek:rapor', 'Rapor Merkezi', 'chart'], ['ek:onay', 'Onay Bekleyenler', 'user'], ['ek:kurulum', 'Kurulum Durumu', 'gear']]],
     ['Servis', [['ek:kayit', 'Kayıtlar', 'user'], ['/admin/jobs', 'Servis Kayıtları'], ['/admin/appointments', 'Randevular'], ['/admin/quotes', 'Fiyat Teklifleri'], ['/admin/warranty', 'Garanti Talepleri'], ['/admin/customers', 'Müşteriler'], ['ek:m360', 'Müşteri 360', 'user'], ['ek:atolye', 'Atölye (Cihaz Teslim)', 'gear'], ['ek:harita', 'Günün İş Haritası', 'search'], ['/admin/parts', 'Yedek Parça'], ['/admin/diagnosis', 'Arıza Rehberi'], ['/admin/brands', 'Markalar']]],
     ['Ustalar', [['/admin/technicians', 'Teknisyenler'], ['/admin/dealers', 'Bayilik Başvuruları'], ['ek:ustapuan', 'Usta Puanlama', 'user'], ['ek:ustagecmis', 'Usta İş Geçmişi', 'user'], ['/admin/performance', 'Performans'], ['/admin/team', 'Ekip Merkezi'], ['/admin/announcements', 'Duyurular']]],
-    ['Muhasebe', [['/admin/accounting', 'Para Durumu'], ['ek:tahsilat', 'Ustadan Para Aldım', 'cart'], ['ek:cari', 'Ustaların Borç Durumu', 'cart'], ['ek:mcari', 'Müşteri Carisi', 'user'], ['ek:vade', 'Geciken Usta Borçları', 'cart'], ['ek:memnun', 'Müşteri Memnuniyeti', 'user'], ['/admin/reports', 'Raporlar']]],
+    ['Muhasebe', [['/admin/accounting', 'Para Durumu'], ['ek:tahsilat', 'Ustadan Para Aldım', 'cart'], ['ek:cari', 'Ustaların Borç Durumu', 'cart'], ['ek:mcari', 'Müşteri Carisi', 'user'], ['ek:nakit', 'Nakit Akış Tahmini', 'chart'], ['ek:vade', 'Geciken Usta Borçları', 'cart'], ['ek:memnun', 'Müşteri Memnuniyeti', 'user'], ['/admin/reports', 'Raporlar']]],
     ['Mağaza & Satış', [['/admin/shop', 'Mağaza'], ['ek:yeni', 'Yeni Sipariş Gir', 'plus'], ['ek:mgayar', 'Mağaza Ayarları', 'gear'], ['ek:pazar', 'Pazaryerleri', 'cart'], ['ek:kanal', 'Ürünler', 'cart'], ['/admin/coupons', 'Kuponlar']]],
     ['Sektöre Özel', [['ek:kursiyer', 'Kursiyerler', 'user'], ['ek:program', 'Programlar', 'gear'], ['ek:kaynak', 'Araç / Salon / Masa', 'cart'], ['ek:rezervasyon', 'Rezervasyonlar', 'cart'], ['ek:hasta', 'Hasta / müşteri dosyaları', 'user']]],
     ['Web Sitesi', [['/admin/site-features', 'Site Özellikleri'], ['ek:sitem', 'Sitem (Web Sitesi)', 'gear'], ['ek:siteduz', 'Gelişmiş Düzenleme', 'gear'], ['ek:ilan', 'İlanlar', 'shop'], ['ek:domain', 'Alan Adı & Site', 'gear'], ['ek:moduller', 'Aç/Kapat & Entegrasyonlar', 'gear'], ['ek:seo', 'SEO · 301 · 404', 'search'], ['/admin/site-studio', 'Site Stüdyosu'], ['/admin/media', 'Medya Kütüphanesi'], ['/admin/integration', 'Site Entegrasyonu']]],
@@ -1936,7 +1976,7 @@
   var OWNER_ONLY = { 'ek:yetki': 1, 'ek:firmalar': 1, '/admin/security': 1, '/admin/governance': 1, '/admin/users': 1 };
   function me() { try { return JSON.parse(LS.get('user', '{}')) || {}; } catch (e) { return {}; } }
   /* Menü öğesi -> paket modülü (firmanın paketinde olmayan modüller menüde gizlenir; sunucu da kapıyı ayrıca kapatır) */
-  var MODKEY = { '/admin/accounting': 'muhasebe', 'ek:tahsilat': 'muhasebe', 'ek:cari': 'muhasebe', 'ek:mcari': 'muhasebe', 'ek:vade': 'muhasebe', '/admin/reports': 'rapor', 'ek:rapor': 'rapor', 'ek:memnun': 'rapor',
+  var MODKEY = { '/admin/accounting': 'muhasebe', 'ek:tahsilat': 'muhasebe', 'ek:cari': 'muhasebe', 'ek:mcari': 'muhasebe', 'ek:nakit': 'muhasebe', 'ek:vade': 'muhasebe', '/admin/reports': 'rapor', 'ek:rapor': 'rapor', 'ek:memnun': 'rapor',
     '/admin/performance': 'rapor', '/admin/shop': 'magaza', 'ek:yeni': 'magaza', 'ek:mgayar': 'magaza', 'ek:pazar': 'magaza', 'ek:urunler': 'magaza', 'ek:kanal': 'magaza', 'ek:urunekle': 'magaza', 'ek:marka': 'magaza', '/admin/parts': 'magaza',
     '/admin/site-features': 'site', 'ek:moduller': 'site', 'ek:seo': 'site', 'ek:domain': 'site', 'ek:sitem': 'site', 'ek:siteduz': 'site', '/admin/site-studio': 'site', '/admin/media': 'site', '/admin/visitors': 'site', 'ek:canli': 'site',
     '/admin/marketing': 'pazarlama', '/admin/growth': 'pazarlama', '/admin/coupons': 'pazarlama', 'ek:kaynak': 'pazarlama', 'ek:gsc': 'pazarlama', 'ek:wa': 'sms',

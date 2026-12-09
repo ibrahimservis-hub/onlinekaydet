@@ -33,6 +33,21 @@ def _day(s):
     return (s or "")[:10]
 
 
+def deltas(tx, dflt):
+    """Bir hareketin hesaplara gerçek para etkisi: {account_id: +/-tutar}. Servis tahakkukları (gelir/prim/borç) nakit değildir."""
+    t, amt = tx.get("type"), float(tx.get("amount", 0) or 0)
+    acc = tx.get("account_id") or dflt
+    if t == "gelir" and not tx.get("job_id"):
+        return {acc: amt}
+    if t == "teknisyen_odeme":
+        return {acc: amt}
+    if t == "gider":
+        return {acc: -amt}
+    if t == "virman":
+        return {tx.get("from_account_id") or dflt: -amt, tx.get("to_account_id") or dflt: amt}
+    return {}
+
+
 def register(api_router, db, deps):
     require_admin = deps["require_admin"]
 
@@ -49,20 +64,6 @@ def register(api_router, db, deps):
             return a["id"]
         a = await db.accounts.find_one({}, {"_id": 0})
         return a["id"]
-
-    def deltas(tx, dflt):
-        """Bir hareketin hesaplara gerçek para etkisi: {account_id: +/-tutar}. Servis tahakkukları (gelir/prim/borç) nakit değildir."""
-        t, amt = tx.get("type"), float(tx.get("amount", 0) or 0)
-        acc = tx.get("account_id") or dflt
-        if t == "gelir" and not tx.get("job_id"):
-            return {acc: amt}
-        if t == "teknisyen_odeme":
-            return {acc: amt}
-        if t == "gider":
-            return {acc: -amt}
-        if t == "virman":
-            return {tx.get("from_account_id") or dflt: -amt, tx.get("to_account_id") or dflt: amt}
-        return {}
 
     async def balances(date_to: Optional[str] = None):
         dflt = await default_account_id()
