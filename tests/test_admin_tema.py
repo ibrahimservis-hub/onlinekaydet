@@ -41,6 +41,14 @@ with TestClient(s.app) as c:
         assert c.get("/api/site/logo", headers=FT).json().get("data") == png, "logo geri gelmiyor"
         assert c.get("/api/site/logo", headers=O).json().get("data") == png, "müşteri logoyu görmüyor"
     t("admin firma logosunu değiştirir, müşteri görür", logo_roundtrip)
+    def editor_frame():
+        r = c.get(f"/api/admin/firms/{F}/editor-frame", headers=A); assert r.status_code == 200, r.status_code
+        h = r.text; assert "window.__YP_FRAME=1" in h and "__YP_FRAME_TOKEN" in h and 'id="' in h, "çerçeve sayfası yanlış"
+        import re, json as _j
+        tk = _j.loads(re.search(r"__YP_FRAME_TOKEN=(\"[^\"]+\")", h).group(1))
+        g = c.get("/api/site/profile", headers={"Authorization": "Bearer " + tk}); assert g.status_code == 200, g.text
+        assert c.get(f"/api/admin/firms/{F}/editor-frame", headers=O).status_code in (401, 403), "firma kullanıcısı çerçeveyi açamamalı"
+    t("yönetici firma editörünü çerçevede açar, jeton firma verisine erişir", editor_frame)
 print("OK", len(ok)); [print(" +", n) for n in ok]
 for n, e in bad: print(" FAIL", n, e)
 sys.exit(1 if bad else 0)

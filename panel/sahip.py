@@ -463,6 +463,22 @@ def register(app, api_router, db, deps):
         await audit(me, "FİRMA ADINA İŞLEM", f["name"])
         return {"token": token, "firm": f["name"]}
 
+    @api_router.get("/admin/firms/{fid}/editor-frame")
+    async def editor_frame(fid: str, me: dict = Depends(require_admin)):
+        """Yönetim ekranına gömülen firma sitesi editörü. Müşteri panelinin aynı ekranıdır; firma adına
+        kısa ömürlü jetonla çalışır, yönetici oturumuna (localStorage) dokunmaz."""
+        from fastapi.responses import HTMLResponse
+        main_only()
+        f = await get_firm(fid)
+        u = await db.firm(f["db"]).users.find_one({"firm_owner": True})
+        if not u:
+            raise HTTPException(status_code=404, detail="Firma yöneticisi bulunamadı")
+        token = deps["create_access_token"](u["id"], u["email"], u["role"], firm=f["db"], sup=True)
+        html = (Path(__file__).resolve().parent / "yp_ui.html").read_text(encoding="utf-8")
+        inj = "<script>window.__YP_FRAME=1;window.__YP_FRAME_TOKEN=" + json.dumps(token) + ";</script>"
+        html = html.replace("<head>", "<head>" + inj, 1)
+        return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex"})
+
     @api_router.get("/admin/support-enter")
     async def support_enter(c: str = ""):
         d = await db.main().support_codes.find_one_and_delete({"code": c})

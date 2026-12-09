@@ -716,8 +716,8 @@ function buildNav0(){var m=(B&&B.modules)||[],ins=[['etiket','Etiket tasarımı'
   NAV.splice(1,0,['servis',svIsler(),'wrench'],['stakvim','Takvim','cal'],['smusteri',T.musteriler||'Müşteriler','users'],['skasa','Kasa','wallet'],['sekip',T.kisiler||'Ekip','team'],['srapor','Raporlar','chart'],['sstok',svNav('navStok'),'list'],['steklif',svNav('navTeklif'),'docs'],['srandevu','Randevular','cal'],['skonum',(T.kisiler||'Ekip')+' konumları','truck'],['sayar',svNav('navAyar'),'gear']);if(svTek()){var ix=NAV.map(function(x){return x[0]}).indexOf('skonum');NAV.splice(ix,0,['satolye',svNav('navAt'),'wrench'])}var hh=(B.sv&&B.sv.hide)||[];if(hh.length)NAV=NAV.filter(function(x){return hh.indexOf(x[0])<0})}}
 var STG={talep:['Onay bekliyor','y'],bekliyor:['Bekliyor','w'],geldi:['Geldi','b'],islemde:['İşlemde','b'],tamamlandi:['Tamamlandı','g'],gelmedi:['Gelmedi','r'],iptal:['İptal','r']};
 var GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
-function ld(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
-function sv(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+function ld(k){if(window.__YP_FRAME&&(k==='ypt'||k==='token'))return window.__YP_FRAME_TOKEN||'';try{return localStorage.getItem(k)||''}catch(e){return ''}}
+function sv(k,v){if(window.__YP_FRAME&&(k==='ypt'||k==='token'))return;try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 async function api(p,o){o=o||{};var h={'Content-Type':'application/json'};if(TOK)h.Authorization='Bearer '+TOK;
  var r=await fetch('/api'+p,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});var j={};try{j=await r.json()}catch(e){}
  if(r.status===401&&p.indexOf('/auth/')!==0){logout(true);throw new Error('Oturum süresi doldu, yeniden girin')}
