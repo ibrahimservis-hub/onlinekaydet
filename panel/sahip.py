@@ -450,6 +450,19 @@ def register(app, api_router, db, deps):
         await audit(me, "DESTEK GİRİŞİ", f["name"])
         return {"url": "/api/admin/support-enter?c=" + code}
 
+    @api_router.post("/admin/firms/{fid}/scoped-token")
+    async def scoped_token(fid: str, me: dict = Depends(require_admin)):
+        """Yönetim ekranı, firmanın kendi uçlarını (tema, site, içerik) müşteri paneline girmeden çağırabilsin diye,
+        firma yöneticisi adına kısa ömürlü bir jeton üretir. Yönetim oturumu değişmez; jeton yalnızca o işlemde kullanılır."""
+        main_only()
+        f = await get_firm(fid)
+        u = await db.firm(f["db"]).users.find_one({"firm_owner": True})
+        if not u:
+            raise HTTPException(status_code=404, detail="Firma yöneticisi bulunamadı")
+        token = deps["create_access_token"](u["id"], u["email"], u["role"], firm=f["db"], sup=True)
+        await audit(me, "FİRMA ADINA İŞLEM", f["name"])
+        return {"token": token, "firm": f["name"]}
+
     @api_router.get("/admin/support-enter")
     async def support_enter(c: str = ""):
         d = await db.main().support_codes.find_one_and_delete({"code": c})
