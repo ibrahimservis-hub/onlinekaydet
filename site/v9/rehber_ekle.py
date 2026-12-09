@@ -99,7 +99,7 @@ ORDER = [("Mağaza", ["bilgi-urun-ekleme", "bilgi-pazaryerine-gonderme", "bilgi-
 # mevcut rehberlerin başlık/kart bilgisi: bilgi-bankasi.html kartlarından
 bb = rd("bilgi-bankasi.html")
 INFO = {}
-for m in re.finditer(r'<a href="/(bilgi-[a-z-]+)\.html">(<div class="bkim">.*?</div>)?<span>([^<]*)</span><h3>([^<]*)</h3><p>([^<]*)</p></a>', bb):
+for m in re.finditer(r'<a href="/(bilgi-[a-z-]+)\.html"(?: data-q="[^"]*")?>(<div class="bkim">.*?</div>)?<span>([^<]*)</span><h3>([^<]*)</h3><p>([^<]*)</p></a>', bb):
     INFO[m.group(1)] = dict(slug=m.group(1), img=m.group(2) or "", tag=m.group(3), title=html.unescape(m.group(4)), card=html.unescape(m.group(5)))
 CARDIMG = {"bilgi-yemek-menusu": "y_menu", "bilgi-menu-pazaryerine-gonderme": "y_gonder", "bilgi-yemek-siparisleri": "y_siparis", "bilgi-etiket-tasarimi": "e_etiket", "bilgi-entegrasyon-baglama": "g_ent", "bilgi-alan-adi": "a_alan"}
 for g in NEW: INFO[g["slug"]] = dict(slug=g["slug"], img='<div class="bkim"><img src="/v9/img/bilgi/%s.webp" alt="" loading="lazy"></div>' % CARDIMG[g["slug"]], tag=g["tag"], title=g["title"], card=g["card"])
@@ -148,7 +148,26 @@ for _, sl in ORDER:
         h2 = re.sub(r'<div class="bk2">.*?</div>', lambda m: others(s), h, 1, flags=re.S)
         if h2 != h: wr(s + ".html", h2)
 # bilgi-bankasi kartları
-h = re.sub(r'<div class="bk">.*?</div></div></section>', lambda m: '<div class="bk">' + cards() + '</div></div></section>', bb, 1, flags=re.S)
+def grup_kartlari(sl):
+    o = ""
+    for s_ in sl:
+        if s_ not in INFO: continue
+        i = INFO[s_]
+        q = (i["title"] + " " + i["card"] + " " + i["tag"]).lower()
+        o += '<a href="/%s.html" data-q="%s">%s<span>%s</span><h3>%s</h3><p>%s</p></a>' % (s_, E(q, True), i["img"], E(i["tag"]), E(i["title"]), E(i["card"]))
+    return o
+BB_GRUP = [(g, sl) for g, sl in ORDER]
+def bb_gövde():
+    chips = '<button type="button" class="bbchip on" data-grp="">Tümü</button>' + "".join('<button type="button" class="bbchip" data-grp="%s">%s</button>' % (E(g), E(g)) for g, _ in BB_GRUP)
+    tools = ('<div class="bbtools"><label class="bbara"><span class="sr">Rehberlerde ara</span><input type="search" id="bbq" placeholder="Ne yapmak istiyorsunuz? Örn: Trendyol’a ürün göndermek" autocomplete="off"></label>'
+             '<div class="bbchips" role="group" aria-label="Kategori">' + chips + '</div><p class="bbsay" id="bbsay" aria-live="polite"></p></div>')
+    grp = "".join('<div class="bbg" data-grp="%s"><h2>%s</h2><div class="bk">%s</div></div>' % (E(g), E(g), grup_kartlari(sl)) for g, sl in BB_GRUP)
+    js = ('<script>(function(){var q=document.getElementById("bbq"),ch=document.querySelectorAll(".bbchip"),gs=document.querySelectorAll(".bbg"),sy=document.getElementById("bbsay"),cur="";'
+          'function uygula(){var t=(q.value||"").trim().toLowerCase(),say=0;gs.forEach(function(g){var n=0;g.querySelectorAll("a").forEach(function(a){var ok=(!cur||g.dataset.grp===cur)&&(!t||(a.dataset.q||"").indexOf(t)>-1);a.style.display=ok?"":"none";if(ok)n++});g.style.display=n?"":"none";say+=n});'
+          'sy.textContent=t||cur?say+" rehber bulundu":"";}'
+          'ch.forEach(function(b){b.addEventListener("click",function(){ch.forEach(function(x){x.classList.remove("on")});b.classList.add("on");cur=b.dataset.grp;uygula()})});q.addEventListener("input",uygula);})();</script>')
+    return tools + grp + '</div></section>' + js
+h = re.sub(r'<div class="bk">.*?</div></div></section>', lambda m: bb_gövde(), bb, 1, flags=re.S)
 wr("bilgi-bankasi.html", h)
 
 # Destek merkezi
@@ -165,14 +184,18 @@ faq = [
  ("Şifremi unuttum, ne yapmalıyım?", "Giriş ekranından şifre yenileyebilir ya da bizi arayabilirsiniz."),
  ("Fiş biçimini ve etiketleri değiştirebilir miyim?", "Evet. Fişi Servis Ayarları’ndan, kargo etiketini ve QR menü kartını Etiket tasarımı ekranından düzenlersiniz."),
 ]
-main = ('<main><section class="pb" id="icerik"><div class="w"><div><p class="kr"><a href="/">Ana sayfa</a> / Destek</p><h1>Destek ve rehberler</h1>'
-  '<p class="lead">Önce aşağıdaki adım adım rehberlere bakın; ürün eklemeden pazaryerine, restoran menüsünden etikete her işlem var. Bulamazsanız bize yazın ya da arayın.</p>'
-  '<div class="cta"><a class="btn fil" href="tel:+905444444004">Hemen arayın</a><a class="btn bos" href="https://wa.me/905444444004" rel="noopener" target="_blank">WhatsApp’tan yazın</a><a class="btn duz" href="#sss">Sık sorulan sorular</a></div></div></div></section>'
-  '<section class="sec"><div class="w"><form action="/ara.html" role="search" class="araf araf2"><input type="search" name="q" placeholder="Rehberlerde ara: ürün ekleme, Trendyol, menü, etiket…" aria-label="Destekte ara"><button class="btn dolu" type="submit">Ara</button></form>'
-  '<div class="bk">' + cards() + '</div></div></section>'
+TOPICS = [("Ürün ekleme", "bilgi-urun-ekleme"), ("Pazaryerine gönderme", "bilgi-pazaryerine-gonderme"), ("Sipariş ve kargo", "bilgi-siparis-ve-kargo"),
+  ("Yemek menüsü", "bilgi-yemek-menusu"), ("Yemek siparişleri", "bilgi-yemek-siparisleri"), ("Randevu ve takvim", "bilgi-randevu-ve-takvim"),
+  ("Kasa ve muhasebe", "bilgi-kasa-ve-muhasebe"), ("Etiket tasarımı", "bilgi-etiket-tasarimi"), ("Entegrasyon bağlama", "bilgi-entegrasyon-baglama"),
+  ("Web sitesi", "bilgi-web-sitesi-duzenleme"), ("Başlangıç", "bilgi-baslangic")]
+main = ('<main><section class="pb" id="icerik"><div class="w"><div><p class="kr"><a href="/">Ana sayfa</a> / Destek</p><h1>Destek</h1>'
+  '<p class="lead">Sorununuzu anlatın, kurulum ve kullanımda birlikte çözelim. Adım adım anlatımlar bilgi bankasında; burada ise doğrudan bize ulaşırsınız.</p>'
+  '<div class="cta"><a class="btn fil" href="tel:+905444444004">Hemen arayın</a><a class="btn bos" href="https://wa.me/905444444004" rel="noopener" target="_blank">WhatsApp’tan yazın</a><a class="btn duz" href="/bilgi-bankasi.html">Rehberlere git</a></div></div></div></section>'
+  '<section class="sec"><div class="w"><h2>Sorununuz hangi konuda?</h2><p class="lead">Konuyu seçin, ilgili adım adım rehbere gidin. Rehber yeterli olmazsa yukarıdan bize yazın.</p>'
+  '<div class="bk2">' + "".join('<a href="/%s.html">%s</a>' % (sl, E(t)) for t, sl in TOPICS) + '</div></div></section>'
   '<section class="sec sss" id="sss"><div class="w g"><div class="b1"><p class="et">Sık sorulanlar</p><h2>Sık sorulan sorular</h2></div><div class="lst">' +
   "".join('<div class="q%s"><h3>%s</h3><p>%s</p></div>' % (" ac" if i == 0 else "", E(q), E(a)) for i, (q, a) in enumerate(faq)) + '</div></div></section>'
-  '<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Hâlâ takıldınız mı?</h2><p>Ekran görüntüsüyle birlikte WhatsApp’tan yazın ya da telefonla arayın; kurulum ve kullanım sorularına yardımcı oluruz.</p><p><a class="btn dolu" href="tel:+905444444004">Hemen arayın</a> <a class="btn bos2" href="/iletisim.html#teklif">Teklif alın</a></p></div></div></section>')
+  '<section class="sec"><div class="w"><div class="yz"><h2 style="margin-top:0">Hâlâ takıldınız mı?</h2><p>Ekran görüntüsüyle birlikte WhatsApp’tan yazın ya da telefonla arayın; kurulum ve kullanım sorularına yardımcı oluruz.</p><p><a class="btn dolu" href="tel:+905444444004">Hemen arayın</a> <a class="btn bos" href="https://wa.me/905444444004" rel="noopener" target="_blank">WhatsApp’tan yazın</a></p></div></div></section></main>')
 a = shell2.index("<main>"); b = shell2.index('<section class="son" id="teklif">')
 h = shell2[:a] + main + shell2[b:]
 h = re.sub(r"<title>.*?</title>", "<title>Destek ve Rehberler | OnlineKaydet</title>", h, 1, flags=re.S)

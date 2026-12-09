@@ -143,6 +143,6 @@ for f in sorted(glob.glob(S + '/*.html')):
         continue
     if b == 'hakkimizda.html' and 'class="nxsir"' not in s:
         s = hakkimizda(s)
-    open(f, 'w', encoding='utf-8').write(gorsel(b, isle(s)))
+    open(f, 'w', encoding='utf-8').write(gorsel(b, isle(s, b)))
     n += 1
 print('kabuk uygulandı:', n, 'sayfa')

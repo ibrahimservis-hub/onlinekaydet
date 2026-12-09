@@ -1,5 +1,6 @@
 """Stok sayım oturumları: sistem stoğu dondurulur, sayım iki kişiyle doğrulanır, uyuşmazlık gerekçeyle çözülür,
 kapanışta stok düzeltilir ve fark değeri (maliyet üzerinden) raporlanır. Her düzeltme stok hareketi olarak kaydedilir."""
+import asyncio
 import csv
 import io
 import uuid
@@ -65,6 +66,11 @@ def _durum(ln):
 
 def register(api_router, db, deps):
     adm = Depends(deps["require_admin"])
+    verify = deps.get("verify_password")
+
+    async def _kilitli(oid):
+        o = await db.stok_oturum.find_one({"id": oid}, {"_id": 0, "kilit": 1})
+        return bool(o and o.get("kilit"))
 
     async def _acik():
         return await db.stok_oturum.find_one({"status": "acik"}, {"_id": 0})
@@ -109,6 +115,8 @@ def register(api_router, db, deps):
         sayan = str(payload.get("sayan") or user.get("name") or user.get("email") or "").strip()[:80]
         if not sayan:
             raise HTTPException(422, "Sayanın adını girin")
+        if await _kilitli(oid):
+            raise HTTPException(409, "Sayım kilitli. Devam etmek için yönetici şifresi gerekir.")
         items = payload.get("items") or []
         if not isinstance(items, list) or not items:
             raise HTTPException(422, "Sayılan satır yok")
@@ -191,6 +199,7 @@ def register(api_router, db, deps):
                 await _stok_log(db, ln["product"], fark, current, current + fark, "sayim", oid)
                 duzeltilen += 1
         t = _totals(o["lines"])
+        await db.stok_tarama.delete_many({"oid": oid})
         await db.stok_oturum.update_one({"id": oid}, {"$set": {"status": "tamamlandi", "closed_at": _now(), "closed_by": user.get("name") or user.get("email", ""), "totals": t, "lines": o["lines"], "kapsam": "kismi" if payload.get("sadece_sayilanlar") else "tam"}})
         return {"ok": True, "duzeltilen": duzeltilen, "totals": t, "satis_sirasinda": satis_sirasinda}
 
@@ -199,7 +208,87 @@ def register(api_router, db, deps):
         r = await db.stok_oturum.update_one({"id": oid, "status": "acik"}, {"$set": {"status": "iptal", "closed_at": _now()}})
         if not r.matched_count:
             raise HTTPException(409, "Yalnızca açık oturum iptal edilebilir; stok değiştirilmez")
+        await db.stok_tarama.delete_many({"oid": oid})
         return {"ok": True}
+
+    # ---- barkod okutma: okutulanlar kişi ve ürün bazında biriken sayaçlara yazılır, toplu gönderilir
+    @api_router.post("/yp/stok/sayim-oturum/{oid}/tara")
+    async def oturum_tara(oid: str, payload: dict, user: dict = adm):
+        o = await db.stok_oturum.find_one({"id": oid}, {"_id": 0, "status": 1, "kilit": 1, "lines": 1})
+        if not o or o.get("status") != "acik":
+            raise HTTPException(409, "Oturum açık değil")
+        if o.get("kilit"):
+            raise HTTPException(409, "Sayım kilitli. Devam etmek için yönetici şifresi gerekir.")
+        kod = str(payload.get("barkod") or payload.get("kod") or "").strip()[:80]
+        if not kod:
+            raise HTTPException(422, "Barkod okutun")
+        adet = _i(payload.get("adet"))
+        adet = 1 if adet is None else adet                      # negatif değer: son okutmayı geri al
+        if adet == 0:
+            raise HTTPException(422, "Adet 0 olamaz")
+        sayan = str(payload.get("sayan") or user.get("name") or user.get("email") or "").strip()[:80]
+        if not sayan:
+            raise HTTPException(422, "Sayanın adını girin")
+        ln = next((x for x in o["lines"] if x.get("kod") == kod or x.get("product") == kod), None)
+        if not ln:
+            raise HTTPException(422, "Bu barkod sayımdaki ürünlerde yok: %s" % kod)
+        key = {"oid": oid, "sayan": sayan, "product": ln["product"]}
+        if adet < 0:
+            cur = await db.stok_tarama.find_one(key, {"_id": 0, "adet": 1}) or {}
+            adet = max(adet, -int(cur.get("adet") or 0))
+            if adet == 0:
+                raise HTTPException(422, "Geri alınacak okutma yok")
+        await db.stok_tarama.update_one(key, {"$inc": {"adet": adet}, "$set": {"at": _now()}}, upsert=True)
+        toplam = int((await db.stok_tarama.find_one(key, {"_id": 0, "adet": 1}) or {}).get("adet") or 0)
+        return {"ok": True, "urun": ln.get("ad", ""), "product": ln["product"], "okunan": toplam, "sayan": sayan}
+
+    @api_router.get("/yp/stok/sayim-oturum/{oid}/tara")
+    async def oturum_tara_liste(oid: str, sayan: str = "", _: dict = adm):
+        o = await db.stok_oturum.find_one({"id": oid}, {"_id": 0, "lines": 1, "kilit": 1, "status": 1})
+        if not o:
+            raise HTTPException(404, "Oturum bulunamadı")
+        q = {"oid": oid}
+        if sayan:
+            q["sayan"] = sayan[:80]
+        rows = await db.stok_tarama.find(q, {"_id": 0}).to_list(MAX_LINES * 5)
+        ad = {ln["product"]: (ln.get("ad", ""), ln.get("kod", "")) for ln in o.get("lines") or []}
+        out = [{"product": r["product"], "sayan": r["sayan"], "adet": r["adet"], "ad": ad.get(r["product"], ("", ""))[0],
+                "kod": ad.get(r["product"], ("", ""))[1]} for r in rows if r.get("adet")]
+        out.sort(key=lambda x: (x["sayan"], x["ad"]))
+        return {"rows": out, "toplam": sum(x["adet"] for x in out), "kilit": bool(o.get("kilit")), "status": o.get("status")}
+
+    @api_router.post("/yp/stok/sayim-oturum/{oid}/tara/gonder")
+    async def oturum_tara_gonder(oid: str, payload: dict, user: dict = adm):
+        if await _kilitli(oid):
+            raise HTTPException(409, "Sayım kilitli. Devam etmek için yönetici şifresi gerekir.")
+        sayan = str(payload.get("sayan") or user.get("name") or user.get("email") or "").strip()[:80]
+        rows = await db.stok_tarama.find({"oid": oid, "sayan": sayan, "adet": {"$gt": 0}}, {"_id": 0}).to_list(MAX_LINES)
+        if not rows:
+            raise HTTPException(422, "Gönderilecek okutma yok")
+        items = [{"product": r["product"], "miktar": int(r["adet"])} for r in rows]
+        res = await oturum_say(oid, {"sayan": sayan, "items": items}, user)
+        if res.get("kaydedilen") and not res.get("hatalar"):
+            await db.stok_tarama.delete_many({"oid": oid, "sayan": sayan})
+        return res
+
+    @api_router.post("/yp/stok/sayim-oturum/{oid}/kilit")
+    async def oturum_kilit(oid: str, _: dict = adm):
+        r = await db.stok_oturum.update_one({"id": oid, "status": "acik"}, {"$set": {"kilit": True, "kilit_at": _now()}})
+        if not r.matched_count:
+            raise HTTPException(409, "Oturum açık değil")
+        return {"ok": True, "kilit": True}
+
+    @api_router.post("/yp/stok/sayim-oturum/{oid}/kilit/ac")
+    async def oturum_kilit_ac(oid: str, payload: dict, user: dict = adm):
+        sifre = str(payload.get("sifre") or "")
+        if not sifre:
+            raise HTTPException(422, "Yönetici şifresini girin")
+        u = await db.users.find_one({"id": user.get("id")}, {"_id": 0, "password_hash": 1})
+        ok = bool(u and verify and await asyncio.to_thread(verify, sifre, u.get("password_hash") or ""))
+        if not ok:
+            raise HTTPException(403, "Şifre hatalı")
+        await db.stok_oturum.update_one({"id": oid, "status": "acik"}, {"$set": {"kilit": False}, "$unset": {"kilit_at": ""}})
+        return {"ok": True, "kilit": False}
 
     @api_router.get("/yp/stok/sayim-oturum/{oid}/tutanak.csv")
     async def oturum_tutanak(oid: str, _: dict = adm):

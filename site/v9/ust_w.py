@@ -279,6 +279,16 @@ FAB = ('<div class="uw-fab" id="uwfab"><button type="button" class="uw-fab-m" da
        ) % (i('callin'), TEL, i('tel'), WA, WA_SVG)
 
 BLOK = '<!--nxh-->' + ANN + HDR + SHEET + '<!--/nxh-->'
+# Bilgi, blog ve destek sayfaları bilgi almak için açılır: satış şeridi (ücretsiz dene / teklif al) gösterilmez
+BLOK_BILGI = '<!--nxh-->' + HDR + SHEET + '<!--/nxh-->'
+BILGI_SAYFA = {'bilgi-bankasi.html', 'sss.html', 'destek.html', 'sozluk.html', 'hata-kodlari.html', 'gizlilik.html',
+               'kvkk.html', 'kullanim-kosullari.html', 'cerez-politikasi.html', 'mesafeli-satis-iade.html',
+               'e-ticaret-bilgi-bankasi.html', 'site-haritasi.html', 'blog.html'}
+
+
+def bilgi_sayfa(name):
+    n = os.path.basename(name or '')
+    return n in BILGI_SAYFA or n.startswith('bilgi-') or n.startswith('blog-')
 SON = '<!--uwx-->' + MODAL + FAB + '<!--/uwx-->'
 HEAD = '<link rel="stylesheet" href="/v9/ust-w.css?v=%s"><script src="/v9/ust-w.js?v=%s" defer></script>' % (V, V)
 
@@ -286,7 +296,8 @@ ATLA = {'a-onizleme.html', 'ana-sayfa-astryx.html', 'yeni-ana-sayfa.html', 'tema
         'yon4.html', 'yon5.html', 'yon6.html', 'yon7.html', 'site-onizleme.html', '404.html'}
 
 
-def isle(s):
+def isle(s, name=''):
+    blok = BLOK_BILGI if bilgi_sayfa(name) else BLOK
     # eski kabuk parçaları
     s = re.sub(r'<!--KST-->\s*<div class="kst2".*?</button></div>', '', s, flags=re.S)
     s = re.sub(r'<div class="kst"[^>]*>.*?</div>(?=\s*<header)', '', s, count=1, flags=re.S)
@@ -295,7 +306,7 @@ def isle(s):
     s = re.sub(r'<div class="mmenu(?: mm)?" id="mmenu">.*?<!--/mm-->\s*</div>', '', s, count=1, flags=re.S)
     if '<!--UWYER-->' not in s:
         return None
-    s = s.replace('<!--UWYER-->', BLOK, 1)
+    s = s.replace('<!--UWYER-->', blok, 1)
     s = re.sub(r'<!--uwx-->.*?<!--/uwx-->', '', s, flags=re.S)
     s = s.replace('</body>', SON + '</body>', 1)
     s = re.sub(r'<link rel="stylesheet" href="/v9/ust-w\.css[^"]*"><script src="/v9/ust-w\.js[^"]*" defer></script>', '', s)
@@ -310,7 +321,7 @@ if __name__ == '__main__':
         if b in ATLA:
             continue
         t = open(f, encoding='utf-8').read()
-        y = isle(t)
+        y = isle(t, b)
         if y is None:
             atl.append(b); continue
         if y != t:

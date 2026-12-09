@@ -889,8 +889,10 @@ var NAVG=[['bugun','Bugün','home',['bugun','bildirim','duyuru']],
  ['servis','Servis','wrench',['servis','stakvim','steklif','srandevu','satolye','takvim','randevu','is']],
  ['musteri','Müşteriler','users',['smusteri','musteri','uyelik']],
  ['urun','Ürün ve stok','box',['urun','kategori','hizli','stokek','sstok','etiket','menusync']],
- ['satis','Satış kanalları','store',['siparis','magsip','kampanya','iade','pazaryeri','kanal','eplus','xml','ihracat','bayi','ortak','markaseo','musterimail','apikey']],
- ['para','Para','wallet',['kasa','skasa','cek','musavir','rapor','srapor']],
+ ['siparis','Siparişler','store',['siparis','magsip','iade','kampanya']],
+ ['pazar','Pazaryerleri','box',['pazaryeri','kanal','eplus','xml','ihracat']],
+ ['para','Kasa ve giderler','wallet',['kasa','skasa','cek','musavir','rapor','srapor']],
+ ['satis','Satış ve pazarlama','store',['bayi','ortak','markaseo','musterimail','apikey']],
  ['ekip','Ekip','team',['ekip','sekip','skonum']],
  ['site','Web sitem','web',['site','icerik','popvitrin','dil','yonlendir','alanadi']],
  ['ayar','Ayarlar','gear',['ayar','sayar','entegrasyon','apiek'],1],
@@ -2749,8 +2751,9 @@ function ekV(id){return ($('#'+id)||{}).value||''}
 function syDur(d){return {bekliyor:'Bekliyor',sayildi:'Sayıldı, doğrulama bekliyor',dogrulandi:'Doğrulandı',uyusmazlik:'Uyuşmazlık',cozuldu:'Çözüldü'}[d]||d}
 async function loadSayim(){var box=$('#sy-box');if(!box)return;try{var L=await api('/yp/stok/sayim-oturum');var acik=(L.rows||[]).find(function(x){return x.status==='acik'});var h='';
  if(!acik){h+='<div class="note">Sayım, sistem stoğunu dondurur. Her ürün iki farklı kişi tarafından sayılır; eşleşmeyen sayımlar gerekçeyle çözülmeden stok değişmez.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="sy-ad" placeholder="Sayım adı (örn. Mart sayımı)" style="flex:1;min-width:200px"><button class="btn p" data-a="sy-ac">Yeni sayım oturumu başlat</button></div>'}
- else{var D=await api('/yp/stok/sayim-oturum/'+acik.id);var T=D.totals||{};var id0=acik.id;
+ else{var TR=await api('/yp/stok/sayim-oturum/'+acik.id+'/tara');if(TR.kilit){box.innerHTML=syKilitHtml(acik.id);return}var D=await api('/yp/stok/sayim-oturum/'+acik.id);var T=D.totals||{};var id0=acik.id;
    h+='<div class="note"><b>'+esc(D.name)+'</b> · açık oturum · '+D.lines.length+' ürün · sayılan '+T.sayilan_urun+' · net fark değeri <b>'+tlx(T.net_deger||0)+'</b></div>';
+   h+=syTaraHtml(TR,acik.id);
    h+='<details open><summary>Sayım gir (satır başına barkod;adet)</summary><div style="display:grid;gap:8px;margin-top:8px"><input id="sy-sayan" placeholder="Sayanın adı"><textarea id="sy-t" rows="4" placeholder="869111;10&#10;869222;4"></textarea><div><button class="btn p" data-a="sy-say" data-id="'+id0+'">Sayımı kaydet</button></div></div></details>';
    h+='<details><summary>Uyuşmazlığı çöz (barkod;nihai adet;gerekçe)</summary><div style="display:grid;gap:8px;margin-top:8px"><textarea id="sy-c" rows="3" placeholder="869111;9;Fire: bozuk ürün"></textarea><div><button class="btn s" data-a="sy-coz" data-id="'+id0+'">Çöz</button></div></div></details>';
    h+='<table class="tb" style="width:100%;margin-top:10px"><tr><th>Ürün</th><th>Sistem</th><th>Sayımlar</th><th>Nihai</th><th>Durum</th></tr>'+D.lines.slice(0,300).map(function(x){return '<tr><td>'+esc(x.ad)+'<div class="m">'+esc(x.kod)+'</div></td><td>'+x.sistem+'</td><td>'+esc(x.sayimlar.map(function(q){return q.sayan+': '+q.miktar}).join(' · '))+'</td><td>'+(x.nihai==null?'—':x.nihai)+'</td><td>'+syDur(x.durum)+'</td></tr>'}).join('')+'</table>';
@@ -2759,6 +2762,24 @@ async function loadSayim(){var box=$('#sy-box');if(!box)return;try{var L=await a
  var gecmis=(L.rows||[]).filter(function(x){return x.status!=='acik'}).slice(0,10);
  if(gecmis.length)h+='<div class="note" style="margin-top:12px"><b>Geçmiş sayımlar</b></div>'+gecmis.map(function(x){return '<div class="m">'+esc(x.name)+' · '+esc((x.closed_at||x.created_at||'').slice(0,10))+' · '+(x.status==='tamamlandi'?'tamamlandı':'iptal edildi')+(x.totals&&x.status==='tamamlandi'?' · net '+tlx(x.totals.net_deger||0):'')+' <button class="btn s" data-a="sy-csv" data-id="'+x.id+'">Tutanak</button></div>'}).join('');
  box.innerHTML=h}catch(e){box.innerHTML='<div class="note">Sayım yüklenemedi: '+esc(e.message)+'</div>'}}
+function syKilitHtml(id){return '<div class="note" style="border:2px solid #b45309;padding:20px;text-align:center"><b style="font-size:18px">Sayım mola modunda, kilitli</b><div class="m" style="margin:8px 0 14px">Devam etmek için yönetici şifresini girin. Kilit açılana kadar sayım bilgileri gösterilmez.</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><input type="password" id="syt-sifre" placeholder="Yönetici şifresi" autocomplete="current-password" style="min-width:200px"><button class="btn p" data-a="syt-ac" data-id="'+id+'">Sayıma devam et</button></div></div>'}
+function syTaraHtml(TR,id){return '<div id="sy-tara-box" data-id="'+id+'">'+syTaraInner(TR,id)+'</div>'}
+function syTaraInner(TR,id){var rows=TR.rows||[];var sayan=window.SY_SAYAN||'';
+ return '<div class="card" style="margin-top:10px"><div class="pad"><b>Barkod okutma</b> <span class="m">· okutulan ürünler kişi ve ürün bazında otomatik toplanır</span>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><input id="sy-tara-sayan" placeholder="Sayanın adı" value="'+esc(sayan)+'" style="min-width:180px;flex:1"><input id="sy-barkod" data-id="'+id+'" placeholder="Barkodu okutun, Enter" autocomplete="off" style="flex:2;min-width:220px;font-size:18px"></div>'+
+ (rows.length?'<table class="tb" style="width:100%"><tr><th>Sayan</th><th>Ürün</th><th>Barkod</th><th>Okunan</th><th></th></tr>'+rows.map(function(x){return '<tr><td>'+esc(x.sayan)+'</td><td>'+esc(x.ad)+'</td><td class="m">'+esc(x.kod)+'</td><td><b>'+x.adet+'</b></td><td><button class="btn s" data-a="syt-geri" data-kod="'+esc(x.kod)+'" data-s="'+esc(x.sayan)+'" data-id="'+id+'" title="Son okutmayı geri al">−1</button></td></tr>'}).join('')+'</table>':'<div class="m">Henüz okutma yok.</div>')+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn p" data-a="syt-gonder" data-id="'+id+'">Bu kişinin okutmalarını sayıma gönder</button><button class="btn s" data-a="syt-kilit" data-id="'+id+'">Kilitle (mola)</button></div>'+
+ '<div class="m" style="margin-top:6px">Gönderilmeyen okutmalar stoğu değiştirmez. Mola için kilitleyin; devam etmek yönetici şifresi ister.</div></div></div>'}
+function syTaraYenile(id){return api('/yp/stok/sayim-oturum/'+id+'/tara').then(function(TR){if(TR.kilit)return loadSayim();var b=$('#sy-tara-box');if(b)b.outerHTML=syTaraHtml(TR,id);var f=$('#sy-barkod');if(f)f.focus()})}
+function syTara(id,extra){var sayan=(ekV('sy-tara-sayan')||'').trim();if(!extra.sayan&&!sayan)return toast('Sayanın adını girin',true);if(!extra.sayan)window.SY_SAYAN=sayan;var body=Object.assign({sayan:sayan},extra);return api('/yp/stok/sayim-oturum/'+id+'/tara',{method:'POST',body:body}).then(function(r){toast(r.urun+' · '+r.okunan+' adet');return syTaraYenile(id)}).catch(fail)}
+document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t&&t.id==='sy-barkod'){e.preventDefault();var kod=(t.value||'').trim();if(!kod)return;t.value='';syTara(t.dataset.id,{barkod:kod,adet:1})}});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='sy-tara-sayan')window.SY_SAYAN=e.target.value});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-a^="syt-"]');if(!b)return;var a=b.dataset.a,id=b.dataset.id;
+ if(a==='syt-gonder'){var sayan=(ekV('sy-tara-sayan')||'').trim();if(!sayan)return toast('Sayanın adını girin',true);if(!confirm(sayan+' adına okutulanlar sayıma gönderilsin mi?'))return;api('/yp/stok/sayim-oturum/'+id+'/tara/gonder',{method:'POST',body:{sayan:sayan}}).then(function(r){toast(r.kaydedilen+' ürün sayıma işlendi');return loadSayim()}).catch(fail)}
+ else if(a==='syt-geri')syTara(id,{barkod:b.dataset.kod,adet:-1,sayan:b.dataset.s});
+ else if(a==='syt-kilit')api('/yp/stok/sayim-oturum/'+id+'/kilit',{method:'POST'}).then(function(){toast('Sayım kilitlendi');return loadSayim()}).catch(fail);
+ else if(a==='syt-ac'){var s=ekV('syt-sifre');if(!s)return toast('Yönetici şifresini girin',true);api('/yp/stok/sayim-oturum/'+id+'/kilit/ac',{method:'POST',body:{sifre:s}}).then(function(){toast('Sayıma devam edildi');return loadSayim()}).catch(fail)}
+});
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-a^="ek-"]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;var a=b.dataset.a,id=b.dataset.id,P=function(p,o){return api(p,o)},R=function(v){return function(){return V[v]().catch(fail)}};
  if(a==='ek-cs-add')P('/yp/cek-senet',{method:'POST',body:{type:ekV('cs-t'),direction:ekV('cs-d'),party:ekV('cs-p'),no:ekV('cs-n'),amount:ekV('cs-a'),due:ekV('cs-v'),bank:ekV('cs-b'),note:ekV('cs-o')}}).then(function(){toast('Kaydedildi');return V.cek()}).catch(fail);
  else if(a==='ek-cs-ok'){var ac=CUR.ek.ac;modal('Hangi hesaba işlensin?',ekSel('ek-ma',ac)+'<div style="margin-top:12px"><button class="btn p" data-a="ek-cs-onay" data-s="'+b.dataset.s+'" data-id="'+id+'">Onayla</button></div>')}

@@ -2941,7 +2941,7 @@ muhasebe_ek.register(api_router, db, {"require_admin": require_admin})
 import stok_ek
 stok_ek.register(api_router, db, {"require_admin": require_admin})
 import sayim
-sayim.register(api_router, db, {"require_admin": require_admin})
+sayim.register(api_router, db, {"require_admin": require_admin, "verify_password": verify_password})
 import yorum
 yorum.register(api_router, db, {"require_admin": require_admin})
 import yonlendirme
