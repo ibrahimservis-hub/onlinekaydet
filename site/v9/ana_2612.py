@@ -68,6 +68,9 @@ SSS_YENI = [
 
 
 def calistir():
+    # Emekli: ana sayfa artık doğrudan site/index.html olarak elle yönetiliyor.
+    # Bu betik canlı sayfanın üzerine yazmasın diye hiçbir şey yapmadan çıkar.
+    return 'emekli: index.html elle yönetiliyor, dosya değiştirilmedi'
     t = open(P, encoding='utf-8').read()
     if 'data-ana2612' in t:
         return 'zaten yapılmış'
