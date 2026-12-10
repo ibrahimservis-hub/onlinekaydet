@@ -363,3 +363,20 @@ html body .z-hero,html body .lt,html body .pkh,html body .hero-soft{background:#
 html body .z-hero h1,html body h1{color:#0e1a2b}
 html body h1 em,html body h2 em{color:#1d4f91!important}
 html body .z-hero p{color:#4a5568}
+/* Mor tonlu değişkenlerin kurumsal karşılıkları (sayfa stilleri var(--…) ile okur) */
+:root{--p-f1e6f0:#f3f6fb;--p-a56b9f:#4a77b4;--p-e8d5e8:#dbe5f3;--p-7d5e7a:#3d5a80;--p-f2e4f3:#eaf0f8;--p-f6ecf6:#f1f5fb;--p-e3cde2:#d5e0ef;--p-563054:#1d3f6b;--p-2e1a2e:#0e1a2b;--p-7d4a78:#1d4f91;--p-d2a7c8:#8fb3e8}
+html body .km-bar i.on{background:#1d4f91!important}
+/* "eski" sayfa şablonunun lavanta hero ve bölüm zeminleri */
+html body .eski .pgh,html body .eski .hero,html body .eski #usta,html body .eski #paket-profesyonel{background:#f3f6fb!important}
+html body .eski .pgh h1,html body .eski .hero h1{color:#0e1a2b}
+/* Rehber ve iç sayfa gövdesi: lavanta yerine nötr zemin; arama düğmesi ve ekmek kırıntısı kurumsal mavi */
+html body{background:#f7f9fc!important}
+html body .bbtools button,html body .bbtools .btn,html body form button[type=submit],html body .sr button{background:#1d4f91!important;color:#fff!important;border-color:#1d4f91!important}
+html body .crumb a:last-child,html body nav[aria-label*="kırıntı" i] span:last-child,html body .bc span:last-child{color:#1d4f91!important}
+/* İçerik bölümü (rehber) ve düğme sınıfları (btn dolu) */
+html body section.pb,html body .pb#icerik{background:#f7f9fc!important}
+html body .btn.dolu,html body .btn.dolu.mg,html body .btn.dolu.kc{background:#1d4f91!important;border-color:#1d4f91!important;color:#fff!important}
+html body .btn.dolu:hover{background:#173f75!important}
+/* Fiyat sayfası üst bloğu ve kampanya bloğu */
+html body main section:first-of-type,html body .uw-hero,html body .pr-hero,html body header.uw~main>section:first-child{background:#f3f6fb!important}
+html body .km-pk,html body .km-big b,html body [class*="km-"] b{color:#1d4f91}
