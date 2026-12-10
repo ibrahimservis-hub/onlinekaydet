@@ -686,8 +686,8 @@ var ROL_NAV={accounting:['bugun','bildirim','duyuru','kasa','skasa','cek','musav
 function rolNavFilter(){var ok=ROL_NAV[CUR.rol||''];if(!ok)return;var f=NAV.filter(function(x){return ok.indexOf(x[0])>-1});if(f.length)NAV=f}
 function buildNav(){try{buildNav0()}finally{rolNavFilter()}}
 function buildNav0(){var m=(B&&B.modules)||[],ins=[['etiket','Etiket tasarımı','tag'],['cek','Çek-senet / banka','wallet'],['musavir','Mali müşavir','users'],['apiek','API anahtarları','plug'],['gbildirim','Şikayet / öneri','life']];
- if(m.indexOf('shop')>-1||m.indexOf('stok')>-1){ins.push(['hizli','Hızlı satış','store']);ins.push(['stokek','Depo ve sayım','list'])}
- if(m.indexOf('shop')>-1)ins.push(['ihracat','E-ihracat','truck']);
+ if(m.indexOf('magaza')>-1){ins.push(['hizli','Hızlı satış','store']);ins.push(['stokek','Depo ve sayım','list'])}
+ if(m.indexOf('magaza')>-1)ins.push(['ihracat','E-ihracat','truck']);
  if(yemekFirma())ins.push(['urun','Menü','store']);
  else if(m.indexOf('shop')>-1||m.indexOf('stok')>-1)ins.push(['urun','Ürünler','store']);
  if(!yemekFirma()&&(m.indexOf('shop')>-1||m.indexOf('stok')>-1))ins.push(['kategori','Kategoriler','list']);
