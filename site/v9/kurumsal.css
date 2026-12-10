@@ -344,3 +344,22 @@ html body .ust .logo img.lg-mark,html body .nxh .logo img.lg-mark{display:none!i
  html body div.mbar.mbar a.f:active{filter:brightness(.92);transform:none}
  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
 }
+
+/* Kurumsal tema (site geneli): mor vurgu yerine lacivert-mavi; çerez kutusu sayfa içeriğini kapatmayan alt şerit */
+:root{--p-7d4a78:#1d4f91;--kz-pink:#1d4f91;--p-d2a7c8:#8fb3e8}
+html body .ckb{left:0!important;right:0!important;bottom:0!important;top:auto!important;max-width:none!important;border-radius:0!important;border-width:1px 0 0!important;box-shadow:0 -8px 24px rgba(14,26,43,.12)!important}
+@media(min-width:641px){
+ html body .ckb .ckb-i{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:14px 28px!important}
+ html body .ckb b{margin:0}
+ html body .ckb p{margin:0!important;max-height:none!important;overflow:visible!important;font-size:13px}
+ html body .ckb .ckb-p{display:flex!important;flex-wrap:wrap;gap:4px 18px;margin:0!important;grid-column:1}
+ html body .ckb .ckb-b{grid-column:2;grid-row:1/span 3;flex-wrap:nowrap}
+ html body .ckb .ckb-b button{min-height:40px}
+}
+/* Site geneli mor tonların kurumsal karşılıkları: vurgu, zeminler ve başlıklar (renk temaları korunur) */
+html body .z-btn.z-p,html body .km-bt,html body .btn.pill,html body .z-btn.z-p:hover,html body a.z-p{background:#1d4f91!important;border-color:#1d4f91!important;color:#fff!important}
+html body .z-btn.z-p:hover,html body .km-bt:hover{background:#173f75!important}
+html body .z-hero,html body .lt,html body .pkh,html body .hero-soft{background:#f3f6fb!important}
+html body .z-hero h1,html body h1{color:#0e1a2b}
+html body h1 em,html body h2 em{color:#1d4f91!important}
+html body .z-hero p{color:#4a5568}
