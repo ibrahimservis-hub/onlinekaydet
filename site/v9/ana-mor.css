@@ -38,3 +38,13 @@ html body main.ny .ny-hero-v video{height:min(88%,600px);width:auto}
 html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero){padding-top:28px}
 html body main.ny .ny-hero-v video{height:62%}
 }
+
+/* Ana sayfa üstündeki küre bölümü: yatay taşmayı önler */
+html body main.ny section.ek-kure{overflow:hidden;overflow:clip}
+html body main.ny .ek-kure-v{overflow:hidden;inset:0}
+@media (max-width:600px){
+html body main.ny .ek-kure-v{width:100%;max-width:100vw;overflow:hidden}
+html body main.ny .ek-kure-v video{width:100vw;max-width:100vw;height:100vw;max-height:none}
+}
+html body main.ny .ny-hero-v{overflow:hidden;max-width:100%;left:0;right:0}
+@media (max-width:640px){html body main.ny .ny-hero-v video{max-width:100vw}}
