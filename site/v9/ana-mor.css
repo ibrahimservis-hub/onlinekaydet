@@ -90,3 +90,8 @@ html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-u::after{conten
 @keyframes kz-etiket-gir{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @keyframes kz-etiket-isik{0%{left:-60%}60%,100%{left:120%}}
 @media (prefers-reduced-motion:reduce){html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-u{animation:none}html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-u::after{display:none}}
+
+/* Küre, etiketin hizasından başlar (telefon) */
+@media (max-width:640px){
+html body main.ny .ek-kure-v{align-items:flex-start;padding-top:70px}
+}
