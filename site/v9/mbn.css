@@ -1,11 +1,14 @@
-/* Mobil alt bar (Ticimax tarzı): satış sayfalarında tek, tam genişlikte ana eylem düğmesi; masaüstünde yok */
+/* Mobil alt bar: satış sayfalarında iki eşit düğme (Hemen ara · Ücretsiz deneyin); masaüstünde yok */
 .mbn{display:none}
 .mbar{display:none!important}
 @media(max-width:900px){
- html body nav.mbn{display:block;position:fixed;left:0;right:0;bottom:0;z-index:120;background:#fff;border-top:1px solid #e3e6ee;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(16,28,51,.06)}
- .mbn .mbn-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;box-sizing:border-box;border-radius:12px;background:var(--kz-pink,var(--p-7d4a78,#7d4a78));color:#fff;font:700 16px/1.1 var(--fb,system-ui,sans-serif);text-decoration:none;-webkit-tap-highlight-color:transparent}
+ html body nav.mbn{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:120;background:#fff;border-top:1px solid #dfe3ea;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 rgba(16,28,51,.04),0 -6px 18px rgba(16,28,51,.06)}
+ .mbn a{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 0;min-width:0;min-height:48px;box-sizing:border-box;border-radius:8px;font:600 15px/1.15 var(--fb,system-ui,sans-serif);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,color .15s ease}
+ .mbn .mbn-ara{color:var(--kz-pink,var(--p-7d4a78,#7d4a78));border:1.5px solid var(--kz-pink,var(--p-7d4a78,#7d4a78));background:#fff}
+ .mbn .mbn-ara:active{background:rgba(125,74,120,.08)}
+ .mbn .mbn-cta{color:#fff;background:var(--kz-pink,var(--p-7d4a78,#7d4a78));border:1.5px solid transparent}
  .mbn .mbn-cta:active{filter:brightness(.92)}
- .mbn .mbn-cta:focus-visible{outline:3px solid var(--kz-pink,var(--p-7d4a78,#7d4a78));outline-offset:3px}
+ .mbn a:focus-visible{outline:3px solid var(--kz-pink,var(--p-7d4a78,#7d4a78));outline-offset:2px}
  body:has(nav.mbn){padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
  html body:has(.mm.ac) nav.mbn{display:none}
  body:has(nav.mbn) .ckb{bottom:calc(76px + env(safe-area-inset-bottom))!important}
