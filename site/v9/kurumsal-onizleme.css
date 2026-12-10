@@ -1,13 +1,13 @@
 /* Kurumsal ön izleme: ana sayfanın mor vurgusu yerine lacivert-grafit ve tek mavi vurgu.
    Yalnızca onizleme sayfasına yüklenir; mevcut ana sayfa ve renk temaları değişmez. */
-:root{--dark:#0e1a2b;--kz-pink:#1d4f91;--p-7d4a78:#1d4f91}
-.z-hero{background:#0e1a2b}
-.z-hero h1 em{color:#8fb3e8!important}
-.z-hero .km-rz{background:#1d4f91!important;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.z-hero .km-et b{background:#1d4f91}
-.ckb button,.ckb .ckb-b,.ckb-i button{background:#0e1a2b!important;color:#fff!important}
-.ckb input[type=checkbox]{accent-color:#1d4f91}
-header a[href*="tasi"],.nav-cta-2,nav a.tasi{background:#eef3fb!important;color:#1d4f91!important;border-color:#c9d8ee!important}
+:root{--dark:#1B294A;--kz-pink:#1E7D25;--p-7d4a78:#1E7D25}
+.z-hero{background:#1B294A}
+.z-hero h1 em{color:#B9C6DD!important}
+.z-hero .km-rz{background:#1E7D25!important;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.z-hero .km-et b{background:#1E7D25}
+.ckb button,.ckb .ckb-b,.ckb-i button{background:#1B294A!important;color:#fff!important}
+.ckb input[type=checkbox]{accent-color:#1E7D25}
+header a[href*="tasi"],.nav-cta-2,nav a.tasi{background:#eef3fb!important;color:#1E7D25!important;border-color:#c9d8ee!important}
 .nav-cta-2:hover{background:#dfe9f7!important}
-.z-hero .z-btn.z-p,.z-btn.z-p{background:#1d4f91!important;border-color:#1d4f91!important;color:#fff!important}
-.z-hero .z-btn.z-p:hover{background:#173f75!important}
+.z-hero .z-btn.z-p,.z-btn.z-p{background:#1E7D25!important;border-color:#1E7D25!important;color:#fff!important}
+.z-hero .z-btn.z-p:hover{background:#17601C!important}

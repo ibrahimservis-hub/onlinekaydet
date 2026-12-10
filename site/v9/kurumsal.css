@@ -346,7 +346,7 @@ html body .ust .logo img.lg-mark,html body .nxh .logo img.lg-mark{display:none!i
 }
 
 /* Kurumsal tema (site geneli): mor vurgu yerine lacivert-mavi; çerez kutusu sayfa içeriğini kapatmayan alt şerit */
-:root{--p-7d4a78:#1d4f91;--kz-pink:#1d4f91;--p-d2a7c8:#8fb3e8}
+:root{--p-7d4a78:#1E7D25;--kz-pink:#1E7D25;--p-d2a7c8:#B9C6DD}
 html body .ckb{left:0!important;right:0!important;bottom:0!important;top:auto!important;max-width:none!important;border-radius:0!important;border-width:1px 0 0!important;box-shadow:0 -8px 24px rgba(14,26,43,.12)!important}
 @media(min-width:641px){
  html body .ckb .ckb-i{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:14px 28px!important}
@@ -357,33 +357,33 @@ html body .ckb{left:0!important;right:0!important;bottom:0!important;top:auto!im
  html body .ckb .ckb-b button{min-height:40px}
 }
 /* Site geneli mor tonların kurumsal karşılıkları: vurgu, zeminler ve başlıklar (renk temaları korunur) */
-html body .z-btn.z-p,html body .km-bt,html body .btn.pill,html body .z-btn.z-p:hover,html body a.z-p{background:#1d4f91!important;border-color:#1d4f91!important;color:#fff!important}
-html body .z-btn.z-p:hover,html body .km-bt:hover{background:#173f75!important}
+html body .z-btn.z-p,html body .km-bt,html body .btn.pill,html body .z-btn.z-p:hover,html body a.z-p{background:#1E7D25!important;border-color:#1E7D25!important;color:#fff!important}
+html body .z-btn.z-p:hover,html body .km-bt:hover{background:#17601C!important}
 html body .lt,html body .pkh,html body .hero-soft{background:#f3f6fb!important}
-html body h1{color:#0e1a2b}
-html body h1 em{color:#1d4f91!important}
+html body h1{color:#1B294A}
+html body h1 em{color:#1E7D25!important}
 /* Mor tonlu değişkenlerin kurumsal karşılıkları (sayfa stilleri var(--…) ile okur) */
-:root{--p-f1e6f0:#f3f6fb;--p-a56b9f:#4a77b4;--p-e8d5e8:#dbe5f3;--p-7d5e7a:#3d5a80;--p-f2e4f3:#eaf0f8;--p-f6ecf6:#f1f5fb;--p-e3cde2:#d5e0ef;--p-563054:#1d3f6b;--p-2e1a2e:#0e1a2b;--p-7d4a78:#1d4f91;--p-d2a7c8:#8fb3e8}
-html body .km-bar i.on{background:#1d4f91!important}
+:root{--p-f1e6f0:#f3f6fb;--p-a56b9f:#4a77b4;--p-e8d5e8:#dbe5f3;--p-7d5e7a:#3d5a80;--p-f2e4f3:#eaf0f8;--p-f6ecf6:#f1f5fb;--p-e3cde2:#d5e0ef;--p-563054:#1d3f6b;--p-2e1a2e:#1B294A;--p-7d4a78:#1E7D25;--p-d2a7c8:#B9C6DD}
+html body .km-bar i.on{background:#1E7D25!important}
 /* "eski" sayfa şablonunun lavanta hero ve bölüm zeminleri */
 html body .eski .pgh,html body .eski .hero,html body .eski #usta,html body .eski #paket-profesyonel{background:#f3f6fb!important}
-html body .eski .pgh h1,html body .eski .hero h1{color:#0e1a2b}
+html body .eski .pgh h1,html body .eski .hero h1{color:#1B294A}
 /* Rehber ve iç sayfa gövdesi: lavanta yerine nötr zemin; arama düğmesi ve ekmek kırıntısı kurumsal mavi */
 html body{background:#f7f9fc!important}
-html body .bbtools button,html body .bbtools .btn,html body form button[type=submit],html body .sr button{background:#1d4f91!important;color:#fff!important;border-color:#1d4f91!important}
-html body .crumb a:last-child,html body nav[aria-label*="kırıntı" i] span:last-child,html body .bc span:last-child{color:#1d4f91!important}
+html body .bbtools button,html body .bbtools .btn,html body form button[type=submit],html body .sr button{background:#1E7D25!important;color:#fff!important;border-color:#1E7D25!important}
+html body .crumb a:last-child,html body nav[aria-label*="kırıntı" i] span:last-child,html body .bc span:last-child{color:#1E7D25!important}
 /* İçerik bölümü (rehber) ve düğme sınıfları (btn dolu) */
 html body section.pb,html body .pb#icerik{background:#f7f9fc!important}
-html body .btn.dolu,html body .btn.dolu.mg,html body .btn.dolu.kc{background:#1d4f91!important;border-color:#1d4f91!important;color:#fff!important}
-html body .btn.dolu:hover{background:#173f75!important}
+html body .btn.dolu,html body .btn.dolu.mg,html body .btn.dolu.kc{background:#1E7D25!important;border-color:#1E7D25!important;color:#fff!important}
+html body .btn.dolu:hover{background:#17601C!important}
 /* Fiyat sayfası üst bloğu ve kampanya bloğu */
 html body main section:first-of-type:not(.z-hero),html body .uw-hero,html body .pr-hero,html body header.uw~main>section:first-child:not(.z-hero){background:#f3f6fb!important}
-html body .km-pk,html body .km-big b,html body [class*="km-"] b{color:#1d4f91}
+html body .km-pk,html body .km-big b,html body [class*="km-"] b{color:#1E7D25}
 
 /* Günlük renk teması "mor" (renk.css html[data-renk="mor"]) için kurumsal lacivert karşılık; kurumsal.css renk.css'ten sonra yüklenir. Geri almak için bu bloğu silin. */
-html[data-renk="mor"]{--p-120a12:#09111e;--p-1c1120:#0d1a2e;--p-1d101c:#0c182a;--p-21121f:#0e1c30;--p-241324:#0f1d33;--p-2e1a2e:#0e1a2b;--p-3a2138:#1a3256;--p-3b2a3a:#1f395f;--p-3d2240:#1e375c;--p-563054:#1d3f6b;--p-5e2f5a:#325281;--p-6b3d66:#3f6297;--p-6b4a68:#446aa3;--p-7d4a78:#1d4f91;--p-7d5e7a:#3d5a80;--p-8c1f44:#385a8e;--p-8f5689:#587eb8;--p-9a3149:#3e659f;--p-9a5e93:#5f85bd;--p-a56b9f:#4a77b4;--p-b0244b:#4068a4;--p-b8264f:#426ba9;--p-b82a52:#436caa;--p-b98fb3:#7c9dce;--p-c4579a:#6c8fc4;--p-c9a9c5:#8caad7;--p-d2a7c8:#8fb3e8;--p-d9c6d6:#b5c8e4;--p-e3a6d8:#94b1dc;--p-e3cde2:#d5e0ef;--p-e5e0ea:#e1e8f2;--p-e6e1ea:#e1e8f3;--p-e7c9e4:#cfdaea;--p-e8d5e8:#dbe5f3;--p-e8e2ea:#e2e9f3;--p-ebd3ea:#d8e1ee;--p-ebd8ec:#dde5f0;--p-efd2dc:#dbe3ef;--p-f1e6f0:#f3f6fb;--p-f2e4f3:#eaf0f8;--p-f3d9ec:#e2e9f3;--p-f3e9f2:#ecf1f8;--p-f6ecf6:#f1f5fb;--p-f8f0f8:#f3f6fa;--p-faf6fb:#f8fafc;--p-fbe9ee:#f1f4f9;--p-fbf1fa:#f5f7fb;--p-ffd9e4:#ebeff6;--p-fff4f7:#f9fbfd;--r-140c16:9 18 32;--r-1c1120:13 26 46;--r-2a1f33:23 45 78;--r-2e1a2e:20 39 67;--r-7d4a78:77 117 178;--r-c4579a:108 143 196;--r-e7c9e4:207 218 234}
+html[data-renk="mor"]{--p-120a12:#09111e;--p-1c1120:#0d1a2e;--p-1d101c:#0c182a;--p-21121f:#0e1c30;--p-241324:#0f1d33;--p-2e1a2e:#1B294A;--p-3a2138:#1a3256;--p-3b2a3a:#1f395f;--p-3d2240:#1e375c;--p-563054:#1d3f6b;--p-5e2f5a:#325281;--p-6b3d66:#3f6297;--p-6b4a68:#446aa3;--p-7d4a78:#1E7D25;--p-7d5e7a:#3d5a80;--p-8c1f44:#385a8e;--p-8f5689:#587eb8;--p-9a3149:#3e659f;--p-9a5e93:#5f85bd;--p-a56b9f:#4a77b4;--p-b0244b:#4068a4;--p-b8264f:#426ba9;--p-b82a52:#436caa;--p-b98fb3:#7c9dce;--p-c4579a:#6c8fc4;--p-c9a9c5:#8caad7;--p-d2a7c8:#B9C6DD;--p-d9c6d6:#b5c8e4;--p-e3a6d8:#94b1dc;--p-e3cde2:#d5e0ef;--p-e5e0ea:#e1e8f2;--p-e6e1ea:#e1e8f3;--p-e7c9e4:#cfdaea;--p-e8d5e8:#dbe5f3;--p-e8e2ea:#e2e9f3;--p-ebd3ea:#d8e1ee;--p-ebd8ec:#dde5f0;--p-efd2dc:#dbe3ef;--p-f1e6f0:#f3f6fb;--p-f2e4f3:#eaf0f8;--p-f3d9ec:#e2e9f3;--p-f3e9f2:#ecf1f8;--p-f6ecf6:#f1f5fb;--p-f8f0f8:#f3f6fa;--p-faf6fb:#f8fafc;--p-fbe9ee:#f1f4f9;--p-fbf1fa:#f5f7fb;--p-ffd9e4:#ebeff6;--p-fff4f7:#f9fbfd;--r-140c16:9 18 32;--r-1c1120:13 26 46;--r-2a1f33:23 45 78;--r-2e1a2e:20 39 67;--r-7d4a78:77 117 178;--r-c4579a:108 143 196;--r-e7c9e4:207 218 234}
 /* Üst menü (ust-w.css) mor vurgu değişkenleri ve kenarlıkları kurumsal maviye */
-html:root{--uw-ac:#1d4f91;--uw-ac2:#1d4f91;--uw-acbg:#eaf0f8}
+html:root{--uw-ac:#1E7D25;--uw-ac2:#1E7D25;--uw-acbg:#eaf0f8}
 html body .uw-b-ac{border-color:#d5e0ef!important}
 /* Ana sayfa: koyu zeminlerde okunurluk (mavi düğme metni, koyu bölümde vurgu) */
 html body .op-bt{color:#fff!important}
@@ -392,10 +392,10 @@ html body .z-hero h1{color:#fff!important}
 html body .z-hero .km-rz,html body .z-hero .km-rz *{color:#fff!important}
 
 /* Ana sayfa kapanış bandı (koyu zemin) */
-html body main section.z-sec:last-of-type .z-lead{color:#c3cede!important}
-html body main section.z-sec:last-of-type em{color:#8fb3e8!important}
+html body main section.z-sec:last-of-type .z-lead{color:#D5DCEA!important}
+html body main section.z-sec:last-of-type em{color:#B9C6DD!important}
 /* Bölüm başlıklarındaki vurgu koyu ve açık zeminlerde okunsun diye başlık rengini miras alır */
 html body main h2 em{color:inherit!important}
 /* Vurgu (em) rengi: koyu ve açık zeminde okunsun diye metnin rengini miras alır; hero vurgusu kendi kuralıyla kalır */
 html body em{color:inherit!important}
-html body .z-hero h1 em{color:#8fb3e8!important}
+html body .z-hero h1 em{color:#B9C6DD!important}
