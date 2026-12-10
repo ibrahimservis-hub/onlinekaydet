@@ -3,7 +3,6 @@
 :root{--dark:#0e1a2b;--kz-pink:#1d4f91;--p-7d4a78:#1d4f91}
 .z-hero{background:#0e1a2b}
 .z-hero h1 em{color:#8fb3e8!important}
-.z-hero p,.z-hero .z-lede{color:#c3cede!important}
 .z-hero .km-rz{background:#1d4f91!important;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .z-hero .km-et b{background:#1d4f91}
 .ckb button,.ckb .ckb-b,.ckb-i button{background:#0e1a2b!important;color:#fff!important}
