@@ -109,3 +109,5 @@ html body main.ny section.ny-hero:first-of-type:not(.z-hero){background:#1B294A!
  .ny-faq-w{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
 }
 /* Mobil alt bar (mbn) için boşluk: gövde zaten mbn.css ile dolgu alıyor */
+
+.ny-price li.ny-pk{padding:0;transition:border-color .2s,box-shadow .2s}.ny-price li.ny-pk a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:16px 18px;color:inherit;text-decoration:none;border-radius:14px}.ny-price li.ny-pk:hover{border-color:#1E7D25;box-shadow:0 8px 20px -12px rgba(27,41,74,.35)}.ny-price li.ny-pk a:focus-visible{outline:3px solid #1E7D25;outline-offset:2px}.ny-price li.ny-pk a::after{content:"›";grid-column:2;grid-row:1/span 2;justify-self:end;font-size:22px;color:#1E7D25;margin-left:6px}
