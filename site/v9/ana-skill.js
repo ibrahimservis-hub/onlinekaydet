@@ -33,8 +33,6 @@
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
 
-    var bar = document.createElement('div'); bar.className = 'sk-ilerleme'; document.body.appendChild(bar);
-    gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
     var em = document.querySelector('.z-hero h1 em');
     if (em) em.style.setProperty('--skc', getComputedStyle(em).color);
     var h1 = document.querySelector('.z-hero h1');
