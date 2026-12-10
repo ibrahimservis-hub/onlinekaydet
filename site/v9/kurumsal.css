@@ -399,3 +399,17 @@ html body main h2 em{color:inherit!important}
 /* Vurgu (em) rengi: koyu ve açık zeminde okunsun diye metnin rengini miras alır; hero vurgusu kendi kuralıyla kalır */
 html body em{color:inherit!important}
 html body .z-hero h1 em{color:#B9C6DD!important}
+
+/* Mobil çerez kutusu: daha kısa, tek bakışta okunur */
+@media(max-width:640px){
+html body .ckb .ckb-i{padding:10px 14px 10px!important}
+html body .ckb b{font-size:15px!important;margin-bottom:2px}
+html body .ckb p{font-size:12px!important;line-height:1.4!important;margin:0 0 8px!important}
+html body .ckb .ckb-p{display:flex!important;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px!important}
+html body .ckb .ckb-p label{font-size:13px;gap:6px;align-items:center}
+html body .ckb .ckb-p small{display:inline!important;font-size:11px;margin-left:2px}
+html body .ckb .ckb-p input{width:16px;height:16px;margin-top:0}
+html body .ckb .ckb-b{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+html body .ckb .ckb-b button{min-height:38px!important;font-size:13px}
+html body .ckb .ckb-b button.ckb-s{grid-column:1/-1}
+}
