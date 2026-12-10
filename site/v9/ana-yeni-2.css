@@ -1,0 +1,111 @@
+/* Ana sayfa taslağı (önizleme). Yalnızca .ny önekli öğeleri etkiler. */
+.ny{--ny-navy:#0e1a2b;--ny-blue:#1d4f91;--ny-ice:#f3f6fb;--ny-ink:#0e1a2b;--ny-body:#34435c;--ny-line:#d3dcea;--ny-on-navy:#d6e0ef;--ny-on-navy-2:#b9c9e3;font-size:16px;line-height:1.55;color:var(--ny-ink);background:#fff;-webkit-font-smoothing:antialiased}
+.ny *{box-sizing:border-box}
+.ny h1,.ny h2,.ny h3,.ny p,.ny ol,.ny ul,.ny figure{margin:0}
+.ny h1,.ny h2,.ny h3{font-weight:700;letter-spacing:-.01em}
+.ny a:focus-visible,.ny summary:focus-visible{outline:3px solid #6f93c7;outline-offset:3px;border-radius:6px}
+.ny-w{max-width:1160px;margin:0 auto;padding:0 20px}
+.ny-sec{padding:52px 0;background:#fff;color:var(--ny-ink)}
+.ny-sec--ice{background:var(--ny-ice)}
+.ny-sec--navy{background:var(--ny-navy);color:#fff}
+.ny-kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ny-blue);margin-bottom:10px}
+.ny-h2{font-size:28px;line-height:1.2;margin-bottom:12px;color:var(--ny-ink)}
+.ny-sub{font-size:16px;color:var(--ny-body);max-width:44em}
+.ny-sec--navy .ny-h2{color:#fff}
+.ny-sec--navy .ny-sub{color:var(--ny-on-navy)}
+
+/* Düğmeler: en az 44px, mobilde tam genişlik */
+.ny-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:13px 20px;border-radius:12px;font-size:17px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.ny a.ny-btn--primary,.ny-btn--primary{background:var(--ny-blue);color:#ffffff;box-shadow:0 0 0 1px #6f93c7 inset}
+.ny-btn--primary:hover{background:#173f75}
+.ny a.ny-btn--line,.ny-btn--line{background:#ffffff;color:var(--ny-ink);border-color:var(--ny-ink)}
+.ny-btn--line:hover{background:var(--ny-ice)}
+.ny a.ny-link,.ny-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--ny-blue);padding:0 2px}
+.ny-link:hover{text-decoration:underline}
+.ny-link--light{color:#ffffff}
+.ny-actions{display:grid;gap:12px;margin-top:24px}
+.ny-note{font-size:14px;color:var(--ny-on-navy-2);margin-top:12px}
+
+/* Kahraman */
+.ny-hero{background:var(--ny-navy);color:#fff;padding:36px 0 44px}
+html body main.ny section.ny-hero:first-of-type:not(.z-hero){background:#0e1a2b!important}
+.ny-eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--ny-on-navy-2);letter-spacing:.02em;margin-bottom:14px}
+.ny-hero h1{font-size:32px;line-height:1.14;color:#fff;margin-bottom:14px}
+.ny-lead{font-size:17px;line-height:1.55;color:var(--ny-on-navy)}
+.ny-hero .ny-actions{margin-top:24px}
+.ny-hero .ny-link,.ny-hero a.ny-link{justify-content:center;width:100%;color:#ffffff;text-decoration:underline;text-underline-offset:4px}
+.ny-panel{display:none}
+
+/* Kartlar */
+.ny-grid{display:grid;gap:14px;margin-top:26px}
+.ny-card{background:#fff;border:1px solid var(--ny-line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.ny-card h3{font-size:19px;color:var(--ny-ink)}
+.ny-card p{color:var(--ny-body);font-size:15px}
+.ny-card .ny-link{margin-top:auto;align-self:flex-start;padding-left:0}
+.ny-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none;padding:0}
+.ny-chips li{font-size:14px;font-weight:600;color:var(--ny-ink);background:#fff;border:1px solid var(--ny-line);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
+
+/* Pazaryeri ve stok */
+.ny-chips--mp li{background:var(--ny-ice)}
+
+/* Fiyat */
+.ny-price{list-style:none;padding:0;margin-top:26px;display:grid;gap:10px}
+.ny-price li{background:#fff;border:1px solid var(--ny-line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.ny-price b{font-size:18px;color:var(--ny-ink)}
+.ny-price small{grid-column:1 / -1;font-size:14px;color:var(--ny-body)}
+.ny-price span{font-size:17px;font-weight:700;color:var(--ny-ink);text-align:right;white-space:nowrap}
+.ny-price-note{font-size:14px;color:var(--ny-body);margin-top:14px}
+
+/* Adımlar */
+.ny-steps{list-style:none;padding:0;margin-top:26px;display:grid;gap:14px;counter-reset:adim}
+.ny-steps li{counter-increment:adim;background:var(--ny-ice);border-radius:14px;padding:20px 20px 20px 70px;position:relative;border:1px solid var(--ny-line)}
+.ny-steps li::before{content:counter(adim);position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--ny-blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ny-steps h3{font-size:18px;color:var(--ny-ink);margin-bottom:4px}
+.ny-steps p{font-size:15px;color:var(--ny-body)}
+
+/* SSS */
+.ny-faq{margin-top:22px;border-top:1px solid var(--ny-line)}
+.ny-faq details{border-bottom:1px solid var(--ny-line);background:#fff}
+.ny-faq summary{list-style:none;cursor:pointer;min-height:52px;padding:14px 36px 14px 4px;font-size:17px;font-weight:700;color:var(--ny-ink);position:relative;display:flex;align-items:center}
+.ny-faq summary::-webkit-details-marker{display:none}
+.ny-faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--ny-blue)}
+.ny-faq details[open] summary::after{content:"\2212"}
+.ny-faq details p{padding:0 4px 18px;color:var(--ny-body);font-size:15px}
+.ny-faq-all{margin-top:18px}
+
+/* Son çağrı */
+.ny-final .ny-actions{margin-top:24px}
+.ny-final .ny-btn--line,.ny-final a.ny-btn--line{background:transparent;color:#ffffff;border-color:#ffffff}
+.ny-final .ny-btn--line:hover{background:rgba(255,255,255,.08)}
+.ny-final .ny-btn--primary,.ny-final a.ny-btn--primary{box-shadow:0 0 0 1px #6f93c7 inset;color:#ffffff}
+
+@media (min-width:600px){
+ .ny-actions{grid-template-columns:auto auto;justify-content:start;align-items:center;gap:16px}
+ .ny-btn{width:auto;padding:13px 26px}
+ .ny-hero .ny-actions{grid-template-columns:auto auto}
+ .ny-hero .ny-link{width:auto}
+ .ny-grid{grid-template-columns:1fr 1fr}
+ .ny-grid--3{grid-template-columns:repeat(3,1fr)}
+ .ny-price{grid-template-columns:1fr 1fr}
+ .ny-steps{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:900px){
+ .ny-hero{padding:64px 0 72px}
+ .ny-hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+ .ny-hero h1{font-size:50px;line-height:1.08}
+ .ny-lead{font-size:19px}
+ .ny-hero .ny-actions{margin-top:30px}
+ .ny-panel{display:block;background:#13223a;border:1px solid #2a4370;border-radius:18px;padding:26px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+ .ny-panel-h{font-size:14px;font-weight:700;color:var(--ny-on-navy-2);margin-bottom:6px;letter-spacing:.02em}
+ .ny-row{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:16px 0;border-top:1px solid #2a4370}
+ .ny-row b{color:#fff;font-size:16px}
+ .ny-row span{color:var(--ny-on-navy);font-size:15px}
+ .ny-sec{padding:76px 0}
+ .ny-h2{font-size:36px}
+ .ny-price{grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
+ .ny-price li{grid-template-columns:1fr;gap:8px;padding:20px}
+ .ny-price span{text-align:left}
+ .ny-price small{grid-column:auto}
+ .ny-faq-w{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+}
+/* Mobil alt bar (mbn) için boşluk: gövde zaten mbn.css ile dolgu alıyor */
