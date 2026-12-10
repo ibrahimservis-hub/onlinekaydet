@@ -48,3 +48,7 @@ html body main.ny .ek-kure-v video{width:100vw;max-width:100vw;height:100vw;max-
 }
 html body main.ny .ny-hero-v{overflow:hidden;max-width:100%;left:0;right:0}
 @media (max-width:640px){html body main.ny .ny-hero-v video{max-width:100vw}}
+
+/* Üst küre bölümü: arka plan siyah kalsın */
+html body main.ny section.ek-kure{background:#000!important;color:#fff!important}
+html body main.ny section.ek-kure.ek-kure:first-of-type{background:#000!important}
