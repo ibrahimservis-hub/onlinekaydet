@@ -76,3 +76,10 @@ html body main.ny .ek-kure-v video{width:135vw!important;max-width:none!importan
 @media (prefers-reduced-motion:reduce){html body main.ny .ek-kure-v video{display:none}}
 html body main.ny .ek-kure-v{display:flex;justify-content:center;align-items:center}
 html body main.ny .ek-kure-v video{flex:none}
+
+/* Üst küre, telefon: metin ve düğmeler ortada */
+@media (max-width:640px){
+html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-m{justify-items:center;text-align:center}
+html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-l{text-align:center}
+html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-n{text-align:center}
+}
