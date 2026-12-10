@@ -67,3 +67,12 @@ html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-r .z-p{backgrou
 html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-r .ek-kure-i{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
 html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-n{text-align:left;color:rgba(255,255,255,.6);font-size:14px}
 }
+
+/* Üst küre: video otomatik döner; telefonda daha büyük */
+html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-v video{opacity:.95}
+@media (max-width:640px){
+html body main.ny .ek-kure-v video{width:135vw!important;max-width:none!important;height:135vw!important}
+}
+@media (prefers-reduced-motion:reduce){html body main.ny .ek-kure-v video{display:none}}
+html body main.ny .ek-kure-v{display:flex;justify-content:center;align-items:center}
+html body main.ny .ek-kure-v video{flex:none}
