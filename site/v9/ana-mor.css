@@ -1,0 +1,29 @@
+/* Giriş bölümü: referans görünümü (koyu zemin, yıldız noktalar, mor vurgu) */
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero){background-color:#0b0716!important;background-image:
+ radial-gradient(1.4px 1.4px at 12% 18%,#ffffffcc 50%,transparent 51%),
+ radial-gradient(1px 1px at 28% 62%,#ffffff99 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 46% 22%,#ffffffb3 50%,transparent 51%),
+ radial-gradient(1px 1px at 63% 74%,#ffffff99 50%,transparent 51%),
+ radial-gradient(1.4px 1.4px at 81% 30%,#ffffffcc 50%,transparent 51%),
+ radial-gradient(1px 1px at 92% 66%,#ffffff8c 50%,transparent 51%),
+ radial-gradient(1.2px 1.2px at 6% 84%,#ffffffaa 50%,transparent 51%),
+ radial-gradient(1px 1px at 38% 90%,#ffffff8c 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 70% 12%,#ffffffb3 50%,transparent 51%),
+ radial-gradient(ellipse 60% 70% at 30% 40%,#5b2fa022,transparent 70%)!important;color:#fff!important}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) h1{color:#fff!important}
+html body main.ny .ny-hero h1 em{color:#d9c6f5!important;font-style:normal}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) .ny-lead{color:#d6cde6!important}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) .ny-note{color:#b7abd0!important}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) .ny-pill{background:rgba(116,51,201,.22);border-color:rgba(200,170,255,.45);color:#e6dcf7}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) .ny-pill b{color:#fff}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) .ny-btn--primary,html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) a.ny-btn--primary{background:#7433c9!important;color:#fff!important;box-shadow:none!important;border:0!important}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) .ny-btn--primary:hover{background:#5f27aa!important}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) .ny-btn--ghost{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important}
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero) .ny-shot{border-color:rgba(200,170,255,.35);box-shadow:0 24px 60px rgba(60,20,110,.45)}
+
+html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero){position:relative;overflow:hidden;isolation:isolate}
+html body main.ny section.ny-hero .ny-w{position:relative;z-index:1}
+html body main.ny .ny-hero-v{position:absolute;inset:0;display:grid;place-items:center;z-index:0;pointer-events:none}
+html body main.ny .ny-hero-v video{height:104%;width:auto;aspect-ratio:1;object-fit:cover;background:#000;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);opacity:.9}
+html body main.ny section.ny-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(closest-side at 70% 50%,rgba(11,7,22,.2) 0,rgba(11,7,22,.6) 60%,rgba(11,7,22,.85) 100%)}
+@media (prefers-reduced-motion:reduce){html body main.ny .ny-hero-v video{display:none}}
