@@ -88,12 +88,13 @@ STK = """<p>Sayım sırasında satış durdurulmaz. Sistem oturum açıldığı 
 GUV = """<ol class="steps"><li><b>Yönetici şifresini güçlendirin.</b> Ayarlar ekranından hesabınızın şifresini uzun ve tahmin edilmesi zor bir ifadeyle değiştirin. Şifre düz metin olarak saklanmaz.</li><li><b>Rolleri tanımlayın.</b> Ekip ekranında her çalışana yalnızca işi için gereken bölümü verin. Muhasebeci, usta ve yönetici rolleri ayrıdır.</li><li><b>İki adımlı doğrulamayı açın.</b> Yönetici hesapları için doğrulama uygulamanızı bağlayın. Giriş, uygulamadaki tek kullanımlık kodla tamamlanır.</li><li><b>Ayrılan çalışanın hesabını kapatın.</b> İşten ayrılan kişinin girişini aynı gün kapatın; paylaşılan hesap kullanmayın.</li><li><b>Düzenli yedek alın.</b> Yedekleme ve denetim sayfasından elle yedek alın ya da otomatik yedeği açık tutun. Yedek dosyasını panel dışında da saklayın.</li><li><b>Denetim kaydını düzenli kontrol edin.</b> Önemli işlemlerin kim tarafından yapıldığını denetim kaydından izleyin. Yanlışlıkla silinen kayıtlar çöp kutusundan geri alınabilir.</li></ol>"""
 REHBER = {'bilgi-kasa-ve-muhasebe.html': sec('Muhasebe: işlemler adım adım', MUH, sid='muhasebe-adimlar') + sec('Stok sayımı: adım adım', STK, tint=True, sid='stok-sayimi-adimlar'), 'bilgi-ve-veri-guvenligi.html': sec('Adım adım: güvenliği kurun', GUV, sid='guvenlik-adimlar')}
 def blok(h, s, q, g=''):
-    return ('<!--BZ-->' + STIL + g + sec('Başlamadan önce', L(h)) + sec('Sık yapılan hatalar', L(s), tint=True) + QA(q) + '<!--/BZ-->')
+    return ('<!--BZ-->' + STIL + g + sec('Başlamadan önce', L(h)) + sec('Sık yapılan hatalar', L(s), tint=True) + (QA(q) if q else '') + '<!--/BZ-->')
 def isle(fn):
     t = open(fn, encoding='utf-8').read()
     t = re.sub(r'<!--BZ-->.*?<!--/BZ-->', '', t, flags=re.S)
     t = re.sub(r'<script type="application/ld\+json" data-bz>.*?</script>', '', t, flags=re.S)
     h, s, q = P[fn]; g = REHBER.get(fn, '')
+    if fn == 'bilgi-ve-veri-guvenligi.html': q = []  # sayfanın kendi SSS bölümü var
     if 'Diğer rehberler' in t: i = t.rindex('<section', 0, t.index('Diğer rehberler'))
     elif '<section id="kayit"' in t: i = t.index('<section id="kayit"')
     else: i = t.index('</main>')

@@ -10,3 +10,11 @@
  html body:has(.mm.ac) nav.mbn{display:none}
  body:has(nav.mbn) .ckb{bottom:calc(76px + env(safe-area-inset-bottom))!important}
 }
+/* Çerez kutusu mobilde alt barın üstünde, tam genişlikte ve kısa; masaüstü ölçüsü değişmez */
+@media(max-width:900px){
+ .ckb{left:8px!important;right:8px!important;max-width:none!important;bottom:12px!important}
+ body:has(nav.mbn) .ckb{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ .ckb-i{padding:12px 14px!important}
+ .ckb p{max-height:4.5em;overflow:auto;margin-bottom:8px!important}
+ .ckb-p{margin-bottom:8px!important}
+}

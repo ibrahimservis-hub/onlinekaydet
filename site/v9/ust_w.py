@@ -327,7 +327,8 @@ def bilgi_temizle(s, name):
         if anc in s:
             s = s.replace(anc, kutu + anc, 1)
         s = s.replace('</body>', js + '</body>', 1)
-    if name.startswith('bilgi-') and name != 'bilgi-bankasi.html' and 'class="bbtoc"' not in s and 'bbtoc' not in s:
+    if name.startswith('bilgi-') and name != 'bilgi-bankasi.html':
+        s = re.sub(r'<script>\(function\(\)\{var h=\[\]\.slice\.call\(document\.querySelectorAll\("main h2"\)\).*?</script>', '', s, flags=re.S)
         s = s.replace('</body>', TOC_JS + '</body>', 1)
     return s
 
