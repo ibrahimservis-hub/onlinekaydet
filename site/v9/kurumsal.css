@@ -380,3 +380,9 @@ html body .btn.dolu:hover{background:#173f75!important}
 /* Fiyat sayfası üst bloğu ve kampanya bloğu */
 html body main section:first-of-type,html body .uw-hero,html body .pr-hero,html body header.uw~main>section:first-child{background:#f3f6fb!important}
 html body .km-pk,html body .km-big b,html body [class*="km-"] b{color:#1d4f91}
+
+/* Günlük renk teması "mor" (renk.css html[data-renk="mor"]) için kurumsal lacivert karşılık; kurumsal.css renk.css'ten sonra yüklenir. Geri almak için bu bloğu silin. */
+html[data-renk="mor"]{--p-120a12:#09111e;--p-1c1120:#0d1a2e;--p-1d101c:#0c182a;--p-21121f:#0e1c30;--p-241324:#0f1d33;--p-2e1a2e:#0e1a2b;--p-3a2138:#1a3256;--p-3b2a3a:#1f395f;--p-3d2240:#1e375c;--p-563054:#1d3f6b;--p-5e2f5a:#325281;--p-6b3d66:#3f6297;--p-6b4a68:#446aa3;--p-7d4a78:#1d4f91;--p-7d5e7a:#3d5a80;--p-8c1f44:#385a8e;--p-8f5689:#587eb8;--p-9a3149:#3e659f;--p-9a5e93:#5f85bd;--p-a56b9f:#4a77b4;--p-b0244b:#4068a4;--p-b8264f:#426ba9;--p-b82a52:#436caa;--p-b98fb3:#7c9dce;--p-c4579a:#6c8fc4;--p-c9a9c5:#8caad7;--p-d2a7c8:#8fb3e8;--p-d9c6d6:#b5c8e4;--p-e3a6d8:#94b1dc;--p-e3cde2:#d5e0ef;--p-e5e0ea:#e1e8f2;--p-e6e1ea:#e1e8f3;--p-e7c9e4:#cfdaea;--p-e8d5e8:#dbe5f3;--p-e8e2ea:#e2e9f3;--p-ebd3ea:#d8e1ee;--p-ebd8ec:#dde5f0;--p-efd2dc:#dbe3ef;--p-f1e6f0:#f3f6fb;--p-f2e4f3:#eaf0f8;--p-f3d9ec:#e2e9f3;--p-f3e9f2:#ecf1f8;--p-f6ecf6:#f1f5fb;--p-f8f0f8:#f3f6fa;--p-faf6fb:#f8fafc;--p-fbe9ee:#f1f4f9;--p-fbf1fa:#f5f7fb;--p-ffd9e4:#ebeff6;--p-fff4f7:#f9fbfd;--r-140c16:9 18 32;--r-1c1120:13 26 46;--r-2a1f33:23 45 78;--r-2e1a2e:20 39 67;--r-7d4a78:77 117 178;--r-c4579a:108 143 196;--r-e7c9e4:207 218 234}
+/* Üst menü (ust-w.css) mor vurgu değişkenleri ve kenarlıkları kurumsal maviye */
+html:root{--uw-ac:#1d4f91;--uw-ac2:#1d4f91;--uw-acbg:#eaf0f8}
+html body .uw-b-ac{border-color:#d5e0ef!important}
