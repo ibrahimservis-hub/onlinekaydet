@@ -98,6 +98,7 @@ def calistir():
         d['mainEntity'] = [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in SSS_YENI] + d['mainEntity']
         bas = bas[:mm.start(1)] + json.dumps(d, ensure_ascii=False) + bas[mm.end(1):]
     bas = bas.replace('</head>', '<link rel="stylesheet" href="/v9/ana-kamp.css?v=1"></head>', 1)
+    bas = bas.replace('</head>', '<link rel="stylesheet" href="/v9/kurumsal-onizleme.css?v=1"></head>', 1)
     son = son.replace('</body>', '<script src="/v9/ana-kamp.js?v=1" defer></script></body>', 1)
     open(P, 'w', encoding='utf-8').write(bas + yeni + son)
     return 'tamam'
