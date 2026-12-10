@@ -83,3 +83,10 @@ html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-m{justify-items
 html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-l{text-align:center}
 html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-n{text-align:center}
 }
+
+/* Üst etiket: sayfa açılınca kayarak girer, ardından yüzeyinden bir ışık geçer */
+html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-u{position:relative;overflow:hidden;display:inline-block;animation:kz-etiket-gir .8s cubic-bezier(.2,.7,.2,1) both}
+html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-u::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:kz-etiket-isik 3.2s ease-in-out 1s infinite}
+@keyframes kz-etiket-gir{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes kz-etiket-isik{0%{left:-60%}60%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-u{animation:none}html body main.ny section.ek-kure.ek-kure:first-of-type .ek-kure-u::after{display:none}}
