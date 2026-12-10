@@ -38,3 +38,9 @@ html body main.ny .ny-hero-v video{height:min(88%,600px);width:auto}
 html body main.ny section.ny-hero.ny-hero:first-of-type:not(.z-hero){padding-top:28px}
 html body main.ny .ny-hero-v video{height:62%}
 }
+
+/* Telefonda ürün görseli başlığın üstüne çıkar */
+@media (max-width:899px){
+html body main.ny section.ny-hero .ny-hero-g{display:flex;flex-direction:column;gap:22px}
+html body main.ny section.ny-hero .ny-hero-g > .ny-shot{order:-1;margin:0 auto;width:100%;max-width:520px}
+}
