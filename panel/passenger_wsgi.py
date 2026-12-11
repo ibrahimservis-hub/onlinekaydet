@@ -286,6 +286,16 @@ def _boot():
         _progress("surec basladi (pid %s)" % os.getpid())
         _patch_assets()
         threading.Thread(target=_watchdog, name="panel-watch", daemon=True).start()
+        try:                                    # statik sayfalar için http→https 301 (.htaccess); hata siteyi etkilemez
+            def _kanonik():
+                try:
+                    import kanonik_htaccess as _kh
+                    _progress("kanonik .htaccess: %s" % _kh.uygula())
+                except Exception as _e:         # noqa: BLE001
+                    _progress("kanonik .htaccess hatasi: %s" % _e)
+            threading.Thread(target=_kanonik, name="panel-kanonik", daemon=True).start()
+        except Exception:                       # noqa: BLE001
+            pass
         _loop = asyncio.new_event_loop()
         ready = threading.Event()
         box = {}
@@ -551,7 +561,11 @@ def application(environ, start_response):
         import json as _js
         _k = ("wsgi.url_scheme", "HTTPS", "REQUEST_SCHEME", "SERVER_PORT", "HTTP_X_FORWARDED_PROTO", "HTTP_X_FORWARDED_SSL",
               "HTTP_X_FORWARDED_SCHEME", "HTTP_CF_VISITOR", "HTTP_FRONT_END_HTTPS", "SERVER_SOFTWARE", "HTTP_HOST")
-        _b = _js.dumps({"surum": "sema-1", **{k: str(environ.get(k, "")) for k in _k}}).encode()
+        try:
+            _kd = _js.load(open(os.path.join(HERE, "tmp", "kanonik-htaccess.json"), encoding="utf-8"))
+        except Exception:                       # noqa: BLE001
+            _kd = None
+        _b = _js.dumps({"surum": "sema-2", "kanonik": _kd, **{k: str(environ.get(k, "")) for k in _k}}).encode()
         start_response("200 OK", [("Content-Type", "application/json"), ("Cache-Control", "no-store"), ("X-Robots-Tag", "noindex"),
                                   ("Content-Length", str(len(_b)))])
         return [_b]
