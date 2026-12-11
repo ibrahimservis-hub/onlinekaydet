@@ -3401,7 +3401,7 @@ input,textarea{width:100%;padding:12px;border:1px solid #cfd6e2;border-radius:10
 <script>
 var T=location.pathname.split('/').filter(Boolean).pop(),A=document.getElementById('a'),R=0;
 function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function fd(x){if(!x)return '-';var d=new Date(x);return isNaN(d)?e(x):d.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function fd(x){if(!x)return '-';var d=new Date(x);return isNaN(d)?e(x):d.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
 var ST=[['yeni','Talebiniz alındı'],['atandi','Usta atandı'],['yolda','Usta yola çıktı'],['basladi','Servis işlemi başladı'],['tamamlandi','İş tamamlandı']];
 function load(){fetch('/api/public/track/'+encodeURIComponent(T)).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.detail||'Takip bağlantısı geçersiz');return j})}).then(function(d){
  var ph=(d.company&&d.company.phone)||'',tel=ph.replace(/[^+\d]/g,'');if(tel)document.getElementById('call').href='tel:'+tel;
