@@ -8,15 +8,21 @@
   sitemap-blog.xml     -> blog yazıları
   sitemap-bilgi.xml    -> bilgi bankası / yardım sayfaları
   sitemap-tema.xml     -> tema sayfaları
-  sitemap-gorsel.xml   -> sayfalardaki içerik görselleri (image uzantısı)
-  sitemap-video.xml    -> JSON-LD VideoObject içeren sayfalar (video uzantısı)
 
 Kurallar:
   * Yalnızca kök klasördeki .html dosyaları; noindex, başka adrese canonical, yönlendirme (refresh) ve
     robots.txt'te yasaklı olanlar dışarıda kalır. Yeni sayfa kendiliğinden eklenir.
-  * lastmod = sayfanın içeriğinin GERÇEK son değişim günü. Etiket kodu (GTM), önbellek sürümü (?v=..) gibi
-    içerik olmayan değişiklikler tarihi oynatmaz. Durum tools/sitemap-durum.json içinde tutulur; ilk kez
-    görülen sayfanın tarihi git geçmişinden hesaplanır.
+  * Şablondan üretilen sektör varyant sayfaları (<sektör>-web-sitesi, -muhasebe-programi, -randevu-programi,
+    -musteri-takip-programi, -servis-takip-programi, -kayit-takip-programi) haritaya girmez: sayfa silinmez,
+    noindex de olmaz, sektör sayfasındaki bağlantıyla erişilir. İçeriği sektöre özel zenginleştirilen varyant
+    sayfaya <!--sitemap:dahil--> işareti konursa haritaya geri girer.
+  * Görseller ayrı bir haritada sayfaları tekrar listelemez; sayfanın kendi kaydına <image:image> olarak eklenir.
+    Yalnızca o sayfaya özgü görseller girer (en fazla GORSEL_SAYFA_SINIR sayfada geçen). Logo, paylaşım kartı
+    (og-kart) ve her sayfada tekrar eden panel ekran görüntüleri girmez. Video da sayfanın kendi kaydına eklenir.
+  * lastmod = sayfanın içeriğinin GERÇEK son değişim günü. Yalnızca ana içerik metni (başlık, açıklama ve
+    <main> içindeki görünen metin; üst şerit, menü, mobil alt çubuk, alt bilgi, betik ve stil hariç) değişince tarih ilerler. Etiket kodu, önbellek
+    sürümü, renk/stil ya da site geneli menü değişiklikleri tarihi oynatmaz. Durum tools/sitemap-durum.json
+    içinde tutulur; ilk kez görülen sayfanın tarihi tam git geçmişinden hesaplanır (sığ klonda uyarı verir).
   * Kök altında en/ klasöründe aynı adlı sayfa varsa hreflang (tr / en / x-default) karşılıklı eklenir.
 
 Kullanım:  python3 tools/sitemap_uret.py            (yazar)
@@ -37,9 +43,13 @@ SITE = os.path.join(KOK_DEPO, "site")
 DURUM = os.path.join(KOK_DEPO, "tools", "sitemap-durum.json")
 ALAN = "https://onlinekaydet.com"
 GRUPLAR = ("sayfalar", "sektor", "blog", "bilgi", "tema")
-GORSEL_HARIC = re.compile(r"/(logo|ico|icon|flag|sprite)/|favicon|apple-touch|icon-\d|logo-mark|/fonts/", re.I)
+GORSEL_HARIC = re.compile(r"/(logo|ico|icon|flag|sprite)/|favicon|apple-touch|icon-\d|logo-mark|/fonts/|/logo[-_.]|/og-kart|/og[-_]", re.I)
 GORSEL_UZANTI = (".webp", ".jpg", ".jpeg", ".png", ".gif", ".avif")
 GORSEL_SINIR = 30
+GORSEL_SAYFA_SINIR = 3          # bundan çok sayfada geçen görsel site geneli sayılır, haritaya girmez
+DURUM_SURUM = 2
+SABLON_VARYANT = re.compile(r"-(web-sitesi|muhasebe-programi|randevu-programi|musteri-takip-programi|servis-takip-programi|kayit-takip-programi)\.html$")
+SITEMAP_DAHIL = "<!--sitemap:dahil-->"
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -109,27 +119,69 @@ def dizinlenebilir(ad, icerik, yasak, alan=ALAN):
     return True, ""
 
 
-_GTM = re.compile(r'<script[^>]*googletagmanager\.com/gtm\.js[^>]*>\s*</script>', re.I)
-_STUB = re.compile(r"<script>\s*window\.dataLayer\s*=\s*window\.dataLayer\s*\|\|\s*\[\];.*?</script>", re.I | re.S)
-_SURUM = re.compile(r"\?v=[A-Za-z0-9._-]+")
+_GIZLE = re.compile(r"(?is)<(script|style|svg|noscript|template|header|nav|footer|aside|dialog)\b.*?</\1\s*>")
+_YORUM = re.compile(r"(?s)<!--.*?-->")
+_ETIKET = re.compile(r"(?s)<[^>]+>")
+
+
+def ana_metin(icerik):
+    """Sayfanın anlamlı içeriği: başlık + açıklama + görünen ana metin (menü, alt bilgi, betik, stil hariç)."""
+    bas = re.search(r"(?is)<title[^>]*>(.*?)</title>", icerik)
+    acik = re.search(r'(?is)<meta\b[^>]*name=["\']description["\'][^>]*content=["\']([^"\']*)["\']', icerik)
+    govde = re.search(r"(?is)<main\b[^>]*>(.*)</main>", icerik) or re.search(r"(?is)<body\b[^>]*>(.*)</body>", icerik)
+    t = govde.group(1) if govde else icerik         # <main> varsa yalnız o: üst şerit, mobil alt çubuk, menü dışarıda
+    t = _YORUM.sub(" ", t)
+    t = _GIZLE.sub(" ", t)
+    t = _ETIKET.sub(" ", t)
+    parca = [bas.group(1) if bas else "", acik.group(1) if acik else "", t]
+    return re.sub(r"\s+", " ", html.unescape(" | ".join(parca))).strip()
 
 
 def normal_ozet(icerik):
-    """İçerik olmayan değişiklikleri (etiket kodu, önbellek sürümü, boşluk) çıkarıp özet alır."""
-    t = _GTM.sub("", icerik)
-    t = _STUB.sub("", t)
-    t = re.sub(r"<script>/\*renk\*/.*?</script>", "", t, flags=re.S)
-    t = _SURUM.sub("", t)
-    t = re.sub(r"\s+", " ", t)
-    return hashlib.sha1(t.encode("utf-8")).hexdigest()[:12]
+    """Yalnızca anlamlı içerikten özet: etiket kodu, önbellek sürümü, stil, menü/alt bilgi değişikliği özeti değiştirmez."""
+    return hashlib.sha1(ana_metin(icerik).encode("utf-8")).hexdigest()[:12]
+
+
+class _Git:
+    """git cat-file --batch ile hızlı geçmiş okuma."""
+    def __init__(self):
+        self.p = subprocess.Popen(["git", "cat-file", "--batch"], cwd=KOK_DEPO, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def oku(self, nesne):
+        self.p.stdin.write((nesne + "\n").encode("utf-8"))
+        self.p.stdin.flush()
+        bas = self.p.stdout.readline().decode("utf-8", "ignore").split()
+        if len(bas) < 3 or bas[1] == "missing":
+            return None
+        n = int(bas[2])
+        veri = self.p.stdout.read(n)
+        self.p.stdout.read(1)
+        return veri.decode("utf-8", "ignore")
+
+
+_GIT = {}
+
+
+def _git():
+    if "g" not in _GIT:
+        _GIT["g"] = _Git()
+    return _GIT["g"]
+
+
+def sig_klon():
+    try:
+        return subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=KOK_DEPO, capture_output=True,
+                              text=True, timeout=30).stdout.strip() == "true"
+    except Exception:                                   # noqa: BLE001
+        return False
 
 
 def git_ilk_tarih(ad, ozet, bugun):
-    """Sayfanın şu anki içeriğinin (normalize) git geçmişindeki ilk görüldüğü gün."""
+    """Sayfanın şu anki içeriğinin (anlamlı metin) git geçmişinde kesintisiz aynı kaldığı ilk gün."""
     yol = "site/" + ad
     try:
-        cikti = subprocess.run(["git", "log", "-n", "60", "--format=%H %cs", "--", yol], cwd=KOK_DEPO,
-                               capture_output=True, text=True, timeout=60).stdout.split("\n")
+        cikti = subprocess.run(["git", "log", "--format=%H %cs", "--", yol], cwd=KOK_DEPO,
+                               capture_output=True, text=True, timeout=120).stdout.split("\n")
         durum = subprocess.run(["git", "status", "--porcelain", "--", yol], cwd=KOK_DEPO,
                                capture_output=True, text=True, timeout=30).stdout.strip()
     except Exception:                                   # noqa: BLE001
@@ -137,16 +189,17 @@ def git_ilk_tarih(ad, ozet, bugun):
     kayitlar = [s.split() for s in cikti if s.strip()]
     if not kayitlar:
         return bugun
-    en_eski_esit = None
+    g = _git()
     if durum:                                           # çalışma ağacı HEAD'den farklı: önce HEAD ile kıyasla
-        head = subprocess.run(["git", "show", "HEAD:" + yol], cwd=KOK_DEPO, capture_output=True, text=True).stdout
-        if normal_ozet(head) != ozet:
+        head = g.oku("HEAD:" + yol)
+        if head is None or normal_ozet(head) != ozet:
             return bugun
+    en_eski_esit = None
     for sha, tarih in kayitlar:
-        r = subprocess.run(["git", "show", "%s:%s" % (sha, yol)], cwd=KOK_DEPO, capture_output=True)
-        if r.returncode != 0:
+        icerik = g.oku("%s:%s" % (sha, yol))
+        if icerik is None:
             break
-        if normal_ozet(r.stdout.decode("utf-8", "ignore")) == ozet:
+        if normal_ozet(icerik) == ozet:
             en_eski_esit = tarih
         else:
             break
@@ -226,18 +279,23 @@ def _sayfa_listesi(site_kok):
 def uret(site_kok=SITE, durum=None, bugun=None, ilk_tarih=git_ilk_tarih):
     """Dosya içeriklerini üretir. (dosyalar{ad: xml}, yeni_durum, rapor) döndürür."""
     bugun = bugun or os.environ.get("SITEMAP_BUGUN") or datetime.date.today().isoformat()
-    durum = durum or {"v": 1, "sayfalar": {}}
-    eski = durum.get("sayfalar", {})
+    durum = durum or {"v": DURUM_SURUM, "sayfalar": {}}
+    eski = durum.get("sayfalar", {}) if durum.get("v") == DURUM_SURUM else {}   # eski özet biçimi: tarihler geçmişten yeniden
     robots = _oku(os.path.join(site_kok, "robots.txt")) if os.path.isfile(os.path.join(site_kok, "robots.txt")) else ""
     yasak = robots_yasak(robots)
     yeni, rapor = {}, {"disarida": {}, "toplam": 0}
     kayit = {}          # ad -> dict(url, tarih, grup, gorseller, videolar)
+    sayac = {}          # görsel -> kaç sayfada geçtiği
     for ad, yol in _sayfa_listesi(site_kok):
         icerik = _oku(yol)
         tr_ad = ad
         ok, neden = dizinlenebilir(ad if not ad.startswith("en/") else ad[3:], icerik, yasak)
         if ad.startswith("en/"):                       # en/ sayfası: yasaklı yol kontrolü /en/.. üzerinden
             ok = ok and not any(("/" + ad).startswith(y) for y in yasak)
+        for u in gorselleri_bul(icerik, site_kok):      # site geneli tekrar sayımı tüm sayfalar üzerinden
+            sayac[u] = sayac.get(u, 0) + 1
+        if ok and SABLON_VARYANT.search(ad) and SITEMAP_DAHIL not in icerik:
+            ok, neden = False, "şablon varyant (sektör sayfasından bağlantılı)"
         if not ok:
             rapor["disarida"][ad] = neden or "robots.txt yasak"
             continue
@@ -255,6 +313,10 @@ def uret(site_kok=SITE, durum=None, bugun=None, ilk_tarih=git_ilk_tarih):
                      "gorseller": gorselleri_bul(icerik, site_kok), "videolar": videolari_bul(icerik)}
     rapor["toplam"] = len(kayit)
 
+    # site geneli görseller (logo, paylaşım kartı, her sayfada tekrar eden ekran görüntüleri) çıkarılır
+    for k in kayit.values():
+        k["gorseller"] = [u for u in k["gorseller"] if sayac[u] <= GORSEL_SAYFA_SINIR]
+
     # hreflang eşleşmeleri
     alternatif = {}
     for ad in kayit:
@@ -271,12 +333,26 @@ def uret(site_kok=SITE, durum=None, bugun=None, ilk_tarih=git_ilk_tarih):
     def urlset(gövde, ek=""):
         return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset %s%s>\n%s</urlset>\n' % (ns, ek, gövde)
 
-    alt_ns = ' xmlns:xhtml="http://www.w3.org/1999/xhtml"'
+    def gorsel_xml(k):
+        return "".join("<image:image><image:loc>%s</image:loc></image:image>" % kacis(u) for u in k["gorseller"])
+
+    def video_xml(k):
+        vs = ""
+        for v in k["videolar"]:
+            vs += "<video:video><video:thumbnail_loc>%s</video:thumbnail_loc><video:title>%s</video:title><video:description>%s</video:description><video:content_loc>%s</video:content_loc>" % (
+                kacis(v["kucuk"]), kacis(v["ad"]), kacis(v["acik"]), kacis(v["icerik"]))
+            if v["sure"]:
+                vs += "<video:duration>%d</video:duration>" % v["sure"]
+            if v["tarih"]:
+                vs += "<video:publication_date>%s</video:publication_date>" % kacis(v["tarih"])
+            vs += "</video:video>"
+        return vs
+
     for g in GRUPLAR:
         adlar = sorted((a for a, k in kayit.items() if k["grup"] == g), key=sirala)
         if not adlar:
             continue
-        satirlar, hl = [], False
+        satirlar, hl, gr, vd = [], False, False, False
         for ad in adlar:
             k = kayit[ad]
             s = "<url><loc>%s</loc><lastmod>%s</lastmod>" % (kacis(k["url"]), k["tarih"])
@@ -286,55 +362,31 @@ def uret(site_kok=SITE, durum=None, bugun=None, ilk_tarih=git_ilk_tarih):
                 s += '<xhtml:link rel="alternate" hreflang="tr" href="%s"/>' % kacis(kayit[tr]["url"])
                 s += '<xhtml:link rel="alternate" hreflang="en" href="%s"/>' % kacis(kayit[en]["url"])
                 s += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % kacis(kayit[tr]["url"])
+            if k["gorseller"]:
+                gr = True
+                s += gorsel_xml(k)
+            if k["videolar"]:
+                vd = True
+                s += video_xml(k)
             satirlar.append(s + "</url>\n")
-        dosyalar["sitemap-%s.xml" % g] = urlset("".join(satirlar), alt_ns if hl else "")
-
-    gorselli = [ad for ad in sorted(kayit, key=sirala) if kayit[ad]["gorseller"]]
-    if gorselli:
-        satirlar = []
-        for ad in gorselli:
-            k = kayit[ad]
-            satirlar.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n" % (
-                kacis(k["url"]), k["tarih"], "".join("<image:image><image:loc>%s</image:loc></image:image>" % kacis(u) for u in k["gorseller"])))
-        dosyalar["sitemap-gorsel.xml"] = urlset("".join(satirlar), ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"')
-
-    videolu = [ad for ad in sorted(kayit, key=sirala) if kayit[ad]["videolar"]]
-    if videolu:
-        satirlar = []
-        for ad in videolu:
-            k = kayit[ad]
-            vs = ""
-            for v in k["videolar"]:
-                vs += "<video:video><video:thumbnail_loc>%s</video:thumbnail_loc><video:title>%s</video:title><video:description>%s</video:description><video:content_loc>%s</video:content_loc>" % (
-                    kacis(v["kucuk"]), kacis(v["ad"]), kacis(v["acik"]), kacis(v["icerik"]))
-                if v["sure"]:
-                    vs += "<video:duration>%d</video:duration>" % v["sure"]
-                if v["tarih"]:
-                    vs += "<video:publication_date>%s</video:publication_date>" % kacis(v["tarih"])
-                vs += "</video:video>"
-            satirlar.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n" % (kacis(k["url"]), k["tarih"], vs))
-        dosyalar["sitemap-video.xml"] = urlset("".join(satirlar), ' xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"')
+        ek = (' xmlns:xhtml="http://www.w3.org/1999/xhtml"' if hl else "") + \
+             (' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' if gr else "") + \
+             (' xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"' if vd else "")
+        dosyalar["sitemap-%s.xml" % g] = urlset("".join(satirlar), ek)
 
     # index
     cocuklar = []
     for ad in sorted(dosyalar):
-        if ad == "sitemap.xml":
-            continue
         grup = ad[len("sitemap-"):-4]
-        if grup in GRUPLAR:
-            son = max(k["tarih"] for k in kayit.values() if k["grup"] == grup)
-        elif grup == "gorsel":
-            son = max(kayit[a]["tarih"] for a in gorselli)
-        else:
-            son = max(kayit[a]["tarih"] for a in videolu)
-        cocuklar.append((ad, son))
+        cocuklar.append((ad, max(k["tarih"] for k in kayit.values() if k["grup"] == grup)))
     sirali = sorted(cocuklar, key=lambda c: (0 if c[0] == "sitemap-sayfalar.xml" else 1, c[0]))
     dosyalar["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex %s>\n%s</sitemapindex>\n' % (
         ns, "".join("<sitemap><loc>%s/%s</loc><lastmod>%s</lastmod></sitemap>\n" % (ALAN, ad, t) for ad, t in sirali)))
     rapor["gruplar"] = {g: sum(1 for k in kayit.values() if k["grup"] == g) for g in GRUPLAR}
-    rapor["gorselli_sayfa"] = len(gorselli)
-    rapor["videolu_sayfa"] = len(videolu)
-    return dosyalar, {"v": 1, "sayfalar": yeni}, rapor
+    rapor["gorselli_sayfa"] = sum(1 for k in kayit.values() if k["gorseller"])
+    rapor["gorsel"] = sum(len(k["gorseller"]) for k in kayit.values())
+    rapor["videolu_sayfa"] = sum(1 for k in kayit.values() if k["videolar"])
+    return dosyalar, {"v": DURUM_SURUM, "sayfalar": yeni}, rapor
 
 
 def yaz(site_kok=SITE, durum_yolu=DURUM, bugun=None, yalniz_kontrol=False):
@@ -367,9 +419,11 @@ def yaz(site_kok=SITE, durum_yolu=DURUM, bugun=None, yalniz_kontrol=False):
 
 if __name__ == "__main__":
     kontrol = "--kontrol" in sys.argv
+    if sig_klon():
+        print("Uyarı: sığ git klonu; yeni sayfaların ilk tarihi eksik geçmişten hesaplanabilir.", file=sys.stderr)
     degisen, rapor = yaz(yalniz_kontrol=kontrol)
-    print("Sayfa: %d  |  gruplar: %s  |  görselli: %d  |  videolu: %d  |  dışarıda: %d" % (
-        rapor["toplam"], rapor["gruplar"], rapor["gorselli_sayfa"], rapor["videolu_sayfa"], len(rapor["disarida"])))
+    print("Sayfa: %d  |  gruplar: %s  |  görselli: %d (%d görsel)  |  videolu: %d  |  dışarıda: %d" % (
+        rapor["toplam"], rapor["gruplar"], rapor["gorselli_sayfa"], rapor["gorsel"], rapor["videolu_sayfa"], len(rapor["disarida"])))
     if degisen:
         print(("Güncel değil: " if kontrol else "Yazıldı: ") + ", ".join(degisen))
     sys.exit(1 if (kontrol and degisen) else 0)

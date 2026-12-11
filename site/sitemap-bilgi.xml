@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://onlinekaydet.com/bilgi-alan-adi.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-bankasi.html</loc><lastmod>2026-12-10</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://onlinekaydet.com/bilgi-alan-adi.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/a_alan.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-bankasi.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/u_liste.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/pz_sayfa.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/x_analiz.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/e_etiket.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/y_menu.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/y_gonder.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/y_siparis.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/a_alan.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/g_ent.webp</image:loc></image:image></url>
 <url><loc>https://onlinekaydet.com/bilgi-baslangic.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-entegrasyon-baglama.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-etiket-tasarimi.html</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://onlinekaydet.com/bilgi-entegrasyon-baglama.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/g_ent.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-etiket-tasarimi.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/e_etiket.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/e_qr.webp</image:loc></image:image></url>
 <url><loc>https://onlinekaydet.com/bilgi-ilan-ekleme.html</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://onlinekaydet.com/bilgi-kasa-ve-muhasebe.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-menu-pazaryerine-gonderme.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-musteri-yonetimi.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-pazaryerine-gonderme.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-personel-ve-prim.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-randevu-ve-takvim.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-sifirdan-baslangic.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-siparis-ve-kargo.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-toplu-fatura.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-urun-ekleme.html</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://onlinekaydet.com/bilgi-menu-pazaryerine-gonderme.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/y_gonder.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-musteri-yonetimi.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/m_yeni.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-pazaryerine-gonderme.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/pz_sayfa.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/u_secim.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/pz_modal.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-personel-ve-prim.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/e_modal.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-randevu-ve-takvim.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/t_yeni.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-sifirdan-baslangic.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_genel.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_urun.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_entegrasyon.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_site_bilgi.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_siparis.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-siparis-ve-kargo.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_siparis.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_siparis_toplu.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-toplu-fatura.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_siparis_toplu.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_faturalar.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/n_kasa.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-urun-ekleme.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/u_liste.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/f_ust.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/f_fiyat.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/f_stok.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/f_kat.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/f_kargo.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/f_seo.webp</image:loc></image:image></url>
 <url><loc>https://onlinekaydet.com/bilgi-ve-veri-guvenligi.html</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://onlinekaydet.com/bilgi-web-sitesi-duzenleme.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-xml-ile-urun-aktarma.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-yemek-menusu.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/bilgi-yemek-siparisleri.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/hata-kodlari.html</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://onlinekaydet.com/sozluk.html</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://onlinekaydet.com/bilgi-xml-ile-urun-aktarma.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/x_analiz.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/x_kaynak.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-yemek-menusu.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/y_menu.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/y_yemekbilgi.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/bilgi-yemek-siparisleri.html</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/g_ent.webp</image:loc></image:image><image:image><image:loc>https://onlinekaydet.com/v9/img/bilgi/y_siparis.webp</image:loc></image:image></url>
+<url><loc>https://onlinekaydet.com/hata-kodlari.html</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://onlinekaydet.com/sozluk.html</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://onlinekaydet.com/sss.html</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

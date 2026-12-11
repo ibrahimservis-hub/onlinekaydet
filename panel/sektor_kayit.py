@@ -160,6 +160,16 @@ SX = {
 }
 
 
+# Randevu ailesinde "yer" alanının sektöre özel adı (kayıt ekranı, belge ve tanıtım sayfaları aynı adı kullanır).
+PLACE_L = {
+    "kuafor": "Koltuk", "guzellik": "Kabin / koltuk", "tirnak_studyo": "Masa", "estetik_merkezi": "Uygulama odası",
+    "spa_hamam": "Oda / kabin", "dovme_studyo": "Seans koltuğu", "evcil_hayvan": "Bakım masası", "dis_klinigi": "Diş ünitesi",
+    "psikolog": "Görüşme odası", "diyetisyen": "Görüşme odası", "fizyoterapi": "Tedavi odası", "veteriner": "Muayene odası",
+    "aile_danisman": "Görüşme odası", "optik": "Ölçüm odası", "spor_salonu": "Salon / alan", "yoga_dans": "Salon / stüdyo",
+    "yuzme_kursu": "Havuz / kulvar",
+}
+
+
 def family_of(key):
     return SECTOR_FAMILY.get(key, "")
 
@@ -190,6 +200,8 @@ def template(key):
         t["staff_l"] = sx["staff_l"]
     if sx.get("extra_lines") is not None:
         t["extra_lines"] = sx["extra_lines"]
+    if key in PLACE_L:
+        secs = [(a, [dict(f, l=PLACE_L[key]) if f.get("k") == "place" else f for f in b]) for a, b in secs]
     if sx.get("extra"):
         secs.append(("Detaylar", sx["extra"]))
     t["sections"] = secs

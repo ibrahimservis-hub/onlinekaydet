@@ -496,9 +496,61 @@ def _custom_host(environ):
         return False
 
 
+_ANA_HOSTLAR = ("onlinekaydet.com", "www.onlinekaydet.com")
+
+
+def _http_kesin(environ):
+    """İstek kesin olarak düz HTTP ile mi geldi? Herhangi bir https işareti varsa hayır (yönlendirme döngüsü olmasın)."""
+    if (environ.get("wsgi.url_scheme") or "http").lower() != "http":
+        return False
+    if (environ.get("HTTPS") or "").lower() in ("on", "1", "yes"):
+        return False
+    if (environ.get("REQUEST_SCHEME") or "http").lower() != "http":
+        return False
+    for b in ("HTTP_X_FORWARDED_PROTO", "HTTP_X_FORWARDED_SCHEME", "HTTP_CF_VISITOR", "HTTP_X_FORWARDED_SSL", "HTTP_FRONT_END_HTTPS"):
+        v = (environ.get(b) or "").lower()
+        if "https" in v or v == "on":
+            return False
+    return str(environ.get("SERVER_PORT") or "80") == "80"
+
+
+def _kanonik_yonlendir(environ, start_response):
+    """onlinekaydet.com için tek adres: http -> https ve www -> çıplak alan adı (GET/HEAD: 301).
+    /api/ (cPanel Cron, formlar, entegrasyonlar), müşteri alan adları ve yerel istekler etkilenmez.
+    OK_HTTPS_YONLENDIR=0 ortam değişkeni ile kapatılır."""
+    if os.environ.get("OK_HTTPS_YONLENDIR", "1") == "0":
+        return None
+    if environ.get("REQUEST_METHOD") not in ("GET", "HEAD"):
+        return None
+    yol = environ.get("PATH_INFO") or "/"
+    if yol.startswith("/api/") or yol == "/api":
+        return None
+    host = (environ.get("HTTP_X_FORWARDED_HOST") or environ.get("HTTP_HOST") or "").lower().split(",")[0].strip().split(":")[0]
+    if host not in _ANA_HOSTLAR:
+        return None
+    if host == "onlinekaydet.com" and not _http_kesin(environ):
+        return None
+    ham = environ.get("REQUEST_URI") or ""
+    if not ham.startswith("/"):
+        from urllib.parse import quote
+        try:
+            ham = quote(yol.encode("latin-1"), safe="/:@!$&'()*+,;=-._~%")
+        except UnicodeEncodeError:
+            ham = quote(yol, safe="/:@!$&'()*+,;=-._~%")
+        qs = environ.get("QUERY_STRING") or ""
+        ham += ("?" + qs) if qs else ""
+    start_response("301 Moved Permanently", [("Location", "https://onlinekaydet.com" + ham), ("Content-Length", "0"),
+                                             ("Cache-Control", "public, max-age=3600")])
+    return []
+
+
 def application(environ, start_response):
     import time as _ta
     _ACT["last"] = _ta.time()
+    _r = _kanonik_yonlendir(environ, start_response)
+    if _r is not None:
+        _ensure_started()                   # yönlendirmede de uygulama (zamanlayıcı, otomatik yayın) ayağa kalksın
+        return _r
     if _custom_host(environ):
         p = environ.get("PATH_INFO", "") or "/"
         if environ.get("REQUEST_METHOD") in ("GET", "HEAD") and not p.startswith(_PANEL_PATHS):
