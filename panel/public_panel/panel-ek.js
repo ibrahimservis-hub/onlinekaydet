@@ -1550,7 +1550,7 @@
 
   /* ================= Müşteri 360 · Kaynak analizi · Usta puanlama · Cari & trend ================= */
   var TLf = function (n) { n = +n || 0; return n.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ' ₺'; };
-  var DT = function (s) { if (!s) return '—'; var d = new Date(s); return isNaN(d) ? '—' : d.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', timeZone: 'Europe/Istanbul' }); };
+  var DT = function (s) { if (!s) return '—'; var d = new Date(s); return isNaN(d) ? '—' : d.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }); };
   var CHN = { google_ads: 'Google Reklam', meta_ads: 'Meta Reklam', diger_reklam: 'Diğer Reklam', organik: 'Organik (Google vb.)', sosyal: 'Sosyal Medya', referans: 'Başka Site', direkt: 'Direkt', bilinmiyor: 'Bilinmiyor' };
   var LVC = { Platin: '#7c3aed', 'Altın': '#d97706', 'Gümüş': '#64748b', Bronz: '#b45309', 'Gelişim': '#dc2626', Yeni: '#0891b2' };
   function tbl(head, rows, cls) { return '<div style="overflow:auto"><table class="' + (cls || '') + '" style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>' + head.map(function (h) { return '<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:600;white-space:nowrap">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + (rows.length ? rows.join('') : '<tr><td colspan="' + head.length + '" style="padding:14px;color:#64748b">Kayıt yok</td></tr>') + '</tbody></table></div>'; }
@@ -1629,7 +1629,7 @@
   var UGSORT = [['done', 'Tamamlanan (çoktan aza)'], ['total', 'Toplam iş'], ['revenue', 'Ciro'], ['rating', 'Müşteri puanı'], ['rate', 'Tamamlama %'], ['open', 'Açık iş'], ['idle', 'Uzun süredir iş almayan'], ['balance', 'Bakiye (borç)'], ['name', 'İsim']];
   var UGDAYS = [['30', 'Son 30 gün'], ['90', 'Son 90 gün'], ['180', 'Son 6 ay'], ['365', 'Son 1 yıl'], ['0', 'Tüm zamanlar'], ['x', 'Özel aralık…']];
   var DEVL = { kombi: 'Kombi', klima: 'Klima', buzdolabi: 'Buzdolabı', 'camasir-makinesi': 'Çamaşır mak.', 'bulasik-makinesi': 'Bulaşık mak.', televizyon: 'Televizyon', sofben: 'Şofben', ocak: 'Ocak', firin: 'Fırın', diger: 'Diğer' };
-  var fD = function (s) { if (!s) return '—'; var d = new Date(s); return isNaN(d) ? '—' : d.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', timeZone: 'Europe/Istanbul' }); };
+  var fD = function (s) { if (!s) return '—'; var d = new Date(s); return isNaN(d) ? '—' : d.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }); };
   var fN = function (n) { return (+n || 0).toLocaleString('tr-TR'); };
   function ugQs(o) {
     var p = [];
@@ -2464,7 +2464,7 @@
       var fi = 'width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin-top:3px;background:#fff;color:#0f172a;box-sizing:border-box';
       var lb = 'display:block;font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.03em';
       var dl = 'td-il-' + id;
-      o.innerHTML = '<div style="color:#64748b;font-size:12px;margin-bottom:8px">Tamamlanan iş: <b>' + (d.completed_jobs || 0) + '</b>' + (d.created_at ? ' · Kayıt: ' + new Date(d.created_at).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', timeZone: 'Europe/Istanbul' }) : '') + '</div>' +
+      o.innerHTML = '<div style="color:#64748b;font-size:12px;margin-bottom:8px">Tamamlanan iş: <b>' + (d.completed_jobs || 0) + '</b>' + (d.created_at ? ' · Kayıt: ' + new Date(d.created_at).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }) : '') + '</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
         '<div><label style="' + lb + '">İl</label><select data-f="city" style="' + fi + '">' + selOpts(TRK, trCity(p.city) || p.city || '', 'İl seçin') + '</select></div>' +
         '<div><label style="' + lb + '">Seçili ilçe sayısı</label><div data-dc style="' + fi + ';background:#f8fafc">0</div></div></div>' +
@@ -2556,7 +2556,7 @@
         if (!rows.length) h += '<div style="color:#94a3b8">Bu ustaya atanmış kayıt yok.</div>';
         else {
           h += '<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="text-align:left;color:#64748b"><th style="padding:5px 6px">Kayıt</th><th style="padding:5px 6px">Tarih</th><th style="padding:5px 6px">Müşteri</th><th style="padding:5px 6px">Cihaz</th><th style="padding:5px 6px">Durum</th></tr></thead><tbody>';
-          rows.slice(0, show).forEach(function (j) { h += '<tr style="border-top:1px solid #e2e8f0"><td style="padding:5px 6px"><a data-j="' + esc(j.id) + '" style="color:#1d4ed8;font-weight:700;cursor:pointer">' + esc(j.job_number) + '</a></td><td style="padding:5px 6px;white-space:nowrap">' + esc(new Date(j.created_at).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', timeZone: 'Europe/Istanbul' })) + '</td><td style="padding:5px 6px">' + esc(j.customer_name || '') + '</td><td style="padding:5px 6px">' + esc([j.device_brand_name, j.device_type].filter(Boolean).join(' ')) + '</td><td style="padding:5px 6px">' + esc(STL[j.status] || j.status) + '</td></tr>'; });
+          rows.slice(0, show).forEach(function (j) { h += '<tr style="border-top:1px solid #e2e8f0"><td style="padding:5px 6px"><a data-j="' + esc(j.id) + '" style="color:#1d4ed8;font-weight:700;cursor:pointer">' + esc(j.job_number) + '</a></td><td style="padding:5px 6px;white-space:nowrap">' + esc(new Date(j.created_at).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' })) + '</td><td style="padding:5px 6px">' + esc(j.customer_name || '') + '</td><td style="padding:5px 6px">' + esc([j.device_brand_name, j.device_type].filter(Boolean).join(' ')) + '</td><td style="padding:5px 6px">' + esc(STL[j.status] || j.status) + '</td></tr>'; });
           h += '</tbody></table></div>';
           if (rows.length > show) h += '<button data-more style="margin-top:8px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer">Daha fazla göster (' + (rows.length - show) + ' kayıt daha)</button>';
         }
@@ -3147,8 +3147,8 @@
             '<div style="margin-top:6px;font-size:14px">📍 <b>' + esc(s.current_page || '/') + '</b>' + (s.current_title ? ' <small style="display:inline">' + esc(s.current_title) + '</small>' : '') + '</div>' +
             (s.term ? '<div style="font-size:13px;margin-top:3px">🔑 Reklam kelimesi: <b>' + esc(s.term) + '</b>' + (s.campaign ? ' <small style="display:inline">(' + esc(s.campaign) + ')</small>' : '') + '</div>' : '') +
             (s.searches.length ? '<div style="font-size:13px;margin-top:3px">🔎 Site içi arama: ' + s.searches.map(function (x) { return '<b>' + esc(x.q) + '</b>'; }).join(', ') + '</div>' : '');
-          if (open) h += '<div style="margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:8px;font-size:13px"><div><b>Gezdiği sayfalar:</b></div>' + s.path.map(function (p) { return '<div>' + (p.ts ? new Date(p.ts).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', timeZone: 'Europe/Istanbul' }) : '') + ' — ' + esc(p.path) + (p.title ? ' <small style="display:inline">' + esc(p.title) + '</small>' : '') + '</div>'; }).join('') +
-            (s.events.length ? '<div style="margin-top:6px"><b>Eylemler:</b> ' + s.events.map(function (x) { return esc(CTR[x.type] || x.type) + ' (' + (x.ts ? new Date(x.ts).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', timeZone: 'Europe/Istanbul' }) : '') + ')'; }).join(', ') + '</div>' : '') +
+          if (open) h += '<div style="margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:8px;font-size:13px"><div><b>Gezdiği sayfalar:</b></div>' + s.path.map(function (p) { return '<div>' + (p.ts ? new Date(p.ts).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }) : '') + ' — ' + esc(p.path) + (p.title ? ' <small style="display:inline">' + esc(p.title) + '</small>' : '') + '</div>'; }).join('') +
+            (s.events.length ? '<div style="margin-top:6px"><b>Eylemler:</b> ' + s.events.map(function (x) { return esc(CTR[x.type] || x.type) + ' (' + (x.ts ? new Date(x.ts).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }) : '') + ')'; }).join(', ') + '</div>' : '') +
             '<div style="margin-top:6px;color:#64748b">İlk giriş: ' + esc(s.landing_page || '') + ' · Geliş: ' + esc(s.referrer || 'doğrudan') + ' · Ekran: ' + esc(s.screen || '—') + ' · IP: ' + esc(s.ip || '—') + (s.city ? ' · ' + esc(s.city) : '') + '</div></div>';
           return h + '</div>';
         }
@@ -3233,7 +3233,7 @@
         var on = d.sessions.filter(function (s) { return s.online; }), off = d.sessions.filter(function (s) { return !s.online; });
         var chips = function (arr) { return arr.length ? arr.map(function (x) { return '<span class="spx-pill" style="margin:2px 4px 2px 0">' + esc(x.k) + ' · <b>' + x.n + '</b></span>'; }).join('') : '<small>—</small>'; };
         var card = function (x) { return liveCard(x, false); };
-        var html = liveToggle('live') + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:10px;height:10px;border-radius:50%;background:#16a34a;display:inline-block"></span><b>Canlı</b> <small style="display:inline;color:#64748b">5 saniyede bir yenilenir · son güncelleme ' + new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', timeZone: 'Europe/Istanbul' }) + '</small></div>' +
+        var html = liveToggle('live') + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:10px;height:10px;border-radius:50%;background:#16a34a;display:inline-block"></span><b>Canlı</b> <small style="display:inline;color:#64748b">5 saniyede bir yenilenir · son güncelleme ' + new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }) + '</small></div>' +
           grid([stat('Şu an sitede', '<span style="color:#16a34a">' + d.online + '</span>'), stat('Arama yapan', d.online_searching), stat('Arayan / yazan', d.online_called), stat('Bugün oturum', d.today.sessions), stat('Bugün sayfa görüntüleme', d.today.pageviews), stat('Bugün arama yapan', d.today.call_sessions)]) +
           '<div class="spx-card"><div class="spx-g" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div><b>Kaynak</b><div>' + chips(d.by_channel) + '</div></div><div><b>Cihaz</b><div>' + chips(d.by_device) + '</div></div><div><b>Baktıkları sayfalar</b><div>' + chips(d.by_page) + '</div></div></div></div>' +
           '<b>Şu an sitedekiler (' + on.length + ')</b><div style="margin-top:8px">' + (on.length ? on.map(card).join('') : '<div class="spx-card" style="color:#64748b">Şu an sitede kimse yok.</div>') + '</div>' +
