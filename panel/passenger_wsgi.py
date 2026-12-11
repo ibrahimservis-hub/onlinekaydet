@@ -557,18 +557,6 @@ def _kanonik_yonlendir(environ, start_response):
 def application(environ, start_response):
     import time as _ta
     _ACT["last"] = _ta.time()
-    if (environ.get("PATH_INFO") or "") == "/__ok-sema":       # geçici tanı: yalnız bağlantı şeması bilgisi, gizli değer yok
-        import json as _js
-        _k = ("wsgi.url_scheme", "HTTPS", "REQUEST_SCHEME", "SERVER_PORT", "HTTP_X_FORWARDED_PROTO", "HTTP_X_FORWARDED_SSL",
-              "HTTP_X_FORWARDED_SCHEME", "HTTP_CF_VISITOR", "HTTP_FRONT_END_HTTPS", "SERVER_SOFTWARE", "HTTP_HOST")
-        try:
-            _kd = _js.load(open(os.path.join(HERE, "tmp", "kanonik-htaccess.json"), encoding="utf-8"))
-        except Exception:                       # noqa: BLE001
-            _kd = None
-        _b = _js.dumps({"surum": "sema-2", "kanonik": _kd, **{k: str(environ.get(k, "")) for k in _k}}).encode()
-        start_response("200 OK", [("Content-Type", "application/json"), ("Cache-Control", "no-store"), ("X-Robots-Tag", "noindex"),
-                                  ("Content-Length", str(len(_b)))])
-        return [_b]
     _r = _kanonik_yonlendir(environ, start_response)
     if _r is not None:
         _ensure_started()                   # yönlendirmede de uygulama (zamanlayıcı, otomatik yayın) ayağa kalksın
