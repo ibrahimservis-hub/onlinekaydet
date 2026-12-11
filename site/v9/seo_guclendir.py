@@ -192,7 +192,7 @@ def faq_ekle(t, sss):
         # sayfada SSS yoksa görünür bölüm ekle
         t = t.replace('<!--/gk-->', '<section class="oz"><div class="w"><div class="yz"><h2 style="margin-top:0">Sık sorulan sorular</h2>%s</div></div></section><!--/gk-->'
                       % ''.join('<details class="sssd"><summary>%s</summary><p>%s</p></details>' % (E(s), E(c)) for s, c in sss), 1)
-    m = re.search(r'<script type="application/ld\+json">(\{[^<]*"FAQPage"[^<]*\})</script>', t)
+    m = re.search(r'<script type="application/ld\+json"[^>]*>(\{[^<]*"FAQPage"[^<]*\})</script>', t)
     yeni = [{"@type": "Question", "name": s, "acceptedAnswer": {"@type": "Answer", "text": c}} for s, c in sss]
     if m:
         d = json.loads(m.group(1))
@@ -216,7 +216,7 @@ def uygula(slug, s, ozgun_faq):
     p = os.path.join(SITE, slug)
     t = temizle(open(p, encoding='utf-8').read())
     # FAQPage verisinden daha önce eklediğimiz soruları çıkar
-    m = re.search(r'<script type="application/ld\+json">(\{[^<]*"FAQPage"[^<]*\})</script>', t)
+    m = re.search(r'<script type="application/ld\+json"[^>]*>(\{[^<]*"FAQPage"[^<]*\})</script>', t)
     if m:
         d = json.loads(m.group(1))
         d['mainEntity'] = [q for q in d['mainEntity'] if q['name'] not in ozgun_faq]

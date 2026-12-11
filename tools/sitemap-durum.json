@@ -21,8 +21,8 @@
 "h": "7550a787f3cd"
 },
 "barkodlu-hizli-satis-programi.html": {
-"d": "2026-12-01",
-"h": "2ce14685576a"
+"d": "2026-12-11",
+"h": "f43620f83df3"
 },
 "bayilik.html": {
 "d": "2026-12-01",
@@ -221,8 +221,8 @@
 "h": "d4c11e494902"
 },
 "cari-hesap-takip-programi.html": {
-"d": "2026-12-01",
-"h": "ea5e31124135"
+"d": "2026-12-11",
+"h": "b9b0e91d4e02"
 },
 "carkifelek-kupon.html": {
 "d": "2026-12-07",
@@ -457,8 +457,8 @@
 "h": "34359d5fadff"
 },
 "muhasebe-ve-stok.html": {
-"d": "2026-12-08",
-"h": "2e505e23b4bf"
+"d": "2026-12-11",
+"h": "c03b5cdd91db"
 },
 "musteri-mesaj-sablonlari.html": {
 "d": "2026-12-01",
@@ -634,7 +634,7 @@
 },
 "sektor-diyetisyen.html": {
 "d": "2026-12-11",
-"h": "fe8204c20f8f"
+"h": "3ee7bf611d2e"
 },
 "sektor-dj-muzik.html": {
 "d": "2026-12-01",
@@ -657,8 +657,8 @@
 "h": "9642bd54a379"
 },
 "sektor-emlakci.html": {
-"d": "2026-12-01",
-"h": "86461ea0e501"
+"d": "2026-12-11",
+"h": "02866319d3f2"
 },
 "sektor-estetik-merkezi.html": {
 "d": "2026-12-11",
@@ -697,8 +697,8 @@
 "h": "c2286c042ab6"
 },
 "sektor-hali-yikama.html": {
-"d": "2026-12-01",
-"h": "239f06937e78"
+"d": "2026-12-11",
+"h": "05540c13f389"
 },
 "sektor-havuz-bakim.html": {
 "d": "2026-12-01",
@@ -741,8 +741,8 @@
 "h": "18502bbad688"
 },
 "sektor-market.html": {
-"d": "2026-12-01",
-"h": "33d182f3ce62"
+"d": "2026-12-11",
+"h": "cde904ac1807"
 },
 "sektor-matbaa.html": {
 "d": "2026-12-01",
@@ -810,7 +810,7 @@
 },
 "sektor-spor-salonu.html": {
 "d": "2026-12-11",
-"h": "147e82f487e7"
+"h": "c87ddc3713c4"
 },
 "sektor-src-kursu.html": {
 "d": "2026-12-01",
@@ -821,8 +821,8 @@
 "h": "6db91b0de5a8"
 },
 "sektor-surucu-kursu.html": {
-"d": "2026-12-01",
-"h": "bd79eeb846ac"
+"d": "2026-12-11",
+"h": "b65ba2309a82"
 },
 "sektor-tadilat.html": {
 "d": "2026-12-01",
@@ -866,7 +866,7 @@
 },
 "sektor-veteriner.html": {
 "d": "2026-12-11",
-"h": "ae0458c69d49"
+"h": "0a9359d738ee"
 },
 "sektor-yazici-servis.html": {
 "d": "2026-12-01",
@@ -897,8 +897,8 @@
 "h": "67b7fbe99fd4"
 },
 "servis-takip-programi.html": {
-"d": "2026-12-03",
-"h": "52bf97dbb74e"
+"d": "2026-12-11",
+"h": "63270c296110"
 },
 "shopify-dan-gecis.html": {
 "d": "2026-12-07",
@@ -917,12 +917,12 @@
 "h": "cb960fcc1f64"
 },
 "siparis-yonetimi.html": {
-"d": "2026-12-01",
-"h": "1aa13288e2a6"
+"d": "2026-12-11",
+"h": "019b2dd4bedc"
 },
 "site-haritasi.html": {
-"d": "2026-12-01",
-"h": "2a669144e9c7"
+"d": "2026-12-11",
+"h": "b979df80bd90"
 },
 "site-olustur.html": {
 "d": "2026-12-07",
@@ -1088,13 +1088,25 @@
 "d": "2026-12-01",
 "h": "307c906f6a50"
 },
+"ucretsiz-muhasebe-programi.html": {
+"d": "2026-12-11",
+"h": "9f4d009f97e5"
+},
 "ucretsiz-oto-servis-programi.html": {
 "d": "2026-12-01",
 "h": "2b796db73b61"
 },
+"ucretsiz-randevu-programi.html": {
+"d": "2026-12-11",
+"h": "3cc1300cc08d"
+},
 "ucretsiz-stok-takip-programi.html": {
-"d": "2026-12-01",
-"h": "2abb1b20a741"
+"d": "2026-12-11",
+"h": "b96f8ff459e2"
+},
+"ucretsiz-web-sitesi.html": {
+"d": "2026-12-11",
+"h": "31212dd7d783"
 },
 "urun-aciklamasi-nasil-yazilir.html": {
 "d": "2026-12-01",
@@ -1108,9 +1120,13 @@
 "d": "2026-12-03",
 "h": "b0208b45937e"
 },
+"web-sitesi-fiyatlari.html": {
+"d": "2026-12-11",
+"h": "aabd265ed9dd"
+},
 "web-sitesi.html": {
-"d": "2026-12-01",
-"h": "ae4bcbe547f4"
+"d": "2026-12-11",
+"h": "22aae70da4e7"
 },
 "whatsapp-link-olusturma.html": {
 "d": "2026-12-01",
