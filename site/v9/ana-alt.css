@@ -1,0 +1,28 @@
+/* Ana sayfa: biraz daha büyük logo ve sade alt bilgi alanı. */
+.uw-logo img{height:40px}
+@media(max-width:1100px){.uw-logo img{height:34px}}
+@media(max-width:700px){.uw-logo img{height:31px}}
+
+.ft{background:#f6f6f8;border-top:1px solid #e7e5ec;color:#2a2530;font-family:var(--fb);padding:64px 0 0}
+.ft-w{max-width:1200px;margin:0 auto;padding:0 24px}
+.ft-ust{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:64px;padding-bottom:48px}
+.ft-logo img{height:38px;width:auto;display:block}
+.ft-marka p{margin:18px 0 22px;max-width:30em;font-size:15.5px;line-height:1.6;color:#5c5765}
+.ft-btn{display:flex;flex-wrap:wrap;gap:10px}
+.ft-btn a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px var(--fb);text-decoration:none}
+.ft-b1{background:#1a1320;color:#fff}
+.ft-b1:hover{background:#000}
+.ft-b2{border:1px solid #d6d2dc;color:#1a1320;background:#fff}
+.ft-b2:hover{border-color:#1a1320}
+.ft-kol{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.ft-kol h3{margin:0 0 14px;font:600 13px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:#8a8492}
+.ft-kol a{display:block;padding:6px 0;font-size:15px;color:#2a2530;text-decoration:none}
+.ft-kol a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
+.ft-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 0 28px;border-top:1px solid #e7e5ec;font-size:13.5px;color:#7a7482}
+.ft-yasal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.ft-yasal a{color:#7a7482;text-decoration:none}
+.ft-yasal a:hover{color:#1a1320}
+.ft-kart{display:flex;gap:8px;align-items:center}
+.ft-kart img{height:22px;width:auto;background:#fff;border:1px solid #e7e5ec;border-radius:6px;padding:4px 8px;box-sizing:content-box}
+@media(max-width:900px){.ft-ust{grid-template-columns:1fr;gap:40px}.ft-kol{grid-template-columns:repeat(2,1fr);gap:28px 20px}}
+@media(max-width:700px){.ft{padding-top:44px}.ft-w{padding:0 20px}.ft-kol a{padding:8px 0}.ft-alt{flex-direction:column;align-items:flex-start}}
