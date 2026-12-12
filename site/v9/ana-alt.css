@@ -1,7 +1,10 @@
 /* Ana sayfa: biraz daha büyük logo ve sade alt bilgi alanı. */
-.uw-logo img{height:40px}
-@media(max-width:1100px){.uw-logo img{height:34px}}
-@media(max-width:700px){.uw-logo img{height:31px}}
+.uw-logo img{height:38px}
+.uw-in{gap:18px}
+.uw-l,.uw-top{padding:0 9px}
+@media(max-width:1280px){.uw-logo img{height:36px}.uw-in{gap:14px}}
+@media(max-width:1100px){.uw-in{gap:0}}
+@media(max-width:720px){.uw-logo img{height:31px}}
 
 .ft{background:#f6f6f8;border-top:1px solid #e7e5ec;color:#2a2530;font-family:var(--fb);padding:64px 0 0}
 .ft-w{max-width:1200px;margin:0 auto;padding:0 24px}
