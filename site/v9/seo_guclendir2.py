@@ -33,7 +33,7 @@ def liste(baslik, maddeler):
 SAYFA = {
     # ---------------------------------------------------------------- servis
     'servis-takip-programi.html': dict(
-        title='Servis Takip Programı: Teknik Servis Kaydı, Servis Formu ve Garanti | OnlineKaydet',
+        title='Servis Takip Programı: Teknik Servis Formu | OnlineKaydet',
         desc='Servis takip programı: cihaz ve arıza kaydı, imzalı servis formu, teslim fişi, garanti, yedek parça, bakım hatırlatma, usta ekranı ve kasa.',
         h1='Servis takip programı: teknik servis kaydından tahsilata',
         govde=bolum('Teknik servis kaydı panelde nasıl ilerler?',
@@ -71,7 +71,7 @@ SAYFA = {
              ('Bakım zamanı gelen müşterilere hatırlatma gider mi?', 'Evet. Kombi, klima ve kazan işlerinde bakım zamanı gelen müşteriler listelenir; SMS ya da WhatsApp sağlayıcınız bağlıysa hatırlatma gönderilir.')]),
     # ---------------------------------------------------------------- barkod / hızlı satış
     'barkodlu-hizli-satis-programi.html': dict(
-        title='Barkodlu Satış Programı ve Barkod Programı: Hızlı Satış Ekranı | OnlineKaydet',
+        title='Barkodlu Satış Programı: Hızlı Satış Ekranı | OnlineKaydet',
         desc='Barkodlu satış programı: barkodu okutun, nakit, kart ya da havale seçin; stok düşer, satış kasaya yazılır. Market, mağaza ve tezgâh için hızlı satış.',
         h1='Barkodlu satış programı: hızlı satış ekranı',
         govde=bolum('Market ve mağaza için barkod programında neler var?',
@@ -94,7 +94,7 @@ SAYFA = {
              ('Barkodu olmayan ürünleri nasıl satarım?', 'Ürünü stok kodu ya da adıyla bulabilirsiniz. İsterseniz barkod oluşturucuyla ürüne barkod üretip etiketini yazdırırsınız.')]),
     # ---------------------------------------------------------------- muhasebe
     'muhasebe-ve-stok.html': dict(
-        title='Muhasebe Programı ve Ön Muhasebe: Kasa, Cari, Çek-Senet, Stok | OnlineKaydet',
+        title='Ön Muhasebe Programı: Kasa, Cari, Çek-Senet, Stok | OnlineKaydet',
         desc='Muhasebe programı: ön muhasebe, gelir-gider, kasa ve banka, cari ve veresiye, çek-senet, stok ve mali müşavir erişimi. Online çalışır, kurulum gerekmez.',
         h1=None,
         govde=bolum('Online muhasebe programı ile gelir gider takibi',
@@ -111,7 +111,7 @@ SAYFA = {
              ('Ücretsiz muhasebe programı var mı?', 'Yeni hesaplarda ilk 6 ay ücretsizdir, kurulum ücreti alınmaz ve kart bilgisi istenmez. Sonra Profesyonel paketle devam edilir.')]),
     # ---------------------------------------------------------------- cari / veresiye
     'cari-hesap-takip-programi.html': dict(
-        title='Cari Hesap Takip Programı ve Veresiye Defteri: Alacak, Çek-Senet | OnlineKaydet',
+        title='Cari Hesap Takip Programı ve Veresiye Defteri | OnlineKaydet',
         desc='Cari hesap takip programı ve dijital veresiye defteri: müşteri borcu, parça parça tahsilat, ekstre, alacak yaşlandırma ve ödeme hatırlatma.',
         h1='Cari hesap takip programı ve veresiye defteri',
         govde=bolum('Kâğıt veresiye defteri yerine dijital cari',
@@ -188,14 +188,14 @@ SAYFA = {
         title=None, desc=None, h1='Ücretsiz stok takip programı: ilk 6 ay bizden', govde='', sss=[]),
     # ---------------------------------------------------------------- sipariş
     'siparis-yonetimi.html': dict(
-        title='Sipariş Takip Programı: Sipariş, Kargo ve Fatura Tek Listede | OnlineKaydet',
+        title='Sipariş Takip Programı: Sipariş, Kargo, Fatura | OnlineKaydet',
         desc=None, h1='Sipariş takip programı: bütün siparişler tek listede',
         govde='',
         sss=[('Sipariş takip programı hangi kanalları toplar?', 'Sitenizden, bağlı pazaryerlerinden, telefondan ve tezgâhtan gelen siparişler aynı listede görünür; her siparişin durumu ve kargosu takip edilir.'),
              ('Sipariş gelince stok düşer mi?', 'Evet. Sipariş stoktan düşer, iade olunca stoğa geri döner; pazaryeri stokları da güncellenir.')]),
     # ---------------------------------------------------------------- sektör sayfaları
     'sektor-diyetisyen.html': dict(
-        title='Diyetisyen Programı: Danışan Takibi, Randevu ve Web Sitesi | OnlineKaydet',
+        title='Diyetisyen Programı: Danışan Takibi ve Randevu | OnlineKaydet',
         desc='Diyetisyen programı: danışan kartı ve notlar, kontrol randevusu hatırlatma, online randevu, paket seans takibi, kasa ve hazır web sitesi tek panelde.',
         h1='Diyetisyen programı: danışan, randevu ve web sitesi', govde='',
         sss=[('Diyetisyen programında danışan ölçüleri tutulur mu?', 'Danışanın ölçülerini ve planını kartındaki notlara yazarsınız; geçmiş randevularla birlikte görünür. Ayrı bir kilo grafiği ya da diyet listesi hazırlama ekranı yoktur.'),
@@ -207,13 +207,13 @@ SAYFA = {
         sss=[('Market programında barkodlu satış var mı?', 'Evet. Hızlı satış ekranında barkodu okutup nakit, kart ya da havaleyle satışı kapatırsınız; stok düşer, tutar kasaya yazılır.'),
              ('Yazarkasaya bağlanır mı?', 'Hayır. Yazarkasa (ÖKC) bağlantısı yoktur; yasal fişi mevcut yazarkasanızdan kesmeye devam edersiniz.')]),
     'sektor-hali-yikama.html': dict(
-        title='Halı Yıkama Programı: Teslim Alma, Yıkama Takibi ve Kasa | OnlineKaydet',
+        title='Halı Yıkama Programı: Teslim Alma ve Takip | OnlineKaydet',
         desc='Halı yıkama programı: teslim alınan halının kaydı, yıkamada, kurutma ve hazır adımları, teslim günü, müşteriye mesaj, kasa ve hazır web sitesi.',
         h1='Halı yıkama programı: teslim almadan teslim etmeye', govde='',
         sss=[('Halı yıkama programında hangi halının nerede olduğu görünür mü?', 'Evet. Her kayıt teslim alındı, yıkamada, kurutma, hazır ve teslim edildi adımlarıyla ilerler; listede hangi adımda olduğu görünür.'),
              ('Halı hazır olunca müşteriye haber verilir mi?', 'Evet. SMS ya da WhatsApp sağlayıcınız bağlıysa panelden hazır metinle mesaj gönderirsiniz.')]),
     'sektor-emlakci.html': dict(
-        title='Emlak Programı ve Emlak Sitesi: İlan, Müşteri ve Portföy Takibi | OnlineKaydet',
+        title='Emlak Programı ve Emlak Sitesi: İlan, Portföy | OnlineKaydet',
         desc='Emlak programı ve emlak sitesi: ilanlarınız sitenizde, müşteri talebi ve portföy kayıtları, yer gösterme takvimi, sözleşme adımları ve kasa tek panelde.',
         h1='Emlak programı ve emlak sitesi', govde='',
         sss=[('Emlak sitesinde ilanlarımı kendim ekleyebilir miyim?', 'Evet. İlanları panelden fotoğraf ve bilgileriyle eklersiniz; sitenizde yayınlanır.'),
@@ -230,7 +230,7 @@ SAYFA = {
         h1='Veteriner programı: hasta kartı, aşı ve randevu', govde='',
         sss=[('Aşı zamanı gelen hayvanın sahibine hatırlatma gider mi?', 'Aşı ve muayeneler hasta kartında durur. Sonraki aşı için randevu açtığınızda, SMS ya da WhatsApp sağlayıcınız bağlıysa randevudan önce hatırlatma gider.')]),
     'sektor-surucu-kursu.html': dict(
-        title='Sürücü Kursu Programı: Kursiyer, Ders, Sınav ve Taksit Takibi | OnlineKaydet',
+        title='Sürücü Kursu Programı: Kursiyer, Ders, Sınav | OnlineKaydet',
         desc='Sürücü kursu programı: kursiyer kaydı ve evrak listesi, teori ve direksiyon dersleri, sınav adımı, taksit takibi, kasa ve hazır web sitesi. İlk 6 ay ücretsiz.',
         h1='Sürücü kursu programı: kursiyer, ders ve sınav', govde='',
         sss=[('Kursiyerin eksik evrakı görünür mü?', 'Evet. Her kursiyerin evrak listesi işaretli tutulur; eksik olan madde kayıtta görünür.')]),

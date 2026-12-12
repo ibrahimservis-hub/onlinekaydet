@@ -5,7 +5,7 @@ from kabuk_sayfa import yaz, ld, sss_ld, yol_ld, sss_html, hero, SITE, URL
 
 SLUG = 'qr-menu-olusturucu.html'
 AD = 'QR menü oluşturucu'
-TITLE = 'Ücretsiz QR Menü Oluşturucu: Menü Hazırla, Masa Kartı Yazdır | OnlineKaydet'
+TITLE = 'Ücretsiz QR Menü Oluşturucu ve Masa Kartı | OnlineKaydet'
 DESC = ('Ücretsiz QR menü oluşturucu: restoran ve kafe menünüzü yazın, karekodu PNG ya da SVG indirin, masa numaralı '
         'kartları ve A4 fiyat listesini yazdırın. Üyelik yok, süresi dolmaz.')
 

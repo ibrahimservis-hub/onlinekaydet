@@ -20,6 +20,10 @@ YERINDE = (set(sektor.TEKNIK) - TESLIM) | {'oto_cekici', 'asansor', 'jenerator',
 TERIM_AD = {'Servis Kayıtları': 'iş kayıtları', 'Randevular': 'randevular', 'Garanti Talepleri': 'müşteri talepleri',
             'Teknisyenler': 'çalışanlar', 'Ustalar': 'çalışanlar', 'Yedek Parça': 'stok', 'Atölye (Cihaz Teslim)': 'teslim alınanlar',
             'Günün İş Haritası': 'günlük iş planı', 'Fiyat Teklifleri': 'teklifler'}
+import collections as _c
+_CK = _c.Counter(tuple((x[0] if isinstance(x, (list, tuple)) else x) for x in v.get('checklist', [])) for v in S.values())
+_PT = _c.Counter(v.get('pdf_title') for v in S.values())
+def genel_liste(v): return _CK[tuple((x[0] if isinstance(x, (list, tuple)) else x) for x in v.get('checklist', []))] > 3
 ESKI_SORU = re.compile(r'(için kayıt açarken hangi |işinde teslim alırken hangi kontroller|işinde hangi kontrol listesi|sektörünün kendi terimleri|için yazdırılan belge nasıl adlandırılır)')
 def sorular(v, key=''):
     ad = v['name']; q = []
@@ -33,7 +37,7 @@ def sorular(v, key=''):
         else:
             a = b = 'hizmet türleri'
         q.append(('%s için kayıt açarken hangi %s hazır geliyor?' % (ad, a), 'Panelde şu %s hazır gelir: %s.' % (b, liste(v['faults']))))
-    if v.get('checklist'):
+    if v.get('checklist') and not genel_liste(v) and not v.get('_sayfada_liste'):
         q.append(('%s işinde hangi kontrol listesi kullanılır?' % ad, 'Kayıtta işaretlenen kontrol listesinde şunlar yer alır: %s.' % liste([c[0] if isinstance(c, (list, tuple)) else c for c in v['checklist']])))
     t = v.get('terms')
     if t:
@@ -46,7 +50,7 @@ def sorular(v, key=''):
             if len(ornek) == 3:
                 break
         if ornek: q.append(('Panelde %s sektörünün kendi terimleri kullanılır mı?' % ad, 'Evet. Menüde %s adıyla görünür.' % liste(ornek)))
-    if v.get('pdf_title'):
+    if v.get('pdf_title') and _PT[v['pdf_title']] <= 3:
         s = v.get('servis') or {}
         foto = {'zorunlu': 'zorunludur', 'istege_bagli': 'isteğe bağlıdır'}.get(s.get('foto_once'))
         cevap = 'Yazdırılan belgenin başlığı sektöre göre “%s” olarak basılır.' % v['pdf_title']
@@ -61,6 +65,7 @@ def isle(fn):
     s = open(fn, encoding='utf-8').read()
     s = re.sub(r'<!--SSSEK-->.*?<!--/SSSEK-->', '', s, flags=re.S)
     s = re.sub(r'<script type="application/ld\+json" data-sssek>.*?</script>', '', s, flags=re.S)
+    if 'kontrol listesi var mı' in s: v = {**v, '_sayfada_liste': 1}
     q = sorular(v, key)
     if not q or 'id="sss"' not in s: return 0
     i = s.index('id="sss"'); end = s.index('</section>', i)

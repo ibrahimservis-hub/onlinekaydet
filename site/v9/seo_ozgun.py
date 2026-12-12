@@ -71,12 +71,22 @@ def veriler(k):
     kontrol = list(s.get('checklist', []))
     zor = [a for a, b in kontrol if b]
     opsiyonel = [a for a, b in kontrol if not b]
+    tchk = None
+    if GENEL_KONTROL[tuple(a for a, b in kontrol)] > 3:
+        # 60'tan fazla sektörde aynı olan genel liste yerine sektörün kayıt şablonundaki kendi listesi
+        zor, opsiyonel = [], []
+        if v.get('chk'):
+            tchk = (v.get('chk_t') or 'Kontrol listesi', v['chk'])
     marka = s.get('brands') or {}
     markalar = [m for m, mod in marka.items() if mod]  # gerçek marka -> modeller
     paketler = [m for m, mod in marka.items() if not mod]
     modeller = [x for m, mod in marka.items() for x in mod]
-    return dict(s=s, tip=tip, v=v, isler=isler, zor=zor, opsiyonel=opsiyonel, markalar=markalar, paketler=paketler,
+    return dict(tchk=tchk, s=s, tip=tip, v=v, isler=isler, zor=zor, opsiyonel=opsiyonel, markalar=markalar, paketler=paketler,
                 modeller=modeller, servis=s.get('servis', {}), ad=ad_kisa)
+
+
+import collections as _c
+GENEL_KONTROL = _c.Counter(tuple(a for a, b in v.get('checklist', [])) for v in sc.SECTORS.values())
 
 
 def foto_cumle(d):
@@ -117,11 +127,13 @@ def prog_blok(k, d):
         if f:
             g2 += ' ' + f
         G.append('<p>%s</p>' % E(g2))
+    elif d['tchk']:
+        G.append('<p>%s</p>' % E('Her kayıtta “%s” listesi bulunur; işi yapan kişi şunları işaretler: %s.' % (d['tchk'][0], virgul([lo(x) for x in d['tchk'][1][:4]]))))
     if d['markalar']:
         g3 = 'Marka listesi hazır gelir (%s); kayıt açarken markayı seçince modeller listelenir, elle yazmanız gerekmez.' % virgul(d['markalar'][:6])
         G.append('<p>%s</p>' % E(g3))
     kart1 = kart('%s için hazır işler' % ad, d['isler'][:8]) if d['isler'] else ''
-    kart2 = kart('Zorunlu kontroller', d['zor'][:6]) if d['zor'] else ''
+    kart2 = kart('Zorunlu kontroller', d['zor'][:6]) if d['zor'] else (kart(d['tchk'][0], d['tchk'][1][:6]) if d['tchk'] else '')
     kart3 = kart('Kayıt adımları', steps)
     cols = '<div class="sxcols">%s%s%s</div>' % (kart1, kart2, kart3)
     return sec('%s işinde %s nasıl tutulur?' % (ad, nl), ''.join(G) + cols)
@@ -198,6 +210,8 @@ def sss_ek(k, d, kind):
             q.append(('%s sitesinde “%s” hizmetini nasıl gösteririm?' % (ad, a), 'Hizmetler bölümüne yeni bir kart eklersiniz; adı, kısa açıklaması ve görseli panelden girilir, yayın anında güncellenir.'))
     if d['zor'] and kind == 'prog':
         q.append(('%s kaydında hangi kontroller zorunlu?' % ad, 'Zorunlu olanlar: %s. Çalışan işi tamamlarken bunlar işaretli değilse sistem kaydı kapatmaz.' % virgul([lo(x) for x in d['zor'][:4]])))
+    elif d['tchk'] and kind == 'prog':
+        q.append(('%s kaydında hangi kontroller işaretlenir?' % ad, 'Kayıttaki “%s” listesinde şunlar yer alır: %s.' % (d['tchk'][0], virgul([lo(x) for x in d['tchk'][1][:4]]))))
     elif d['markalar'] and kind == 'web':
         q.append(('Sitede çalıştığım markaları gösterebilir miyim?', 'Evet. %s gibi markaları ayrı bir bölümde listeleyebilirsiniz.' % virgul(d['markalar'][:4])))
     elif kind == 'muh' and len(v['hesap'] or v['items']) > 1:
@@ -211,7 +225,7 @@ def faq_json(t, q):
         return t
     dd = json.loads(m.group(1))
     # önceki çalıştırmaların soruları (ilk sürümde @id yoktu)
-    eski = ('Bunlar işaretlenmeden kayıt kapatılamaz', 'ücreti kasaya nasıl işlenir')
+    eski = ('Bunlar işaretlenmeden kayıt kapatılamaz', 'ücreti kasaya nasıl işlenir', 'kaydında hangi kontroller zorunlu')
     dd['mainEntity'] = [x for x in dd['mainEntity'] if x.get('@id') != '#sz'
                         and not any(e in json.dumps(x, ensure_ascii=False) for e in eski)]
     var = {x['name'] for x in dd['mainEntity']}

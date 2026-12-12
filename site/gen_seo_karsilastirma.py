@@ -120,7 +120,7 @@ def hub():
     body = (STIL + '<section class="kk"><div class="w"><div class="ctg">%s</div></div></section>' % li
             + sec('Karşılaştırırken sorulacak 8 soru', '<ul>%s</ul>' % kl, tint=True)
             + faq('Sık sorulan sorular', soru) + cta())
-    page('servis-takip-programi-karsilastirma.html', 'Servis takip programı karşılaştırma: Takip Online, Evo Bulut, Pazarus ve diğerleri',
+    page('servis-takip-programi-karsilastirma.html', 'Servis takip programı karşılaştırma: Takip Online, Evo Bulut',
          'Servis takip programlarını karşılaştırın: Takip Online, Evo Bulut, Pazarus, Opwire, Wolvox Servis, Mikro Fly ve OnlineKaydet. Seçerken sorulacak 8 soru.',
          'Servis takip programı karşılaştırma', 'Servis takip programı karşılaştırma',
          'Piyasadaki başlıca teknik servis programlarını, kendi sayfalarında yazdıklarına göre ayrı ayrı karşılaştırdık.', body, ld=faq_ld(soru))

@@ -6,7 +6,7 @@ import pathlib, re, json
 
 KOK = pathlib.Path(__file__).parent
 DOSYA = "yasal-metin-olusturucu.html"
-TITLE = "Yasal Metin Oluşturucu: Mesafeli Satış Sözleşmesi, KVKK, İade | Ücretsiz"
+TITLE = "Yasal Metin Oluşturucu: Mesafeli Satış, KVKK | OnlineKaydet"
 DESC = ("E-ticaret siteniz için mesafeli satış sözleşmesi, ön bilgilendirme formu, iade koşulları, teslimat, KVKK aydınlatma metni "
         "ve çerez politikasını firma bilgilerinizle ücretsiz oluşturun; kopyalayın ya da indirin.")
 

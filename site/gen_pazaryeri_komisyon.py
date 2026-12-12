@@ -164,7 +164,7 @@ hub_html = ('<h2>Pazaryerlerinin komisyonu bir bakışta</h2><p>Aralıklar kayna
  + _satir("Etsy (Türkiye)","etsy-komisyon-oranlari.html","%6,5 işlem + %6,5 ödeme + %2,27 düzenleyici","Listeleme 0,20 USD, Offsite Ads %12 – %15")
  + '</tbody></table></div><p class="km-n">Hesap tarihi: ' + TARIH + '. Bağlayıcı oran her zaman satıcı panelinizdeki komisyon tablosudur.</p>')
 SAY.append(dict(dosya="pazaryeri-komisyon-oranlari.html", kisa="Pazaryeri komisyon oranları",
- title="Pazaryeri Komisyon Oranları 2026: Trendyol, Hepsiburada, n11, Çiçeksepeti, Etsy | OnlineKaydet",
+ title="Pazaryeri Komisyon Oranları 2026: Trendyol, Hepsiburada, n11",
  desc="Trendyol, Hepsiburada, n11, Çiçeksepeti ve Etsy komisyon oranları, hizmet bedelleri ve %1 stopaj; kaynak ve tarihiyle tek sayfada.",
  h1="Pazaryeri komisyon oranları, tek sayfada",
  giris="Hangi pazaryeri ne kadar keser? Beş platformun kategori aralıklarını, ek kesintilerini ve %1 e-ticaret stopajını kaynak ve tarihiyle bulursunuz.",

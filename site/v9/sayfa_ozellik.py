@@ -18,7 +18,7 @@ TEL_TEKLIF = ('<div class="oz-tel" role="img" aria-label="Müşterinin telefonda
 SAYFALAR = [
     dict(
         slug='personel-takip-programi.html', ad='Personel takip programı',
-        title='Personel Takip Programı: Maaş, Avans, Prim ve Saha Ekibi | OnlineKaydet',
+        title='Personel Takip Programı: Maaş, Avans, Prim | OnlineKaydet',
         desc='Personel takip programı: çalışan kartı, maaş, avans ve prim ödemeleri, iş atama, usta uygulaması, canlı konum ve performans puanı tek panelde.',
         h1='Personel takip programı',
         lead='Kimin hangi işi yaptığını, bu ay kime ne ödediğinizi ve sahadaki ekibin nerede olduğunu tek panelden görün. Maaş, avans ve prim kasadan düşer; iş ustanın telefonuna gider.',

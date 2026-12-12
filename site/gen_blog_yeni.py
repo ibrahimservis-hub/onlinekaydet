@@ -58,7 +58,7 @@ yaz('blog-servis-kaydi-nasil-tutulur.html',
 
 # 2 ---------------------------------------------------------------
 yaz('blog-teknik-servis-musteri-memnuniyeti.html',
- 'Teknik serviste müşteri memnuniyeti nasıl artırılır? 8 uygulanabilir adım',
+ 'Teknik serviste müşteri memnuniyeti: 8 uygulanabilir adım',
  'Teknik serviste müşteri memnuniyetini artırmanın pratik yolları: net randevu, dürüst bilgilendirme, düzenli kayıt, teslim sonrası takip. Kontrol listesiyle.',
  'Teknik servis müşteri memnuniyeti', 'Teknik serviste müşteri memnuniyeti nasıl artırılır?',
  'Memnuniyet büyük jestlerden çok küçük sözlerin tutulmasından gelir. Servis işinde bu sözler çoğunlukla zaman, fiyat ve bilgi ile ilgilidir.',
@@ -80,7 +80,7 @@ yaz('blog-teknik-servis-musteri-memnuniyeti.html',
 
 # 3 ---------------------------------------------------------------
 yaz('blog-randevu-hatirlatma-mesaji.html',
- 'Randevu hatırlatma mesajı nasıl yazılır? Örnek şablonlarla no-show azaltma',
+ 'Randevu hatırlatma mesajı örnekleri: gelmeyenleri azaltın',
  'Randevu hatırlatma mesajında neler yazılmalı, ne zaman gönderilmeli? Gelmeyen müşteriyi (no-show) azaltmak için hazır mesaj şablonları ve kontrol listesi.',
  'Randevu hatırlatma mesajı', 'Randevu hatırlatma mesajı nasıl yazılır: no-show azaltma rehberi',
  'Randevuya gelmeyen müşteri hem boş saat hem kayıp gelir demektir. İyi yazılmış kısa bir hatırlatma bunun önüne geçmeye yardım eder.',

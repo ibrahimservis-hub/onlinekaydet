@@ -73,7 +73,7 @@ SAYFA = {
              ('Pazaryeri stoklarım eşitlenir mi?', 'Evet. Bağlı pazaryerlerine stok ve fiyat değişikliği panelden gönderilir; pazaryerinden gelen sipariş de stoktan düşer.'),
              ('Excel’deki ürünlerimi aktarabilir miyim?', 'Evet. Ürünleri Excel ya da tedarikçi XML’i ile toplu aktarabilirsiniz.')]),
     'musteri-takip-programi.html': dict(
-        title='Müşteri Takip Programı (CRM): Müşteri Kartı, Geçmiş ve Hatırlatma | OnlineKaydet',
+        title='Müşteri Takip Programı (CRM) | OnlineKaydet',
         desc='Müşteri takip programı ve CRM: müşteri kartı, iş ve ödeme geçmişi, müşterinin nereden geldiği, hatırlatma, kampanya ve sadakat puanı tek panelde.',
         h1='Müşteri takip programı (CRM)',
         govde=bolum('CRM programında neler var?',
@@ -130,7 +130,7 @@ SAYFA = {
              ('Site kurma için teknik bilgi gerekir mi?', 'Hayır. Yazı, resim ve bölüm değişikliklerini panelden yaparsınız; alan adı ve kurulumda destek veriyoruz.'),
              ('Web sitesi hangi pakette?', 'Web sitesi, temalar, editör ve alan adı Tam Paket ve Kurumsal’dadır.')]),
     'e-ticaret.html': dict(
-        title='E-Ticaret Paketleri ve Altyapısı: Ürün, Sipariş, Pazaryeri | OnlineKaydet',
+        title='E-Ticaret Paketleri: Ürün, Sipariş, Pazaryeri | OnlineKaydet',
         desc='E-ticaret paketi ve altyapısı: ürün, stok, sipariş, kargo, kampanya, iade, pazaryeri ve bayi (B2B) tek panelde. Ek modül ücreti yok, 6 ay ücretsiz başlayın.',
         h1=None,
         govde=bolum('E-ticaret paketleri: hangi pakette ne var?',
@@ -148,7 +148,7 @@ SAYFA = {
              ('Satış başına komisyon alıyor musunuz?', 'Hayır. Aylık paket ücreti dışında sipariş başına komisyon alınmaz. Sanal POS ve pazaryerlerinin kendi komisyonları ayrıdır.'),
              ('Başka bir altyapıdan geçebilir miyim?', 'Evet. Ürünlerinizi XML ya da Excel ile aktarabilirsiniz; geçiş adımları için E-ticaret altyapı geçişi sayfasına bakın.')]),
     'lokanta-siparis-rezervasyon-programi.html': dict(
-        title='Restoran Programı: Sipariş, Rezervasyon ve QR Menü | Lokanta | OnlineKaydet',
+        title='Restoran Programı: Sipariş, Rezervasyon, QR Menü | OnlineKaydet',
         desc='Restoran ve lokanta programı: masa rezervasyonu, sipariş, QR menü ve masa kartı, Trendyol Yemek fiyat güncellemesi, kasa ve web sitesi tek panelde.',
         h1='Restoran ve lokanta programı: sipariş ve rezervasyon',
         govde=bolum('QR menü ve masa kartı',

@@ -136,6 +136,7 @@ def page(slug,title,desc,body,ld=None,home=False,robots=None,extra_head='',extra
         if 'id="%s"'%k not in full: full=full.replace('href="#%s"'%k,'href="%s"'%v)
     if 'id="e-urun"' not in full: full=full.replace('href="#e-','href="/e-ticaret.html#e-')
     full=full.replace('<div class="duy">','<div class="duy">')  # duyuru çubuğu ana sayfada
+    full=full.replace('i\u0307','i')  # Türkçe İ küçültme hatası (i̇)
     open(S+'/'+('index.html' if home else slug),'w',encoding='utf-8').write(full)
     print('yazıldı',slug if not home else 'index.html',len(full)//1024,'KB')
 # duyuru çubuğu yalnız ana sayfada (src içinde başlıkla birlikte); iç sayfalarda yok
@@ -248,7 +249,7 @@ def _seo_link(k,ad,d):
     t=_seo.MAN.get(k) or (d[2] if d else 'servis')
     if t not in _seo.PROG: t='servis'
     s=k.replace('_','-')
-    L=[('/%s-%s.html'%(s,_seo.URL[t]),'%s %s'%(ad,_seo.PROG[t])),('/%s-muhasebe-programi.html'%s,'%s Muhasebe ve Kasa Programı'%ad),('/%s-web-sitesi.html'%s,'%s Web Sitesi'%ad)]
+    L=[('/%s-%s.html'%(s,_seo.URL[t]),('%s %s'%(ad,_seo.PROG[t])).replace('Servis Servis','Servis')),('/%s-muhasebe-programi.html'%s,'%s Muhasebe ve Kasa Programı'%ad),('/%s-web-sitesi.html'%s,'%s Web Sitesi'%ad)]
     return '<section class="sec"><div class="w"><h2>%s için detaylı sayfalar</h2><div class="slst">%s</div></div></section>'%(html.escape(ad),''.join('<a href="%s">%s</a>'%(u,html.escape(x)) for u,x in L))
 for k,ad in SEKT:
     if k in SLUG_ONCE: continue

@@ -161,7 +161,7 @@ def build_article(slug):
 def build_hub():
     cards = ''.join('<a href="/%s.html"><img src="%s" alt="%s" width="800" height="450" loading="lazy"><div><h3>%s</h3><p>%s</p></div></a>' % (s, IMG(A[s]['kapak']), e(A[s]['alt']), e(A[s]['h1']), e(A[s]['kisa'])) for s in ORDER)
     body = STIL + '<section class="rh"><div class="rhub">%s</div></section>' % cards + sec('Blog ve servis rehberleri', '<p>Servis işletmeleri için yazılarımız <a href="/blog.html">blogda</a>. Pazaryeri komisyonu ve kargo maliyeti için <a href="/komisyon-hesaplama.html">komisyon hesaplama</a> ve <a href="/desi-hesaplama.html">desi hesaplama</a> araçlarını kullanabilirsiniz.</p>', tint=True) + cta('Satışa başlamak için panelinizi açalım', 'Siteniz, mağazanız, siparişleriniz ve kasanız tek panelde. 7 gün ücretsiz deneyin.')
-    page('e-ticaret-bilgi-bankasi.html', 'E-ticaret bilgi bankası: e-ticaret nasıl yapılır, site kurmak, Trendyol, Pinterest | OnlineKaydet',
+    page('e-ticaret-bilgi-bankasi.html', 'E-ticaret bilgi bankası: site kurma, pazaryeri | OnlineKaydet | OnlineKaydet',
          'E-ticaret bilgi bankası: e-ticaret nasıl yapılır, site kurmak, internetten satış, Trendyol’da satış, online iş fikirleri ve YouTube rehberleri.',
          'E-ticaret bilgi bankası', 'E-ticaret bilgi bankası', 'İnternetten satışa başlayanlar ve satışını büyütenler için yedi rehber. Her yazı sade anlatılır, bağlantıları sitemizdeki araçlara gider.', body)
 if __name__ == '__main__':
