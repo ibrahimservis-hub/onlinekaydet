@@ -1,0 +1,288 @@
+{
+ "k": "aile_danisman",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "aile danışmanı randevu programı": 0,
+   "yaşam koçu randevu programı": 0,
+   "aile danışmanı programı": 0,
+   "koçluk randevu programı": 0
+  },
+  "web": {
+   "yaşam koçu web sitesi": 10,
+   "aile danışmanı web sitesi": 0
+  },
+  "muh": {
+   "aile danışmanı muhasebe programı": 0,
+   "yaşam koçu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "aile danışmanı randevu programı",
+   "title": "Aile Danışmanı Randevu Programı ve Koçluk Seans Takibi",
+   "description": "Aile danışmanı randevu programı: bireysel, çift ve aile seansları, online görüşme, atölye takvimi, danışan dosyası, seans notu ve KVKK işareti tek panelde.",
+   "h1": "Aile Danışmanı ve Yaşam Koçu Randevu Programı",
+   "lead": "Bireysel, çift ve aile görüşmelerini, koçluk programlarını ve atölyeleri tek takvimde tutun. Her danışanın seans notları ve sonraki görüşme tarihi dosyasında durur.",
+   "giris_h2": "Danışmanlık ve koçlukta takvim nasıl dolar?",
+   "giris": [
+    "Aile danışmanı ve yaşam koçunun haftası birbirinden farklı görüşmelerle dolar. Bir çift akşam saatinde birlikte gelir, bir ebeveyn çocuğuyla ilgili görüşmeye öğle arasında katılır, başka bir şehirden bir danışan online bağlanır, hafta sonu on kişilik bir iletişim atölyesi yapılır. Koçluk danışanları çoğunlukla altı ya da sekiz görüşmelik bir program alır ve her görüşmede bir önceki hedefe bakılır. Bu yoğunluk telefon takvimi ve not defteriyle yürütülünce hangi danışanın programın kaçıncı görüşmesinde olduğu karışır.",
+    "OnlineKaydet’in aile danışmanı randevu programı her seansı danışan, danışman, tarih ve saat, süre ve görüşme odasıyla Seans Defteri’ne kaydeder. Seans “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz. İlk görüşme, bireysel, çift ve aile, online ve grup çalışması ayrı iş türleri olarak açılır. Danışanın dosyasında seans notları, sonraki görüşme tarihi ve KVKK açık rıza işareti birlikte durur; programın gidişatını tek ekranda görürsünüz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Bireysel, çift ve online görüşme",
+     "p": [
+      "Günün Seansları ekranında her danışmanın günü ayrı görünür, Oda Takibi hangi görüşme odasının hangi saatte dolu olduğunu söyler. Çift ve aile görüşmeleri daha uzun sürebilir; süreyi dakika olarak girdiğiniz için takvimde kendi uzunluğunda yer kaplar.",
+      "Online görüşmede oda seçmezsiniz; görüşmeyi kendi kullandığınız görüntülü görüşme aracıyla yapar, bağlantıyı danışana iletirsiniz. Danışanın sizi nereden bulduğu, örneğin bir okulun rehberlik servisi ya da tavsiye, müşteri kaynağı alanına işaretlenir."
+     ],
+     "liste": [
+      "Danışman bazında haftalık takvim",
+      "Görüşme odası doluluğu",
+      "Online görüşme ayrı iş türü",
+      "Müşteri kaynağı alanı",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Koçluk programı ve hedef notu",
+     "p": [
+      "Koçluk programlarında her görüşmenin notunu dosyaya yazarsınız: konuşulan konu, birlikte belirlenen adım ve bir sonraki görüşmeye kadar yapılacaklar. Sonraki görüşme tarihi de aynı satıra girilir. Danışan bir sonraki gelişinde önceki adımlar notlarda hazırdır.",
+      "Dosya listesindeki “30 gün içinde kontrolü olanlar” filtresi, programın devam eden danışanlarını ve uzun aradan sonra yeniden görüşülecek kişileri tek ekranda toplar."
+     ],
+     "liste": [
+      "Görüşme bazında not",
+      "Belirlenen adım ve ödev",
+      "Sonraki görüşme tarihi",
+      "30 gün içinde görüşmesi olanlar"
+     ]
+    },
+    {
+     "h2": "Atölye ve grup çalışmaları",
+     "p": [
+      "Ebeveynlik, iletişim ya da stres yönetimi atölyeleri için grup çalışması iş türünü kullanırsınız. Atölyeyi takvime oda ve süreyle yazar, katılımcıları müşteri olarak kaydeder, ödemelerini kendi kayıtlarına girersiniz.",
+      "Atölye duyurusunu kayıtlı danışanlarınıza kampanya mesajı olarak gönderebilirsiniz; mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gider. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Grup çalışması iş türü",
+      "Atölye için oda ve süre",
+      "Katılımcı ödemeleri",
+      "Duyuru mesajı"
+     ]
+    },
+    {
+     "h2": "Gizlilik, KVKK ve hatırlatma",
+     "p": [
+      "Danışmanlık sırasında paylaşılan aile bilgileri hassastır. Danışan dosyasında KVKK aydınlatma ve açık rıza işareti bulunur, “KVKK onayı eksik” filtresi bu işareti taşımayan dosyaları listeler. Danışan dosyaları yalnızca yönetici yetkisi olan hesaplarda açılır.",
+      "Seanstan bir gün önce hatırlatma mesajı gidebilir; metni yalnızca tarih ve saati içeren sade bir hale getirirsiniz. Para tarafı [aile danışmanı muhasebe programı](/aile-danisman-muhasebe-programi.html) sayfasında, sektörün tüm özellikleri [aile danışmanı ve yaşam koçu](/sektor-aile-danisman.html) sayfasında."
+     ],
+     "liste": [
+      "KVKK açık rıza işareti",
+      "KVKK onayı eksik filtresi",
+      "Dosyalar yalnız yönetici yetkisiyle açılır",
+      "Sade hatırlatma mesajı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Aile danışmanı randevu programında çift görüşmesi nasıl kaydedilir?",
+     "Çift ve aile görüşmesi iş türüyle randevu açarsınız. Kayıt bir danışan adına tutulur; eşin ya da aile bireylerinin adını seans notuna yazarsınız."
+    ],
+    [
+     "Koçluk programının kaçıncı görüşmesinde olduğumuzu nasıl görürüm?",
+     "Danışanın kartında geçmiş seanslar tarih sırasıyla listelenir; dosyadaki notlarda her görüşmede belirlenen adımlar durur."
+    ],
+    [
+     "Atölyeye katılanları nasıl takip ederim?",
+     "Atölyeyi grup çalışması olarak takvime yazar, her katılımcıyı müşteri olarak kaydedip ödemesini girersiniz."
+    ],
+    [
+     "Online görüşme için ayrı bir araç gerekir mi?",
+     "Görüşmeyi kendi kullandığınız görüntülü görüşme aracıyla yaparsınız. Panelde online görüşme ayrı iş türü olarak takvimde tutulur."
+    ],
+    [
+     "Hatırlatma mesajında görüşmenin konusu görünür mü?",
+     "Hayır, metni siz belirlersiniz. Şablonu yalnızca gün ve saat içerecek şekilde düzenleyebilirsiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "yaşam koçu web sitesi",
+   "title": "Yaşam Koçu ve Aile Danışmanı Web Sitesi",
+   "description": "Yaşam koçu web sitesi: bireysel, çift ve aile görüşmeleri, online görüşme, atölye takvimi, yazılar, mobil randevu düğmesi. Talepler panelinize düşer.",
+   "h1": "Aile Danışmanı ve Yaşam Koçu Web Sitesi",
+   "lead": "Nasıl çalıştığınızı, görüşmelerin nasıl geçtiğini ve atölyelerinizi sade bir dille anlatan, randevu talebini telefondan iki dokunuşla alan bir site.",
+   "giris_h2": "Danışman ya da koç arayan kişi sitede ne arar?",
+   "giris": [
+    "Aile danışmanı ya da yaşam koçu arayan kişi önce güvenebileceği birini arar. Danışmanın eğitimi ve sertifikaları, hangi konularda çalıştığı, görüşmelerin nasıl ilerlediği, kaç görüşme sürebileceği, online görüşme yapılıp yapılmadığı ve gizliliğin nasıl korunduğu en çok okunan bilgilerdir. Koçlukta abartılı başarı vaatleri ve kalabalık sayfalar güveni azaltır; sakin ve açık bir anlatım, kişinin ilk adımı atmasını kolaylaştırır. Ziyaretçi telefonla aramaya çoğu zaman çekinir; kısa bir form ise ona kolay gelir.",
+    "OnlineKaydet’in yaşam koçu web sitesi bireysel görüşme, çift ve aile görüşmeleri, online görüşme ile atölye ve grup çalışmaları için hazır bölümlerle gelir. Her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Ziyaretçinin bıraktığı talep [aile danışmanı randevu programındaki](/aile-danisman-randevu-programi.html) listeye düşer ve siz uygun saati belirleyip onaylarsınız. Menü, alt bilgi, mobil menü ve mobil alt çubuk da panelden düzenlenir; temanın renklerini kendi tarzınıza göre ayarlarsınız. Sektörün diğer özellikleri [aile danışmanı ve yaşam koçu](/sektor-aile-danisman.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hakkımda ve çalışma alanları",
+     "p": [
+      "Hakkımda bölümünde eğitiminizi, aldığınız sertifika programlarını ve hangi yaklaşımla çalıştığınızı anlatırsınız. Çalışma alanlarında evlilik ve ilişki, ebeveynlik, kariyer ve kişisel hedefler gibi konuları kısa açıklamalarla listelersiniz. Fotoğrafınızı ve görüşme odasının gerçek görüntüsünü eklemek, ilk kez gelecek kişinin kimi ve nasıl bir ortamı göreceğini önceden bilmesini sağlar.",
+      "Koçluk ile psikolojik destek arasındaki farkı ve hangi durumda bir uzmana yönlendirdiğinizi açıkça yazmak, ziyaretçinin doğru kişiye başvurmasını sağlar ve size güven kazandırır."
+     ],
+     "liste": [
+      "Eğitim ve sertifikalar",
+      "Çalışma alanları kartları",
+      "Yaklaşımınızın kısa anlatımı",
+      "Her metin panelden değişir"
+     ]
+    },
+    {
+     "h2": "Görüşme türleri ve online görüşme",
+     "p": [
+      "Bireysel görüşme, çift ve aile görüşmeleri ve online görüşme ayrı bölümlerde anlatılır. Her birinde görüşmenin süresini, nasıl ilerlediğini ve ilk görüşmede neler konuşulduğunu yazarsınız.",
+      "Online görüşme bölümünde bağlantının nasıl iletildiğini ve danışanın hazırlaması gereken sessiz ortamı anlatırsınız. Şehir dışındaki ve yurt dışındaki danışanlar için bu bölüm çoğu zaman en çok okunan yer olur."
+     ],
+     "liste": [
+      "Bireysel görüşme bölümü",
+      "Çift ve aile görüşmeleri",
+      "Online görüşme bölümü",
+      "İsteğe bağlı ücret bilgisi"
+     ]
+    },
+    {
+     "h2": "Atölye ve grup çalışmaları",
+     "p": [
+      "Atölye bölümünde yaklaşan ebeveynlik, iletişim ya da hedef belirleme atölyelerini tarih, süre ve içerikle duyurursunuz. Ziyaretçi katılım için talep bırakır, talep panele düşer. Kontenjanı ve son başvuru tarihini yazmak, son gün gelen yoğun talebi önler.",
+      "Kurumlara yönelik eğitim veriyorsanız ayrı bir bölümde içeriği ve başvuru yolunu yazarsınız. Atölye bittiğinde bölümü güncellemek ya da gizlemek panelden yapılır."
+     ],
+     "liste": [
+      "Atölye duyuruları",
+      "Kurumsal eğitim bölümü",
+      "Katılım talebi panele düşer",
+      "Bölümler panelden açılıp kapanır"
+     ]
+    },
+    {
+     "h2": "Kolay randevu, yazılar ve yasal metinler",
+     "p": [
+      "Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur. Randevu penceresinde ziyaretçi görüşme türünü, günü ve saati seçer, adını ve telefonunu yazar; siz onaylayınca danışana onay mesajı gidebilir.",
+      "Yazılar bölümünde ilişki, ebeveynlik ve kişisel gelişim üzerine bilgilendirici yazılar paylaşırsınız. KVKK, gizlilik ve çerez metinleri hazır gelir; kendi alan adınızı panelden bağlarsınız. Fiyat seçenekleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Görüşme türü, gün ve saat seçimi",
+      "Yazılar bölümü",
+      "KVKK, gizlilik ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yaşam koçu web sitesinde danışan yorumu yayınlamalı mıyım?",
+     "Zorunlu değildir. Yorum yayınlayacaksanız danışanın yazılı iznini almanızı ve kişiyi tanıtacak ayrıntılardan kaçınmanızı öneririz."
+    ],
+    [
+     "Atölye duyurusunu sitede nasıl yaparım?",
+     "Atölye bölümüne tarih, süre ve içeriği yazarsınız. Katılmak isteyen ziyaretçi talep bırakır, talep panelinize düşer."
+    ],
+    [
+     "Randevu formunda danışanın konusunu sormalı mıyım?",
+     "Gerekmez. Form görüşme türü, gün, saat, ad ve telefonu alır; konuyu ilk görüşmede konuşursunuz."
+    ],
+    [
+     "Hem aile danışmanlığı hem koçluk yapıyorum, ikisini aynı sitede anlatabilir miyim?",
+     "Evet. Her hizmet ayrı bölümde anlatılır; randevu formunda ziyaretçi hangi görüşmeyi istediğini seçer."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Evet. Metin, görsel, menü ve alt bilgi panelden değişir; değişiklik kaydettiğiniz anda yayına geçer."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "aile danışmanı muhasebe programı",
+   "title": "Aile Danışmanı Muhasebe Programı: Seans, Paket ve Atölye",
+   "description": "Aile danışmanı muhasebe programı: seans ve koçluk paketi tahsilatı, atölye katılım ücretleri, kurumsal eğitim alacakları, oda kirası ve müşavir erişimi.",
+   "h1": "Aile Danışmanı ve Koç Muhasebe Programı",
+   "lead": "Tek seans ücretleri, koçluk paketleri, atölye katılımları ve kurumsal eğitim ödemeleri tek kasada. Kalan bakiyeler ve geciken alacaklar kendiliğinden listelenir.",
+   "giris_h2": "Danışman ve koçun geliri nereden gelir?",
+   "giris": [
+    "Aile danışmanı ve yaşam koçunun geliri birkaç kaynaktan gelir: tek seanslık görüşmeler, peşin ya da parça parça ödenen koçluk paketleri, kişi başı ücretli atölyeler ve kurumlara verilen eğitimler. Kurumsal eğitimlerde ödeme çoğunlukla fatura sonrası ve vadeli gelir. Gider tarafında görüşme odası kirası, atölye için salon kirası, eğitim materyali, süpervizyon ve sertifika programı ücretleri vardır. Hepsi ayrı yerlerde tutulunca hangi danışanın paketinde ne kadar borç kaldığı ve atölyenin kâr bırakıp bırakmadığı belirsizleşir.",
+    "OnlineKaydet’te ödeme seansın içinde alınır, kasa kendiliğinden güncellenir ve seans ödeme girilmeden kapanmaz. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Takvim ve danışan dosyası [aile danışmanı randevu programı](/aile-danisman-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, gider ve raporlar içindir. Resmi muhasebe mali müşavirinizde kalır; panel ona aylık Excel paketi ve salt okunur erişimle düzenli bir özet verir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Seans ve koçluk paketi tahsilatı",
+     "p": [
+      "Her seansta ödeme nakit, kart ya da havale olarak girilir. Koçluk paketi satıldığında toplam tutar kayda yazılır; sonraki görüşmelerde alınan ödemeler bakiyeden düşer ve kalan tutar danışanın kartında görünür. Ödemesi eksik danışanlar borçlu listesinde toplanır.",
+      "Havaleyle gelen ödemeleri banka ekstresini CSV olarak içe aktararak eşleştirirsiniz; online danışanların ödemeleri böylece karışmaz. Paket fiyatını değiştirdiğinizde eski danışanların paketi kendi tutarıyla kalır."
+     ],
+     "liste": [
+      "Nakit, kart ve havale ayrımı",
+      "Paket için kalan bakiye",
+      "Borçlu danışan listesi",
+      "Banka ekstresini CSV ile içe aktarma"
+     ]
+    },
+    {
+     "h2": "Atölye geliri ve gideri",
+     "p": [
+      "Atölyeye katılan her kişinin ödemesi kendi kaydına girilir. Salon kirası, ikram ve materyal gibi atölye giderlerini aynı ay içinde gider olarak yazdığınızda, raporlarda atölye gelirini giderle birlikte görürsünüz.",
+      "Atölye materyalleri Materyal Stoku’nda izlenebilir; kitap ya da çalışma kitabı satıyorsanız satış stoktan düşer. Aynı atölyeyi farklı şehirlerde yapıyorsanız her birini ayrı kalem olarak not ederek hangisinin daha verimli olduğunu karşılaştırırsınız."
+     ],
+     "liste": [
+      "Katılımcı bazında ödeme",
+      "Salon kirası ve ikram gideri",
+      "Materyal stoku",
+      "Atölye bazında gelir gider karşılaştırması"
+     ]
+    },
+    {
+     "h2": "Kurumsal eğitim ve vadeli alacak",
+     "p": [
+      "Okul, şirket ya da belediye gibi kurumlara verilen eğitimleri ayrı kayıtlar olarak açarsınız. Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır; kurumun havalesi geldiğinde ödemeyi ilgili kayıtlara işlersiniz.",
+      "Ödemesi alınmamış kayıtlar ödemesi kalan filtresinde listelenir, bekleyen tahsilat toplamı da ekranda görünür."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Fatura entegratöre aktarılır"
+     ]
+    },
+    {
+     "h2": "Sabit giderler, raporlar ve müşavir",
+     "p": [
+      "Oda kirası, internet, süpervizyon ve sertifika programı ücretlerini gider olarak girer, her ay tekrar edenleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, aralarında virman yaparsınız.",
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır; seans, paket, atölye ve kurumsal gelir ayrı görünür. Ay sonunda Excel paketini müşavirinize gönderir ya da ona salt okunur erişim verirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları",
+      "Gelir türüne göre rapor",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Aile danışmanı muhasebe programı serbest meslek makbuzu keser mi?",
+     "Hayır. Panel günlük kasa, tahsilat ve gider takibi içindir. Makbuz, fatura ve beyanname işlemleri mali müşavirinizle yürür."
+    ],
+    [
+     "Koçluk paketinin kalan tutarını nerede görürüm?",
+     "Danışanın kartında ve borçlu listesinde. Her ödeme girildikçe kalan tutar güncellenir."
+    ],
+    [
+     "Atölyenin kâr bırakıp bırakmadığını nasıl anlarım?",
+     "Katılımcı ödemelerini ve atölye giderlerini aynı ay içinde girersiniz; raporlarda gelir ve gider birlikte görünür."
+    ],
+    [
+     "Kurumdan gelecek ödemeyi nasıl takip ederim?",
+     "Kuruma verilen hizmetleri ayrı kayıtlar olarak açarsınız; ödemesi alınmayanlar ödemesi kalan filtresinde ve bekleyen tahsilat toplamında görünür. Havale geldiğinde ödemeyi ilgili kayıtlara işlersiniz."
+    ],
+    [
+     "Dövizle ödeme yapan yurt dışı danışanım var, ne yapmalıyım?",
+     "Ödemeyi TL karşılığıyla kayda girer, döviz tutarını nota yazarsınız. Panel TCMB kurlarını gösterdiği için karşılığı hesaplamak kolaylaşır."
+    ]
+   ]
+  }
+ }
+}

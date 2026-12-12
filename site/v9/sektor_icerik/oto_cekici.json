@@ -1,0 +1,293 @@
+{
+ "k": "oto_cekici",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "çekici programı": 0,
+   "oto çekici programı": 0,
+   "çekici takip programı": 0,
+   "yol yardım programı": 0,
+   "oto çekici yazılımı": 0,
+   "oto çekici servis takip programı": 0
+  },
+  "web": {
+   "oto çekici web sitesi": 0,
+   "çekici web sitesi": 0,
+   "çekici sitesi": 0
+  },
+  "muh": {
+   "çekici muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "oto çekici programı",
+   "title": "Oto Çekici Programı: Çağrı, Güzergâh ve Sürücü Takibi",
+   "description": "Oto çekici programı: yol yardım çağrı kaydı, alış ve bırakış noktası, kilometre ücreti, hasar fotoğrafı, teslim imzası, sürücü primi. İlk 6 ay ücretsiz.",
+   "h1": "Oto Çekici Programı ve Yol Yardım Çağrı Takibi",
+   "lead": "Gelen her çağrı arayan, plaka, yardım türü, alış ve bırakış noktasıyla kaydedilir; sürücü yönlendirilir, ücret kilometreden hesaplanır. İlk 6 ay ücretsiz.",
+   "giris_h2": "Çekicide iş telefonla başlar, kâğıtta kaybolur",
+   "giris": [
+    "Gece yarısı otoyolda kaza yapmış bir sürücü arar, aynı anda bir sigorta şirketinin anlaşmalı dosyası düşer, sabah da otoparkta akü takviyesi bekleyen biri vardır. Çağrıyı alan kişi adresi bir kâğıda, plakayı telefonun notlarına yazar, sürücüye WhatsApp’tan konum atar. Ay sonunda hangi çağrının kaç kilometre sürdüğü, otoyol ücretini kimin ödediği ve sigortadan hangi dosyanın parasının gelmediği kimsenin aklında kalmaz. Oto çekici programı her çağrıyı ilk telefonda kayda alır.",
+    "Bir çağrı beş adımla ilerler: Çağrı alındı, Araç yönlendirildi, Yolda, Yükleme / taşıma, Teslim edildi. Her adımda çağrının hangi sürücüde olduğu ve nerede beklediği görünür. Telefonu açan kişi değişse bile, gece vardiyasındaki arkadaşınız sabah gelen arkadaşa not bırakmak zorunda kalmaz; açık çağrılar listede durur. Ödeme girilmeden çağrı kapanmaz; böylece nakit alınıp yazılmayan iş kalmaz. Ücretlerin, masrafların ve sigorta alacaklarının nasıl izlendiği [çekici muhasebe programı](/oto-cekici-muhasebe-programi.html) sayfasında ayrıca anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Çağrı kaydı: arayan, araç ve yardım türü",
+     "p": [
+      "Telefon açıldığında arayanın adı ve numarası, çağrı zamanı, aracın türü ve plakası girilir. Yardım türü listeden seçilir: çekici, akü takviye, lastik, yakıt, kilitli kaldı ya da diğer. Sigorta ya da anlaşmalı firma üzerinden gelen işte “Sigorta / anlaşma” alanına dosya bilgisini yazarsınız; o çağrının parasının kimden geleceği baştan bellidir.",
+      "Aynı numaradan daha önce çağrı geldiyse telefonla aradığınızda geçmiş işler listelenir. Galeri ya da oto servis gibi düzenli iş veren müşterilerin bütün çağrıları adıyla aranınca birlikte listelenir."
+     ],
+     "liste": [
+      "Arayan, telefon ve çağrı zamanı",
+      "Araç türü ve plaka",
+      "Yardım türü: çekici, akü, lastik, yakıt, kilit",
+      "Sigorta / anlaşma alanı",
+      "Müşterinin kayıtlarında çağrı geçmişi"
+     ]
+    },
+    {
+     "h2": "Güzergâh: alış noktası, bırakış noktası, kilometre",
+     "p": [
+      "Kayıtta Güzergâh bölümü vardır: alış noktası, bırakış noktası ve mesafe. Kilometre ücretini ve çıkış ücretini girdiğinizde çağrının tutarı bu iki satırdan oluşur. Şehirlerarası taşımada da kısa bir park yeri çıkarmada da hesap aynı ekranda yapılır, sürücüye sorulan “ne kadar alayım” sorusu ortadan kalkar.",
+      "Otoyol ve köprü geçişi, vinç kullanımı ya da ambalaj gibi ek masraflar ayrı kalem olarak eklenir. Müşteriye söylediğiniz fiyatın neyi kapsadığı kayıtta durur."
+     ],
+     "liste": [
+      "Alış ve bırakış noktası",
+      "Mesafe (km) ve kilometre ücreti",
+      "Çıkış ücreti",
+      "Ek masraflar: otoyol, vinç, ambalaj"
+     ]
+    },
+    {
+     "h2": "Yükleme kontrolü ve teslim imzası",
+     "p": [
+      "Çekicide en sık tartışma, aracın yüklenmeden önce hasarlı olup olmadığıdır. Yükleme kontrolünde üç madde vardır: araç fotoğrafı alındı, mevcut hasar işaretlendi, teslim imzası alındı. Sürücü fotoğrafları kayda yükler; teslimde sorun çıkarsa önceki durum kayıtta görünür.",
+      "Aracı serviste ya da otoparkta teslim eden sürücü imzayı kayda alır. Kâğıt tutanak tercih edenler için [teslim tutanağı](/teslim-tutanagi.html) şablonu da var."
+     ],
+     "liste": [
+      "Yükleme öncesi araç fotoğrafı",
+      "Mevcut hasarın işaretlenmesi",
+      "Teslim imzası",
+      "Fotoğraflar kayıtta saklanır"
+     ]
+    },
+    {
+     "h2": "Sürücüler, günün çağrıları ve prim",
+     "p": [
+      "Günün Çağrıları ekranı bugün açılan bütün işleri ve hangi sürücüye verildiğini gösterir. Bugün ve ödemesi alınmamış çağrılar ayrı filtreyle listelenir. Sürücü mobil ekranından kendi çağrısını görür, adımı ilerletir, fotoğraf yükler. Saha takibinde müşterinin telefon numarası sürücüye maskeli gösterilebilir.",
+      "Prim ya da hakediş oranını panelde belirlersiniz; tamamlanan çağrılardan sürücü bazında hesaplanır. Sektörün diğer sayfaları için [oto çekici sektör sayfasına](/sektor-oto-cekici.html) bakabilirsiniz."
+     ],
+     "liste": [
+      "Günün Çağrıları ekranı",
+      "Bugün ve ödemesiz filtreleri",
+      "Sürücü mobil ekranı",
+      "Müşteri telefonu maskeleme",
+      "Sürücü bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto çekici programında ücret nasıl hesaplanır?",
+     "Çağrıya mesafe, kilometre ücreti ve çıkış ücreti girilir; tutar bu satırlardan oluşur. Otoyol, vinç gibi ek masraflar ayrı kalem olarak eklenir."
+    ],
+    [
+     "Sigorta şirketinden gelen işleri ayırabilir miyim?",
+     "Her çağrıda “Sigorta / anlaşma” alanı vardır. Dosya bilgisini buraya yazarsınız; müşterinin kayıtlarında da o firmanın bütün çağrıları toplanır."
+    ],
+    [
+     "Aracın yüklemeden önceki hasarı nasıl kayda geçer?",
+     "Yükleme kontrolünde araç fotoğrafı alınır ve mevcut hasar işaretlenir. Fotoğraflar çağrı kaydında kalır."
+    ],
+    [
+     "Akü takviyesi ya da lastik değişimi de aynı ekrandan mı girilir?",
+     "Evet. Yardım türü listesinde akü takviye, lastik, yakıt ve kilitli kaldı seçenekleri vardır; çekim olmayan işler de çağrı olarak kaydedilir."
+    ],
+    [
+     "Sürücü çağrıyı kapatabilir mi?",
+     "Sürücü adımları ilerletir ve imza alır; çağrı ödeme girildikten sonra kapanır. Hangi çağrının ödemesiz kaldığı filtrede görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "oto çekici web sitesi",
+   "title": "Oto Çekici Web Sitesi: 7/24 Yol Yardım Sitesi Teması",
+   "description": "Oto çekici web sitesi: hizmet bölgesi, yol yardım hizmetleri, tek dokunuşla arama ve konum bildiren talep formu. Gelen talep çağrı olarak panele düşer.",
+   "h1": "Oto Çekici ve Yol Yardım Web Sitesi",
+   "lead": "Arama düğmesi her ekranda, hizmet bölgeniz ve yaptığınız işler açıkça yazılı. Formdan gelen yardım talebi doğrudan çağrı listenize düşer.",
+   "giris_h2": "Yolda kalan biri çekici sitesinde neye bakar?",
+   "giris": [
+    "Yolda kalmış birinin sayfada dolaşacak sabrı yoktur. Telefonu elinde, çoğu zaman gece ya da yağmur altında bakar ve ilk aradığı şey arama düğmesidir. Ardından bu çekicinin kendi bölgesine gelip gelmediğini ve akü ya da lastik gibi işleri de yapıp yapmadığını anlamak ister. Oto çekici web sitesi bu yüzden sade kurulur: üstte hizmet bölgesi, ortada yaptığınız işler, her ekranda arama ve yardım talebi düğmeleri.",
+    "Site çekici firmanızın paneline bağlıdır. Bazı ziyaretçiler, özellikle konuşmanın zor olduğu bir yerdeyse, aramak yerine yazmayı seçer. Ziyaretçi form doldurursa alış noktasını, aracını ve yardım türünü yazar; talep paneldeki çağrı listesine düşer, siz arayıp konumu teyit eder ve en yakın sürücüyü yönlendirirsiniz. Telefonu açamadığınız anda gelen talep de böylece kaybolmaz. Bu talebin çağrı kaydına dönüştükten sonra nasıl ilerlediği [oto çekici programı](/oto-cekici-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve hizmet bölgesi",
+     "p": [
+      "Kaza sonrası çekim, çalışmayan araç, lastik patlaması, akü takviyesi, yakıt ikmali, kapı kilidi, şehirlerarası taşıma ve park yerinden çıkarma gibi hizmetleri ayrı kartlarla gösterirsiniz. Motosiklet, hafif ticari ya da minibüs taşıyorsanız bunu da ayrı bir başlıkla yazarsınız.",
+      "Hangi ilçelere ve otoyol kesimlerine çıktığınızı açıkça belirtmek, bölgeniz dışından gelecek boş aramaları azaltır. Şehirlerarası taşıma yapıyorsanız hangi illere gittiğinizi ve taşımanın nasıl planlandığını da kısa bir yazıyla anlatabilirsiniz. Her kartın yazısını ve görselini panelden değiştirirsiniz."
+     ],
+     "liste": [
+      "Hizmet kartları: çekim, akü, lastik, yakıt",
+      "Taşınan araç türleri",
+      "Hizmet bölgesi ve ilçeler",
+      "Kart yazısı ve görseli panelden"
+     ]
+    },
+    {
+     "h2": "Yardım talep formu ve canlı destek",
+     "p": [
+      "Formda ziyaretçi adını, telefonunu, bulunduğu yeri, aracını ve yardım türünü yazar. Talep panelde çağrı bilgisiyle görünür; kontrol edip çağrı kaydına çevirirsiniz. Talep kendiliğinden onaylanmaz, sürücüyü siz yönlendirirsiniz. Aynı numaradan daha önce çağrı geldiyse telefon numarasıyla aradığınızda önceki kayıtlar çıkar.",
+      "Sitede canlı destek sohbeti açabilirsiniz; ziyaretçi “Kuzey Marmara Otoyolu’na kaç dakikada gelirsiniz?” gibi sorusunu yazar, siz panelden cevaplarsınız. Sohbetten gelen iş de aynı şekilde çağrıya dönüşür. Mesajı kimin ne zaman cevapladığı panelde görünür, gece gelen bir soru sabaha cevapsız kalmaz."
+     ],
+     "liste": [
+      "Konum ve yardım türüyle talep",
+      "Talep panelde çağrı listesinde",
+      "Tek tıkla çağrı kaydı",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Mobilde tek dokunuşla arama",
+     "p": [
+      "Çekici sitesinin ziyaretçisinin neredeyse tamamı telefondan gelir. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve yardım talebi düğmesi. Sayfanın neresinde olursa olsun ziyaretçi tek dokunuşla sizi arar.",
+      "Mobil menü ve alt bilgi temaya göre hazır gelir, ikisini de panelden düzenlersiniz. Gece hizmeti veriyorsanız çalışma saatlerini ona göre yazarsınız. Sayfalar kısa ve sade tutulduğu için zayıf çeken bir yerde de çabuk açılır; ziyaretçi uzun bir yazı okumadan aramaya geçer."
+     ],
+     "liste": [
+      "Telefonda altta arama ve çağrı düğmesi",
+      "Düzenlenebilir mobil menü",
+      "Alt bilgide adres ve saatler",
+      "Hızlı açılan sade sayfalar"
+     ]
+    },
+    {
+     "h2": "Bildirim, alan adı ve yasal metinler",
+     "p": [
+      "Talep geldiğinde müşteriye “talebiniz alındı” mesajı gönderebilirsiniz. SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız; ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında.",
+      "Firmanıza ait alan adını panelden siteye yönlendirirsiniz. Sayfa başlıkları ve SEO alanları her sayfa için ayrı doldurulur; KVKK aydınlatma metni ve çerez bildirimi hazır gelir. Galeriye kendi çekicilerinizin, kayar kasa ve ahtapot araçlarınızın fotoğrafını koyarsınız. Gerçek araç fotoğrafı, yolda kalan kişiye kimin geleceğini önceden gösterir."
+     ],
+     "liste": [
+      "Talep alındı mesajı",
+      "Kendi alan adınız",
+      "Sayfa başlıkları ve SEO alanları",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto çekici web sitesinde arama düğmesi nerede durur?",
+     "Mobilde ekranın altındaki sabit çubukta, masaüstünde üst bölümde. Düğme numaranızı taşır, ziyaretçi dokununca sizi arar."
+    ],
+    [
+     "Formdan gelen talep sürücüye kendiliğinden gider mi?",
+     "Hayır. Talep panelinize düşer; siz kontrol edip çağrı kaydına çevirir ve sürücüyü atarsınız."
+    ],
+    [
+     "Hizmet bölgemi sitede nasıl gösteririm?",
+     "Hizmet bölgesi bölümüne ilçeleri ve yolları yazarsınız. İletişim bölümünde harita ve adres de yer alır."
+    ],
+    [
+     "Gece hizmeti verdiğimi nasıl belirtirim?",
+     "Çalışma saatleri alanına yazarsınız; ana sayfadaki başlık ve açıklamayı da panelden buna göre değiştirirsiniz."
+    ],
+    [
+     "Sitedeki fotoğrafları değiştirebilir miyim?",
+     "Evet. Temadaki örnek görseller yerine kendi çekici ve ekip fotoğraflarınızı panelden yüklersiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "çekici muhasebe programı",
+   "title": "Çekici Muhasebe Programı: Kilometre Ücreti ve Masraf",
+   "description": "Çekici muhasebe programı: kilometre ücreti, otoyol ve vinç masrafı, sigorta alacağı, yakıt gideri, sürücü primi, müşavire aylık rapor. İlk 6 ay ücretsiz.",
+   "h1": "Oto Çekici Muhasebe ve Kasa Programı",
+   "lead": "Her çağrının tutarı çıkış ücreti, kilometre ücreti ve ek masraflarla kayıtta. Sigortadan bekleyen alacak, yakıt gideri ve sürücü primi aynı kasada.",
+   "giris_h2": "Çekicide para nereden gelir, nereye gider?",
+   "giris": [
+    "Bir çekici firmasının geliri üç yoldan gelir: yolda kalan sürücünün elden ya da kartla ödediği tutar, anlaşmalı sigorta ve asistans firmalarından ay sonunda gelen toplu ödeme, düzenli iş veren galeri ve servislerin ödemesi. Gider tarafında yakıt, otoyol ve köprü geçişleri, araç bakımı, sigorta ve sürücü maaşı vardır. Bunlar farklı defterlerde, fişler de torpidoda tutulunca bir çağrının gerçekten kâr bırakıp bırakmadığı ay sonunda bile anlaşılmaz.",
+    "Panelde ödeme çağrının içinde alınır: çağrı Teslim edildi adımına gelmeden önce tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Ödeme girilmeden çağrı kapanmaz; sigortadan para bekleyen iş ödeme gelene kadar açık kalır ve ödemesiz filtresinde görünür. Yakıt ve geçiş gibi giderleri de aynı panele işlediğinizde ay sonunda kâr tek raporda çıkar. Çağrının alınması, sürücünün yönlendirilmesi ve yükleme kontrolü [oto çekici programı](/oto-cekici-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Çağrı tutarı: çıkış, kilometre ve ek masraf",
+     "p": [
+      "Her çağrıda çıkış ücreti ve kilometre ücreti ayrı satır olarak hesaplanır, otoyol, vinç ya da ambalaj masrafı ek kalem olarak eklenir. Müşteriye ödettiğiniz geçiş ücreti ile sizin cebinizden çıkan masraf kayıtta ayrı durur. Böylece uzun mesafeli bir taşımada fiyatın yakıtı ve geçişleri karşılayıp karşılamadığını tek kayda bakarak görürsünüz.",
+      "Müşteri öderken nakit, kart ya da havale seçilir. Eksik ödemede kalan tutar çağrıda görünür, kayıt ödemesi kalan listesine düşer. Ödemesiz çağrılar filtresi, teslim edilmiş ama parası alınmamış işleri tek listede toplar."
+     ],
+     "liste": [
+      "Çıkış ücreti ve kilometre ücreti",
+      "Ek masraf kalemleri",
+      "Nakit, kart, havale ayrımı",
+      "Kalan tutar ve bekleyen tahsilat"
+     ]
+    },
+    {
+     "h2": "Sigorta ve anlaşmalı firma alacakları",
+     "p": [
+      "Asistans ya da sigorta üzerinden gelen işlerde para çoğu zaman haftalar sonra gelir. Bu çağrılar o güne kadar ödemesiz filtresinde bekler. Ödeme geldiğinde tahsilat ilgili çağrıya girilir ve çağrı kapanır.",
+      "Vadeli çek alıyorsanız çek-senet portföyünde vadesiyle izlenir. Galeri ve servislerle yaptığınız aylık anlaşmalarda da çağrılar firmanın adıyla açılır; ay sonunda gelen ödemeyi ilgili çağrılara dağıtarak girersiniz."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü",
+      "Toplu tahsilat girişi"
+     ]
+    },
+    {
+     "h2": "Yakıt, geçiş ve araç giderleri",
+     "p": [
+      "Yakıt, otoyol ve köprü geçişleri, lastik, bakım, araç sigortası ve muayene gibi giderleri kategoriyle girersiniz; sabit giderler bir kez tanımlanır. Nakit kasa, banka ve POS ayrı hesaplardır; aralarındaki para aktarımı virmanla girilir.",
+      "Banka ekstresini CSV olarak içe aktarabilir, gün sonunda kasa sayımı yapabilirsiniz. Ekipman stokunda halat, takoz ve akü takviye cihazı gibi malzemeleri izlersiniz."
+     ],
+     "liste": [
+      "Yakıt ve geçiş gideri",
+      "Araç bakım ve sigorta gideri",
+      "Kasa, banka, POS hesapları",
+      "Banka hareketlerini CSV ile alma",
+      "Ekipman stoku"
+     ]
+    },
+    {
+     "h2": "Sürücü primi, raporlar ve müşavir",
+     "p": [
+      "Sürücü primi ya da hakedişi tamamlanan çağrılardan hesaplanır, oranı siz belirlersiniz. Ay sonunda kâr-zarar, nakit akışı ve KDV raporu hazırdır; bütçe ve hedefle karşılaştırabilirsiniz.",
+      "Resmi muhasebe mali müşavirinizde kalır; ona salt okunur erişim bağlantısı ya da aylık Excel paketi verirsiniz. E-fatura veya e-arşiv için fatura panelde hazırlanır ve entegratörünüze aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Sürücü bazında prim",
+      "Kâr-zarar ve nakit akışı",
+      "KDV raporu",
+      "Müşavire salt okunur erişim ve Excel"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Çekici muhasebe programı sigorta alacaklarını ayrı tutar mı?",
+     "Evet. Sigorta ya da asistans firmasının çağrıları ödeme gelene kadar açık kalır ve ödemesiz filtresinde görünür; firmanın adıyla arayınca yalnız onun bekleyen çağrılarını listelersiniz."
+    ],
+    [
+     "Otoyol ücretini müşteriye nasıl yansıtırım?",
+     "Çağrıya ek masraf kalemi olarak eklersiniz; toplam tutara girer ve kayıtta ayrı satır olarak görünür."
+    ],
+    [
+     "Yakıt giderini çağrı bazında görebilir miyim?",
+     "Yakıt gider olarak kategoriyle girilir ve dönem raporunda toplanır. Çağrı tutarındaki kilometre bilgisiyle karşılaştırma yapabilirsiniz."
+    ],
+    [
+     "Sürücünün elden aldığı nakit nasıl izlenir?",
+     "Tahsilat çağrıda nakit olarak girilir ve kasaya yazılır. Gün sonunda kasa sayımı yapılır; sayılan tutar ile kayıtlardaki nakit arasındaki fark görünür."
+    ],
+    [
+     "Panel resmi muhasebe yerine geçer mi?",
+     "Hayır. Günlük kasa, alacak ve gider takibi içindir; beyanname ve resmi defter mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

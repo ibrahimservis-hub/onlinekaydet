@@ -1,0 +1,298 @@
+{
+ "k": "gunes_enerjisi",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "güneş enerjisi proje takip programı": 0,
+   "ges proje takip programı": 0,
+   "güneş enerjisi programı": 0,
+   "ges programı": 0,
+   "güneş enerjisi firması programı": 0,
+   "güneş enerjisi yazılımı": 0
+  },
+  "web": {
+   "güneş enerjisi web sitesi": 0,
+   "ges web sitesi": 0,
+   "güneş enerjisi sitesi": 0,
+   "güneş enerjisi firması web sitesi": 0
+  },
+  "muh": {
+   "güneş enerjisi muhasebe programı": 0,
+   "ges muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "güneş enerjisi proje takip programı",
+   "title": "Güneş Enerjisi Proje Takip Programı: Keşiften Teslime",
+   "description": "Güneş enerjisi proje takip programı: keşif, teklif, onay, kurulum ve teslim adımları, sözleşme ve evrak listesi, panel ve inverter stoku, saha takibi.",
+   "h1": "Güneş Enerjisi Proje Takip Programı",
+   "lead": "Çatı keşfinden teslim tutanağına kadar her GES işi bir dosya. Teklif, sözleşme, evraklar, kullanılan panel ve inverter, sorumlu kişi ve hedef tarih aynı kayıtta.",
+   "giris_h2": "GES işi neden haftalarca açık kalır?",
+   "giris": [
+    "Bir güneş enerjisi işi tek ziyarette bitmez. Önce keşfe gidilir, çatı ölçülür, gölge ve yön not edilir, fatura tüketimine göre sistem gücü hesaplanır. Ardından teklif hazırlanır, müşteri birkaç firmayla karşılaştırır, onay gelir, sözleşme imzalanır. Dağıtım şirketine yapılacak başvurular, proje onayı ve evraklar arada haftalar alır. Kurulum ekibi sahaya ancak bunlar tamamlandığında çıkar. Aynı anda on dosya farklı adımlardayken hangisinin kimde beklediği deftere ya da mesaj gruplarına dağılırsa iş gecikir.",
+    "OnlineKaydet’in güneş enerjisi proje takip programında her iş bir dosyadır: müşteri, sorumlu, açılış tarihi, konu ve iş türü, hedef tarih birlikte durur. Dosya “Yeni talep, Teklif, Onay, Çalışma sürüyor, Teslim / kapanış” adımlarıyla ilerler. Konut, işletme ve tarımsal sulama işlerini ayrı iş türü olarak açarsınız. Hangi dosyanın teklif aşamasında, hangisinin evrak beklediği tek listede görünür. Paranın tarafı [güneş enerjisi muhasebe sayfasında](/gunes-enerjisi-muhasebe-programi.html)."
+   ],
+   "bolumler": [
+    {
+     "h2": "Keşif ve teklif",
+     "p": [
+      "Keşif randevusunu dosyaya bağlar, sahaya gidecek sorumluyu atarsınız. Çatı ölçüsü, eğim, yön, gölge durumu ve aylık tüketim keşif notuna girer; çatı ve elektrik panosu fotoğrafları dosyada kalır. Teklifi hazırlarken bu notlara bakarsınız, tekrar sahaya gitmeniz gerekmez.",
+      "Teklifte panel, inverter, konstrüksiyon, kablo ve işçilik ayrı kalemlerdir. Teklif onaylandığında işe çevrilir ve kalemler dosyaya taşınır. Teklif yazma tarafı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında anlatılır."
+     ],
+     "liste": [
+      "Keşif randevusu ve sorumlu",
+      "Çatı ve pano fotoğrafları",
+      "Tüketim ve ölçü notu",
+      "Kalem kalem teklif",
+      "Onaylanan teklifin işe çevrilmesi"
+     ]
+    },
+    {
+     "h2": "Sözleşme ve evrak listesi",
+     "p": [
+      "Her dosyada “Belgeler” listesi vardır: sözleşme imzalandı, gerekli evraklar tamam, teslim tutanağı. Dağıtım şirketi başvurusu, proje onayı ve bağlantı süreci programın dışında yürür; siz her adımın durumunu dosya notuna ve evrak listesine işlersiniz. Böylece hangi dosyanın hangi belgede takıldığı görünür.",
+      "Tapu, kimlik, fatura ve onaylı proje gibi belgelerin taramalarını dosyaya eklersiniz. Her dosyada hedef tarih ve sorumlu kişi yazılıdır; listeye baktığınızda hangi dosyanın kimde beklediğini ve teslim tarihinin ne zaman olduğunu görürsünüz."
+     ],
+     "liste": [
+      "Sözleşme imzalandı maddesi",
+      "Gerekli evraklar tamam maddesi",
+      "Belge taramalarını dosyaya ekleme",
+      "Hedef tarih ve sorumlu"
+     ]
+    },
+    {
+     "h2": "Kurulum günü ve saha takibi",
+     "p": [
+      "Onaylanan dosyada kurulum ekibini ve günü belirlersiniz. “Günün İş Haritası” hangi ekibin hangi adreste olduğunu gösterir; birden çok günde biten büyük işlerde dosya “Çalışma sürüyor” adımında kalır. Saha ekibi dosyayı telefonundan açar, kurulum öncesi ve sonrası fotoğrafları ekler, notunu yazar.",
+      "İş bitince teslim tutanağını müşteriye imzalatır, taramasını dosyaya ekler ve evrak listesinde işaretlersiniz. Tutanağı ücretsiz [teslim tutanağı](/teslim-tutanagi.html) aracıyla hazırlayabilirsiniz. Dosya “Teslim / kapanış” adımına geçer."
+     ],
+     "liste": [
+      "Ekip ve kurulum günü",
+      "Günün İş Haritası",
+      "Kurulum öncesi ve sonrası fotoğraf",
+      "Teslim tutanağı maddesi"
+     ]
+    },
+    {
+     "h2": "Panel, inverter ve bakım",
+     "p": [
+      "Panel, inverter, konstrüksiyon, kablo ve konnektörler “Panel ve Ekipman Stoku” ekranında tutulur. Dosyaya eklenen malzeme stoktan düşer; elinizdeki stokla hangi kurulumların yapılabileceğini görürsünüz. Panel ve inverter seri numaralarını dosya notuna yazmak garanti başvurusunda işinizi kolaylaştırır.",
+      "Kurulumdan sonra yıllık panel temizliği ve bakım için hatırlatma kurarsınız; zamanı gelen müşteri listede görünür. Bakım anlaşmalarını paket olarak satarsınız. Sektör özeti [güneş enerjisi sayfasında](/sektor-gunes-enerjisi.html)."
+     ],
+     "liste": [
+      "Panel ve inverter stoku",
+      "Dosyadan stok düşümü",
+      "Seri numarası notu",
+      "Bakım hatırlatması",
+      "Bakım paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Güneş enerjisi proje takip programında bir işi nasıl açarım?",
+     "Talebi dosya olarak açarsınız: müşteri, sorumlu, iş türü ve hedef tarih girilir. Dosya keşiften teslime kadar aynı kayıtta ilerler."
+    ],
+    [
+     "Dağıtım şirketi başvurusunu program yapar mı?",
+     "Hayır. Başvuru ve bağlantı süreci programın dışında yürür. Siz her adımın durumunu dosyanın evrak listesine ve notlarına işlersiniz."
+    ],
+    [
+     "Teklif onaylanınca ne olur?",
+     "Teklif işe çevrilir; panel, inverter ve işçilik kalemleri dosyaya taşınır. Tekrar yazmanız gerekmez."
+    ],
+    [
+     "Kullanılan paneller stoktan düşer mi?",
+     "Evet. Dosyaya eklediğiniz malzeme Panel ve Ekipman Stoku ekranından düşer; azalan ürün için uyarı alırsınız."
+    ],
+    [
+     "Üretim takibi yapılabilir mi?",
+     "Program inverter ya da izleme sistemlerine bağlanmaz. Bakım ziyaretinde gördüğünüz üretim değerini dosya notuna yazabilirsiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "güneş enerjisi web sitesi",
+   "title": "Güneş Enerjisi Web Sitesi: Keşif Talebi ve Proje Galerisi",
+   "description": "Güneş enerjisi web sitesi: keşif ve proje, kurulum, bakım ve izleme, teklif bölümleri, tüketim soran keşif formu, kurulum galerisi, mobilde arama düğmesi.",
+   "h1": "Güneş Enerjisi Web Sitesi",
+   "lead": "Keşif ve proje, kurulum, bakım ve teklif bölümleri hazır gelir. Ev sahibi ve işletme keşif ister, form panelinize düşer, siz dosyaya çevirirsiniz.",
+   "giris_h2": "GES almak isteyen sitede ne arar?",
+   "giris": [
+    "Güneş enerjisi sistemi almayı düşünen kişi uzun süre araştırır. Faturasını düşürmek isteyen ev sahibi, çatısına sistem kurmak isteyen fabrika sahibi ya da sulama pompası için çözüm arayan çiftçi önce firmanın daha önce yaptığı işlere bakar: hangi güçte, hangi çatıda, hangi bölgede kurulum yapılmış. Sonra sürecin nasıl işlediğini, keşfin nasıl yapıldığını, garanti ve bakım koşullarını okur. Ancak bunlardan emin olduğunda keşif ister.",
+    "OnlineKaydet’in güneş enerjisi teması bu yolculuğa göre dört bölüm sunar: keşif ve proje, kurulum, bakım ve izleme, teklif. Keşif formundan gelen talepler [güneş enerjisi proje takip programındaki](/gunes-enerjisi-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip dosyaya çevirirsiniz. Her bölümün yazısı, yazı tipi ve görseli panelden değişir. Sitenizi bir tasarımcıya bağlı kalmadan, kendi kurulum fotoğraflarınız ve kendi sözlerinizle güncel tutarsınız. Kampanya ya da yeni bir hizmet eklediğinizde ilgili kartı panelden açmanız yeterlidir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Keşiften bakıma dört bölüm",
+     "p": [
+      "Keşif ve proje bölümünde çatı ölçümünü, tüketim analizini ve sistem gücünün nasıl belirlendiğini sade bir dille anlatırsınız. Kurulum bölümünde konstrüksiyondan devreye almaya kadar adımları, bakım ve izleme bölümünde panel temizliği ve periyodik kontrolü yazarsınız.",
+      "Kullandığınız panel ve inverter markalarını, verdiğiniz garanti koşullarını ayrı kartta gösterirsiniz. Konut, işletme ve tarımsal sulama için ayrı kartlar açarak her ziyaretçiyi kendi işine yönlendirirsiniz."
+     ],
+     "liste": [
+      "Keşif ve proje anlatımı",
+      "Kurulum adımları",
+      "Bakım ve izleme",
+      "Kullanılan markalar",
+      "Konut, işletme, sulama kartları"
+     ]
+    },
+    {
+     "h2": "Keşif talebi ve teklif",
+     "p": [
+      "Keşif formunda ad, telefon, adres, çatı tipi ve aylık ortalama elektrik faturası sorulur. Talep panelinize düşer; dosyayı açar, keşif randevusunu verirsiniz. Teklifi panelde hazırlarsınız, onaylandığında işe çevrilir.",
+      "Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir. Canlı destek sohbeti kısa soruları yanıtlamanız için sitede durur. Ziyaretçi formu doldurmadan önce sorusunu sorabilir."
+     ],
+     "liste": [
+      "Fatura ve çatı tipi soran form",
+      "Talepler panelde dosyaya çevrilir",
+      "Mobil alt çubukta arama düğmesi",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Kurulum galerisi",
+     "p": [
+      "Galeriye bitirdiğiniz kurulumların gerçek fotoğraflarını yüklersiniz: çatı, arazi, otopark ya da tarım alanı. Her fotoğrafın altına sistem gücünü ve ilçeyi yazmak, ziyaretçinin kendi çatısına benzeyen örneği bulmasını sağlar. Müşteri adı yazmadan önce izin almanız önerilir.",
+      "Hakkımızda bölümünde ekibinizi ve hizmet bölgenizi anlatırsınız. İletişim bölümünde adres, harita ve çalışma saatleri yer alır."
+     ],
+     "liste": [
+      "Gerçek kurulum fotoğrafları",
+      "Güç ve ilçe açıklaması",
+      "Hizmet bölgesi ve harita",
+      "Hakkımızda bölümü"
+     ]
+    },
+    {
+     "h2": "Düzenleme, SEO ve mağaza",
+     "p": [
+      "Sayfa başlıklarını ve açıklamalarını SEO alanlarından düzenlersiniz; KVKK ve çerez metinleri hazır gelir. Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölüm panelden değişir; kendi alan adınızı bağlarsınız.",
+      "Taşınabilir güneş paneli, şarj kontrol cihazı ya da aksesuar satıyorsanız mağaza bölümünü açarsınız: ürün sayfası, sepet, Hesabım, sipariş ve kargo takibi gelir. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "SEO alanları",
+      "KVKK ve çerez metinleri",
+      "Kendi alan adınızla yayın",
+      "Ürün sayfası, sepet, sipariş takibi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Güneş enerjisi web sitesine keşif formu eklenir mi?",
+     "Keşif formu hazır gelir; çatı tipi ve aylık fatura sorulur. Talep panelinize düşer, siz dosyaya çevirirsiniz."
+    ],
+    [
+     "Yaptığım kurulumları gösterebilir miyim?",
+     "Galeriye kendi kurulum fotoğraflarınızı yükler, altına güç ve ilçe bilgisini yazarsınız."
+    ],
+    [
+     "Sitede bir hesaplama aracı var mı?",
+     "Sitede otomatik üretim ya da tasarruf hesaplayıcısı yoktur. Ziyaretçi fatura bilgisini formda yazar, hesabı keşiften sonra siz yaparsınız."
+    ],
+    [
+     "Konut ve işletme müşterilerini ayırabilir miyim?",
+     "Her hizmet grubu için ayrı kart açarsınız; konut, işletme ve tarımsal sulama ayrı anlatılır."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Her bölümün yazısı, yazı tipi ve görseli panelden değişir; menü, alt bilgi ve mobil menü dahil."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "güneş enerjisi muhasebe programı",
+   "title": "Güneş Enerjisi Muhasebe Programı: Avans, Kur, Tahsilat, Kasa",
+   "description": "Güneş enerjisi muhasebe programı: kurulum avansı ve hakediş tahsilatı, dövizli panel alımında TCMB kuru, tedarikçi ödemeleri, çek, kasa ve müşavir özeti.",
+   "h1": "Güneş Enerjisi Muhasebe ve Kasa Programı",
+   "lead": "Kurulum avansları, ara ödemeler, dövizle alınan panel ve inverter, tedarikçi borçları ve çekler tek kasada. Hangi dosyanın tahsilatının beklediği aynı raporda.",
+   "giris_h2": "GES firmasında nakit neden sıkışır?",
+   "giris": [
+    "Güneş enerjisi firmasında para büyük ve geç döner. Panel ve inverter çoğu zaman dövizle fiyatlanır, tedarikçiye peşin ya da kısa vadeyle ödenir. Müşteri ise sözleşmede avans verir, kalan tutarı kurulum ve teslimden sonra öder; bazen ara ödemeler de olur. Dağıtım şirketi süreci uzadığında son ödeme haftalarca bekler. Bu arada kur değişir, ekip ve araç giderleri her ay ödenir. Hangi dosyada ne kadar alacak kaldığı bilinmezse kasa sıkışır.",
+    "OnlineKaydet’te her ödeme ilgili dosyaya bağlanır: hizmet kalemleri, malzeme ve masraflar, hizmet bedeli ayrı yazılır. Avans ve ara ödemeler aynı dosyaya girer, kalan tutar kayıtta görünür. Dosyaya eklenen panel, inverter ve kablo stoktan düşer, böylece malzeme maliyeti dosyada kalır. Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Saha akışı [güneş enerjisi proje takip programı](/gunes-enerjisi-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını, kuru ve müşavirle çalışmayı anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Avans, ara ödeme ve kalan tutar",
+     "p": [
+      "Sözleşmede alınan avans dosyaya ödeme olarak girer. Kurulum sırasında alınan ara ödemeler ve teslimdeki son ödeme aynı dosyaya eklenir; her aşamada kalan tutar görünür. Müşteri nakit, kart ya da havale ile öder, dosyanın makbuzunu yazdırabilirsiniz.",
+      "Teslim edildiği hâlde ödemesi tamamlanmayan dosyalar kalan tutarlarıyla ödemesi kalan filtresinde durur. Makbuz için [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Avansın dosyaya işlenmesi",
+      "Ara ve son ödeme",
+      "Kalan tutar takibi",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Dövizli alım ve tedarikçi ödemeleri",
+     "p": [
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Panel güncel TCMB kurunu gösterir; dövizle verilen fiyatın lira karşılığını hesaplarsınız. Teklif verirken bugünkü kurla maliyeti görür, kâr payınızı buna göre koyarsınız.",
+      "Tedarikçiye verdiğiniz çek ve senetler portföyde vadesiyle durur; yaklaşan ödemeleri önceden görürsünüz."
+     ],
+     "liste": [
+      "Tedarikçi ödemeleri gider olarak",
+      "TCMB kuru ve lira karşılığı",
+      "Çek ve senet portföyü",
+      "Vadesi yaklaşan ödemeler"
+     ]
+    },
+    {
+     "h2": "Malzeme maliyeti ve kâr",
+     "p": [
+      "Her dosyada malzeme ve masraflar ile hizmet bedeli ayrı kalemdir. Panel, inverter, konstrüksiyon ve kablo malzemeye; işçilik ve proje hizmet bedeline girer. Raporda iki kalemin payı ayrı görünür.",
+      "Maaşlar, araç, yakıt ve kira sabit gider olarak tanımlanır. Kâr-zarar ve nakit akışı raporu aylık görünür; bütçe ekranında ay için hedef koyar, gerçekleşeni karşılaştırırsınız. Kasa, banka ve POS hesapları arasında virman yaparsınız."
+     ],
+     "liste": [
+      "Malzeme ve hizmet bedeli ayrımı",
+      "Sabit giderler",
+      "Kâr-zarar ve nakit akışı",
+      "Bütçe ekranı",
+      "Hesaplar arası virman"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Kurumsal müşteriler ve konut sahipleri fatura ister. Fatura dosyadan hazırlanır ve anlaştığınız özel entegratöre aktarılır. Banka ekstresini CSV olarak içe aktararak gelen havaleleri eşleştirirsiniz.",
+      "Resmi defter, beyanname ve teşviklerle ilgili işlemler mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize süreli, salt okunur erişim bağlantısı açarsınız; kapanan ay dönem kilidiyle korunur. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Faturanın entegratöre aktarılması",
+      "Banka ekstresi içe aktarma",
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Güneş enerjisi muhasebe programında avansı nasıl takip ederim?",
+     "Avans dosyaya ödeme olarak girer. Ara ve son ödemeler aynı dosyaya eklenir, kalan tutar her aşamada görünür."
+    ],
+    [
+     "Dövizle aldığım panelin lira karşılığını görebilir miyim?",
+     "Panel güncel TCMB kurunu gösterir ve döviz tutarını liraya çevirir. Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz."
+    ],
+    [
+     "Teslim edilen ama ödemesi bekleyen işleri görebilir miyim?",
+     "Evet. Ödemesi kalan filtresi teslim edilmiş ama ödemesi tamamlanmamış dosyaları kalan tutarlarıyla listeler; bekleyen tahsilat toplamı da aynı ekranda görünür."
+    ],
+    [
+     "Fatura kesebilir miyim?",
+     "Fatura dosyadan hazırlanır ve anlaştığınız özel entegratöre aktarılır; e-fatura ya da e-arşiv olarak entegratör üzerinden düzenlenir."
+    ],
+    [
+     "Mali müşavirim panele girebilir mi?",
+     "Müşavirinize süreli, salt okunur bir erişim bağlantısı açarsınız; ay sonu özetini Excel paketi olarak da verebilirsiniz."
+    ]
+   ]
+  }
+ }
+}

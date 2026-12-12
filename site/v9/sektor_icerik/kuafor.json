@@ -1,0 +1,300 @@
+{
+ "k": "kuafor",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "kuaför randevu sistemi": 320,
+   "berber randevu sistemi": 260,
+   "kuaför randevu programı": 140,
+   "berber randevu programı": 110,
+   "berber randevu uygulaması": 110,
+   "kuaför programı": 50,
+   "kuaför randevu uygulaması": 40,
+   "kuaför yazılımı": 30,
+   "kuaför online randevu": 20,
+   "salon randevu programı": 20
+  },
+  "web": {
+   "kuaför web sitesi": 30,
+   "kuaför sitesi": 30,
+   "berber web sitesi": 0
+  },
+  "muh": {
+   "kuaför muhasebe programı": 0,
+   "kuaför kasa programı": 0,
+   "kuaför gelir gider takibi": 0,
+   "kuaför prim hesaplama": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "kuaför randevu sistemi",
+   "title": "Kuaför Randevu Sistemi ve Berber Randevu Programı",
+   "description": "Kuaför ve berber randevu sistemi: uzman ve koltuk takvimi, boya formülü notu, gelmeyen müşteri takibi, prim ve kasa tek panelde. İlk 6 ay ücretsiz.",
+   "h1": "Kuaför ve Berber Randevu Programı",
+   "lead": "Randevu defteri, uzman takvimi, koltuk takibi, boya formülü ve gün sonu kasası tek ekranda. Kuaför ve berberler için hazır kurulur, ilk 6 ay ücretsiz.",
+   "giris_h2": "Kuaför randevu sistemi neyi çözer?",
+   "giris": [
+    "Bir kuaförde gün, randevu defterinin kenarına yazılan notlarla ve telefonla gelen “yarın öğlene yer var mı?” sorularıyla geçer. Aynı saate iki müşteri yazılır, boyacı uzmanın elinde üç saatlik balyaj varken araya kısa bir fön sıkıştırılır, gelmeyen müşterinin koltuğu boş kalır. OnlineKaydet’in kuaför randevu sistemi bu defteri panele taşır: her randevu müşteri, uzman, tarih ve saat, süre ve koltukla birlikte kaydedilir; çakışma takvimde hemen görünür.",
+    "Berber dükkânında da durum aynı: sakal ve saç kesimi kısa sürer, sıra hızlı döner, gün sonunda kimin kaç müşteri aldığı ve kasaya ne girdiği belli olmaz. Panel her randevuyu “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarıyla izler; ödeme girilmeden randevu kapanmaz. Böylece gün sonu kasası ve uzman primleri ayrıca hesap yapmadan çıkar. Gelir tarafının ayrıntısı [kuaför muhasebe ve kasa sayfasında](/kuafor-muhasebe-programi.html)."
+   ],
+   "bolumler": [
+    {
+     "h2": "Uzman ve koltuk bazında randevu takvimi",
+     "p": [
+      "Kuaförde randevu yalnızca saatten ibaret değildir; işi kim yapacak ve hangi koltukta yapılacak, ikisi de bellidir. “Günün Randevuları” ekranında her uzmanın günü ayrı görünür; “Koltuk Takibi” hangi koltuğun hangi saatte dolu olduğunu gösterir. Saç kesimi, boya, röfle ve balyaj, keratin bakımı, gelin saçı ya da çocuk tıraşı gibi işler süresiyle girildiği için uzun bir işlemin arasına sığmayacak randevu baştan fark edilir.",
+      "Telefonla gelen randevuyu panele yazarsınız; sitenizdeki randevu formundan gelen talep de aynı listeye düşer. Müşteri formda hizmeti, isterse uzmanı, günü ve saati seçer; siz talebi kontrol edip randevu defterine işlersiniz."
+     ],
+     "liste": [
+      "Uzman bazında günlük ve haftalık takvim",
+      "Koltuk bazında doluluk görünümü",
+      "Hizmet süresi (dakika) ile çakışmayı önleme",
+      "Müşterinin nereden geldiğini gösteren “müşteri kaynağı” alanı",
+      "Gelmedi ve İptal durumları ayrı izlenir"
+     ]
+    },
+    {
+     "h2": "Müşteri kartı: boya formülü, alerji sorusu, önceki işlem",
+     "p": [
+      "Boyada müşteri bir sonraki gelişinde aynı tonu ister; formülü hatırlamak uzmanın hafızasına kalmamalı. Her randevuda “Boya formülü / işlem notu” alanı vardır ve not müşterinin kartında birikir. Müşteri kartındaki kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu, önceki işlem notunun kontrol edildiği işaretlenir; isterseniz işlem fotoğrafı da eklenir.",
+      "Uzman değişse bile yeni uzman müşterinin geçmişini açar: hangi tarihte hangi işlem yapıldı, hangi ürün kullanıldı, ne kadar ödendi. Bu bilgi kuaförünüzün kendi kaydıdır; müşteri verileri için KVKK aydınlatma metni sitenizde hazır gelir."
+     ],
+     "liste": [
+      "Boya formülü ve işlem notu her randevuda",
+      "Alerji / hassasiyet sorusu işaretlenir",
+      "Önceki işlem notu kontrol edilir",
+      "İsteğe bağlı işlem fotoğrafı",
+      "Müşterinin tüm randevuları ve ödemeleri tek kartta"
+     ]
+    },
+    {
+     "h2": "Hatırlatma mesajı ve gelmeyen müşteri",
+     "p": [
+      "Boş kalan koltuk kuaförün en pahalı kaybıdır. Panel randevudan önce müşteriye hatırlatma mesajı gönderebilir; metin kuaför diline göre hazırdır ve dilediğiniz gibi düzenlenir. Mesajlar kendi SMS sağlayıcınız (Netgsm, Verimor gibi), WhatsApp ya da e-posta bağlantısıyla gider; Türkçe karakterli mesajın kaç SMS’e bölüneceği yazarken görünür.",
+      "Gelmeyen müşteri “Gelmedi” olarak işaretlenir; böylece sık randevu kaçıran müşterileri listeden görür, onlara kapora isteyip istemeyeceğinize kendiniz karar verirsiniz. Mesaj kanallarının ayrıntısı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Randevu öncesi hatırlatma mesajı",
+      "Düzenlenebilir hazır mesaj metinleri",
+      "Kendi SMS firmanızla bağlantı",
+      "Gelmeyen müşteri listesi"
+     ]
+    },
+    {
+     "h2": "Uzman primi, ürün satışı ve gün sonu",
+     "p": [
+      "Çoğu salonda uzman, yaptığı işten ya da sattığı bakım ürününden prim alır. Prim oranını panelde belirlersiniz; tamamlanan randevulardan kendiliğinden hesaplanır ve ekip ekranında görünür. Randevuya hizmetin yanında kullanılan ya da satılan ürün de eklenir; ürün ve sarf stoku bu satıştan düşer.",
+      "Gün kapanırken kasa, uzman bazında ciro ve bekleyen ödemeler tek raporda toplanır. Salonunuzun sitesini de aynı panelden yönetirsiniz: [kuaför web sitesi](/kuafor-web-sitesi.html) temasındaki randevu formu doğrudan bu takvime bağlıdır."
+     ],
+     "liste": [
+      "Uzman bazında prim ve hakediş",
+      "Hizmet ve ürün satışı aynı randevuda",
+      "Ürün ve sarf stoku takibi",
+      "Gün, hafta ve ay ciro raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kuaför randevu sistemi ile berber randevu sistemi arasında fark var mı?",
+     "Aynı panel ikisine de uyar. Kayıt ekranında uzman, koltuk ve süre alanları vardır; berberde kısa süreli kesim ve sakal tıraşı, kuaförde uzun süren boya ve balyaj aynı takvimde yönetilir. Panelin dili kuaföre göredir; “usta” ya da “teknisyen” gibi servis kelimeleri görünmez."
+    ],
+    [
+     "Müşteri randevuyu kendisi alabilir mi?",
+     "Evet, sitenizdeki randevu formundan hizmet, uzman, gün ve saat seçerek talep bırakır. Talep panele düşer; siz kontrol edip randevu defterine işlersiniz. Telefonla aldığınız randevuları da aynı takvime yazarsınız."
+    ],
+    [
+     "Aynı saate iki randevu yazılmasını nasıl önlerim?",
+     "Randevu uzman, koltuk ve süreyle kaydedildiği için takvimde dolu saat görünür. Üç saatlik bir balyajın arasına başka iş yazmadan önce çakışmayı görürsünüz."
+    ],
+    [
+     "Uzman primleri nasıl hesaplanır?",
+     "Prim oranını panelden belirlersiniz. Ödemesi alınıp tamamlanan randevulardan uzman bazında prim hesaplanır ve ekip ekranında listelenir."
+    ],
+    [
+     "Boya formülünü nereye kaydederim?",
+     "Her randevudaki “Boya formülü / işlem notu” alanına. Not müşterinin kartında kalır; müşteri bir sonraki gelişinde hangi uzmana giderse gitsin formül görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "kuaför web sitesi",
+   "title": "Kuaför Web Sitesi: Randevu Formlu Hazır Kuaför Sitesi",
+   "description": "Kuaför ve berberler için randevu formlu hazır web sitesi: hizmet ve fiyat listesi, uzman tanıtımı, galeri ve harita. Randevu talepleri panele düşer.",
+   "h1": "Kuaför Web Sitesi",
+   "lead": "Hizmet ve fiyat listesi, uzman tanıtımı, galeri ve randevu formu hazır gelen kuaför sitesi. Randevu talebi doğrudan salonunuzun paneline düşer.",
+   "giris_h2": "İyi bir kuaför sitesinde neler olmalı?",
+   "giris": [
+    "Kuaför sitesine giren kişi genellikle üç şey arar: hangi hizmetler var ve yaklaşık ne kadar, salon nerede ve ne zaman açık, en hızlı nasıl randevu alırım. Instagram hesabı vitrin olarak işe yarar ama fiyat listesi, çalışma saatleri ve randevu formu orada dağınık kalır. OnlineKaydet’in kuaför web sitesi bu üç soruyu ilk ekranda cevaplayacak şekilde hazırlanır.",
+    "Site, salonunuzun yönetim paneline bağlıdır. Ziyaretçinin bıraktığı randevu talebi e-postada kaybolmaz; [kuaför randevu programındaki](/kuafor-randevu-programi.html) talepler listesine düşer, siz uzmanı ve koltuğu ayarlayıp randevu defterine işlersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmet ve fiyat listesi, uzman tanıtımı",
+     "p": [
+      "Saç kesimi, boya, röfle ve balyaj, fön, sakal tıraşı, keratin bakımı, gelin saçı ve çocuk tıraşı gibi hizmetleri süresi ve başlangıç fiyatıyla listelersiniz. Fiyatı değiştirmek için kimseye haber vermeniz gerekmez; panelden yazar, kaydedersiniz.",
+      "Ekip bölümünde her uzmanın fotoğrafı ve uzmanlık alanı yer alır: renk, kesim, bakım ya da gelin saçı. Müşteri randevu alırken isterse uzmanını seçer, “fark etmez” diyerek size de bırakabilir."
+     ],
+     "liste": [
+      "Süre ve başlangıç fiyatıyla hizmet kartları",
+      "Uzman fotoğrafı ve uzmanlık alanı",
+      "Paketler: gelin paketi, aylık bakım gibi",
+      "Hediye çeki ve kupon bölümü (isteğe bağlı)"
+     ]
+    },
+    {
+     "h2": "Randevu formu telefonda kolay doldurulur",
+     "p": [
+      "Kuaför sitesinin ziyaretçisi çoğunlukla telefondan gelir. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve randevu düğmesi. Randevu penceresinde müşteri hizmeti, uzmanı, günü ve saati seçer, adını ve telefonunu yazar.",
+      "Gelen talep panelde müşteri, uzman, tarih ve saat bilgisiyle görünür. Onayladığınızda müşteriye mesaj gönderebilirsiniz; SMS ya da WhatsApp için kendi sağlayıcınızı panelden bağlarsınız."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu düğmesi",
+      "Hizmet, uzman, gün ve saat seçimi",
+      "Talepler panelde tek listede",
+      "Onay ve hatırlatma mesajı (sağlayıcı bağlanınca)"
+     ]
+    },
+    {
+     "h2": "Galeri, yorum yerine gerçek işler, harita",
+     "p": [
+      "Kuaförde müşteriyi en çok ikna eden şey yapılmış işlerin fotoğrafıdır. Galeri bölümüne kendi çektiğiniz fotoğrafları yüklersiniz; temadaki örnek fotoğraflar sizin görsellerinizle değişir. Instagram bağlantısı ve sosyal medya hesaplarınız alt bilgide yer alır.",
+      "İletişim bölümünde adres, harita ve çalışma saatleri bulunur. Her bölümün yazısını, yazı tipini ve görselini panelden değiştirir, istemediğiniz bölümü kapatırsınız."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "Adres, harita ve çalışma saatleri",
+      "Sosyal medya bağlantıları",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Bakım ürünü satmak isterseniz",
+     "p": [
+      "Salonda kullandığınız şampuan, maske ya da şekillendirici gibi ürünleri sitede satmak isterseniz mağaza bölümünü açarsınız. Ürün sayfası, sepet ve “Hesabım” bölümü gelir; siparişler panelde, stok ürün ve sarf stokundan düşer.",
+      "Alan adınızı bağlamak ve siteyi yayına almak panelden yapılır. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet ve Hesabım",
+      "Kampanya ve kupon kodu",
+      "Sipariş ve stok aynı panelde",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kuaför web sitesi ne kadar sürede yayına girer?",
+     "Temayı seçip salon adı, adres, hizmetler ve fotoğrafları girdiğinizde site yayına hazırdır. Alan adınızı bağlamak panelden yapılır, kurulumda destek verilir."
+    ],
+    [
+     "Fiyat listesini ben güncelleyebilir miyim?",
+     "Evet. Hizmet adı, süresi, fiyatı ve açıklaması panelden değiştirilir; kaydettiğiniz anda sitede görünür."
+    ],
+    [
+     "Berber dükkânı için de uygun mu?",
+     "Evet. Hizmet listesini erkek kesimi, sakal tıraşı, çocuk tıraşı gibi işlerle doldurursunuz; randevu formu aynı şekilde çalışır."
+    ],
+    [
+     "Sitedeki randevu talepleri nereye gelir?",
+     "Salonunuzun paneline. Talep müşteri adı, telefonu, istediği hizmet, uzman, gün ve saatle listelenir; siz randevu defterine işlersiniz."
+    ],
+    [
+     "Sitede telefon numaram görünür mü?",
+     "Arama düğmesi numaranızı taşır; ziyaretçi tek dokunuşla sizi arar. Adres ve çalışma saatleri iletişim bölümünde yer alır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "kuaför muhasebe programı",
+   "title": "Kuaför Muhasebe Programı: Kasa, Prim ve Ürün Satışı",
+   "description": "Kuaför ve berberler için kasa ve muhasebe: randevu ödemesi, uzman primi, bakım ürünü satışı, kira ve sarf giderleri, gün sonu raporu. İlk 6 ay ücretsiz.",
+   "h1": "Kuaför Muhasebe ve Kasa Programı",
+   "lead": "Randevu ödemesi, uzman primi, ürün satışı ve salon giderleri tek kasada. Gün sonunda ne kazandığınızı hesap makinesi açmadan görürsünüz.",
+   "giris_h2": "Kuaförde para nereden girer, nereye çıkar?",
+   "giris": [
+    "Bir salonun geliri tek kalem değildir: kesim, boya, balyaj ve bakım hizmetleri, kasadaki bakım ürünü satışı, gelin paketi kaporası. Gider tarafında kira, elektrik ve su, boya ve oksidan gibi sarf malzemesi, uzman maaşı ve primi vardır. Bunlar ayrı defterde tutulunca ay sonunda kârı bulmak zorlaşır.",
+    "OnlineKaydet’te ödeme randevunun içinde alınır: randevu “Ödeme” adımına geldiğinde tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Randevunun kendisi [kuaför randevu programında](/kuafor-randevu-programi.html) yönetilir; bu sayfa paranın tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Randevu ödemesi kasaya nasıl düşer?",
+     "p": [
+      "Her randevuda hizmetler ve kullanılan ya da satılan ürün kalem kalem yazılır. Müşteri ödediğinde nakit, kart ya da havale seçilir; ödeme alınmadan randevu “Tamamlandı” olmaz. Böylece “yaptık ama parasını almayı unuttuk” durumu kalmaz.",
+      "Kısmi ödeme ya da sonra ödeyecek müşteri için kalan tutar kayıtta görünür; ödemesi kalan kayıtlar ayrı listelenir. Gelin paketinde alınan kapora da aynı kayda girer."
+     ],
+     "liste": [
+      "Hizmet ve ürün kalemleri aynı randevuda",
+      "Nakit, kart ve havale ayrımı",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Ödeme alınmadan randevu kapanmaz"
+     ]
+    },
+    {
+     "h2": "Uzman primi ve hakediş",
+     "p": [
+      "Salonlarda yaygın düzen, uzmanın yaptığı hizmetten ya da sattığı üründen yüzde prim almasıdır. Prim oranını panelde belirlersiniz; tamamlanan randevulardan uzman bazında hesaplanır. Ay sonunda kimin ne kadar ciro yaptığı ve ne kadar prim hak ettiği ekip ekranında hazırdır.",
+      "Personel maaşları sabit gider olarak girilir. Ekip yönetiminin ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Uzman bazında ciro",
+      "Prim oranı panelden ayarlanır",
+      "Maaş sabit gider olarak kaydedilir",
+      "Aylık hakediş listesi"
+     ]
+    },
+    {
+     "h2": "Sarf malzemesi, ürün stoku ve giderler",
+     "p": [
+      "Boya, oksidan, maske ve şampuan gibi sarf malzemeleri ile satılan bakım ürünleri “Ürün ve Sarf Stoku” bölümünde tutulur. Satış randevuya eklendiğinde stok düşer; azalan ürün için uyarı alırsınız. Malzeme alımı gider olarak girilir.",
+      "Kira, elektrik, su ve internet gibi sabit giderleri bir kez tanımlarsınız. Gelir ve gider karşılaştırması, nakit akışı ve kâr zarar özeti raporlarda görünür."
+     ],
+     "liste": [
+      "Ürün ve sarf stoku",
+      "Azalan ürün uyarısı",
+      "Sabit gider tanımı",
+      "Kâr zarar ve nakit akışı özeti"
+     ]
+    },
+    {
+     "h2": "Mali müşavirinizle çalışma",
+     "p": [
+      "Panel, salonunuzun günlük kasa ve borç takibi içindir; resmi defter ve beyanname işlerini mali müşaviriniz yapmaya devam eder. Ay sonunda gelir, gider ve KDV özetini Excel olarak indirip müşavirinize gönderebilir ya da ona yalnızca okuyabileceği bir erişim bağlantısı verebilirsiniz.",
+      "E-fatura ya da e-arşiv kesiyorsanız fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık özet Excel olarak",
+      "Müşavire salt okunur erişim",
+      "KDV raporu",
+      "E-fatura için entegratör bağlantısı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kuaför muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Günlük kasa, ödeme, prim ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır; ay sonu özetini ona Excel olarak verirsiniz."
+    ],
+    [
+     "Kartla alınan ödemeyi ayrı görebilir miyim?",
+     "Evet. Her ödemede nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrı görünür."
+    ],
+    [
+     "Bakım ürünü satışı nasıl kaydedilir?",
+     "Satış randevunun kalemlerine ürün olarak eklenir ya da mağaza bölümünden sipariş olarak gelir. Her iki durumda stok düşer ve tutar kasaya girer."
+    ],
+    [
+     "Uzman primi otomatik mi hesaplanır?",
+     "Prim oranını bir kez belirlersiniz; ödemesi alınıp tamamlanan randevulardan uzman bazında hesaplanır ve ekip ekranında listelenir."
+    ],
+    [
+     "Veresiye ya da sonra ödeyen müşteriyi nasıl takip ederim?",
+     "Ödeme eksik kalırsa kalan tutar randevu kaydında durur; ödemesi kalan kayıtlar listesinde görünür."
+    ]
+   ]
+  }
+ }
+}

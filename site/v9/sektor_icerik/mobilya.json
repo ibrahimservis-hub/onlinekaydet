@@ -1,0 +1,296 @@
+{
+ "k": "mobilya",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "mobilya programı": 50,
+   "mobilya sipariş takip programı": 10,
+   "marangoz programı": 10,
+   "mobilya imalat programı": 10,
+   "mobilya üretim takip programı": 10,
+   "mobilya yazılımı": 0,
+   "mobilya satış programı": 0
+  },
+  "web": {
+   "mobilya sitesi": 320,
+   "mobilya web sitesi": 40,
+   "marangoz web sitesi": 0
+  },
+  "muh": {
+   "mobilya muhasebe programı": 10
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "mobilya programı",
+   "title": "Mobilya Programı: Sipariş, Atölye ve Teslimat Takibi",
+   "description": "Mobilya programı: ölçüye özel ve hazır mobilya siparişleri, renk ve seçenek, atölyede imalat, malzeme stoku, paketleme, elden teslim ve kargo takibi.",
+   "h1": "Mobilya ve Marangoz Atölyesi için Sipariş Takip Programı",
+   "lead": "Mağazadan, siteden, telefondan gelen her mobilya siparişi tek listede: ölçü, renk, kapora, atölye, sevkiyat ve teslim. Marangoz ve mobilya atölyeleri için, ilk 6 ay ücretsiz.",
+   "giris_h2": "Bir gardırop siparişi atölyede kaç elden geçer?",
+   "giris": [
+    "Mobilya atölyesinde bir sipariş çoğu zaman ölçüyle başlar. Müşterinin evine gidilir, duvar ve niş ölçüleri alınır, kapak rengi, kulp ve iç bölmeler konuşulur. Kapora alındıktan sonra levha ve aksesuar hazırlanır, atölyede kesim, bantlama ve montaj yapılır. Ardından parçalar paketlenir, teslimat günü ayarlanır, montaj ekibi adrese gider. Aynı hafta mağazadan hazır bir sehpa satılır, siteden bir TV ünitesi sipariş edilir, eski bir dolabın menteşesi onarıma gelir. Bu işler defterde ve telefon mesajlarında dağılınca hangi siparişin nerede beklediği kaybolur.",
+    "Mobilya programında her iş bir sipariş kaydıdır. Sipariş beş adımla ilerler: Yeni sipariş, Ödeme onayı, Hazırlanıyor, Kargoda, Teslim edildi. İade ve İptal ayrı durumlar olarak tutulur. Kayıtta müşteri, teslim alan, teslimat adresi, kanal, kargo firması ya da elden teslim, takip no ve tahmini teslim tarihi yazılıdır. Sipariş kalemlerinde her ürünün renk ve seçeneği ayrı satırdadır, ölçüler sipariş notunda durur. Kapora ve kalan ödemenin nasıl tutulduğu [mobilya muhasebe programı](/mobilya-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Siparişin geldiği kanal ve ölçü notu",
+     "p": [
+      "Her siparişte Kanal alanı vardır: web sitesi, pazaryeri, telefon / WhatsApp ya da mağaza. Böylece bir siparişin nereden geldiğini kayda bakarak görürsünüz. Ölçüye özel işlerde duvar, niş ve tavan ölçüleri, kapak ve gövde rengi, kulp modeli sipariş notuna yazılır; ölçü fotoğrafları kayda eklenir.",
+      "Sipariş kalemlerinde ürün adı, adet, fiyat ve renk / seçenek bilgisi ayrı satırlardır. Mutfak dolabı, gardırop ya da yatak başlığı gibi birden fazla parçalı işler tek siparişte toplanır."
+     ],
+     "liste": [
+      "Kanal: site, pazaryeri, telefon, mağaza",
+      "Ölçü ve renk notu",
+      "Ölçü fotoğrafları",
+      "Renk ve seçenekli kalemler",
+      "Çok parçalı siparişler"
+     ]
+    },
+    {
+     "h2": "Atölyede imalat ve malzeme stoku",
+     "p": [
+      "Ödeme onayı gelen sipariş Hazırlanıyor adımına geçer ve hazırlayan kişi atanır. Atölye Takibi imalattaki siparişleri adımlarıyla listeler, tahmini teslim tarihi yaklaşanlar öne çıkar. Ustanız hangi işin önce bitmesi gerektiğini listeden görür.",
+      "Levha, kenar bandı, kulp, menteşe, ray ve vida malzeme stokunda tutulur. Siparişe eklenen ürün stoktan düşer, azalan malzeme için uyarı alırsınız. Kesim planını kendi yazılımınızda ya da ustanızın elinde yaparsınız; panel sipariş ve malzeme takibi içindir."
+     ],
+     "liste": [
+      "Hazırlayan ataması",
+      "Atölye Takibi",
+      "Tahmini teslim tarihi",
+      "Levha ve aksesuar stoku"
+     ]
+    },
+    {
+     "h2": "Paketleme, sevkiyat ve elden teslim",
+     "p": [
+      "Paketleme kontrol listesinde dört madde işaretlenir: stoktan düşüldü, koli etiketi basıldı, kargo barkodu yapıştırıldı, fatura koliye eklendi. Eksik madde kayıtta açık görünür, unutulan fatura ya da etiket sevkiyattan önce fark edilir.",
+      "Kargoyla gidecek siparişte kargo firması ve takip no yazılır; kargo firmanızı bağlamanın ayrıntısı [kargo entegrasyonu](/kargo-entegrasyonu.html) sayfasında. Montajla teslim edilecek işlerde Elden teslim seçilir, Günün İş Haritası o günkü teslimat adreslerini gösterir."
+     ],
+     "liste": [
+      "Paketleme kontrol listesi",
+      "Kargo firması ve takip no",
+      "Elden teslim seçeneği",
+      "Günün İş Haritası"
+     ]
+    },
+    {
+     "h2": "Teslim, iade ve onarım işleri",
+     "p": [
+      "Montaj bitip kalan ödeme alınınca sipariş Teslim edildi adımına geçer; kalan tutar varken panel bu adıma izin vermez. Kurulmuş mobilyanın fotoğrafı kayda eklenebilir. Müşteri bir parçayı geri gönderirse kayıt İade durumuna alınır, vazgeçilen sipariş İptal olarak kapanır.",
+      "Menteşe ayarı, kapak değişimi ya da çekmece rayı onarımı gibi işler de sipariş olarak açılır ve müşterinin adıyla kaydedilir; aynı müşterinin önceki siparişleri adıyla aranınca listelenir. Mağazalı site tarafı [mobilya web sitesi](/mobilya-web-sitesi.html) sayfasında, sektörün tüm sayfaları [mobilya sektör sayfasında](/sektor-mobilya.html)."
+     ],
+     "liste": [
+      "Teslim fotoğrafı",
+      "İade durumu",
+      "İptal durumu",
+      "Onarım siparişi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mobilya programı ölçüye özel işlere uygun mu?",
+     "Evet. Ölçüler, renk ve kulp seçimi sipariş notunda ve kalemlerde tutulur; sipariş ölçüden teslime kadar beş adımla izlenir."
+    ],
+    [
+     "Kesim listesi ya da çizim hazırlıyor mu?",
+     "Hayır. Panel sipariş, malzeme stoku, teslimat ve tahsilat takibi yapar. Kesim planını ve çizimi kendi yazılımınızda hazırlarsınız."
+    ],
+    [
+     "Montajla teslim ettiğim siparişler kargo gibi mi görünür?",
+     "Kargo firması yerine Elden teslim seçersiniz. Teslimat adresi Günün İş Haritası'nda görünür, takip no alanını boş bırakırsınız."
+    ],
+    [
+     "Mağazadan satılan hazır ürünler de aynı listede mi?",
+     "Evet. Kanal alanında Mağaza seçilir; siteden, pazaryerinden ve telefondan gelen siparişlerle aynı listede durur."
+    ],
+    [
+     "Ustalara prim hesaplıyor mu?",
+     "Mobilya siparişlerinde prim hesabı yoktur. Her siparişin hazırlayanı kayıtta yazılıdır, kimin hangi işi yaptığını görürsünüz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "mobilya web sitesi",
+   "title": "Mobilya Web Sitesi: Mağazalı Hazır Mobilya Sitesi",
+   "description": "Mobilya web sitesi: ölçüye özel mutfak ve gardırop tanıtımı, ürün ve renk seçenekli mağaza, kartla ya da havaleyle ödeme, ölçü talep formu.",
+   "h1": "Mağazalı Mobilya Web Sitesi",
+   "lead": "Ölçüye özel işlerinizi tanıtan, hazır ürünlerinizi renk ve seçenekleriyle satan, ölçü talebi toplayan mobilya sitesi. Siparişler panelinize düşer.",
+   "giris_h2": "Mobilya alan kişi sitenizde ne arar?",
+   "giris": [
+    "Mobilya arayan kişi iki şeyden birini ister. Ya hazır bir ürünü görüp fiyatını, ölçüsünü ve renk seçeneklerini öğrenmek ister, ya da evine göre yapılacak bir mutfak, gardırop veya TV ünitesi için kimin iş yaptığını araştırır. İlk grup ürün sayfasına, fotoğraflara ve teslim süresine bakar. İkinci grup daha önce yapılmış işlerin fotoğraflarına, kullanılan malzemeye ve ölçüye kimin geleceğine bakar. Mobilya web sitesi bu iki ziyaretçiyi aynı sitede karşılar: bir yanda mağaza, bir yanda ölçüye özel işler ve talep formu.",
+    "Site panelinize bağlıdır. Mağazadan verilen sipariş Kanal alanı web sitesi olarak sipariş listenize düşer, ölçü talebi formu da panelde listelenir. Ürün, fiyat, stok ve renk seçenekleri panelden girilir, sitede aynı anda güncellenir. Siparişlerin atölyede ve teslimatta nasıl ilerlediği [mobilya programı](/mobilya-servis-takip-programi.html) sayfasında anlatılıyor. Talep kendiliğinden onaylanmaz; ölçü gününü siz belirler, müşteriyi arayıp randevuyu kesinleştirirsiniz. Aynı semtteki ölçüleri aynı güne koyarak atölyeden uzak kaldığınız saatleri azaltırsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Mağaza, renk seçenekleri ve ödeme",
+     "p": [
+      "Hazır ürünleri mağazada kategori ve marka filtresiyle listelersiniz. Bir ürünün renk ya da ölçü seçenekleri ayrı fiyat ve stokla tanımlanabilir; ziyaretçi seçeneği seçmeden sepete ekleyemez. Stokta olmayan seçenek sitede açıkça görünür.",
+      "Ödeme yöntemlerini siz seçersiniz: kredi ya da banka kartı, havale / EFT, kapıda nakit ya da kapıda kartla. Müşteri üye olup siparişini Hesabım sayfasından takip edebilir."
+     ],
+     "liste": [
+      "Kategori ve marka filtresi",
+      "Renk ve ölçü seçenekleri",
+      "Seçeneğe göre stok",
+      "Kart, havale, kapıda ödeme",
+      "Müşteri hesabı"
+     ]
+    },
+    {
+     "h2": "Ölçüye özel işler ve galeri",
+     "p": [
+      "Mutfak, gardırop, ölçüye özel mobilya, montaj ve onarım için ayrı bölümler açarsınız. Galeriye kendi atölyenizden çıkan işlerin fotoğraflarını koyarsınız; temadaki örnek görseller sizinkilerle değişir.",
+      "Kullandığınız levha, kapak ve aksesuar türlerini kısa açıklamalarla anlatabilirsiniz. Ölçü alma ve montajın nasıl yapıldığını adım adım yazmak, ziyaretçinin aklındaki soruları önceden cevaplar. Siparişten teslime kadar geçen ortalama süreyi kendi deneyiminize göre yazabilirsiniz."
+     ],
+     "liste": [
+      "Mutfak ve gardırop bölümleri",
+      "Montaj ve onarım",
+      "Kendi iş fotoğraflarınız",
+      "Malzeme açıklamaları"
+     ]
+    },
+    {
+     "h2": "Talep formu, yorumlar ve mobil görünüm",
+     "p": [
+      "Ölçü talep formunda adres, istenen ürün türü, yaklaşık ölçü ve uygun gün sorulur; alanları panelden düzenlersiniz. Mobil görünümde altta arama ve talep düğmeleri sabit durur. Sitede canlı destek sohbeti açarsanız ziyaretçi “bu dolabın derinliği kaç santim?” gibi sorusunu yazar, siz panelden cevaplarsınız.",
+      "Ürün sayfalarına müşteriler fotoğraflı yorum bırakabilir, yorumu siz onaylarsınız. Stokta olmayan ürün için ziyaretçi telefonunu bırakır, ürün stoğa girince SMS ile haber verilir."
+     ],
+     "liste": [
+      "Ölçü talep formu",
+      "Mobil alt çubuk",
+      "Canlı destek sohbeti",
+      "Fotoğraflı ürün yorumları",
+      "Stoğa girince haber ver"
+     ]
+    },
+    {
+     "h2": "Pazaryeri, kupon, alan adı ve SEO",
+     "p": [
+      "Ürünlerinizi pazaryerinde de satıyorsanız bağlantının nasıl kurulduğu [pazaryeri entegrasyonu](/pazaryeri-entegrasyonu.html) sayfasında anlatılıyor. Sezon indirimi ya da ilk sipariş için kupon kodu tanımlayabilirsiniz.",
+      "Kendi alan adınızı bağlar, sayfa başlıklarını ve açıklamalarını SEO alanlarından yazarsınız. KVKK, çerez, mesafeli satış ve iade metinleri hazır gelir. Paket fiyatları [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Pazaryeri bağlantısı",
+      "Kupon kodu",
+      "Kendi alan adınız",
+      "SEO alanları",
+      "Mesafeli satış ve iade metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mobilya web sitesinde ürün satabilir miyim?",
+     "Evet. Site mağazayla gelir; ürün, fiyat, stok ve renk seçeneklerini panelden girersiniz, siparişler panelinize düşer."
+    ],
+    [
+     "Ölçüye özel işler için fiyat yazmam gerekir mi?",
+     "Hayır. Bu işleri tanıtım bölümü ve ölçü talep formuyla anlatırsınız; fiyatı ölçüden sonra verirsiniz."
+    ],
+    [
+     "Kapıda ödeme seçeneği var mı?",
+     "Evet. Kapıda nakit ve kapıda kartla ödemeyi açabilir ya da kapatabilirsiniz; kart ve havale de seçilebilir."
+    ],
+    [
+     "Büyük ürünlerde kargo yerine kendim teslim edebilir miyim?",
+     "Evet. Siparişte Elden teslim seçersiniz; teslimat gününü müşteriyle siz ayarlarsınız."
+    ],
+    [
+     "Mağazayı arayacak kişi numarayı nerede bulur?",
+     "Arama düğmeleri numaranızı taşır, ziyaretçi dokunarak arar. Atölye ve mağaza adresi iletişim bölümünde haritayla görünür."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "mobilya muhasebe programı",
+   "title": "Mobilya Muhasebe Programı: Kapora, Levha ve Kasa",
+   "description": "Mobilya muhasebe programı: sipariş kaporası ve kalan ödeme, kargo ücreti, levha ve aksesuar gideri, verilen çek, bekleyen tahsilat, KDV raporu.",
+   "h1": "Mobilya Atölyesi Muhasebe Programı",
+   "lead": "Kapora, teslimde alınan kalan ödeme, levha ve kumaş faturaları, kereste tüccarına verilen çekler aynı panelde. Hangi siparişin parasının tamamlandığını listeden görürsünüz.",
+   "giris_h2": "Mobilyada para iki kez gelir, malzeme önce çıkar",
+   "giris": [
+    "Ölçüye özel mobilyada müşteri siparişi verirken kapora öder, kalanını teslimde ya da montajdan sonra verir. Atölye ise bu arada levha, kenar bandı, kumaş, sünger ve aksesuar alır; bunların bir kısmı peşin, bir kısmı çekle ödenir. Mağazadan satılan hazır ürünlerde para tek seferde gelir ama kartla, havaleyle ya da kapıda ödemeyle farklı yerlere düşer. Siteden gelen siparişte kargo ücreti ayrıca eklenir. Bu hareketler ayrı defterlerde tutulunca kasadaki paranın hangi siparişe ait olduğu belirsizleşir.",
+    "Panelde ödeme siparişin içinde alınır. Sipariş toplamı kalemlerin ara toplamı ile kargo ücretinden oluşur; kapora ve sonraki ödemeler nakit, kart ya da havale olarak girilir, kalan tutar kayıtta görünür. Kalan tutar sıfırlanmadan sipariş Teslim edildi adımına alınamaz, ödemesiz filtresi parası eksik kalan siparişleri tek listede toplar. Kasa her ödemede güncellenir, gün sonunda kasa sayımı beklenen ile sayılan tutarı karşılaştırır. Siparişin atölyede ve teslimatta nasıl ilerlediği [mobilya programı](/mobilya-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora, kalan ödeme ve kargo ücreti",
+     "p": [
+      "Sipariş kalemleri ara toplamı oluşturur, kargo ücreti ayrı satır olarak eklenir. Kapora alındığında ödeme olarak girilir ve sipariş Ödeme onayı adımına geçebilir; kalan tutar teslimde alınır. Hazır ürünlerde ödeme tek seferde girilir, kapıda ödemede tahsilat teslimattan sonra kayda yazılır.",
+      "Kalanı olan müşteriler ödemesi kalan listesinde görünür. Ödemesiz filtresi kalanı tahsil edilmemiş siparişleri gösterir; montajı biten ama parası eksik işler burada görünür, hangi müşteriyi arayacağınızı buradan seçersiniz. Teslimde kalan alınınca sipariş kapanır."
+     ],
+     "liste": [
+      "Ara toplam ve kargo ücreti",
+      "Kapora girişi",
+      "Kalan tutar",
+      "Ödemesi kalan kayıtlar listesi",
+      "Ödemesiz filtresi"
+     ]
+    },
+    {
+     "h2": "Levha, kumaş ve aksesuar giderleri",
+     "p": [
+      "Levha, kenar bandı, kumaş, sünger, boya, kulp ve menteşe alımları gider olarak kategoriyle girilir; atölye kirası, elektrik, nakliye ve montaj yevmiyesi de ayrı kategorilerdir. Malzeme stoku panelde tutulur, siparişe eklenen ürün stoktan düşer.",
+      "Kasa, banka ve POS hesaplarını ayrı izlersiniz. Banka ekstresi CSV olarak içe aktarılır, hareketler eşleştirilir. Dövizle fiyatlanan aksesuar için TCMB kuru panelde görünür. Böylece bir ayda levhaya ve aksesuara ne kadar ödediğinizi kategoriden görürsünüz."
+     ],
+     "liste": [
+      "Malzeme gider kategorileri",
+      "Atölye ve nakliye giderleri",
+      "Malzeme stoku",
+      "Banka ekstresi içe aktarma"
+     ]
+    },
+    {
+     "h2": "Çek, senet ve bekleyen tahsilat",
+     "p": [
+      "Kereste ya da levha tedarikçisine verdiğiniz çekler çek-senet portföyüne ödenecek olarak vadesiyle girilir; müşteriden aldığınız çekler portföyde, tahsil edildi ya da ciro edildi olarak izlenir.",
+      "Toplu iş veren otel, ofis ya da müteahhit müşterilerin siparişleri kalan tutarlarıyla ödemesi kalan filtresinde listelenir. Ödeme geldikçe ilgili siparişe işlersiniz."
+     ],
+     "liste": [
+      "Verilen çekler",
+      "Alınan çekler ve ciro",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Kâr-zarar, KDV ve mali müşavir",
+     "p": [
+      "Kâr-zarar ve nakit akışı raporu ay ay gelir ve gideri gösterir; aylık bütçe girip gerçekleşenle karşılaştırırsınız. KDV raporu hazırdır, faturalar panelde hazırlanıp anlaştığınız entegratöre aktarılır.",
+      "Mali müşavirinize salt okunur erişim verebilir ya da aylık Excel paketini gönderebilirsiniz; defter ve beyanname onun işidir. Sektörün diğer sayfaları [mobilya sektör sayfasında](/sektor-mobilya.html)."
+     ],
+     "liste": [
+      "Kâr-zarar ve nakit akışı",
+      "Aylık bütçe",
+      "KDV raporu",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mobilya muhasebe programında kapora nasıl izlenir?",
+     "Kapora siparişin içinde ödeme olarak girilir; sipariş toplamından düşülür, kalan tutar kayıtta görünür."
+    ],
+    [
+     "Ödemesi eksik sipariş kapanır mı?",
+     "Hayır. Kalan tutar varken sipariş Teslim edildi adımına alınmaz. Ödemesiz filtresi parası eksik kalanları listeler."
+    ],
+    [
+     "Kapıda ödeme alınan siparişler kasaya nasıl düşer?",
+     "Kapıda nakit kasaya, kapıda kartla alınan tutar POS hesabına ödeme olarak girilir; kasa sayımında görünür."
+    ],
+    [
+     "Kereste tüccarına verdiğim çeki takip edebilir miyim?",
+     "Evet. Ödenecek çek olarak vadesiyle girilir, vadesi yaklaşan çekler listede öne çıkar."
+    ],
+    [
+     "E-fatura panelden mi kesilir?",
+     "Fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; resmi gönderim entegratör üzerinden olur."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "k": "cam_dograma",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "cam balkon programı": 140,
+   "pvc programı": 20,
+   "alüminyum doğrama programı": 10,
+   "pvc imalat programı": 0,
+   "pvc teklif programı": 0,
+   "pvc kapı pencere programı": 0
+  },
+  "web": {
+   "pvc web sitesi": 0,
+   "pvc firması web sitesi": 0,
+   "cam balkon web sitesi": 0
+  },
+  "muh": {
+   "pvc muhasebe programı": 0,
+   "cam balkon muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "cam balkon programı",
+   "title": "Cam Balkon Programı: PVC, Ölçü, Teklif ve Montaj Takibi",
+   "description": "Cam balkon programı: ölçü ve keşif notu, PVC ve cam balkon teklifi, sipariş onayı, atölye ve montaj takibi, profil ve cam stoku, teslim tutanağı.",
+   "h1": "Cam Balkon ve PVC Doğrama İş Takip Programı",
+   "lead": "Ölçüye gidilen her iş bir dosya: ölçüler, teklif, onay, atölye, montaj ve teslim aynı yerde. PVC pencere, cam balkon, tamir ve cam değişimi işleri için, ilk 6 ay ücretsiz.",
+   "giris_h2": "Doğramada bir iş ölçüyle başlar, montajla biter",
+   "giris": [
+    "Cam ve doğrama firmasında iş çoğunlukla bir ölçü randevusuyla başlar. Balkon ölçülür, pencere sayısı ve açılım yönleri not edilir, müşteriyle profil serisi, cam tipi ve renk konuşulur. Ardından teklif hazırlanır, müşteri birkaç firmadan fiyat alıp geri döner. Onay gelince profil ve cam siparişi verilir, atölyede imalat yapılır, montaj ekibi gün belirleyip sahaya çıkar. Bu arada bir müşterinin menteşesi ayara ihtiyaç duyar, başka birinin kırılan camı değişir. Ölçüler kâğıtta, teklifler telefonda kalınca hangi işin hangi aşamada olduğu karışır.",
+    "Cam balkon programı her işi bir dosya olarak tutar. Dosya beş adımla ilerler: Yeni talep, Teklif, Onay, Çalışma sürüyor, Teslim / kapanış. Dosyada müşteri, sorumlu, iş türü, açılış ve hedef teslim tarihi yazılıdır; ölçüler ve seçimler iş notunda durur. Hizmet kalemleri ile malzeme ve masraflar ayrı listelenir, sözleşme ve teslim tutanağı belgeler listesinden işaretlenir. Atölye Takibi açık işleri adımlarıyla gösterir. Kapora, kalan ödeme ve profil gideri tarafı [PVC muhasebe programı](/cam-dograma-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Ölçü ve keşif notu",
+     "p": [
+      "Talep dosyası açılırken iş türü yazılır: PVC pencere ve kapı, cam balkon, sineklik, tamir ve ayar ya da cam değişimi. Ölçüye gidildiğinde her açıklığın eni, boyu, açılım yönü, profil serisi, cam tipi ve renk iş notuna yazılır; balkonun ve pencerelerin fotoğrafları dosyaya eklenir.",
+      "Aynı müşterinin önceki işleri müşterinin kayıtlarında durur. Site yönetimi ya da müteahhit gibi birden fazla daire için iş veren müşterilerin dosyaları müşterinin adıyla aranınca birlikte görünür."
+     ],
+     "liste": [
+      "İş türü: PVC, cam balkon, tamir, cam değişimi",
+      "Ölçü, açılım ve renk notu",
+      "Keşif fotoğrafları",
+      "Müşterinin önceki dosyaları"
+     ]
+    },
+    {
+     "h2": "Teklif, onay ve sözleşme",
+     "p": [
+      "Teklif adımında metrekare ya da adetle hizmet kalemleri ve malzemeler fiyatlanır. Fiyat teklifi müşteriye onay bağlantısıyla gönderilebilir; müşteri telefonundan onaylar ya da reddeder, size bildirim gelir. Ayrıntı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında.",
+      "Onaylanan dosya Onay adımına geçer, sözleşme imzalandığında belgeler listesinde işaretlenir. Bekleyen teklifler ayrı görünür; birkaç firmadan fiyat alan müşteriyi zamanında ararsınız."
+     ],
+     "liste": [
+      "Metrekare ve adetle kalemler",
+      "Onay bağlantılı teklif",
+      "Bekleyen teklifler",
+      "Sözleşme imzalandı işareti"
+     ]
+    },
+    {
+     "h2": "Atölye, montaj ve hedef tarih",
+     "p": [
+      "Çalışma sürüyor adımında dosyanın sorumlusu ve hedef montaj tarihi bellidir. Atölye Takibi imalattaki ve montaj bekleyen işleri listeler, Günün İş Haritası bugün hangi adreste montaj olduğunu gösterir. Hedef tarihi yaklaşan dosyalar öne çıkar.",
+      "Profil, cam, aksesuar ve fitil profil ve cam stokunda tutulur; dosyaya eklenen malzeme stoktan düşer, azalan ürün için uyarı alırsınız. Panel iş ve malzeme takibi yapar; kesim listesi ya da profil optimizasyonunu kendi imalat yazılımınızda hazırlarsınız."
+     ],
+     "liste": [
+      "Sorumlu ve hedef montaj tarihi",
+      "Atölye Takibi",
+      "Günün İş Haritası",
+      "Profil ve cam stoku"
+     ]
+    },
+    {
+     "h2": "Teslim tutanağı, tamir ve ayar işleri",
+     "p": [
+      "Montaj bitince son durum fotoğraflanır, teslim tutanağı imzalatılır ve dosya Teslim / kapanış adımına geçer. Belgeler listesinde eksik kalan madde açık görünür.",
+      "Teslimden sonra gelen menteşe ayarı, fitil değişimi ya da kırık cam işi yeni bir dosya olarak açılır ve aynı müşterinin adıyla açılır. Müşteriye montaj günü ya da ölçü randevusu için mesaj gönderebilirsiniz. Sektörün diğer sayfaları [cam ve doğrama sektör sayfasında](/sektor-cam-dograma.html)."
+     ],
+     "liste": [
+      "Teslim fotoğrafları",
+      "Teslim tutanağı",
+      "Tamir ve ayar dosyası",
+      "Montaj günü mesajı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Cam balkon programı kesim listesi çıkarır mı?",
+     "Hayır. Panel ölçü notu, teklif, sipariş, montaj ve tahsilat takibi içindir. Kesim listesi ve profil optimizasyonunu kendi imalat yazılımınızda yaparsınız."
+    ],
+    [
+     "Ölçüleri nereye kaydederim?",
+     "Dosyanın iş notuna; her açıklığın ölçüsü, açılım yönü, cam tipi ve renk burada durur. Fotoğrafları da dosyaya eklersiniz."
+    ],
+    [
+     "Teklifi müşteri telefonundan onaylayabilir mi?",
+     "Onay bağlantılı teklif gönderirseniz müşteri onaylar ya da reddeder, size bildirim gelir. Bu özellik Kurumsal pakettedir."
+    ],
+    [
+     "Montaj bekleyen işleri nasıl görürüm?",
+     "Atölye Takibi ve dosya listesi işleri adımlarıyla gösterir; hedef montaj tarihi yaklaşanlar öne çıkar."
+    ],
+    [
+     "Garanti kapsamındaki ayar işlerini nasıl takip ederim?",
+     "Ayar ya da tamir için yeni dosya açılır; müşterinin adıyla arayınca ilk montajın tarihi ve kalemleri de listelenir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "cam balkon web sitesi",
+   "title": "PVC ve Cam Balkon Web Sitesi: Ölçü Talepli Hazır Site",
+   "description": "PVC ve cam balkon web sitesi: pencere, kapı, cam balkon ve tamir hizmetleri, montaj fotoğrafları, ücretsiz ölçü talep formu. Talepler panelinize düşer.",
+   "h1": "PVC ve Cam Balkon Web Sitesi",
+   "lead": "Cam balkon ve PVC hizmetleri, yaptığınız montajların fotoğrafları, çalışma bölgesi ve ölçü talep formu hazır gelen doğrama sitesi.",
+   "giris_h2": "Cam balkon yaptıracak kişi sitede neyi karşılaştırır?",
+   "giris": [
+    "Cam balkon ya da PVC pencere yaptıracak kişi genellikle birkaç firmayı karşılaştırır. Yapılmış işlerin fotoğraflarına bakar, katlanır mı sürme mi olacağını, ısıcam ile tek cam arasındaki farkı ve montajın kaç gün süreceğini anlamaya çalışır. Fiyatı ölçüden önce öğrenemeyeceğini bilir, bu yüzden ölçüye kimin ne kadar çabuk geleceğine bakar. Cam balkon web sitesi bu karşılaştırmada öne çıkmanız için kurulur: sistemlerin açıklaması, montaj fotoğrafları, garanti bilgisi ve ölçü talebi.",
+    "Site firmanızın paneline bağlıdır. Ziyaretçi formda adresini, yaptırmak istediği işi, yaklaşık ölçüyü ya da pencere sayısını ve uygun günü yazar; talep panelde listelenir. Siz ölçü gününü belirleyip müşteriyi arar ve bir iş dosyası açarsınız. Talep kendiliğinden onaylanmaz, ölçü rotanızı siz planlarsınız. Aynı semtteki ölçüleri aynı güne toplayarak yolda geçen vakti de kısaltırsınız. Dosyanın ölçüden montaja nasıl ilerlediği [cam balkon programı](/cam-dograma-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve sistemler",
+     "p": [
+      "PVC pencere ve kapı, katlanır ve sürme cam balkon, sineklik, tamir ve ayar, cam değişimi gibi hizmetleri ayrı kartlarla gösterirsiniz. Her sistemin nasıl çalıştığını, hangi cam seçeneklerinin olduğunu ve hangi balkonlara uygun olduğunu kısa açıklamalarla anlatırsınız.",
+      "Çalıştığınız profil ve aksesuar markalarını bir bölümde sıralayabilirsiniz. Her kartın yazısı, yazı tipi ve görseli panelden değiştirilir."
+     ],
+     "liste": [
+      "PVC, cam balkon, sineklik kartları",
+      "Tamir, ayar ve cam değişimi",
+      "Sistem ve cam seçenekleri",
+      "Kullandığınız markalar"
+     ]
+    },
+    {
+     "h2": "Montaj galerisi ve çalışma bölgesi",
+     "p": [
+      "Galeriye kendi yaptığınız montajların fotoğraflarını koyarsınız; temadaki örnek görseller sizinkilerle değişir. Bir balkonun cam balkon öncesi ve sonrası görüntüsü, kapalı ve açık hali yan yana konduğunda ziyaretçi ne alacağını görür.",
+      "Hizmet verdiğiniz ilçeleri bir bölümde listelersiniz; atölyenizin yeri haritada görünür. Uzak ilçeler için ölçü günü ayrı planlanıyorsa bunu da yazabilirsiniz. Garanti süresini ve montaj sonrası servis koşullarını açıkça yazmak güven verir."
+     ],
+     "liste": [
+      "Kendi montaj fotoğraflarınız",
+      "Önce ve sonra görselleri",
+      "Çalışma bölgesi ve harita",
+      "Garanti bilgisi"
+     ]
+    },
+    {
+     "h2": "Ölçü talep formu ve mobil görünüm",
+     "p": [
+      "Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve ölçü talebi düğmesi. Formda adres, iş türü, yaklaşık ölçü ya da pencere sayısı ve uygun gün sorulur; alanları panelden düzenlersiniz.",
+      "Ziyaretçi fotoğraf eklemek isterse balkonun ve pencerelerin görüntüsünü sonradan WhatsApp ile isteyebilirsiniz; ölçüye gitmeden önce işin kapsamını anlarsınız. Sitede canlı destek sohbeti açarsanız ziyaretçi “ısıcam mı tek cam mı?” gibi sorularını yazar, siz panelden cevaplarsınız. Talep geldiğinde müşteriye “talebiniz alındı” mesajı, ölçü günü kesinleşince bilgi mesajı gönderebilirsiniz."
+     ],
+     "liste": [
+      "Mobilde alt çubuktan ölçü talebi",
+      "İş türü ve ölçü soran form",
+      "Canlı destek sohbeti",
+      "Talep ve randevu mesajı"
+     ]
+    },
+    {
+     "h2": "Alan adı, SEO ve yasal metinler",
+     "p": [
+      "Doğrama firmanızın alan adı panelden siteye bağlanır. Sayfa başlıkları ve açıklamaları SEO alanlarından yazılır; “cam balkon” ve ilçe adını başlıklara koymak yerel aramalarda görünmenize yardım eder. Menü, mobil menü ve alt bilgi panelden düzenlenir.",
+      "KVKK aydınlatma metni ve çerez bildirimi hazır gelir. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), sektörün diğer sayfaları için [cam ve doğrama sektör sayfası](/sektor-cam-dograma.html)."
+     ],
+     "liste": [
+      "Kendi alan adınız",
+      "SEO alanları",
+      "Menü ve alt bilgi",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Cam balkon web sitesinden gelen ölçü talebi nereye düşer?",
+     "Panelinize. Talep adres, iş türü ve yaklaşık ölçüyle listelenir; siz ölçü gününü belirleyip iş dosyası açarsınız."
+    ],
+    [
+     "Metrekare fiyatı göstermek zorunda mıyım?",
+     "Hayır. İsterseniz başlangıç fiyatı yazarsınız, isterseniz fiyatın ölçüden sonra verildiğini belirtip formdan talep alırsınız."
+    ],
+    [
+     "Katlanır ve sürme sistemleri ayrı anlatabilir miyim?",
+     "Evet. Her sistem için ayrı hizmet kartı ya da bölüm açıp açıklama ve fotoğraf eklersiniz."
+    ],
+    [
+     "Sitedeki fotoğrafları kendim değiştirebilir miyim?",
+     "Evet. Her bölümün metni, yazı tipi ve görseli panelden düzenlenir."
+    ],
+    [
+     "Ölçü için arayan kişi numarama nasıl ulaşır?",
+     "Sitedeki her arama düğmesi numaranızı açar, ziyaretçi dokunup arar. Atölye adresi ve ölçüye çıktığınız saatler iletişim bölümünde görünür."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "pvc muhasebe programı",
+   "title": "Cam Balkon ve PVC Muhasebe Programı: Kapora ve Profil",
+   "description": "Cam balkon ve PVC muhasebe programı: sipariş kaporası, montaj sonrası kalan ödeme, profil ve cam gideri, verilen çek, bekleyen tahsilat ve KDV raporu.",
+   "h1": "Cam ve Doğrama Firması Muhasebe Programı",
+   "lead": "Sipariş anında alınan kapora, montajda kalan ödeme, profil ve cam faturaları, verilen çekler aynı panelde. Her işin ne bıraktığını dosyasına bakarak görürsünüz.",
+   "giris_h2": "Doğramada kapora alınır, profil peşin ödenir",
+   "giris": [
+    "Cam balkon ya da PVC işinde müşteri onay verdiğinde kapora alınır, çünkü firma o anda profil ve cam siparişi verecek, parasını da çoğu zaman peşin ya da çekle ödeyecektir. Kalan tutar montajdan sonra tahsil edilir; bazen birkaç taksite bölünür, bazen küçük bir eksik yüzünden uzar. Gider tarafında profil, cam, aksesuar, silikon ve vida, atölye kirası ve elektriği, montaj ekibinin yevmiyesi ve araç yakıtı vardır. Bütün bunlar ayrı yerlerde tutulunca bir işin kâr bırakıp bırakmadığı ay sonunda bile belli olmaz.",
+    "Panelde her ödeme iş dosyasının içinde alınır; kapora, ara ödeme ve montaj sonrası son ödeme ayrı ayrı girilir, kasa kendiliğinden güncellenir. Dosyanın toplamı hizmet bedeli ile malzeme ve masraf kalemlerinden oluşur, kalan tutar dosyada görünür. Böylece kaporası alınmış ama kalanı bekleyen işler ayrı görünür. Dosya ödeme beklerken de kapanabilir; ödemesiz filtresi montajı bitmiş ama parası tamamlanmamış işleri listeler. Ölçü, teklif ve montaj takibi [cam balkon programı](/cam-dograma-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora, kalan ödeme ve dosya toplamı",
+     "p": [
+      "Her dosyada hizmet kalemleri ile malzeme ve masraflar ayrı listelenir; hesapta hizmet bedeli ve malzeme / masraf iki ayrı satırdır. Kapora ve sonraki ödemeler nakit, kart ya da havale olarak girilir, kalan tutar dosyada durur.",
+      "Kalan tutarı olan müşteriler ödemesi kalan listesinde görünür. Montajdan sonra uzayan son ödemeler ödemesiz filtresiyle tek listede toplanır, hangisini arayacağınız bellidir."
+     ],
+     "liste": [
+      "Kapora girişi",
+      "Hizmet bedeli ve malzeme ayrı",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Ödemesiz dosyalar"
+     ]
+    },
+    {
+     "h2": "Çek, senet ve bekleyen tahsilat",
+     "p": [
+      "Müteahhit ve site yönetimi gibi müşteriler çoğu zaman vadeli öder; montajı biten ama parası alınmamış işler kalan tutarlarıyla ödemesi kalan filtresinde listelenir. Ödeme geldikçe tutarı ilgili kayda işlersiniz, bekleyen tahsilat toplamı da buna göre düşer.",
+      "Müşteriden aldığınız çekler ve profil tedarikçisine verdiğiniz çekler çek-senet portföyünde vadesiyle izlenir; ödenecek çeklerin vadesi yaklaştığında listede görünür. Ayrıntı [çek senet takip programı](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Alınan ve verilen çekler",
+      "Vadesi yaklaşan ödemeler"
+     ]
+    },
+    {
+     "h2": "Profil, cam ve atölye giderleri",
+     "p": [
+      "Profil, cam, aksesuar ve fitil alımları gider olarak girilir; profil ve cam stoku panelde tutulur, dosyaya eklenen malzeme stoktan düşer. Dövizle fiyatlanan profil ve aksesuar için TCMB döviz kuru panelde görünür.",
+      "Atölye kirası, elektrik, makine bakımı, montaj yevmiyesi ve araç yakıtı gibi giderler kategoriyle kaydedilir. Nakit kasa ile banka ve POS hesapları ayrıdır; banka ekstresini CSV dosyasıyla panele alırsınız."
+     ],
+     "liste": [
+      "Profil ve cam alımı gideri",
+      "Profil ve cam stoku",
+      "TCMB döviz kuru",
+      "Atölye ve montaj giderleri"
+     ]
+    },
+    {
+     "h2": "Kâr-zarar, KDV ve mali müşavir",
+     "p": [
+      "Kâr-zarar ve nakit akışı raporu ay ay gelir ve gideri gösterir; bütçe ve hedef girip gerçekleşenle karşılaştırırsınız. KDV raporu her ay hazırdır; faturalar panelde hazırlanır ve anlaştığınız entegratöre aktarılır.",
+      "Vergi beyannamesi ve yasal defter mali müşavirinizde kalır. Ona salt okunur erişim bağlantısı verir ya da aylık Excel paketini gönderirsiniz. Kapanan dönemi kilitleyebilirsiniz."
+     ],
+     "liste": [
+      "Kâr-zarar ve nakit akışı",
+      "KDV raporu",
+      "Fatura entegratöre aktarılır",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "PVC muhasebe programında kapora nasıl kaydedilir?",
+     "Kapora iş dosyasının içinde ödeme olarak girilir; dosyanın toplamından düşülür, kalan tutar görünür."
+    ],
+    [
+     "Profil tedarikçisine verdiğim çeki izleyebilir miyim?",
+     "Verilen çek çek-senet portföyüne ödenecek olarak vadesiyle girilir; vadesi yaklaşanlar listede görünür."
+    ],
+    [
+     "Bir cam balkon işinin malzeme maliyetini görebilir miyim?",
+     "Malzeme ve masraflar dosyada ayrı kalemdir; hizmet bedeli ile malzeme toplamını ayrı satırlarda görürsünüz."
+    ],
+    [
+     "Döviz kurlu profil alımlarını nasıl girerim?",
+     "Alımı gider olarak girersiniz; TCMB döviz kuru panelde görünür, tutarı o günün kuruyla hesaplarsınız."
+    ],
+    [
+     "Program resmi defterin yerine kullanılabilir mi?",
+     "Hayır. Panel kapora, alacak ve malzeme gideri takibi içindir; resmi defter ve beyanname müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

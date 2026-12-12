@@ -1,0 +1,293 @@
+{
+ "k": "spa_hamam",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "spa programı": 50,
+   "spa yazılımı": 20,
+   "spa randevu programı": 0,
+   "spa randevu sistemi": 0,
+   "hamam randevu programı": 0,
+   "masaj salonu randevu programı": 0
+  },
+  "web": {
+   "spa web sitesi": 0,
+   "hamam web sitesi": 0
+  },
+  "muh": {
+   "spa muhasebe programı": 0,
+   "hamam muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "spa yazılımı",
+   "title": "Spa Yazılımı: Spa ve Hamam Randevu Programı",
+   "description": "Spa yazılımı: hamam, kese köpük ve masaj seansları, kabin ve terapist takvimi, çift ve grup rezervasyonu, kapora takibi, hatırlatma mesajı tek panelde.",
+   "h1": "Spa ve Hamam Randevu Programı",
+   "lead": "Hamam, kese köpük, masaj ve çift paketlerini kabin ve terapist bazında planlayın. Grup rezervasyonlarında kişi sayısı ve kapora ayrı takip edilir.",
+   "giris_h2": "Spa ve hamamda takvimi zorlaştıran ne?",
+   "giris": [
+    "Bir spa ya da hamamda aynı saatte birkaç farklı iş döner. Göbek taşında kese köpük yapılırken masaj odasında altmış dakikalık aromaterapi sürer, çift odasına iki terapist birlikte girmelidir, öğleden sonra sekiz kişilik bir gelin hamamı grubu gelecektir. Her işin süresi, kullandığı oda ya da kabin ve gereken terapist sayısı farklıdır. Telefonla ve mesajla alınan randevular tek deftere düşmeyince çift odası iki kez satılır, grup gelmeden kapora alınmadığı anlaşılır.",
+    "OnlineKaydet’in spa yazılımı her randevuyu müşteri, terapist, tarih ve saat, süre ve oda ya da kabin bilgisiyle kaydeder. Randevu “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz. Grup ve çift paketleri için ayrıca bir rezervasyon bölümü vardır: odalarınızı kaynak olarak tanımlar, rezervasyonu kişi sayısı, toplam tutar ve kaporayla girersiniz. Aynı odaya çakışan tarih yazıldığında panel uyarır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kabin, oda ve terapist takvimi",
+     "p": [
+      "Kabin Takibi ekranı hamam bölümünün, masaj odalarının ve çift odasının gün içindeki doluluğunu ayrı gösterir. Seans süresi dakika olarak girildiği için doksan dakikalık bir masaj paketinin arkasına yeni randevu yazmadan önce odanın ne zaman boşalacağını görürsünüz.",
+      "Günün Randevuları ekranında her terapistin günü yan yana durur. Kese köpük yapan personel ile masaj terapisti farklı kişilerse randevuyu doğru kişiye yazarsınız; aynı kişiye üst üste ağır seans düşmesini de takvimden fark edersiniz."
+     ],
+     "liste": [
+      "Oda ve kabin bazında doluluk",
+      "Terapist bazında günlük takvim",
+      "Dakika cinsinden seans süresi",
+      "Müşteri kaynağı alanı",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Çift ve grup rezervasyonu, kapora",
+     "p": [
+      "Gelin hamamı, doğum günü ya da şirket grubu gibi kalabalık gelişler için rezervasyon bölümünü kullanırsınız. Odalarınızı kapasiteleriyle tanımlarsınız; rezervasyona tarih, kişi sayısı, toplam tutar ve kapora girilir. Kaporası alınmamış rezervasyonlar ayrı bir filtrede toplanır, önümüzdeki yedi günün rezervasyonları tek listede görünür.",
+      "Aynı odaya çakışan bir rezervasyon girildiğinde panel uyarır. Onay bekleyen talepleri de ayrı filtreden görürsünüz; grup büyüdüğünde ya da tarih değiştiğinde kaydı güncellemeniz yeterlidir."
+     ],
+     "liste": [
+      "Oda kaynağı ve kapasite",
+      "Kişi sayısı ve toplam tutar",
+      "Kapora ve kaporası alınmamış filtresi",
+      "Çakışma uyarısı",
+      "Önümüzdeki 7 günün rezervasyonları"
+     ]
+    },
+    {
+     "h2": "Müşteri kartı: alerji, yağ tercihi, baskı",
+     "p": [
+      "Masajda kullanılan yağa ya da kese köpükte kullanılan sabuna hassasiyeti olan müşteriler vardır. Müşteri kartındaki kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu ve önceki işlem notuna bakıldığı ayrıca işaretlenir.",
+      "Müşterinin sevdiği yağı, istediği baskıyı ya da kaçınılması gereken bölgeyi işlem notu olarak yazarsınız; not kartta birikir. Müşteri bir sonraki gelişinde başka terapiste düşse bile tercihi görünür."
+     ],
+     "liste": [
+      "Alerji ve hassasiyet sorusu",
+      "Önceki işlem notu kontrolü",
+      "Yağ ve baskı tercihi notu",
+      "Tüm randevular ve ödemeler tek kartta"
+     ]
+    },
+    {
+     "h2": "Hatırlatma, hediye seans ve terapist primi",
+     "p": [
+      "Randevudan bir gün önce hatırlatma mesajı gidebilir; mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gönderilir. Hediye seans satın alan kişinin adını ve hediye edilen kişinin bilgisini randevu notuna yazarsınız.",
+      "Tamamlanan seanslardan terapist primi hesaplanır, satılan yağ ve bakım ürünleri stoktan düşer. Tahsilat ve giderlerin ayrıntısı [spa muhasebe programı](/spa-hamam-muhasebe-programi.html) sayfasında; genel rezervasyon özellikleri [rezervasyon programı](/rezervasyon-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Randevu hatırlatma mesajı",
+      "Hediye seans notu",
+      "Terapist bazında prim",
+      "Ürün ve sarf stoku"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Spa yazılımında çift odasını iki kez satmayı nasıl önlerim?",
+     "Çift odasını kaynak olarak tanımlarsınız. Aynı odaya çakışan rezervasyon girildiğinde panel uyarır; günlük randevularda da Kabin Takibi odanın dolu olduğunu gösterir."
+    ],
+    [
+     "Grup rezervasyonunda kapora takibi var mı?",
+     "Evet. Rezervasyona toplam tutar ve kapora girilir, kaporanın alındığı işaretlenir. “Kaporası alınmamış” filtresi bekleyen grupları listeler."
+    ],
+    [
+     "Hamam ve masajı aynı müşteriye art arda yazabilir miyim?",
+     "Evet. İki ayrı randevu oluşturur, her birine kendi odasını ve terapistini atarsınız. Süreler girildiği için arada boşluk ya da çakışma takvimde görünür."
+    ],
+    [
+     "Otel içindeki spa için uygun mu?",
+     "Spa bölümünün randevu, oda ve kasa takibini yapar. Otelin konaklama sistemiyle bağlantısı yoktur; oda numarasını müşteri notuna yazabilirsiniz."
+    ],
+    [
+     "Hatırlatma mesajlarını kim gönderiyor?",
+     "Panel, sizin bağladığınız SMS firması, WhatsApp ya da e-posta hesabı üzerinden gönderir. Mesaj metinleri hazırdır ve düzenlenebilir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "spa web sitesi",
+   "title": "Spa Web Sitesi: Hamam ve Masaj Paketleri İçin Hazır Site",
+   "description": "Spa web sitesi: hamam ve kese köpük, masaj paketleri, çift ve grup paketleri, hediye seans bölümü ve mobil rezervasyon düğmesi. Talepler panele düşer.",
+   "h1": "Spa ve Hamam Web Sitesi",
+   "lead": "Hamam ritüellerinizi, masaj paketlerinizi ve çift seanslarınızı sakin bir dille anlatan, telefondan kolay randevu alınan bir spa sitesi.",
+   "giris_h2": "Spa sitesinde ziyaretçi ne görmek ister?",
+   "giris": [
+    "Spa ya da hamam arayan biri çoğu zaman bir özel gün için araştırma yapar: eşine doğum günü hediyesi, gelin hamamı, iş yorgunluğu için bir masaj. Siteye girdiğinde mekânın atmosferini görmek, paketlerin içinde ne olduğunu ve ne kadar sürdüğünü öğrenmek, fiyat hakkında fikir edinmek ve kolayca yer ayırmak ister. Fotoğrafları karanlık, paket açıklamaları belirsiz ve randevu yolu yalnızca telefon olan bir site bu kişiyi başka yere gönderir.",
+    "OnlineKaydet’in spa web sitesi hamam ve kese köpük, masaj paketleri, çift ve grup paketleri ve hediye seans için hazır bölümlerle gelir. Her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Ziyaretçinin bıraktığı talep [spa ve hamam randevu programındaki](/spa-hamam-randevu-programi.html) listeye düşer; siz odayı ve terapisti ayarlayıp onaylarsınız. Menü, alt bilgi, mobil menü ve mobil alt çubuk da panelden düzenlenir. Sektörün tüm özellikleri [spa ve hamam](/sektor-spa-hamam.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hamam ritüeli ve masaj paketleri",
+     "p": [
+      "Hamam bölümünde kese köpük ritüelinin adımlarını, süresini ve dahil olanları anlatırsınız: ısınma, kese, köpük, durulama, dinlenme. Masaj paketlerinde her masaj türünü süresi ve kısa açıklamasıyla listelersiniz. Rahatlama amaçlı hizmetleri tedavi gibi anlatmamak hem dürüst hem güvenlidir.",
+      "Fiyatları göstermek isteyip istemediğinize siz karar verirsiniz. Paket içeriği değiştiğinde panelden yazar, kaydedersiniz. Sezonluk paketleri, örneğin kış aylarına özel bir hamam ritüelini, bölümü kopyalamadan metni değiştirerek öne çıkarırsınız."
+     ],
+     "liste": [
+      "Hamam ve kese köpük bölümü",
+      "Masaj paketleri listesi",
+      "Süre ve dahil olanlar",
+      "İsteğe bağlı fiyat gösterimi"
+     ]
+    },
+    {
+     "h2": "Çift, grup ve hediye seans",
+     "p": [
+      "Çift ve grup paketleri ayrı bölümde durur: gelin hamamı, doğum günü, arkadaş grubu. Ziyaretçi kişi sayısını ve tarihi yazarak talep bırakır; siz panelde rezervasyonu ve kaporayı oluşturursunuz.",
+      "Hediye seans bölümünde bir yakınına seans almak isteyen kişiye nasıl ilerleyeceğini anlatırsınız. Talep panele gelir, hediye edilen kişinin bilgisi randevu notuna yazılır."
+     ],
+     "liste": [
+      "Çift ve grup paketleri bölümü",
+      "Kişi sayısıyla talep",
+      "Hediye seans bölümü",
+      "Talepler panelde tek listede"
+     ]
+    },
+    {
+     "h2": "Telefondan randevu ve canlı destek",
+     "p": [
+      "Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur. Randevu penceresinde ziyaretçi hizmeti, günü ve saati seçer, adını ve telefonunu yazar. Talep panelde görünür ve siz onaylayınca müşteriye onay mesajı gidebilir.",
+      "Sitede canlı destek sohbetini açarsanız “bu akşam çift odası boş mu?” gibi sorulara anında cevap verirsiniz. Çalışma saatleri, adres ve harita iletişim bölümündedir."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Hizmet, gün ve saat seçimi",
+      "Canlı destek sohbeti",
+      "Adres, harita ve çalışma saatleri"
+     ]
+    },
+    {
+     "h2": "Mekân fotoğrafları, ürün satışı ve alan adı",
+     "p": [
+      "Temadaki örnek görselleri kendi hamamınızın, dinlenme alanınızın ve masaj odalarınızın fotoğraflarıyla değiştirirsiniz. Masaj yağı, peştemal ya da kese gibi ürünler satmak isterseniz mağaza bölümünü açarsınız; hediye amaçlı alımlar için kupon tanımlanabilir, ayrıntı [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında.",
+      "Kendi alan adınızı panelden bağlar, KVKK, çerez ve gizlilik metinlerini hazır kullanırsınız. Sayfa başlıklarını ve açıklamalarını ilçenizi ve hizmet adlarını içerecek şekilde kendiniz yazarsınız."
+     ],
+     "liste": [
+      "Kendi mekân fotoğraflarınız",
+      "Ürün sayfası ve sepet",
+      "Kupon ve sepet indirimi",
+      "Kendi alan adınız ve yasal metinler"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Spa web sitesinden grup rezervasyonu alınabilir mi?",
+     "Ziyaretçi grup paketi için tarih ve kişi sayısıyla talep bırakır. Talep panele düşer; siz odayı, tutarı ve kaporayı girerek rezervasyonu oluşturursunuz."
+    ],
+    [
+     "Siteden gelen talep kendiliğinden onaylanır mı?",
+     "Hayır. Talep panelde bekler, siz uygun odayı ve terapisti seçip onaylarsınız. Böylece aynı saate iki çift yazılmaz."
+    ],
+    [
+     "Hamam fotoğraflarını ben mi yüklüyorum?",
+     "Evet. Tüm görseller panelden değişir; temadaki örnek fotoğraflar sizinkilerle yer değiştirir."
+    ],
+    [
+     "Fiyatları sitede göstermek zorunda mıyım?",
+     "Hayır. Paket kartlarında fiyat yazabilir ya da yalnızca süre ve içerik verip fiyatı telefonda söyleyebilirsiniz. Her bölüm panelden düzenlenir."
+    ],
+    [
+     "Hediye seans için ödeme sitede alınır mı?",
+     "Mağaza bölümünü açarsanız hediye seansı ürün olarak satabilirsiniz; açmazsanız ziyaretçi talep bırakır, ödemeyi siz alırsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "spa muhasebe programı",
+   "title": "Spa Muhasebe Programı: Hamam, Masaj ve Grup Kasası",
+   "description": "Spa muhasebe programı: seans ve paket tahsilatı, grup kaporası, terapist primi, yağ ve peştemal gideri, enerji ve kira giderleri, kâr zarar raporu.",
+   "h1": "Spa ve Hamam Muhasebe Programı",
+   "lead": "Tek seans ödemeleri, grup kaporaları, hediye seans satışları ve hamamın enerji giderleri tek kasada. Ay sonunda hangi paketin kazandırdığını görürsünüz.",
+   "giris_h2": "Spa ve hamamın parası nereden gelir, nereye gider?",
+   "giris": [
+    "Spa ve hamamda gelir birkaç kaynaktan gelir: tek kişilik masaj ödemeleri, çift paketleri, haftalar önce kaporası alınan grup rezervasyonları, hediye seans satışları ve resepsiyonda satılan yağ, peştemal, kese gibi ürünler. Gider tarafı da kendine özgüdür; hamamın ısınması için yüksek enerji faturası, çamaşırhane, sarf malzemesi, kira ve terapist maaşları ile primleri. Bu kalemler ayrı ayrı tutulunca hangi paketin gerçekten kâr bıraktığını görmek zorlaşır.",
+    "OnlineKaydet’te seans ödemesi randevunun içinde alınır, grup kaporası rezervasyona girilir ve ikisi aynı kasada toplanır. Randevu ödeme alınmadan Tamamlandı olmaz. Takvim ve rezervasyon tarafı [spa yazılımı](/spa-hamam-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, prim, gider ve raporları konu alır. Resmi muhasebe ve beyanname mali müşavirinizde kalır; panel ona aylık Excel paketi ya da salt okunur erişim ile düzenli bir özet verir. Böylece müşavirle konuşurken elinizde tek ve tutarlı bir tablo olur."
+   ],
+   "bolumler": [
+    {
+     "h2": "Seans ödemesi ve grup kaporası",
+     "p": [
+      "Her seansta ödeme nakit, kart ya da havale olarak girilir, kalan tutar kayıtta görünür. Grup rezervasyonunda toplam tutar ve kapora ayrı yazılır; kaporanın alındığı işaretlenir, grup geldiğinde kalan tutar tahsil edilir.",
+      "Kaporası alınmamış grupları rezervasyon listesindeki filtreden görürsünüz. Ödemesi eksik kalan müşteriler borçlu listesinde toplanır. Gün sonunda kasada bekleyen grup kaporaları ile o gün tamamlanan seansların ödemeleri aynı raporda görünür; hangi paranın hangi rezervasyona ait olduğu karışmaz."
+     ],
+     "liste": [
+      "Nakit, kart ve havale ayrımı",
+      "Grup kaporası ve kalan tutar",
+      "Kaporası alınmamış filtresi",
+      "Ödemesi kalan kayıtlar listesi"
+     ]
+    },
+    {
+     "h2": "Terapist primi ve ekip",
+     "p": [
+      "Spa terapistleri çoğu yerde yaptıkları seanstan prim alır. Prim oranını panelden belirlersiniz; ödemesi alınıp tamamlanan randevulardan terapist bazında hesaplanır. Çift seansta iki terapist çalıştıysa her biri için ayrı randevu açarak primi doğru kişiye yazarsınız.",
+      "Sabit maaşlar gider olarak girilir. Vardiya ve yetki konuları için [personel takip programı](/personel-takip-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Terapist bazında seans ve ciro",
+      "Prim oranı panelden",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak"
+     ]
+    },
+    {
+     "h2": "Enerji, çamaşır ve sarf giderleri",
+     "p": [
+      "Hamamın doğalgaz ve elektrik faturası, havlu ve peştemal yıkama, masaj yağı ve köpük sabunu gibi giderler sabit ya da değişken gider olarak girilir. Her ay tekrarlananları bir kez tanımlarsınız. Satılan ve kullanılan ürünler Ürün ve Sarf Stoku’ndan düşer. Kış ve yaz aylarındaki enerji farkını aylık raporda gördüğünüz için paket fiyatlarını sezona göre ayarlamak kolaylaşır.",
+      "Kasa, banka ve POS hesaplarını ayrı tutar, aralarında virman yapar, gün sonunda kasa sayımı girersiniz. Banka ekstresini CSV olarak içe aktarabilirsiniz."
+     ],
+     "liste": [
+      "Sabit ve değişken giderler",
+      "Ürün ve sarf stoku",
+      "Kasa, banka ve POS hesapları",
+      "Gün sonu kasa sayımı"
+     ]
+    },
+    {
+     "h2": "Kâr zarar, KDV ve müşavir",
+     "p": [
+      "Raporlarda kâr zarar, nakit akışı ve KDV özeti yer alır. Hamam, masaj ve grup paketlerinin gelirlerini ayrı ayrı karşılaştırır, aylık bütçe ve hedef girip gerçekleşeni izlersiniz. Kapanan ayları dönem kilidiyle kapatırsınız.",
+      "Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim bağlantısı verirsiniz. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "KDV raporu",
+      "Bütçe ve hedef",
+      "Dönem kilidi ve Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Spa muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Günlük kasa, kapora, prim ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Grup kaporası kasaya ne zaman girer?",
+     "Kaporayı aldığınız gün rezervasyona girer ve kaporanın alındığını işaretlersiniz. Grup geldiğinde kalan tutar tahsil edilir."
+    ],
+    [
+     "Hediye seans satışını nasıl kaydederim?",
+     "Satışı alan kişi adına randevu ya da ürün satışı olarak girersiniz; tutar o gün kasaya geçer. Hediye edilen kişinin bilgisini nota yazarsınız."
+    ],
+    [
+     "Doğalgaz faturasını her ay elle mi gireceğim?",
+     "Sabit gider olarak bir kez tanımlarsınız; tutar değiştiğinde ilgili ayın kaydını güncellersiniz."
+    ],
+    [
+     "Fatura kesmem gerekiyorsa ne yapmalıyım?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+    ]
+   ]
+  }
+ }
+}

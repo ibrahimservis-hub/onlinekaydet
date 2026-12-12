@@ -1,0 +1,205 @@
+{
+ "k": "tekstil",
+ "tip": "urun",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "tekstil sitesi": 720,
+   "tekstil web sitesi": 10,
+   "konfeksiyon web sitesi": 0,
+   "tekstil firması web sitesi": 0,
+   "tekstil web sitesi yapımı": 0
+  },
+  "muh": {
+   "konfeksiyon programı": 140,
+   "tekstil programı": 40,
+   "tekstil muhasebe programı": 10,
+   "tekstil ön muhasebe programı": 0,
+   "konfeksiyon muhasebe programı": 0,
+   "tekstil kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "tekstil web sitesi",
+   "title": "Tekstil Web Sitesi: Koleksiyon Kataloğu, Toptan ve Bayi Satışı",
+   "description": "Tekstil web sitesi: sezon koleksiyonu kataloğu, renk ve beden seçenekli ürünler, numune ve toptan sipariş talebi, bayilere özel fiyatla B2B satış.",
+   "h1": "Tekstil ve Konfeksiyon Web Sitesi",
+   "lead": "Sezon koleksiyonunuz, renk ve beden seçenekli ürün sayfaları, numune ve toptan sipariş talebi ile bayi girişi tek sitede. Talepler ve siparişler panelinize düşer.",
+   "giris_h2": "Tekstil firmasının sitesine kim gelir?",
+   "giris": [
+    "Bir tekstil ya da konfeksiyon firmasının sitesine üç farklı kişi gelir. Mağaza sahibi ya da butik yeni sezonun modellerine, renk ve beden seçeneklerine, en az sipariş adedine bakar. Kurumsal alıcı iş kıyafeti, logolu tişört ya da otel tekstili için numune ister. Perakende müşteri ise tek bir ürün almak ister. Her birine aynı sayfayı göstermek ya da hepsini WhatsApp’tan katalog göndererek karşılamak zaman alır. OnlineKaydet’in tekstil web sitesi bu üç kapıyı ayrı açar: katalog, toptan ve numune talebi, bayi girişi.",
+    "Site, firmanızın yönetim paneline bağlıdır. Siteden gelen sipariş ve talepler panelinizdeki sipariş listesine düşer, sevk günü gelenler “Bugünkü Sevkiyatlar” ekranında görünür; her siparişte sezon ya da koleksiyon bilgisi tutulur. Fuarda ya da telefonda alınan toptan siparişi de aynı listeye yazdığınızda depo, hangi koliyi kime hazırlayacağını tek yerden görür. Siparişin depodan sevkiyata yolu [stok ve sipariş programı sayfasında](/tekstil-stok-siparis-programi.html) anlatılıyor. Tekstil ve konfeksiyon firmaları için hazır gelen bütün ekranlar [tekstil sayfasında](/sektor-tekstil.html) bir arada duruyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Sezon koleksiyonu ve ürün kataloğu",
+     "p": [
+      "Tişört, pantolon, elbise, ev tekstili, iş kıyafeti ve metre ile satılan kumaş gibi ürün gruplarınızı kategorilere ayırırsınız. Her ürünün fotoğrafları, kumaş içeriği, gramajı ve bakım bilgisi ürün sayfasında durur. Yeni sezon geldiğinde eski koleksiyonu vitrinden kaldırır ya da indirim bölümüne taşırsınız.",
+      "Renk ve beden seçenekleri ürün sayfasında seçilir; her renk ve beden için stok ayrı tutulur, biten beden satışa kapanır."
+     ],
+     "liste": [
+      "Kategorili ürün kataloğu",
+      "Renk ve beden seçenekleri",
+      "Seçenek bazında stok",
+      "Kumaş içeriği ve bakım bilgisi",
+      "Sezon değişince vitrin güncelleme"
+     ]
+    },
+    {
+     "h2": "Numune, toptan ve özel üretim talebi",
+     "p": [
+      "Kurumsal alıcı ya da butik, teklif formunda adını ve telefonunu bırakır, istediği modeli, adedi, beden dağılımını ve baskı ya da nakış isteğini yazar. Talep panele düşer; siz numune ve fiyatı konuşup siparişe çevirirsiniz.",
+      "Fason üretim yaptırmak isteyen markalar için ayrı bir bölüm açıp kapasitenizi, çalıştığınız ürün türlerini ve en az sipariş adedinizi anlatabilirsiniz."
+     ],
+     "liste": [
+      "Numune ve toptan sipariş talebi",
+      "Baskı ve nakış isteği için not",
+      "Fason üretim bölümü",
+      "Talepler panelde tek listede"
+     ]
+    },
+    {
+     "h2": "Bayilere özel fiyat ve vadeli sipariş",
+     "p": [
+      "Perakende müşteriniz ve bayiniz aynı mağazadan alışveriş yapar; bayi giriş yaptığında kendi toptan fiyatını görür. Bayileri gruplara ayırıp her gruba iskonto oranı ve en az sipariş tutarı tanımlarsınız. Toptan fiyat herkese açık sayfada görünmez.",
+      "Bayiye kredi limiti verdiğinizde ödeme adımında vadeli seçenek açılır; limiti aşan sipariş durdurulur. Ayrıntı [bayi (B2B) sipariş sistemi](/b2b-bayi-siparis-sistemi.html) sayfasında."
+     ],
+     "liste": [
+      "Bayi girişi ve toptan fiyat",
+      "Grup iskontosu ve en az sipariş tutarı",
+      "Kredi limitiyle vadeli sipariş",
+      "Bayi başvurusu ve onay"
+     ]
+    },
+    {
+     "h2": "Perakende satış, pazaryeri ve mobil görünüm",
+     "p": [
+      "Tek ürün almak isteyen müşteri sepete ekler, ödemeyi kartla, havaleyle ya da kapıda yapar; kargo ücretini ve ücretsiz kargo sınırını siz belirlersiniz. Pazaryeri bağlantı kartlarından mağazalarınızı bağlarsanız satılan ürün aynı stoktan düşer.",
+      "Mobil görünümde altta sabit çubukta arama ve sepet düğmesi bulunur. Menü, alt bilgi ve her bölümün yazısı, yazı tipi ve görseli panelden değişir; iade ve mesafeli satış metinleri hazır gelir."
+     ],
+     "liste": [
+      "Sepet, Hesabım ve ödeme seçenekleri",
+      "Pazaryeri bağlantı kartları",
+      "Tek stok: site ve pazaryeri",
+      "Mobil alt çubukta arama ve sepet",
+      "Yasal metinler hazır"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tekstil web sitesinde toptan fiyatı herkes görür mü?",
+     "Hayır. Toptan fiyat yalnız giriş yapmış bayiye görünür; ziyaretçi perakende fiyatı görür."
+    ],
+    [
+     "Beden bazında stok tutabilir miyim?",
+     "Evet. Her renk ve beden ayrı seçenek olarak girilir ve stoğu ayrı tutulur; biten beden satışa kapanır."
+    ],
+    [
+     "Numune talepleri nereye düşer?",
+     "Panelinize. Müşterinin adı, telefonu ve yazdığı model, adet ve beden bilgisiyle listelenir; siz siparişe çevirirsiniz."
+    ],
+    [
+     "Metreyle kumaş satabilir miyim?",
+     "Kumaşı metre fiyatıyla ürün olarak eklersiniz; müşteri sepette istediği metre sayısını adet olarak girer."
+    ],
+    [
+     "Sadece toptan çalışıyorum, perakende satışı kapatabilir miyim?",
+     "Evet. Mağaza bölümünü kapatıp sitede yalnız katalog ve teklif formunu bırakabilirsiniz; toptan talepler yine panelinize düşer."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "tekstil muhasebe programı",
+   "title": "Tekstil Muhasebe Programı: Vadeli Satış, Çek, Kumaş ve Fason",
+   "description": "Tekstil muhasebe programı: toptan müşteri ve bayi alacağı, çek ve senet portföyü, kumaş alımı, fason ve nakış gideri, döviz kuru ve KDV raporu tek panelde.",
+   "h1": "Tekstil ve Konfeksiyon Muhasebe Programı",
+   "lead": "Toptan ve bayi satışlarının vadesi, alınan ve verilen çekler, kumaş ve aksesuar alımı, fason dikim ve nakış gideri tek panelde izlenir.",
+   "giris_h2": "Tekstilde para neden vadede kalır?",
+   "giris": [
+    "Tekstil ve konfeksiyonda satışın büyük kısmı vadelidir. Butiklere ve bayilere mal sevk edilir, ödeme altmış ya da doksan gün sonra gelir, çoğu zaman çekle. Öte yandan kumaşçıya, aksesuarcıya, fason atölyeye ve nakışçıya ödeme daha erken yapılır, bunun için de çek verilir. Sezon başında alınan kumaşın parası çıkarken satışın parası sezon sonunda girer. Bu yüzden kimden ne zaman para geleceğini ve kime ne zaman ödeme yapılacağını aynı yerde görmek gerekir.",
+    "OnlineKaydet’te her siparişin ödemesi siparişin içinde girilir ve ödeme alınmadan sipariş kapanmaz; vadeli çalışılan bayide tutar carisine yazılır. Siparişlerin sezon ya da koleksiyon bilgisi kayıtta durur. Sezon kapanırken hangi butiğin hâlâ ödeme yapmadığını sipariş sipariş aramadan görürsünüz. Sitedeki katalog ve bayi girişi [tekstil web sitesi sayfasında](/tekstil-web-sitesi.html) anlatılıyor; tekstil firmaları için hazır gelen bütün ekranlar [tekstil sayfasında](/sektor-tekstil.html) bir arada. Bu sayfa paranın tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Toptan müşteri ve bayi alacakları",
+     "p": [
+      "Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Bayiye tanımladığınız kredi limiti aşıldığında yeni sipariş durur, böylece riskli hesaba mal göndermeden önce uyarılırsınız.",
+      "Kısmi ödeme yapan müşterinin kalanı siparişte görünür; tahsilat nakit, kart ya da havale olarak kasaya veya bankaya işlenir."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar listesi",
+      "Bayi kredi limiti",
+      "Kısmi ödeme ve kalan tutar"
+     ]
+    },
+    {
+     "h2": "Alınan ve verilen çekler",
+     "p": [
+      "Müşteriden aldığınız çek ve senetler vadesi, bankası ve tutarıyla portföye girer. Kumaşçıya ya da fason atölyeye verdiğiniz çekler de aynı portföyde durur. Tahsil edilen ya da ödenen çek kasaya veya bankaya işlenir.",
+      "Ay ay nakit akışı raporunda hangi ay ne kadar para girip çıktığını görürsünüz. Ayrıntı [çek ve senet takibi](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Alınan çek ve senet portföyü",
+      "Verilen çekler",
+      "Kasa ve bankaya işleme",
+      "Nakit akışı raporu"
+     ]
+    },
+    {
+     "h2": "Kumaş, aksesuar, fason ve nakış giderleri",
+     "p": [
+      "Kumaş, iplik, düğme, fermuar ve etiket alımları gider olarak girilir; Hammadde ve Stok bölümünde malzemeleri tutar, azalan ürün için uyarı alırsınız. Dışarıda yaptırdığınız dikim, baskı, nakış ve yıkama bedelleri ayrı gider kalemi olarak yazılır.",
+      "Pazaryerlerinin kestiği komisyonu ve kargo giderini ayrı kalemde tutarsanız online satışın size ne bıraktığını toptan satıştan ayrı görürsünüz. Kira, elektrik ve personel maaşı sabit gider olarak bir kez tanımlanır."
+     ],
+     "liste": [
+      "Kumaş ve aksesuar alımı gider olarak",
+      "Hammadde stoku ve uyarı",
+      "Fason dikim, baskı, nakış ayrı kalem",
+      "Pazaryeri komisyonu ve kargo gideri",
+      "Sabit gider tanımı"
+     ]
+    },
+    {
+     "h2": "İhracat, döviz, fatura ve mali müşavir",
+     "p": [
+      "Yurt dışı alıcıyla çalışıyorsanız panel günün TCMB döviz kurunu gösterir ve dövizli tutarı TL karşılığına çevirir. Yabancı alıcıya döviz cinsinden proforma hazırlamak için [e-ihracat proforma](/e-ihracat-proforma.html) sayfasına bakabilirsiniz.",
+      "Fatura panelde hazırlanır ve anlaştığınız e-fatura ya da e-arşiv entegratörüne aktarılır. Resmi defter, beyanname ve ihracat işlemleri mali müşavirinizde kalır; KDV raporunu ve aylık Excel paketini gönderir ya da müşavirinize salt okunur erişim verirsiniz."
+     ],
+     "liste": [
+      "TCMB kuru ve TL karşılığı",
+      "Döviz cinsinden proforma",
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu ve aylık Excel paketi",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tekstil muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Satış, alacak, çek ve gider takibi içindir. Resmi defter, beyanname ve ihracat işlemleri mali müşavirinizde kalır."
+    ],
+    [
+     "Vadesi geçen müşterileri nasıl görürüm?",
+     "Ödemesi kalan siparişler ayrı bir filtreyle listelenir. Vadeli çalıştığınız bayilerin bakiyesi bayi carisinde, kredi limitiyle birlikte görünür."
+    ],
+    [
+     "Fason atölyeye yaptığım ödemeyi nereye yazarım?",
+     "Fason dikim gideri olarak, açıklamaya model ya da sipariş bilgisini yazarak girersiniz. Ay sonunda bu kalemin toplamı gider raporunda ayrı görünür."
+    ],
+    [
+     "Bayinin borcu limiti geçerse ne olur?",
+     "Bayiye kredi limiti tanımladıysanız limiti aşan vadeli sipariş durdurulur; bayi önce ödeme yapmalı ya da siz limiti değiştirmelisiniz."
+    ],
+    [
+     "Dövizli satışları nasıl kaydederim?",
+     "Dövizli tutarı panelin TCMB kuruyla TL karşılığına çevirir, tahsilatı bu tutarla girersiniz. Kur farkının resmi kaydı müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

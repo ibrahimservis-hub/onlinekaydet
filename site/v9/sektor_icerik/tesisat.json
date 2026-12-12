@@ -1,0 +1,296 @@
+{
+ "k": "tesisat",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "tesisat yazılımı": 10,
+   "sıhhi tesisat programı": 10,
+   "tesisatçı programı": 0,
+   "tesisat servis takip programı": 0,
+   "tesisatçı iş takip programı": 0
+  },
+  "web": {
+   "tesisatçı web sitesi": 0,
+   "tesisat web sitesi": 0,
+   "tesisatçı sitesi": 0,
+   "su tesisatı web sitesi": 0
+  },
+  "muh": {
+   "tesisatçı muhasebe programı": 0,
+   "tesisat muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "tesisat yazılımı",
+   "title": "Tesisat Yazılımı: Tesisatçı İş ve Servis Takip Programı",
+   "description": "Tesisat yazılımı: su kaçağı, tıkanıklık ve batarya işleri için servis kaydı, ana vana ve sızdırmazlık testi kontrol listesi, işlem fotoğrafı. İlk 6 ay ücretsiz.",
+   "h1": "Tesisatçı İş ve Servis Takip Programı",
+   "lead": "Su kaçağı, tıkanıklık, batarya değişimi ve banyo tesisatı işleri tek takvimde. Teknisyen ana vanayı, sızdırmazlık testini ve temizliği sahada işaretler.",
+   "giris_h2": "Tesisatçının işi neden bir telefonla değişir?",
+   "giris": [
+    "Tesisatçıya gelen çağrıların çoğu acildir. Alt kattaki komşunun tavanına su sızmıştır, mutfak gideri taşmıştır, rezervuar durmadan akar, sıcak su gelmez. Gün planlanmış bir banyo yenilemesiyle başlar ama öğlen bir su kaçağı her şeyi değiştirir. Hangi işin yarım kaldığı, hangi müşteriye “yarın geliriz” denildiği, kaçak tespitinden sonra hangi duvarın açıldığı not edilmezse ertesi gün aynı bilgileri yeniden sormak gerekir. Müşteri de “ne zaman geliyorsunuz?” diye yeniden arar.",
+    "OnlineKaydet’in tesisat yazılımında her çağrı bir servis kaydıdır: müşteri, adres, cihaz ya da hat, arıza, randevu ve teknisyen birlikte durur. Kayıt “Yeni iş, Teknisyen atandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme girilmeden kapanmaz. Acil işler ile planlı tadilatlar aynı takvimde görünür; kimin hangi adreste olduğunu ofisten izlersiniz. Paranın tarafı [tesisatçı muhasebe sayfasında](/tesisat-muhasebe-programi.html) anlatılır. Teknisyen kendi işlerini telefonundan görür, adımları oradan işaretler."
+   ],
+   "bolumler": [
+    {
+     "h2": "Arıza türü, adres ve bina notu",
+     "p": [
+      "Çağrıyı “su kaçağı”, “tıkanıklık”, “musluk ve batarya”, “rezervuar”, “basınç düşük” ya da “sıcak su sorunu” olarak açarsınız. Müşterinin anlattığını nota yazmak teknisyenin doğru ekipmanla çıkmasını sağlar: gider açma makinesi, kaçak tespit cihazı ya da yedek batarya.",
+      "Adres notuna ana vananın ve su sayacının yeri, bina yöneticisinin adı eklenir. Aynı binadan yeniden çağrı geldiğinde daha önce hangi hatta ne yapıldığı müşteri kartında görünür."
+     ],
+     "liste": [
+      "Hazır arıza türleri",
+      "Ana vana ve sayaç yeri notu",
+      "Müşteri kartında iş geçmişi",
+      "Acil ve planlı işler aynı takvimde",
+      "İptal edilen işler ayrı durumda"
+     ]
+    },
+    {
+     "h2": "Ana vana, sızdırmazlık testi ve temizlik",
+     "p": [
+      "Tesisat kontrol listesi kayıtla gelir: ana vana kapatıldı, kaçak ve sızdırmazlık testi yapıldı, çalışma alanı temizlendi. Teknisyen maddeleri telefonundan işaretler. Sızdırmazlık testi yapılmadan kapanan iş, bir hafta sonra alt kattan gelen şikâyet demektir.",
+      "Fotoğraf adımı açıksa teknisyen açılan duvarı, değişen boruyu ve kapatılan alanı işten önce ve sonra çeker. Fayans kırılması ya da eski boru durumu gibi konularda fotoğraf kayıtta durur. Müşteri servis formunu ekranda imzalar. Ayrıntı [usta uygulaması](/usta-uygulamasi.html) sayfasında."
+     ],
+     "liste": [
+      "Ana vana kapatıldı maddesi",
+      "Kaçak ve sızdırmazlık testi",
+      "Çalışma alanı temizlendi",
+      "Önce ve sonra fotoğraf",
+      "Müşteri imzalı servis formu"
+     ]
+    },
+    {
+     "h2": "Keşif, teklif ve birkaç gün süren işler",
+     "p": [
+      "Banyo tesisatı yenileme ya da kolon değişimi gibi işlerde önce keşfe gidersiniz. Boru güzergâhı, değişecek parça ve tahmini süre kayıt notuna yazılır. Teklifi panelde hazırlarsınız; müşteri onayladığında teklif servis kaydına çevrilir.",
+      "Birkaç gün süren işte kayıt “İşlemde” adımında kalır, her gün yapılan iş nota eklenir. Kullanılan boru, fitting ve batarya kayda yazıldıkça stoktan düşer. Teklif için [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Keşif notu",
+      "Teklifin servis kaydına çevrilmesi",
+      "Günlük ilerleme notu",
+      "Kullanılan malzeme stoktan düşer"
+     ]
+    },
+    {
+     "h2": "Ekip dağılımı ve müşteriye haber",
+     "p": [
+      "“Günün işleri” ekranında her teknisyenin işleri ayrı görünür; gider açma ekipmanı olan araca tıkanıklıkları, kaçak tespit cihazı olan teknisyene kaçak işlerini verirsiniz. Saha takibinde müşteri telefonunu teknisyenden gizleyebilirsiniz.",
+      "Teknisyen yola çıktığında ve iş bittiğinde müşteriye SMS, WhatsApp ya da e-posta gidebilir; kendi sağlayıcınızı panele bağlamanız gerekir. Boru, conta ve batarya stoku azaldığında uyarı alırsınız. Akışın özeti [tesisat sektör sayfasında](/sektor-tesisat.html)."
+     ],
+     "liste": [
+      "Teknisyen bazında günlük iş",
+      "Yolda ve tamamlandı mesajları",
+      "Malzeme stoku ve uyarı",
+      "Teknisyen puanlama"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tesisat yazılımı acil su kaçağını nasıl öne alır?",
+     "Çağrı servis kaydı olarak açılır ve o günün işlerine eklenir. Günün işleri ekranından en yakın ve uygun teknisyeni görüp atarsınız."
+    ],
+    [
+     "Sızdırmazlık testinin yapıldığını nereden bilirim?",
+     "Kontrol listesindeki “Kaçak ve sızdırmazlık testi” maddesi teknisyen tarafından işaretlenir ve servis formunda yer alır."
+    ],
+    [
+     "Açılan duvarın fotoğrafını saklayabilir miyim?",
+     "Fotoğraf adımını açtığınızda teknisyen işten önce ve sonra fotoğraf çeker; fotoğraflar servis kaydında kalır."
+    ],
+    [
+     "Banyo yenileme gibi uzun işleri nasıl takip ederim?",
+     "Keşif notu ve teklif kayıtta durur; onaylanan teklif servis kaydına çevrilir. İş süresince kayıt “İşlemde” kalır ve her gün not eklenir."
+    ],
+    [
+     "Bina yöneticisinin bilgisini nereye yazarım?",
+     "Müşteri kartının notuna ya da adres notuna. Aynı binadan gelen sonraki çağrılarda bu bilgi hazır görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "tesisatçı web sitesi",
+   "title": "Tesisatçı Web Sitesi: Acil Arama ve Talep Formlu Hazır Site",
+   "description": "Tesisatçı web sitesi: su kaçağı, tıkanıklık, batarya ve banyo tesisatı hizmetleri, hizmet bölgesi, talep formu ve mobilde sabit arama düğmesi.",
+   "h1": "Tesisatçı Web Sitesi",
+   "lead": "Su kaçağı, tıkanıklık, batarya ve banyo tesisatı hizmetleriniz, hizmet bölgeniz ve talep formu hazır gelir. Ziyaretçi telefonundan tek dokunuşla arar.",
+   "giris_h2": "Tesisatçı arayan kişi ne kadar bekler?",
+   "giris": [
+    "Tesisatçı arayan kişi çoğu zaman beklemez. Su yere akıyordur, komşu kapıyı çalmıştır ya da gider taşmıştır. Telefonundan aramaya girer, ilk açtığı sitede aramak için bir düğme arar. Sitede uzun yazı yerine bölgesine gelip gelmediğinizi ve hemen arayabileceği bir düğmeyi görmek ister. Banyosunu yeniletecek olan ise daha sakindir: daha önce yaptığınız işlere, keşif için ne zaman gelebileceğinize bakar. İkisine de aynı sitede ayrı yol göstermek gerekir.",
+    "OnlineKaydet’in tesisatçı teması arama düğmesini her sayfada telefonun altında sabit tutar, hizmetleri acil işler ve tadilat işleri olarak ayırır. Formdan gelen talep [tesisat yazılımındaki](/tesisat-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip servis kaydına çevirir, teknisyene atarsınız. Sitenin her bölümünün yazısı, yazı tipi ve görseli panelden değişir; ayrı bir tasarımcıya gerek kalmaz. Talep listesinde ziyaretçinin seçtiği iş türü görünür, acil olanı ayırıp önce ona dönersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Acil işler ve tadilat işleri ayrı",
+     "p": [
+      "Hizmetler bölümünde su kaçağı tespiti, tıkanıklık açma, musluk ve batarya, rezervuar, hidrofor ve basınç, banyo ve mutfak tesisatı için kartlar açarsınız. Her kartın başlığı, açıklaması ve görseli panelden değişir. Fiyat aralığı vermek isterseniz kartın açıklamasına yazarsınız.",
+      "Kaçak tespitinde hangi yöntemi kullandığınızı, kırmadan tespit yapıp yapmadığınızı kartta anlatmak ziyaretçinin en büyük kaygısına cevap verir: “Duvarımı mı kıracaklar?”"
+     ],
+     "liste": [
+      "Kaçak tespiti ve tıkanıklık kartları",
+      "Batarya, rezervuar, hidrofor kartları",
+      "Banyo ve mutfak tesisatı",
+      "Kart başına yazı ve görsel"
+     ]
+    },
+    {
+     "h2": "Telefonda tek dokunuşla arama",
+     "p": [
+      "Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir, sayfada ayrıca yazmanız gerekmez. Acil olmayan işler için formda ad, telefon, adres, iş türü ve not sorulur.",
+      "Talep panelde listelenir. Canlı destek sohbeti “hafta sonu çalışıyor musunuz?” gibi soruları yanıtlamanızı sağlar; kaydı açtıktan sonra müşteriye randevu bilgisini mesajla gönderirsiniz."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve talep",
+      "İş türü seçilen kısa form",
+      "Canlı destek sohbeti",
+      "Talepler panelde servis kaydına çevrilir"
+     ]
+    },
+    {
+     "h2": "Hizmet bölgesi ve yapılan işler",
+     "p": [
+      "Tesisat yerel bir iştir; insanlar “ilçe adı + tesisatçı” diye arar. Hakkımızda ve iletişim bölümlerine hizmet verdiğiniz ilçeleri yazarsınız; harita ve çalışma saatleri iletişim bölümünde yer alır. Sayfa başlıklarını ve açıklamalarını SEO alanlarından düzenlersiniz.",
+      "Galeriye yenilediğiniz banyoların, düzgün döşenmiş boruların gerçek fotoğraflarını yüklersiniz. KVKK aydınlatma metni ve çerez bildirimi temayla gelir."
+     ],
+     "liste": [
+      "Hizmet verilen ilçeler ve harita",
+      "Sayfa başlığı ve açıklama alanları",
+      "Gerçek fotoğraflarla galeri",
+      "KVKK ve çerez metinleri"
+     ]
+    },
+    {
+     "h2": "Her bölüm sizin elinizde",
+     "p": [
+      "Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölümün yazısı, yazı tipi ve görseli panelden değişir. İstemediğiniz bölümü kapatır, sık sorulan sorulara kendi kurallarınızı yazarsınız: keşif ücreti, gece çağrısı, garanti.",
+      "Batarya, filtre ya da tesisat malzemesi satmak isterseniz mağaza bölümünü açarsınız; ürün sayfası, sepet ve sipariş takibi gelir. Kendi alan adınızı bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Menü, alt bilgi ve mobil menü",
+      "Düzenlenebilir sık sorulan sorular",
+      "İsteğe bağlı malzeme mağazası",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tesisatçı web sitesinde arama düğmesi her sayfada görünür mü?",
+     "Evet. Mobil görünümde altta sabit çubukta arama ve talep düğmesi her sayfada durur; numaranız düğmenin içindedir."
+    ],
+    [
+     "Kırmadan kaçak tespiti yaptığımı nasıl anlatırım?",
+     "Kaçak tespiti kartına yönteminizi ve kullandığınız cihazları yazarsınız. Metni ve görseli panelden değiştirirsiniz."
+    ],
+    [
+     "Gece ve hafta sonu çalıştığımı belirtebilir miyim?",
+     "İletişim bölümündeki çalışma saatlerini ve sık sorulan soruları panelden düzenler, acil çağrı koşullarınızı yazarsınız."
+    ],
+    [
+     "Formdan gelen talep nereye düşer?",
+     "Tesisat panelinize. Talep listesinden kontrol edip servis kaydına çevirir, teknisyene atarsınız."
+    ],
+    [
+     "Sitede batarya satabilir miyim?",
+     "Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir; stok panelden izlenir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "tesisatçı muhasebe programı",
+   "title": "Tesisatçı Muhasebe Programı: Malzeme, İşçilik ve Kasa",
+   "description": "Tesisatçı muhasebe programı: malzeme ve işçilik tahsilatı, kaçak tespit ücreti, site yönetimi cari hesabı, hırdavat borcu, giderler ve müşavir özeti.",
+   "h1": "Tesisatçı Muhasebe ve Kasa Programı",
+   "lead": "Arıza ücreti, kaçak tespit bedeli, banyo yenileme avansı ve hırdavatçıya borç tek kasada. Site yönetimlerinin ödemediği işler ayrı listede görünür.",
+   "giris_h2": "Tesisatçının parası nerede bekler?",
+   "giris": [
+    "Tesisatçının işleri küçük ve çoktur, bu yüzden para da dağınık gelir. Batarya değişimi peşin ödenir, kaçak tespiti için ayrı ücret alınır, banyo yenilemesinde avans ve kalan tutar vardır. Apartman ortak alanındaki işlerin parası yönetim kararını bekler, aylarca sürebilir. Boru, fitting ve batarya hırdavatçıdan veresiye alınır. Bu kalemler ayrı izlenmezse ay sonunda kasadaki para ile yapılan işin hesabı tutmaz. Küçük tutarlar birikince fark büyür.",
+    "OnlineKaydet’te tahsilat servis kaydında yapılır: malzeme yedek parça kalemine, emek ve tespit ücreti işçilik kalemine yazılır, ödeme alınmadan kayıt tamamlanmaz. Kalan tutar kayıtta durur, kayda yazılan malzeme stoktan düşer. Sahadaki akış [tesisat yazılımı](/tesisat-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını, yönetim alacaklarını, hırdavat borcunu ve müşavirle çalışmayı anlatır. Gün sonunda kasa sayımıyla eldeki parayı paneldeki toplamla karşılaştırırsınız; teknisyenin sahada aldığı nakit hangi kayıttan geldiyse orada görünür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Malzeme, işçilik ve tespit ücreti",
+     "p": [
+      "Her servis kaydında yedek parça (malzeme) ve işçilik kalemi vardır. Değişen boru, vana ve batarya malzemeye; emek ve kaçak tespit ücreti işçiliğe yazılır. Raporlarda iki kalemin toplamı ayrı görünür.",
+      "Müşteri nakit, kart ya da havale ile öder. Banyo yenilemesinde başta alınan avans aynı kayda girer, kalan tutar kayıtta durur ve müşteri borçlu listesine düşer."
+     ],
+     "liste": [
+      "Malzeme ve işçilik kalemleri",
+      "Kaçak tespit ücreti",
+      "Avans ve kalan tutar",
+      "Nakit, kart ve havale",
+      "Borçlu müşteri listesi"
+     ]
+    },
+    {
+     "h2": "Site yönetimi ve apartman alacakları",
+     "p": [
+      "Ortak alan işlerini yönetimin cari hesabına işler, ödemesi geldiğinde kapatırsınız. Cari yaşlandırma raporu hangi yönetimin alacağının kaç gündür beklediğini gösterir. Aynı yönetime bağlı birden çok işi tek cari altında görürsünüz.",
+      "Yönetimle düzenli bakım anlaşması yapıyorsanız paket olarak tanımlarsınız: fiyatı, süresi ve ziyaret sayısı. Süresi dolan paket için yenileme hatırlatması gelir. Ayrıntı [cari hesap takip programı](/cari-hesap-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Yönetim bazında cari hesap",
+      "Alacak yaşlandırma",
+      "Bakım anlaşması paketi",
+      "Paket yenileme hatırlatması"
+     ]
+    },
+    {
+     "h2": "Hırdavatçı borcu, stok ve giderler",
+     "p": [
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Boru, fitting, conta ve batarya stoku azaldığında uyarı alırsınız.",
+      "Araç, yakıt, makine bakımı ve dükkân kirası gider olarak girilir; sabit giderleri bir kez tanımlarsınız. Kâr-zarar ve nakit akışı raporu aylık görünür, bütçe ekranında hedef koyarsınız. Kasa, banka ve POS hesapları arasında virman yapar, banka ekstresini CSV olarak içe aktarırsınız."
+     ],
+     "liste": [
+      "Tedarikçi ödemeleri gider olarak",
+      "Çek ve senet portföyü",
+      "Malzeme stoku ve uyarı",
+      "Sabit gider, kâr-zarar, nakit akışı",
+      "Banka ekstresi içe aktarma"
+     ]
+    },
+    {
+     "h2": "Müşavir ve fatura",
+     "p": [
+      "Panel günlük kasa ve alacak takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize salt okunur erişim bağlantısı açarsınız; kapanan ay dönem kilidiyle korunur.",
+      "Site yönetimleri ve işletmeler fatura istediğinde fatura servis kaydından hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi",
+      "Faturanın entegratöre aktarılması"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tesisatçı muhasebe programında kaçak tespit ücretini nasıl yazarım?",
+     "Tespit ücreti servis kaydında işçilik kalemine yazılır. Onarım da yapıldıysa malzeme ve emek aynı kayda eklenir."
+    ],
+    [
+     "Site yönetiminin ödemediği işleri nasıl izlerim?",
+     "Yönetimi cari hesap olarak açar, işleri borç olarak işlersiniz. Bekleyen alacaklar yaşlandırma raporunda kaç gündür beklediğiyle görünür."
+    ],
+    [
+     "Hırdavatçıya borcumu takip edebilir miyim?",
+     "Evet. Hırdavatçıyı cari hesap olarak açar, alımları ve ödemeleri işlersiniz; çek ve senetler vadesiyle portföyde durur."
+    ],
+    [
+     "Banyo yenilemede alınan avans nereye girer?",
+     "İşin servis kaydına ödeme olarak. Kalan tutar kayıtta durur, iş bitince kalan ödeme alınmadan kayıt tamamlanmaz."
+    ],
+    [
+     "Kullandığım malzeme stoktan düşer mi?",
+     "Kayda yazdığınız malzeme stoktan düşer; azalan ürün için uyarı alırsınız."
+    ]
+   ]
+  }
+ }
+}

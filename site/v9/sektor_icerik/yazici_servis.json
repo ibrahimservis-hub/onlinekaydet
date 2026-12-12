@@ -1,0 +1,294 @@
+{
+ "k": "yazici_servis",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "fotokopi servis programı": 10,
+   "yazıcı servis takip programı": 0,
+   "fotokopi servis takip programı": 0,
+   "yazıcı servisi programı": 0,
+   "fotokopi kiralama programı": 0,
+   "fotokopi sayaç takip programı": 0
+  },
+  "web": {
+   "yazıcı servisi web sitesi": 0,
+   "fotokopi web sitesi": 0,
+   "fotokopi servisi web sitesi": 0
+  },
+  "muh": {
+   "yazıcı servisi muhasebe programı": 0,
+   "fotokopi muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "fotokopi servis programı",
+   "title": "Fotokopi Servis Programı: Yazıcı Tamiri, Toner ve Bakım",
+   "description": "Fotokopi servis programı: yazıcı ve fotokopi arıza kaydı, periyodik bakım, toner ve parça stoku, kurum ziyaretleri ve usta primi. İlk 6 ay ücretsiz.",
+   "h1": "Yazıcı ve Fotokopi Servis Takip Programı",
+   "lead": "Kurumlara periyodik bakım, kiralık makinelerin arızası, atölyeye gelen yazıcılar ve toner teslimatları tek panelde. Usta günün iş haritasını telefonundan görür.",
+   "giris_h2": "Yazıcı servisinde iş neden üç ayrı yöne dağılır?",
+   "giris": [
+    "Yazıcı ve fotokopi servisinin işi üç yöne dağılır. Bir yanda okullara, muhasebe bürolarına ve hastanelere kiraladığınız ya da bakımını üstlendiğiniz makineler vardır; “kâğıt sıkıştırıyor”, “çıktı soluk”, “hata veriyor” çağrıları gelir. Öbür yanda dükkâna getirilen ev ve ofis yazıcıları tezgâhta sırasını bekler. Bir de toner ve kartuş siparişleri vardır, çoğu zaman acil. Hangi kurumun makinesine en son ne zaman bakım yapıldı, hangi fırın ünitesi değişti, kimin toneri bitti, bunları ustaların hafızasında bırakmak iş kaybettirir.",
+    "OnlineKaydet’in fotokopi servis programında her iş bir kayıttır: müşteri, usta, teslim alma, tahmini teslim ve şikâyet birlikte durur. Kayıt “Teslim alındı, İnceleme, Müşteri onayı, Çalışılıyor, Hazır / teslim edildi” adımlarıyla ilerler ve ödeme alınmadan kapanmaz. “Günün İş Haritası” ustaların kurum ziyaretlerini, “Servis Takibi” tezgâhtaki makineleri gösterir. Paranın tarafı [yazıcı servisi muhasebe sayfasında](/yazici-servis-muhasebe-programi.html). Her usta kendi işlerini telefonundan görür, ofis hangi kurumun hangi makinesinin beklediğini tek listeden izler."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kurum ziyaretleri ve periyodik bakım",
+     "p": [
+      "Bakımını üstlendiğiniz kurumların her makinesini kayıtta marka, model ve seri numarasıyla yazarsınız: HP, Canon, Brother, Kyocera, Ricoh, Konica Minolta, Xerox gibi. Bakım anlaşmasını paket olarak tanımlarsınız; fiyatı, süresi ve ziyaret sayısı bellidir, süresi dolan paket için yenileme hatırlatması gelir.",
+      "Son servisin üzerinden belirlediğiniz süre geçen makineler bakım hatırlatma listesinde görünür. Sayaç okumasına göre çalışıyorsanız ziyarette okunan değeri kayıt notuna yazarsınız; geçmiş ziyaretlerin sayaçları müşterinin kayıtlarında birikir."
+     ],
+     "liste": [
+      "Kurum başına birden çok makine",
+      "Marka, model ve seri numarası",
+      "Bakım anlaşması paketi",
+      "Bakım zamanı gelenler listesi",
+      "Sayaç değeri için kayıt notu"
+     ]
+    },
+    {
+     "h2": "Tezgâha gelen yazıcı: inceleme ve onay",
+     "p": [
+      "Dükkâna getirilen yazıcı “Teslim alındı” adımıyla kayda girer; teslim kontrolündeki ilk madde fotoğraf çekilmesidir. Atölye fişinde dış durum ve yanında gelenler (kablo, kartuş, kâğıt tepsisi) yazılır, müşteri imzalar; fiş A4 ya da termal yazıcıdan çıkar.",
+      "Usta arızayı bulup kayda yazar, fiyat müşteriye bildirilir ve kayıt “Müşteri onayı” adımında bekler. Ev yazıcılarında onarım maliyeti yeni cihazı geçebilir; müşterinin kararı nota yazılır. Teslimden önce test baskısı alınır ve “teslimden önce test edildi” maddesi işaretlenir. Belge örnekleri için [servis formu şablonu](/servis-formu-sablonu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Teslim alırken fotoğraf",
+      "İmzalı atölye fişi",
+      "Fiyat bildirildi ve müşteri onayı",
+      "Teslimden önce test baskısı"
+     ]
+    },
+    {
+     "h2": "Yedek parça ve toner stoku",
+     "p": [
+      "Drum ünitesi, fırın ünitesi, merdane, toner ve kartuşlar “Yedek Parça ve Toner Stoku” bölümünde tutulur. Kayda eklenen parça ve toner stoktan düşer, azalan ürün için uyarı alırsınız. Hangi modelin tonerini ne sıklıkla sattığınızı görüp alımı ona göre planlarsınız.",
+      "Kurumlara toner teslimatı da bir kayıt olarak açılır ve günün iş haritasında ustanın güzergâhına eklenir. Böylece bakım ziyaretine giden usta aynı binaya toneri de götürür."
+     ],
+     "liste": [
+      "Parça ve toner stoku",
+      "Kayıttan stok düşümü",
+      "Azalan ürün uyarısı",
+      "Toner teslimatı iş haritasında"
+     ]
+    },
+    {
+     "h2": "Ustalar, prim ve müşteriye haber",
+     "p": [
+      "Her kayıt bir ustaya atanır; usta kendi işlerini telefonundan görür, yaptığı işlemi ve taktığı parçayı servis formuna yazar, kurum yetkilisine imzalatır. Prim oranını belirlersiniz, tamamlanan kayıtlardan usta bazında prim hesaplanır.",
+      "Makine hazır olduğunda ya da usta yola çıktığında müşteriye SMS, WhatsApp ya da e-posta ile haber verebilirsiniz; kendi sağlayıcınızı bağlamanız gerekir. Saha ekranının ayrıntısı [usta uygulaması](/usta-uygulamasi.html), sektörün özeti [yazıcı servisi sektör sayfası](/sektor-yazici-servis.html)."
+     ],
+     "liste": [
+      "Usta bazında iş listesi",
+      "İmzalı servis formu",
+      "Usta primi",
+      "Hazır ve yolda mesajları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Fotokopi servis programında kurumların makinelerini ayrı ayrı izleyebilir miyim?",
+     "Evet. Her makineyi kayda marka, model ve seri numarasıyla yazarsınız; kurumun adıyla arayınca servis geçmişi listelenir."
+    ],
+    [
+     "Sayaç okumasını kaydedebilir miyim?",
+     "Ziyarette okunan sayacı kayıt notuna yazarsınız; geçmiş ziyaretlerin notları müşterinin kayıtlarında görünür. Sayaca göre otomatik faturalama yapılmaz."
+    ],
+    [
+     "Toner stokumu görebilir miyim?",
+     "Toner ve parçalar “Yedek Parça ve Toner Stoku” bölümünde tutulur; kayda eklenen ürün stoktan düşer, azalanlar için uyarı alırsınız."
+    ],
+    [
+     "Bakım anlaşmalarının süresini nasıl takip ederim?",
+     "Anlaşmayı paket olarak fiyat, süre ve ziyaret sayısıyla tanımlarsınız; süresi dolmak üzere olan paketler için yenileme hatırlatması gelir."
+    ],
+    [
+     "Onarıma değmeyen yazıcıda ne yapılır?",
+     "Kayıt “Müşteri onayı” adımında bekler; müşterinin kararı nota yazılır. Onarım istenmezse kayıt iptal edilir ya da yalnız inceleme ücretiyle kapatılır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "yazıcı servisi web sitesi",
+   "title": "Yazıcı Servisi Web Sitesi: Toner Siparişi ve Arıza Talebi",
+   "description": "Yazıcı servisi web sitesi: yazıcı ve fotokopi tamiri, periyodik bakım, kiralama ve toner satışı bölümleri, kurumsal talep formu ve mobilde arama düğmesi.",
+   "h1": "Yazıcı ve Fotokopi Servisi Web Sitesi",
+   "lead": "Tamir, periyodik bakım, kiralama ve toner satışı bölümleri hazır gelir. Kurumlar arıza bildirir ya da teklif ister, ev kullanıcısı tonerini sepete ekler.",
+   "giris_h2": "Yazıcı servisinin sitesine kim gelir?",
+   "giris": [
+    "Yazıcı servisinin sitesine iki ayrı kişi gelir. Biri bir okulun, büronun ya da şirketin satın almacısıdır: fotokopi kiralamak, bakım anlaşması yapmak ya da çok sayıda makine için teklif almak ister; referanslarınıza ve hızınıza bakar. Diğeri evde ya da küçük ofiste yazıcısı bozulan ya da toneri biten kişidir; modeline uygun toneri bulmak ve hemen sipariş vermek ister. Sitenin ikisine de ilk ekranda doğru kapıyı göstermesi gerekir.",
+    "OnlineKaydet’in yazıcı servisi teması dört hizmet grubunu ayrı bölümlerde gösterir: yazıcı ve fotokopi tamiri, periyodik bakım, toner ve kartuş, kiralama. Arıza ya da teklif formundan gelen talep [fotokopi servis programındaki](/yazici-servis-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip kayda çevirir, ustaya atarsınız. Her bölümün yazısı, yazı tipi ve görseli panelden değişir. Toner siparişi mağaza bölümünden gelir, arıza ve teklif talepleri ise servis panelinde ayrı listede görünür; hangisine önce döneceğinize siz karar verirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tamir, bakım, toner, kiralama",
+     "p": [
+      "Hizmetler dört grupta durur. Tamir bölümünde kâğıt sıkışması, soluk çıktı, çizgili baskı ve hata kodları gibi sık şikâyetleri anlatırsınız. Bakım bölümünde kurumlara sunduğunuz periyodik ziyaret düzenini, kiralama bölümünde makine seçeneklerini ve anlaşma koşullarınızı yazarsınız.",
+      "Her bölümün başlığı, açıklaması ve görseli panelden değişir. Bakımını yaptığınız markaları ayrı bölümde gösterir, yetkili olmadığınız markada “yetkili servis” ifadesini kullanmazsınız."
+     ],
+     "liste": [
+      "Yazıcı ve fotokopi tamiri",
+      "Periyodik bakım",
+      "Toner ve kartuş",
+      "Kiralama"
+     ]
+    },
+    {
+     "h2": "Kurumsal teklif ve arıza formu",
+     "p": [
+      "Kurumsal formda firma adı, yetkili kişi, telefon, makine sayısı ve ihtiyaç (kiralama, bakım, tamir) sorulur. Arıza formunda makine modeli ve şikâyet yazılır. Talepler panelde ayrı listede görünür; teklif talebini panelde hazırlayacağınız teklife, arıza talebini kayda çevirirsiniz.",
+      "Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir. Canlı destek sohbeti “bu modelin toneri var mı?” sorusunu hızla yanıtlamanızı sağlar."
+     ],
+     "liste": [
+      "Kurumsal teklif formu",
+      "Model ve şikâyet sorulan arıza formu",
+      "Mobil alt çubukta arama ve talep",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Toner ve kartuş mağazası",
+     "p": [
+      "Mağaza bölümünü açtığınızda toner ve kartuşlar ürün sayfası, sepet ve Hesabım ile satılır. Ürün adında uyumlu modelleri yazmak, ziyaretçinin arama kutusunda kendi yazıcısını bulmasını sağlar. Stok azaldığında uyarı alırsınız; sipariş ve kargo durumu panelde görünür.",
+      "Düzenli toner alan müşterilere kupon ya da sepet indirimi tanımlayabilirsiniz. Ayrıntılar [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet, Hesabım",
+      "Uyumlu model bilgisi",
+      "Stok uyarısı ve kargo takibi",
+      "Kupon ve sepet indirimi"
+     ]
+    },
+    {
+     "h2": "Referanslar, bölge ve yasal metinler",
+     "p": [
+      "Hakkımızda bölümünde hizmet verdiğiniz kurum türlerini, ekibinizi ve hizmet bölgenizi anlatırsınız; müşterilerinizin adını yazmadan önce izinlerini almanız önerilir. Galeriye atölyenizin ve teslim ettiğiniz makinelerin gerçek fotoğraflarını yüklersiniz.",
+      "İletişim bölümünde adres, harita ve çalışma saatleri yer alır; KVKK ve çerez metinleri hazır gelir. Menü, mobil menü, alt bilgi ve mobil alt çubuk panelden düzenlenir; kendi alan adınızı bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Hakkımızda ve hizmet bölgesi",
+      "Gerçek fotoğraflarla galeri",
+      "KVKK ve çerez metinleri",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yazıcı servisi web sitesinde toner satabilir miyim?",
+     "Evet. Mağaza bölümünü açtığınızda toner ve kartuşlar ürün sayfası ve sepetle satılır; stok ve siparişler panelde izlenir."
+    ],
+    [
+     "Kurumlar kiralama teklifi isteyebilir mi?",
+     "Kurumsal formda makine sayısı ve ihtiyaç seçilir. Talep panelinize düşer, teklifi panelde hazırlarsınız."
+    ],
+    [
+     "Ziyaretçi kendi yazıcısına uygun toneri nasıl bulur?",
+     "Ürün adına ve açıklamasına uyumlu modelleri yazarsınız; mağazadaki arama kutusu bu bilgiyle sonuç verir."
+    ],
+    [
+     "Arıza bildirimi nereye gelir?",
+     "Servis panelinize. Talep listesinden kontrol edip kayda çevirir, ustaya atarsınız."
+    ],
+    [
+     "Siteyi kendim düzenleyebilir miyim?",
+     "Her bölümün yazısı, yazı tipi ve görseli panelden değişir; menü, alt bilgi ve mobil menü dahil."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "yazıcı servisi muhasebe programı",
+   "title": "Yazıcı Servisi Muhasebe Programı: Toner, Kiralama ve Kasa",
+   "description": "Yazıcı servisi muhasebe programı: tamir ve parça tahsilatı, toner satışı, kiralama ve bakım anlaşması geliri, kurum ödemeleri, usta primi ve döviz kuru.",
+   "h1": "Yazıcı Servisi Muhasebe ve Kasa Programı",
+   "lead": "Tamir ücreti, toner satışı, kiralama bedeli ve bakım anlaşmaları aynı kasada. Kurumların vadeli borcu, toner tedarikçisine ödemeler ve usta primi tek raporda.",
+   "giris_h2": "Yazıcı servisinin geliri neden düzensiz görünür?",
+   "giris": [
+    "Yazıcı servisinin geliri farklı ritimlerle gelir. Kiralama ve bakım anlaşmaları her ay ya da her dönem düzenli ödenir; tezgâh tamiri ve toner satışı günlük girer; kurumlar ise faturayı alır, ödemeyi aylar sonra yapar. Gider tarafında toner ve parça çoğu zaman dövize bağlı fiyatla, vadeli alınır. Bu ritimler bir arada izlenmezse ay sonunda kasa boşken alacak defteri dolu olur ve hangi kurumun ne kadar beklediği bilinmez.",
+    "OnlineKaydet’te tahsilat kaydın içinde yapılır: yapılan işlemler, parça ve işçilik kalemleri yazılır, ödeme alınmadan kayıt kapanmaz. Kayda eklenen toner ve parça stoktan düşer. Kurumların vadeli ödemeleri gelene kadar kayıtlar ödemesi kalan filtresinde durur. Saha ve tezgâh akışı [fotokopi servis programı](/yazici-servis-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını, kurum alacaklarını ve müşavirle çalışmayı anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tamir, parça ve toner tahsilatı",
+     "p": [
+      "Her kayıtta yapılan işlemler, parça ve işçilik ayrı yazılır. Fırın ünitesi parça, takma emeği işçilik olarak girer; toner satışı kayda ürün olarak eklenir ya da mağaza bölümünden sipariş olarak gelir. Raporda parçadan, tonerden ve emekten gelen pay ayrı görünür.",
+      "Müşteri nakit, kart ya da havale ile öder. Eksik ödemede kalan tutar kayıtta durur ve kayıt ödemesi kalan listesine girer."
+     ],
+     "liste": [
+      "İşlem, parça ve işçilik kalemleri",
+      "Toner satışı ve stok düşümü",
+      "Nakit, kart ve havale",
+      "Kalan tutar ve bekleyen tahsilat"
+     ]
+    },
+    {
+     "h2": "Kurum ödemeleri, kiralama ve bakım anlaşmaları",
+     "p": [
+      "Kurumlara yaptığınız işler ve teslim ettiğiniz tonerler kurumun adıyla açılan kayıtlarda durur. Ödemesi alınmamış kayıtlar ödemesi kalan filtresinde listelenir, ödeme geldiğinde ilgili kayda işlenir.",
+      "Kiralama ve bakım anlaşmalarını paket olarak tanımlarsınız: fiyat, süre ve ziyaret sayısı. Satılan paketler ve süresi dolanlar listelenir, yenileme hatırlatması gelir."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Kiralama ve bakım paketi",
+      "Paket yenileme hatırlatması",
+      "Faturanın entegratöre aktarılması"
+     ]
+    },
+    {
+     "h2": "Usta primi, tedarikçi ve kur",
+     "p": [
+      "Her kayıt bir ustaya bağlıdır. Prim oranını belirlersiniz; ödemesi alınıp tamamlanan kayıtlardan usta bazında prim hesaplanır, ekip ekranında listelenir. Maaşlar sabit gider olarak girilir.",
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Dövizle fiyatlanan üründe panelin gösterdiği güncel TCMB kuruyla lira karşılığını hesaplarsınız; verdiğiniz çek ve senetler portföyde vadesiyle durur."
+     ],
+     "liste": [
+      "Usta bazında prim",
+      "Tedarikçi ödemeleri gider olarak",
+      "TCMB döviz kuru",
+      "Çek ve senet portföyü"
+     ]
+    },
+    {
+     "h2": "Raporlar ve müşavir",
+     "p": [
+      "Araç, depo kirası ve faturalar sabit gider olarak tanımlanır. Kâr-zarar ve nakit akışı raporu aylık görünür; bütçe ekranında hedef koyup gerçekleşeni izlersiniz. Kasa, banka ve POS hesapları arasında virman yapar, banka ekstresini CSV olarak içe aktarırsınız.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize salt okunur erişim bağlantısı açarsınız; kapanan ay dönem kilidiyle korunur. Kurumlara kesilecek fatura kayıttan hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Sabit gider, kâr-zarar, nakit akışı",
+      "Bütçe ve hedef",
+      "Banka ekstresi içe aktarma",
+      "Aylık Excel paketi ve müşavir erişimi",
+      "KDV raporu ve dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yazıcı servisi muhasebe programında kurumların borcunu nasıl izlerim?",
+     "Kurumun her işi ve toner teslimi ayrı bir kayıttır; ödemesi alınmamış olanlar ödemesi kalan filtresinde listelenir. Kurumun adıyla arayınca yalnız onun bekleyen kayıtlarını görürsünüz."
+    ],
+    [
+     "Kiralama bedellerini panelde tutabilir miyim?",
+     "Kiralama anlaşmasını paket olarak fiyat, süre ve ziyaret sayısıyla tanımlarsınız; süresi dolan anlaşmalar için yenileme hatırlatması gelir."
+    ],
+    [
+     "Toner satışından ne kazandığımı görebilir miyim?",
+     "Toner kayda ürün olarak eklenir ya da mağazadan satılır. Alım maliyetini gider olarak girdiğinizde raporlarda farkı görürsünüz."
+    ],
+    [
+     "Usta primi nasıl hesaplanır?",
+     "Prim oranını panelden belirlersiniz; ödemesi alınıp tamamlanan kayıtlardan usta bazında hesaplanır."
+    ],
+    [
+     "Kurumlara fatura kesebilir miyim?",
+     "Fatura kayıttan hazırlanır ve anlaştığınız özel entegratöre aktarılır. Resmi defter işleri mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

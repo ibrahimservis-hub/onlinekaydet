@@ -1,0 +1,292 @@
+{
+ "k": "tercume",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "tercüme bürosu programı": 0,
+   "tercüme programı": 50,
+   "tercüme bürosu yazılımı": 0,
+   "çeviri takip programı": 0
+  },
+  "web": {
+   "tercüme bürosu web sitesi": 0,
+   "tercüme sitesi": 30,
+   "tercüme web sitesi": 0
+  },
+  "muh": {
+   "tercüme bürosu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "tercüme bürosu programı",
+   "title": "Tercüme Bürosu Programı: Çeviri Dosyası ve Teslim Takibi",
+   "description": "Tercüme bürosu programı: çeviri talebi, teklif, onay ve teslim adımları, sorumlu tercüman, hedef tarih, yeminli ve noter onaylı işler. İlk 6 ay ücretsiz.",
+   "h1": "Tercüme Bürosu Müşteri ve İş Takip Programı",
+   "lead": "Her çeviri işi bir dosya: müşteri, dil çifti, sorumlu tercüman, hedef tarih ve teslim adımı tek dosyada. Bugün teslim edilecek işler her sabah tek listede.",
+   "giris_h2": "Tercüme bürosu programı hangi karışıklığı çözer?",
+   "giris": [
+    "Tercüme bürosunda işler farklı hızlarda ilerler. Bir diploma yarın sabah noter onayıyla teslim edilecektir, bir şirketin sözleşmesi üç gün sürer, bir mahkeme kararının yeminli çevirisi müşterinin vize randevusuna yetişmelidir. Belgeler e-postayla, WhatsApp ile ya da elden gelir; hangi belgenin hangi tercümanda olduğu, hangi işin teklif aşamasında beklediği masadaki not kâğıtlarına dağılır. Teslim günü kaçırılan tek bir belge, müşterinin konsolosluk ya da okul başvurusunu bozabilir ve büronun adını uzun süre etkiler.",
+    "OnlineKaydet’in tercüme bürosu programı her işi bir dosya olarak açar. Dosyada müşteri, sorumlu tercüman, açılış tarihi, konu ya da iş türü ve hedef tarih durur. İş beş adımda ilerler: Yeni talep, Teklif, Onay, Çalışma sürüyor ve Teslim / kapanış. Yeminli, yazılı, sözlü ve noter onaylı işler hizmet grupları olarak hazır gelir. Ücret, tercüman ödemesi ve noter masrafının takibi [tercüme bürosu muhasebe programı](/tercume-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Talepten teslime çeviri dosyası",
+     "p": [
+      "Müşteri bir belge gönderdiğinde dosya “Yeni talep” adımında açılır. Belgenin türü, kaynak ve hedef dil, sayfa sayısı ve yeminli ya da noter onaylı olup olmadığı konu alanına ve iş notuna yazılır. Teklif verildiğinde dosya “Teklif”, müşteri kabul ettiğinde “Onay” adımına geçer.",
+      "Çeviri başladığında dosya “Çalışma sürüyor” adımındadır; tercüman teslim ettiğinde redaksiyon ve noter işlemleri tamamlanır, dosya “Teslim / kapanış” ile kapanır. Her adımın kim tarafından ve ne zaman değiştirildiği dosyanın geçmişinde kalır."
+     ],
+     "liste": [
+      "Yeni talep, Teklif, Onay, Çalışma sürüyor, Teslim",
+      "Konu alanında dil çifti ve belge türü",
+      "Hedef tarih",
+      "Adım geçmişi: kim, ne zaman",
+      "Yeminli, yazılı, sözlü ve noter işleri"
+     ]
+    },
+    {
+     "h2": "Bugünkü Teslimler ve tercüman ataması",
+     "p": [
+      "Her dosyaya sorumlu tercüman atanır. “Bugünkü Teslimler” ekranı o gün teslim edilecek işleri gösterir; “Teslim Takibi” hangi dosyanın hangi adımda beklediğini özetler. Hedef tarihi yaklaşan bir iş hâlâ teklif aşamasındaysa sabah listesinde görürsünüz.",
+      "Dosya listesinde tercümanın adıyla arayarak onun üzerindeki işleri görürsünüz; yoğun dönemde işleri dengelemek kolaylaşır. Serbest çalışan tercümanlarla çalışıyorsanız onları da sorumlu olarak atayıp hangi dosyanın kimde olduğunu izlersiniz. Ekip yönetiminin ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Dosya başına sorumlu tercüman",
+      "Bugünkü Teslimler ekranı",
+      "Teslim Takibi özeti",
+      "Tercüman adıyla dosya arama",
+      "Serbest tercümanlar için de atama"
+     ]
+    },
+    {
+     "h2": "Belgeler listesi ve noter işlemi",
+     "p": [
+      "Her dosyada bir belgeler listesi vardır: sözleşme imzalandı, gerekli evraklar tamam ve teslim tutanağı maddeleri işaretlenir. Kimlik fotokopisi istenen noter işlerinde eksik evrak bu listeden fark edilir; müşteri noter günü eksik belgeyle gelmez.",
+      "Dosyadan yazdırılabilir bir belge çıkar: müşteri bilgisi, hizmet kalemleri, tutar ve imza kutuları üzerindedir. Teslimde müşteriye imzalatıp dosyalayabilirsiniz. Ofis kırtasiyesi, zarf ve dosya gibi sarf malzemeleri Kırtasiye Stoku’nda izlenir."
+     ],
+     "liste": [
+      "Sözleşme, evrak ve teslim tutanağı maddeleri",
+      "Eksik evrak uyarısı için kontrol listesi",
+      "İmza kutulu yazdırılabilir belge",
+      "Kırtasiye Stoku"
+     ]
+    },
+    {
+     "h2": "Müşteriye mesaj ve site talepleri",
+     "p": [
+      "Çeviri hazır olduğunda müşteriye hazır şablonla mesaj gidebilir; metni bürolarınıza göre düzenler, kendi SMS sağlayıcınız, WhatsApp ya da e-posta bağlantınızla gönderirsiniz. Teslim tarihini hatırlatan mesaj da aynı yerden çıkar.",
+      "Sitenizden gelen fiyat talepleri panelin İletişim Mesajları bölümüne düşer; okuyup teklif verir, kabul edilirse dosyayı açarsınız. Müşteri yolculuğu raporu yeni müşterilerin büroya hangi kanaldan geldiğini gösterir. Sitenin tarafı [tercüme bürosu web sitesi](/tercume-web-sitesi.html) sayfasında."
+     ],
+     "liste": [
+      "Çeviri hazır mesajı",
+      "Teslim tarihi hatırlatması",
+      "Site talepleri İletişim Mesajları’nda",
+      "Müşteri yolculuğu raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tercüme bürosu programı çeviri yapar mı?",
+     "Hayır. Program çeviri aracı değildir; çeviri işlerinizin talebini, teklifini, sorumlusunu, hedef tarihini ve teslimini takip eder."
+    ],
+    [
+     "Müşterinin gönderdiği belgeyi dosyaya ekleyebilir miyim?",
+     "Dosyada belge yükleme alanı yoktur. Belgeyi her zamanki arşivinizde tutar, dosyanın notuna belge adını ve sayfa sayısını yazarsınız."
+    ],
+    [
+     "Noter onayı gereken işler nasıl izlenir?",
+     "Konu alanına noter onaylı olduğunu yazar, belgeler listesindeki evrak maddesini işaretlersiniz. Noter masrafı dosyada ayrı satır olarak eklenir."
+    ],
+    [
+     "Aynı müşterinin eski işlerini görebilir miyim?",
+     "Evet. Müşterinin kayıtlarında o müşteriye açılan bütün dosyalar, teslim tarihleri ve tutarları listelenir."
+    ],
+    [
+     "Serbest tercümanlar panele giriş yapabilir mi?",
+     "Ekip üyesi olarak eklenebilirler; yetkilerini panelden siz belirlersiniz. Yalnız atamak isterseniz adlarını sorumlu olarak yazmanız da yeterlidir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "tercüme bürosu web sitesi",
+   "title": "Tercüme Bürosu Web Sitesi: Diller, Hizmetler, Teklif Formu",
+   "description": "Tercüme bürosu web sitesi: yeminli, yazılı ve sözlü tercüme hizmetleri, dil listesi, noter onayı süreci, teklif formu ve WhatsApp düğmesi. İlk 6 ay ücretsiz.",
+   "h1": "Tercüme Bürosu Web Sitesi",
+   "lead": "Çalıştığınız diller, yeminli ve noter onaylı çeviri süreci ve teklif formu hazır gelen bir büro sitesi. Gelen fiyat talepleri doğrudan büronuzun paneline düşer.",
+   "giris_h2": "Çeviri arayan kişi sitede neye bakar?",
+   "giris": [
+    "Tercüme bürosu arayan kişinin çoğu zaman bir son tarihi vardır: vize başvurusu, yurt dışı üniversite kaydı, bir mahkemeye sunulacak belge ya da yabancı bir firmayla imzalanacak sözleşme. Sitenize geldiğinde birkaç soruya hızla yanıt arar: bu büro benim dilimde çalışıyor mu, yeminli tercüme ve noter onayı yapılıyor mu, belgemi nasıl gönderirim, ne kadar sürer ve yaklaşık ne tutar. Bu sorular ilk ekranda yanıtlanmazsa ziyaretçi bir sonraki arama sonucuna geçer.",
+    "OnlineKaydet’in tercüme bürosu web sitesi bu sorulara göre dizilir ve büronuzun paneline bağlıdır. Teklif formundan gelen talep, [tercüme bürosu programının](/tercume-musteri-takip-programi.html) bağlı olduğu panelde İletişim Mesajları bölümüne düşer; okuyup fiyat verir, onaylanan işi dosya olarak açarsınız. Dilleri, hizmet metinlerini ve fiyat bilgilerini panelden kendiniz güncellersiniz. Müşteri yolculuğu raporu sitenin büroya kaç talep getirdiğini gösterir. Mesai dışında gelen talepler de sabah ilk iş olarak önünüzde durur; acil bir vize belgesi için yazan ziyaretçi unutulmaz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve diller",
+     "p": [
+      "Yazılı tercüme, yeminli tercüme, sözlü ve ardıl tercüme ile noter onayı hizmetlerini ayrı kartlarda anlatırsınız. Akademik, hukuki, tıbbi ya da teknik metinlerde uzmanlaştıysanız bunu da ayrı başlıkla gösterirsiniz.",
+      "Çalıştığınız dil çiftlerini hizmet listesinde sıralarsınız; ziyaretçi kendi dilini arayıp bulur, arama motorları da bu listeyi okur. Sitenize dil seçici bölümü ekleyebilir, hangi dillerin seçilebileceğini panelde belirlersiniz; yabancı müşteriler için bu bir güven işaretidir."
+     ],
+     "liste": [
+      "Yazılı, yeminli, sözlü ve noter onayı",
+      "Uzmanlık alanları",
+      "Dil çiftleri listesi",
+      "Dil seçici bölümü"
+     ]
+    },
+    {
+     "h2": "Teklif formu ve süreç anlatımı",
+     "p": [
+      "Teklif formunda ad, telefon, e-posta, kaynak ve hedef dil, belge türü ve teslim tarihi sorulur; formdaki alanları panelden değiştirirsiniz. Belgenin kendisini WhatsApp ya da e-postayla nasıl göndereceğini form üstündeki kısa notla anlatırsınız.",
+      "Süreç adımları bölümünde belgenin gönderilmesinden teslimine kadar olan yolu dört beş adımda gösterirsiniz: belge gelir, fiyat verilir, onay alınır, çeviri ve onay yapılır, teslim edilir. Noter onayı için müşteriden istenen evrakı sık sorulan sorular bölümünde yazarsınız."
+     ],
+     "liste": [
+      "Dil ve belge türü soran form",
+      "Belge gönderme notu",
+      "Süreç adımları bölümü",
+      "Noter evrakı için sık sorulan sorular"
+     ]
+    },
+    {
+     "h2": "Fiyat bilgisi ve güven",
+     "p": [
+      "İsterseniz fiyat hesaplayıcı bölümünü açarsınız: dil çifti ve sayfa sayısı gibi seçeneklere sizin belirlediğiniz katsayılarla tahmini tutar gösterilir. Kesin fiyatı belgeyi gördükten sonra verirsiniz.",
+      "Hakkımızda bölümünde büronuzu ve yeminli tercümanlarınızın çalıştığı dilleri anlatır, belgeler bölümünde sahip olduğunuz yetki belgelerini gösterirsiniz. Google yorumları ve müşteri yorumları bölümleri isteğe bağlıdır."
+     ],
+     "liste": [
+      "Katsayıları sizin belirlediğiniz hesaplayıcı",
+      "Hakkımızda ve ekip",
+      "Belgeler bölümü",
+      "Müşteri yorumları"
+     ]
+    },
+    {
+     "h2": "Mobil görünüm, alan adı ve fiyat",
+     "p": [
+      "Mobil görünümde alt çubukta arama ve WhatsApp düğmeleri sabit durur; ziyaretçi belgenin fotoğrafını çekip size tek dokunuşla yazabilir. Çalışma saatleriniz ve harita bölümü büroya gelecek müşteriye yol gösterir.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK aydınlatma metni ve çerez bildirimi hazır gelir. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları [tercüme bürosu](/sektor-tercume.html) sayfasında."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve WhatsApp",
+      "Çalışma saatleri ve harita",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tercüme bürosu web sitesinden belge yüklenebilir mi?",
+     "Teklif formunda dosya yükleme alanı yoktur. Ziyaretçi belgeyi WhatsApp ya da e-postayla gönderir; form üstündeki notta bunu nasıl yapacağını anlatırsınız."
+    ],
+    [
+     "Sitede dil seçeneği olabilir mi?",
+     "Evet. Dil seçici bölümünü eklersiniz; listede görünecek dilleri ve görünüm biçimini panelden seçersiniz."
+    ],
+    [
+     "Fiyatlarımı sitede göstermek zorunda mıyım?",
+     "Hayır. İsterseniz sayfa başı fiyat yazarsınız ya da hesaplayıcıyla tahmini tutar gösterirsiniz; kesin fiyatı belgeyi gördükten sonra verirsiniz."
+    ],
+    [
+     "Teklif talepleri nereye düşer?",
+     "Büronuzun paneline, İletişim Mesajları bölümüne. Yeni talepler ayrıca işaretli görünür; okuyup teklif verdikten sonra durumunu güncellersiniz."
+    ],
+    [
+     "Site telefonda düzgün görünür mü?",
+     "Evet. Bütün bölümler telefona uyar; alt çubuktaki düğmelerle ziyaretçi büroyu arar ya da WhatsApp’tan yazar."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "tercüme bürosu muhasebe programı",
+   "title": "Tercüme Bürosu Muhasebe Programı: Ücret ve Masraf",
+   "description": "Tercüme bürosu muhasebe programı: çeviri ücreti, noter masrafı, kurumsal müşterinin bekleyen ödemesi, serbest tercüman ödemeleri ve döviz tahsilatı.",
+   "h1": "Tercüme Bürosu Muhasebe ve Kasa Programı",
+   "lead": "Çeviri ücretleri, müşteriye yansıyan noter masrafları, kurumsal müşterilerin alacağı ve serbest tercümanlara yapılan ödemeler tek kasada. Hangi dosyada ne kadar alacağınız kaldığı belli.",
+   "giris_h2": "Tercüme bürosunda para nasıl akar?",
+   "giris": [
+    "Bir çeviri işinin tutarı birkaç parçadan oluşur: sayfa ya da karakter başına çeviri ücreti, varsa yeminli tercüman onayı, noter onayı için müşteriye yansıyan masraf ve acil teslim farkı. Bireysel müşteri çoğu zaman işi teslim alırken öder; kurumsal müşteri ise ay boyunca iş gönderir ve faturayı toplu öder. Gider tarafında serbest tercümanlara yapılan ödemeler, noter masrafları, kira ve kırtasiye vardır. Bunlar ayrı deftere yazılınca hangi dosyanın gerçekten kazandırdığı görünmez.",
+    "OnlineKaydet’te her çeviri dosyasında hizmet kalemleri ile malzeme ve masraf kalemleri ayrı satırlarda durur; hizmet bedeli ve masraf ayrı toplanır. Ödemeler nakit, kart ya da havale olarak dosyaya bağlanır; ödemesi eksik dosyalar ayrı filtrede listelenir. Dosya ve teslim takibi [tercüme bürosu programı](/tercume-musteri-takip-programi.html) sayfasında; bu sayfa paranın tarafını anlatır. Ay sonunda kasaya ne girdiği, giderlere ne çıktığı ve müşterilerde ne kadar alacak kaldığı ayrı ayrı görünür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Dosya tutarı: çeviri ücreti ve masraflar",
+     "p": [
+      "Her dosyada çeviri ücreti hizmet kalemi olarak, noter onayı ya da kargo gibi müşteriye yansıyan giderler masraf kalemi olarak yazılır. Birden fazla belge varsa her biri ayrı satır olur; adet ve birim fiyat girildiğinde tutar kendiliğinden çıkar, indirim ayrı satırda gösterilir.",
+      "Bu sektörde dosya ödemesi tamamlanmadan da kapanabilir; kurumsal müşteriye ay sonunda toplu fatura kesen bürolar için bu gereklidir. Kalan tutar dosyada görünür, ödemesi eksik dosyalar filtresi alacakları tek listede toplar."
+     ],
+     "liste": [
+      "Hizmet ve masraf kalemleri ayrı",
+      "Adet, birim fiyat ve indirim",
+      "Ödemesi eksik dosyalar filtresi",
+      "Kalan tutar dosyada"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteri ve döviz tahsilatı",
+     "p": [
+      "Hukuk büroları, şirketler ve acentalar gibi düzenli iş gönderen müşterilerin bütün dosyaları müşterinin kayıtlarında toplanır. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Yurt dışındaki müşteriden döviz geldiğinde tahsilatı Merkez Bankası kuruyla Türk lirasına çevirerek kaydedersiniz. Çekle ödeyen müşterilerin çekleri çek-senet portföyünde izlenir."
+     ],
+     "liste": [
+      "Ödemesi eksik dosyalar",
+      "Ödemesi kalan kayıtlar filtresi",
+      "Merkez Bankası kuruyla döviz kaydı",
+      "Çek-senet portföyü"
+     ]
+    },
+    {
+     "h2": "Serbest tercüman ödemeleri ve giderler",
+     "p": [
+      "Serbest çalışan tercümanlara yapılan ödemeleri gider olarak girersiniz; açıklamaya dosya numarasını yazarsanız hangi dosyanın tercüman maliyetinin ne olduğu sonradan bulunur. Kadrolu tercümanların maaşları sabit gider olarak bir kez tanımlanır.",
+      "Kira, aidat, kırtasiye, noter masrafları ve yazılım abonelikleri gider kategorilerine ayrılır. Kırtasiye alımları Kırtasiye Stoku ile birlikte izlenir. Ay sonunda kâr zarar raporu, gelir ile giderin farkını gösterir."
+     ],
+     "liste": [
+      "Serbest tercüman ödemesi gider olarak",
+      "Açıklamaya dosya numarası",
+      "Sabit maaş tanımı",
+      "Kira, noter, kırtasiye giderleri"
+     ]
+    },
+    {
+     "h2": "Kasa, rapor ve mali müşavir",
+     "p": [
+      "Nakit kasa, banka ve kart tahsilatı ayrı hesaplarda durur; virman ve gün sonu kasa sayımı yapılır, banka ekstresi CSV olarak içe aktarılır. Kâr zarar, nakit akışı ve bütçe raporları ay sonunda hazırdır.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketi gönderir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz. Kurumsal müşteriye kesilecek fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Kasa, banka ve POS hesapları",
+      "Kâr zarar, nakit akışı ve bütçe",
+      "KDV raporu ve aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tercüme bürosu muhasebe programı noter masrafını nasıl ayırır?",
+     "Noter masrafı dosyada masraf kalemi olarak ayrı satırda durur; hizmet bedeli ile masraf ayrı toplanır ve belgede ayrı görünür."
+    ],
+    [
+     "Teslim edilen ama ödenmeyen işleri nasıl görürüm?",
+     "Ödemesi eksik dosyalar filtresi kalan tutarı olan bütün dosyaları listeler."
+    ],
+    [
+     "Serbest tercümana ne ödediğimi dosyaya bağlayabilir miyim?",
+     "Ödemeyi gider olarak girer, açıklamaya dosya numarasını yazarsınız. Böylece dosyanın tercüman maliyeti sonradan bulunur."
+    ],
+    [
+     "Euro ya da dolar ile ödeme alırsam ne olur?",
+     "Tahsilatı Merkez Bankası kuruyla Türk lirasına çevirip kaydedersiniz; döviz tutarını açıklamaya yazabilirsiniz."
+    ],
+    [
+     "Resmi muhasebe bu programda mı tutulur?",
+     "Hayır. Panel günlük kasa, alacak ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

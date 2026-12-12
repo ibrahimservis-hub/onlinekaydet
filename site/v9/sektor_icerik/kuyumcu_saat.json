@@ -1,0 +1,290 @@
+{
+ "k": "kuyumcu_saat",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "kuyumcu programı": 390,
+   "kuyumcu yazılımı": 320,
+   "kuyumcu takip programı": 10,
+   "kuyumcu stok programı": 10,
+   "saat tamir programı": 0
+  },
+  "web": {
+   "kuyumcu sitesi": 480,
+   "kuyumcu web sitesi": 40
+  },
+  "muh": {
+   "kuyumcu muhasebe programı": 30,
+   "kuyumcu ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "kuyumcu programı",
+   "title": "Kuyumcu Programı: Tamir, Özel Sipariş ve Teslim Takibi",
+   "description": "Kuyumcu programı: saat tamiri, pil ve kayış, takı onarımı, ölçü ayarı ve özel tasarım siparişlerini teslim gününe kadar izleyin, kargoyla gönderin. İlk 6 ay ücretsiz.",
+   "h1": "Kuyumcu ve Saat Tamiri Programı",
+   "lead": "Tezgâha bırakılan saat, ölçüsü büyütülecek yüzük ya da eskizi çizilen özel tasarım; her biri teslim gününe kadar kayıtta izlenir. Kuyumcular ve saat tamircileri için, ilk 6 ay ücretsiz.",
+   "giris_h2": "Tezgâhtaki emanetlerin defteri",
+   "giris": [
+    "Bir kuyumcu ya da saat tamircisinin tezgâhında her gün birkaç emanet birikir: pili biten saat, kayışı değişecek bir kol saati, ucu kırılan küpe, ölçüsü küçültülecek alyans, bir ay sonra teslim edilecek özel tasarım kolye. Hangisinin kime ait olduğu, ne zaman söz verildiği ve ücretinin ne kadarının alındığı genellikle bir fiş koçanında ya da ustanın hafızasında kalır. Müşteri geldiğinde ürünü bulmak, sözü hatırlamak bu deftere bağlıdır.",
+    "Kuyumcu programında her iş bir kayıt olarak açılır ve beş adımla ilerler: Yeni sipariş, Ödeme onayı, Hazırlanıyor, Kargoda, Teslim edildi. İade ve İptal yan durumlardır. Müşteri, tahmini teslim günü ve teslim alacak kişi kayıtta yazılıdır; Bugünkü Teslimler ekranı o gün verilecek işleri gösterir. Paranın tarafı [kuyumcu muhasebe programı](/kuyumcu-saat-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Saat tamiri, pil ve kayış işleri",
+     "p": [
+      "Pil değişimi birkaç dakikalık iştir ama gün içinde onlarca kez yapılır; kayda girdiğinde günlük ciro eksiksiz olur ve müşterinin geçmişi oluşur. Uzun süren tamirlerde, örneğin mekanizma bakımı ya da cam değişiminde, tahmini teslim günü yazılır ve iş Hazırlanıyor adımında bekler.",
+      "Kullanılan pil, kayış, cam ya da parça kayda kalem olarak eklenir ve Parça ve Malzeme Stoku'ndan düşer. Hangi pil çeşidinden kaç adet kaldığını tezgâhta saymadan görürsünüz."
+     ],
+     "liste": [
+      "Pil ve kayış değişimi kaydı",
+      "Tahmini teslim günü",
+      "Parça ve malzeme stoku",
+      "Müşterinin önceki işleri"
+     ]
+    },
+    {
+     "h2": "Takı onarımı, ölçü ayarı ve özel tasarım",
+     "p": [
+      "Lehim, ucu kırık küpe, kopan zincir ya da yüzük ölçüsü gibi işlerde kayıt, ürünün kime ait olduğunu ve ne istendiğini yazılı tutar. Özel tasarımda görüşmede konuşulan model, ölçü ve teslim günü kayda girer; kapora alındıysa Ödeme onayı adımında işaretlenir.",
+      "Teslimde ürün sahibinden başka biri gelecekse “teslim alan” alanına adı yazılır. Emanetin kime verildiği kayıtta kalır. Teslim belgesi için ücretsiz [teslim tutanağı](/teslim-tutanagi.html) şablonundan yararlanabilirsiniz."
+     ],
+     "liste": [
+      "Onarım ve ölçü işleri",
+      "Özel tasarım siparişi",
+      "Kapora ve ödeme onayı",
+      "Teslim alan kişi alanı"
+     ]
+    },
+    {
+     "h2": "Kargoyla gönderim ve paketleme kontrolü",
+     "p": [
+      "Başka şehirdeki müşteriye onarılmış saat ya da sitenizden satılan bir ürün gönderilecekse kargo firması, takip numarası ve kargo ücreti kayda yazılır. Paketleme kontrol listesinde dört madde vardır: stoktan düşüldü, koli etiketi basıldı, kargo barkodu yapıştırıldı, fatura koliye eklendi.",
+      "Ürün kargoya verildiğinde kayıt Kargoda adımına geçer ve müşteriye takip numarasıyla mesaj gönderilebilir. Kargo bağlantıları için [kargo entegrasyonu](/kargo-entegrasyonu.html) sayfasına bakın."
+     ],
+     "liste": [
+      "Kargo firması ve takip numarası",
+      "Paketleme kontrol listesi",
+      "Kargoda adımı ve mesaj",
+      "İade durumu"
+     ]
+    },
+    {
+     "h2": "Bu programda neler yok?",
+     "p": [
+      "Kuyumculara özel stok yazılımlarındaki gram ve ayar bazlı altın stoku, has hesabı, milyem dönüşümü ve canlı altın kuru bu programda yoktur. Altın alım satımının gram defterini tutan bir sistem arıyorsanız bu sayfadaki program o ihtiyacı karşılamaz.",
+      "OnlineKaydet; tamir, onarım, özel sipariş, vitrin satışı, müşteri mesajları ve kasayı tek yerde toplar. Bu işlerin ağırlıkta olduğu bir kuyumcu ya da saat atölyesi için uygundur. Diğer sayfalar için [kuyumcu ve saat sektör sayfasına](/sektor-kuyumcu-saat.html) bakabilirsiniz."
+     ],
+     "liste": [
+      "Gram ve ayar bazlı altın stoku yok",
+      "Has ve milyem hesabı yok",
+      "Tamir ve sipariş takibi var",
+      "Vitrin satışı ve kasa var"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bu kuyumcu programı altın stokunu gram olarak tutar mı?",
+     "Hayır. Gram ve ayar bazlı altın stoku ve has hesabı bu programda yoktur. Program tamir, onarım, özel sipariş, satış ve teslim takibi içindir."
+    ],
+    [
+     "Tamire bırakılan saatin kime ait olduğunu nasıl bulurum?",
+     "Müşteri adı ya da telefonuyla aradığınızda kaydı ve teslim gününü görürsünüz. Bugünkü Teslimler ekranı o gün verilecek işleri listeler."
+    ],
+    [
+     "Özel tasarım siparişinde kaporayı nereye yazarım?",
+     "Siparişin kendi kaydına ödeme olarak girer. Kalan tutar kayıtta görünür, ürün teslim edilirken tamamlanır."
+    ],
+    [
+     "Müşteriye ürünü hazır olunca haber verebilir miyim?",
+     "Evet. SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağladığınızda kayıttan mesaj gönderilebilir; metinler düzenlenebilir."
+    ],
+    [
+     "Pil ve kayış stoğu takip edilir mi?",
+     "Evet. Pil, kayış, cam ve diğer parçalar Parça ve Malzeme Stoku'nda tutulur; kayda eklenen parça stoktan düşer."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "kuyumcu sitesi",
+   "title": "Kuyumcu Sitesi: Vitrin, Online Satış ve Saat Tamiri",
+   "description": "Kuyumcu sitesi: takı ve saat vitrini, isteğe bağlı online satış ve kargo, saat tamiri ve takı onarımı talep formu, özel tasarım görüşmesi. İlk 6 ay ücretsiz.",
+   "h1": "Kuyumcu ve Saat Tamiri Web Sitesi",
+   "lead": "Ürünlerinizi sergileyen, tamir ve özel tasarım taleplerini panelinize düşüren hazır kuyumcu sitesi. Metin, görsel ve ürünler panelden düzenlenir.",
+   "giris_h2": "Kuyumcu sitesinde ziyaretçi iki şey arar",
+   "giris": [
+    "Kuyumcu sitesine gelen ziyaretçinin bir kısmı ürün bakar: alyans modelleri, tektaş, bileklik, kol saati. Diğer kısmı bir hizmet arar: saatinin pilini değiştirecek, kopan zincirini lehimleyecek ya da annesinden kalan yüzüğü küçültecek güvenilir bir usta. İki grubun da ilk sorusu aynıdır: “Bu dükkân nerede, güvenilir mi, ne zaman gidebilirim?” Sitenizin bu soruyu ilk ekranda cevaplaması gerekir.",
+    "OnlineKaydet kuyumcu teması saat tamiri ve pil, takı onarımı, özel tasarım, ölçü ve bakım bölümleriyle gelir. Ürün vitrini ve isteğe bağlı online satış aynı sitede çalışır. Tamir ya da tasarım talebi [kuyumcu programında](/kuyumcu-saat-randevu-programi.html) bir kayda çevrilir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Takı ve saat vitrini",
+     "p": [
+      "Ürünleriniz fotoğrafı, açıklaması ve isterseniz fiyatıyla vitrinde görünür. Alyans, tektaş, bileklik, kolye ve saat gibi gruplar ayrı listelenir. Fiyatı altın kuruna göre değişen ürünlerde fiyat yerine “mağazada bilgi alın” yazabilirsiniz.",
+      "Ürün fotoğrafları panelden yüklenir; yakın çekim takı fotoğrafları telefonda da net görünür. Ürün eklemek, gizlemek ya da sırasını değiştirmek birkaç dokunuştur."
+     ],
+     "liste": [
+      "Ürün grupları ve fotoğraflar",
+      "Fiyatlı ya da fiyatsız gösterim",
+      "Panelden ürün ekleme",
+      "Mobilde net görseller"
+     ]
+    },
+    {
+     "h2": "İsteğe bağlı online satış ve kargo",
+     "p": [
+      "E-ticareti açarsanız ürün sayfası, sepet, üyelik ve sipariş takibi çalışır. Sipariş panele düşer, paketleme kontrolünden geçer ve kargo takip numarasıyla müşteriye bildirilir. Stok azaldığında uyarı alırsınız.",
+      "Kupon, sepet indirimi ve bedava kargo gibi kampanyalar tanımlanabilir; ayrıntılar [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında. Online satış zorunlu değildir, yalnızca vitrin olarak da kullanabilirsiniz."
+     ],
+     "liste": [
+      "Ürün sayfası ve sepet",
+      "Hesabım ve sipariş geçmişi",
+      "Kargo takip numarası",
+      "Kupon ve kampanya"
+     ]
+    },
+    {
+     "h2": "Tamir ve özel tasarım talep formu",
+     "p": [
+      "Ziyaretçi formda ürününü ve sorununu yazar: pil, kayış, cam kırığı, lehim, ölçü. Özel tasarım isteyen kişi görüşme için gün seçer. Talep panelinize düşer; siz inceleyip fiyatı ve teslim gününü bildirirsiniz.",
+      "Mobil alt çubukta arama ve talep düğmeleri sabittir. Canlı destek sohbetinden ürün hakkında soru gelebilir."
+     ],
+     "liste": [
+      "Tamir talep formu",
+      "Özel tasarım görüşme talebi",
+      "Canlı destek sohbeti",
+      "Mobil alt çubuk"
+     ]
+    },
+    {
+     "h2": "Alan adı, güven ve yasal metinler",
+     "p": [
+      "Kendi alan adınızı bağlarsınız. Adres ve çalışma saatleri sitede yazılı durur; kuyumcu müşterisi için dükkânın fiziksel adresi güvenin temelidir.",
+      "KVKK, çerez, mesafeli satış ve iade metinleri hazır gelir. Paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), diğer sayfalar için [kuyumcu sektör sayfası](/sektor-kuyumcu-saat.html)."
+     ],
+     "liste": [
+      "Kendi alan adı",
+      "Adres ve çalışma saatleri",
+      "KVKK ve satış metinleri",
+      "Sayfa başlığı ve açıklama alanları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kuyumcu sitesinde ürün fiyatı göstermek zorunda mıyım?",
+     "Hayır. Ürünleri fiyatlı ya da fiyatsız gösterebilirsiniz. Fiyatı kura göre değişen ürünlerde “mağazada bilgi alın” yazmak yaygındır."
+    ],
+    [
+     "Fiyatlar altın kuruna göre otomatik güncellenir mi?",
+     "Hayır, canlı altın kuru bağlantısı yoktur. Fiyatlı satış yapıyorsanız ürün fiyatlarını panelden siz güncellersiniz."
+    ],
+    [
+     "Siteden sipariş gelince ne olur?",
+     "Sipariş panelinize düşer, paketleme kontrolünden geçer ve kargo takip numarasıyla müşteriye bildirilir."
+    ],
+    [
+     "Online satış yapmadan yalnızca vitrin olarak kullanabilir miyim?",
+     "Evet. E-ticaret isteğe bağlıdır; kapalıyken ürünler vitrin olarak görünür, ziyaretçi bilgi almak için size ulaşır."
+    ],
+    [
+     "Saat tamiri talebini müşteri siteden bırakabilir mi?",
+     "Evet. Formdan gelen talep panelinize düşer, inceleme sonrası fiyat ve teslim gününü siz bildirirsiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "kuyumcu muhasebe programı",
+   "title": "Kuyumcu Muhasebe Programı: Tamir Kasası ve Giderler",
+   "description": "Kuyumcu muhasebe programı: tamir ve onarım ücretleri, özel sipariş kaporası, online satış ve kargo, giderler, KDV raporu ve mali müşavire aylık paket. İlk 6 ay ücretsiz.",
+   "h1": "Kuyumcu ve Saat Tamiri Muhasebe Programı",
+   "lead": "Pil değişiminden özel tasarım kaporasına kadar tezgâhtan geçen her tutar kasada. Ön muhasebe ve raporlar paneldedir; altın gram defteri bu programın konusu değildir.",
+   "giris_h2": "Tezgâhtaki küçük tutarlar ay sonunda büyür",
+   "giris": [
+    "Kuyumcu ve saat atölyesinde gelirin önemli bir kısmı küçük işlerden gelir: pil, kayış, temizlik, lehim, ölçü ayarı. Tek tek önemsiz görünür ama gün içinde onlarca kez tekrarlanır. Özel tasarım siparişlerinde kapora alınır, kalan tutar teslimde ödenir. Online satış yapıyorsanız kargo ücreti ve iadeler de hesaba girer. Gider tarafında kira, parça alımı, kargo bedeli ve personel vardır.",
+    "Panelde ödeme işin kendi kaydında alınır ve kayıt ödeme girilmeden kapanmaz. Gram ve ayar bazlı altın stoku ile has hesabı bu programda yoktur; bu sayfa tamir, sipariş ve satışın TL kasasını anlatır. İşlerin takibi için [kuyumcu programı](/kuyumcu-saat-randevu-programi.html) sayfasına bakabilirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tamir ücretleri ve kapora",
+     "p": [
+      "Her kayıtta sipariş kalemleri ve ara toplam yazılır, ödeme nakit, kart ya da havale olarak girilir. Özel tasarımda alınan kapora aynı kayda ilk ödeme olarak girer; kalan tutar kayıtta görünür ve teslimde tamamlanır.",
+      "Ödemesi tamamlanmamış işler ödemesi kalan kayıtlar listesinde durur. Tezgâhta “sonra öderim” diyen müşteriyi unutmazsınız."
+     ],
+     "liste": [
+      "Sipariş kalemleri ve ara toplam",
+      "Kapora ve kalan tutar",
+      "Nakit, kart, havale",
+      "Ödemesi kalan kayıtlar listesi"
+     ]
+    },
+    {
+     "h2": "Online satış, kargo ve iade",
+     "p": [
+      "Siteden gelen siparişte kargo ücreti kayıtta ayrı alandır. İade durumundaki siparişler ayrı izlenir, hangi ürünün neden döndüğü kayıtta kalır.",
+      "Kargo firmasına ödediğiniz bedel gider olarak girilir. Satış, kargo ve iadeyi aynı raporda görmek, online satışın gerçekten kazandırıp kazandırmadığını gösterir."
+     ],
+     "liste": [
+      "Kargo ücreti alanı",
+      "İade durumu",
+      "Kargo gideri",
+      "Satış raporu"
+     ]
+    },
+    {
+     "h2": "Parça alımı, kira ve diğer giderler",
+     "p": [
+      "Pil, kayış, cam ve mekanizma parçası alımları gider olarak tedarikçisiyle girilir. Vadeli alımlar ve çek-senetler portföyde izlenir; ayrıntı için [çek senet takip programı](/cek-senet-takip-programi.html).",
+      "Kira, elektrik, güvenlik ve sigorta gibi giderler sabit gider olarak tanımlanır. Kâr-zarar ve nakit akışı raporları aylık tabloyu verir; döviz ile alınan parçalar için TCMB kuru kullanılabilir."
+     ],
+     "liste": [
+      "Tedarikçi giderleri",
+      "Çek-senet portföyü",
+      "Sabit gider tanımları",
+      "Kâr-zarar ve nakit akışı"
+     ]
+    },
+    {
+     "h2": "Fatura, KDV ve mali müşavir",
+     "p": [
+      "Panel faturayı hazırlar ve anlaştığınız özel entegratöre aktarır; ayrıntılar [e-fatura e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında. KDV raporu dönemin satış ve alışlarını özetler.",
+      "Mali müşavirinize salt okunur erişim bağlantısı ya da aylık Excel paketi gönderirsiniz. Altın alım satımının resmi kaydı, defter ve beyanname müşavirinizde kalır."
+     ],
+     "liste": [
+      "Fatura özel entegratöre aktarılır",
+      "KDV raporu",
+      "Mali müşavire salt okunur erişim",
+      "Aylık Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kuyumcu muhasebe programı has altın hesabı yapar mı?",
+     "Hayır. Gram, ayar ve has hesabı bu programda yoktur. Tamir, sipariş ve satışın TL kasası, giderler ve raporlar paneldedir."
+    ],
+    [
+     "Pil gibi küçük satışları tek tek girmek zorunda mıyım?",
+     "Her biri birkaç saniyelik bir kayıttır. Girildiğinde günlük ciro ve kullanılan pil stoğu doğru kalır."
+    ],
+    [
+     "Özel tasarım kaporası kasada nasıl görünür?",
+     "Kapora alındığı gün kasaya girer ve siparişin kaydında ilk ödeme olarak durur. Kalan tutar teslimde tamamlanır."
+    ],
+    [
+     "Mali müşavirim panele girebilir mi?",
+     "Evet. Salt okunur erişim bağlantısıyla raporlara bakar, isterseniz aylık Excel paketini de alır."
+    ],
+    [
+     "Kartla alınan ödemeler bankayla nasıl eşleşir?",
+     "Banka ekstresini CSV olarak içe aktarırsınız. POS cihazı bağlantısı yoktur; kart ödemesi kayıtta kart olarak işaretlenir."
+    ]
+   ]
+  }
+ }
+}

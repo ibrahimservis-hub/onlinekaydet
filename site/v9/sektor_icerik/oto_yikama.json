@@ -1,0 +1,293 @@
+{
+ "k": "oto_yikama",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "oto yıkama programı": 390,
+   "oto yıkama yazılımı": 260,
+   "oto yıkama otomasyonu": 30,
+   "oto yıkama takip programı": 10,
+   "oto yıkama randevu sistemi": 0,
+   "oto kuaför programı": 0
+  },
+  "web": {
+   "oto yıkama sitesi": 10,
+   "oto yıkama web sitesi": 0
+  },
+  "muh": {
+   "oto yıkama muhasebe programı": 0,
+   "oto yıkama kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "oto yıkama programı",
+   "title": "Oto Yıkama Programı ve Oto Yıkama Yazılımı",
+   "description": "Oto yıkama programı: plakayla araç kabul, yıkama ve detay adımları, pasta cila ve seramik kaydı, yıkama paketi, usta primi, gün sonu kasa. İlk 6 ay ücretsiz.",
+   "h1": "Oto Yıkama Programı: Araç Kabulden Teslime",
+   "lead": "Gelen her araç plaka, istenen işlem ve teslim saatiyle kaydedilir; yıkamada, detayda ya da hazır olduğu ekranda görünür. Oto yıkama ve detaylı temizlik işletmeleri için, ilk 6 ay ücretsiz.",
+   "giris_h2": "Oto yıkamada sıra, saat ve para aynı anda döner",
+   "giris": [
+    "Cumartesi sabahı oto yıkamanın önünde araç kuyruğu olur. Biri hızlı bir dış yıkama ister, öbürü iç dış yıkatıp öğleden sonra alacağını söyler, bir başkası pasta cila ya da seramik kaplama için aracı iki gün bırakır. Anahtarlar panoya asılır, plakalar bir deftere yazılır, kimin ne ödediği kasadaki kâğıtlarda kalır. Akşam “hangi araç hazır, hangisi hâlâ detayda” sorusunun cevabı yıkamacının hafızasındadır. Oto yıkama programı bu kuyruğu tek ekranda gösterir.",
+    "Her araç beş adımla ilerler: Araç alındı, Yıkamada, Detay işlem, Hazır, Teslim edildi. Kayıtta plaka, istenen işlem, aracı alan usta ve tahmini teslim saati yazılıdır. Araç Hazır adımına geldiğinde müşteriye mesaj gönderilebilir; müşteri kafede beklemek ya da arayıp sormak zorunda kalmaz. Ödeme girilmeden kayıt kapanmaz, böylece kalabalık bir günde parası alınmadan çıkan araç olmaz. Kasa, paket satışı ve giderlerin tarafı [oto yıkama muhasebe programı](/oto-yikama-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Araç kabulü: plaka, işlem ve teslim saati",
+     "p": [
+      "Araç geldiğinde plaka yazılır; daha önce gelmiş bir müşteriyse adıyla ya da telefonuyla arayınca geçmiş yıkamaları görünür. İstenen işlem kayda eklenir: iç dış yıkama, motor yıkama, detaylı iç temizlik, pasta cila, seramik ya da boya koruma. Tahmini teslim günü ve saati yazılır, müşteri aracını ne zaman alacağını bilir.",
+      "Teslim kontrolündeki ilk madde, araç alınırken fotoğraf çekilmesidir. Pasta cila ya da detay işlemine giren araçta mevcut çizikler önceden kayıt altına alınır, teslimde tartışma çıkmaz."
+     ],
+     "liste": [
+      "Plakayla hızlı müşteri bulma",
+      "İşlem türü: yıkama, detay, cila, seramik",
+      "Tahmini teslim günü ve saati",
+      "Kabulde araç fotoğrafı",
+      "Müşterinin önceki yıkamaları"
+     ]
+    },
+    {
+     "h2": "Yıkama alanı, detay ve usta dağılımı",
+     "p": [
+      "Günün Randevuları ekranında bugün gelecek ve içerideki araçlar sırasıyla görünür; Yıkama Alanı Takibi hangi aracın hangi adımda olduğunu gösterir. Hızlı yıkamalar dönerken detay ya da seramik işindeki aracın uzun süre alanda kalacağı baştan bellidir.",
+      "İşi yapan usta kayda atanır. Detay işlemde kullanılan cila, seramik ya da iç temizlik ürünü malzeme kalemi olarak eklenebilir ve ürün ve sarf stokundan düşer. Usta primi tamamlanan kayıtlardan hesaplanır."
+     ],
+     "liste": [
+      "Günün Randevuları ekranı",
+      "Yıkama Alanı Takibi",
+      "Usta ataması ve prim",
+      "Kullanılan ürün stoktan düşer"
+     ]
+    },
+    {
+     "h2": "Randevu, hazır mesajı ve son kontrol",
+     "p": [
+      "Detay ve seramik gibi uzun işler genellikle randevuyla gelir. Sitenizdeki randevu formundan gelen talep panele düşer; siz uygun saati ayarlayıp kayda alırsınız. Randevudan önce hatırlatma, araç hazır olunca “aracınız hazır” mesajı gönderilebilir; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız.",
+      "Teslimden önce son kontrol maddesi işaretlenir: iç temizlik, camlar, jantlar. Müşteri aracı aldığında kayıt Teslim edildi adımına geçer."
+     ],
+     "liste": [
+      "Siteden randevu talebi",
+      "Hatırlatma ve araç hazır mesajı",
+      "Teslim öncesi son kontrol",
+      "Düzenlenebilir mesaj metinleri"
+     ]
+    },
+    {
+     "h2": "Filo araçları, yıkama paketi ve sadakat",
+     "p": [
+      "Şirket araçlarını düzenli yıkıyorsanız filo müşterisinin bütün araçları firmanın adıyla aranınca listelenir. Bireysel müşteriye “10 yıkama” gibi bir paket satabilirsiniz: paketin ziyaret hakkı ve süresi tanımlanır, her yıkamada bir hak düşer, kalan hak görünür.",
+      "Sadakat puanı ve kupon kodu da açılabilir; kampanyaların ayrıntısı [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında. Sektöre ait diğer sayfalar için [oto yıkama sektör sayfasına](/sektor-oto-yikama.html) bakın."
+     ],
+     "liste": [
+      "Filo müşterisi için tek kart",
+      "Ziyaret haklı yıkama paketi",
+      "Paket yenileme hatırlatması",
+      "Sadakat puanı ve kupon"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto yıkama programında araç plakayla mı aranır?",
+     "Evet. Müşterinin adını ya da telefon numarasını yazdığınızda önceki yıkamaları ve ödemeleri listelenir."
+    ],
+    [
+     "Aynı anda içeride kaç araç olduğunu nasıl görürüm?",
+     "Yıkama Alanı Takibi ve Günün Randevuları ekranı içerideki araçları adımlarıyla gösterir: yıkamada, detayda, hazır."
+    ],
+    [
+     "Pasta cila ya da seramik gibi uzun işler ayrı izlenir mi?",
+     "İşlem türü kayda yazılır ve Detay işlem adımı ayrıdır. Tahmini teslim günü girildiği için birkaç gün kalan araç listede ayrı görünür."
+    ],
+    [
+     "Yıkama paketi satabilir miyim?",
+     "Ziyaret sayısı ve süresi olan paket tanımlarsınız. Müşteriye satıldığında her yıkamada bir hak düşer, kalan hak ve bitiş tarihi görünür."
+    ],
+    [
+     "Usta primi nasıl hesaplanır?",
+     "Prim oranını panelde belirlersiniz. Ödemesi alınıp tamamlanan kayıtlardan usta bazında hesaplanır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "oto yıkama sitesi",
+   "title": "Oto Yıkama Web Sitesi: Randevulu Hazır Oto Yıkama Sitesi",
+   "description": "Oto yıkama sitesi: yıkama ve detay paketleri, fiyat listesi, önce-sonra galerisi, harita ve randevu formu. Randevu talebi doğrudan panelinize düşer.",
+   "h1": "Oto Yıkama Web Sitesi",
+   "lead": "Paketler ve fiyatlar, önce-sonra fotoğrafları, konum ve randevu formu hazır gelen oto yıkama sitesi. Randevu talebi yıkamanızın paneline düşer.",
+   "giris_h2": "İyi bir oto yıkama sitesinde neler olmalı?",
+   "giris": [
+    "Aracını yıkatacak biri genellikle iki şeye bakar: yakında mı ve ne kadar tutar. Detaylı temizlik ya da seramik kaplama düşünen ise işin kalitesini görmek ister, çünkü aynı adı taşıyan hizmet yıkamadan yıkamaya çok farklıdır. Sosyal medya hesabı fotoğraf göstermeye yeter ama fiyat listesi, çalışma saatleri ve randevu orada dağınık kalır. Oto yıkama sitesi bu bilgileri bir arada sunar: paketler ve başlangıç fiyatları, önce ve sonra fotoğrafları, harita ve randevu.",
+    "Site yıkamanızın paneline bağlıdır. Ziyaretçi randevu formunda paketi, aracını, plakasını ve uygun gününü seçer; talep panelde listelenir, siz saati ayarlayıp kayda alırsınız. Talep kendiliğinden onaylanmaz, kalabalık gününüzü siz yönetirsiniz. Seramik gibi bütün günü alan bir işi hafta içi sakin bir güne almak ya da cumartesi sabahını hızlı yıkamalara ayırmak sizin elinizdedir; müşteriye de buna göre gün önerirsiniz. Randevunun kayda dönüştükten sonra yıkama alanında nasıl ilerlediği [oto yıkama programı](/oto-yikama-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Paketler, fiyatlar ve süreler",
+     "p": [
+      "Dış yıkama, iç dış yıkama, motor yıkama, detaylı iç temizlik, pasta cila, seramik kaplama ve boya koruma gibi hizmetleri süresi ve başlangıç fiyatıyla listelersiniz. Araç sınıfına göre fiyat farkı varsa açıklamaya yazarsınız; fiyatı değiştirmek için panelde düzenleyip kaydetmeniz yeterlidir.",
+      "Paketlerin içeriğini açıkça yazmak, müşterinin “iç temizliğe koltuk dahil miydi?” sorusunu baştan cevaplar. İstemediğiniz bölümü kapatır, yeni bölüm eklersiniz. Kampanya döneminde bir paketin fiyatını üstü çizili gösterip yeni fiyatı yazmak da panelden yapılır."
+     ],
+     "liste": [
+      "Süre ve başlangıç fiyatıyla paket kartları",
+      "Paket içeriği açıklaması",
+      "Araç sınıfına göre not",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Önce-sonra galerisi ve kendi fotoğraflarınız",
+     "p": [
+      "Detay ve cila işinde müşteriyi ikna eden şey bitmiş aracın fotoğrafıdır. Galeriye kendi çektiğiniz önce ve sonra fotoğraflarını yüklersiniz; temadaki örnek görseller sizinkilerle değişir. Kirli bir koltuğun temizlik sonrası hali ya da matlaşmış boyanın cila sonrası görüntüsü uzun açıklamadan daha çok şey anlatır. Aynı aracın aynı açıdan çekilmiş iki fotoğrafı yan yana konduğunda fark kendiliğinden görünür.",
+      "Sosyal medya hesaplarınız alt bilgide yer alır. Her sayfanın başlığını ve açıklamasını SEO alanlarından ayrı ayrı yazarsınız; “seramik kaplama” ya da “detaylı iç temizlik” gibi aranan hizmet adlarını sayfa başlığına koymak yerel aramalarda görünmenize yardım eder."
+     ],
+     "liste": [
+      "Önce ve sonra fotoğrafları",
+      "Kendi görsellerinizle galeri",
+      "Sosyal medya bağlantıları",
+      "Sayfa başlığı ve SEO alanları"
+     ]
+    },
+    {
+     "h2": "Telefonda kolay randevu",
+     "p": [
+      "Oto yıkama sitesine gelenlerin çoğu telefondan bakar, hatta aracın içinden. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve randevu düğmesi. Randevu penceresinde müşteri paketi, günü ve saati seçer, adını, telefonunu ve plakasını yazar.",
+      "Randevu onaylandığında müşteriye mesaj gidebilir; SMS ya da WhatsApp için kendi sağlayıcınızı panelden bağlarsınız. Sitede canlı destek sohbeti açarsanız “şu an sıra var mı?” sorusunu oradan cevaplarsınız."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Paket, gün ve saat seçimi",
+      "Onay mesajı (sağlayıcı bağlanınca)",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Ürün satışı, kupon ve alan adı",
+     "p": [
+      "Araç bakım ürünü, kokulandırıcı ya da hediye çeki satmak isterseniz mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım gelir. Kupon kodu ya da sepet indirimi tanımlayabilirsiniz. Siparişler panelde listelenir, satılan ürün stoktan düşer; müşteri ürününü yıkamaya geldiğinde teslim alabilir ya da kargoyla gönderirsiniz.",
+      "KVKK aydınlatma metni ve çerez bildirimi hazır gelir, kendi alan adınızı panelden bağlarsınız. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına, sektörün diğer sayfaları için [oto yıkama sektör sayfasına](/sektor-oto-yikama.html) bakın."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet ve Hesabım",
+      "Kupon ve sepet indirimi",
+      "KVKK ve çerez metinleri",
+      "Kendi alan adınız"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto yıkama sitesinde fiyat listesini ben mi güncellerim?",
+     "Evet. Paket adı, süresi, fiyatı ve açıklaması panelden değiştirilir; kaydettiğiniz anda sitede görünür."
+    ],
+    [
+     "Randevu talebi kendiliğinden onaylanır mı?",
+     "Hayır. Talep panelinize düşer; yoğunluğa göre saati siz ayarlayıp kayda alırsınız ve müşteriye onay mesajı gönderebilirsiniz."
+    ],
+    [
+     "Önce-sonra fotoğraflarını nasıl eklerim?",
+     "Galeri bölümüne panelden yüklersiniz. Fotoğrafları istediğiniz zaman değiştirir ya da sıralarını düzenlersiniz."
+    ],
+    [
+     "Detay ve seramik için ayrı sayfa açabilir miyim?",
+     "Tema çok sayfalıdır; hizmetler sayfasında her paket ayrı kartla görünür, isterseniz yeni bölüm ekleyip uzun açıklama yazarsınız."
+    ],
+    [
+     "Sitede telefon numaram yazar mı?",
+     "Arama düğmeleri numaranızı taşır; ziyaretçi dokunarak arar. Adres, harita ve çalışma saatleri iletişim bölümündedir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "oto yıkama muhasebe programı",
+   "title": "Oto Yıkama Muhasebe Programı: Kasa, Paket ve Gider",
+   "description": "Oto yıkama muhasebe programı: günlük kasa, kart ve nakit ayrımı, yıkama paketi geliri, filo ödemeleri, şampuan ve cila gideri, usta primi. İlk 6 ay ücretsiz.",
+   "h1": "Oto Yıkama Muhasebe ve Kasa Programı",
+   "lead": "Tek tek küçük tutarlar gün sonunda büyük bir kasa eder. Yıkama ücreti, paket satışı, filo alacağı ve sarf gideri aynı panelde toplanır.",
+   "giris_h2": "Küçük tutarlar, yoğun kasa: oto yıkamada para",
+   "giris": [
+    "Oto yıkamanın kasası gün içinde onlarca kez açılır. Her araç küçük bir tutar bırakır; biri nakit öder, biri kartla, filo araçları ay sonunda faturayla ödenir, bir müşteri de önceden aldığı paketten yıkatır ve o gün hiç para vermez. Gider tarafında şampuan, cila, mikrofiber bez, su ve elektrik, makine bakımı ve usta yevmiyesi vardır. Bunlar ayrı yerlerde tutulunca ayın kazancı ancak tahminle söylenebilir.",
+    "Panelde ödeme kaydın içinde alınır: araç Teslim edildi adımına gelmeden tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Paketten düşen yıkamalar paketin hakkından düşülür, paket satışı ise satıldığı gün gelir olarak yazılır. Ödeme girilmeden kayıt kapanmaz; yoğun saatte aceleyle çıkan aracın parası da böylece unutulmaz. Aracın kabulü ve yıkama alanındaki akış [oto yıkama programı](/oto-yikama-servis-takip-programi.html) sayfasında anlatılıyor; bu sayfa paranın tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Günlük kasa: nakit, kart ve havale",
+     "p": [
+      "Her kayıtta yapılan işlemler ve kullanılan malzeme kalem kalem yazılır, toplam buradan çıkar. Müşteri öderken nakit, kart ya da havale seçilir; kasa raporunda her ödeme şeklinin toplamı ayrı görünür. Kasa, banka ve POS ayrı izlenir; günün nakdini bankaya yatırdığınızda virman girersiniz.",
+      "Gün kapanırken kasa sayımı yapılır, sayılan nakit ile kayıtlar karşılaştırılır. Panel beklenen tutarı ve farkı gösterir; isterseniz farkı kasa farkı olarak kaydeder, hangi gün açık verildiği sonradan görünür. Eksik ödenen kayıtta kalan tutar durur ve kayıt ödemesi kalan listesine düşer."
+     ],
+     "liste": [
+      "İşlem ve malzeme kalemleri",
+      "Nakit, kart, havale ayrımı",
+      "Kasa, banka, POS hesapları",
+      "Gün sonu kasa sayımı",
+      "Eksik ödenen yıkamanın kalanı"
+     ]
+    },
+    {
+     "h2": "Yıkama paketi ve filo alacakları",
+     "p": [
+      "Peşin satılan yıkama paketinin tutarı satış günü “Bakım Paketi” geliri olarak kasaya yazılır. Sonraki her yıkamada paketin hakkı düşer; süresi dolmak üzere olan paketler için yenileme hatırlatması gönderebilirsiniz.",
+      "Şirket araçlarının yıkamaları firmanın adıyla açılan kayıtlarda durur ve ay sonunda toplu tahsil edilir. O güne kadar ödemesi kalan filtresinde bekler; havale geldiğinde ödemeyi ilgili kayıtlara işlersiniz."
+     ],
+     "liste": [
+      "Paket satışı gelir kaydı",
+      "Paket hakkı ve yenileme",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Sarf malzemesi ve giderler",
+     "p": [
+      "Şampuan, cila, seramik, iç temizlik kimyasalı ve bez gibi sarf malzemeleri ürün ve sarf stokunda tutulur. Detay işlemde kullanılan ürün kayda eklendiğinde stok düşer, azalan ürün için uyarı alırsınız. Malzeme alımı gider olarak girilir.",
+      "Kira, su, elektrik, köpük makinesi ve kompresör bakımı gibi giderler kategoriyle kaydedilir, sabit olanlar bir kez tanımlanır. Banka ekstresini CSV olarak içe aktarabilirsiniz; kartla gelen tahsilatların hesaba geçişini ayrıca elle yazmanız gerekmez."
+     ],
+     "liste": [
+      "Ürün ve sarf stoku",
+      "Azalan ürün uyarısı",
+      "Gider kategorileri",
+      "POS ve banka ekstresini içe alma"
+     ]
+    },
+    {
+     "h2": "Usta primi, kâr-zarar ve müşavir",
+     "p": [
+      "Yıkama ve detay ustalarının primi tamamlanan kayıtlardan hesaplanır; oranı siz belirlersiniz. Ekip ve yetki ayarlarının ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında.",
+      "Ay sonunda kâr-zarar, nakit akışı ve KDV raporu hazırdır. Mali müşavirinize salt okunur erişim bağlantısı verir ya da aylık Excel paketini gönderirsiniz. E-fatura veya e-arşiv için fatura panelde hazırlanır ve entegratörünüze aktarılır."
+     ],
+     "liste": [
+      "Usta bazında prim",
+      "Kâr-zarar ve nakit akışı",
+      "KDV raporu",
+      "Müşavire Excel paketi",
+      "Fatura entegratöre aktarılır"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto yıkama muhasebe programında paket satışı nasıl görünür?",
+     "Paket satıldığı gün gelir olarak kasaya yazılır. Sonraki yıkamalarda para alınmaz, paketin hakkı düşer ve kalan hak görünür."
+    ],
+    [
+     "Gün sonunda kasa farkını nasıl bulurum?",
+     "Kasa sayımında saydığınız nakdi girersiniz; panel kayıtlardaki nakit tahsilatla karşılaştırıp farkı gösterir."
+    ],
+    [
+     "Filo araçlarının yıkamasını ay sonunda tek faturada toplayabilir miyim?",
+     "Her yıkama firmanın adıyla ayrı kayıt olarak durur ve ödemesi kalan filtresinde listelenir. Ay sonunda toplam tutar için fatura hazırlanıp entegratörünüze aktarılabilir."
+    ],
+    [
+     "Kullanılan cilayı ve şampuanı gider olarak görebilir miyim?",
+     "Malzeme alımları gider olarak girilir; kayda eklenen ürün de stoktan düşer. Raporda gider kategorilerine göre toplamlar görünür."
+    ],
+    [
+     "Bu program resmi muhasebe yerine geçer mi?",
+     "Hayır. Günlük kasa, alacak ve gider takibi içindir. Beyannameyi ve resmi defteri yine mali müşaviriniz tutar."
+    ]
+   ]
+  }
+ }
+}

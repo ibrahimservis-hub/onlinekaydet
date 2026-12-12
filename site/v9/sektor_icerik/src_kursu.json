@@ -1,0 +1,288 @@
+{
+ "k": "src_kursu",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "src kursu kayıt programı": 0,
+   "src kursu programı": 0,
+   "src kursu yazılımı": 0,
+   "src kursu otomasyonu": 0,
+   "mesleki yeterlilik kursu programı": 0
+  },
+  "web": {
+   "src kursu web sitesi": 0,
+   "src kursu sitesi": 0
+  },
+  "muh": {
+   "src kursu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "src kursu kayıt programı",
+   "title": "SRC Kursu Kayıt Programı: Belge Türü, Evrak ve Sınav Takibi",
+   "description": "SRC kursu kayıt programı: SRC 1-5 ve mesleki yeterlilik kursiyerleri, evrak listesi, sınav tarihi, devamsızlık ve kurumsal grup kayıtları tek panelde.",
+   "h1": "SRC ve Mesleki Yeterlilik Kursu Kayıt Programı",
+   "lead": "Belge türüne göre kursiyer kaydı, evrak kontrolü, sınıf programı, yoklama ve taksit takibi aynı panelde. SRC ve mesleki yeterlilik kursları için hazır kurulur.",
+   "giris_h2": "SRC kursunda kayıt neden karışır?",
+   "giris": [
+    "SRC kursuna gelen kursiyerlerin hepsi aynı belgeyi istemez. Biri yurt içi eşya taşımacılığı için SRC 4, biri yolcu taşımacılığı için SRC 2, bir diğeri tehlikeli madde için SRC 5 ister; aynı sınıfta mesleki yeterlilik belgesi için gelen kursiyer de oturur. Bir lojistik firması on şoförünü birden gönderir, faturayı firma öder. Belge türü, sınav tarihi ve evrak durumu ayrı listelerde tutulunca hangi kursiyerin hangi sınava gireceği karışır.",
+    "OnlineKaydet’in SRC kursu kayıt programında her kursiyer ayrı kayıt olarak açılır ve beş adımda ilerler: Ön kayıt, Görüşme, Kayıt yapıldı, Eğitim sürüyor, Tamamlandı. Kayıtta ad soyad, yakını, eğitmen, kayıt tarihi, program ve grup alanları bulunur; program alanına belge türünü, grup alanına sınıfın dönemini yazarsınız. Eğitimi yarıda bırakan kursiyer “Ayrıldı” durumuna alınır ve aktif listede görünmez. Görüşme adımında bekleyenler, sınıfı başlamış olanlar ve belgesini almış mezunlar ayrı ayrı sayılır; yeni grubun açılıp açılmayacağına bu sayılara bakarak karar verirsiniz. Kursunuzun diğer sayfaları [SRC kursu sektör sayfasında](/sektor-src-kursu.html) toplanır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Belge türüne göre program ve sınıf",
+     "p": [
+      "SRC 1, SRC 2, SRC 3, SRC 4, SRC 5 ve mesleki yeterlilik eğitimlerini panelde ayrı programlar olarak tanımlarsınız: program adı, ücret, süre ve gün-saat. Kursiyer kaydında programı seçtiğinizde aynı belge için eğitim alan kursiyerler bir arada listelenir.",
+      "“Günün Dersleri” ekranı hangi eğitmenin hangi saatte hangi sınıfta olduğunu gösterir; “Sınıf Takibi” derslik doluluğunu verir. Akşam ve hafta sonu grupları aynı derslikte çakışmadan planlanır."
+     ],
+     "liste": [
+      "SRC 1-5 ve mesleki yeterlilik programları",
+      "Program ve gruba göre kursiyer listesi",
+      "Eğitmen ve derslik takvimi",
+      "Hafta içi akşam ve hafta sonu grupları"
+     ]
+    },
+    {
+     "h2": "Evrak kontrolü: sözleşme, belgeler, KVKK",
+     "p": [
+      "Her kayıtta “Evrak” kontrol listesi bulunur: kayıt sözleşmesi imzalandı, istenen belgeler alındı, KVKK onayı alındı. Ehliyet fotokopisi, sağlık raporu ya da psikoteknik belgesi gibi istediğiniz belgeleri not alanına yazarsınız; işaretlenmeyen madde kayıtta açık kalır.",
+      "Belgesi eksik kursiyer “Görüşme” adımında beklerken sınıf listesine girmez. Eksik belgeyi hatırlatmak için hazır mesaj şablonunu SMS ya da WhatsApp ile gönderirsiniz; kanal ayarları [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Kayıt sözleşmesi, belge ve KVKK işaretleri",
+      "Eksik evrak kayıtta görünür kalır",
+      "Kursiyer kartında not ve geçmiş",
+      "Belge hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Yoklama ve sınav öncesi kontrol",
+     "p": [
+      "Kursiyer kartındaki yoklama satırlarına tarih, Geldi, Gelmedi ya da İzinli ve kısa not yazılır. Liste ekranında devamsızlık gün sayısı ayrı sütundadır; “3+ devamsızlık” filtresi sınav tarihinden önce aranması gereken kursiyerleri tek ekranda toplar.",
+      "Kursiyerin durumu Aktif, Mezun, Ayrıldı ya da Donduruldu olarak tutulur. İşi nedeniyle eğitimi erteleyen şoför dondurulmuş olarak bekler, bir sonraki grupta kaldığı yerden devam eder."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli yoklama",
+      "3+ devamsızlık filtresi",
+      "Donduruldu durumu ile erteleme",
+      "Mezun kursiyerler ayrı listede"
+     ]
+    },
+    {
+     "h2": "Kurumsal eğitim ve belge yenileme",
+     "p": [
+      "Lojistik ve taşımacılık firmalarından gelen toplu kayıtlarda her şoför ayrı kursiyer olarak açılır, not alanına firmanın adı yazılır. Firma ile yapılan ödeme anlaşmasının ayrıntısı [SRC kursu muhasebe programı](/src-kursu-muhasebe-programi.html) sayfasında anlatılır.",
+      "Belge yenilemesi için yıllar sonra geri gelen kursiyeri adıyla ya da telefonuyla ararsınız; önceki eğitimi, programı ve ödemeleri kartında durur. Yeni eğitim aynı kartta yeni kayıt olarak açılır."
+     ],
+     "liste": [
+      "Firma adıyla not düşülen toplu kayıtlar",
+      "Ad ve telefonla eski kursiyer arama",
+      "Önceki eğitimler aynı kartta",
+      "Yenileme için yeni kayıt"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "SRC kursu kayıt programında belge türlerini nasıl ayırırım?",
+     "Her belge türünü ayrı program olarak tanımlarsınız. Kursiyer kaydında program seçildiğinde liste program ve gruba göre süzülür."
+    ],
+    [
+     "Sınav başvurusu panelden yapılır mı?",
+     "Hayır. Panel kursunuzun kayıt, evrak, ders ve ödeme takibi içindir; resmi sınav başvurusu ve belge işlemleri her zamanki kanallardan yürür."
+    ],
+    [
+     "Psikoteknik ya da sağlık raporu eksik olanları nasıl görürüm?",
+     "Evrak kontrol listesinde İstenen belgeler alındı maddesi işaretlenmemiş kayıtlar açık kalır; hangi belgenin eksik olduğunu not alanına yazarsınız."
+    ],
+    [
+     "Bir firmadan gelen on şoförü tek tek mi kaydederim?",
+     "Evet, her şoför ayrı kursiyer kaydıdır; böylece yoklama ve evrak kişi bazında tutulur. Not alanına firmanın adını yazarak hepsini birlikte bulursunuz."
+    ],
+    [
+     "Eğitmenler sadece kendi sınıflarını görebilir mi?",
+     "Eğitmeni ekip üyesi olarak ekler, yetkisini belirlersiniz; kendisine atanan dersleri ve kursiyerleri görür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "src kursu web sitesi",
+   "title": "SRC Kursu Web Sitesi: Belge Türleri, Dönemler ve Ön Kayıt",
+   "description": "SRC kursu web sitesi: SRC 1-5 ve mesleki yeterlilik eğitimleri, ücret ve süre, dönem tarihleri, kurumsal eğitim talebi ve ön kayıt formu panelde.",
+   "h1": "SRC Kursu Web Sitesi",
+   "lead": "SRC belge türleri, ücret ve süreler, dönem başlangıçları ve ön kayıt formu hazır gelen kurs sitesi. Bireysel ve firma talepleri kursunuzun paneline düşer.",
+   "giris_h2": "SRC belgesi arayan şoför sitede neyi sorar?",
+   "giris": [
+    "SRC belgesi arayan kişi çoğunlukla bir iş için acele eder: işveren belge istemiştir ya da sefer başlamak üzeredir. Sitenize geldiğinde hangi belgenin kendisine gerektiğini, eğitimin kaç gün sürdüğünü, akşam ya da hafta sonu grubu olup olmadığını, sınavın ne zaman yapıldığını ve ücretin ne kadar tuttuğunu arar. Bu bilgiler bir bakışta bulunmazsa kişi telefonu açar ya da arama sonuçlarındaki bir sonraki kursa geçer.",
+    "OnlineKaydet’in SRC kursu web sitesinde her belge türü kendi kartında anlatılır ve ön kayıt formu her sayfadan ulaşılabilir durumdadır. Gelen talepler kursunuzun paneline düşer; siz kişiyi arayıp görüşür, uygunsa kaydı [SRC kursu kayıt programında](/src-kursu-kayit-takip-programi.html) “Ön kayıt” adımıyla açarsınız. Firma adına gelen toplu eğitim talepleri de aynı listede görünür. Talepte kişinin adı, telefonu, ilgilendiği belge ve notu yazılı olduğu için geri dönüşte aynı soruları ikinci kez sormanız gerekmez. Hangi talebin hangi kanaldan geldiğini raporlardan izlersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "SRC 1-5 ve mesleki yeterlilik kartları",
+     "p": [
+      "Her belge türü için kısa bir açıklama yazarsınız: kimin için gerekli, yurt içi mi uluslararası mı, yolcu mu eşya mı. Kartta süre, gün-saat düzeni ve ücret yer alır. Bu kartlar paneldeki programlardan gelir; ücret değiştiğinde sitede de değişir.",
+      "Tehlikeli madde taşıyan şoförler için SRC 5 ve belge yenileme eğitimini ayrı kart olarak gösterebilir, mesleki yeterlilik eğitimlerini kendi başlığı altında toplayabilirsiniz. Kartların sırasını, görselini ve açıklamasını panelden istediğiniz zaman değiştirirsiniz."
+     ],
+     "liste": [
+      "Belge türü başına açıklama kartı",
+      "Süre, gün-saat ve ücret",
+      "Programlar panelden yayına alınır",
+      "Taslak program sitede görünmez"
+     ]
+    },
+    {
+     "h2": "Dönem tarihleri ve sınav duyuruları",
+     "p": [
+      "Yeni grup başlangıçlarını ve yaklaşan sınav dönemlerini ana sayfadaki duyuru alanına yazarsınız. Kontenjanı dolan grubu kaldırıp bir sonraki tarihi eklemek birkaç saniye sürer.",
+      "Sık sorulan sorular bölümünde gerekli belgeleri, eğitim süresini ve ödeme seçeneklerini anlatırsınız; aynı soruyu telefonda her gün cevaplamak zorunda kalmazsınız. Yasal düzenleme ya da ücret değiştiğinde metni panelden güncellemeniz yeterlidir."
+     ],
+     "liste": [
+      "Grup başlangıç tarihleri duyurusu",
+      "Sınav dönemi bilgisi",
+      "Gerekli belgeler listesi",
+      "Kendi sorularınızla SSS bölümü"
+     ]
+    },
+    {
+     "h2": "Kurumsal eğitim talebi",
+     "p": [
+      "Taşımacılık ve lojistik firmaları birden fazla şoförü aynı anda göndermek ister. Sitedeki kurumsal eğitim bölümünde firmaya yönelik açıklamayı yazarsınız; firma yetkilisi formda firma adını, şoför sayısını ve istediği belge türünü belirtir.",
+      "Talep panelde diğer ön kayıtlarla birlikte listelenir. Firma ile teklif ve ödeme koşullarını konuştuktan sonra şoförleri tek tek kursiyer olarak açarsınız."
+     ],
+     "liste": [
+      "Firmalara yönelik eğitim bölümü",
+      "Şoför sayısı ve belge türü notu",
+      "Talepler panelde tek listede",
+      "Teklif hazırlama aynı panelde"
+     ]
+    },
+    {
+     "h2": "Mobil görünüm, alan adı ve yasal metinler",
+     "p": [
+      "Şoförlerin çoğu siteye telefondan girer. Mobilde altta sabit bir çubuk bulunur: arama düğmesi ve ön kayıt düğmesi. Mobil menü ve alt bilgi panelden düzenlenir; canlı destek sohbeti açıksa ziyaretçi sorusunu yazarak sorar.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK aydınlatma ve çerez metinleri hazır gelir. Hazır temalar [SRC kursu sektör sayfasında](/sektor-src-kursu.html), paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Mobilde arama ve ön kayıt düğmesi",
+      "Canlı destek sohbeti",
+      "Kendi alan adı ve sayfa başlıkları",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "SRC kursu web sitesinde fiyatları göstermek zorunda mıyım?",
+     "Hayır. Program kartında ücret alanını boş bırakırsanız sitede “Fiyat için arayın” yazar."
+    ],
+    [
+     "Ön kayıt formundan gelen kişi otomatik kursiyer olur mu?",
+     "Hayır. Talep panele düşer, siz kişiyle görüştükten sonra kaydı açarsınız."
+    ],
+    [
+     "Firma talepleri ayrı bir yere mi gelir?",
+     "Hayır, tüm talepler aynı listede toplanır; firma adı ve şoför sayısı talebin notunda yazılıdır."
+    ],
+    [
+     "Sitedeki metinleri ve fotoğrafları ben değiştirebilir miyim?",
+     "Evet. Her bölümün metni, yazı tipi ve görseli panelden düzenlenir; menü ve alt bilgi de dahil."
+    ],
+    [
+     "Site telefonda düzgün görünür mü?",
+     "Evet. Mobil menü ve altta sabit arama ve ön kayıt düğmeleri vardır; formdaki alanlar telefonda tek elle doldurulacak büyüklüktedir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "src kursu muhasebe programı",
+   "title": "SRC Kursu Muhasebe Programı: Taksit, Firma Ödemesi ve Kasa",
+   "description": "SRC kursu muhasebe programı: kursiyer taksitleri, firmalardan toplu tahsilat, ödemesi kalan kayıtlar, eğitmen ve derslik giderleri, KDV raporu. İlk 6 ay ücretsiz.",
+   "h1": "SRC Kursu Muhasebe Programı",
+   "lead": "Bireysel kursiyer taksitleri, firma ödemeleri, eğitmen ve kira giderleri tek kasada. Hangi firmadan ne kadar alacağınız ay sonunda hazırdır.",
+   "giris_h2": "SRC kursunda tahsilat neden iki yönlüdür?",
+   "giris": [
+    "SRC kursunun iki tür müşterisi vardır. Bireysel şoför ücreti kendisi öder, çoğu zaman taksitle. Lojistik ya da taşımacılık firması ise şoförlerinin eğitimini toplu olarak öder; ödeme genellikle eğitim bittikten sonra havaleyle gelir ve fatura firmaya kesilir. Bazı firmalar ise yarısını peşin, yarısını belge alındıktan sonra öder. Aynı ay içinde hem kişiden taksit, hem firmadan toplu ödeme beklendiğinde kasa defteri yetmez, kimin ne kadar borcu kaldığı ayrıca hesaplanır.",
+    "OnlineKaydet’te kursiyer ödemesi kaydın içinde alınır ve kasaya, bankaya ya da POS hesabına işlenir. Kayıt ödeme alınmadan tamamlandı sayılmaz; firma ödemesi henüz gelmemiş kursiyerler açık kalır. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Kursiyer ve ders tarafı [SRC kursu kayıt programında](/src-kursu-kayit-takip-programi.html) anlatılır. Bireysel kursiyerin taksidi ise kendi kartında izlenir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Bireysel kursiyer taksitleri",
+     "p": [
+      "Kursiyer kaydında toplam ücret ve taksit satırları bulunur: vade, tutar, ödendi. Liste ekranında kalan borç ve geciken taksit sayısı görünür; özet kutuları kalan toplam borcu ve geciken tahsilatı verir.",
+      "“Gecikmiş ödemesi olanlar” filtresiyle arayacağınız kişileri bulur, hazır ödeme hatırlatma mesajını kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz. Kursiyerin kartında hangi taksidin hangi tarihte, hangi yolla ödendiği sırasıyla görünür."
+     ],
+     "liste": [
+      "Vade, tutar ve ödendi işaretli taksitler",
+      "Kalan borç ve geciken taksit sütunu",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Firma ödemesi ve bekleyen tahsilat",
+     "p": [
+      "Şoförlerini gönderen firmanın kursiyerlerini tek tek kaydedersiniz; firmanın ödemesi gelene kadar bu kayıtlar ödemesi kalan olarak listede durur ve bekleyen tahsilat toplamında görünür.",
+      "Firma çek ya da senetle ödüyorsa çek-senet portföyüne girer, vadesi yaklaşan evrak listelenir."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü",
+      "Havale ödemesi banka hesabına"
+     ]
+    },
+    {
+     "h2": "Ücret kalemleri ve giderler",
+     "p": [
+      "Kayıttaki “Ücret kalemleri” bölümüne eğitim ücretinin yanında materyal ya da ek ders gibi satırlar eklenir; raporda ayrı görünür. Eğitim kitapları ve materyaller “Eğitim Materyali Stoku” bölümünde tutulur.",
+      "Derslik kirası, eğitmen ücretleri, elektrik ve internet gibi giderleri sabit gider olarak tanımlarsınız. Kâr-zarar, nakit akışı ve bütçe-hedef ekranları dönemin ne bıraktığını gösterir; banka ekstresini CSV olarak içe aktarırsınız. Gelirin ne kadarının bireysel kursiyerden, ne kadarının firmalardan geldiğini raporu Excel’e alarak ayırırsınız."
+     ],
+     "liste": [
+      "Eğitim ücreti ve ek kalemler",
+      "Materyal stoku",
+      "Sabit gider tanımı",
+      "Kâr-zarar ve nakit akışı"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Firmaya ya da kursiyere fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz; kapanan ayı dönem kilidiyle korursunuz. Müşaviriniz kursiyer bazındaki ayrıntıyı görmek isterse aynı bağlantıdan raporları açar, verileri değiştiremez."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "SRC kursu muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Tahsilat, gider ve borç takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Firmanın ödemesini şoförlere nasıl dağıtırım?",
+     "Firmadan gelen toplu havaleyi ilgili kursiyer kayıtlarına paylaştırır, her birinde ödemeyi havale olarak işlersiniz. Ödemesi kalan kayıt kalmadığında bekleyen tahsilat sıfırlanır."
+    ],
+    [
+     "Vadesi geçen firma alacaklarını görebilir miyim?",
+     "Evet. Ödemesi kalan kursiyer kayıtları ayrı bir filtreyle listelenir; bekleyen tahsilat toplamını da aynı ekranda görürsünüz."
+    ],
+    [
+     "Kartla alınan ödemeler ayrı izlenir mi?",
+     "Evet. Her ödemede nakit, kart ya da havale seçilir; kart ödemeleri POS hesabında, havaleler banka hesabında toplanır."
+    ],
+    [
+     "Döviz ile ödeme alıyorsam ne olur?",
+     "Panel TCMB döviz kurunu gösterir; tutarı TL karşılığıyla kaydedip açıklamaya döviz tutarını yazabilirsiniz."
+    ]
+   ]
+  }
+ }
+}

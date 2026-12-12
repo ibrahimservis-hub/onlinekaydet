@@ -1,0 +1,296 @@
+{
+ "k": "elektrik",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "elektrikçi iş takip programı": 0,
+   "elektrikçi programı": 0,
+   "elektrik servis takip programı": 0,
+   "elektrikçi yazılımı": 0,
+   "elektrik taahhüt programı": 0
+  },
+  "web": {
+   "elektrikçi sitesi": 140,
+   "elektrikçi web sitesi": 0,
+   "elektrik firması web sitesi": 0
+  },
+  "muh": {
+   "elektrikçi muhasebe programı": 0,
+   "elektrikçi ön muhasebe programı": 0,
+   "elektrik taahhüt muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "elektrikçi iş takip programı",
+   "title": "Elektrikçi İş Takip Programı: Arıza, Pano ve Tesisat İşleri",
+   "description": "Elektrikçi iş takip programı: sigorta, kaçak akım ve pano arızası kaydı, enerji kesildi ve topraklama kontrol listesi, işlem fotoğrafı. İlk 6 ay ücretsiz.",
+   "h1": "Elektrikçi İş Takip Programı",
+   "lead": "Acil arıza çağrısı, pano yenileme, aydınlatma ve tadilat elektriği tek takvimde. Teknisyen güvenlik maddelerini sahada işaretler, siz işin nerede olduğunu görürsünüz.",
+   "giris_h2": "Elektrikçinin günü neden plana sığmaz?",
+   "giris": [
+    "Elektrikçinin günü planladığı gibi gitmez. Sabah bir dairede priz hattı yenilerken telefon çalar: bir dükkânın sigortası sürekli atıyor, bir evde kaçak akım rölesi düşüyor, bir apartmanın merdiven aydınlatması yanmıyor. Planlı iş beklerken acil arıza araya girer, akşam hangi işin bittiği, hangisinde malzeme eksik kaldığı ve kimden ne kadar tahsilat yapıldığı karışır. Tadilat işlerinde ise keşifte konuşulan malzeme listesi kâğıtta kalır, iş bitiminde fiyat tartışması çıkar.",
+    "OnlineKaydet’in elektrikçi iş takip programında her çağrı ve her iş bir servis kaydıdır: müşteri, adres, cihaz ya da hat, arıza, randevu ve teknisyen birlikte durur. Kayıt “Yeni iş, Teknisyen atandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme girilmeden kapanmaz. Acil arıza ile planlı iş aynı takvimde görünür, kimin hangi adreste olduğunu ofisten izlersiniz. Paranın tarafı [elektrikçi muhasebe sayfasında](/elektrik-muhasebe-programi.html) anlatılır. Teknisyen kendi işlerini telefonundan görür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Arıza türü ve adres notu",
+     "p": [
+      "Çağrı geldiğinde arızayı “elektrik kesik”, “sigorta atıyor”, “priz ve anahtar arızası”, “aydınlatma”, “pano işi” ya da “kaçak akım” olarak seçersiniz. Müşterinin anlattığı belirtiyi nota yazmak, teknisyenin yola çıkmadan hangi malzemeyi alacağını belirler: kaçak akım rölesi, otomatik sigorta, kablo.",
+      "Adres notuna sayacın ya da panonun yeri, bina girişindeki kapı bilgisi eklenir. Aynı müşteri tekrar aradığında daha önce hangi hatta ne yapıldığı kartında görünür; eski tesisatı tanıyan teknisyeni yeniden göndermek kolaylaşır."
+     ],
+     "liste": [
+      "Hazır arıza türleri",
+      "Pano ve sayaç yeri için adres notu",
+      "Müşteri kartında iş geçmişi",
+      "Acil ve planlı işler aynı takvimde",
+      "İptal edilen işler ayrı durumda"
+     ]
+    },
+    {
+     "h2": "İş güvenliği maddeleri kayıtta",
+     "p": [
+      "Elektrik servis kontrol listesi kayıtla gelir: enerji kesildi ve gerilim yok teyidi, topraklama kontrolü, işlem sonrası test. Teknisyen maddeleri telefonundan işaretler; ofiste hangi işte hangi maddenin boş kaldığını görürsünüz.",
+      "Fotoğraf adımını açarsanız teknisyen panonun işten önceki ve sonraki halini çeker. Sonradan “bu kablo sizden önce de böyleydi” tartışması çıktığında fotoğraf kayıtta durur. Yapılan işlem ve kullanılan malzeme servis formuna yazılır, müşteri ekranda imzalar. Ayrıntı [usta uygulaması](/usta-uygulamasi.html) sayfasında."
+     ],
+     "liste": [
+      "Enerji kesildi, gerilim yok teyidi",
+      "Topraklama kontrolü",
+      "İşlem sonrası test",
+      "Pano için önce ve sonra fotoğraf",
+      "Müşteri imzalı servis formu"
+     ]
+    },
+    {
+     "h2": "Keşif, teklif ve tadilat işleri",
+     "p": [
+      "Daire elektriğinin yenilenmesi ya da dükkân aydınlatması gibi işlerde önce keşfe gidersiniz. Keşifte görülen hat sayısı, priz ve anahtar adedi, pano ihtiyacı kayıt notuna yazılır; teklifi panelde hazırlarsınız. Müşteri onayladığında teklif servis kaydına çevrilir, keşif notları kayıtta kalır.",
+      "İş birkaç güne yayılabilir. Kayıt “İşlemde” adımında kalır, her gün yapılan iş nota eklenir; kullanılan malzeme kayda yazıldıkça stoktan düşer. Teklif tarafının ayrıntısı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Keşif notu",
+      "Panelde teklif hazırlama",
+      "Birkaç gün süren işte günlük not",
+      "Kullanılan malzeme stoktan düşer"
+     ]
+    },
+    {
+     "h2": "Ekip, malzeme ve müşteriye haber",
+     "p": [
+      "“Günün işleri” ekranında her teknisyenin işleri ayrı görünür; pano işini bilen kişiye pano, aydınlatma montajını yapana aydınlatma işi verilir. Saha takibinde müşteri telefonunu teknisyenden gizleyebilirsiniz.",
+      "Teknisyen yola çıktığında ve iş tamamlandığında müşteriye mesaj gidebilir; SMS ya da WhatsApp sağlayıcınızı panele bağlamanız yeterlidir. Kablo, sigorta ve röle stoku azaldığında uyarı alırsınız. Akışın özeti [elektrik sektör sayfasında](/sektor-elektrik.html)."
+     ],
+     "liste": [
+      "Teknisyen bazında günlük iş",
+      "Yolda ve tamamlandı mesajları",
+      "Malzeme stoku ve azalan uyarısı",
+      "Müşteri telefonunu gizleme"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Elektrikçi iş takip programı acil arızaları nasıl öne alır?",
+     "Acil çağrı servis kaydı olarak açılır ve takvimde o günün işlerine eklenir. Hangi teknisyenin yakında ve boşta olduğunu günün işleri ekranından görüp atarsınız."
+    ],
+    [
+     "Teknisyenin enerjiyi kestiğini nereden bilirim?",
+     "Kontrol listesindeki “Enerji kesildi, gerilim yok teyidi” maddesi teknisyen tarafından işaretlenir ve servis formunda yer alır."
+    ],
+    [
+     "Birkaç gün süren tadilat işini nasıl takip ederim?",
+     "Kayıt “İşlemde” adımında kalır, her gün yapılan iş nota eklenir. Kullanılan malzeme kayda yazıldıkça stoktan düşer."
+    ],
+    [
+     "Keşiften sonra teklif verebilir miyim?",
+     "Evet. Teklifi panelde hazırlarsınız; müşteri onayladığında teklif servis kaydına çevrilir ve keşif notları kayıtta kalır."
+    ],
+    [
+     "Müşteriye işin bittiğini haber verebilir miyim?",
+     "Kendi SMS, WhatsApp ya da e-posta sağlayıcınızı bağladığınızda iş adımlarında müşteriye mesaj gider; metinler düzenlenebilir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "elektrikçi sitesi",
+   "title": "Elektrikçi Sitesi: Arıza ve Tesisat Talep Formlu Web Sitesi",
+   "description": "Elektrikçi sitesi: arıza, pano, aydınlatma ve tesisat hizmetleri, hizmet bölgesi, talep formu, mobilde arama düğmesi ve isteğe bağlı malzeme mağazası.",
+   "h1": "Elektrikçi Web Sitesi",
+   "lead": "Arıza, pano, aydınlatma ve tadilat elektriği hizmetleriniz, hizmet bölgeniz ve talep formu hazır gelir. Ziyaretçi telefonundan tek dokunuşla arar ya da keşif ister.",
+   "giris_h2": "Elektrikçi arayan kişi siteye neden girer?",
+   "giris": [
+    "Elektrikçi arayanların çoğu iki gruptadır. İlki acil durumdadır: evde elektrik kesilmiş, sigorta sürekli atıyor, prizden koku geliyor. Bu kişi uzun yazı okumaz, aramak ister. İkincisi plan yapar: daire tadilatında elektriği yeniletecek, dükkânına aydınlatma kurduracak ya da panosunu değiştirecektir. O fiyat aralığını, daha önce yapılmış işleri ve keşif için ne zaman gelebileceğinizi merak eder. İyi bir elektrikçi sitesi iki kişiye de ilk ekranda yol gösterir.",
+    "OnlineKaydet’in elektrikçi teması arama düğmesini ve talep formunu öne koyar, hizmetleri arıza ve proje işleri olarak ayırır. Formdan gelen talep [elektrikçi iş takip programındaki](/elektrik-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip servis kaydına çevirir, teknisyene atarsınız. Elektrik malzemesi de satıyorsanız mağaza bölümünü aynı siteye açarsınız. Her bölüm panelden düzenlenir. Talep listesinde ziyaretçinin seçtiği iş türü görünür; acil arızayı keşif talebinden ayırıp önce ona dönersiniz. Böylece sabah gelen keşif talebi akşamki acil çağrının altında kaybolmaz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Arıza ve proje işleri ayrı bölümde",
+     "p": [
+      "Hizmetler bölümünde acil arıza, sigorta ve kaçak akım, pano yenileme, aydınlatma montajı, priz ve anahtar işleri, tadilat elektriği gibi kartlar açarsınız. Her kartın başlığı, açıklaması ve görseli panelden değişir.",
+      "Proje işlerinde ziyaretçiye keşif sürecini anlatmak güven verir: önce yerinde bakılır, malzeme listesi ve fiyat çıkarılır, onaydan sonra işe başlanır. Bu metni siz yazarsınız."
+     ],
+     "liste": [
+      "Acil arıza kartı",
+      "Pano, aydınlatma ve tadilat kartları",
+      "Keşif sürecinin anlatımı",
+      "Her kart panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Telefonda arama ve keşif talebi",
+     "p": [
+      "Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir, sayfada ayrıca yazmanız gerekmez. Talep formunda ad, telefon, adres, iş türü ve kısa not sorulur.",
+      "Talep panelde listelenir; kaydı açıp müşteriye randevu mesajı gönderebilirsiniz. Canlı destek sohbeti “bugün gelebilir misiniz?” gibi soruları hızla yanıtlamanızı sağlar."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve talep",
+      "İş türü seçilen form",
+      "Talepler panelde servis kaydına çevrilir",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Yapılan işler ve hizmet bölgesi",
+     "p": [
+      "Galeriye düzenli bir pano, gizlenmiş kablo kanalı ya da yeni aydınlatma gibi yaptığınız işlerin gerçek fotoğraflarını yüklersiniz. Elektrikte işçiliğin kalitesi fotoğrafta görünür.",
+      "Hakkımızda bölümünde ekibinizi ve hizmet verdiğiniz ilçeleri, iletişim bölümünde harita ve çalışma saatlerini gösterirsiniz. Sayfa başlıkları ve açıklamaları SEO alanlarından düzenlenir; KVKK ve çerez metinleri hazır gelir."
+     ],
+     "liste": [
+      "Gerçek fotoğraflarla galeri",
+      "Hizmet verilen ilçeler ve harita",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK ve çerez metinleri"
+     ]
+    },
+    {
+     "h2": "Elektrik malzemesi satışı",
+     "p": [
+      "Dükkânınızda kablo, sigorta, priz, anahtar ve aydınlatma ürünü satıyorsanız mağaza bölümünü açarsınız: ürün sayfası, sepet, Hesabım, sipariş ve kargo takibi gelir. Stok azaldığında uyarı alırsınız; sepet indirimi ve kupon tanımlayabilirsiniz.",
+      "Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölümün yazısı, yazı tipi ve görseli panelden değişir. Kendi alan adınızı bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet ve Hesabım",
+      "Stok uyarısı ve kargo takibi",
+      "Kupon ve sepet indirimi",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Elektrikçi sitesinde acil arıza için ayrı düğme olur mu?",
+     "Mobil alt çubuktaki arama düğmesi her sayfada görünür. Ana sayfadaki acil arıza bölümünün yazısını da panelden değiştirirsiniz."
+    ],
+    [
+     "Keşif talebi nasıl gelir?",
+     "Ziyaretçi formda iş türünü seçip adresini ve notunu yazar. Talep panele düşer, siz keşif randevusunu servis kaydı olarak açarsınız."
+    ],
+    [
+     "Elektrik malzemesi satan dükkânım için de uygun mu?",
+     "Evet. Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir; hizmet ve ürün aynı sitede durur."
+    ],
+    [
+     "Telefon numaram sitede yazı olarak görünür mü?",
+     "Arama düğmeleri numaranızı taşır, ziyaretçi tek dokunuşla arar. Numarayı ayrıca metin olarak yazmanız gerekmez."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Her bölümün yazısı, yazı tipi ve görseli panelden değişir; menü, alt bilgi ve mobil menü dahil."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "elektrikçi muhasebe programı",
+   "title": "Elektrikçi Muhasebe Programı: Malzeme, İşçilik ve Kasa",
+   "description": "Elektrikçi muhasebe programı: malzeme ve işçilik tahsilatı, tadilat avansı ve kalan tutar, toptancı ödemeleri ve çek-senet, giderler, müşavir için aylık özet.",
+   "h1": "Elektrikçi Muhasebe ve Kasa Programı",
+   "lead": "Arıza ücreti, tadilat avansı, malzeme alımı ve toptancıya borç aynı kasada. Hangi işte malzemeden, hangisinde işçilikten kazandığınızı ay sonunda görürsünüz.",
+   "giris_h2": "Elektrikçinin kârı malzemede mi, işçilikte mi?",
+   "giris": [
+    "Elektrikçinin gelirinde iki ayrı para vardır: işçilik ve malzeme. Küçük arızada malzeme birkaç sigorta ya da bir anahtardan ibarettir; daire elektriği yenilenirken ise kablo, kanal, pano ve aydınlatma tutarı işçiliği geçebilir. Malzeme çoğu zaman toptancıdan vadeli alınır, müşteriden ise işin sonunda tahsil edilir. Arada avans, kalan tutar ve “bir sonraki işte öderim” diyen müşteriler vardır. Bu kalemler ayrılmazsa kârı tahmin etmek zorlaşır.",
+    "OnlineKaydet’te tahsilat servis kaydında yapılır: malzeme yedek parça kalemine, emek işçilik kalemine yazılır, ödeme alınmadan kayıt tamamlanmaz. Tadilat avansı aynı kayda girer, kalan tutar kayıtta görünür. Kayda yazılan malzeme stoktan düşer. Sahadaki akış [elektrikçi iş takip programı](/elektrik-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını anlatır. Toptancıya borç, araç giderleri ve müşavire giden aylık özet de aynı kasadan ve aynı raporlardan izlenir; ayrıca bir deftere ya da tabloya ihtiyaç kalmaz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Malzeme ve işçilik ayrı kalem",
+     "p": [
+      "Her servis kaydında iki kalem vardır: yedek parça (malzeme) ve işçilik. Kablo, sigorta, kaçak akım rölesi ve armatür malzeme olarak, teknisyenin emeği işçilik olarak yazılır. Raporlarda iki kalemin toplamı ayrı görünür.",
+      "Müşteri nakit, kart ya da havale ile öder. Tadilat işinde başta alınan avans aynı kayda girer; kalan tutar kayıtta durur ve müşteri borçlu listesine düşer. Uzun süren işlerde alacağın kaç gündür beklediğini cari yaşlandırma raporunda görürsünüz."
+     ],
+     "liste": [
+      "Malzeme ve işçilik kalemleri",
+      "Nakit, kart ve havale",
+      "Avans ve kalan tutar",
+      "Borçlu müşteri listesi",
+      "Alacak yaşlandırma"
+     ]
+    },
+    {
+     "h2": "Toptancı ödemeleri ve çek-senet",
+     "p": [
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Vadeli çek ya da senet verdiyseniz portföyde vade tarihiyle görünür, yaklaşan ödeme gözden kaçmaz.",
+      "Malzeme stoku panelde tutulur; kayda yazılan malzeme stoktan düşer, azalan ürün için uyarı alırsınız. Stoktaki malzemenin parası rafta durduğu için alımı ihtiyaca göre planlamak nakdi rahatlatır. Ayrıntı [çek senet takip programı](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Tedarikçi ödemeleri gider olarak",
+      "Çek ve senet portföyü",
+      "Malzeme stoku ve azalan uyarısı",
+      "Kayıttan stok düşümü"
+     ]
+    },
+    {
+     "h2": "Araç, takım ve sabit giderler",
+     "p": [
+      "Servis aracının yakıtı ve bakımı, ölçü aletleri, dükkân kirası ve maaşlar gider olarak girilir; sabit olanları bir kez tanımlarsınız. Kâr-zarar ve nakit akışı raporu ay ay görünür, bütçe ekranında aylık hedef koyup gerçekleşeni izlersiniz.",
+      "Kasa, banka ve POS hesaplarını ayrı tutar, aralarındaki aktarımı virmanla yaparsınız. Banka ekstresini CSV olarak içe aktarmak havaleleri hızla eşleştirmenizi sağlar."
+     ],
+     "liste": [
+      "Sabit gider tanımı",
+      "Kâr-zarar ve nakit akışı",
+      "Bütçe ve hedef",
+      "Kasa, banka, POS ve virman",
+      "Banka ekstresi içe aktarma"
+     ]
+    },
+    {
+     "h2": "Müşavir ve fatura",
+     "p": [
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz; kapanan ay dönem kilidiyle korunur.",
+      "Kurumsal müşterilere ve şantiyelere fatura gerekiyorsa fatura servis kaydından hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi",
+      "Entegratöre fatura aktarımı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Elektrikçi muhasebe programında tadilat avansı nasıl girilir?",
+     "Avans işin servis kaydına ödeme olarak girilir. Kalan tutar kayıtta durur; iş bitince kalan ödeme alınmadan kayıt tamamlanmaz."
+    ],
+    [
+     "Malzemeden ne kazandığımı nasıl görürüm?",
+     "Malzeme yedek parça kalemine, emek işçilik kalemine yazılır. Alım fiyatını gider olarak girdiğinizde raporlarda farkı görürsünüz."
+    ],
+    [
+     "Toptancıya borcumu izleyebilir miyim?",
+     "Ayrı bir tedarikçi defteri yok; alımları gider olarak, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+    ],
+    [
+     "Kullandığım kablo stoktan düşer mi?",
+     "Kayda yazdığınız malzeme stoktan düşer, azalan ürün için uyarı alırsınız."
+    ],
+    [
+     "Mali müşavirim ne görür?",
+     "Verdiğiniz salt okunur bağlantıyla ay özetini ve listeleri görür, değişiklik yapamaz. İsterseniz aylık Excel paketini de gönderirsiniz."
+    ]
+   ]
+  }
+ }
+}

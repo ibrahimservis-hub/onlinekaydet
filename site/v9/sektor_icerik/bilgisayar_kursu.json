@@ -1,0 +1,293 @@
+{
+ "k": "bilgisayar_kursu",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "bilgisayar kursu programı": 10,
+   "kurs otomasyonu": 50,
+   "kurs takip programı": 10,
+   "kurs kayıt programı": 10,
+   "kurs öğrenci takip programı": 10,
+   "bilgisayar kursu otomasyonu": 0,
+   "bilgisayar kursu yazılımı": 0,
+   "kodlama kursu programı": 0,
+   "kurs yönetim programı": 0
+  },
+  "web": {
+   "bilgisayar kursu web sitesi": 0,
+   "kodlama kursu web sitesi": 0
+  },
+  "muh": {
+   "bilgisayar kursu muhasebe programı": 0,
+   "kurs muhasebe programı": 10
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "bilgisayar kursu programı",
+   "title": "Bilgisayar Kursu Programı ve Kodlama Kursu Otomasyonu",
+   "description": "Bilgisayar kursu programı: kodlama ve ofis grupları, kursiyer kaydı, laboratuvar ve eğitmen takvimi, yoklama, proje notu ve taksit takibi tek panelde.",
+   "h1": "Bilgisayar ve Kodlama Kursu Programı",
+   "lead": "Ofis programları, grafik tasarım, kodlama ve çocuk robotik grupları; laboratuvar takvimi, yoklama ve taksitler aynı panelde. Bilgisayar kursları için hazır kurulur.",
+   "giris_h2": "Bilgisayar kursunda kontenjanı ne belirler?",
+   "giris": [
+    "Bilgisayar kursunda bir grubun büyüklüğünü laboratuvardaki bilgisayar sayısı belirler. On iki kişilik laboratuvarda sabah yetişkinlere ofis programları, öğleden sonra çocuklara kodlama, akşam çalışanlara grafik tasarım dersi verilir. Bir şirket muhasebe personeli için Excel eğitimi ister, bir veli on yaşındaki çocuğu için robotik kursu sorar. Hangi grubun kaç boş yeri olduğu, hangi kursiyerin hangi modülü bitirdiği ve kimin ödemesinin kaldığı dağınık tutulunca yeni grup açma kararı tahmine kalır.",
+    "OnlineKaydet’in bilgisayar kursu programında her kursiyer bir kayıt olarak açılır ve Ön kayıt, Görüşme, Kayıt yapıldı, Eğitim sürüyor, Tamamlandı adımlarından geçer. Kayıtta ad soyad, veli ya da yakını, eğitmen, kayıt tarihi, program ve seviye-grup alanları bulunur. Program alanına “Python başlangıç” ya da “Excel ileri” gibi eğitimi, grup alanına gün ve saati yazarsınız. Kursu bırakan kursiyer “Ayrıldı” olarak ayrılır. Hangi grupta kaç kişi olduğu listeden sayılır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Eğitim grupları ve laboratuvar takvimi",
+     "p": [
+      "Temel bilgisayar, ofis programları, grafik tasarım, web tasarım, Python, çocuklar için kodlama ve robotik gibi eğitimleri panelde ayrı programlar olarak tanımlarsınız. Her kursiyer bir programa ve gruba bağlanır, aynı gruptakiler birlikte listelenir.",
+      "“Günün Dersleri” ekranı hangi eğitmenin hangi saatte hangi grupla derste olduğunu gösterir; “Sınıf Takibi” laboratuvarların doluluğunu verir. Yeni grup açmadan önce laboratuvarın boş saatini aynı ekranda bulursunuz."
+     ],
+     "liste": [
+      "Eğitim ve seviye bazında programlar",
+      "Grup bazında kursiyer listesi",
+      "Eğitmen ve laboratuvar takvimi",
+      "Hafta içi, akşam ve hafta sonu grupları"
+     ]
+    },
+    {
+     "h2": "Yoklama, proje ve sertifika notları",
+     "p": [
+      "Kursiyer kartındaki yoklama satırlarına tarih, Geldi, Gelmedi ya da İzinli ve kısa not yazılır. Eğitmen not alanına tamamlanan modülü, teslim edilen projeyi ya da kursiyerin eksik kaldığı konuyu düşer.",
+      "Liste ekranında devamsızlık gün sayısı görünür, “3+ devamsızlık” filtresi eğitimi yarıda bırakma eğiliminde olanları gösterir. Eğitimi bitiren kursiyer Mezun durumuna alınır; sertifikasını teslim ettiğinizi not alanına yazarsınız."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli yoklama",
+      "Modül ve proje notu",
+      "3+ devamsızlık filtresi",
+      "Mezun ve Donduruldu durumları"
+     ]
+    },
+    {
+     "h2": "Ekipman, kurumsal eğitim ve çocuk grupları",
+     "p": [
+      "Laboratuvardaki bilgisayarlar, robot setleri ve eğitim materyalleri “Ekipman Stoku” bölümünde tutulur. Robotik setinin parçası eksik olduğunda ya da yeni set alınması gerektiğinde listeden görürsünüz.",
+      "Şirket çalışanlarına verilen eğitimlerde her katılımcı ayrı kursiyerdir, not alanına şirket adı yazılır. Çocuk gruplarında veli adı ve telefonu kayıtta durur; ders hatırlatmasını hazır şablonla veliye gönderirsiniz. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Bilgisayar ve robot seti stoku",
+      "Şirket adıyla kurumsal kayıtlar",
+      "Çocuk gruplarında veli bilgisi",
+      "Ders hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Taksit ve sitede yayınlanan eğitimler",
+     "p": [
+      "Eğitim ücreti taksit satırlarıyla girilir: vade, tutar, ödendi. Liste ekranı kalan borcu ve geciken taksiti gösterir; paranın tarafı [bilgisayar kursu muhasebe programı](/bilgisayar-kursu-muhasebe-programi.html) sayfasında.",
+      "Tanımladığınız eğitimler ücret, süre ve gün-saat bilgisiyle sitenizdeki “Programlarımız” sayfasında yayınlanır; kontenjanı dolan grubu taslağa alırsınız. Kursunuzun diğer sayfaları [bilgisayar kursu sektör sayfasında](/sektor-bilgisayar-kursu.html)."
+     ],
+     "liste": [
+      "Vade, tutar ve ödendi işaretli taksitler",
+      "Kalan borç ve geciken taksit",
+      "Eğitimler sitede yayında ya da taslak",
+      "Kayıt ödeme alınmadan kapanmaz"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bilgisayar kursu programı laboratuvar kontenjanını gösterir mi?",
+     "Grup bazında kursiyer listesi kaç kişinin kayıtlı olduğunu gösterir; Sınıf Takibi laboratuvarın hangi saatlerde dolu olduğunu verir."
+    ],
+    [
+     "Sertifika basar mı?",
+     "Hayır, sertifika tasarlayıp basmaz. Sertifikayı kendi yönteminizle hazırlar, teslim ettiğinizi kursiyerin kaydına not edersiniz."
+    ],
+    [
+     "Online kodlama dersi de takip edilir mi?",
+     "Evet. Online grupları ayrı program olarak tanımlar, derslerini aynı takvimde tutarsınız."
+    ],
+    [
+     "Eğitmenler kendi gruplarını görebilir mi?",
+     "Eğitmeni ekip üyesi olarak ekler ve yetkisini belirlersiniz; kendisine atanan dersleri ve kursiyerleri görür."
+    ],
+    [
+     "Kurs otomasyonu olarak tüm kurs tiplerine uyar mı?",
+     "Panel kurs işletmeleri için hazırdır; bu sayfa bilgisayar ve kodlama kurslarının akışını anlatır. Diğer kurs türleri için kendi sektör sayfalarına bakabilirsiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "bilgisayar kursu web sitesi",
+   "title": "Bilgisayar Kursu Web Sitesi: Eğitimler, Kodlama ve Ön Kayıt",
+   "description": "Bilgisayar kursu web sitesi: temel bilgisayar, kodlama, grafik tasarım ve kurumsal eğitim sayfaları, grup tarihleri ve ön kayıt formu. Talepler panele düşer.",
+   "h1": "Bilgisayar ve Kodlama Kursu Web Sitesi",
+   "lead": "Temel bilgisayar, kodlama, grafik tasarım ve kurumsal eğitim bölümleri hazır gelen kurs sitesi. Ön kayıt ve şirket talepleri kursunuzun paneline düşer.",
+   "giris_h2": "Bilgisayar kursu arayan kişi sitenizde neyi karşılaştırır?",
+   "giris": [
+    "Bilgisayar kursu arayanlar birbirinden çok farklıdır: iş başvurusu için Excel öğrenmek isteyen bir mezun, mesleğini değiştirmek için kodlamaya başlayan bir yetişkin, tasarım programlarını öğrenmek isteyen bir üniversiteli, çocuğuna robotik kursu arayan bir veli. Hepsi sitenizde aynı şeyleri karşılaştırır: eğitimin içeriği, kaç saat sürdüğü, grup mu birebir mi olduğu, ne zaman başladığı, laboratuvarda mı online mı yapıldığı ve ücreti. İçerik belirsiz olursa ziyaretçi daha net anlatan kursa geçer.",
+    "OnlineKaydet’in bilgisayar kursu web sitesi temel bilgisayar, kodlama dersleri, grafik ve tasarım, kurumsal eğitim bölümleriyle gelir. Site kursunuzun paneline bağlıdır; ziyaretçinin bıraktığı ön kayıt talebi [bilgisayar kursu programındaki](/bilgisayar-kursu-kayit-takip-programi.html) talepler listesine düşer. Siz kişiyi arar, seviyesini konuşur ve uygun gruba yerleştirirsiniz. Talep kendiliğinden kayda dönüşmez, grubun dolu olup olmadığına siz bakarsınız. Talepte kişinin ilgilendiği eğitim, seviyesi ve uygun saati yazılı olduğu için ilk aramada hangi gruba uyduğunu söylersiniz. Aynı eğitimi soran kişi sayısı arttığında yeni grup açma kararını da bu listeye bakarak verirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Eğitim kartları: içerik, süre, grup tarihi",
+     "p": [
+      "Her eğitimi ayrı kart olarak gösterirsiniz: ne öğretildiği, kaç saat sürdüğü, hangi gün ve saatlerde yapıldığı, ücret. Kartlar paneldeki programlardan gelir; yeni grup açtığınızda programı yayına alır, dolan grubu taslağa çekersiniz.",
+      "Ücret alanı boş bırakılan kartta “Fiyat için arayın” yazar. Eğitimin içeriğini açıklama alanında madde madde yazarsınız; ziyaretçi hangi konuların işleneceğini önceden görür. Eğitim sonunda verilen belgeyi ve gereken ön bilgiyi de açıklamada belirtirsiniz."
+     ],
+     "liste": [
+      "İçerik, süre ve gün-saat",
+      "Grup başlangıç tarihleri",
+      "Yayında ya da taslak eğitimler",
+      "Ücret göstermek isteğe bağlı"
+     ]
+    },
+    {
+     "h2": "Çocuklar için kodlama ve robotik",
+     "p": [
+      "Çocuk kodlama ve robotik bölümünü yaş gruplarına göre ayırırsınız. Velinin merak ettiği şeyleri burada anlatırsınız: hangi yaşta başlanır, derste ne yapılır, kaç çocuk olur, eğitmen kimdir.",
+      "Galeriye çocukların yaptığı projelerin ve laboratuvarın fotoğraflarını yüklersiniz. Çocuk fotoğrafı yayınlamadan önce velinin açık rızasını almanız gerekir."
+     ],
+     "liste": [
+      "Yaş grubuna göre çocuk eğitimleri",
+      "Proje ve laboratuvar galerisi",
+      "Eğitmen tanıtım kartları",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Kurumsal eğitim talebi",
+     "p": [
+      "Kurumsal eğitim bölümünde şirketlere yönelik eğitimleri anlatırsınız: Excel, raporlama, ofis programları ya da yazılım ekipleri için özel içerik. Şirket yetkilisi formda şirket adını, katılımcı sayısını ve istediği eğitimi yazar.",
+      "Talep panelde diğer ön kayıtlarla birlikte listelenir. Fiyat ve tarih için teklif hazırlayıp şirkete gönderebilirsiniz; ayrıntı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Şirketlere yönelik eğitim bölümü",
+      "Katılımcı sayısı ve eğitim seçimi",
+      "Teklif hazırlama aynı panelde",
+      "Talepler tek listede"
+     ]
+    },
+    {
+     "h2": "Mobil görünüm, alan adı ve fiyat",
+     "p": [
+      "Mobil görünümde ekranın altında sabit arama ve ön kayıt düğmeleri bulunur; mobil menü ve alt bilgi panelden düzenlenir. Sitede canlı destek sohbeti açıksa ziyaretçi sorusunu yazarak sorar. Gece geç saatte siteye giren ziyaretçi formu bırakır, siz sabah dönersiniz.",
+      "Kendi alan adınızı panelden bağlar, sayfa başlıklarını kendiniz yazarsınız; KVKK ve çerez metinleri hazır gelir. Hazır temalar [bilgisayar kursu sektör sayfasında](/sektor-bilgisayar-kursu.html), yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Mobilde arama ve ön kayıt düğmesi",
+      "Canlı destek sohbeti",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bilgisayar kursu web sitesinde eğitim içeriğini ayrıntılı yazabilir miyim?",
+     "Evet. Her eğitimin açıklama alanına işlenecek konuları yazarsınız; kartta ve programlar sayfasında görünür."
+    ],
+    [
+     "Ön kayıt formundan gelen kişi otomatik kayıt olur mu?",
+     "Hayır. Talep panele düşer; siz görüşüp uygun gruba yerleştirdikten sonra kaydı açarsınız."
+    ],
+    [
+     "Online eğitimleri sitede ayrı gösterebilir miyim?",
+     "Evet. Online eğitimleri ayrı program kartı olarak ekler, açıklamada nasıl yapıldığını anlatırsınız."
+    ],
+    [
+     "Sitedeki metinleri kendim değiştirebilir miyim?",
+     "Evet. Her bölümün metni, yazı tipi ve görseli panelden düzenlenir."
+    ],
+    [
+     "Eğitim seti ya da kitap satabilir miyim?",
+     "İsterseniz mağaza bölümünü açarsınız; ürün sayfası, sepet ve Hesabım bölümü gelir, siparişler panele düşer."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "bilgisayar kursu muhasebe programı",
+   "title": "Bilgisayar Kursu Muhasebe Programı: Taksit, Şirket ve Kasa",
+   "description": "Bilgisayar kursu muhasebe programı: kursiyer taksitleri, şirket eğitimi alacakları, ekipman ve yazılım lisansı giderleri, kâr zarar ve KDV raporu tek panelde.",
+   "h1": "Bilgisayar Kursu Muhasebe Programı",
+   "lead": "Kursiyer taksitleri, şirket eğitimi ödemeleri, laboratuvar ekipmanı ve yazılım lisansı giderleri tek kasada. Her grubun ne bıraktığını dönem sonunda görürsünüz.",
+   "giris_h2": "Bilgisayar kursunun gideri neden yüksektir?",
+   "giris": [
+    "Bilgisayar kursu laboratuvarla çalışır ve laboratuvar masraflıdır: bilgisayarlar birkaç yılda bir yenilenir, tasarım ve ofis yazılımlarının lisansları her yıl ödenir, robot setleri ve yedek parçalar alınır, internet ve elektrik faturası yüksektir. Gelir tarafında bireysel kursiyerlerin taksitleri, çocuk gruplarının aylık ücreti ve şirketlerin eğitim bedelleri vardır. Bir grubun kâr bırakıp bırakmadığını anlamak için bu giderleri gelirin yanına koymak gerekir; ayrı defterlerle bu karşılaştırma yapılamaz.",
+    "OnlineKaydet’te ödeme kursiyer kaydının içinde alınır ve kasaya, bankaya ya da POS hesabına kendiliğinden işlenir. Kayıt ödeme alınmadan kapanmaz; eğitimi bitirip borcu kalan kursiyer listede açık durur. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Kursiyer ve grup tarafı [bilgisayar kursu programında](/bilgisayar-kursu-kayit-takip-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Bireysel kursiyerin taksidi ile şirket ödemesi aynı raporda ayrı satırlarda görünür; laboratuvar giderlerini bunların yanına koyarak ayın sonucunu okursunuz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kursiyer taksitleri ve geciken ödemeler",
+     "p": [
+      "Kursiyer kaydında toplam ücret ve taksit satırları bulunur: vade, tutar, ödendi. Liste ekranı kalan borcu ve geciken taksit sayısını gösterir; özet kutularında kalan toplam borç ve geciken tahsilat yazar.",
+      "“Gecikmiş ödemesi olanlar” filtresiyle aranacak kişileri bulur, hazır ödeme hatırlatma mesajını kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz. Kursiyerin hangi taksidi ne zaman, hangi yolla ödediği kartında sırayla görünür."
+     ],
+     "liste": [
+      "Taksit satırları",
+      "Kalan borç ve geciken tahsilat",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Şirket eğitimleri ve toplu ödeme",
+     "p": [
+      "Çalışanlarına eğitim aldıran şirketin kursiyerlerini tek tek kaydedersiniz; şirketin ödemesi gelene kadar bu kayıtlar ödemesi kalan olarak listede durur. Toplu havale geldiğinde tutarı kursiyer kayıtlarına paylaştırırsınız.",
+      "Çek ya da senetle yapılan ödemeler çek-senet portföyüne girer, vadesi yaklaşanlar listelenir. Şirketle anlaşılan fiyatı teklif olarak hazırlayıp gönderebilir, onaylanınca kayıtları açarsınız."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü",
+      "Havale ödemeleri banka hesabında"
+     ]
+    },
+    {
+     "h2": "Ekipman, lisans ve sabit giderler",
+     "p": [
+      "Bilgisayar, robot seti ve yedek parça alımlarını gider olarak girersiniz; ekipmanın kendisi “Ekipman Stoku” bölümünde izlenir. Yazılım lisansları, internet, kira ve sabit maaşları sabit gider olarak bir kez tanımlarsınız. Arızalanan bilgisayarın tamir masrafını açıklamasıyla girdiğinizde yıl sonunda laboratuvarın size neye mal olduğunu görürsünüz.",
+      "Kâr-zarar ve nakit akışı raporu dönemin sonucunu, bütçe-hedef ekranı beklentinizle gerçekleşeni karşılaştırır. Banka ekstresini CSV olarak içe aktarır, kart ödemelerini POS hesabında ayrı görürsünüz. Döviz bazlı lisans ödemeleri için TCMB kurunu panelde görürsünüz."
+     ],
+     "liste": [
+      "Ekipman ve lisans giderleri",
+      "Sabit gider tanımı",
+      "Kâr-zarar, nakit akışı, bütçe",
+      "TCMB döviz kuru"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Kursiyere ya da şirkete fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz; KDV raporu ve dönem kilidi hazırdır. Müşaviriniz bağlantıdan raporları açar, kayıtları değiştiremez."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bilgisayar kursu muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Tahsilat, kasa ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Hangi eğitimin daha çok kazandırdığını görebilir miyim?",
+     "Kursiyerler program alanına göre listelenir; raporu Excel’e alıp eğitim bazında toplarsınız."
+    ],
+    [
+     "Şirketin ödemesini katılımcılara nasıl dağıtırım?",
+     "Şirketten gelen toplu havaleyi ilgili kursiyer kayıtlarına paylaştırır, her birinde ödemeyi havale olarak işlersiniz. Ödemesi kalan kayıt kalmadığında bekleyen tahsilat sıfırlanır."
+    ],
+    [
+     "Bilgisayar alımlarını amortisman olarak ayırır mı?",
+     "Hayır. Alımı gider olarak kaydedersiniz; amortisman gibi resmi hesaplar mali müşavirinizde kalır."
+    ],
+    [
+     "Kartla alınan ödemeleri ayrı görebilir miyim?",
+     "Evet. Ödemede nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrıdır."
+    ]
+   ]
+  }
+ }
+}

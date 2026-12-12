@@ -1,0 +1,289 @@
+{
+ "k": "oto_kaplama",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "oto kuaför programı": 0,
+   "oto kuaför randevu programı": 0,
+   "oto kuaför yazılımı": 0,
+   "oto detailing programı": 0
+  },
+  "web": {
+   "oto kuaför web sitesi": 0,
+   "oto kuaför sitesi": 0,
+   "oto kaplama web sitesi": 0
+  },
+  "muh": {
+   "oto kuaför muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "oto kuaför randevu programı",
+   "title": "Oto Kuaför Randevu Programı: Seramik, Cila, Cam Filmi",
+   "description": "Oto kuaför randevu programı: seramik kaplama, pasta cila, PPF ve cam filmi için randevu, araç kabul fotoğrafı, uygulayıcı ataması ve malzeme stoku. İlk 6 ay ücretsiz.",
+   "h1": "Oto Kuaför Randevu Programı",
+   "lead": "Seramik, pasta cila, boya koruma filmi ve cam filmi işleri günlerce sürer; hangi aracın hangi aşamada olduğu tek ekranda görünür. Oto kuaför ve kaplama atölyeleri için, ilk 6 ay ücretsiz.",
+   "giris_h2": "Bir aracı iki gün içeride tutan işin takibi",
+   "giris": [
+    "Oto kuaförün işi hızlı yıkamaya benzemez. Seramik kaplamada araç önce yıkanır, boya hazırlanır, çizikler pasta ile alınır, kaplama sürülür ve kürlenmesi beklenir; boya koruma filmi ise parça parça uygulanır. Bu yüzden içeride aynı anda birkaç araç farklı aşamada durur. Müşteri “aracım ne zaman çıkar” diye aradığında cevabın atölyedeki uygulayıcıya sorulmadan verilebilmesi gerekir. Teslim tarihi kayarsa bir sonraki randevu da kayar.",
+    "Oto kuaför randevu programında her araç bir randevu kaydıdır: plaka, araç, istenen uygulama, tahmini teslim günü ve işi yapacak uygulayıcı. Kayıt beş adımla ilerler: Teslim alındı, İnceleme, Müşteri onayı, Çalışılıyor, Hazır / teslim edildi. İnceleme adımı boyanın durumuna göre işin kapsamını netleştirmek içindir. Fiyat, malzeme maliyeti ve kasa [oto kuaför muhasebe programı](/oto-kaplama-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Araç kabulü ve boya durumunun fotoğrafı",
+     "p": [
+      "Kaplama işinde en sık anlaşmazlık, teslimde “bu çizik önceden yoktu” cümlesiyle başlar. Teslim kontrolünün ilk maddesi araç alınırken fotoğraf çekilmesidir: kapı kenarındaki göçük, tampondaki boya atığı, jant çizikleri kabulde kayda girer.",
+      "Müşterinin adı ya da telefonuyla arandığında önceki kayıtları listelenir; araca daha önce seramik ya da film uygulandıysa geçmişte görünür. Garanti süresi olan uygulamalarda yapılan iş ve tarih bu geçmişte kalır, müşteri bakım için geldiğinde neyin uygulandığını bilirsiniz."
+     ],
+     "liste": [
+      "Plakayla müşteri ve araç geçmişi",
+      "Kabulde araç fotoğrafı",
+      "Önceki kaplama ve tarih",
+      "Tahmini teslim günü"
+     ]
+    },
+    {
+     "h2": "İnceleme ve müşteri onayı",
+     "p": [
+      "Boya ölçümü ya da yakından bakış sonrası işin kapsamı değişebilir: tek aşama yerine iki aşama pasta, ek parça film ya da iç detay temizliği. Kayıt Müşteri onayı adımında bekler, fiyat müşteriye bildirilir ve onay gelince Çalışılıyor adımına geçer.",
+      "Teslim kontrolündeki “fiyat müşteriye bildirildi” maddesi bu adımı işaretlemek içindir. Müşteriyle konuştuğunuz kapsam kayıtta yazılı kalır, teslimde sürpriz olmaz."
+     ],
+     "liste": [
+      "Kapsam değişikliği için onay adımı",
+      "Fiyatın bildirildiğini işaretleme",
+      "Paket teklifleri",
+      "Kayıtta yazılı kapsam"
+     ]
+    },
+    {
+     "h2": "Atölye Takibi ve uygulayıcı dağılımı",
+     "p": [
+      "Atölye Takibi ekranında içerideki her araç aşamasıyla görünür: incelemede, onay bekliyor, çalışılıyor, hazır. Günün Randevuları ekranı bugün gelecek araçları gösterir; kürlenme için bekleyen bir aracın yerini yeni randevuya vermemek için ikisine birlikte bakarsınız.",
+      "İşi yapan uygulayıcı kayda atanır ve primi tamamlanan işlerden hesaplanır. Ekip ve yetki ayarları için [personel takip programı](/personel-takip-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Atölye Takibi ekranı",
+      "Günün Randevuları",
+      "Uygulayıcı ataması",
+      "Uygulayıcı primi"
+     ]
+    },
+    {
+     "h2": "Kaplama malzemesi stoku ve hazır mesajı",
+     "p": [
+      "Seramik şişesi, pasta ve cila, boya koruma filmi, cam filmi rulosu Kaplama Malzemesi Stoku'nda tutulur. Uygulamada kullanılan malzeme kayda kalem olarak eklenir ve stoktan düşer; pahalı film rulolarının ne kadar kaldığını siparişten önce görürsünüz.",
+      "Araç hazır olduğunda müşteriye mesaj gönderilebilir; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız. Diğer sayfalar için [oto kuaför sektör sayfasına](/sektor-oto-kaplama.html) bakın."
+     ],
+     "liste": [
+      "Kaplama Malzemesi Stoku",
+      "Kullanılan malzeme stoktan düşer",
+      "Araç hazır mesajı",
+      "Düzenlenebilir mesaj metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto kuaför randevu programı oto yıkamadan farklı mı çalışır?",
+     "Kayıt ekranı benzerdir ama adımlar uzun işlere göredir: İnceleme ve Müşteri onayı adımları, kapsamı değişen kaplama ve pasta işleri için kullanılır."
+    ],
+    [
+     "Seramik kaplamanın kürlenme süresi takvimde görünür mü?",
+     "Tahmini teslim günü kayda yazılır ve araç Atölye Takibi ekranında içeride görünmeye devam eder. Kürlenme için ayrı bir sayaç yoktur."
+    ],
+    [
+     "Önceki uygulamanın garantisini nasıl takip ederim?",
+     "Müşterinin adıyla arayınca yapılan işler ve tarihleri listelenir. Garanti süresini kayıt notuna yazmanız yeterlidir."
+    ],
+    [
+     "Film rulosunu metre olarak stoktan düşebilir miyim?",
+     "Malzemeyi stokta hangi birimle tanımladıysanız kayda o miktarda eklenir ve stoktan düşer."
+    ],
+    [
+     "Müşteri randevuyu siteden alabilir mi?",
+     "Sitenizdeki formdan gelen talep panele düşer. Uygun günü siz ayarlayıp kayda alırsınız; onay otomatik verilmez."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "oto kuaför web sitesi",
+   "title": "Oto Kuaför Web Sitesi: Seramik, Pasta Cila ve Cam Filmi",
+   "description": "Oto kuaför web sitesi: pasta cila, seramik ve boya koruma, cam filmi bölümleri, önce ve sonra galerisi, araç modelli randevu formu, kendi alan adınız. İlk 6 ay ücretsiz.",
+   "h1": "Oto Kuaför ve Kaplama Web Sitesi",
+   "lead": "Uygulamalarınızı fotoğraflarla anlatan, randevu talebini doğrudan panelinize düşüren hazır site. Metin, görsel ve bölümler panelden düzenlenir.",
+   "giris_h2": "Kaplama müşterisi karar vermeden önce sonucu görmek ister",
+   "giris": [
+    "Seramik kaplama ya da boya koruma filmi düşünen biri birkaç atölyeyi karşılaştırır. Fiyattan önce baktığı şey yapılmış işlerin fotoğraflarıdır: parlaklık, kenar işçiliği, cam filminin düzgünlüğü. İkinci sorusu uygulamanın kaç gün sürdüğü ve aracı ne zaman geri alacağıdır. Sitenizde bu iki soru cevaplanırsa telefonla gelen “ne kadar, kaç gün” sorularının çoğu azalır.",
+    "OnlineKaydet oto kuaför teması pasta cila, seramik ve boya koruma, cam filmi ve randevu bölümleriyle gelir. Fotoğraf galerisi, metinler ve sıralama panelden değiştirilir. Formdan gelen talep [oto kuaför randevu programında](/oto-kaplama-randevu-programi.html) bir kayda çevrilir; araç modeli ve istenen uygulama talepte yazılıdır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Uygulama bölümleri: ne yapıyorsunuz, kaç gün sürüyor?",
+     "p": [
+      "Her uygulama için ayrı bölüm vardır. Pasta cilada boyanın durumuna göre kaç aşama uyguladığınızı, seramikte hazırlığı ve kürlenmeyi, cam filminde hangi geçirgenlik seçeneklerini sunduğunuzu kendi cümlelerinizle yazarsınız.",
+      "Cam filminde mevzuata uygun uygulama yaptığınızı belirtmek müşteriye güven verir. Tahmini süreyi yazmanız, müşterinin aracını bırakacağı günü planlamasını kolaylaştırır."
+     ],
+     "liste": [
+      "Pasta cila bölümü",
+      "Seramik ve boya koruma bölümü",
+      "Cam filmi bölümü",
+      "Süre ve fiyat alanları"
+     ]
+    },
+    {
+     "h2": "Önce ve sonra fotoğrafları",
+     "p": [
+      "Galeriye yaptığınız işlerin fotoğraflarını eklersiniz. Kaplama müşterisi için en ikna edici içerik, aynı aracın işlemden önceki ve sonraki hâlidir; açıklamasına araç modelini ve uygulamayı yazabilirsiniz.",
+      "Görseller panelden yüklenir ve sitede telefona göre küçültülür. Eski fotoğrafı kaldırmak ya da sırasını değiştirmek birkaç dokunuştur."
+     ],
+     "liste": [
+      "Fotoğraf galerisi",
+      "Görsel açıklamaları",
+      "Mobilde hızlı açılan görseller",
+      "Panelden sıralama"
+     ]
+    },
+    {
+     "h2": "Randevu formu ve canlı destek",
+     "p": [
+      "Formda müşteri araç modelini, istediği uygulamayı ve uygun gününü yazar. Talep panelinize düşer; siz atölyenin doluluğuna göre günü ayarlarsınız. Kararsız müşteri canlı destek sohbetinden soru sorabilir.",
+      "Telefonda mobil alt çubukta arama ve talep düğmeleri sabittir. Numaranız sitede düğme olarak yer alır, ziyaretçi tek dokunuşla arar."
+     ],
+     "liste": [
+      "Araç modelli randevu formu",
+      "Talep panele düşer",
+      "Canlı destek sohbeti",
+      "Mobil alt çubuk"
+     ]
+    },
+    {
+     "h2": "Alan adı, semt araması ve yasal metinler",
+     "p": [
+      "Kendi alan adınızı bağlarsınız. Sayfa başlığına semtinizi ve “seramik kaplama”, “cam filmi” gibi uygulamaları yazmak yerel aramalarda görünmenize yardım eder.",
+      "KVKK ve çerez metinleri hazır gelir. Paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), diğer sayfalar için [oto kuaför sektör sayfası](/sektor-oto-kaplama.html)."
+     ],
+     "liste": [
+      "Kendi alan adı",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK ve çerez metinleri",
+      "Mobil uyumlu tema"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto kuaför web sitesine kendi fotoğraflarımı koyabilir miyim?",
+     "Evet. Galeri ve bölüm görselleri panelden yüklenir; örnek görselleri kendi işlerinizle değiştirirsiniz."
+    ],
+    [
+     "Sitede fiyat yazmak zorunda mıyım?",
+     "Hayır. İsterseniz başlangıç fiyatı yazarsınız, isterseniz araç modeline göre teklif verdiğinizi belirtirsiniz."
+    ],
+    [
+     "Randevu talebi geldiğinde nasıl haberim olur?",
+     "Talep panelinizde yeni kayıt olarak görünür. Bildirim için kendi SMS ya da e-posta sağlayıcınızı bağlayabilirsiniz."
+    ],
+    [
+     "Siteyi kendim düzenleyebilir miyim?",
+     "Evet. Metinler, yazı tipi, görseller, menü ve alt bilgi panelden değişir; kod bilmeniz gerekmez."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Tema mobil uyumludur; menü telefona göre açılır, altta arama ve randevu düğmeleri sabit durur."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "oto kuaför muhasebe programı",
+   "title": "Oto Kuaför Muhasebe Programı: Kasa ve Malzeme Maliyeti",
+   "description": "Oto kuaför muhasebe programı: seramik ve film işlerinde kapora, malzeme maliyeti, uygulayıcı primi, kira ve giderler, kâr-zarar ve mali müşavir paketi. İlk 6 ay ücretsiz.",
+   "h1": "Oto Kuaför Muhasebe Programı",
+   "lead": "Yüksek tutarlı kaplama işlerinde kapora, kalan ödeme ve kullanılan malzemenin maliyeti aynı kayıtta. Hangi uygulamanın gerçekten kazandırdığını görürsünüz.",
+   "giris_h2": "Kaplama işinde kârı malzeme belirler",
+   "giris": [
+    "Oto kuaförde tek bir seramik ya da boya koruma filmi işi, bir günlük yıkama cirosundan fazlasını getirebilir. Ama malzeme pahalıdır: film rulosu, seramik şişesi ve pasta ürünleri işin maliyetinin büyük kısmını oluşturur. Kapora alınır, kalan tutar teslimde ödenir. Bir de kira, elektrik, kompresör ve uygulayıcı maaşı vardır. Bunları ayrı tutmayan atölye, en çok satan uygulamanın en az kazandıran olduğunu geç fark eder.",
+    "Panelde ödeme randevu kaydının içinde alınır ve kayıt ödeme girilmeden kapanmaz. Yapılan işlemler, malzeme ve işçilik ayrı kalemlerdir. Atölyedeki iş akışı [oto kuaför randevu programında](/oto-kaplama-randevu-programi.html) anlatılıyor; bu sayfa paranın tarafını konu alıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora ve teslimde kalan ödeme",
+     "p": [
+      "Uzun süren işlerde randevu verirken kapora almak yaygındır. Kapora aynı kayda ödeme olarak girilir; kalan tutar kayıtta görünür ve araç teslim edilirken tamamlanır. Ödemesi tamamlanmamış kayıtlar ödemesi kalan kayıtlar listesinde durur.",
+      "Ödeme nakit, kart ya da havale olarak ayrılır. Tahsilat için müşteriye verilecek belge örneği [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasında."
+     ],
+     "liste": [
+      "Kapora ve kalan tutar aynı kayıtta",
+      "Nakit, kart, havale ayrımı",
+      "Ödemesi kalan kayıtlar listesi",
+      "Ödeme alınmadan kayıt kapanmaz"
+     ]
+    },
+    {
+     "h2": "Malzeme maliyeti ve uygulama kârı",
+     "p": [
+      "Uygulamada kullanılan film, seramik ve pasta ürünleri kayda malzeme kalemi olarak eklenir ve stoktan düşer. Malzemeyi alırken girdiğiniz alış tutarı gider olarak kaydedilir; böylece aylık raporda satılan uygulamaların toplamı ile harcanan malzeme karşılaştırılabilir.",
+      "Tedarikçiye vadeli ödediğiniz malzeme alımları ve çek-senetler portföyde izlenir. Nakit akışı raporu hangi hafta ne ödeyeceğinizi gösterir."
+     ],
+     "liste": [
+      "Malzeme kalemi stoktan düşer",
+      "Alış tutarı gider olarak",
+      "Tedarikçi vadesi ve çek-senet",
+      "Nakit akışı raporu"
+     ]
+    },
+    {
+     "h2": "Uygulayıcı primi ve sabit giderler",
+     "p": [
+      "Seramik ve film işlerinde uygulayıcının emeği belirleyicidir; prim tamamlanan kayıtlardan hesaplanır. Ay sonunda kimin hangi işleri bitirdiği ve ne kadar prim hak ettiği ekip ekranındadır.",
+      "Kira, elektrik, su ve ekipman bakımı sabit gider olarak tanımlanır. Kâr-zarar raporu ay ay gelir ve giderleri yan yana koyar, bütçe ve hedefle karşılaştırılabilir."
+     ],
+     "liste": [
+      "Uygulayıcı primi",
+      "Sabit gider tanımları",
+      "Aylık kâr-zarar",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "Fatura, KDV ve mali müşavir",
+     "p": [
+      "Panel faturayı hazırlar ve anlaştığınız özel entegratöre aktarır; ayrıntılar [e-fatura e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında. KDV raporu dönemin satış ve alışlarını özetler.",
+      "Mali müşavirinize salt okunur erişim bağlantısı ya da aylık Excel paketi gönderirsiniz. Resmi defter ve beyanname müşavirde kalır; dönem kilidi kapanmış ayı korur."
+     ],
+     "liste": [
+      "Fatura özel entegratöre aktarılır",
+      "KDV raporu",
+      "Mali müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto kuaför muhasebe programında kapora nasıl görünür?",
+     "Kapora randevu kaydına ilk ödeme olarak girilir. Kalan tutar kayıtta yazılı kalır, araç teslim edilirken tamamlanır."
+    ],
+    [
+     "Hangi uygulamanın daha kârlı olduğunu görebilir miyim?",
+     "Uygulama ve malzeme kalemleri ayrı girildiği için raporlarda satış ve malzeme tutarlarını karşılaştırabilirsiniz."
+    ],
+    [
+     "Malzeme alışlarını nasıl kaydederim?",
+     "Gider olarak, tedarikçi ve vadesiyle girersiniz. Stok miktarını da güncellerseniz uygulamada kullanılan malzeme oradan düşer."
+    ],
+    [
+     "Kartla alınan ödemeler bankayla nasıl eşleşir?",
+     "Banka ekstresini CSV olarak içe aktarabilirsiniz. POS cihazı bağlantısı yoktur; kartla ödeme kayıtta kart olarak işaretlenir."
+    ],
+    [
+     "Resmi muhasebeyi de bu program mı yapar?",
+     "Hayır. Ön muhasebe ve raporlar paneldedir; resmi defter ve beyannameler mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

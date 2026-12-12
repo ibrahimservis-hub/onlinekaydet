@@ -1,0 +1,290 @@
+{
+ "k": "muzik_kursu",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "müzik kursu öğrenci takip programı": 0,
+   "müzik kursu programı": 0,
+   "müzik kursu yazılımı": 0,
+   "müzik kursu otomasyonu": 0,
+   "müzik okulu programı": 0,
+   "sanat kursu programı": 0
+  },
+  "web": {
+   "müzik kursu web sitesi": 0,
+   "sanat kursu web sitesi": 0
+  },
+  "muh": {
+   "müzik kursu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "müzik kursu öğrenci takip programı",
+   "title": "Müzik Kursu Öğrenci Takip Programı: Ders, Oda ve Yoklama",
+   "description": "Müzik kursu öğrenci takip programı: enstrüman dersleri, deneme dersi, eğitmen ve stüdyo takvimi, yoklama, telafi notu ve aylık taksit tek panelde.",
+   "h1": "Müzik ve Sanat Kursu Öğrenci Takip Programı",
+   "lead": "Piyano, gitar, keman ya da resim atölyesi: öğrenci kaydı, eğitmen ve stüdyo takvimi, yoklama, telafi ve aylık ücret aynı panelde. Müzik ve sanat kursları için hazır.",
+   "giris_h2": "Müzik kursunun haftası neden karışıktır?",
+   "giris": [
+    "Müzik kursunda dersler çoğunlukla birebirdir ve haftada bir kez aynı saatte yapılır. Salı 17.00’de piyano dersine gelen öğrencinin okul gezisi çıkar, dersi perşembeye kaydırılır; gitar öğretmeni hastalanır, telafi dersi ayarlanır; bir veli çocuğunun keman mı çello mu çalması gerektiğini sormak için deneme dersi ister. Aynı binada hafta sonu çocuk resim atölyesi ve koro provası yapılır. Öğretmenlerin saatleri, odaların doluluğu ve telafiler defterde tutulunca aynı odaya iki ders yazılır.",
+    "OnlineKaydet’in müzik kursu öğrenci takip programında her öğrenci bir kayıt olarak açılır ve Ön kayıt, Görüşme, Kayıt yapıldı, Eğitim sürüyor, Tamamlandı adımlarından geçer. Deneme dersine gelen aday “Görüşme” adımında bekler, karar verirse kaydı ilerler. Kayıtta ad soyad, veli ya da yakını, eğitmen, kayıt tarihi, program ve seviye-grup alanları vardır. Program alanına enstrümanı, seviye-grup alanına “başlangıç, salı 17.00” gibi bilgiyi yazarsınız. Bırakan öğrenci “Ayrıldı” olarak ayrılır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Eğitmen ve stüdyo takvimi",
+     "p": [
+      "“Günün Dersleri” ekranında her eğitmenin günü saat saat görünür; “Stüdyo Takibi” piyano odasının, davul odasının ya da atölye salonunun hangi saatlerde dolu olduğunu gösterir. Ders kaydırırken hem öğretmenin hem de odanın boş olduğu saati aynı ekranda bulursunuz.",
+      "Ders saatini bir gün önce veliye hatırlatmak için hazır mesaj metni vardır; kendi SMS sağlayıcınız ya da WhatsApp bağlantınızla gönderirsiniz. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Eğitmen bazında günlük ve haftalık ders",
+      "Stüdyo ve oda doluluğu",
+      "Birebir ders ve grup atölyesi aynı takvimde",
+      "Ders hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Yoklama, telafi ve ilerleme notu",
+     "p": [
+      "Öğrenci kartındaki yoklama satırlarına tarih, Geldi, Gelmedi ya da İzinli ve kısa not yazılır. Haber vererek gelmeyen öğrenci İzinli işaretlenir, not alanına telafi dersinin tarihi yazılır; habersiz gelmeyen öğrenci Gelmedi olarak kalır.",
+      "Eğitmen her dersin sonunda çalışılan eseri ya da konuyu not olarak düşebilir. Liste ekranında devamsızlık gün sayısı görünür, “3+ devamsızlık” filtresi bırakma eğilimindeki öğrencileri erkenden gösterir."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli yoklama",
+      "Telafi ve ilerleme notu",
+      "3+ devamsızlık filtresi",
+      "Öğrencinin tüm ders geçmişi tek kartta"
+     ]
+    },
+    {
+     "h2": "Enstrüman seçimi, deneme dersi ve gruplar",
+     "p": [
+      "Deneme dersi talepleri ayrı takip edilir: adayın hangi enstrümanla ilgilendiği, kaç yaşında olduğu ve deneme dersinin kimle yapıldığı kayıtta yazar. Deneme sonrası kayıt olmayan adaylar Görüşme adımında kalır; dönem başında onları yeniden aramak için listeniz hazırdır.",
+      "Gitar grubu, çocuk ritim atölyesi ya da resim kursu gibi grup programlarında öğrenciler aynı programa bağlanır ve birlikte listelenir. Öğrencinin durumu Aktif, Mezun, Ayrıldı ya da Donduruldu olarak tutulur; yaz tatilinde ara verenleri dondurursunuz."
+     ],
+     "liste": [
+      "Deneme dersi adayları ayrı adımda",
+      "Enstrüman ve yaş bilgisi kayıtta",
+      "Grup programlarında toplu liste",
+      "Donduruldu durumu ile ara verme"
+     ]
+    },
+    {
+     "h2": "Aylık ücret ve sitede yayınlanan dersler",
+     "p": [
+      "Aylık ders ücreti ya da dönem ücreti taksit satırlarıyla girilir: vade, tutar, ödendi. Liste ekranı kalan borcu ve geciken taksiti gösterir. Paranın tarafı [müzik kursu muhasebe programı](/muzik-kursu-muhasebe-programi.html) sayfasında.",
+      "Tanımladığınız programlar ücret, süre ve gün-saat bilgisiyle sitenizdeki “Programlarımız” sayfasında yayınlanır. Kursunuzun diğer sayfaları [müzik kursu sektör sayfasında](/sektor-muzik-kursu.html)."
+     ],
+     "liste": [
+      "Aylık ya da dönemlik taksit planı",
+      "Kalan borç ve geciken taksit",
+      "Programlar sitede yayında ya da taslak",
+      "Kayıt ödeme alınmadan kapanmaz"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Müzik kursu öğrenci takip programında birebir dersler nasıl planlanır?",
+     "Her ders eğitmen ve stüdyo ile takvime yazılır. Günün Dersleri ekranı öğretmenin, Stüdyo Takibi odanın doluluğunu gösterir."
+    ],
+    [
+     "Telafi derslerini nasıl takip ederim?",
+     "Yoklamada İzinli işaretlediğiniz dersin notuna telafi tarihini yazarsınız; telafi dersi de takvime ayrı ders olarak girilir."
+    ],
+    [
+     "Hem müzik hem resim kursu veriyorum, ayırabilir miyim?",
+     "Evet. Her branş ayrı program olarak tanımlanır, öğrenciler programa göre listelenir."
+    ],
+    [
+     "Veliye ders hatırlatması gider mi?",
+     "Kendi SMS sağlayıcınızı ya da WhatsApp bağlantınızı ekledikten sonra hazır şablonla hatırlatma gönderirsiniz."
+    ],
+    [
+     "Eğitmen kendi derslerini görebilir mi?",
+     "Eğitmeni ekip üyesi olarak ekler, yetkisini belirlersiniz; kendisine atanan dersleri ve öğrencileri görür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "müzik kursu web sitesi",
+   "title": "Müzik Kursu Web Sitesi: Dersler, Deneme Dersi ve Dinletiler",
+   "description": "Müzik kursu web sitesi: enstrüman dersleri, çocuk atölyeleri, deneme dersi formu, eğitmenler, dinleti ve sergi galerisi. Talepler kursunuzun paneline düşer.",
+   "h1": "Müzik ve Sanat Kursu Web Sitesi",
+   "lead": "Enstrüman dersleri, çocuk atölyeleri, deneme dersi formu, eğitmen kadrosu ve dinleti galerisi hazır gelen kurs sitesi. Deneme dersi talepleri panelinize düşer.",
+   "giris_h2": "Müzik kursu arayan veli ve yetişkin neye bakar?",
+   "giris": [
+    "Çocuğuna müzik kursu arayan veli önce hangi enstrümanların öğretildiğine, kaç yaşından itibaren ders verildiğine ve derslerin birebir mi grup mu olduğuna bakar. Yetişkin öğrenci akşam saatlerini ve esnek gün seçeneğini arar. Hepsi bir deneme dersi ister, öğretmenin kim olduğunu ve kursun ortamını görmek ister. Dinletilerin fotoğrafları ve öğrencilerin çaldığı kısa videolar karar vermeyi kolaylaştırır; bunlar Instagram’da dağınık durunca sitede derli toplu bir sayfa fark yaratır.",
+    "OnlineKaydet’in müzik kursu web sitesi enstrüman dersleri, çocuk atölyeleri, deneme dersi ve sergi-dinleti bölümleriyle gelir. Site kursunuzun paneline bağlıdır; deneme dersi talebi [müzik kursu öğrenci takip programındaki](/muzik-kursu-kayit-takip-programi.html) talepler listesine düşer. Siz veliyi arar, öğretmen ve odaya göre saat belirler, uygunsa kaydı açarsınız. Talep kendiliğinden kayda dönüşmez; deneme sonrası karar her zaman size ve veliye kalır. Talepte enstrüman, yaş ve uygun gün yazılı olduğu için deneme dersini hangi öğretmenle yapacağınızı ilk bakışta seçersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Enstrüman dersleri ve çocuk atölyeleri",
+     "p": [
+      "Piyano, gitar, keman, bateri, şan ya da resim gibi her dersi ayrı kart olarak gösterirsiniz: hangi yaş aralığı, birebir mi grup mu, ders süresi, haftalık gün ve ücret. Kartlar paneldeki programlardan gelir; yeni dönem açtığınızda programı yayına alırsınız.",
+      "Çocuk atölyeleri bölümünde ritim, müzik başlangıç ya da hafta sonu sanat atölyelerini yaş grubuna göre anlatırsınız. Ücret alanını boş bırakırsanız kartta “Fiyat için arayın” yazar."
+     ],
+     "liste": [
+      "Enstrüman ve branş kartları",
+      "Yaş, süre, gün ve ücret",
+      "Çocuk atölyeleri bölümü",
+      "Yayında ya da taslak programlar"
+     ]
+    },
+    {
+     "h2": "Deneme dersi formu ve mobil alt çubuk",
+     "p": [
+      "Deneme dersi formunda ziyaretçi ilgilendiği enstrümanı, öğrencinin yaşını ve uygun gün-saati yazar. Mobil görünümde ekranın altında sabit arama ve talep düğmeleri bulunur; veli formu telefondan bir dakikada doldurur.",
+      "Gelen talepler panelde listelenir, hangi kanaldan geldiği raporlarda görünür. Sitede canlı destek sohbeti açıksa veli “6 yaşında piyanoya başlanır mı?” gibi sorusunu yazarak sorar. Talebe dönülmediyse listede bekler; yoğun kayıt döneminde hiçbir veli atlanmaz."
+     ],
+     "liste": [
+      "Enstrüman, yaş ve gün seçilen form",
+      "Mobilde arama ve talep düğmesi",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Eğitmenler, dinleti ve sergi galerisi",
+     "p": [
+      "Eğitmen bölümünde her öğretmenin fotoğrafı, branşı ve eğitimi kısa bir yazıyla yer alır. Sergi ve dinleti bölümünde dönem sonu konserlerinin ve resim sergilerinin fotoğraflarını kendiniz yüklersiniz.",
+      "Dinleti tarihlerini ana sayfadaki duyuru alanında yayınlarsınız. Her bölümün metnini, yazı tipini ve görselini panelden değiştirir, menüyü ve alt bilgiyi kendi düzeninize göre ayarlarsınız."
+     ],
+     "liste": [
+      "Eğitmen tanıtım kartları",
+      "Dinleti ve sergi fotoğrafları",
+      "Duyuru alanında etkinlik tarihleri",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Enstrüman satışı, alan adı ve fiyat",
+     "p": [
+      "Kursta metot kitabı, tel, nota sehpası ya da başlangıç enstrümanı satıyorsanız sitede mağaza bölümünü açabilirsiniz: ürün sayfası, sepet ve Hesabım bölümü gelir, siparişler panele düşer.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK ve çerez metinleri hazır gelir. Hazır temalar [müzik kursu sektör sayfasında](/sektor-muzik-kursu.html), paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasındadır; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "İsteğe bağlı ürün sayfası ve sepet",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri",
+      "Sayfa başlığı ve açıklama alanları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Müzik kursu web sitesine video ekleyebilir miyim?",
+     "Galeri ve bölümlere kendi fotoğraflarınızı yüklersiniz; dinleti videolarını sosyal medya hesaplarınıza bağlantı vererek gösterebilirsiniz."
+    ],
+    [
+     "Deneme dersi talebi otomatik randevu olur mu?",
+     "Hayır. Talep panele düşer, siz öğretmen ve oda uygunluğuna bakarak saati belirler, veliye dönersiniz."
+    ],
+    [
+     "Ders ücretlerini sitede göstermek zorunda mıyım?",
+     "Hayır. Ücret alanı boş kalırsa kartta Fiyat için arayın yazar."
+    ],
+    [
+     "Resim ve müzik kursunu aynı sitede anlatabilir miyim?",
+     "Evet. Her branşı ayrı program kartı olarak ekler, menüde ayrı başlıklar açarsınız."
+    ],
+    [
+     "Siteyi telefondan güncelleyebilir miyim?",
+     "Panel telefonda da açılır; duyuru metnini ya da bir fotoğrafı telefondan değiştirebilirsiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "müzik kursu muhasebe programı",
+   "title": "Müzik Kursu Muhasebe Programı: Aylık Ücret, Satış ve Gider",
+   "description": "Müzik kursu muhasebe programı: aylık ders ücreti, geciken ödemeler, enstrüman ve metot kitabı satışı, eğitmen ücretleri, kira ve kâr zarar raporu tek panelde.",
+   "h1": "Müzik Kursu Muhasebe Programı",
+   "lead": "Aylık ders ücretleri, atölye kayıtları, enstrüman ve metot kitabı satışı, eğitmen ücretleri ve kira tek kasada. Hangi velinin ödemesinin kaldığını her ay başında görürsünüz.",
+   "giris_h2": "Müzik kursunda para nasıl döner?",
+   "giris": [
+    "Müzik kursunun geliri çoğunlukla aylıktır: dört derslik aylık ücret ya da dönem ücretinin taksitleri. Bunun yanında atölye kayıtları, yaz kampları, metot kitabı, tel ve aksesuar satışı gelir getirir. Gider tarafında eğitmenlere ders başı ödenen ücret, kira, ses yalıtımı ve enstrüman bakımı, piyano akordu gibi kalemler vardır. Eğitmen ücreti ders sayısına bağlı olduğu için ay sonunda hangi öğretmenin kaç ders verdiğini ve kursa ne kaldığını hesaplamak defterle zordur.",
+    "OnlineKaydet’te ödeme öğrenci kaydının içinde alınır ve kasaya, bankaya ya da POS hesabına kendiliğinden işlenir. Kayıt ödeme alınmadan kapanmaz; dönemi bitip ücreti eksik kalan öğrenci listede açık durur. Aylık ücreti ödenmeyen öğrencinin hangi aylarının eksik olduğu taksit satırlarından okunur. Ders, oda ve yoklama tarafı [müzik kursu öğrenci takip programında](/muzik-kursu-kayit-takip-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Peşin ödeyen ile aylık ödeyen öğrenci aynı listede ayrı görünür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Aylık ücret ve geciken ödemeler",
+     "p": [
+      "Öğrenci kaydında toplam ücret ve taksit satırları bulunur: vade, tutar, ödendi. Aylık ödeyen öğrenci için her ay bir satır açılır. Liste ekranı kalan borcu ve geciken taksit sayısını gösterir; özet kutuları kalan toplam borcu ve geciken tahsilatı verir.",
+      "“Gecikmiş ödemesi olanlar” filtresiyle ay başında aranacak velileri bulur, hazır ödeme hatırlatma mesajını kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz."
+     ],
+     "liste": [
+      "Aylık taksit satırları",
+      "Kalan borç ve geciken tahsilat",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Enstrüman, metot kitabı ve aksesuar satışı",
+     "p": [
+      "Metot kitapları, teller, nota sehpaları ve başlangıç enstrümanları “Enstrüman ve Materyal Stoku” bölümünde tutulur; azalan ürün için uyarı alırsınız. Öğrenciye yapılan satış ücret kalemlerine ayrı satır olarak eklenir.",
+      "Sitede mağaza bölümünü açtıysanız oradan gelen siparişler de panelde görünür. Böylece gelirin ne kadarının dersten, ne kadarının satıştan geldiği ayrı izlenir. Kiralık enstrüman veriyorsanız kira bedelini de ayrı kalem olarak yazarsınız."
+     ],
+     "liste": [
+      "Enstrüman ve materyal stoku",
+      "Azalan ürün uyarısı",
+      "Satış ayrı ücret kalemi",
+      "Mağaza siparişleri aynı panelde"
+     ]
+    },
+    {
+     "h2": "Eğitmen ücretleri ve kursun giderleri",
+     "p": [
+      "Ders başı ücret alan eğitmenlerin ödemelerini gider olarak girersiniz; kaç ders verdiklerini takvimden ve ekip raporundan sayarsınız. Kira, elektrik, internet ve sabit maaşlar sabit gider olarak bir kez tanımlanır.",
+      "Piyano akordu, enstrüman bakımı ve atölye malzemesi gibi düzensiz giderler de kayda girer. Kâr-zarar, nakit akışı ve bütçe-hedef ekranları ayın sonucunu gösterir; banka ekstresini CSV olarak içe aktarırsınız. Ekip yönetimi [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Eğitmen ödemeleri gider olarak",
+      "Kira ve sabit gider tanımı",
+      "Kâr-zarar ve nakit akışı",
+      "Banka ekstresi CSV içe aktarma"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Veliye fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Resmi defter ve beyanname mali müşavirinizde kalır.",
+      "Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz. Kapanan ayı dönem kilidiyle değişikliğe kapatırsınız. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Müzik kursu muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Ders ücreti, kasa ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Kaçırılan derslerin ücretini nasıl düşerim?",
+     "Telafi yapılmayan bir ders için o ayın taksit tutarını düzenlersiniz; değişiklik kalan borca yansır."
+    ],
+    [
+     "Eğitmen ücretini otomatik hesaplar mı?",
+     "Müzik kursunda prim hesabı yoktur. Eğitmenin ders sayısını takvim ve ekip raporundan görür, ödemeyi gider olarak girersiniz."
+    ],
+    [
+     "Aynı ailenin iki çocuğunun ödemesini ayrı tutabilir miyim?",
+     "Evet. Her çocuk ayrı öğrenci kaydıdır; veli adı iki kayıtta da yazar, borçlar ayrı izlenir."
+    ],
+    [
+     "Kartla alınan ödemeleri ayrı görebilir miyim?",
+     "Evet. Ödemede nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrıdır."
+    ]
+   ]
+  }
+ }
+}

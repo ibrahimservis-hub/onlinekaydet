@@ -1,0 +1,291 @@
+{
+ "k": "diyetisyen",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "diyetisyen programı": 2900,
+   "diyetisyen yazılımı": 90,
+   "diyetisyen randevu programı": 20,
+   "diyetisyen randevu sistemi": 20,
+   "diyetisyen takip programı": 10,
+   "diyetisyen danışan takip programı": 0
+  },
+  "web": {
+   "diyetisyen web sitesi": 50,
+   "diyetisyen sitesi": 20,
+   "diyetisyen web sitesi yapımı": 0
+  },
+  "muh": {
+   "diyetisyen muhasebe programı": 0,
+   "diyetisyen ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "diyetisyen yazılımı",
+   "title": "Diyetisyen Yazılımı: Randevu ve Danışan Takip Programı",
+   "description": "Diyetisyen yazılımı: görüşme takvimi, kilo ve hedef kaydı, sonraki ölçüm tarihi, danışan dosyası, KVKK açık rıza işareti, online görüşme ve paket takibi.",
+   "h1": "Diyetisyen Randevu ve Danışan Takip Programı",
+   "lead": "Haftalık kontrolleri, ölçüm sonuçlarını ve danışan notlarını tek panelde tutun. Sonraki ölçüm tarihi yaklaşan danışanları listeden görün.",
+   "giris_h2": "Diyetisyen kliniğinde gün nasıl geçer?",
+   "giris": [
+    "Diyetisyenin işi tek görüşmede bitmez. İlk randevuda danışanın beslenme alışkanlıkları, hedefi ve ölçümleri alınır, ardından bir ya da iki haftada bir kontrol görüşmeleri gelir. Her kontrolde kilo yazılır, bir önceki görüşmede verilen öneriler gözden geçirilir, yeni liste hazırlanır. Aynı gün yüz yüze görüşmeler, online kontroller ve bir şirketin çalışanları için kurumsal program görüşmeleri bir arada yürür. Ölçümler kâğıt formda, listeler bilgisayarda, randevular telefonda kalınca danışanın süreci bütün olarak görünmez.",
+    "OnlineKaydet’in diyetisyen yazılımı her görüşmeyi danışan, diyetisyen, tarih ve saat, süre ve görüşme odasıyla kaydeder; kayıt ekranında “Kilo (kg)” ve “Hedef” alanları vardır, bir sonraki ölçüm tarihi de aynı kayda yazılır. Görüşme “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz. Danışanın dosyasında tüm görüşmeleri, notları ve KVKK açık rıza işareti birlikte durur. Böylece kontrol günü önceki haftanın notlarını aramak için zaman kaybetmezsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "İlk randevu, kontrol ve online görüşme",
+     "p": [
+      "İlk randevu genellikle uzun sürer, kontrol görüşmeleri kısa. Süreyi dakika olarak girdiğiniz için takvimde her görüşme kendi uzunluğunda yer kaplar. Günün Randevuları ekranında her diyetisyenin günü ayrı görünür, Görüşme Takibi hangi odanın dolu olduğunu gösterir.",
+      "Online görüşme ayrı bir iş türü olarak açılır; görüşmeyi kendi kullandığınız görüntülü görüşme aracıyla yapar, bağlantıyı danışana iletirsiniz. Kurumsal programlarda şirket adını müşteri kaynağı alanına yazarak o şirketten gelen danışanları ayrıca raporlarsınız."
+     ],
+     "liste": [
+      "Diyetisyen bazında takvim",
+      "İlk randevu ve kontrol için farklı süre",
+      "Online görüşme ayrı iş türü",
+      "Müşteri kaynağı ve kurumsal program",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Kilo, hedef ve sonraki ölçüm",
+     "p": [
+      "Her görüşmede danışanın kilosunu ve hedefini kayda yazarsınız; geçmiş görüşmeler kartta sırayla durduğu için değişimi kontrol günü birlikte gözden geçirirsiniz. Bir sonraki ölçüm tarihi de aynı kayıtta tutulur.",
+      "Danışan dosyasında her görüşme için not alanı vardır: danışanın anlattığı, sizin önerdiğiniz ve bir sonraki görüşmeye kadar yapılacaklar. “30 gün içinde kontrolü olanlar” filtresi yaklaşan ölçümleri tek ekranda toplar; kontrolüne gelmeyen danışanı buradan fark edersiniz."
+     ],
+     "liste": [
+      "Kilo (kg) ve Hedef alanları",
+      "Sonraki ölçüm tarihi",
+      "Görüşme bazında not",
+      "30 gün içinde kontrolü olanlar listesi"
+     ]
+    },
+    {
+     "h2": "Alerji sorusu, KVKK ve açık rıza",
+     "p": [
+      "Besin alerjisi ve intoleransları diyetisyen için temel bilgidir. Müşteri kartındaki kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu ve önceki görüşme notunun okunduğu ayrıca işaretlenir.",
+      "Danışandan alınan sağlık bilgileri özel nitelikli kişisel veri sayılabilir. Danışan dosyasında KVKK aydınlatma ve açık rıza işareti bulunur, “KVKK onayı eksik” filtresi bu işareti taşımayan dosyaları gösterir. Onay formunu siz hazırlar ve imzalatırsınız."
+     ],
+     "liste": [
+      "Alerji ve hassasiyet sorusu",
+      "Önceki görüşme notu kontrolü",
+      "KVKK açık rıza işareti",
+      "KVKK onayı eksik filtresi"
+     ]
+    },
+    {
+     "h2": "Hatırlatma mesajı, paket ve kasa",
+     "p": [
+      "Kontrol görüşmesinden bir gün önce hatırlatma mesajı gidebilir; uzun süredir gelmeyen danışana da mesaj atabilirsiniz. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gönderilir; ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında.",
+      "Aylık ya da çok görüşmeli paketlerin ödemesi görüşme kaydına girilir, kalan tutar danışanın kartında görünür. Para tarafının ayrıntısı [diyetisyen muhasebe programı](/diyetisyen-muhasebe-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Kontrol öncesi hatırlatma",
+      "Uzun süredir gelmeyen danışana mesaj",
+      "Paket ödemesi ve kalan tutar",
+      "Diyetisyen bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Diyetisyen yazılımında beslenme listesi hazırlanır mı?",
+     "Hayır. Panel randevu, danışan dosyası ve kasa içindir. Listeyi kendi yönteminizle hazırlar, görüşme notuna ya da dosyaya özetini yazarsınız."
+    ],
+    [
+     "Danışanın kilo geçmişini nerede görürüm?",
+     "Her görüşmede girilen kilo ve hedef kayıtta saklanır. Danışanın kartını açtığınızda geçmiş görüşmeler tarih sırasıyla listelenir."
+    ],
+    [
+     "Kontrole gelmeyen danışanı nasıl fark ederim?",
+     "Sonraki ölçüm tarihi kayda yazılır. “30 gün içinde kontrolü olanlar” listesi yaklaşan tarihleri toplar; gelmeyen danışana mesaj gönderebilirsiniz."
+    ],
+    [
+     "Online görüşmeler için ayrı bir uygulama gerekir mi?",
+     "Görüşmeyi kendi kullandığınız görüntülü görüşme aracıyla yaparsınız. Panelde online görüşme ayrı iş türü olarak takvimde tutulur."
+    ],
+    [
+     "Kurumsal program danışanlarını ayrı raporlayabilir miyim?",
+     "Evet. Danışanın geldiği şirketi müşteri kaynağı olarak işaretlersiniz; raporlarda kaynağa göre görüşme ve gelir ayrı görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "diyetisyen web sitesi",
+   "title": "Diyetisyen Web Sitesi: Online Randevulu Hazır Site",
+   "description": "Diyetisyen web sitesi: çalışma alanları, online görüşme, kurumsal program, tarif ve yazı bölümü, mobil randevu düğmesi, KVKK metinleri. Talepler panele düşer.",
+   "h1": "Diyetisyen Web Sitesi",
+   "lead": "Nasıl çalıştığınızı, ilk görüşmenin nasıl geçtiğini ve online görüşme seçeneğinizi anlatan, randevu talebini telefondan iki dokunuşla alan bir site.",
+   "giris_h2": "Diyetisyen arayan kişi sitede ne arar?",
+   "giris": [
+    "Diyetisyen arayan kişi genellikle birkaç sitenin arasında karar verir. Diyetisyenin hangi alanlarda çalıştığı, ilk görüşmede neler yapıldığı, kontrollerin ne sıklıkla olduğu, online görüşme verilip verilmediği ve klinik nerede, en çok baktığı bilgilerdir. Sosyal medyada paylaşılan tarifler ilgi çeker ama randevuya dönüşmesi için açık bir yol gerekir. Kesin kilo vaatleriyle dolu sayfalar ise hem güven sarsar hem de meslek kurallarıyla çelişir.",
+    "OnlineKaydet’in diyetisyen web sitesi bu bilgileri sade bir düzende sunar: hakkımda, çalışma alanları, ilk görüşme, online görüşme, kurumsal programlar, yazılar ve iletişim. Her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Ziyaretçinin bıraktığı randevu talebi [diyetisyen yazılımındaki](/diyetisyen-randevu-programi.html) listeye düşer, siz saati belirleyip onaylarsınız. Menü, alt bilgi, mobil menü ve mobil alt çubuk da aynı panelden düzenlenir; sektörün diğer özellikleri [diyetisyen](/sektor-diyetisyen.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Çalışma alanları ve ilk görüşme",
+     "p": [
+      "Çalışma alanları bölümünde yetişkin beslenmesi, sporcu beslenmesi, gebelik ve emzirme dönemi, çocuk beslenmesi gibi konuları kısa açıklamalarla anlatırsınız. İlk görüşme bölümünde görüşmenin süresini, hangi ölçümlerin alındığını ve sonraki kontrollerin nasıl planlandığını yazarsınız.",
+      "Metinlerde sonuç vaadi yerine sürecin nasıl işlediğini anlatmak, okuyan kişiye gerçekçi bir beklenti verir. Diploma ve uzmanlık belgelerinizi, çalıştığınız kurumları ve katıldığınız eğitimleri hakkımda bölümünde listelemek, ziyaretçinin karar vermesini kolaylaştırır."
+     ],
+     "liste": [
+      "Çalışma alanları kartları",
+      "İlk görüşme bölümü",
+      "Kontrol sıklığı bilgisi",
+      "Her metin panelden değişir"
+     ]
+    },
+    {
+     "h2": "Online görüşme ve kurumsal program",
+     "p": [
+      "Online görüşme bölümünde görüşmenin nasıl yapıldığını, danışanın hangi bilgileri hazırlaması gerektiğini ve ölçümlerin nasıl paylaşıldığını anlatırsınız. Şehir dışındaki danışanlar için bu bölüm en çok okunan yer olur.",
+      "Şirketlere yönelik çalışıyorsanız kurumsal program bölümünde içeriği ve başvuru yolunu yazarsınız. Şirketten gelen talep de aynı panele düşer. Kurumsal programın kaç kişilik gruplara verildiğini, ofiste mi online mı yapıldığını ve ne kadar sürdüğünü yazmak, şirketin insan kaynakları biriminin sorularını baştan cevaplar."
+     ],
+     "liste": [
+      "Online görüşme bölümü",
+      "Kurumsal program bölümü",
+      "Şirket talepleri panelde",
+      "İsteğe bağlı paket fiyatları"
+     ]
+    },
+    {
+     "h2": "Tarifler ve yazılar",
+     "p": [
+      "Yazılar bölümünde sağlıklı tarifler, mevsim önerileri ve bilgilendirici yazılar paylaşırsınız. Her yazı ayrı bir sayfa olur ve aramalarda bulunabilir; sayfa başlığını ve açıklamasını kendiniz yazarsınız.",
+      "Yazının sonuna randevu sayfasına giden bir bağlantı eklemek, tarifi okuyup ilgilenen kişinin doğrudan talep bırakmasını sağlar. Mobil alt çubuk da yazı sayfalarında görünmeye devam eder."
+     ],
+     "liste": [
+      "Tarif ve yazı sayfaları",
+      "Sayfa başlığı ve açıklama alanları",
+      "Yazıdan randevuya bağlantı",
+      "Görseller panelden yüklenir"
+     ]
+    },
+    {
+     "h2": "Telefondan randevu ve yasal metinler",
+     "p": [
+      "Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur. Randevu penceresinde ziyaretçi görüşme türünü, günü ve saati seçer, adını ve telefonunu yazar. Talep panelde görünür, siz onaylayınca danışana onay mesajı gidebilir.",
+      "KVKK aydınlatma metni, gizlilik ve çerez metinleri hazır gelir. Kendi alan adınızı panelden bağlarsınız; fiyat seçenekleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında. Sayfa başlıklarına ilçenizi ve çalıştığınız alanları yazmak, yakınınızda diyetisyen arayan kişinin sizi bulmasını kolaylaştırır."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Görüşme türü, gün ve saat seçimi",
+      "KVKK, gizlilik ve çerez metinleri",
+      "Kendi alan adınız"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Diyetisyen web sitesinde öncesi sonrası fotoğrafı paylaşabilir miyim?",
+     "Teknik olarak galeriye fotoğraf yüklenebilir. Ancak danışan fotoğrafı ve kilo vaadi içeren paylaşımlar meslek kuralları ve kişisel veriler açısından risklidir; danışanın yazılı izni olmadan paylaşmamanızı öneririz."
+    ],
+    [
+     "Online görüşme talebi nasıl gelir?",
+     "Ziyaretçi randevu formunda online görüşmeyi seçer, gün ve saat belirtir. Talep panele düşer; siz onaylayıp görüşme bağlantısını danışana iletirsiniz."
+    ],
+    [
+     "Tarif eklemek için teknik bilgi gerekir mi?",
+     "Hayır. Yazıyı panelde yazar, görselini yükler ve yayınlarsınız."
+    ],
+    [
+     "Siteden diyet ürünü satabilir miyim?",
+     "Mağaza bölümünü açarsanız ürün sayfası, sepet ve Hesabım gelir. Satış ve stok aynı panelde izlenir."
+    ],
+    [
+     "Sitede fiyat yazmak zorunda mıyım?",
+     "Hayır. Paket fiyatlarını gösterebilir ya da ilk görüşmede bilgi verildiğini yazabilirsiniz. Karar sizindir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "diyetisyen muhasebe programı",
+   "title": "Diyetisyen Muhasebe Programı: Paket, Kasa ve Giderler",
+   "description": "Diyetisyen muhasebe programı: aylık paket ve tek görüşme tahsilatı, kalan tutar, kurumsal program alacağı, oda kirası, ürün stoku ve müşavir erişimi.",
+   "h1": "Diyetisyen Muhasebe ve Kasa Programı",
+   "lead": "Aylık paketler, tek görüşmeler, kurumsal program ödemeleri ve klinik giderleri tek kasada. Kalan tutarlar ve geciken alacaklar kendiliğinden listelenir.",
+   "giris_h2": "Diyetisyenin geliri neden takip ister?",
+   "giris": [
+    "Diyetisyen gelirinin büyük kısmı paketlerden gelir: bir aylık, üç aylık ya da belirli sayıda kontrol içeren programlar. Danışan paketi peşin ya da birkaç parçada öder, ara sıra tek görüşme yaptırır, online görüşmenin ücretini havaleyle gönderir. Kurumsal programlarda ödeme şirketten ay sonunda fatura karşılığı gelir. Gider tarafında klinik kirası, ölçüm aletlerinin bakımı, eğitim ve kongre ücretleri, satılan ürünlerin alımı vardır. Bunlar ayrı defterde tutulunca hangi danışanın paketinde ne kadar borç kaldığı gözden kaçar.",
+    "OnlineKaydet’te ödeme görüşmenin içinde alınır, kasa kendiliğinden güncellenir ve görüşme ödeme girilmeden kapanmaz. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Takvim ve danışan dosyası [diyetisyen yazılımı](/diyetisyen-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, gider ve raporlar içindir. Resmi muhasebe mali müşavirinizde kalır; panel ona aylık Excel paketi ve salt okunur erişim ile düzenli bir özet verir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Paket, tek görüşme ve kalan tutar",
+     "p": [
+      "Paket satıldığında tutar kayda yazılır, alınan ödeme nakit, kart ya da havale olarak girilir. Sonraki görüşmelerde yapılan ödemeler kalan tutardan düşer; kalan miktar danışanın kartında ve ödemesi kalan listesinde görünür.",
+      "Tek görüşme ödemesi aynı gün alınır ve kasaya geçer. Paket ile tek görüşme gelirini raporlarda ayrı görürsünüz. Fiyat değiştiğinde eski paketler kendi tutarıyla kalır, yeni satışlar yeni fiyatla yazılır; geçmiş aylara ait raporlar bozulmaz."
+     ],
+     "liste": [
+      "Peşin ve parça ödeme",
+      "Danışan bazında kalan tutar",
+      "Borçlu danışan listesi",
+      "Nakit, kart ve havale ayrımı"
+     ]
+    },
+    {
+     "h2": "Kurumsal program ve şirket alacakları",
+     "p": [
+      "Şirketlere verilen programlarda alacak ay sonunda tek tutar olarak doğar. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır; e-fatura kullanan şirketlerle çalışırken bu adım işinizi kısaltır."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Fatura entegratöre aktarılır"
+     ]
+    },
+    {
+     "h2": "Kira, ürün stoku ve giderler",
+     "p": [
+      "Klinik kirası, aidat, internet, ölçüm aletinin bakımı, eğitim ve kongre ücretleri gider olarak girilir; her ay tekrar edenleri bir kez tanımlarsınız. Satılan ürünler Ürün Stoku’nda tutulur, satışta stoktan düşer. Kongre ve eğitim giderlerini ayrı kalem olarak tutmak, yıl sonunda mesleki harcamalarınızı müşavirinizle konuşurken işe yarar.",
+      "Kasa, banka ve POS hesaplarını ayrı tutar, aralarında virman yaparsınız. Banka ekstresini CSV olarak içe aktarıp havaleleri eşleştirirsiniz."
+     ],
+     "liste": [
+      "Sabit gider tanımı",
+      "Ürün stoku ve satış",
+      "Kasa, banka ve POS hesapları",
+      "Banka ekstresini CSV ile içe aktarma"
+     ]
+    },
+    {
+     "h2": "Raporlar ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Online ve yüz yüze görüşme gelirini, kurumsal program gelirini ayrı ayrı görür; aylık hedef girip gerçekleşeni izlersiniz. Kapanan ayları dönem kilidiyle kapatırsınız.",
+      "Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim verirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "Görüşme türüne göre gelir",
+      "KDV raporu ve dönem kilidi",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Diyetisyen muhasebe programı resmi defter tutar mı?",
+     "Hayır. Panel günlük kasa, paket tahsilatı ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Taksitle ödenen paketin kalanını nasıl görürüm?",
+     "Her ödeme kayda girildikçe kalan tutar güncellenir; danışanın kartında ve ödemesi kalan listesinde görünür."
+    ],
+    [
+     "Şirketten gelecek ödemeyi nasıl takip ederim?",
+     "Şirket adına gelen danışanların kayıtları ödemesi kalan olarak listede durur. Şirketin havalesi geldiğinde ödemeyi ilgili kayıtlara işlersiniz."
+    ],
+    [
+     "Online görüşme ücretini havaleyle alıyorum, nasıl eşleştiririm?",
+     "Ödemeyi görüşme kaydına havale olarak girersiniz; banka ekstresini CSV ile içe aktararak hareketleri karşılaştırırsınız."
+    ],
+    [
+     "Satılan ürünlerin kârını görebilir miyim?",
+     "Ürün alımını gider, satışını gelir olarak kaydettiğiniz için raporlarda ürün satışı hizmet gelirinden ayrı görünür."
+    ]
+   ]
+  }
+ }
+}

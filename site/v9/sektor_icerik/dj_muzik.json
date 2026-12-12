@@ -1,0 +1,198 @@
+{
+ "k": "dj_muzik",
+ "tip": "cekim",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "ses ışık kiralama": 140,
+   "dj sitesi": 70,
+   "dj web sitesi": 0,
+   "dj web sitesi yapımı": 0,
+   "organizasyon firması web sitesi": 0
+  },
+  "muh": {
+   "dj muhasebe programı": 0,
+   "organizasyon muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "dj sitesi",
+   "title": "DJ Sitesi: Düğün DJ’i, Ses ve Işık Kiralama Web Sitesi",
+   "description": "DJ sitesi: düğün ve organizasyon müziği, ses ve ışık kiralama ekipman listesi, kurumsal etkinlik bölümü ve tarih sorgulama formu. Talepler panele düşer.",
+   "h1": "DJ, Ses ve Işık Firması Web Sitesi",
+   "lead": "Düğün ve organizasyon müziği, ses ve ışık kiralama, kurumsal etkinlik ve tarih sorgulama bölümleri hazır gelir. Gelen talep doğrudan panelinize düşer.",
+   "giris_h2": "DJ ya da ses ışık firması arayan kişi neyi sorar?",
+   "giris": [
+    "DJ arayan çiftin ilk sorusu “o gün boş musunuz?” olur; ardından hangi müzik türlerini çaldığınızı, kına ve nişan için ayrı paket olup olmadığını, ses sistemi ve ışığın fiyata dahil olup olmadığını sorar. Ses ve ışık kiralamak isteyen bir organizasyon firması ise ekipman listesine, teknik ekibin kurulumu yapıp yapmadığına ve nakliyeye bakar. OnlineKaydet’in DJ sitesi bu iki müşteriye ayrı bölüm açar: müzik hizmetleri ve ekipman kiralama.",
+    "Site, firmanızın yönetim paneline bağlıdır. Tarih sorgulama formundan gelen talep, seçilen etkinlik türü, tarih ve müşterinin notuyla panelinize düşer; siz “Bugünkü Etkinlikler” takviminde o günün dolu olup olmadığına bakıp dönüş yaparsınız. Anlaşma olunca talep dosyaya çevrilir ve teklif, onay, etkinlik ve kapanış adımlarından geçer; bu yol [rezervasyon programı sayfasında](/dj-muzik-rezervasyon-programi.html) anlatılıyor. DJ ve sahne ekipmanı firmaları için hazır gelen bütün ekranlar [DJ ve sahne sayfasında](/sektor-dj-muzik.html) bir arada."
+   ],
+   "bolumler": [
+    {
+     "h2": "Düğün, kına ve nişan müziği",
+     "p": [
+      "Düğün, nişan, kına, sünnet ve mezuniyet için verdiğiniz hizmeti ayrı kartlarda anlatırsınız: kaç saat çalındığı, hangi ses ve ışık düzeninin dahil olduğu, sahne ya da dans pisti aydınlatması, sis ve konfeti gibi efektler. Fiyat yazmak ya da teklif istemek sizin tercihinizdir.",
+      "Çalma listesi isteği için not alanı vardır; çift ilk dans şarkısını ya da çalınmasını istemediği türleri formda yazar. Bu bilgi talebin içinde gelir; DJ etkinlikten önce talebi açıp istek listesini okur."
+     ],
+     "liste": [
+      "Etkinlik türüne göre hizmet kartları",
+      "Dahil olan ses ve ışık düzeni",
+      "Şarkı isteği için not alanı",
+      "Fiyat ya da teklif seçeneği"
+     ]
+    },
+    {
+     "h2": "Ses ve ışık kiralama ekipman listesi",
+     "p": [
+      "Kiraladığınız hoparlör, mikser, telsiz mikrofon, hareketli başlık, LED par ve truss sistemlerini fotoğraf ve kısa açıklamayla listelersiniz. Kurulum ve teknik ekip hizmetinin dahil olup olmadığını, nakliyenin nasıl hesaplandığını aynı bölümde yazarsınız.",
+      "Konser, lansman ya da açık hava etkinliği için kiralama talebi gelir; tarih, mekân ve kişi sayısı müşterinin notunda yazar; siz depoda ekipmanın o gün boşta olup olmadığına bakıp teklif verirsiniz."
+     ],
+     "liste": [
+      "Fotoğraflı ekipman listesi",
+      "Kurulum ve teknik ekip bilgisi",
+      "Nakliye açıklaması",
+      "Kiralama talebi formu",
+      "Mekân ve kişi sayısı için not alanı"
+     ]
+    },
+    {
+     "h2": "Kurumsal etkinlik ve tarih sorgulama",
+     "p": [
+      "Şirket yılbaşı partisi, bayi toplantısı, açılış ve fuar standı için ayrı bir kurumsal bölüm açarsınız. Firmalar formda tarihi seçer, mekânı ve ihtiyacı not alanına yazar; talep panele düşer, siz teklif hazırlayıp dönersiniz.",
+      "Dolu tarihler sitede kendiliğinden kapanmaz. Talebi takviminize bakarak cevaplarsınız; böylece aynı akşama iki düğün almazsınız. Talebin nereden geldiği kayda yazılır ve müşteri kaynağı raporunda görünür."
+     ],
+     "liste": [
+      "Kurumsal etkinlik bölümü",
+      "Tarih seçimi ve ihtiyaç notu",
+      "Talepler panelde tek listede",
+      "Müşterinin nereden geldiği kaydedilir"
+     ]
+    },
+    {
+     "h2": "Video, galeri ve mobil görünüm",
+     "p": [
+      "Önceki etkinliklerden fotoğrafları galeriye yükler, video kayıtlarınız için sosyal medya hesaplarınıza bağlantı verirsiniz. Ziyaretçi sahne kurulumunu ve ışık düzenini kendi gözüyle görür.",
+      "Mobil görünümde altta sabit çubukta arama ve tarih sorma düğmesi vardır. Menü, alt bilgi ve her bölümün yazısı, yazı tipi ve görseli panelden değişir. Paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "Sosyal medya ve video bağlantıları",
+      "Mobil alt çubukta arama ve tarih sorma",
+      "Her bölüm panelden düzenlenir"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "DJ sitesinde dolu tarihleri gösterebilir miyim?",
+     "Tarihler sitede kendiliğinden kapanmaz. Ziyaretçi tarihi sorar, siz takviminize bakıp cevap verirsiniz."
+    ],
+    [
+     "Sadece ses ve ışık kiralıyorum, müzik bölümünü kapatabilir miyim?",
+     "Evet. İstemediğiniz bölümü panelden kapatırsınız; site yalnız kiralama hizmetinizi anlatır."
+    ],
+    [
+     "Çiftin şarkı istekleri nereye düşer?",
+     "Talep formundaki not alanına. Talebi panelde açtığınızda istek listesini, tarih ve mekân bilgisiyle birlikte görürsünüz."
+    ],
+    [
+     "Ekipman fiyatlarını sitede yazmalı mıyım?",
+     "Size kalmış. Her ekipman ya da paket kartında fiyat göstermeyi veya teklif istemeyi ayrı seçersiniz."
+    ],
+    [
+     "Kendi alan adımı kullanabilir miyim?",
+     "Evet. Alan adınızı panelden bağlarsınız; kurulumda destek verilir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "dj muhasebe programı",
+   "title": "DJ Muhasebe Programı: Kapora, Ekipman Kirası ve Ekip Gideri",
+   "description": "DJ muhasebe programı: düğün kaporası, etkinlik günü kalan ödeme, ses ve ışık kiralama geliri, ekip yevmiyesi, nakliye ve ekipman gideri tek panelde.",
+   "h1": "DJ, Ses ve Işık Firması Muhasebe Programı",
+   "lead": "Düğün kaporası, kurumsal etkinlik alacağı, ekipman kiralama geliri, ekip yevmiyesi ve nakliye gideri tek kasada. Her etkinliğin size ne bıraktığı dosyada görünür.",
+   "giris_h2": "DJ ve ses ışık işinde para nasıl döner?",
+   "giris": [
+    "Bir DJ ya da ses ışık firmasında gelir iki yoldan gelir: müzik hizmeti ve ekipman kiralama. Düğünlerde tarih tutulurken kapora alınır, kalan tutar etkinlik günü ya da öncesinde ödenir. Organizasyon ajansları ve şirketler ise çoğu zaman etkinlikten sonra, vadeli öder. Her etkinliğin kendine ait masrafı vardır: kurulum ekibinin yevmiyesi, kamyonet ve yakıt, dışarıdan kiralanan ek ekipman. Hoparlör, mikser ve ışık alımı da büyük yatırımdır. Bunlar aynı defterde toplanmazsa sezonun gerçekten kâr bırakıp bırakmadığını anlamak zorlaşır.",
+    "OnlineKaydet’te her etkinlik bir dosyadır: “Yeni talep, Teklif, Onay, Çalışma sürüyor, Teslim / kapanış” adımlarından geçer. Kapora ve sonraki her ödeme aynı dosyaya girer, kalan tutar dosyada durur. Etkinlik akşamı ekibe parayı kimin alacağını söylerken tutarı dosyadan okursunuz. Sitedeki tarih formu [DJ sitesi sayfasında](/dj-muzik-web-sitesi.html) anlatılıyor; DJ ve sahne ekipmanı firmaları için hazır gelen bütün ekranlar [DJ ve sahne sayfasında](/sektor-dj-muzik.html) bir arada. Bu sayfa işin para tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora ve etkinlik günü ödemesi",
+     "p": [
+      "Tarih tutulduğunda alınan kapora dosyaya nakit, kart ya da havale olarak girilir. Etkinlik günü alınan kalan tutar aynı dosyaya eklenir; kimin ne kadar ödediği ve ne kadar kaldığı tek bakışta görünür.",
+      "Sözleşmenin imzalandığı ve ekipman teslim tutanağının alındığı dosyadaki Belgeler listesinde işaretlenir. Kiralanan ekipmanın hangi durumda teslim edildiği böylece kayıtta kalır."
+     ],
+     "liste": [
+      "Kapora ve kalan tutar aynı dosyada",
+      "Nakit, kart, havale ayrımı",
+      "Sözleşme ve teslim tutanağı işareti",
+      "Kalan ödemesi olan dosyalar ödemesi kalan listesinde"
+     ]
+    },
+    {
+     "h2": "Hizmet bedeli, kiralama ve etkinlik masrafları",
+     "p": [
+      "Dosyada müşteriye sattığınız kalemler (DJ hizmeti, ses sistemi, ışık, sahne) ile o etkinlik için yaptığınız masraflar (ekip yevmiyesi, nakliye, yakıt, dışarıdan kiralanan ekipman) ayrı yazılır. İkisinin farkı etkinliğin size bıraktığı tutardır ve dosyanın içinde görünür.",
+      "Ekipmanlarınız Ekipman Stoku bölümünde adetleriyle tutulur; depoda neyin olduğunu buradan izlersiniz. Kablo, pil, sis sıvısı gibi sarf malzemelerinde azalan ürün uyarısı alırsınız."
+     ],
+     "liste": [
+      "Hizmet kalemleri ve masraflar ayrı",
+      "Etkinlik bazında kalan kazanç",
+      "Ekipman stoku",
+      "Sarf malzemesi uyarısı"
+     ]
+    },
+    {
+     "h2": "Ajans ve şirket alacakları",
+     "p": [
+      "Organizasyon ajansları ve şirketler çoğu zaman etkinlikten otuz ya da altmış gün sonra öder. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Çekle ödeme alıyorsanız çek portföye vadesiyle girer."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar listesi",
+      "Çek ve senet portföyü"
+     ]
+    },
+    {
+     "h2": "Ekipman yatırımı, sabit giderler ve müşavir",
+     "p": [
+      "Hoparlör, mikser ya da ışık alımını gider olarak yazarsınız; depo kirası, araç masrafı, sigorta ve kadrolu ekip maaşı sabit gider olarak bir kez tanımlanır. Nakit akışı ve kâr zarar raporu sezonun ve kış aylarının tablosunu verir.",
+      "Fatura gerekiyorsa panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır. Resmi defter ve beyanname mali müşavirinizde kalır; aylık Excel paketini ve KDV raporunu gönderir ya da müşavirinize salt okunur erişim verirsiniz."
+     ],
+     "liste": [
+      "Ekipman alımı gider olarak",
+      "Sabit gider tanımı",
+      "Nakit akışı ve kâr zarar",
+      "Fatura entegratörünüze aktarılır",
+      "Aylık Excel paketi ve müşavir erişimi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "DJ muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Kapora, tahsilat, masraf ve alacak takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Bir düğünden ne kazandığımı görebilir miyim?",
+     "Evet. Dosyada sattığınız hizmet kalemleri ve o etkinliğin masrafları ayrı yazıldığı için farkı dosyanın içinde görürsünüz."
+    ],
+    [
+     "Ekip yevmiyesini nasıl kaydederim?",
+     "Etkinliğin dosyasına masraf kalemi olarak yazarsınız. Kadrolu çalışanların maaşı ise sabit gider olarak tanımlanır."
+    ],
+    [
+     "Ajansların vadeli ödemelerini nasıl izlerim?",
+     "Ödemesi kalan etkinlikler ayrı bir filtreyle listelenir ve bekleyen tahsilat toplamı görünür. Ajansın havalesi geldiğinde ödemeyi o etkinliğin kaydına işlersiniz."
+    ],
+    [
+     "Etkinlik iptal olursa kapora kaydı ne olur?",
+     "Dosya “İptal” durumuna alınır. Kaporayı iade ettiyseniz iade tutarını gider olarak yazarsınız; iade etmediyseniz tahsilat kayıtta kalır."
+    ]
+   ]
+  }
+ }
+}

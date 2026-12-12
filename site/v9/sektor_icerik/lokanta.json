@@ -1,0 +1,208 @@
+{
+ "k": "lokanta",
+ "tip": "menu",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "restoran web sitesi": 50,
+   "restoran sitesi": 40,
+   "cafe web sitesi": 20,
+   "restoran web sitesi yapımı": 10,
+   "kafe web sitesi": 0,
+   "lokanta web sitesi": 0
+  },
+  "muh": {
+   "restoran muhasebe programı": 20,
+   "restoran kasa programı": 20,
+   "cafe muhasebe programı": 10,
+   "restoran ön muhasebe programı": 0,
+   "kafe muhasebe programı": 0,
+   "lokanta muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "restoran web sitesi",
+   "title": "Restoran Web Sitesi: Menü, Rezervasyon ve QR Menü Tek Panelde",
+   "description": "Restoran web sitesi: fiyatlı menü, masa rezervasyon formu, QR menü ve paket sipariş bölümü hazır gelir. Talepler panele düşer. İlk 6 ay ücretsiz.",
+   "h1": "Lokanta, Restoran ve Kafe Web Sitesi",
+   "lead": "Fiyatlı menü, masa rezervasyon formu, QR menü ve adres bilgisi hazır gelen site. Rezervasyon talebi doğrudan lokantanızın paneline düşer.",
+   "giris_h2": "Restorana gelen misafir sitede ne arar?",
+   "giris": [
+    "Bir lokantanın sitesine giren kişi çoğu zaman yola çıkmadan önce bakar: menüde ne var, fiyatlar ne kadar, akşam sekizde altı kişilik masa bulunur mu, otopark var mı. Menünün fotoğrafı Instagram’da eski kalmışsa ya da telefon yoğun saatte açılmıyorsa misafir başka yere gider. OnlineKaydet’in restoran web sitesi bu soruları ilk ekranda cevaplayacak şekilde kurulur: güncel menü, çalışma saatleri, harita ve rezervasyon düğmesi.",
+    "Site, lokantanızın yönetim paneline bağlıdır. Menüde değiştirdiğiniz fiyat sitede ve QR menüde aynı anda değişir; gelen rezervasyon talebi gün, saat ve misafirin notuyla [sipariş ve rezervasyon programındaki](/lokanta-siparis-rezervasyon-programi.html) listeye düşer. Siz masayı ayarlayıp talebi onaylarsınız. Ev yemekleri sunan esnaf lokantası da, kahvaltısıyla öne çıkan bir kafe de, akşam rezervasyonla çalışan bir restoran da aynı temayı kendi bölümleriyle kullanır. Lokanta ve kafeler için hazır gelen diğer ekranlar [lokanta ve kafe sayfasında](/sektor-lokanta.html) toplu duruyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Menü sayfası ve QR menü aynı kaynaktan",
+     "p": [
+      "Çorbalar, ızgaralar, sulu yemekler, tatlılar ve içecekler kategori kategori, fiyatı ve kısa açıklamasıyla listelenir. Yemeğin fotoğrafını kendiniz çekip yüklersiniz; temadaki örnek görseller sizin fotoğraflarınızla değişir. Mevsim değişince kaldırdığınız yemek sitede de görünmez olur.",
+      "Masadaki QR kod aynı menüyü açar. Fiyat güncellemesi için menü kartlarını yeniden bastırmanız gerekmez. QR kodu hazırlamak için [QR menü oluşturucu](/qr-menu-olusturucu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kategorili, fiyatlı menü",
+      "Yemek fotoğrafı ve kısa açıklama",
+      "Alerjen bilgisi için açıklama alanı",
+      "Masadan okutulan QR menü",
+      "Fiyat değişikliği sitede ve QR menüde birlikte"
+     ]
+    },
+    {
+     "h2": "Masa rezervasyonu ve grup yemeği talebi",
+     "p": [
+      "Rezervasyon formunda misafir günü ve saati seçer, adını ve telefonunu yazar; kişi sayısını, doğum günü ya da alerji gibi notları mesaj alanına ekler. Grup yemeği, iş yemeği ve doğum günü kutlaması için ayrı bir talep bölümü açabilirsiniz; kalabalık masalar için menüyü önceden konuşmak isteyenler buradan yazar.",
+      "Talep panelde “Bugünkü Rezervasyonlar” listesine gelir. Masa Takibi ekranında hangi masanın hangi saatte dolu olduğunu görür, talebi onaylar ya da başka saat önerirsiniz. Onay mesajı için kendi SMS ya da WhatsApp sağlayıcınızı panelden bağlarsınız."
+     ],
+     "liste": [
+      "Gün ve saat seçilen rezervasyon formu",
+      "Kişi sayısı ve özel istek için not alanı",
+      "Talepler panelde tek listede",
+      "Onay mesajı (sağlayıcı bağlanınca)"
+     ]
+    },
+    {
+     "h2": "Paket sipariş bölümü isterseniz",
+     "p": [
+      "Paket servis veriyorsanız mağaza bölümünü açarak menüdeki yemekleri sepete eklenebilir hale getirirsiniz. Misafir adresini yazar, ödeme türünü seçer; kapıda nakit, kapıda kart ya da havale seçeneklerinden hangilerinin açık olacağına siz karar verirsiniz. En az sepet tutarı ve paket servis ücreti panelden ayarlanır.",
+      "Yemek platformlarından gelen siparişler de aynı panelde listelenir; bunun için platformun size bağlantı izni vermesi gerekir. Sitenizden gelen sipariş ile platform siparişi aynı sipariş listesinde sıraya girer."
+     ],
+     "liste": [
+      "Menüden sepete ekleme",
+      "Kapıda nakit, kapıda kart, havale seçimi",
+      "En az sepet tutarı",
+      "Paket servis ücreti",
+      "Platform siparişleri aynı listede (izin gerekir)"
+     ]
+    },
+    {
+     "h2": "Telefondan bakan misafir için mobil düzen",
+     "p": [
+      "Restoran sitesine gelenlerin çoğu telefondan bakar, çoğu da yoldadır. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve rezervasyon düğmesi. Adres bölümündeki harita misafiri doğrudan yol tarifine götürür; çalışma saatleri ve kapalı olduğunuz gün aynı yerde yazar.",
+      "Menü, mobil menü, alt bilgi ve bütün bölümlerin yazısı, yazı tipi ve görseli panelden değişir. Kendi alan adınızı bağlarsınız. Paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve rezervasyon",
+      "Harita ve çalışma saatleri",
+      "Her bölüm panelden düzenlenir",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Menüdeki fiyatları ben mi güncellerim?",
+     "Evet. Yemek adı, fiyatı, açıklaması ve fotoğrafı panelden değişir; kaydettiğinizde sitede ve QR menüde görünür."
+    ],
+    [
+     "Rezervasyon talebi kendiliğinden onaylanır mı?",
+     "Hayır. Talep panele düşer; masa ve saat uygunsa siz onaylarsınız. Böylece aynı masaya iki grup yazılmaz."
+    ],
+    [
+     "Kafe için de kullanılır mı?",
+     "Evet. Kahve, tatlı ve kahvaltı menüsünü aynı şekilde girersiniz; rezervasyon bölümünü kapatıp yalnız menü ve konum bölümünü de bırakabilirsiniz."
+    ],
+    [
+     "Yemek platformu siparişleri siteme mi gelir?",
+     "Siteye değil, panele gelir. Platform bağlantı iznini verdiğinde siparişler sitenizden gelenlerle aynı listede görünür."
+    ],
+    [
+     "Alerji bilgisini nasıl gösteririm?",
+     "Her yemeğin açıklama alanına içerdiği alerjenleri yazarsınız. Rezervasyon formunun not alanında da misafir kendi alerjisini yazar."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "restoran muhasebe programı",
+   "title": "Restoran Muhasebe Programı: Kasa, Paket Servis ve Giderler",
+   "description": "Restoran muhasebe programı: salon, paket servis ve platform siparişlerinin tahsilatı, mutfak alımları, kira ve maaş giderleri, kasa sayımı. İlk 6 ay ücretsiz.",
+   "h1": "Restoran ve Kafe Muhasebe Programı",
+   "lead": "Salon hesabı, paket servis, grup yemeği kaporası ve mutfak alımları tek kasada. Gün sonunda kasada ne olması gerektiğini panel söyler.",
+   "giris_h2": "Lokantada para hangi kanallardan girer?",
+   "giris": [
+    "Bir lokantanın günü tek bir kasadan geçmez. Öğlen salondaki masaların hesabı nakit ve kartla kapanır, akşam paket servis kapıda ödenir, yemek platformlarından gelen siparişlerin parası haftalar sonra hesaba yatar, bir şirketin grup yemeği için kapora alınır. Gider tarafında her sabah alınan et, sebze ve ekmek, doğalgaz, kira ve garson maaşları vardır. Bunlar ayrı defterlerde kalınca ay sonunda gerçek kârı görmek zorlaşır.",
+    "OnlineKaydet’te ödeme siparişin içinde girilir: sipariş “Teslim edildi” olmadan önce tutar ve ödeme şekli yazılır, ödeme alınmadan kayıt kapanmaz. Böylece öğle yoğunluğunda hesabı alınmadan kapanan masa, gün sonunda kasa açığı olarak karşınıza çıkmaz. Siparişin mutfaktaki yolculuğu [sipariş ve rezervasyon programında](/lokanta-siparis-rezervasyon-programi.html) anlatılıyor; bu sayfa yalnız paranın tarafıyla ilgili. Lokantalar için hazır gelen bütün ekranların listesi [lokanta ve kafe sayfasında](/sektor-lokanta.html) yer alıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Salon, paket servis ve kapora ayrı görünür",
+     "p": [
+      "Her siparişte yemekler kalem kalem durur, paket serviste ayrıca paket servis ücreti eklenir. Misafir ödediğinde nakit, kart ya da havale seçilir. Kart çekimlerini POS hesabına, nakdi kasaya yazdığınız için gün sonunda hangi paranın nerede olduğu bellidir.",
+      "Grup yemeği ve doğum günü rezervasyonlarında alınan kapora kayda girer; kaporası alınmamış rezervasyonlar ayrı süzülür. Hesabı sonra ödeyecek bir firma varsa kalan tutar kayıtta durur ve ödemesi kalan kayıtlar listesine geçer."
+     ],
+     "liste": [
+      "Sipariş kalemleri ve paket servis ücreti",
+      "Nakit, kart ve havale ayrımı",
+      "Kasa, banka ve POS hesapları",
+      "Kaporası alınmamış rezervasyon listesi",
+      "Kalan tutar ve bekleyen tahsilat"
+     ]
+    },
+    {
+     "h2": "Mutfak alımları ve sabit giderler",
+     "p": [
+      "Kasaptan, manavdan ve toptancıdan yapılan alımlar gider olarak girilir; Mutfak Stoku bölümünde malzemeleri tutar, azalan ürün için uyarı alırsınız. Kira, doğalgaz, elektrik, su ve internet gibi her ay tekrar eden giderleri bir kez tanımlarsınız.",
+      "Yemek platformlarının kestiği komisyonu ve kurye giderini ayrı gider kalemi olarak yazarsanız paket servisin size gerçekte ne bıraktığını salon gelirinden ayrı görebilirsiniz."
+     ],
+     "liste": [
+      "Günlük mutfak alımları gider olarak",
+      "Mutfak stoku ve azalan ürün uyarısı",
+      "Sabit gider tanımı",
+      "Platform komisyonu ayrı kalem"
+     ]
+    },
+    {
+     "h2": "Gün sonu kasa sayımı ve nakit akışı",
+     "p": [
+      "Akşam kapanışta kasa sayımı yaparsınız: panel kasada olması gereken tutarı gösterir, saydığınızı girersiniz, fark varsa kayda geçer. Nakdi bankaya yatırdığınızda kasa ile banka arasında virman yapılır; banka ekstresini CSV olarak içeri alıp hareketleri eşleştirebilirsiniz.",
+      "Kâr zarar özeti, nakit akışı ve aylık bütçe hedefi raporlarda yer alır. Hangi ay gelirin düştüğünü, hangi gider kaleminin büyüdüğünü bu raporlardan izlersiniz."
+     ],
+     "liste": [
+      "Kasa sayımı ve fark kaydı",
+      "Kasa ile banka arasında virman",
+      "Banka ekstresi CSV içe aktarma",
+      "Kâr zarar ve nakit akışı",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "Mali müşaviriniz ve e-fatura",
+     "p": [
+      "Panel lokantanın günlük kasa ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak gönderir ya da müşavirinize yalnız okuyabileceği bir erişim bağlantısı verirsiniz. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında.",
+      "Şirketlere grup yemeği faturası kesiyorsanız fatura panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır. Ay kapandıktan sonra dönemi kilitleyerek geçmiş kayıtların değişmesini önlersiniz."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu",
+      "Fatura entegratörünüze aktarılır",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Restoran muhasebe programı adisyon yerine geçer mi?",
+     "Hayır, yazarkasa ya da adisyon cihazına bağlanmaz. Siparişlerin tahsilatını, giderleri ve kasayı tutar; yasal fişi mevcut cihazınızdan kesmeye devam edersiniz."
+    ],
+    [
+     "Yemek kartıyla gelen ödemeleri ayrı tutabilir miyim?",
+     "Panelde kasa, banka ve POS hesaplarını kendiniz açarsınız. Yemek kartı ödemeleri için ayrı bir hesap açıp tahsilatı oraya yazabilirsiniz."
+    ],
+    [
+     "Grup yemeği kaporası nasıl kaydedilir?",
+     "Rezervasyon kaydına kapora olarak girilir. Yemek günü kalan tutar aynı kayıttan tahsil edilir; kaporası alınmamış rezervasyonlar ayrı listelenir."
+    ],
+    [
+     "Platform siparişlerinin parası geç yatıyor, nasıl izlerim?",
+     "Platform ödemesini, hesaba yattığı gün banka hesabına gelir olarak yazarsınız. Banka ekstresini içeri aldığınızda yatan tutarı hareketlerle eşleştirirsiniz."
+    ],
+    [
+     "Gün sonunda kasa açığını görebilir miyim?",
+     "Evet. Kasa sayımında saydığınız tutarı girersiniz; panelin hesapladığı tutarla aradaki fark kayda geçer."
+    ]
+   ]
+  }
+ }
+}

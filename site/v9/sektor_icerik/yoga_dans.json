@@ -1,0 +1,295 @@
+{
+ "k": "yoga_dans",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "yoga randevu programı": 0,
+   "yoga randevu sistemi": 0,
+   "yoga stüdyosu programı": 0,
+   "yoga stüdyo yazılımı": 0,
+   "dans okulu programı": 0,
+   "dans okulu yazılımı": 0,
+   "dans okulu randevu sistemi": 0,
+   "dans okulu öğrenci takip programı": 0,
+   "dans okulu otomasyonu": 0
+  },
+  "web": {
+   "dans okulu web sitesi": 0,
+   "yoga web sitesi": 0,
+   "yoga stüdyosu web sitesi": 0
+  },
+  "muh": {
+   "yoga stüdyosu muhasebe programı": 0,
+   "dans okulu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "yoga randevu programı",
+   "title": "Yoga Randevu Programı ve Dans Okulu Ders Takibi",
+   "description": "Yoga randevu programı ve dans okulu takibi: grup dersi kontenjanı, stüdyo takvimi, özel ders, deneme dersi, yoklama, paket ve eğitmen primi tek panelde.",
+   "h1": "Yoga Stüdyosu ve Dans Okulu Randevu Programı",
+   "lead": "Grup dersleri, özel dersler, deneme dersi, stüdyo takvimi, yoklama, ders paketleri ve eğitmen primi aynı panelde. Yoga stüdyoları ve dans okulları için hazır kurulur.",
+   "giris_h2": "Yoga stüdyosunda ve dans okulunda haftanın düzeni",
+   "giris": [
+    "Bir yoga stüdyosunun haftası ders programıyla döner: sabah erken vinyasa, öğle arası kısa bir akış, akşam yin yoga ve başlangıç grubu. Salonda kaç mat serilebiliyorsa o kadar kişi alınır; dolu derse yazılmak isteyen bekler. Dans okulunda ise salsa ve bachata çiftleri, çocuk bale grubu, akşam tango dersi ve gösteri öncesi ek provalar aynı salonları paylaşır. Kimin hangi derse geleceği WhatsApp mesajlarıyla toplanınca dolu derse fazla kişi gelir, boş derste mat bekler.",
+    "OnlineKaydet’in yoga randevu programında her ders katılımı bir randevu olarak kaydedilir ve Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı adımlarından geçer; gelmeyen “Gelmedi”, vazgeçen “İptal” olarak ayrılır. Kayıtta öğrenci, eğitmen (panelde Uzman), tarih ve saat, süre, salon ya da stüdyo ve öğrencinin bizi nereden duyduğu yazılır. Düzenli gelen öğrenciler ayrıca kursiyer listesinde tutulur; programı, ödeme planı ve yoklaması orada izlenir. Böylece hem bugünkü dersin kimlerle dolduğunu hem de bir öğrencinin aylar boyunca ne kadar düzenli geldiğini aynı panelden görürsünüz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Ders programı ve stüdyo takvimi",
+     "p": [
+      "“Günün Dersleri” ekranında her eğitmenin günü ve hangi salonda olduğu görünür; “Stüdyo Takibi” salonların saat saat doluluğunu verir. Dakika olarak girilen ders süresi sayesinde doksan dakikalık bir workshop’un arkasına sığmayacak ders baştan fark edilir.",
+      "Hatha, vinyasa, yin, başlangıç yogası, salsa, bachata, tango ya da çocuk bale gibi dersleri ayrı programlar olarak tanımlarsınız; her program gün, saat ve ücretiyle sitenizde yayınlanabilir."
+     ],
+     "liste": [
+      "Eğitmen bazında günlük ve haftalık ders",
+      "Salon ve stüdyo doluluğu",
+      "Dakika olarak ders süresi",
+      "Program bazında ders tanımı"
+     ]
+    },
+    {
+     "h2": "Sakatlık sorusu ve öğrenci notu",
+     "p": [
+      "Yogada bel fıtığı, diz sorunu ya da hamilelik gibi bilgiler eğitmenin dersi ayarlaması için önemlidir. Her randevuda müşteri kartı kontrol listesi bulunur: alerji ya da hassasiyet sorusu soruldu, önceki ders notu kontrol edildi, isteğe bağlı fotoğraf.",
+      "Öğrencinin kartında not alanı vardır; eğitmen “sağ omuz hassas, köprüye çıkmıyor” ya da dans okulunda “partneriyle birlikte geliyor, orta seviye” gibi notu bir kez yazar, başka bir eğitmen derse girdiğinde de görür."
+     ],
+     "liste": [
+      "Hassasiyet ve sağlık sorusu işareti",
+      "Önceki ders notu kontrolü",
+      "Öğrenci kartında kalıcı not",
+      "Tüm ders geçmişi tek kartta"
+     ]
+    },
+    {
+     "h2": "Deneme dersi, yoklama ve hatırlatma",
+     "p": [
+      "Deneme dersine gelen kişi ayrı hizmet olarak kaydedilir; kayıt olmayan adayları sonra listeden görür, yeni dönem açıldığında ararsınız. Düzenli öğrencilerin yoklama satırları kursiyer listesinde tutulur: tarih, Geldi, Gelmedi ya da İzinli. “3+ devamsızlık” filtresi bırakma eğilimindeki öğrencileri gösterir.",
+      "Ders öncesinde hatırlatma mesajı göndermek için hazır şablon vardır; kendi SMS sağlayıcınız ya da WhatsApp bağlantınızla gider. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Deneme dersi ayrı hizmet",
+      "Geldi, Gelmedi, İzinli yoklama",
+      "3+ devamsızlık filtresi",
+      "Ders hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Paket, ödeme planı ve eğitmen primi",
+     "p": [
+      "Aylık sekiz derslik paket, on derslik kart ya da dönem ücreti kursiyer kaydında taksit satırlarıyla girilir; kalan borç ve geciken taksit listede görünür. Tek ders ve özel ders ödemesi o randevuda alınır, ödeme alınmadan randevu kapanmaz.",
+      "Eğitmenlere prim veriyorsanız oranı panelde belirlersiniz, tamamlanan derslerden hesaplanır. Paranın tarafı [yoga stüdyosu muhasebe programı](/yoga-dans-muhasebe-programi.html) sayfasında; stüdyonuzun diğer sayfaları [yoga ve dans sektör sayfasında](/sektor-yoga-dans.html)."
+     ],
+     "liste": [
+      "Ders paketi ve dönem ücreti",
+      "Tek ders ödemesi randevuda",
+      "Eğitmen bazında prim",
+      "Kalan borç ve geciken taksit"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yoga randevu programında grup dersinin kontenjanını nasıl izlerim?",
+     "Her katılım bir randevu olarak derse yazılır; o saatteki randevu sayısı takvimde görünür. Salon kapasitesini aşmadan önce kaç kişinin yazıldığını görürsünüz."
+    ],
+    [
+     "Öğrenci randevusunu siteden kendisi alabilir mi?",
+     "Sitedeki formdan ders, gün ve saat seçerek talep bırakır. Talep panele düşer, siz kontrol edip randevuya işlersiniz; onay otomatik değildir."
+    ],
+    [
+     "Paketteki kalan ders sayısını görebilir miyim?",
+     "Yoklama satırları her katılımı tarihiyle tutar. Paketteki ders sayısından düşerek kalanı izlersiniz."
+    ],
+    [
+     "Dans okulunda çiftleri birlikte kaydedebilir miyim?",
+     "Her kişi ayrı öğrencidir; not alanına partnerinin adını yazarak ikisini birlikte bulursunuz."
+    ],
+    [
+     "Eğitmen primi nasıl hesaplanır?",
+     "Prim oranını panelde belirlersiniz; ödemesi alınıp tamamlanan derslerden eğitmen bazında hesaplanır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "dans okulu web sitesi",
+   "title": "Yoga ve Dans Okulu Web Sitesi: Ders Programı ve Deneme Dersi",
+   "description": "Yoga stüdyosu ve dans okulu web sitesi: haftalık ders programı, başlangıç grupları, özel ders, ders paketleri ve deneme dersi formu. Talepler panele düşer.",
+   "h1": "Yoga Stüdyosu ve Dans Okulu Web Sitesi",
+   "lead": "Haftalık ders programı, başlangıç grupları, özel ders, ders paketleri ve deneme dersi formu hazır gelen stüdyo sitesi. Talepler doğrudan panelinize düşer.",
+   "giris_h2": "Yoga ya da dansa başlamak isteyen kişi sitede ne arar?",
+   "giris": [
+    "Yogaya ya da dansa başlamak isteyen kişi çoğu zaman çekingendir: daha önce hiç yapmadığını, esnek olmadığını ya da partneri olmadığını düşünür. Sitenize geldiğinde önce başlangıç grubunun olup olmadığına, derslerin hangi gün ve saatlerde yapıldığına, salonun nasıl göründüğüne ve eğitmenlerin kim olduğuna bakar. Ardından paket fiyatlarını ve deneme dersini arar. Bu bilgiler Instagram hikâyelerinde kaybolmuşsa ziyaretçi soru sormak yerine vazgeçer ya da başka bir stüdyoya geçer.",
+    "OnlineKaydet’in dans okulu web sitesi grup dersleri, başlangıç grupları, özel ders ve deneme dersi bölümleriyle gelir; aynı tema yoga stüdyolarına da uyar. Site panelinize bağlıdır; ziyaretçinin bıraktığı deneme dersi ya da ders talebi [yoga randevu programındaki](/yoga-dans-randevu-programi.html) talepler listesine düşer. Siz kontrol eder, uygun derse yazarsınız. Talep kendiliğinden randevuya dönmez; salonun kapasitesine ve eğitmenin uygunluğuna siz bakarsınız. Talepte kişinin seviyesi ve ilgilendiği ders yazılı olduğu için doğru gruba yönlendirirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Haftalık ders programı ve başlangıç grupları",
+     "p": [
+      "Her dersi ayrı kart olarak gösterirsiniz: ders türü, seviye, gün ve saat, süre, eğitmen ve ücret. Kartlar paneldeki programlardan gelir; programı değiştirdiğinizde sitede de değişir, dönem dışı dersleri taslağa alırsınız.",
+      "Başlangıç grupları bölümünde ilk kez gelenlerin ne bekleyeceğini anlatırsınız: ne giymeli, mat getirmeli mi, partner gerekli mi, ilk derste ne yapılır. Bu bölüm çekingen ziyaretçiyi ilk adıma taşır."
+     ],
+     "liste": [
+      "Ders türü, seviye, gün-saat kartları",
+      "Başlangıç grubu açıklaması",
+      "Eğitmen bilgisi kartta",
+      "Taslak dersler sitede görünmez"
+     ]
+    },
+    {
+     "h2": "Ders paketleri ve özel ders",
+     "p": [
+      "Paketler bölümünde aylık sekiz ders, on derslik kart ya da dönem paketi gibi seçenekleri fiyatıyla listelersiniz. Özel ders bölümünde birebir yoga, düğün dansı hazırlığı ya da çift dersi gibi hizmetleri anlatırsınız.",
+      "İlk ay indirimi ya da yeni dönem duyurusunu ana sayfadaki duyuru alanında yayınlarsınız; sitede mağaza bölümü açıksa kupon kodu ve sepet indirimi de tanımlanır. Ayrıntı [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında."
+     ],
+     "liste": [
+      "Paket ve fiyat bölümü",
+      "Özel ders ve düğün dansı",
+      "Mağazada kupon ve sepet indirimi",
+      "Duyuru alanı"
+     ]
+    },
+    {
+     "h2": "Deneme dersi formu ve mobil alt çubuk",
+     "p": [
+      "Deneme dersi formunda ziyaretçi ilgilendiği dersi, seviyesini ve uygun gün-saati yazar. Mobil görünümde ekranın altında sabit arama ve randevu düğmeleri bulunur; mobil menü ve alt bilgi panelden düzenlenir.",
+      "Gelen talepler panelde listelenir, ziyaretçinin hangi kanaldan geldiği raporlarda görünür. Canlı destek sohbeti açıksa ziyaretçi “hiç dans etmedim, gelebilir miyim?” sorusunu yazarak sorar."
+     ],
+     "liste": [
+      "Ders, seviye ve gün seçilen form",
+      "Mobilde arama ve randevu düğmesi",
+      "Canlı destek sohbeti",
+      "Kaynak bazında talep raporu"
+     ]
+    },
+    {
+     "h2": "Galeri, alan adı ve fiyat",
+     "p": [
+      "Galeriye salonun, derslerin ve gösterilerin kendi çektiğiniz fotoğraflarını yüklersiniz. Her bölümün metnini, yazı tipini ve görselini panelden değiştirir, istemediğiniz bölümü kapatırsınız.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK ve çerez metinleri hazır gelir. Mat, blok ya da dans ayakkabısı satmak isterseniz mağaza bölümü açılır. Paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Salon ve gösteri galerisi",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri",
+      "İsteğe bağlı ürün sayfası ve sepet"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dans okulu web sitesi yoga stüdyosu için de uygun mu?",
+     "Evet. Aynı tema ders programı, başlangıç grupları, paketler ve deneme dersiyle yoga stüdyolarına da uyar; metinleri kendi işinize göre yazarsınız."
+    ],
+    [
+     "Ders programını haftalık güncelleyebilir miyim?",
+     "Evet. Program kartlarındaki gün ve saatleri panelden değiştirirsiniz, kaydettiğinizde sitede görünür."
+    ],
+    [
+     "Sitedeki talep otomatik randevu olur mu?",
+     "Hayır. Talep panele düşer; salon kapasitesine bakıp siz randevuya işlersiniz."
+    ],
+    [
+     "Gösteri videolarını sitede gösterebilir miyim?",
+     "Galeriye fotoğraf yüklersiniz; videolar için sosyal medya hesaplarınıza bağlantı verebilirsiniz."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü, alt bilgi ve altta sabit arama ile randevu düğmeleri vardır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "yoga stüdyosu muhasebe programı",
+   "title": "Yoga Stüdyosu Muhasebe Programı: Paket, Prim ve Kasa",
+   "description": "Yoga stüdyosu muhasebe programı: ders paketi ve aylık ücret, tek ders, eğitmen primi, salon kirası, ürün satışı ve kâr zarar raporu. Dans okullarına da uyar.",
+   "h1": "Yoga Stüdyosu ve Dans Okulu Muhasebe Programı",
+   "lead": "Ders paketleri, tek ders ödemeleri, workshop gelirleri, eğitmen primi ve salon giderleri tek kasada. Ay sonunda hangi dersin ne bıraktığını görürsünüz.",
+   "giris_h2": "Stüdyoda gelir neden dağınık gelir?",
+   "giris": [
+    "Yoga stüdyosunun ve dans okulunun geliri tek tip değildir. Bir öğrenci aylık sekiz derslik paketi peşin öder, bir başkası derse geldikçe tek ders ücreti verir, düğün dansı için gelen çift üç özel dersi birlikte alır, hafta sonu workshop’una dışarıdan katılımcı gelir. Bazı eğitmenler sabit maaşla, bazıları ders başına ya da yüzde ile çalışır. Salon kirası, ısıtma, ses sistemi ve mat yenileme gibi giderler de eklenince ayın gerçekte ne bıraktığını anlamak zorlaşır.",
+    "OnlineKaydet’te tek ders ve özel ders ödemesi randevunun içinde alınır, paket ve dönem ücreti ise öğrencinin kursiyer kaydında taksit satırlarıyla izlenir. Ödeme kasaya, bankaya ya da POS hesabına kendiliğinden işlenir ve randevu ödeme alınmadan kapanmaz. Ders, stüdyo ve yoklama tarafı [yoga randevu programında](/yoga-dans-randevu-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Paket parası alındığı gün kasaya girer; öğrencinin kaç dersi kaldığı yoklama satırlarından okunur. Böylece peşin alınan parayla verilen dersi yan yana görürsünüz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Paket, tek ders ve workshop gelirleri",
+     "p": [
+      "Her randevuda hizmetler kalem kalem yazılır: tek ders, özel ders, workshop. Paket ve dönem ücreti kursiyer kaydında vade, tutar ve ödendi satırlarıyla tutulur; liste ekranı kalan borcu ve geciken taksiti gösterir.",
+      "“Gecikmiş ödemesi olanlar” filtresiyle ödemesi kalanları bulur, hazır ödeme hatırlatma mesajını kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz. Workshop gibi tek seferlik etkinliklerin gelirini hizmet adına göre ayırarak hangisinin tekrar edilmeye değer olduğunu görürsünüz."
+     ],
+     "liste": [
+      "Hizmet kalemleri randevuda",
+      "Paket ve dönem ücreti taksitleri",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Nakit, kart ve havale ayrımı"
+     ]
+    },
+    {
+     "h2": "Eğitmen primi ve hakediş",
+     "p": [
+      "Ders başına ya da yüzde ile çalışan eğitmenler için prim oranını panelde belirlersiniz. Ödemesi alınıp tamamlanan derslerden eğitmen bazında hesaplanır, ekip ekranında görünür; ay sonunda kimin kaç ders verdiği ve ne kadar hak ettiği hazırdır.",
+      "Sabit maaşla çalışanların maaşı sabit gider olarak girilir. Ekip yönetiminin ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Eğitmen bazında ders ve ciro",
+      "Prim oranı panelden",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak"
+     ]
+    },
+    {
+     "h2": "Salon giderleri ve ürün satışı",
+     "p": [
+      "Kira, ısıtma, elektrik, temizlik ve ses sistemi gibi giderleri girer, her ay tekrar edenleri sabit gider olarak tanımlarsınız. Mat, blok, kayış ve dans ekipmanı “Ekipman Stoku” bölümünde izlenir. Salonu saatlik başka eğitmenlere kiraya veriyorsanız bu geliri de ayrı hizmet olarak yazarsınız.",
+      "Satılan mat ya da dans ayakkabısı randevuya ürün kalemi olarak eklenir ve stoktan düşer. Kâr-zarar, nakit akışı ve bütçe-hedef ekranları ayın sonucunu gösterir; banka ekstresini CSV olarak içe aktarırsınız."
+     ],
+     "liste": [
+      "Kira ve sabit gider tanımı",
+      "Ekipman stoku",
+      "Ürün satışı randevuda",
+      "Kâr-zarar ve nakit akışı"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Öğrenciye fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz; KDV raporu ve dönem kilidi hazırdır."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yoga stüdyosu muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Ödeme, prim ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Workshop’a dışarıdan gelen katılımcının ödemesi nasıl girilir?",
+     "Katılımcıyı müşteri olarak ekler, workshop’u randevuya hizmet kalemi olarak yazarsınız; ödeme o randevuda alınır."
+    ],
+    [
+     "Hangi dersin daha çok kazandırdığını görebilir miyim?",
+     "Randevular hizmet kalemleriyle kaydedilir; raporu Excel’e alıp ders türüne göre toplarsınız."
+    ],
+    [
+     "Eğitmen primi otomatik mi hesaplanır?",
+     "Oranı bir kez belirlersiniz; tamamlanan ve ödemesi alınan derslerden eğitmen bazında hesaplanır."
+    ],
+    [
+     "Peşin alınan paket parası kasada nasıl görünür?",
+     "Ödeme alındığı gün kasaya ya da seçtiğiniz hesaba girer; öğrencinin kaydında ödendi olarak işaretlenir."
+    ]
+   ]
+  }
+ }
+}

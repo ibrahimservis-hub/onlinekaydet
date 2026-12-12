@@ -1,0 +1,294 @@
+{
+ "k": "surucu_kursu",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "sürücü kursu programı": 50,
+   "sürücü kursu yazılımı": 20,
+   "sürücü kursu otomasyonu": 20,
+   "ehliyet kursu programı": 10,
+   "kursiyer takip programı": 10,
+   "sürücü kursu kayıt programı": 0,
+   "sürücü kursu öğrenci takip programı": 0,
+   "sürücü kursu takip programı": 0,
+   "sürücü kursu kursiyer takip programı": 0
+  },
+  "web": {
+   "sürücü kursu web sitesi": 20,
+   "sürücü kursu sitesi": 10,
+   "ehliyet kursu web sitesi": 0
+  },
+  "muh": {
+   "sürücü kursu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "sürücü kursu programı",
+   "title": "Sürücü Kursu Programı: Kursiyer, Direksiyon ve Sınav Takibi",
+   "description": "Sürücü kursu programı: ön kayıttan sınava kursiyer takibi, evrak listesi, direksiyon dersi takvimi, taksit ve devamsızlık tek panelde. İlk 6 ay ücretsiz.",
+   "h1": "Sürücü Kursu Programı ve Kursiyer Takibi",
+   "lead": "Ön kayıt, evrak, teori, direksiyon ve sınav adımları; eğitmen ve araç takvimi, taksit ve devamsızlık listesi aynı panelde. Sürücü kursları için hazır kurulur.",
+   "giris_h2": "Sürücü kursunda bir dönem nasıl geçer?",
+   "giris": [
+    "Yeni dönem açıldığında masada bir sürü iş birikir: telefonla ön kayıt soranlar, sağlık raporunu ya da öğrenim belgesini getirmeyi unutan kursiyerler, teorik derse gelmeyenler, direksiyon saatini değiştirmek isteyenler. Bir kısmı deftere, bir kısmı Excel’e, bir kısmı eğitmenin telefonuna yazılır. Dönem sonunda hangi kursiyerin hangi sınıf için kayıtlı olduğu, kimin evrakının eksik kaldığı, kimin sınav tarihinin yaklaştığı ve kimin taksiti geciktiği ayrı ayrı aranır.",
+    "OnlineKaydet’in sürücü kursu programında her kursiyer bir kayıt olarak açılır ve beş adımda ilerler: Ön kayıt, Evrak, Teori, Direksiyon, Sınav / tamamlandı. Kayıtta ad soyad, veli ya da yakını, eğitmen, kayıt tarihi, program, grup ve sınıf (B, A2 gibi) alanları vardır. Kursu bırakan kursiyer “Ayrıldı” olarak ayrılır, listeyi kalabalık etmez. Hangi adımda kaç kursiyer beklediği tek bakışta görünür; dönem başında evrakta takılanları, dönem sonunda sınava hazır olanları ayrı ayrı listelersiniz. Kursun tüm sayfaları [sürücü kursu sektör sayfasında](/sektor-surucu-kursu.html)."
+   ],
+   "bolumler": [
+    {
+     "h2": "Evrak listesi: eksik belge kayıtta görünür kalır",
+     "p": [
+      "Sürücü kursunda kayıt, evrak tamamlanmadan ilerlemez. Her kursiyer kaydında “Evrak” kontrol listesi bulunur: kayıt sözleşmesi imzalandı, istenen belgeler alındı, KVKK onayı alındı. İşaretlenmeyen madde kayıtta açık durur; sekreter değişse bile hangi kursiyerden ne beklendiği kaybolmaz.",
+      "Belgeler tamamlanınca kayıt “Evrak” adımından “Teori” adımına geçer. Kursiyerin telefonu ve notları kartında durduğu için eksik belge için aramak tek tıkla başlar; isterseniz hazır mesaj şablonuyla SMS ya da WhatsApp gönderirsiniz."
+     ],
+     "liste": [
+      "Kayıt sözleşmesi, belge ve KVKK onayı işaretleri",
+      "Evrakı eksik kursiyer kaydında açık kalır",
+      "Sınıf alanı: B, A2, A, C gibi",
+      "Ayrılan kursiyer ayrı durumda izlenir"
+     ]
+    },
+    {
+     "h2": "Günün dersleri: eğitmen ve direksiyon aracı takvimi",
+     "p": [
+      "Direksiyon dersinde saat kadar eğitmen ve araç da bellidir. “Günün Dersleri” ekranında hangi eğitmenin hangi saatte hangi kursiyerle derste olduğu görünür; “Sınıf ve Araç Takibi” teori sınıfının ve direksiyon araçlarının doluluğunu gösterir. Aynı araca aynı saatte iki ders yazılmadan önce çakışma fark edilir.",
+      "Ders saatini kursiyere bir gün önceden hatırlatmak için hazır mesaj metni vardır; kendi SMS sağlayıcınızı ya da WhatsApp bağlantınızı panele eklediğinizde gönderim panelden yapılır. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Eğitmen bazında günlük ve haftalık ders listesi",
+      "Teori sınıfı ve direksiyon aracı doluluğu",
+      "Ders ve sınav hatırlatma mesajı",
+      "Eğitmene ders atama ve yetki"
+     ]
+    },
+    {
+     "h2": "Yoklama ve devamsızlık: sınava kim girebilir?",
+     "p": [
+      "Kursiyerler listesinde her kursiyerin yoklama satırları tutulur: tarih, Geldi, Gelmedi ya da İzinli, kısa not. Liste ekranında devamsızlık gün sayısı ayrı sütunda görünür ve “3+ devamsızlık” filtresiyle derse düzenli gelmeyenler tek ekranda toplanır.",
+      "Böylece teorik derslerin sonunda devamsızlığı sorunlu kursiyeri sınav tarihi yaklaşmadan ararsınız. Kursiyerin durumu Aktif, Mezun, Ayrıldı ya da Donduruldu olarak tutulur; bir sonraki döneme kalan kursiyer kaybolmaz."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli yoklama satırları",
+      "3+ devamsızlık filtresi",
+      "Aktif, Mezun, Ayrıldı, Donduruldu durumları",
+      "Kursiyer kartında tüm ders ve ödeme geçmişi"
+     ]
+    },
+    {
+     "h2": "Taksit planı ve sitede yayınlanan kurs programları",
+     "p": [
+      "Kurs ücreti çoğu zaman taksitle alınır. Kursiyer kaydında toplam ücret ve taksit satırları (vade, tutar, ödendi) bulunur; liste ekranı kalan borcu ve geciken taksit sayısını gösterir. “Gecikmiş ödemesi olanlar” filtresi ay başında kimi arayacağınızı söyler. Paranın ayrıntısı [sürücü kursu muhasebe programı](/surucu-kursu-muhasebe-programi.html) sayfasında.",
+      "Panelde tanımladığınız programlar (B sınıfı, A2 motosiklet gibi) ücret, süre ve gün-saat bilgisiyle sitenizdeki “Programlarımız” sayfasında yayınlanır. Taslak olarak bıraktığınız program sitede görünmez."
+     ],
+     "liste": [
+      "Vade, tutar ve ödendi işaretli taksit satırları",
+      "Kalan borç ve geciken taksit sütunları",
+      "Program kartları sitede yayında ya da taslak",
+      "Kayıt ödeme alınmadan kapanmaz"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Sürücü kursu programı hangi adımlarla çalışır?",
+     "Her kursiyer kaydı Ön kayıt, Evrak, Teori, Direksiyon ve Sınav / tamamlandı adımlarından geçer. Kursu bırakan kursiyer Ayrıldı olarak işaretlenir."
+    ],
+    [
+     "MEBBİS ya da e-Devlet ile bağlantısı var mı?",
+     "Hayır. Panel kursunuzun kendi kayıt, ders, evrak ve ödeme takibi içindir; resmi sistemlere yapılan bildirimleri her zamanki gibi kendiniz yaparsınız."
+    ],
+    [
+     "Direksiyon dersinde araç çakışmasını nasıl görürüm?",
+     "Dersler eğitmen ve araçla birlikte takvime yazılır. Sınıf ve Araç Takibi ekranında aracın hangi saatlerde dolu olduğu görünür."
+    ],
+    [
+     "Devamsızlığı fazla olan kursiyerleri nasıl bulurum?",
+     "Kursiyerler listesinde 3+ devamsızlık filtresi vardır. Yoklamada Gelmedi işaretlenen günler sayılır, izinli günler ayrı tutulur."
+    ],
+    [
+     "Eğitmenler kendi derslerini görebilir mi?",
+     "Evet. Eğitmeni ekip üyesi olarak eklersiniz, yetkisini siz belirlersiniz; kendisine atanan dersleri ve kursiyerleri görür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "sürücü kursu web sitesi",
+   "title": "Sürücü Kursu Web Sitesi: Ehliyet Sınıfları ve Ön Kayıt Formu",
+   "description": "Sürücü kursu web sitesi: ehliyet sınıfları ve ücretleri, dönem başlangıçları, araç filosu, ön kayıt formu ve mobil arama düğmesi. Talepler panele düşer.",
+   "h1": "Sürücü Kursu Web Sitesi",
+   "lead": "Ehliyet sınıfları, dönem tarihleri, araçlarınız ve ön kayıt formu hazır gelen sürücü kursu sitesi. Ön kayıt talebi doğrudan kursunuzun paneline düşer.",
+   "giris_h2": "Ehliyet almak isteyen kişi sitenizde neye bakar?",
+   "giris": [
+    "Ehliyet için kurs arayan kişi genellikle birkaç kursu karşılaştırır. Sorduğu şeyler bellidir: hangi sınıflar için eğitim veriliyor, yeni dönem ne zaman başlıyor, ücret taksitle ödenebiliyor mu, direksiyon dersi hangi araçlarla yapılıyor, kurs eve ya da işe yakın mı. Bu soruların hepsinin cevabı sitede bulunmazsa telefon açılır ya da başka bir kursun sayfasına geçilir. Sürücü kursu web sitesi bu bilgileri ilk ekranlarda toplar.",
+    "Site kursunuzun paneline bağlıdır. Ziyaretçinin bıraktığı ön kayıt talebi e-posta kutusunda beklemez; [sürücü kursu programındaki](/surucu-kursu-kayit-takip-programi.html) talepler listesine düşer. Talepte kişinin adı, telefonu, ilgilendiği sınıf ve notu yazılıdır. Siz kursiyeri arar, ücret ve dönem hakkında konuşur, anlaşırsanız kaydı “Ön kayıt” adımından başlatırsınız. Talep kendiliğinden kursiyer kaydına dönmez, son karar sizde kalır. Aynı hafta üç kişi aynı sınıfı sorduysa bunu da talepler listesinden görürsünüz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Ehliyet sınıfları, ücretler ve dönem tarihleri",
+     "p": [
+      "B sınıfı otomobil, A2 ve A motosiklet, C ve D gibi sınıfları ayrı kartlar halinde gösterirsiniz. Her kartta süre, gün ve saat düzeni, ücret ve kısa açıklama yer alır. Bu kartlar paneldeki programlardan gelir; ücreti değiştirdiğinizde sitede de değişir, taslağa aldığınız sınıf sitede görünmez.",
+      "Yeni dönem başlangıç tarihlerini, teorik derslerin gün ve saatlerini ana sayfadaki duyuru alanına yazarsınız. Kampanya dönemlerinde sınırlı süreli indirim ya da erken kayıt duyurusu için şerit ve açılır pencere kullanılabilir."
+     ],
+     "liste": [
+      "Sınıf kartları: süre, gün-saat, ücret",
+      "Programlar panelden yayına alınır",
+      "Dönem başlangıcı duyuru alanı",
+      "Erken kayıt ve kampanya duyurusu"
+     ]
+    },
+    {
+     "h2": "Araçlar, eğitmen kadrosu ve sınıf fotoğrafları",
+     "p": [
+      "Kursiyer direksiyon dersine hangi araçla çıkacağını merak eder: manuel mi, otomatik vites mi, motosiklet hangi model. Araç galerisine kendi araçlarınızın fotoğraflarını yüklersiniz. Eğitmen bölümünde her eğitmenin fotoğrafı ve kısa tanıtımı yer alır.",
+      "Teori sınıfının ve bekleme alanının fotoğrafları, adres, harita ve çalışma saatleri iletişim bölümündedir. Her bölümün metnini, yazı tipini ve görselini panelden değiştirir, istemediğiniz bölümü kapatırsınız."
+     ],
+     "liste": [
+      "Kendi araç fotoğraflarınızla galeri",
+      "Eğitmen tanıtım kartları",
+      "Adres, harita ve çalışma saatleri",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Ön kayıt formu ve mobil alt çubuk",
+     "p": [
+      "Ehliyet araştırması çoğunlukla telefondan yapılır. Mobil görünümde ekranın altında sabit bir çubuk bulunur: arama düğmesi ve ön kayıt düğmesi. Formda ziyaretçi adını, telefonunu, istediği sınıfı ve uygun gününü yazar.",
+      "Gelen talepler panelde tarih sırasıyla listelenir, hangi kanaldan geldiği raporlarda görünür. Sitede canlı destek sohbeti açıksa ziyaretçi “taksit var mı?” sorusunu yazarak da sorabilir; cevabı panelden verirsiniz."
+     ],
+     "liste": [
+      "Mobilde arama ve ön kayıt düğmesi",
+      "Sınıf ve uygun gün seçilen form",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Alan adı, yasal metinler ve fiyat",
+     "p": [
+      "Kendi alan adınızı panelden bağlarsınız; kurulum adımları [alan adı bağlama](/bilgi-alan-adi.html) rehberinde anlatılır. Kişisel veri toplayan ön kayıt formu için KVKK aydınlatma metni ve çerez metni sitede hazır gelir, kursunuzun bilgileriyle güncellenir.",
+      "Hazır sürücü kursu temalarını [sektör sayfasında](/sektor-surucu-kursu.html) görebilirsiniz. Paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasındadır; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri",
+      "Sayfa başlığı ve açıklama alanları",
+      "Sürücü kursuna hazır temalar"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Sürücü kursu web sitesine ehliyet sınıflarını nasıl eklerim?",
+     "Panelde program olarak eklersiniz: sınıf adı, ücret, süre, gün-saat ve açıklama. Yayında işaretli olanlar sitedeki Programlarımız sayfasında görünür."
+    ],
+    [
+     "Ön kayıt formundan gelen kişi otomatik kursiyer olur mu?",
+     "Hayır. Talep panele düşer, siz kişiyi arayıp görüştükten sonra kaydı Ön kayıt adımıyla açarsınız."
+    ],
+    [
+     "Dönem başlangıç tarihlerini kendim değiştirebilir miyim?",
+     "Evet. Duyuru alanındaki metni panelden yazar, kaydettiğiniz anda sitede güncellenir."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü ve altta sabit çubuk vardır. Çubuktaki arama düğmesi numaranızı taşır, ön kayıt düğmesi formu açar."
+    ],
+    [
+     "Sitedeki yazıları ve fotoğrafları kendim değiştirebilir miyim?",
+     "Evet. Her bölümün metni, yazı tipi ve görseli panelden düzenlenir; menü, alt bilgi ve mobil menü de dahil."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "sürücü kursu muhasebe programı",
+   "title": "Sürücü Kursu Muhasebe Programı: Taksit, Kasa ve Giderler",
+   "description": "Sürücü kursu muhasebe programı: kurs ücreti taksitleri, geciken ödemeler, ek direksiyon dersi, araç yakıt ve bakım giderleri, kâr zarar. İlk 6 ay ücretsiz.",
+   "h1": "Sürücü Kursu Muhasebe Programı",
+   "lead": "Kurs ücreti taksitleri, ek ders tahsilatı, araç ve personel giderleri tek kasada. Ay sonunda kimden ne alacağınızı ve dönemin ne bıraktığını görürsünüz.",
+   "giris_h2": "Sürücü kursunda para nereden girer, nereye çıkar?",
+   "giris": [
+    "Sürücü kursunun geliri dönemlere bağlıdır: kayıt döneminde peşinatlar gelir, sonraki aylarda taksitler toplanır, sınavdan kalan kursiyer için ek direksiyon dersi ücreti doğar. Gider tarafı ise her ay aynıdır: direksiyon araçlarının yakıtı, bakımı, sigortası ve kaskosu, eğitmen maaşları, kira, teori sınıfının elektriği. Gelir dönemden döneme dalgalanır, gider ise sabit kalır. Böyle olunca ay sonunda kasaya bakmak yetmez; hangi taksitin geldiği, hangisinin geciktiği bilinmelidir.",
+    "OnlineKaydet’te ödeme kursiyer kaydının içinde alınır ve seçtiğiniz kasa, banka ya da POS hesabına kendiliğinden işlenir. Kayıt ödeme alınmadan “tamamlandı” olmaz; sınavı geçip ehliyetini almış ama son taksiti ödenmemiş kursiyer listede açık kalır. Peşinat, taksit ve ek ders ödemeleri aynı kursiyerin kartında tarih sırasıyla görünür. Kursiyer, ders ve evrak tarafı [sürücü kursu programında](/surucu-kursu-kayit-takip-programi.html) yönetilir; bu sayfa yalnızca paranın tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Taksit planı ve geciken ödeme listesi",
+     "p": [
+      "Kursiyer kaydında toplam ücreti ve taksitleri girersiniz: her satırda vade, tutar ve ödendi işareti vardır. Liste ekranı kalan borcu ve geciken taksit sayısını gösterir; özet kutularında kalan toplam borç ve geciken tahsilat tutarı yazar.",
+      "“Gecikmiş ödemesi olanlar” filtresi ay başında arayacağınız kursiyerleri verir. Hatırlatmayı hazır ödeme mesajıyla SMS ya da WhatsApp’tan gönderirsiniz; mesajlar kendi sağlayıcınızla gider."
+     ],
+     "liste": [
+      "Vade, tutar ve ödendi işaretli taksitler",
+      "Kalan toplam borç ve geciken tahsilat özeti",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Ücret kalemleri: kurs ücreti, ek ders, sınav tekrarı",
+     "p": [
+      "Kayıtta “Ücret kalemleri” bölümüne kurs ücretinin yanında ek direksiyon dersi, tekrar sınav hazırlığı ya da materyal gibi kalemleri ayrı satır olarak eklersiniz. Böylece kurs ücreti ile sonradan doğan ek gelir raporda ayrı görünür.",
+      "Ödeme nakit, kart ya da havale olarak seçilir. Kartla alınan ödemeler banka ya da POS hesabına, nakit kasaya yazılır; hesaplar arasında virman yapılır, gün sonunda kasa sayımı girilir."
+     ],
+     "liste": [
+      "Eğitim ücreti ve ek kalemler ayrı satırda",
+      "Nakit, kart ve havale ayrımı",
+      "Kasa, banka ve POS hesapları",
+      "Kasa sayımı ve virman"
+     ]
+    },
+    {
+     "h2": "Araç giderleri, maaşlar ve dönem kârlılığı",
+     "p": [
+      "Direksiyon araçlarının yakıt, bakım, lastik, sigorta ve kasko masraflarını gider olarak girersiniz; kira, eğitmen maaşları ve fatura gibi her ay tekrar eden kalemleri sabit gider olarak bir kez tanımlarsınız. Gelir ve gider karşılaştırması kâr-zarar ve nakit akışı raporlarında görünür.",
+      "Bütçe ve hedef ekranında dönem için beklediğiniz geliri yazar, gerçekleşeni izlersiniz. Banka ekstresini CSV olarak içe aktarıp hareketleri tek tek yazmaktan kurtulursunuz."
+     ],
+     "liste": [
+      "Araç yakıt, bakım ve sigorta giderleri",
+      "Kira ve maaş için sabit gider",
+      "Kâr-zarar ve nakit akışı raporu",
+      "Banka ekstresi CSV içe aktarma"
+     ]
+    },
+    {
+     "h2": "Mali müşavir ve e-arşiv fatura",
+     "p": [
+      "Panel kursunuzun günlük para takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak indirirsiniz ya da müşavirinize yalnız okuyabileceği bir erişim bağlantısı verirsiniz. Kapanan ayı dönem kilidiyle değişikliğe kapatırsınız.",
+      "Kursiyere e-arşiv fatura düzenliyorsanız fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi",
+      "Fatura entegratörünüze aktarılır"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Sürücü kursu muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Taksit, kasa ve gider takibi içindir. Resmi kayıtlar ve beyannameler mali müşavirinizde kalır; aylık özeti ona Excel olarak verirsiniz."
+    ],
+    [
+     "Taksidi geciken kursiyerleri nasıl görürüm?",
+     "Kursiyerler listesinde Gecikmiş ödemesi olanlar filtresi vardır. Vadesi geçmiş ve ödendi işaretlenmemiş taksiti olan herkes listelenir."
+    ],
+    [
+     "Sınavdan kalan kursiyerin ek ders ücretini nasıl kaydederim?",
+     "Kursiyer kaydının ücret kalemlerine ek direksiyon dersi satırı eklersiniz. Tutar kalan borca eklenir, ödeme alındığında kasaya geçer."
+    ],
+    [
+     "Araç giderlerini araç bazında ayırabilir miyim?",
+     "Gider girerken açıklamaya aracın plakasını yazarak kayıtları ayırabilirsiniz; gider raporunu Excel’e alıp araç bazında süzersiniz."
+    ],
+    [
+     "Kursiyere e-arşiv fatura kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; düzenleme entegratörünüz üzerinden yapılır."
+    ]
+   ]
+  }
+ }
+}

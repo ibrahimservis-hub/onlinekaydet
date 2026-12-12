@@ -1,0 +1,295 @@
+{
+ "k": "anaokulu",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "kreş yazılımı": 110,
+   "anaokulu yazılımı": 50,
+   "anaokulu programı": 40,
+   "kreş programı": 30,
+   "anaokulu otomasyonu": 10,
+   "anaokulu öğrenci takip programı": 10,
+   "kreş takip programı": 10,
+   "anaokulu kayıt programı": 10,
+   "anaokulu yönetim programı": 10,
+   "anaokulu veli bilgilendirme uygulaması": 0
+  },
+  "web": {
+   "anaokulu web sitesi": 20,
+   "kreş web sitesi": 10
+  },
+  "muh": {
+   "anaokulu muhasebe programı": 10,
+   "kreş muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "kreş yazılımı",
+   "title": "Kreş Yazılımı ve Anaokulu Programı: Kayıt, Yoklama, Veli",
+   "description": "Kreş yazılımı ve anaokulu programı: çocuk kaydı, yaş grubu ve sınıf, günlük program, yoklama, veli iletişimi, servis notu ve aylık ücret takibi tek panelde.",
+   "h1": "Kreş ve Anaokulu Programı",
+   "lead": "Çocuk kaydı, yaş grupları, günün programı, yoklama, veli mesajları ve aylık ücret takibi aynı panelde. Kreş ve anaokulları için hazır kurulur.",
+   "giris_h2": "Bir kreşte gün nasıl başlar, nasıl biter?",
+   "giris": [
+    "Sabah sekizde çocuklar gelmeye başlar; kimisi servisle, kimisi annesiyle. Öğretmen sınıf listesine bakar, kimin gelmediğini not eder, gelmeyen çocuğun velisine haber verilir. Gün içinde etkinlikler, yemek ve uyku saati, öğleden sonra yarım gün çocukların teslimi vardır. Akşam bazı çocukları dedesi ya da teyzesi alır. Ay başında aidatlar konuşulur, mayıs ayında yeni dönem için okul gezisine gelen aileler randevu ister. Bu iş akışı kâğıt listeler ve WhatsApp gruplarıyla yürütülünce önemli bir bilgi kolayca kaybolur.",
+    "OnlineKaydet’in kreş yazılımında her çocuk bir kayıt olarak açılır ve Ön kayıt, Görüşme, Kayıt yapıldı, Eğitim sürüyor, Tamamlandı adımlarından geçer. Okul gezisine gelen aile “Görüşme” adımında bekler; karar verirse kayıt ilerler. Kayıtta çocuğun adı soyadı, veli ya da yakını, sınıf öğretmeni, kayıt tarihi, program ve yaş grubu alanları bulunur. Yıl ortasında ayrılan çocuk “Ayrıldı” durumuna alınır, sınıf listesinde görünmez. Kayıt dönemi boyunca hangi yaş grubunda kaç boş yer kaldığını sınıf listelerinden görürsünüz. Okulunuzun diğer sayfaları [anaokulu sektör sayfasında](/sektor-anaokulu.html)."
+   ],
+   "bolumler": [
+    {
+     "h2": "Yaş grupları, sınıflar ve günün programı",
+     "p": [
+      "3 yaş, 4 yaş, 5 yaş grupları, tam gün ve yarım gün seçenekleri ya da yaz okulu gibi programları panelde tanımlarsınız. Her çocuk bir programa ve gruba bağlanır; öğretmen sınıf listesini tek ekranda görür.",
+      "“Günün Programı” ekranında hangi öğretmenin hangi saatte hangi sınıfla olduğu ve branş derslerinin (İngilizce, müzik, drama gibi) saatleri görünür. “Sınıf Takibi” sınıfların ve etkinlik salonunun doluluğunu verir."
+     ],
+     "liste": [
+      "Yaş grubu ve sınıf bazında çocuk listesi",
+      "Tam gün ve yarım gün programları",
+      "Öğretmen ve branş dersi takvimi",
+      "Sınıf ve salon doluluğu"
+     ]
+    },
+    {
+     "h2": "Yoklama ve devamsızlık",
+     "p": [
+      "Çocuğun kartındaki yoklama satırlarına tarih, Geldi, Gelmedi ya da İzinli ve kısa not yazılır. Hastalık nedeniyle gelmeyen çocuk İzinli işaretlenir, not alanına “ateşli, doktor raporu var” gibi bilgi düşülür.",
+      "Liste ekranında devamsızlık gün sayısı görünür, “3+ devamsızlık” filtresi uzun süredir gelmeyen çocukları gösterir. Böylece aileyi arayıp durumu öğrenir, gerekiyorsa kaydı dondurursunuz."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli yoklama",
+      "Hastalık ve izin notu",
+      "3+ devamsızlık filtresi",
+      "Donduruldu durumu"
+     ]
+    },
+    {
+     "h2": "Veli bilgisi, servis ve önemli notlar",
+     "p": [
+      "Veli ya da yakını alanına çocuğu teslim almaya yetkili kişileri, not alanına alerji, beslenme hassasiyeti, servis güzergâhı ve özel durumları yazarsınız. Öğretmen değişse bile bu bilgiler çocuğun kartında durur.",
+      "Kayıttaki “Evrak” kontrol listesinde kayıt sözleşmesi, istenen belgeler ve KVKK onayı işaretlenir. Çocuğun fotoğrafını paylaşmadan önce velinin açık rızasını aldığınızı bu listeden takip edersiniz."
+     ],
+     "liste": [
+      "Teslim almaya yetkili kişiler",
+      "Alerji ve beslenme notu",
+      "Servis bilgisi",
+      "Sözleşme, belge ve KVKK işaretleri"
+     ]
+    },
+    {
+     "h2": "Veli mesajları ve aylık ücret",
+     "p": [
+      "Veli toplantısı, gezi, bayram etkinliği ya da ödeme günü için hazır mesaj şablonları vardır; metni düzenler, kendi SMS sağlayıcınız ya da WhatsApp bağlantınızla gönderirsiniz. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında.",
+      "Aylık ücret taksit satırlarıyla izlenir: vade, tutar, ödendi. Liste ekranı kalan borcu ve geciken taksiti gösterir; paranın tarafı [anaokulu muhasebe programı](/anaokulu-muhasebe-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Düzenlenebilir veli mesaj şablonları",
+      "Kendi SMS ve WhatsApp bağlantınız",
+      "Aylık ücret taksit satırları",
+      "Kayıt ödeme alınmadan kapanmaz"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kreş yazılımında veliler için ayrı bir uygulama var mı?",
+     "Hayır, mağazadan indirilen bir veli uygulaması yoktur. Veliye bilgi SMS, WhatsApp ya da e-posta mesajıyla gider."
+    ],
+    [
+     "Anaokulu programı e-Okul ya da MEBBİS ile bağlantılı mı?",
+     "Hayır. Panel kurumunuzun kendi kayıt, yoklama ve ödeme takibi içindir; resmi sistemlerdeki işlemleri her zamanki gibi siz yaparsınız."
+    ],
+    [
+     "Çocuğun alerji bilgisini öğretmen görebilir mi?",
+     "Bilgiyi çocuğun kayıt notuna yazarsınız. Öğretmen ekip üyesi olarak eklendiğinde kendisine atanan sınıfın çocuklarını ve notlarını görür."
+    ],
+    [
+     "Okul gezisine gelen aileleri nasıl takip ederim?",
+     "Gezi talebi Görüşme adımında bekler. Dönem başında bu adımdaki aileleri listeleyip yeniden ararsınız."
+    ],
+    [
+     "Yaz okuluna gelen çocukları ayırabilir miyim?",
+     "Evet. Yaz okulunu ayrı program olarak tanımlarsınız; çocuklar programa göre listelenir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "anaokulu web sitesi",
+   "title": "Anaokulu Web Sitesi: Kreş İçin Tanışma Randevulu Kurum Sitesi",
+   "description": "Anaokulu web sitesi: günlük program, yaş grupları, öğretmen kadrosu, okul gezisi randevusu, kayıt ve ödeme planı bölümleri. Kreş talepleri panelinize düşer.",
+   "h1": "Anaokulu ve Kreş Web Sitesi",
+   "lead": "Günlük program, yaş grupları, öğretmenler, okul gezisi randevusu ve kayıt bilgileri hazır gelen kurum sitesi. Veli talepleri doğrudan panelinize düşer.",
+   "giris_h2": "Veli bir anaokulunu sitesinden nasıl tanır?",
+   "giris": [
+    "Çocuğu için kreş arayan aile çok dikkatlidir. Sitenize girdiğinde önce sınıfların ve bahçenin fotoğraflarına, sonra günlük programa bakar: kaçta başlıyor, yemekler nasıl, uyku saati var mı, hangi branş dersleri veriliyor. Ardından öğretmenlerin kim olduğunu, yaş gruplarının nasıl ayrıldığını, servis olup olmadığını ve kayıt döneminin ne zaman başladığını öğrenmek ister. En sonunda okulu yerinde görmek için gezi randevusu ister; bu adım kolay değilse başka bir okulu arar.",
+    "OnlineKaydet’in anaokulu web sitesi günlük program, tanışma ve gezi randevusu, veli bilgilendirme, kayıt ve ödeme planı bölümleriyle gelir. Site okulunuzun paneline bağlıdır; ailenin bıraktığı gezi talebi [kreş yazılımındaki](/anaokulu-kayit-takip-programi.html) talepler listesine düşer. Siz aileyi arar, gezi saatini belirler ve karar verirlerse çocuğun kaydını açarsınız. Talep kendiliğinden kayda dönüşmez, görüşme her zaman yüz yüze yapılır. Talepte çocuğun yaşı ve ilgilendiği program yazılı olduğu için gezide hangi sınıfı göstereceğinizi önceden bilirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Günlük program ve yaş grupları",
+     "p": [
+      "Günlük program bölümünde sabah karşılama, kahvaltı, etkinlik saatleri, öğle yemeği, uyku ve oyun zamanlarını saat saat anlatırsınız. Yaş grupları bölümünde her grubun etkinliklerini ve sınıf mevcudunu yazarsınız.",
+      "Tam gün, yarım gün ve yaz okulu gibi programlar paneldeki programlardan gelir; ücret, süre ve saat bilgisiyle sitede listelenir. Ücreti göstermek istemezseniz kartta “Fiyat için arayın” yazar."
+     ],
+     "liste": [
+      "Saat saat günlük program",
+      "Yaş grubu açıklamaları",
+      "Tam gün, yarım gün, yaz okulu kartları",
+      "Ücret göstermek isteğe bağlı"
+     ]
+    },
+    {
+     "h2": "Öğretmenler, sınıflar ve bahçe fotoğrafları",
+     "p": [
+      "Öğretmen bölümünde her öğretmenin fotoğrafı, branşı ve kısa tanıtımı yer alır. Galeriye sınıfların, oyun alanının, yemekhanenin ve bahçenin kendi çektiğiniz fotoğraflarını yüklersiniz.",
+      "Çocukların fotoğraflarını yayınlamadan önce velilerden açık rıza almanız gerekir. Her bölümün metnini, yazı tipini ve görselini panelden değiştirirsiniz."
+     ],
+     "liste": [
+      "Öğretmen tanıtım kartları",
+      "Sınıf ve bahçe galerisi",
+      "Yemek menüsü ve beslenme bölümü",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Okul gezisi randevusu ve mobil alt çubuk",
+     "p": [
+      "Gezi formunda veli çocuğunun yaşını, ilgilendiği programı ve uygun gün-saati yazar. Mobil görünümde ekranın altında sabit arama ve randevu düğmeleri bulunur; veli formu telefondan kolayca doldurur.",
+      "Gelen talepler panelde listelenir, ailenin hangi kanaldan geldiği raporlarda görünür. Sitede canlı destek sohbeti açıksa veli “servisiniz bizim mahalleye geliyor mu?” sorusunu yazarak sorar."
+     ],
+     "liste": [
+      "Yaş ve program seçilen gezi formu",
+      "Mobilde arama ve randevu düğmesi",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Kayıt dönemi duyuruları, alan adı ve yasal metinler",
+     "p": [
+      "Kayıt dönemi, erken kayıt indirimi ve veli toplantısı gibi duyuruları ana sayfadaki duyuru alanında yayınlarsınız. Kendi alan adınızı panelden bağlar, sayfa başlıklarını kendiniz yazarsınız. Kontenjanı dolan yaş grubunu duyuruda belirterek gereksiz aramaların önüne geçersiniz.",
+      "Çocuk ve veli bilgisi toplayan form için KVKK aydınlatma metni ve çerez metni sitede hazır gelir. Hazır temalar [anaokulu sektör sayfasında](/sektor-anaokulu.html), paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Kayıt dönemi duyurusu",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri",
+      "Anaokuluna hazır temalar"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Anaokulu web sitesine yemek menüsü koyabilir miyim?",
+     "Evet. Menüyü bir bölümde metin ya da görsel olarak yayınlar, her hafta panelden güncellersiniz."
+    ],
+    [
+     "Gezi talebi otomatik randevu olur mu?",
+     "Hayır. Talep panele düşer; siz aileyi arayıp uygun saati belirlersiniz."
+    ],
+    [
+     "Çocukların fotoğraflarını sitede paylaşabilir miyim?",
+     "Galeriye istediğiniz fotoğrafı yüklersiniz; çocuk fotoğrafları için velinin açık rızasını önceden almanız gerekir."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü, alt bilgi ve altta sabit arama ile randevu düğmeleri vardır."
+    ],
+    [
+     "Kreş ve anaokulu bölümlerini ayrı gösterebilir miyim?",
+     "Evet. Her yaş grubunu ya da kurumu ayrı program kartı olarak ekler, menüde ayrı başlık açarsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "anaokulu muhasebe programı",
+   "title": "Anaokulu Muhasebe Programı: Aidat, Yemek, Servis ve Gider",
+   "description": "Anaokulu muhasebe programı: aylık aidat, yemek ve servis ücreti, materyal ücreti, geciken ödemeler, öğretmen maaşı ve kira, kâr zarar raporu tek panelde.",
+   "h1": "Anaokulu ve Kreş Muhasebe Programı",
+   "lead": "Aylık aidat, yemek ve servis ücreti, materyal parası, öğretmen maaşları ve kira tek kasada. Hangi ailenin ödemesinin geciktiğini ay başında görürsünüz.",
+   "giris_h2": "Kreşte aidat tek kalem değildir",
+   "giris": [
+    "Bir anaokulunun velisi her ay birden fazla kalem öder: eğitim ücreti, yemek ücreti, servis ücreti, yıl başında materyal ve etkinlik parası, bazen yaz okulu. Kardeş indirimi, peşin ödeme indirimi ya da yarım gün farkı her aileye ayrı bir tutar çıkarır. Gider tarafında öğretmen ve yardımcı personel maaşları, kira, yemek malzemesi, servis aracı, temizlik ve oyuncak alımı vardır. Bütün bunlar tek bir aidat defterinde tutulunca kimden ne kadar alacağınız ve okulun ne kazandığı belirsizleşir.",
+    "OnlineKaydet’te ödeme çocuğun kaydının içinde alınır ve kasaya, bankaya ya da POS hesabına kendiliğinden işlenir. Eğitim, yemek ve servis ayrı ücret kalemleri olarak yazıldığı için raporda ayrı görünür. Kayıt ödeme alınmadan kapanmaz; dönem sonunda borcu kalan aile listede açık durur. Çocuk, sınıf ve yoklama tarafı [kreş yazılımı](/anaokulu-kayit-takip-programi.html) sayfasında anlatılır; bu sayfa paranın tarafını anlatır. Aynı ailenin iki çocuğu varsa ödemeler ayrı kayıtlarda, aynı veli adıyla izlenir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Aylık aidat ve geciken ödemeler",
+     "p": [
+      "Çocuğun kaydında toplam ücret ve aylık taksit satırları bulunur: vade, tutar, ödendi. Liste ekranı kalan borcu ve geciken taksit sayısını gösterir; özet kutularında kalan toplam borç ve geciken tahsilat yazar.",
+      "“Gecikmiş ödemesi olanlar” filtresi ay başında aranacak aileleri verir. Ödeme günü hatırlatmasını hazır mesaj şablonuyla, kendi SMS ya da WhatsApp sağlayıcınız üzerinden gönderirsiniz. Ödenen her taksit çocuğun kartında tarih ve ödeme şekliyle görünür."
+     ],
+     "liste": [
+      "Aylık taksit satırları",
+      "Kalan toplam borç ve geciken tahsilat",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Ödeme günü hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Eğitim, yemek, servis ve materyal kalemleri",
+     "p": [
+      "Kayıttaki ücret kalemlerine eğitim ücretinin yanında yemek, servis, materyal ve etkinlik ücretini ayrı satır olarak eklersiniz. Servis kullanmayan çocuğun kaydında o kalem olmaz; tutar aileye göre doğru çıkar.",
+      "Kardeş ya da peşin ödeme indirimi kayıttaki tutara yansır. Gelir raporunu Excel’e aldığınızda eğitim ve yemek gelirini ayrı ayrı toplarsınız. Yıl ortasında servise başlayan çocuğun kaydına kalemi sonradan eklersiniz."
+     ],
+     "liste": [
+      "Eğitim ücreti ve ek kalemler ayrı satırda",
+      "Servis ve yemek aileye göre",
+      "İndirimler kayıttaki tutarda",
+      "Nakit, kart ve havale ayrımı"
+     ]
+    },
+    {
+     "h2": "Maaşlar, kira ve okulun giderleri",
+     "p": [
+      "Öğretmen ve yardımcı personel maaşlarını, kirayı, elektrik, doğalgaz ve interneti sabit gider olarak bir kez tanımlarsınız. Yemek malzemesi, temizlik ürünü, oyuncak ve kırtasiye alımları gider olarak girilir; “Materyal Stoku” bölümünde sarf malzemelerini izlersiniz.",
+      "Kâr-zarar ve nakit akışı raporu yaz aylarındaki düşüşe hazırlanmanızı sağlar. Bütçe-hedef ekranında eğitim yılı için beklentinizi yazar, gerçekleşeni izlersiniz; banka ekstresini CSV olarak içe aktarırsınız."
+     ],
+     "liste": [
+      "Maaş ve kira için sabit gider",
+      "Yemek ve sarf alımları",
+      "Kâr-zarar ve nakit akışı",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Veliye fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter, bordro ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da [mali müşavir paneli](/mali-musavir-paneli.html) üzerinden salt okunur erişim verirsiniz; kapanan ayı dönem kilidiyle korursunuz."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Anaokulu muhasebe programı bordro hazırlar mı?",
+     "Hayır. Maaşları gider olarak kaydedersiniz; bordro, resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Servis ücretini sadece servis kullananlara nasıl yansıtırım?",
+     "Servis ücretini yalnız servis kullanan çocuğun kaydına ücret kalemi olarak eklersiniz."
+    ],
+    [
+     "Çocuk bir ay gelmezse ücreti nasıl düzenlerim?",
+     "O ayın taksit tutarını kayıtta değiştirirsiniz; kalan borç kendiliğinden güncellenir."
+    ],
+    [
+     "Kardeşlerin ödemelerini ayrı tutabilir miyim?",
+     "Evet. Her çocuk ayrı kayıttır, veli adı ikisinde de yazar; borçlar ayrı izlenir."
+    ],
+    [
+     "Senetle alınan aidatları takip edebilir miyim?",
+     "Evet. Senetler çek-senet portföyüne girer, vadesi yaklaşanlar listelenir."
+    ]
+   ]
+  }
+ }
+}

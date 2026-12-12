@@ -1,0 +1,303 @@
+{
+ "k": "emlakci",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "emlak programı": 210,
+   "emlakçı programı": 210,
+   "emlak yazılımı": 90,
+   "emlak otomasyonu": 20,
+   "emlak portföy programı": 10,
+   "emlak müşteri takip programı": 10,
+   "emlak ofisi programı": 10
+  },
+  "web": {
+   "emlak sitesi": 1000,
+   "emlak web sitesi": 140,
+   "emlakçı web sitesi": 140,
+   "emlak web sitesi yapımı": 0,
+   "emlak ofisi web sitesi": 0
+  },
+  "muh": {
+   "emlakçı muhasebe programı": 0,
+   "emlak muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "emlak programı",
+   "title": "Emlak Programı: Portföy, Müşteri Talebi ve Yer Gösterme",
+   "description": "Emlak programı: alıcı ve kiracı talebi, bütçe ve bölge, yer gösterme, teklif, sözleşme ve tapu adımları, ilan portföyü ve sitede ilanlar. İlk 6 ay ücretsiz.",
+   "h1": "Emlakçı Müşteri ve Portföy Takip Programı",
+   "lead": "Arayan müşterinin bütçesi ve bölgesi, gösterilen daireler, verilen teklif ve tapu günü tek dosyada; portföyünüz sitenizde ilan olarak yayında. İlk 6 ay ücretsiz.",
+   "giris_h2": "Emlak programı ofiste neyi düzene sokar?",
+   "giris": [
+    "Emlak ofisinde gün telefonla başlar: biri “Kadıköy’de 2+1 kiralık, en fazla şu kadar” der, öteki “evimi satmak istiyorum, ne eder?” diye sorar. Bu talepler bir deftere, danışmanın telefonuna ya da mesajlaşma uygulamasına yazılır; üç hafta sonra uygun bir daire portföye girdiğinde o müşteri çoğu zaman hatırlanmaz. OnlineKaydet’in emlak programı her talebi bir dosya olarak açar: müşteri, sorumlu danışman, iş türü, bütçe, bölge ve hedef tarih aynı dosyada durur, ofisteki herkes aynı listeyi görür.",
+    "Dosya beş adımda ilerler: Talep, Yer gösterme, Teklif, Sözleşme ve Tapu / teslim. “Satılık arıyorum”, “Kiralık arıyorum”, “Mülkümü satmak istiyorum”, “Mülkümü kiralamak istiyorum” ve değerleme gibi iş türleri hazır gelir. Portföydeki daireler ise ayrı bir ilan vitrininde tutulur ve sitenizde ilan sayfası olarak yayınlanır. Hizmet bedelinin ve ofis giderlerinin takibi [emlakçı muhasebe programı](/emlakci-muhasebe-programi.html) sayfasında anlatılıyor; bu sayfa günlük işi anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Müşteri talebi: bütçe, bölge, iş türü",
+     "p": [
+      "Arayan kişinin ne istediği dosyanın ilk satırına yazılır. Bütçe alanına üst sınırı, bölge alanına semti ya da mahalleyi, konu alanına oda sayısı gibi ayrıntıyı girersiniz. Talepler listesinde bütçeye ve bölgeye göre bakarak yeni portföye giren daireye uyan müşterileri bulursunuz; hangisinin hâlâ aktif aradığı dosyanın adımından anlaşılır.",
+      "Mülkünü satmak ya da kiraya vermek isteyen mal sahibi de aynı şekilde dosya olarak açılır. Değerleme için gidip baktığınız evin notunu dosyaya yazar, yetki sözleşmesi imzalandığında belgeler listesinden işaretlersiniz."
+     ],
+     "liste": [
+      "Bütçe (₺) ve bölge alanları",
+      "Alıcı, kiracı ve mal sahibi dosyaları",
+      "Hazır iş türleri: satılık, kiralık, değerleme",
+      "Sorumlu danışman ataması",
+      "Hedef tarih ile takip"
+     ]
+    },
+    {
+     "h2": "Yer gösterme takvimi ve teklif",
+     "p": [
+      "Gösterimler “Günün Gösterimleri” ekranında sorumlu danışmanla birlikte görünür; aynı saate iki müşteriye aynı daireyi göstermek gibi karışıklıklar önceden fark edilir. Gösterilen dairenin adresini ve müşterinin yorumunu dosya notuna yazarsınız; yer gösterme belgesi imzalatıyorsanız belgeler listesinde işaretlersiniz.",
+      "Müşteri bir daireyi beğenip teklif verdiğinde dosya “Teklif” adımına geçer; teklif tutarını ve mal sahibinin cevabını not edersiniz. Anlaşma olunca “Sözleşme”, tapu ya da anahtar teslimi yapılınca “Tapu / teslim” adımına gelir. Hangi dosyanın hangi aşamada takıldığı listede bellidir."
+     ],
+     "liste": [
+      "Günün Gösterimleri takvimi",
+      "Gösterim notu ve müşteri yorumu",
+      "Teklif adımı ve cevap notu",
+      "Sözleşme ve tapu adımları",
+      "Adım geçmişi: kim, ne zaman"
+     ]
+    },
+    {
+     "h2": "Portföy: ilan vitrini ve sitede ilan sayfaları",
+     "p": [
+      "Portföydeki her mülk ilan olarak girilir: satılık, kiralık, devren ya da günlük kiralık; daire, villa, müstakil ev, arsa, dükkan, ofis gibi kategori; fiyat, il, ilçe, mahalle, oda sayısı, metrekare, kat, bina yaşı, ısıtma ve özellikler. Her ilana sekiz fotoğrafa kadar eklenir.",
+      "İlan “yayında” olduğunda sitenizin ilanlar sayfasında görünür, kendi adresi olan bir ilan sayfası açılır ve arama motorları bu sayfayı okuyabilir. Satılan mülk “satıldı” olarak işaretlenir, hazırlığı süren ilan taslakta bekler. Öne çıkarmak istediğiniz ilanları işaretlersiniz. Sitenin ziyaretçiye ne gösterdiği [emlakçı web sitesi](/emlakci-web-sitesi.html) sayfasında."
+     ],
+     "liste": [
+      "Satılık, kiralık, devren, günlük kiralık",
+      "Fiyat, konum, oda, m², kat, yaş, ısıtma",
+      "İlan başına sekiz fotoğraf",
+      "Yayında, taslak ve satıldı durumları",
+      "Öne çıkan ilan işareti"
+     ]
+    },
+    {
+     "h2": "Danışmanlar, mesajlar ve raporlar",
+     "p": [
+      "Ofiste birden fazla danışman varsa her dosyanın sorumlusu bellidir; danışman ayrılsa bile müşterinin geçmişi ofiste kalır. Ekip üyelerini panelden ekler, yetkilerini belirlersiniz.",
+      "Gösterim saatini hatırlatmak ya da yeni ilanı haber vermek için hazır mesaj şablonlarını kullanırsınız; mesajlar kendi SMS sağlayıcınız, WhatsApp ya da e-posta bağlantınızla gider. Dosya listesinde danışmanın adıyla arayarak onun dosyalarını görürsünüz; müşteri yolculuğu raporu müşterilerin ofise hangi kanaldan geldiğini gösterir. Mesaj kanalları için [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Dosya başına sorumlu danışman",
+      "Ekip üyesi ve yetki",
+      "Düzenlenebilir hazır mesaj metinleri",
+      "Danışman adıyla dosya arama",
+      "Müşterinin geldiği kanal"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Emlak programı ilanlarımı sitede yayınlar mı?",
+     "Evet. Panelde yayında olarak işaretlediğiniz ilanlar sitenizin ilanlar sayfasında listelenir ve her biri için ayrı bir ilan sayfası açılır. Taslaktaki ilan sitede görünmez; satıldı işaretlenen ilan “Satıldı” etiketiyle kalır ve iletişim düğmeleri kapanır."
+    ],
+    [
+     "Alıcı talebini portföydeki daireyle nasıl eşleştiririm?",
+     "Talep dosyasında bütçe ve bölge alanları vardır. Yeni bir daire portföye girdiğinde talepler listesinde bu alanlara bakarak uyan müşterileri bulur, onlara mesaj ya da arama ile haber verirsiniz."
+    ],
+    [
+     "İlan portallarındaki ilanlarım panele aktarılır mı?",
+     "Hayır, panel ilan portallarına bağlanmaz. Portföyünüzü panele kendiniz girersiniz; bu ilanlar sizin sitenizde yayınlanır."
+    ],
+    [
+     "Yetki sözleşmesi ve yer gösterme belgesi nerede izlenir?",
+     "Her dosyanın belgeler listesinde sözleşme imzalandı, gerekli evraklar tamam ve teslim tutanağı maddeleri vardır. Belgenin hangisi olduğunu dosya notuna yazarsınız; eksik madde dosyada açık kalır."
+    ],
+    [
+     "Danışman ofisten ayrılınca müşteriler ne olur?",
+     "Dosyalar ofisin panelinde kalır. Danışmanın erişimini kapatır, dosyaların sorumlusunu başka bir danışmana devredersiniz; notlar ve adım geçmişi kaybolmaz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "emlakçı web sitesi",
+   "title": "Emlakçı Web Sitesi: İlan Vitrinli Emlak Ofisi Sitesi",
+   "description": "Emlakçı web sitesi: satılık ve kiralık ilan sayfaları, fotoğraf galerisi, ilan başına talep formu, danışman tanıtımı ve mobil arama düğmesi. İlk 6 ay ücretsiz.",
+   "h1": "Emlakçı ve Emlak Ofisi Web Sitesi",
+   "lead": "Portföyünüz kendi sitenizde: satılık ve kiralık ilan sayfaları, fotoğraf galerisi, danışman tanıtımı ve talep formu. Gelen talepler ofisinizin paneline düşer.",
+   "giris_h2": "Emlak ofisinin kendi sitesi neden gerekli?",
+   "giris": [
+    "Ev arayan kişi ilanları önce büyük ilan sitelerinde görür, sonra ilanı veren ofisin adını aratır. Karşısına çıkan şey bir sosyal medya hesabıysa portföyün tamamını göremez; eski ilanlarla yenileri karışır, hangisinin hâlâ satılık olduğu anlaşılmaz. Kendi siteniz ofisin vitrinidir: bütün güncel ilanlarınız fotoğraflarıyla tek yerde durur, her ilanın kendi sayfası vardır, ziyaretçi beğendiği daire için doğrudan size yazar. OnlineKaydet’in emlakçı web sitesi temaları bu düzenle hazırlanır.",
+    "İlanları sitede ayrıca girmezsiniz; [emlak programındaki](/emlakci-musteri-takip-programi.html) ilan vitrini siteyle aynıdır. Panelde bir ilanı yayına aldığınızda sitede görünür, “satıldı” işaretlediğinizde üzerinde Satıldı etiketi belirir. Ziyaretçinin bıraktığı talep e-postada kaybolmaz, panelde İletişim Mesajları bölümüne düşer; siz okuyup bir müşteri dosyası açar, sorumlu danışmanı atarsınız. Müşteri yolculuğu raporu sitenin ofise kaç talep getirdiğini gösterir. Ayrı bir ilan paneli, ayrı bir site yöneticisi ve ayrı bir müşteri defteri tutmak yerine üçü aynı yerde durur; ofise yeni katılan danışman da aynı ekranı öğrenir."
+   ],
+   "bolumler": [
+    {
+     "h2": "İlan sayfaları: fotoğraf, özellik, konum",
+     "p": [
+      "Her ilan sayfasında büyük fotoğraf ve küçük resimler, fiyat, satılık ya da kiralık bilgisi, il, ilçe ve mahalle, oda sayısı, metrekare, kat, bina yaşı ve ısıtma tablosu, özellik etiketleri ve açıklama yer alır. Sayfalar sunucuda üretildiği için arama motorları ilan metnini okuyabilir.",
+      "İlanlar sayfasında ziyaretçi satılık ve kiralık ilanları ayırır, semt ya da ilçe adıyla arar; öne çıkardığınız ilanlar listenin başında durur. Her ilan sayfasında yer gösterme randevusu, WhatsApp ve arama düğmeleri vardır; WhatsApp mesajı ilanın başlığıyla hazır açılır."
+     ],
+     "liste": [
+      "İlan başına sekiz fotoğraf",
+      "Fiyat, konum ve özellik tablosu",
+      "Satılık, kiralık ayrımı ve semt araması",
+      "Öne çıkan ilanlar listenin başında",
+      "Arama motorunun okuyabildiği ilan sayfaları"
+     ]
+    },
+    {
+     "h2": "Talep formu ve mobil görünüm",
+     "p": [
+      "Emlak sitesine gelenlerin çoğu telefondan bakar. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve talep düğmesi. Formda ad, telefon, aranan mülk türü, bütçe ve bölge sorulabilir; formdaki alanları panelden değiştirirsiniz.",
+      "Evini satmak ya da kiraya vermek isteyen mal sahibi için ayrı bir talep bölümü koyabilirsiniz: adres, metrekare ve kısa açıklama bırakır, siz değerleme için randevu verirsiniz. WhatsApp düğmesi ve geri arama talebi bölümleri de isteğe bağlı eklenir."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve talep düğmesi",
+      "Bütçe ve bölge soran talep formu",
+      "Mal sahibi için değerleme talebi",
+      "WhatsApp ve geri arama bölümleri",
+      "Talepler panelde tek listede"
+     ]
+    },
+    {
+     "h2": "Ofis ve danışman tanıtımı, hizmet bölgeleri",
+     "p": [
+      "Hakkımızda bölümünde ofisin hangi bölgelerde çalıştığını ve nasıl çalıştığını anlatırsınız. Ekip kartlarında danışmanların fotoğrafı ve uzman olduğu bölge yer alır; taşınmaz ticareti yetki belgesi numaranızı alt bilgiye yazabilirsiniz.",
+      "Hizmet bölgeleri bölümünde çalıştığınız semtleri sıralarsınız; harita ve yol tarifi bölümü ofisinizin yerini gösterir. Her bölümün yazısını, yazı tipini ve görselini panelden değiştirir, istemediğiniz bölümü kapatırsınız."
+     ],
+     "liste": [
+      "Hakkımızda ve çalışma şekli",
+      "Danışman kartları",
+      "Hizmet bölgeleri",
+      "Harita, adres ve çalışma saatleri"
+     ]
+    },
+    {
+     "h2": "Yasal metinler, alan adı ve fiyat",
+     "p": [
+      "KVKK aydınlatma metni, çerez bildirimi ve diğer yasal metinler hazır gelir; ofisinizin unvanıyla güncellenir. Sayfa başlığı ve arama motoru açıklaması alanlarını ofis adı ve çalıştığınız semtle doldurursunuz.",
+      "Kendi alan adınızı panelden bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları için [emlakçı ve gayrimenkul](/sektor-emlakci.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "KVKK, çerez ve yasal metinler",
+      "Sayfa başlığı ve açıklama alanları",
+      "Kendi alan adınızla yayın",
+      "Menü, alt bilgi ve mobil menü düzenleme"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Emlakçı web sitesinde kaç ilan yayınlayabilirim?",
+     "İlanları panelden eklersiniz; her ilan için sekiz fotoğrafa kadar yüklenir. Paketlerin ayrıntısı web sitesi fiyatları sayfasındadır."
+    ],
+    [
+     "İlanı sitede ayrıca güncellemem gerekir mi?",
+     "Hayır. Panelde ilanı düzenlediğiniz, fiyatını değiştirdiğiniz ya da satıldı işaretlediğiniz anda sitede de değişir."
+    ],
+    [
+     "Satılan ilanlar sitede kalır mı?",
+     "Satıldı olarak işaretlenen ilan “Satıldı” etiketiyle görünmeye devam eder, iletişim düğmeleri kapanır; ziyaretçi ofisin sattığı mülkleri de görür. Kaldırmak isterseniz ilanı taslağa alırsınız."
+    ],
+    [
+     "Ziyaretçi hangi ilan için yazdığını belirtebilir mi?",
+     "İlan sayfasındaki WhatsApp düğmesine dokunan ziyaretçinin mesajı ilanın başlığıyla hazır açılır, hangi ilanı sorduğu bellidir. Randevu formundan gelen talepte notu okuyup müşteri dosyası açarsınız."
+    ],
+    [
+     "Sitedeki ilanlar arama motorlarında çıkar mı?",
+     "İlan sayfaları sunucuda üretilir ve her birinin kendi adresi vardır, bu yüzden arama motorları okuyabilir. Sıralama ilan metnine, fotoğraflara ve rekabete bağlıdır; garanti verilmez."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "emlakçı muhasebe programı",
+   "title": "Emlakçı Muhasebe Programı: Hizmet Bedeli ve Ofis Kasası",
+   "description": "Emlakçı muhasebe programı: alıcı, satıcı ve kiracıdan hizmet bedeli, ortak satış payı, ilan ve tanıtım giderleri, ofis kasası ve kâr zarar. İlk 6 ay ücretsiz.",
+   "h1": "Emlakçı Muhasebe ve Kasa Programı",
+   "lead": "Satıştan ve kiralamadan alınan hizmet bedeli, danışman ve ortak ofis payları, ilan ve tanıtım giderleri tek kasada. Hangi işin parasının alınmadığını dosyadan görürsünüz.",
+   "giris_h2": "Emlak ofisinin geliri nereden gelir, nereye gider?",
+   "giris": [
+    "Emlak ofisinin geliri düzenli değildir: bir ay üç satış kapanır, sonraki ay yalnızca birkaç kiralama olur. Satışta hizmet bedeli çoğu zaman hem alıcıdan hem satıcıdan, kiralamada ise kiracıdan ve mal sahibinden alınır; bir kısmı tapu günü, bir kısmı birkaç hafta sonra gelir. Gider tarafında ofis kirası, ilan sitelerinin üyelik paketleri, broşür ve tabela gibi tanıtım malzemeleri, gösterimlere gidilen aracın yakıtı ve danışmanların payı vardır. Hepsi ayrı yerde tutulunca kârı görmek zorlaşır.",
+    "OnlineKaydet’te her müşteri dosyasının hizmet bedeli ve masraf kalemleri vardır. Alınan ödeme nakit, kart ya da havale olarak dosyaya bağlanır; kalan tutar dosyada görünür, ödemesi kalan kayıtlar ayrı listelenir. Talep, gösterim ve tapu adımlarının takibi [emlak programı](/emlakci-musteri-takip-programi.html) sayfasında; bu sayfa yalnızca paranın tarafını anlatır. Ofis giderleri ve kasa da aynı panelde, ayrı hesaplarda durur. Ay sonunda hangi satıştan ve kiralamadan ne kadar kazanıldığı tek raporda görünür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmet bedeli: alıcı, satıcı, kiracı",
+     "p": [
+      "Bir satış dosyasında alıcıdan ve satıcıdan alınacak hizmet bedellerini ayrı kalemler olarak yazarsınız; kiralamada kiracı ve mal sahibi için aynısını yaparsınız. Tutarları taşınmaz ticareti mevzuatındaki sınırlara göre siz belirlersiniz. Ödeme geldikçe dosyaya eklenir, alınmayan kısım dosyada kalır.",
+      "Tapu günü alınamayan bedeller unutulmasın diye ödemesi kalan kayıtlar ayrı bir filtreyle listelenir ve bekleyen tahsilat toplamı görünür."
+     ],
+     "liste": [
+      "Alıcı ve satıcı için ayrı hizmet bedeli kalemi",
+      "Kiracı ve mal sahibi bedeli",
+      "Kalan tutar dosyada",
+      "Ödemesi kalan kayıtlar listesi"
+     ]
+    },
+    {
+     "h2": "Danışman payı ve ortak satış",
+     "p": [
+      "Satışı getiren danışmana ya da portföyü paylaştığınız başka bir ofise ödenen pay, ofisin gideri olarak girilir ve dosyanın notuna hangi işe ait olduğu yazılır. Böylece bir satıştan ofisin elinde gerçekte ne kaldığı görülür.",
+      "Danışmanların sabit maaşları sabit gider olarak bir kez tanımlanır. Ay sonunda dosya listesinde danışmanın adıyla arayıp kapanan dosyalarını görür, payları buna göre hesaplarsınız. Ekip yönetiminin ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Danışman payı gider kaydı",
+      "Ortak ofis payı",
+      "Sabit maaş tanımı",
+      "Danışman adıyla kapanan dosyalar"
+     ]
+    },
+    {
+     "h2": "İlan, tanıtım ve ofis giderleri",
+     "p": [
+      "İlan sitelerinin üyelik ücretleri, sosyal medya reklamı, fotoğraf çekimi, broşür, tabela ve “satılık” afişleri gider olarak kaydedilir. Broşür ve afiş gibi malzemeler Tanıtım Malzemeleri bölümünde stok olarak izlenebilir.",
+      "Ofis kirası, aidat, elektrik, internet ve araç giderleri sabit ya da tek seferlik gider olarak girilir. Gelir ve gider karşılaştırması, kâr zarar özeti ve nakit akışı raporlarda görünür; yavaş geçen aylarda ofisin ne kadar süre idare edebileceğini nakit akışından okursunuz."
+     ],
+     "liste": [
+      "İlan ve reklam giderleri",
+      "Tanıtım Malzemeleri stoku",
+      "Kira, aidat ve araç giderleri",
+      "Kâr zarar ve nakit akışı",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "Kasa, banka ve mali müşavir",
+     "p": [
+      "Nakit kasa, banka hesapları ve kart tahsilatı ayrı hesaplarda tutulur; virman ve kasa sayımı yapılır, banka ekstresi CSV olarak içe aktarılır. Kapora ya da depozito gibi müşteri adına tuttuğunuz paralar varsa bunları ayrı bir hesapta izleyerek ofis gelirine karıştırmazsınız.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak gönderebilir ya da müşavirinize salt okunur erişim bağlantısı verebilirsiniz. Fatura kesiyorsanız fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır."
+     ],
+     "liste": [
+      "Kasa, banka ve POS hesapları",
+      "Müşteri adına tutulan para için ayrı hesap",
+      "Banka ekstresi (CSV) içe aktarma",
+      "Aylık Excel paketi ve KDV raporu",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Emlakçı muhasebe programı hizmet bedelini kendisi hesaplar mı?",
+     "Hayır. Tutarı siz belirleyip dosyaya kalem olarak yazarsınız. Panel alınan ve kalan tutarı, kasayı ve raporları tutar."
+    ],
+    [
+     "Alıcıdan ve satıcıdan alınan bedeli ayrı görebilir miyim?",
+     "Evet. Aynı dosyada iki ayrı kalem olarak yazılır; her birine gelen ödeme ve kalan tutar ayrı görünür."
+    ],
+    [
+     "Danışmana prim otomatik hesaplanır mı?",
+     "Bu sektörde danışman payı panelde otomatik hesaplanmaz. Dosya listesinde danışmanın adıyla arayıp kapanan dosyalarını görür, ödediğiniz payı gider olarak girersiniz."
+    ],
+    [
+     "İlan sitelerine ödediğim üyelik ücretini nereye yazarım?",
+     "Gider olarak girersiniz; her ay ödüyorsanız sabit gider tanımlarsınız. Kâr zarar raporunda ilan ve tanıtım giderleri ayrı kalem olarak görünür."
+    ],
+    [
+     "Kapora parasını ofis gelirinden nasıl ayırırım?",
+     "Müşteri adına tuttuğunuz parayı ayrı bir kasa ya da banka hesabında izlersiniz. Mal sahibine aktardığınızda virmanla ya da çıkış kaydıyla kapatırsınız; ofis gelirine karışmaz."
+    ]
+   ]
+  }
+ }
+}

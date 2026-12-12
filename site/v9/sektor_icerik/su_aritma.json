@@ -1,0 +1,297 @@
+{
+ "k": "su_aritma",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "su arıtma servis takip programı": 10,
+   "su arıtma programı": 10,
+   "su arıtma filtre takip programı": 10,
+   "su arıtma müşteri takip programı": 10,
+   "su arıtma servis programı": 0,
+   "su arıtma yazılımı": 0
+  },
+  "web": {
+   "su arıtma web sitesi": 0,
+   "su arıtma sitesi": 0,
+   "su arıtma servisi web sitesi": 0
+  },
+  "muh": {
+   "su arıtma muhasebe programı": 0,
+   "su arıtma ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "su arıtma servis takip programı",
+   "title": "Su Arıtma Servis Takip Programı: Filtre Değişimi ve Bakım",
+   "description": "Su arıtma servis takip programı: filtre değişim hatırlatması, kurulum ve bakım kaydı, cihaz modeli, öncesi ve sonrası fotoğraf, ekip primi. İlk 6 ay ücretsiz.",
+   "h1": "Su Arıtma Servis Takip Programı",
+   "lead": "Filtre değişimi gelen müşteriler, yeni kurulumlar, arıza çağrıları ve ekiplerin günlük güzergâhı tek panelde. Hangi evde hangi cihazın ne zaman bakıldığı kayıtta durur.",
+   "giris_h2": "Su arıtma işinde asıl müşteri ikinci yıl mı gelir?",
+   "giris": [
+    "Su arıtma işinin parası çoğu zaman kurulumdan sonra gelir. Cihaz bir kez satılır ama sediment ve karbon filtreleri belirli aralıklarla, membran daha uzun aralıklarla değişir; müşteri bunu çoğu zaman sudaki tat değişince ya da akış azalınca hatırlar. O gün sizi değil, ilk aklına geleni arar. Yüzlerce müşterinin hangi tarihte hangi filtreyi taktığını defterde izlemek mümkün değildir; filtre değişim zamanı kaçtığında hem müşteri hem gelir kaybolur.",
+    "OnlineKaydet’in su arıtma servis takip programında her ziyaret bir servistir: müşteri, ekip, planlanan zaman, adres, hizmet kapsamı, adet ve cihaz modeli birlikte durur. Servis “Talep alındı, Planlandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme alınmadan kapanmaz. Kurulum, filtre değişimi ve arıza aynı iş haritasında görünür. Paranın tarafı [su arıtma muhasebe sayfasında](/su-aritma-muhasebe-programi.html). Ekip kendi servislerini telefonundan görür; ofis hangi mahallede kaç filtre değişimi beklediğini tek listeden izler."
+   ],
+   "bolumler": [
+    {
+     "h2": "Filtre değişim zamanı gelen müşteriler",
+     "p": [
+      "Panel, son servisin üzerinden belirlediğiniz ay sayısı geçen müşterileri hatırlatma listesinde gösterir. Seçtiklerinize filtre değişim mesajı gönderirsiniz; metin hazırdır ve düzenlenir. Mesaj SMS, WhatsApp ya da e-posta ile, kendi sağlayıcınız bağlandığında gider.",
+      "Yıllık filtre setini paket olarak satıyorsanız paketin fiyatını, süresini ve ziyaret sayısını tanımlarsınız; süresi dolan paket için yenileme hatırlatması gelir. Garanti bitiş tarihi girilen cihazlar için de hatırlatma gönderebilirsiniz. Kanalların ayrıntısı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Son servise göre hatırlatma listesi",
+      "Düzenlenebilir filtre değişim mesajı",
+      "Yıllık filtre paketi ve yenileme",
+      "Garanti bitiş hatırlatması",
+      "Hatırlatma istemeyeni dışarıda tutma"
+     ]
+    },
+    {
+     "h2": "Kurulum ve bakım kaydı",
+     "p": [
+      "Yeni kurulumda cihaz modeli, tezgâh altı ya da sebil tipi, pompalı olup olmadığı kayda yazılır; kurumsal yerlerde “Alan / adet” alanına cihaz sayısı girilir. Her cihaz kayıtta ayrı yazılır, hangi filtrenin hangi tarihte değiştiği servis geçmişinde birikir.",
+      "Tamamlama listesi kayıtla gelir: öncesi ve sonrası fotoğraf, müşteri onayı alındı, garanti ya da bakım periyodu bildirildi. Son madde, müşteriye bir sonraki değişim zamanını söylemeyi alışkanlık haline getirir. Takılan filtreler kayda eklendikçe “Filtre ve Yedek Parça” stokundan düşer."
+     ],
+     "liste": [
+      "Cihaz modeli ve adet",
+      "Öncesi ve sonrası fotoğraf",
+      "Müşteri onayı maddesi",
+      "Bakım periyodu bildirildi maddesi",
+      "Filtre stoktan düşer"
+     ]
+    },
+    {
+     "h2": "Günün iş haritası ve ekipler",
+     "p": [
+      "“Günün İş Haritası” ekranında her ekibin günü görünür. Aynı mahallede filtre değişimi gelen müşterileri aynı güne toplamak yakıt ve zaman kazandırır. Ekip kendi servislerini telefonundan açar, “Yolda” ve “İşlemde” adımlarını oradan işaretler, müşteriye servis formunu ekranda imzalatır.",
+      "Saha takibinde müşteri telefonunu ekipten gizleyebilirsiniz. Servis bittikten sonra müşteriye kısa bir değerlendirme mesajı gönderip ekibi puanlamasını isteyebilirsiniz. Saha ekranı [usta uygulaması](/usta-uygulamasi.html) sayfasında anlatılır."
+     ],
+     "liste": [
+      "Ekip bazında günlük iş haritası",
+      "Telefondan adım güncelleme",
+      "İmzalı servis formu",
+      "Müşteri telefonunu gizleme",
+      "Ekip puanlama"
+     ]
+    },
+    {
+     "h2": "Cihaz QR etiketi ve ekip primi",
+     "p": [
+      "Kurduğunuz cihazın üzerine cihaz QR etiketi yapıştırabilirsiniz. Etiketi okutan müşteri cihazın modelini, garanti durumunu ve servis geçmişini görür, kısa bir formla servis talebi bırakır; talep panelinize düşer. Müşteri filtre için başka firmayı aramak yerine etiketten size ulaşır.",
+      "Ekip üyeleri kurulum ve filtre satışından prim alıyorsa prim oranını belirlersiniz; tamamlanan servislerden ekip bazında hesaplanır. Akışın özeti [su arıtma sektör sayfasında](/sektor-su-aritma.html)."
+     ],
+     "liste": [
+      "Cihaz QR etiketinden servis talebi",
+      "Garanti ve geçmiş müşteriye görünür",
+      "Ekip bazında prim",
+      "Ekip raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Su arıtma servis takip programı filtre değişim zamanını nasıl hatırlatır?",
+     "Son servisin üzerinden belirlediğiniz süre geçen müşteriler hatırlatma listesinde görünür. Seçtiklerinize mesaj gönderirsiniz; kendi SMS ya da WhatsApp sağlayıcınızın bağlı olması gerekir."
+    ],
+    [
+     "Bir müşteride iki cihaz varsa nasıl kaydederim?",
+     "Her cihazı kayda modeliyle ayrı yazarsınız. Servis hangi cihaz için açıldıysa filtre geçmişi o cihazın altında birikir."
+    ],
+    [
+     "Kullanılan filtreleri stoktan düşebilir miyim?",
+     "Servise eklenen filtre ve yedek parça stoktan düşer; azalan ürün için uyarı alırsınız."
+    ],
+    [
+     "Cihaza etiket yapıştırmak ne işe yarar?",
+     "Cihaz QR etiketini okutan müşteri modeli, garanti durumunu ve servis geçmişini görür, formdan servis talebi bırakır. Talep panelinize düşer."
+    ],
+    [
+     "Ekip primi hesaplanır mı?",
+     "Evet. Prim oranını belirlersiniz; ödemesi alınıp tamamlanan servislerden ekip bazında hesaplanır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "su arıtma web sitesi",
+   "title": "Su Arıtma Web Sitesi: Filtre Siparişi ve Servis Talebi",
+   "description": "Su arıtma web sitesi: cihaz ve filtre satışı, kurulum ve filtre değişimi talep formu, bakım paketi anlatımı ve mobilde arama düğmesi. Talepler panelinize düşer.",
+   "h1": "Su Arıtma Web Sitesi",
+   "lead": "Cihazlarınız, filtre setleriniz, kurulum ve bakım hizmetiniz tek sitede. Ziyaretçi filtresini sepete ekler ya da kurulum ve filtre değişimi için talep bırakır.",
+   "giris_h2": "Su arıtma sitesinde ziyaretçi neyi karşılaştırır?",
+   "giris": [
+    "Su arıtma cihazı araştıran kişi seçenekler arasında kaybolur: kaç aşamalı, pompalı mı, tank hacmi ne, filtreleri ne zaman değişir, yıllık filtre maliyeti ne kadar. Fiyatı gördükten sonra asıl sorusu servistir: kurulumu kim yapacak, filtre değişimi için kimi arayacak. Mevcut müşteri ise yalnız filtre setini sipariş etmek ya da değişim günü almak ister. Sitenin bu üç ihtiyacı ayrı ayrı karşılaması, telefonda aynı soruları cevaplama yükünüzü de azaltır.",
+    "OnlineKaydet’in su arıtma teması dört bölümle gelir: filtre değişimi, cihaz kurulumu, arıza ve bakım, filtre ve ürün satışı. Formdan gelen talep [su arıtma servis takip programındaki](/su-aritma-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip servise çevirir, ekibe ve güne atarsınız. Mağaza bölümünü açtığınızda filtre siparişleri de panelde görünür. Her bölüm panelden düzenlenir. Talep listesinde müşterinin seçtiği hizmet ve yazdığı cihaz modeli görünür; ekibiniz doğru filtre setiyle yola çıkar."
+   ],
+   "bolumler": [
+    {
+     "h2": "Cihazlar ve filtre setleri",
+     "p": [
+      "Mağaza bölümünde cihazlarınızı ve filtre setlerinizi ürün sayfasıyla listelersiniz: aşama sayısı, tank hacmi, pompalı ya da pompasız, uyumlu modeller. Ziyaretçi sepete ekler, Hesabım bölümünden siparişini izler. Stok azaldığında uyarı alırsınız, kargo durumu panelde görünür.",
+      "Filtre setini düzenli alan müşterilere kupon, sepet indirimi ya da belirli tutarın üzerinde bedava kargo tanımlayabilirsiniz. Ayrıntılar [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında."
+     ],
+     "liste": [
+      "Cihaz ve filtre ürün sayfaları",
+      "Sepet ve Hesabım",
+      "Stok uyarısı ve kargo takibi",
+      "Kupon, sepet indirimi, bedava kargo"
+     ]
+    },
+    {
+     "h2": "Kurulum ve filtre değişimi talep formu",
+     "p": [
+      "Formda ad, telefon, adres, istenen hizmet (kurulum, filtre değişimi, arıza) ve cihaz modeli sorulur. Mevcut müşteri cihaz modelini yazdığında ekibiniz doğru filtre setiyle çıkar.",
+      "Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir. Canlı destek sohbeti “bu cihaz bizim musluğa takılır mı?” gibi soruları formdan önce yanıtlamanızı sağlar."
+     ],
+     "liste": [
+      "Hizmet türü ve cihaz modeli",
+      "Mobil alt çubukta arama ve talep",
+      "Canlı destek sohbeti",
+      "Talepler panelde servise çevrilir"
+     ]
+    },
+    {
+     "h2": "Bakım paketi ve filtre takvimi anlatımı",
+     "p": [
+      "Bakım bölümünde hangi filtrenin hangi aralıkla değiştiğini sade bir tabloyla anlatırsınız. Yıllık bakım paketi sunuyorsanız neleri kapsadığını yazarsınız; ziyaretçi cihaz fiyatının yanında yıllık maliyeti de görür.",
+      "Su arıtmada sağlık iddiası yasal sorun doğurabilir; cihazın ne yaptığını abartmadan, test belgelerine dayanarak yazmanız önerilir. Metinleri panelden siz düzenlersiniz."
+     ],
+     "liste": [
+      "Filtre değişim aralıkları",
+      "Yıllık bakım paketi kapsamı",
+      "Sade ürün açıklamaları",
+      "Her metin panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Bölge, galeri ve yasal metinler",
+     "p": [
+      "Hakkımızda ve iletişim bölümlerinde hizmet verdiğiniz ilçeleri, harita ve çalışma saatlerini gösterirsiniz. Galeriye yaptığınız kurulumların gerçek fotoğraflarını yüklersiniz. Sayfa başlıklarını ve açıklamalarını SEO alanlarından düzenlersiniz.",
+      "KVKK, çerez, mesafeli satış ve iade metinleri temayla gelir. Menü, mobil menü, alt bilgi ve mobil alt çubuk panelden düzenlenir; kendi alan adınızı bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Hizmet bölgesi ve harita",
+      "Kurulum fotoğraflarıyla galeri",
+      "KVKK ve satış metinleri",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Su arıtma web sitesinde filtre seti satabilir miyim?",
+     "Evet. Mağaza bölümünde filtre setleri ürün sayfası ve sepetle satılır; sipariş, stok ve kargo panelde izlenir."
+    ],
+    [
+     "Müşteri filtre değişimi için randevu isteyebilir mi?",
+     "Formda filtre değişimini seçip cihaz modelini yazar. Talep panelinize düşer, siz ekibi ve günü belirleyip servise çevirirsiniz."
+    ],
+    [
+     "Sitede cihazın faydalarını nasıl anlatmalıyım?",
+     "Ürün açıklamasını panelden siz yazarsınız. Sağlık iddialarını abartmadan, test belgelerine dayanarak yazmanız önerilir."
+    ],
+    [
+     "Bakım paketini sitede gösterebilir miyim?",
+     "Bakım bölümünde paketin kapsamını ve fiyatını yazarsınız; isterseniz mağazada ürün olarak da satarsınız."
+    ],
+    [
+     "Telefon numaram sitede yazı olarak görünür mü?",
+     "Arama düğmeleri numaranızı taşır; ziyaretçi tek dokunuşla arar. Numarayı ayrıca metin olarak yazmanız gerekmez."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "su arıtma muhasebe programı",
+   "title": "Su Arıtma Muhasebe Programı: Filtre, Cihaz Satışı ve Kasa",
+   "description": "Su arıtma muhasebe programı: cihaz ve filtre satışı, kurulum ve bakım tahsilatı, yıllık paket geliri, ekip primi, tedarikçi ödemeleri ve aylık müşavir özeti.",
+   "h1": "Su Arıtma Muhasebe ve Kasa Programı",
+   "lead": "Cihaz satışı, kurulum bedeli, filtre değişimi ve yıllık bakım paketleri aynı kasada. Ekip primi, tedarikçiye borç ve filtre stokunun değeri tek raporda.",
+   "giris_h2": "Su arıtmada kâr cihazda mı, filtrede mi?",
+   "giris": [
+    "Su arıtma firmasının gelirinde iki ayrı para vardır. Cihaz satışı ve kurulum bir kerelik ve büyük tutarlıdır; filtre değişimi ve bakım ise küçük ama yıllarca tekrar eder. Cihaz satışında ekip ya da bayi primi ödenir, cihaz ve filtre tedarikçiden vadeli alınır. Bu yüzden hangi ayın kurulumla, hangisinin filtreyle döndüğünü bilmek, satış kampanyası mı yoksa hatırlatma mı yapacağınıza karar vermenizi sağlar.",
+    "OnlineKaydet’te tahsilat servisin içinde yapılır: yapılan işler, malzeme ve iş kalemleri yazılır, ödeme alınmadan servis kapanmaz. Servise eklenen filtre stoktan düşer. Cihaz ve filtre siparişleri mağaza bölümünden de gelebilir; tutar aynı kasaya girer. Saha akışı [su arıtma servis takip programı](/su-aritma-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını, primleri ve müşavirle çalışmayı anlatır. Gün sonunda kasa sayımıyla eldeki parayı paneldeki toplamla karşılaştırır, farkı kayıt listesinden bulursunuz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kurulum, filtre ve iş kalemleri",
+     "p": [
+      "Her serviste yapılan işler, malzeme ve iş ayrı yazılır. Cihaz ve filtre seti malzeme, kurulum ve değişim emeği iş olarak girer. Raporda cihazdan, filtreden ve emekten gelen pay ayrı görünür.",
+      "Müşteri nakit, kart ya da havale ile öder. Eksik ödemede kalan tutar serviste durur, kayıt ödemesi kalan filtresinde listelenir."
+     ],
+     "liste": [
+      "Yapılan işler, malzeme ve iş",
+      "Nakit, kart ve havale",
+      "Kalan tutar takibi",
+      "Kurum ödemeleri",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Yıllık paket geliri",
+     "p": [
+      "Yıllık filtre ve bakım paketini fiyatı, süresi ve ziyaret sayısıyla tanımlarsınız. Satılan paketler ve süresi dolmak üzere olanlar listelenir, yenileme hatırlatması gelir. Bu gelir düzenli olduğu için nakit akışını dengeler.",
+      "Hangi müşterinin paketi olduğunu, kimin tek seferlik filtre değişimi yaptırdığını ayırarak paket satışını artırmaya odaklanırsınız. Tahsilat belgesi için [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Paket: fiyat, süre, ziyaret sayısı",
+      "Satılan ve süresi dolan paketler",
+      "Yenileme hatırlatması",
+      "Nakit akışı raporu"
+     ]
+    },
+    {
+     "h2": "Ekip primi, tedarikçi ve giderler",
+     "p": [
+      "Prim oranını belirlersiniz; ödemesi alınıp tamamlanan servislerden ekip bazında prim hesaplanır ve ekip ekranında listelenir. Maaşlar sabit gider olarak girilir.",
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Araç, yakıt ve depo kirası gider olarak girilir. Kâr-zarar raporu aylık görünür, bütçe ekranında hedef koyarsınız. Kasa, banka ve POS hesapları arasında virman yapar, banka ekstresini CSV olarak içe aktarırsınız."
+     ],
+     "liste": [
+      "Ekip bazında prim",
+      "Tedarikçi ödemeleri gider olarak",
+      "Çek ve senet portföyü",
+      "Sabit gider, kâr-zarar, bütçe",
+      "Banka ekstresi içe aktarma"
+     ]
+    },
+    {
+     "h2": "Müşavir ve fatura",
+     "p": [
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize salt okunur erişim bağlantısı açarsınız; kapanan ay dönem kilidiyle korunur.",
+      "Cihaz satışında ve kurumsal işlerde fatura servisten ya da siparişten hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi",
+      "Faturanın entegratöre aktarılması"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Su arıtma muhasebe programında filtre gelirini ayrı görebilir miyim?",
+     "Filtre malzeme kalemine, emek iş kalemine yazılır. Raporlarda kalemlerin toplamı ayrı görünür; yıllık paket gelirleri de ayrıca listelenir."
+    ],
+    [
+     "Ekip primi nasıl hesaplanır?",
+     "Prim oranını belirlersiniz; ödemesi alınıp tamamlanan servislerden ekip bazında hesaplanır."
+    ],
+    [
+     "Yıllık bakım paketlerini takip edebilir miyim?",
+     "Evet. Paketi fiyat, süre ve ziyaret sayısıyla tanımlarsınız; süresi dolmak üzere olan paketler için yenileme hatırlatması gelir."
+    ],
+    [
+     "Siteden gelen filtre siparişi kasaya girer mi?",
+     "Mağaza bölümünden gelen sipariş panelde görünür; ödeme tutarı kasaya, ürün stoktan düşer."
+    ],
+    [
+     "Tedarikçiye olan borcumu izleyebilir miyim?",
+     "Ayrı bir tedarikçi defteri yok; alımları gider olarak, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "k": "havuz_bakim",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "havuz bakım programı": 0,
+   "havuz bakım takip programı": 0,
+   "havuz bakım yazılımı": 0,
+   "havuz servis takip programı": 0
+  },
+  "web": {
+   "havuz bakım web sitesi": 0,
+   "havuz firması web sitesi": 0,
+   "havuz web sitesi": 0
+  },
+  "muh": {
+   "havuz bakım muhasebe programı": 0,
+   "havuz muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "havuz bakım programı",
+   "title": "Havuz Bakım Programı: Haftalık Ziyaret ve Ekip Takibi",
+   "description": "Havuz bakım programı: havuz ölçüsü ve tipi, haftalık bakım ziyareti, pH ve klor notu, kimyasal stoku, sezon açılışı, bakım paketi. İlk 6 ay ücretsiz.",
+   "h1": "Havuz Bakım Programı ve Havuz Servis Takibi",
+   "lead": "Bakımını yaptığınız her havuz ölçüsü, tipi ve adresiyle kayıtlı; haftalık ziyaret, kullanılan kimyasal ve ölçüm notu aynı servis kaydında. İlk 6 ay ücretsiz.",
+   "giris_h2": "Havuz bakımında sezon kısa, ziyaret çok",
+   "giris": [
+    "Havuz bakım firmasının yılı birkaç aya sıkışır. Mayıs başında sezon açılışları başlar: havuz boşaltılır, temizlenir, pompa ve filtre kontrol edilir. Yaz boyunca villa, site ve otel havuzlarına haftada bir ya da iki kez gidilir; dip süpürülür, filtre ters yıkanır, pH ve klor ölçülüp kimyasal eklenir. Sıcak bir haftada bir ziyaret atlanırsa su yeşile döner ve müşteri hemen arar. Yirmi otuz havuzluk bir rotada hangi havuza ne zaman gidildiği ve hangi kimyasalın ne kadar kullanıldığı ancak düzenli bir kayıtla izlenir.",
+    "Havuz bakım programı her ziyareti bir servis kaydı olarak tutar. Bir bakım ziyareti Talep alındı adımıyla açılır; Planlandı, Yolda ve İşlemde adımlarından sonra Tamamlandı olur. Kayıtta havuzun ölçüsü ve tipi, adres, yapılan işler, kullanılan kimyasal ve sonraki bakım günü yazılıdır. İş bitince öncesi ve sonrası fotoğraf yüklenir, müşteri onayı alınır. Ödeme girilmeden kayıt kapanmaz. Bakım paketleri, kimyasal gideri ve sezonluk tahsilat tarafı [havuz bakım muhasebe programı](/havuz-bakim-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Havuz kartı: ölçü, tip ve ekipman",
+     "p": [
+      "Kayda havuzun ölçüsü ve tipi yazılır: skimmerli ya da taşmalı, beton ya da prefabrik, tuzlu su ya da klorlu. Pompa, filtre ve aydınlatma gibi ekipman bilgileri servis notunda durur. Ekip yeni bir havuza gittiğinde neyle karşılaşacağını önceden bilir.",
+      "Bir sitenin birden fazla havuzu ya da otelin açık ve kapalı havuzu varsa her biri ayrı kayıtlarla izlenir; bütün ziyaretler müşterinin kayıtlarında tarih sırasıyla görünür."
+     ],
+     "liste": [
+      "Havuz ölçüsü / tip alanı",
+      "Ekipman ve filtre notu",
+      "Site ve otel için birden fazla havuz",
+      "Havuz bazında ziyaret geçmişi"
+     ]
+    },
+    {
+     "h2": "Haftalık rota, ölçüm ve kimyasal",
+     "p": [
+      "Günün İş Haritası bugün hangi havuzlara hangi ekibin gideceğini gösterir, Saha Takibi her ekibin hangi adımda olduğunu izler. Ekip mobil ekrandan kendi işlerini görür, adımı ilerletir, fotoğraf yükler. Ölçtüğü pH ve klor değerlerini servis notuna yazar; bir sonraki ziyarette değerlerin nasıl değiştiği görünür.",
+      "Kullanılan klor, pH düzenleyici, yosun önleyici ve topaklayıcı kayda malzeme kalemi olarak eklenir ve kimyasal ve ekipman stokundan düşer. Azalan kimyasal için stok uyarısı alırsınız; sezon ortasında depo boş kalmaz."
+     ],
+     "liste": [
+      "Günün İş Haritası ve Saha Takibi",
+      "Ekip mobil ekranı",
+      "pH ve klor ölçüm notu",
+      "Kimyasal stoktan düşer",
+      "Azalan kimyasal uyarısı"
+     ]
+    },
+    {
+     "h2": "Pompa arızası, keşif ve sezon açılışı",
+     "p": [
+      "Pompa ya da filtre arızasında ayrı bir servis kaydı açılır; takılan parça ve işçilik kalem olarak yazılır. Yeni bir müşteri için önce keşif kaydı açılır, havuz görülüp fiyat verildikten sonra düzenli bakım başlar.",
+      "Sezon açılışı ve kapanışı gibi büyük işler de servis kaydıdır; planlanan gün ve ekip yazılır, iş fotoğrafla teslim edilir. Ekip yola çıktığında müşteriye bilgi mesajı gidebilir; mesaj kanalları için [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasına bakın."
+     ],
+     "liste": [
+      "Pompa ve filtre arıza kaydı",
+      "Keşif kaydı",
+      "Sezon açılışı ve kapanışı",
+      "Yola çıktı mesajı"
+     ]
+    },
+    {
+     "h2": "Bakım paketi ve sonraki ziyaret",
+     "p": [
+      "Her kayıtta “Sonraki bakım” alanı vardır; bir sonraki ziyaretin günü burada durur. Sezonluk anlaşmaları ziyaret sayısı ve süresi olan bakım paketi olarak tanımlarsınız: örneğin haziran-eylül arası haftalık bakım. Her ziyarette bir hak düşer, kalan hak görünür.",
+      "Raporlarda hangi ayda ne kadar iş yapıldığı, ekiplerin iş dağılımı ve müşterilerin nereden geldiği görünür. Sektörün diğer sayfaları [havuz bakım sektör sayfasında](/sektor-havuz-bakim.html)."
+     ],
+     "liste": [
+      "Sonraki bakım günü",
+      "Sezonluk bakım paketi",
+      "Kalan ziyaret hakkı",
+      "İş ve ekip raporları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Havuz bakım programında her havuzun bilgileri ayrı tutulur mu?",
+     "Evet. Havuzun ölçüsü, tipi ve ekipman notu kayıtta durur; aynı müşterinin birden fazla havuzu ayrı kayıtlarla izlenir."
+    ],
+    [
+     "pH ve klor değerlerini nereye yazarım?",
+     "Her ziyaretin servis notuna. Önceki ziyaretlerin notları müşterinin kayıtlarında durduğu için değerlerin seyrini görürsünüz."
+    ],
+    [
+     "Kullanılan klorun stoktan düşmesi için ne yapmalıyım?",
+     "Klor ve diğer kimyasalları kayda malzeme kalemi olarak eklersiniz; stok kendiliğinden düşer."
+    ],
+    [
+     "Sezonluk bakım anlaşmasını nasıl tanımlarım?",
+     "Ziyaret sayısı ve süresi olan bir bakım paketi oluşturup müşteriye satarsınız. Her ziyarette bir hak düşer."
+    ],
+    [
+     "Ekip hangi havuza gideceğini nereden görür?",
+     "Mobil ekranından kendisine atanan işleri görür; yönetici bütün ekipleri Günün İş Haritası’nda izler."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "havuz bakım web sitesi",
+   "title": "Havuz Bakım Web Sitesi: Keşif Talepli Hazır Havuz Sitesi",
+   "description": "Havuz bakım web sitesi: düzenli bakım, temizlik, pompa ve filtre hizmetleri, sezon paketleri, havuz fotoğrafları ve keşif talep formu hazır gelir.",
+   "h1": "Havuz Bakım Web Sitesi",
+   "lead": "Düzenli bakım, havuz temizliği, ekipman bakımı ve sezon paketleri, kendi havuz fotoğraflarınız ve keşif formu hazır gelen havuz bakım sitesi.",
+   "giris_h2": "Havuzu olan biri bakım firmasını nasıl seçer?",
+   "giris": [
+    "Villasında ya da sitesinde havuzu olan biri bakım firması ararken önce suyun her zaman temiz kalıp kalmayacağını düşünür. Haftada kaç kez gelindiğini, kimyasalın fiyata dahil olup olmadığını ve pompa bozulduğunda kimin ilgileneceğini sorar. Site yönetimi ve oteller ise sezon boyunca düzenli hizmet ve faturalı çalışma ister. Havuz bakım web sitesi bu sorulara cevap verecek şekilde hazırlanır: hizmetler, paket içerikleri, bakım yaptığınız havuzların fotoğrafları ve keşif talebi.",
+    "Site firmanızın paneline bağlıdır. Ziyaretçi formda havuzun yerini, yaklaşık ölçüsünü, tipini ve istediği hizmeti yazar; talep panelde listelenir. Siz keşfe gidip fiyat verir, anlaşınca servis kaydı açarsınız. Talep kendiliğinden onaylanmaz, rotanıza uygun günü siz belirlersiniz. Sezon başında gelen yoğun talepleri böylece kaçırmadan sıraya koyar, aynı bölgedeki havuzları aynı güne toplarsınız. Talebin kayda dönüştükten sonra haftalık ziyaretlerde nasıl izlendiği [havuz bakım programı](/havuz-bakim-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve sezon paketleri",
+     "p": [
+      "Düzenli havuz bakımı, havuz temizliği, pompa ve filtre bakımı, sezon açılışı ve kapanışı, keşif gibi hizmetleri ayrı kartlarla gösterirsiniz. Paketlerde haftalık ziyaret sayısını, kimyasalın dahil olup olmadığını ve ekipman arızasının nasıl ücretlendirildiğini yazmak müşterinin karşılaştırmasını kolaylaştırır.",
+      "Villa, site ve otel havuzları için ayrı açıklamalar yazabilirsiniz; otel müşterisi faturalı ve sözleşmeli çalışmayı, villa sahibi ise yokken havuzun kimde olduğunu merak eder. Her kartın yazısı, yazı tipi ve görseli panelden değiştirilir."
+     ],
+     "liste": [
+      "Düzenli bakım ve temizlik kartları",
+      "Sezon açılışı ve kapanışı",
+      "Paket içeriği açıklaması",
+      "Villa, site ve otel açıklamaları"
+     ]
+    },
+    {
+     "h2": "Bakım yaptığınız havuzların fotoğrafları",
+     "p": [
+      "Galeriye bakımını yaptığınız havuzların kendi çektiğiniz fotoğraflarını koyarsınız; temadaki örnek görseller sizinkilerle değişir. Yeşillenmiş bir havuzun temizlik öncesi ve sonrası görüntüsü işinizi en kısa yoldan anlatır. Gece aydınlatması açık bir havuz fotoğrafı da otel ve site yöneticilerinin dikkatini çeker.",
+      "Hakkımızda bölümünde ekibinizi, kullandığınız ekipmanı ve çalıştığınız bölgeleri anlatırsınız; sezon dışında hangi hizmetleri sürdürdüğünüzü de buraya ekleyebilirsiniz. Sosyal medya hesaplarınız alt bilgide yer alır."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "Önce ve sonra görselleri",
+      "Hakkımızda ve ekip",
+      "Çalışılan bölgeler"
+     ]
+    },
+    {
+     "h2": "Keşif formu ve mobil görünüm",
+     "p": [
+      "Telefondan girenler için ekranın altında arama ve keşif talebi düğmeleri sabit durur. Formda havuzun adresi, ölçüsü, tipi ve istenen hizmet sorulur; alanları işinize göre panelden düzenlersiniz.",
+      "Sitede canlı destek sohbeti açarsanız ziyaretçi “haftada kaç kez geliyorsunuz?” gibi sorularını yazar, siz panelden cevaplarsınız. Talep geldiğinde müşteriye “talebiniz alındı” mesajı gönderilebilir."
+     ],
+     "liste": [
+      "Ekranın altında arama ve keşif",
+      "Havuz ölçüsü ve tipi soran form",
+      "Canlı destek sohbeti",
+      "Talep alındı mesajı"
+     ]
+    },
+    {
+     "h2": "Ürün satışı, alan adı ve yasal metinler",
+     "p": [
+      "Havuz kimyasalı, test kiti ya da robot süpürge satmak isterseniz mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım gelir, sipariş panelde listelenir, stok kimyasal ve ekipman stokundan düşer.",
+      "Havuz firmanızın alan adı panelden siteye bağlanır. KVKK aydınlatma metni ve çerez bildirimi hazırdır; sayfa başlıkları ve SEO alanları her sayfada ayrıdır. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), sektörün diğer sayfaları için [havuz bakım sektör sayfası](/sektor-havuz-bakim.html)."
+     ],
+     "liste": [
+      "Kimyasal ve ekipman satışı",
+      "Ürün sayfası, sepet, Hesabım",
+      "Kendi alan adınız",
+      "KVKK, çerez ve SEO alanları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Havuz bakım web sitesinden gelen keşif talebi nereye düşer?",
+     "Panelinize. Talep havuzun adresi, ölçüsü ve istenen hizmetle listelenir; siz keşif gününü belirleyip kayda çevirirsiniz."
+    ],
+    [
+     "Paket fiyatlarını sitede göstermek zorunda mıyım?",
+     "Hayır. İsterseniz başlangıç fiyatı yazarsınız, isterseniz yalnızca paket içeriğini anlatıp fiyatı keşiften sonra verirsiniz."
+    ],
+    [
+     "Havuz kimyasalı satabilir miyim?",
+     "Mağaza bölümünü açarak ürün sayfası, sepet ve sipariş takibini kullanırsınız; satılan ürün stoktan düşer."
+    ],
+    [
+     "Sitedeki yazı ve fotoğrafları kendim değiştirebilir miyim?",
+     "Evet. Her bölümün metni, yazı tipi ve görseli panelden düzenlenir."
+    ],
+    [
+     "Site üzerinden aranmak için ne yapmam gerekir?",
+     "Ziyaretçi sitedeki arama düğmesine dokunduğunda telefonunuz çalar. Depo adresiniz ve sezon içi çalışma saatleriniz iletişim bölümünde görünür."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "havuz bakım muhasebe programı",
+   "title": "Havuz Bakım Muhasebe Programı: Sezon Geliri ve Kimyasal",
+   "description": "Havuz bakım muhasebe programı: sezonluk paket geliri, site ve otel ödemeleri, kimyasal ve ekipman gideri, ekip primi, kâr-zarar ve KDV raporu.",
+   "h1": "Havuz Bakım Muhasebe ve Kasa Programı",
+   "lead": "Sezonluk bakım paketleri, tek seferlik temizlik ve arıza işleri, kimyasal alımı ve araç gideri aynı panelde. Kışın hangi gelirle geçineceğinizi önceden görürsünüz.",
+   "giris_h2": "Havuz bakımında para yazın kazanılır, kışın harcanır",
+   "giris": [
+    "Havuz bakım firmasının cirosunun büyük kısmı mayıs ile ekim arasında gelir. Villa sahipleri sezonluk paketi peşin ya da birkaç taksitte öder, site yönetimleri ve oteller ay sonunda faturayla öder, arıza ve sezon açılışı gibi işler ayrıca ücretlendirilir. Gider tarafında klor, pH düzenleyici ve yosun önleyici gibi kimyasallar, pompa ve filtre parçaları, araç yakıtı ve sezonluk ekip maaşları vardır. Kış aylarında gelir düşer ama kira, sigorta ve sabit giderler sürer; yazın tutulmayan bir hesap kışın sıkıntı yaratır.",
+    "Panelde ödeme servis kaydının içinde alınır; iş Tamamlandı adımına gelmeden tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Sezonluk paket satıldığı gün gelir olarak yazılır, haftalık ziyaretlerde paketin hakkı düşer. Ödeme girilmeden kayıt kapanmaz. Giderler de aynı yere girildiğinde ay ay kâr-zarar ve nakit akışı çıkar; sezon sonunda kışı karşılayacak parayı görürsünüz. Haftalık ziyaretlerin ve ekiplerin planlanması [havuz bakım programı](/havuz-bakim-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Sezonluk paket ve tek seferlik işler",
+     "p": [
+      "Sezonluk bakım paketi ziyaret sayısı ve süresiyle tanımlanır; müşteriye satıldığında tutarı “Bakım Paketi” geliri olarak kasaya yazılır. Paket dışında kalan arıza, sezon açılışı ya da yeşillenmiş havuzun temizliği gibi işler ayrı servis kaydında, iş ve malzeme kalemleriyle ücretlendirilir.",
+      "Ödemede nakit, kart ya da havale seçilir. Eksik ödenen ziyaretin kalanı kayıtta yazılı kalır, kayıt ödemesi kalan listesinde görünür. Yazlıkçı müşterinin sezon sonunda ülkesine ya da şehrine dönmeden önce kalan borcunu kapatması için listeye bakmanız yeterlidir."
+     ],
+     "liste": [
+      "Sezonluk paket geliri",
+      "Paket dışı iş kalemleri",
+      "Nakit, kart, havale ayrımı",
+      "Ödenmemiş ziyaret ve bekleyen tahsilat"
+     ]
+    },
+    {
+     "h2": "Site, otel ve bekleyen ödemeler",
+     "p": [
+      "Site yönetimleri ve otellerin her bakım ziyareti ayrı bir kayıttır ve ay sonunda toplu tahsil edilir. O güne kadar ziyaretler ödemesi kalan filtresinde durur, bekleyen tahsilat toplamı ekranın başında görünür.",
+      "Paket bitişi yaklaşan müşterilere yenileme hatırlatması gönderebilirsiniz; ertesi sezonun anlaşmalarını erkenden konuşmak için bu liste iyi bir başlangıçtır. Faturalar panelde hazırlanır ve anlaştığınız entegratöre aktarılır."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Paket yenileme hatırlatması",
+      "Fatura entegratöre aktarılır"
+     ]
+    },
+    {
+     "h2": "Kimyasal, parça ve sezon giderleri",
+     "p": [
+      "Klor, pH düzenleyici, topaklayıcı ve filtre kumu gibi ürünler kimyasal ve ekipman stokunda tutulur; ziyarette kullanılan ürün stoktan düşer, azalan ürün için uyarı alırsınız. Toplu kimyasal alımı gider olarak girilir.",
+      "Araç yakıtı, sezonluk ekip maaşı, depo kirası gibi giderler kategoriyle kaydedilir, sabit olanlar bir kez tanımlanır. Kasa, banka ve POS için ayrı hesaplar açılır; bankanın CSV ekstresi panele yüklenebilir."
+     ],
+     "liste": [
+      "Kimyasal ve ekipman stoku",
+      "Kimyasal alımı gideri",
+      "Sezonluk maaş ve araç gideri",
+      "Sezon havalelerini CSV ekstreyle alma"
+     ]
+    },
+    {
+     "h2": "Ekip primi, bütçe ve müşavir",
+     "p": [
+      "Ekip primi tamamlanan ziyaretlerden hesaplanır, oranı siz belirlersiniz. Sezon başında bütçe ve hedef girip gerçekleşenle karşılaştırırsınız; KDV raporu her ay hazırdır.",
+      "Yasal defterler ve vergi beyannameleri müşavirinizin sorumluluğunda kalır. Müşavirinize salt okunur erişim bağlantısı verir ya da aylık Excel paketini gönderirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Ekip bazında prim",
+      "Sezon bütçesi ve hedef",
+      "KDV raporu",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Havuz bakım muhasebe programında sezonluk paket nasıl kaydedilir?",
+     "Paket satıldığı gün gelir olarak kasaya yazılır. Haftalık ziyaretlerde ayrıca tahsilat yapılmaz, paketin hakkı düşer."
+    ],
+    [
+     "Paket dışındaki pompa arızasını nasıl ücretlendiririm?",
+     "Arıza için ayrı servis kaydı açılır; işçilik ve parça kalem olarak yazılır, tahsilat o kayıtta alınır."
+    ],
+    [
+     "Kimyasal giderini sezon sonunda görebilir miyim?",
+     "Kimyasal alımları gider olarak girilir; raporda ay ay ve kategori bazında toplanır. Böylece gelecek sezonun paket fiyatını gerçek maliyete göre belirlersiniz."
+    ],
+    [
+     "Kış aylarındaki giderleri nasıl izlerim?",
+     "Sabit giderler her ay kaydedilir; nakit akışı raporu sezon gelirinin kış giderlerini nasıl karşıladığını gösterir."
+    ],
+    [
+     "Program e-fatura keser mi?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır; faturayı entegratörünüz düzenler."
+    ]
+   ]
+  }
+ }
+}

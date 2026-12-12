@@ -1,0 +1,289 @@
+{
+ "k": "ayakkabi_tamir",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "ayakkabı tamir programı": 0,
+   "ayakkabı tamircisi programı": 0,
+   "ayakkabı tamiri takip programı": 0,
+   "ayakkabı tamir yazılımı": 0,
+   "ayakkabı tamiri randevu programı": 0
+  },
+  "web": {
+   "ayakkabı tamiri web sitesi": 0,
+   "ayakkabı tamircisi web sitesi": 0
+  },
+  "muh": {
+   "ayakkabı tamir muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "ayakkabı tamir programı",
+   "title": "Ayakkabı Tamir Programı: Tamir Kaydı, Fiş ve Hazır Mesajı",
+   "description": "Ayakkabı tamir programı: etiket numaralı tamir kaydı, teslim fotoğrafı, inceleme sonrası fiyat onayı, tezgâh takibi, hazır mesajı ve malzeme stoku tek panelde.",
+   "h1": "Ayakkabı Tamir ve Kundura Atölyesi Programı",
+   "lead": "Gelen her ayakkabı, çanta ya da kemer etiket numarası, fotoğrafı ve yapılacak işlemle kaydedilir. Fiyat inceleme sonrası bildirilir, iş hazır olunca müşteriye mesaj gider.",
+   "giris_h2": "Raftaki ayakkabıların hangisi kimin?",
+   "giris": [
+    "Ayakkabı tamircisinin rafı haftanın sonunda dolup taşar: taban yapıştırılacak spor ayakkabılar, topuğu değişecek kadın ayakkabıları, boyanacak botlar, fermuarı bozuk çantalar, delik açılacak kemerler. Her birinin üstünde küçük bir kâğıt, kâğıdın üstünde bir isim ya da numara vardır. Yoğun bir günde kâğıt düşer, müşteri fişini kaybeder, iki benzer siyah bot karışır. Fiyatı söylenmeden yapılan işte müşteri “bu kadar tutacağını bilmiyordum” der, önceden var olan çizik tezgâhta tartışma konusu olur.",
+    "OnlineKaydet’in ayakkabı tamir programında her ayakkabı bir tamir kaydı olarak açılır ve Teslim alındı, İnceleme, Müşteri onayı, Çalışılıyor, Hazır / teslim edildi adımlarından geçer; vazgeçilen iş “İptal” olarak ayrılır. Kayıtta müşteri, işi yapan usta, teslim tarihi, işlem türü (taban yapıştırma, topuk değişimi gibi), renk ve numara, etiket numarası ve tahmini teslim günü yazılır. Müşteri adı, telefonu ya da etiket numarasıyla aradığınızda ayakkabı rafta saniyeler içinde bulunur. Tahmini teslim gününü yazmak da müşteriye verdiğiniz sözü unutmamanızı sağlar."
+   ],
+   "bolumler": [
+    {
+     "h2": "Teslim alırken fotoğraf ve teslim fişi",
+     "p": [
+      "Ayakkabıyı teslim alırken kontrol listesi doldurulur: teslim alırken fotoğraf çekildi, fiyat müşteriye bildirildi, teslimden önce kontrol edildi. Önceden var olan çizik, yırtık ya da boya atması fotoğrafla kayıtta durur.",
+      "Müşteriye etiket numaralı bir teslim fişi verilir; aynı numara ayakkabının etiketine yazılır. Bir müşteri üç çift getirdiyse hepsi aynı kayıtta ayrı satır olarak tutulur."
+     ],
+     "liste": [
+      "Teslimde fotoğraf",
+      "Etiket numaralı teslim fişi",
+      "Renk, numara ve işlem türü",
+      "Çok çift tek kayıtta"
+     ]
+    },
+    {
+     "h2": "İnceleme sonrası fiyat ve müşteri onayı",
+     "p": [
+      "Bazı işlerin fiyatı ancak ayakkabı açılınca belli olur: taban tamamen mi değişecek, yoksa yapıştırmak yeter mi? Kayıt İnceleme adımındayken ustanın notu yazılır, fiyat belirlenir ve müşteriye bildirilir.",
+      "Müşteri onay verince kayıt Müşteri onayı adımına geçer ve iş başlar. Pahalı bir işlem için yazılı fiyat istenirse “Tamir Teklifleri” bölümünden teklif hazırlarsınız; ayrıntı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Usta inceleme notu",
+      "Fiyat onaydan önce bildirilir",
+      "Onaysız iş başlamaz",
+      "Yazılı tamir teklifi"
+     ]
+    },
+    {
+     "h2": "Tezgâh takibi ve bugünkü teslimler",
+     "p": [
+      "“Tezgâh Takibi” ekranı hangi işin incelemede, hangisinin çalışılıyor ya da hazır olduğunu gösterir. “Bugünkü Teslimler” o gün hazır olması gerekenleri sıralar; tahmini günü geçmiş iş listede öne çıkar.",
+      "Birden fazla usta çalışıyorsa her iş bir ustaya atanır. Boya ve ortopedik tadilat gibi özen isteyen işler ilgili ustaya verilir, kimin elinde kaç iş olduğu görünür."
+     ],
+     "liste": [
+      "İnceleme, çalışılıyor, hazır durumları",
+      "Günlük teslim listesi",
+      "Geciken iş öne çıkar",
+      "Ustaya iş atama"
+     ]
+    },
+    {
+     "h2": "Hazır mesajı, malzeme ve ödeme",
+     "p": [
+      "İş hazır olduğunda müşteriye “ayakkabınız hazır” mesajı gönderirsiniz; metin hazırdır ve düzenlenir. Mesaj kendi SMS sağlayıcınız ya da WhatsApp bağlantınızla gider; ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında.",
+      "Taban, topuk, yapıştırıcı, boya ve fermuar “Malzeme Stoku” bölümünde tutulur. Teslimde ödeme alınır; paranın tarafı [ayakkabı tamir muhasebe programı](/ayakkabi-tamir-muhasebe-programi.html) sayfasında anlatılır."
+     ],
+     "liste": [
+      "Düzenlenebilir hazır mesajı",
+      "Kendi SMS ve WhatsApp bağlantınız",
+      "Taban, topuk, boya stoku",
+      "Usta bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Ayakkabı tamir programında çanta ve kemer tamiri de kaydedilir mi?",
+     "Evet. İşlem türüne çanta fermuarı, sap dikişi ya da kemer deliği gibi işleri yazarsınız; kayıt aynı adımlardan geçer."
+    ],
+    [
+     "Fiyatı bilmeden ayakkabıyı teslim alabilir miyim?",
+     "Evet. Kayıt İnceleme adımında bekler; fiyatı belirleyip müşteriye bildirdikten ve onay aldıktan sonra işe başlarsınız."
+    ],
+    [
+     "Uzun süredir almaya gelmeyen müşterileri görebilir miyim?",
+     "Hazır adımında bekleyen kayıtlar listede durur. Bekleyenlere hatırlatma mesajı gönderirsiniz."
+    ],
+    [
+     "Teslim fişini kaybeden müşterinin ayakkabısını nasıl bulurum?",
+     "Müşteri adı ya da telefonuyla arama yaparsınız; kayıtta etiket numarası ve teslim fotoğrafı görünür."
+    ],
+    [
+     "Kapıdan ayakkabı alıyorum, adres kaydedilir mi?",
+     "Evet. Kayıttaki adres alanına alım adresini yazar, o günün alım listesini çıkarırsınız."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "ayakkabı tamiri web sitesi",
+   "title": "Ayakkabı Tamiri Web Sitesi: Hizmetler, Fiyat ve Konum",
+   "description": "Ayakkabı tamiri web sitesi: taban, topuk, boya, çanta ve kemer hizmetleri, fiyat listesi, önce-sonra galerisi, konum ve iletişim formu panelden yönetilir.",
+   "h1": "Ayakkabı Tamiri Web Sitesi",
+   "lead": "Taban, topuk, boya, çanta ve kemer hizmetleri, fiyat listesi, önce ve sonra fotoğrafları ile adres hazır gelen site. Gelen talepler atölyenizin paneline düşer.",
+   "giris_h2": "Ayakkabısı bozulan kişi sitenizde ne arar?",
+   "giris": [
+    "Sevdiği botun tabanı ayrılan, topuğu kırılan ya da çantasının fermuarı bozulan kişi önce “tamir edilir mi?” diye düşünür, sonra yakında bir tamirci arar. Sitenize girdiğinde yaptığınız işlerin listesine, kabaca fiyatlara, atölyenin nerede olduğuna ve ne zaman açık olduğuna bakar. Yapılmış işlerin fotoğrafları ona ustalığınızı gösterir. Bunlar yoksa ayakkabıyı atıp yenisini almayı düşünür ya da haritadaki bir sonraki tamirciye geçer. Bir ayakkabıyı tamir ettirmek çoğu zaman yenisini almaktan ucuzdur; siteniz bunu ziyaretçiye gösterir.",
+    "OnlineKaydet’in ayakkabı tamiri web sitesi hizmetler, fiyat listesi, galeri, konum ve iletişim bölümleriyle gelir. Site atölyenizin paneline bağlıdır; ziyaretçinin formdan bıraktığı talep [ayakkabı tamir programındaki](/ayakkabi-tamir-randevu-programi.html) talepler listesine düşer. Siz müşteriyi arar, ayakkabıyı ne zaman getirebileceğini konuşursunuz. Talep kendiliğinden tamir kaydına dönüşmez; ayakkabı atölyeye geldiğinde, fotoğrafı çekilip etiketlendiğinde kaydı siz açarsınız. Böylece telefonla, siteden ya da dükkâna uğrayarak gelen işler aynı listede toplanır ve kimseye dönmeyi unutmazsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve fiyat listesi",
+     "p": [
+      "Taban yapıştırma, pençe, topuk değişimi, boya ve cila, fermuar değişimi, genişletme, çanta ve kemer tamiri gibi işleri ayrı başlıklarda anlatırsınız. Her işin yanına başlangıç fiyatı yazabilir ya da fiyatın inceleme sonrası belli olduğunu belirtebilirsiniz.",
+      "Fiyatları panelden değiştirirsiniz, kaydettiğinizde sitede görünür. Yaklaşık hazır olma süresini yazmak müşterinin ilk sorusunu baştan cevaplar. Ortopedik tadilat ya da deri ceket boyası gibi uzmanlık isteyen işleri ayrıca vurgulamak, sizi sıradan bir tamirciden ayırır."
+     ],
+     "liste": [
+      "Taban, topuk, boya, fermuar",
+      "Çanta ve kemer tamiri",
+      "Başlangıç fiyatı ya da inceleme notu",
+      "Yaklaşık hazır olma süresi"
+     ]
+    },
+    {
+     "h2": "Önce ve sonra galerisi",
+     "p": [
+      "Tabanı ayrılmış bir botun tamir öncesi ve sonrası fotoğrafı uzun bir tanıtım yazısından daha çok şey anlatır. Galeriye bu fotoğrafları telefonunuzdan yüklersiniz.",
+      "Boyası atmış deri ceket, yeni topuk takılmış stiletto, fermuarı değişmiş çanta: her iş türü için birkaç örnek koymak ziyaretçinin kendi ayakkabısının tamir edilebileceğini görmesini sağlar. Fotoğrafı çekerken ayakkabıyı aynı açıdan ve aynı ışıkta çekmek farkı daha net gösterir."
+     ],
+     "liste": [
+      "Önce ve sonra fotoğrafları",
+      "Telefondan yükleme",
+      "İş türüne göre örnekler",
+      "Galeri panelden güncellenir"
+     ]
+    },
+    {
+     "h2": "İletişim formu ve mobil görünüm",
+     "p": [
+      "İletişim formunda ziyaretçi adını, telefonunu ve ayakkabısının sorununu yazar. Mobil görünümde ekranın altında sabit arama ve talep düğmeleri bulunur; ziyaretçi formu telefondan bir dakikada doldurur.",
+      "Gelen talepler panelde listelenir; ziyaretçinin hangi kanaldan geldiği raporlarda görünür. Canlı destek sohbeti açıksa “bu çanta tamir edilir mi?” sorusu yazarak sorulur."
+     ],
+     "liste": [
+      "Sorun yazılan iletişim formu",
+      "Mobilde arama ve talep düğmesi",
+      "Talepler panelde",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Konum, çalışma saatleri, alan adı",
+     "p": [
+      "Ayakkabı tamircisi çoğunlukla çarşıda ya da bir pasajın içindedir; iletişim bölümündeki harita ve tarif müşterinin sizi bulmasını kolaylaştırır. Çalışma saatlerini ve öğle arasını yazarsınız. Her bölümün metnini, yazı tipini ve görselini panelden değiştirirsiniz. Pasajın hangi girişinden, kaçıncı kattan ulaşıldığını yazmak ilk kez gelen müşterinin işini kolaylaştırır.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK ve çerez metinleri hazır gelir. Hazır temalar [ayakkabı tamiri sektör sayfasında](/sektor-ayakkabi-tamir.html), yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Harita ve yol tarifi",
+      "Çalışma saatleri",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Ayakkabı tamiri web sitesinde fiyat yazmak zorunda mıyım?",
+     "Hayır. İsterseniz başlangıç fiyatı yazarsınız, istemezseniz fiyatın inceleme sonrası belli olduğunu belirtirsiniz."
+    ],
+    [
+     "Müşteri ayakkabısının fotoğrafını gönderebilir mi?",
+     "Formda sorunu yazar; fotoğrafı göstermek isterse WhatsApp bağlantınızdan size ulaşır ya da ayakkabıyı atölyeye getirir."
+    ],
+    [
+     "Müşteri tamirin bittiğini siteden mi öğrenir?",
+     "Hayır. İş hazır olduğunda panelden müşteriye mesaj gönderirsiniz."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü, alt bilgi ve altta sabit arama ile talep düğmeleri vardır."
+    ],
+    [
+     "Kendi alan adımı kullanabilir miyim?",
+     "Evet. Alan adınızı panelden bağlarsınız; adımlar [alan adı bilgi sayfasında](/bilgi-alan-adi.html) anlatılır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "ayakkabı tamir muhasebe programı",
+   "title": "Ayakkabı Tamir Muhasebe Programı: Kasa, Malzeme, Gider",
+   "description": "Ayakkabı tamir muhasebe programı: işçilik ve malzeme kalemleri, teslimde tahsilat, açık borç, malzeme alımı, kira ve usta primi, gün sonu kasası tek panelde.",
+   "h1": "Ayakkabı Tamir Muhasebe Programı",
+   "lead": "Her tamir kaydında işçilik ve malzeme ayrı yazılır, ödeme teslimde alınır. Gün sonunda kasa sayımı, ay sonunda gelir ve gider aynı ekranda.",
+   "giris_h2": "Küçük tutarlar, çok iş: kasa nerede kaçar?",
+   "giris": [
+    "Ayakkabı tamircisinde tek bir iş çoğunlukla küçük bir tutardır, ama gün içinde onlarca iş tezgâhtan geçer. Bir topuk değişimi, iki taban yapıştırma, bir boya, bir çanta fermuarı. Bazı müşteriler bırakırken kapora verir, bazıları alırken öder, tanıdık esnaf “sonra veririm” der. Gider tarafında taban ve topuk malzemesi, yapıştırıcı, boya, fermuar, makine bakımı, kira ve elektrik vardır. Bunlar defterde birikince ay sonunda gerçekte ne kazandığınızı kestirmek zorlaşır. Hangi işin kârlı, hangisinin emeğine değmediği de belli olmaz.",
+    "OnlineKaydet’te ödeme tamir kaydının içinde alınır. Kayıtta yapılan işlemler, parça ve malzeme, işçilik ayrı kalemler olarak yazılır; nakit, kart ya da havale seçilir. Kapora alındıysa kalan tutar kayıtta görünür, teslimde kalan alınır. İş ve tezgâh tarafı [ayakkabı tamir programında](/ayakkabi-tamir-randevu-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Böylece hangi işlem türünün kasaya ne getirdiği ayın sonunda tek raporda görünür. Tanıdık esnafın ödemesi kalan işleri de ödemesi kalan filtresinde tek listede durur."
+   ],
+   "bolumler": [
+    {
+     "h2": "İşçilik ve malzeme kalemleri",
+     "p": [
+      "Tamir kaydında topuk değişimi için kullanılan topuk malzeme kalemi, ustanın emeği işçilik kalemi olarak girilir. Müşteriye verilen fiş bu ayrımı gösterir; “neden bu kadar” sorusu baştan cevaplanır. Aynı işlem türünün farklı müşterilerde ne kadar tuttuğunu da geçmiş kayıtlardan görürsünüz.",
+      "Taban, topuk, yapıştırıcı, boya ve fermuar “Malzeme Stoku” bölümünde tutulur. Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Bir ay boyunca hangi malzemeye ne kadar para verdiğinizi gider raporunda görürsünüz."
+     ],
+     "liste": [
+      "Yapılan işlemler kalemi",
+      "Parça ve malzeme kalemi",
+      "İşçilik kalemi",
+      "Tedarikçi ödemeleri gider olarak"
+     ]
+    },
+    {
+     "h2": "Kapora, teslimde ödeme ve açık borç",
+     "p": [
+      "Pahalı bir işte bırakırken kapora alırsanız tutar kayda girer, kalan kayıtta görünür. Ayakkabısını alıp sonra ödeyecek tanıdık esnafın borcu kayıtta ve ödemesi kalan kayıtlar listesinde durur.",
+      "Tahsilat yaptığınızda müşteriye makbuz verebilirsiniz; ücretsiz [tahsilat makbuzu](/tahsilat-makbuzu.html) aracı da bunun için var. Uzun süre almaya gelinmeyen hazır işler ayrı listede görünür. Kapora ve kalan ödeme aynı kaydın geçmişinde tarihleriyle görünür; müşteri sorduğunda ne zaman ne ödediğini hemen söylersiniz."
+     ],
+     "liste": [
+      "Kapora ve kalan tutar",
+      "Ödemesi kalan kayıtlar listesi",
+      "Tahsilat makbuzu",
+      "Bekleyen hazır işler"
+     ]
+    },
+    {
+     "h2": "Kasa, gider ve usta primi",
+     "p": [
+      "Gün sonunda kasa sayımı girilir; nakit, kart ve havale toplamları ayrı görünür. Kasadaki parayı bankaya yatırdığınızda hesaplar arası virmanı tek adımda girersiniz.",
+      "Kira, elektrik ve sabit maaşlar sabit gider olarak bir kez tanımlanır. Ustaya yüzde prim veriyorsanız oranı panelde belirlersiniz; prim tamamlanan işlerden hesaplanır. Kâr-zarar raporu ayın sonucunu gösterir. Nakit akışı raporu ise önümüzdeki haftalarda kira ve tedarikçi ödemelerinin kasaya nasıl yansıyacağını gösterir."
+     ],
+     "liste": [
+      "Gün sonu kasa sayımı",
+      "Sabit gider tanımı",
+      "Usta primi",
+      "Kâr-zarar raporu"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Fatura isteyen müşteriye fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz; KDV raporu ve dönem kilidi hazırdır. Müşavirinizin her ay sizden ayrı ayrı belge istemesi böylece azalır."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Ayakkabı tamir muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Tahsilat, malzeme ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Kapora aldığım işi nasıl izlerim?",
+     "Kapora kayda girer, kalan tutar kayıtta görünür; teslimde kalanı alıp ödemeyi tamamlarsınız."
+    ],
+    [
+     "Malzeme maliyetini işçilikten ayırabilir miyim?",
+     "Evet. Her tamir kaydında malzeme ve işçilik ayrı kalem olarak yazılır."
+    ],
+    [
+     "Tedarikçiye olan borcumu görebilir miyim?",
+     "Ayrı bir tedarikçi defteri yok; alımları gider olarak, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+    ],
+    [
+     "Usta primi otomatik hesaplanır mı?",
+     "Oranı siz belirlersiniz; prim, ustaya atanan ve tamamlanan işlerden hesaplanır."
+    ]
+   ]
+  }
+ }
+}

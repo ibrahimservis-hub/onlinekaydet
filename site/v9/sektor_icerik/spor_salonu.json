@@ -1,0 +1,295 @@
+{
+ "k": "spor_salonu",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "spor salonu programı": 140,
+   "spor salonu yazılımı": 50,
+   "spor salonu üye takip programı": 30,
+   "spor salonu takip programı": 20,
+   "spor salonu yönetim programı": 10,
+   "pilates stüdyosu programı": 0,
+   "pilates randevu programı": 0
+  },
+  "web": {
+   "spor salonu sitesi": 30,
+   "spor salonu web sitesi": 20,
+   "pilates stüdyosu web sitesi": 0
+  },
+  "muh": {
+   "spor salonu muhasebe programı": 0,
+   "pilates stüdyosu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "spor salonu yazılımı",
+   "title": "Spor Salonu Yazılımı: Üye Takip ve Ders Randevu Programı",
+   "description": "Spor salonu yazılımı: üye kaydı, üyelik paketi, taksit planı, yoklama ve devamsızlık, grup dersi ve birebir antrenman randevusu, antrenör primi tek panelde.",
+   "h1": "Spor Salonu ve Pilates Stüdyosu Yazılımı",
+   "lead": "Üyelikleri, taksitleri, grup derslerini ve birebir antrenmanları aynı yerden yönetin. Ödemesi geciken ve derse gelmeyi bırakan üyeyi listeden görün.",
+   "giris_h2": "Salonda üye ve ders takibi neden dağılır?",
+   "giris": [
+    "Spor salonunda ve pilates stüdyosunda iş iki katmanda yürür. Bir yanda aylık ya da üç aylık üyelikler, taksitle ödenen paketler ve dondurma talepleri vardır. Öbür yanda reformer grubu, sabah fonksiyonel dersi, birebir antrenman ve yeni gelen birinin deneme seansı aynı saatlere sıkışır. Üyelik bilgisi bir Excel dosyasında, ders listesi WhatsApp grubunda, taksit notu kasadaki defterde durunca kimin ödemesinin geçtiği ve kimin üç haftadır gelmediği ancak ay sonunda fark edilir.",
+    "OnlineKaydet’in spor salonu yazılımı bu iki katmanı ayırır ama aynı panelde tutar. Üyelik tarafında her üyenin programı, kayıt tarihi, toplam ücreti, taksitleri ve yoklaması üye kartında birikir; durum aktif, donduruldu, mezun ya da ayrıldı olarak işaretlenir. Ders tarafında grup dersi, birebir antrenman ve deneme seansı antrenör, salon ya da alan, tarih ve saat ile randevu olarak açılır. Randevu “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Üye kartı, taksit ve dondurma",
+     "p": [
+      "Panelde üyeleri program ya da sınıf adıyla kaydedersiniz: “12 ders reformer”, “3 aylık serbest kullanım” gibi. Toplam ücreti girer, taksitleri vade ve tutarla yazarsınız; ödenen taksiti işaretlediğinizde kalan borç kendiliğinden düşer.",
+      "Üye ayaklandığında ya da tatile çıktığında durumunu donduruldu yaparsınız; geri döndüğünde aktif olarak açarsınız. Listede “Gecikmiş ödemesi olanlar” süzgeci, vadesi geçmiş taksiti olan üyeleri tek ekranda gösterir."
+     ],
+     "liste": [
+      "Program ya da sınıf adı",
+      "Kayıt tarihi ve toplam ücret",
+      "Vade ve tutarlı taksit planı",
+      "Aktif, donduruldu, mezun, ayrıldı",
+      "Gecikmiş ödeme süzgeci"
+     ]
+    },
+    {
+     "h2": "Yoklama ve devamsızlık",
+     "p": [
+      "Her ders için üyenin kartına tarih ve durum yazarsınız: geldi, gelmedi ya da izinli. Kısa bir not da eklenebilir, örneğin “dizinden şikâyetçi, hafif program”.",
+      "“3+ devamsızlık” süzgeci derse gelmeyi bırakan üyeleri gösterir. Bu listeye bakıp antrenörün kısa bir mesaj atması, üyeliği bitmeden kaybedilen üyeyi geri kazanmanın en kolay yoludur."
+     ],
+     "liste": [
+      "Geldi, gelmedi, izinli",
+      "Yoklamaya kısa not",
+      "3+ devamsızlık süzgeci",
+      "Kalan borç ve devamsızlık aynı satırda"
+     ]
+    },
+    {
+     "h2": "Grup dersi, birebir ve deneme seansı",
+     "p": [
+      "Günün Dersleri ekranında her antrenörün günü ayrı görünür. Grup dersi, birebir antrenman ve deneme seansı ayrı iş türleri olarak açılır; süreyi dakika olarak, salon ya da alanı seçerek girersiniz, randevuya üyelik paketini de yazarsınız.",
+      "Deneme seansına gelen kişinin sizi nereden bulduğu müşteri kaynağı alanına işaretlenir. Ay sonunda hangi kanalın üyeye dönüştüğünü raporlardan görürsünüz."
+     ],
+     "liste": [
+      "Antrenör bazında takvim",
+      "Salon ya da alan seçimi",
+      "Üyelik paketi alanı",
+      "Deneme seansı ve müşteri kaynağı",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Hatırlatma, prim ve programlar sayfası",
+     "p": [
+      "Dersten bir gün önce hatırlatma mesajı gidebilir; uzun süredir gelmeyen üyeye de mesaj atabilirsiniz. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gönderilir. Birebir antrenmanlardan antrenör primi kişi bazında tanımladığınız oranla hesaplanır.",
+      "Panelde yayına aldığınız programlar sitenizde “Programlarımız” sayfasında ücreti, süresi ve gün saatiyle görünür. Site tarafı [spor salonu web sitesi](/spor-salonu-web-sitesi.html) sayfasında, sektörün tüm özellikleri [spor salonu ve pilates](/sektor-spor-salonu.html) sayfasında."
+     ],
+     "liste": [
+      "Ders hatırlatma mesajı",
+      "Uzun süredir gelmeyene mesaj",
+      "Kişi bazında antrenör primi",
+      "Programlar sitede yayında"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Spor salonu yazılımında kalan ders hakkı kendiliğinden düşer mi?",
+     "Ders hakkı için ayrı bir sayaç yoktur. Üyenin aldığı paketi program adına ve üyelik paketi alanına yazarsınız; kaç derse geldiğini yoklama kayıtlarından görürsünüz."
+    ],
+    [
+     "Taksitle satılan üyelikleri nasıl takip ederim?",
+     "Üye kartına vade ve tutarla taksitleri girersiniz. Ödenen taksiti işaretlersiniz; vadesi geçenler “Gecikmiş ödemesi olanlar” süzgecinde çıkar."
+    ],
+    [
+     "Üyeliği dondurabilir miyim?",
+     "Evet. Üyenin durumunu donduruldu yaparsınız, döndüğünde aktif olarak açarsınız. Dondurma süresini not alanına yazmanız iyi olur."
+    ],
+    [
+     "Pilates stüdyosu için de uygun mu?",
+     "Evet. Reformer grubu ya da mat dersi gibi programları ayrı ayrı tanımlar, dersleri salon ya da alan seçerek planlarsınız."
+    ],
+    [
+     "Turnike ya da kart okuyucu bağlanır mı?",
+     "Hayır. Giriş kontrolü için bir donanım bağlantısı yoktur; derse geliş yoklama kaydıyla işaretlenir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "spor salonu web sitesi",
+   "title": "Spor Salonu Web Sitesi: Programlar, Ücretler ve Deneme Dersi",
+   "description": "Spor salonu web sitesi: programlar ve üyelik ücretleri, ders saatleri, antrenör tanıtımı, galeri, deneme dersi için randevu talebi ve üye girişi tek sitede.",
+   "h1": "Spor Salonu ve Pilates Stüdyosu Web Sitesi",
+   "lead": "Programlarınızı, ders saatlerinizi ve ücretlerinizi panelden yayına alın. Salonu merak eden kişi deneme dersi için telefondan talep bıraksın.",
+   "giris_h2": "Salonu araştıran kişi sitede neye bakar?",
+   "giris": [
+    "Spor salonu ya da pilates stüdyosu arayan kişi önce yakınlığa, sonra ders saatlerine ve fiyata bakar. Reformer grubunun kaç kişilik olduğu, sabah erken ya da akşam geç ders olup olmadığı, birebir antrenmanın ücreti ve ilk derse ne getireceği en çok sorulanlardır. Bu bilgiler yalnızca Instagram hikâyelerinde kalırsa her gün aynı soruları mesajla cevaplarsınız ve deneme dersine gelecek kişi mesajlaşma arasında vazgeçebilir.",
+    "OnlineKaydet’in spor salonu web sitesi panelde tanımladığınız programları “Programlarımız” sayfasında ücret, süre ve gün saatiyle gösterir; bir programı taslağa aldığınızda sitede görünmez. Sayfanın altındaki düğme randevu penceresine götürür. Gelen talep [spor salonu yazılımındaki](/spor-salonu-randevu-programi.html) listeye düşer; antrenörü ve saati seçip onaylarsınız. Menü, alt bilgi ve mobil alt çubuk da panelden düzenlenir. Böylece ders saatini ve ücreti soran kişiye tek bir bağlantı göndermeniz yeterli olur, mesajda uzun liste yazmazsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Programlar ve üyelik ücretleri",
+     "p": [
+      "Her program için ad, ücret, süre, gün ve saat, açıklama ve görsel girersiniz: “8 haftalık başlangıç pilatesi, salı ve perşembe 19.00” gibi. Ücret girmediğiniz programda sitede “Fiyat için arayın” yazar.",
+      "Fiyatı ya da saati değiştirdiğinizde sitedeki sayfa da değişir; ayrıca bir tasarımcıya iş göndermeniz gerekmez. Yeni dönem programını önce taslak olarak hazırlayıp hazır olunca yayına alabilirsiniz. Yaz dönemi ya da sabah grubu gibi geçici programları dönem bitince taslağa çekmeniz, sitede eski saatlerin kalmasını önler."
+     ],
+     "liste": [
+      "Program adı, ücret ve süre",
+      "Gün ve saat bilgisi",
+      "Program görseli ve açıklaması",
+      "Yayında ya da taslak durumu"
+     ]
+    },
+    {
+     "h2": "Antrenörler, salon ve galeri",
+     "p": [
+      "Antrenörlerinizi uzmanlık alanlarıyla tanıtır, salonun ve ekipmanın fotoğraflarını galeriye eklersiniz. Temadaki örnek görseller sizin çektiğiniz fotoğraflarla değişir.",
+      "Üyelerinizin yorumlarını yayına almak isterseniz panelden onaylarsınız; yorum yoksa bölüm sitede görünmez. Kendi alan adınızı panelden bağlar, KVKK, çerez ve gizlilik metinlerini hazır kullanırsınız."
+     ],
+     "liste": [
+      "Antrenör tanıtımı",
+      "Salon ve ekipman galerisi",
+      "Onaylı üye yorumları",
+      "Kendi alan adınız"
+     ]
+    },
+    {
+     "h2": "Deneme dersi için telefondan talep",
+     "p": [
+      "Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur. Ziyaretçi deneme seansını ya da birebir antrenmanı, günü ve saati seçip adını ve telefonunu yazar. Deneme dersine ne giyileceğini ve neyi yanında getirmesi gerektiğini de bu bölümün metnine kısaca yazabilirsiniz.",
+      "Talep kendiliğinden onaylanmaz; panelde görünür, siz uygun antrenörü seçip onaylayınca onay mesajı gidebilir. Canlı destek sohbetini açarsanız “bu akşam yer var mı” sorusuna anında cevap verirsiniz."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Hizmet, gün ve saat seçimi",
+      "Talep panelde onaylanır",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Üye girişi ve ürün satışı",
+     "p": [
+      "Sitede üye olan kişi Hesabım bölümünden randevularını görür. Üyelik formunda KVKK onay kutusu bulunur; sağlıkla ilgili bilgi alacaksanız ayrı açık rıza işaretini de açabilirsiniz.",
+      "Protein tozu, tayt ya da mat satmak isterseniz mağaza bölümünü açarsınız; ürün sayfası, sepet, kupon ve stok takibi gelir. İndirimli dönem için [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Hesabım bölümü",
+      "KVKK onay kutusu",
+      "İsteğe bağlı açık rıza işareti",
+      "Mağaza, sepet ve kupon"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Spor salonu web sitesinde ders programını nasıl güncellerim?",
+     "Panelde Programlar ekranından ücret, süre ve gün saatini değiştirirsiniz. Yayında olan programlar sitede hemen yeni haliyle görünür."
+    ],
+    [
+     "Deneme dersi talebi nereye düşer?",
+     "Randevu penceresinden gelen talep paneldeki randevu listesine düşer. Siz antrenörü ve saati seçip onaylarsınız."
+    ],
+    [
+     "Pilates stüdyosu için ayrı tasarım var mı?",
+     "Aynı altyapı kullanılır; renk, yazı tipi, görsel ve bölüm metinlerini panelden stüdyonuza göre değiştirirsiniz."
+    ],
+    [
+     "Üyeler siteden ödeme yapabilir mi?",
+     "Mağaza bölümünde ürün satışı yapılabilir. Üyelik ücretleri ve taksitler panelde üye kartından takip edilir."
+    ],
+    [
+     "Sağlık bilgisi isteyen bir form koyabilir miyim?",
+     "Üyelik formunda KVKK onayının yanında ayrı bir açık rıza işareti açabilirsiniz. Hangi bilgiyi neden istediğinizi aydınlatma metninde açıkça yazmanızı öneririz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "spor salonu muhasebe programı",
+   "title": "Spor Salonu Muhasebe Programı: Üyelik, Taksit ve Gider",
+   "description": "Spor salonu muhasebe programı: üyelik ve taksit tahsilatı, geciken ödemeler, birebir antrenman geliri, antrenör primi, kira ve ekipman gideri tek panelde.",
+   "h1": "Spor Salonu ve Pilates Stüdyosu Muhasebe Programı",
+   "lead": "Üyelik taksitlerini, birebir ders gelirini ve salon giderlerini aynı kasada izleyin. Ay sonunda tahsil edilecek tutarı ve geciken ödemeyi tek ekranda görün.",
+   "giris_h2": "Salonun parası nerede birikir, nerede kaçar?",
+   "giris": [
+    "Spor salonunun geliri çoğu zaman peşin değil taksitle gelir. Üç ya da altı aylık üyelikler, ders paketleri, birebir antrenman ücretleri ve küçük ürün satışları farklı tarihlerde kasaya girer. Gider tarafında kira, elektrik ve iklimlendirme, ekipman bakımı, temizlik, antrenör maaşları ve birebir ders primleri vardır. Taksitler defterde tutulunca hangi üyenin iki vadeyi kaçırdığı geç fark edilir, ay sonunda alacak toplamı tahminle söylenir.",
+    "OnlineKaydet’te üye kartındaki taksit planı ile randevudan alınan ödemeler aynı panelde durur. Panelin üye ekranı üstteki özet kutularında aktif üye sayısını, kalan toplam borcu ve geciken tahsilat tutarını gösterir. Takvim tarafı [spor salonu yazılımı](/spor-salonu-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, gider, prim ve raporlar içindir. Resmi muhasebe mali müşavirinizde kalır, panel ona aylık Excel paketiyle özet verir. Böylece ay sonu rakamını tahminle değil kayıtla söylersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Üyelik taksitleri ve geciken ödeme",
+     "p": [
+      "Üyeliği satarken toplam ücreti ve taksitleri vadeleriyle girersiniz. Ödenen taksiti işaretlediğinizde üyenin kalan borcu ve listedeki geciken taksit sayısı güncellenir.",
+      "“Gecikmiş ödemesi olanlar” süzgeci ay ortasında kimi araması gerektiğinizi gösterir. Tahsilattan sonra belge vermek isterseniz [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasındaki şablonu kullanabilirsiniz."
+     ],
+     "liste": [
+      "Toplam ücret ve taksit planı",
+      "Kalan borç üye kartında",
+      "Geciken taksit sayısı",
+      "Aktif üye ve toplam borç özeti"
+     ]
+    },
+    {
+     "h2": "Birebir ders ve ürün tahsilatı",
+     "p": [
+      "Birebir antrenman ve deneme seansı randevu olarak açıldığı için ödemesi randevunun içinde nakit, kart ya da havale olarak alınır; randevu ödeme girilmeden kapanmaz. Satılan protein tozu ya da su aynı kayda ürün kalemi olarak eklenir.",
+      "Ürünler Ekipman ve Ürün Stoku’nda tutulur, satışla stoktan düşer ve azalan ürün için uyarı alırsınız. Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Su, havlu ya da kapalı kutu protein gibi sık satılan ürünleri tek tek tanımlamak raporun daha net çıkmasını sağlar."
+     ],
+     "liste": [
+      "Randevuda nakit, kart, havale",
+      "Ürün kalemi ayrı satırda",
+      "Ekipman ve ürün stoku",
+      "Tedarikçi ödemeleri gider olarak"
+     ]
+    },
+    {
+     "h2": "Antrenör primi ve salon giderleri",
+     "p": [
+      "Prim oranını antrenör bazında panelden belirlersiniz; ödemesi alınıp tamamlanan birebir derslerden hesaplanır ve ekip ekranında listelenir. Sabit maaşları gider olarak girersiniz.",
+      "Kira, elektrik, iklimlendirme bakımı ve temizlik gibi giderleri girer, her ay tekrar edenleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, gün sonunda kasa sayımı girersiniz."
+     ],
+     "liste": [
+      "Kişi bazında prim oranı",
+      "Aylık hakediş listesi",
+      "Tekrarlayan gider tanımı",
+      "Kasa, banka ve POS hesapları"
+     ]
+    },
+    {
+     "h2": "Raporlar ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Ocak ve eylül gibi kayıtların arttığı aylarla yaz aylarını yan yana koyar, hangi dönemde gidere göre tahsilatın düştüğünü görürsünüz. Banka ekstresini CSV olarak içe aktarabilirsiniz.",
+      "Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim verirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında. E-arşiv fatura panelde hazırlanır ve anlaştığınız entegratörünüze aktarılır."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "Aylara göre karşılaştırma",
+      "KDV raporu",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Spor salonu muhasebe programı resmi defter tutar mı?",
+     "Hayır. Panel günlük kasa, taksit, prim, stok ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Taksitlerden toplam alacağımı nasıl görürüm?",
+     "Üye ekranının üstündeki özet kutusu kalan toplam borcu ve geciken tahsilat tutarını gösterir."
+    ],
+    [
+     "Dondurulan üyeliğin taksitleri ne olur?",
+     "Taksitler siz değiştirene kadar aynı vadede kalır. Dondurma süresince vadeleri ileri almak isterseniz üye kartında taksit tarihlerini düzenlersiniz."
+    ],
+    [
+     "Antrenörlere farklı prim oranı verebilir miyim?",
+     "Evet. Oran kişi bazında tanımlanır; tamamlanan derslerden her antrenör için ayrı hesaplanır."
+    ],
+    [
+     "Üyelere fatura kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+    ]
+   ]
+  }
+ }
+}

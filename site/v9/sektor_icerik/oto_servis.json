@@ -1,0 +1,297 @@
+{
+ "k": "oto_servis",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "oto servis programı": 390,
+   "oto tamir programı": 110,
+   "oto servis yazılımı": 110,
+   "oto tamirci programı": 110,
+   "oto servis takip programı": 50,
+   "araç servis takip programı": 20,
+   "oto servis iş emri programı": 10,
+   "oto sanayi programı": 0
+  },
+  "web": {
+   "oto servis web sitesi": 0,
+   "oto servis sitesi": 0
+  },
+  "muh": {
+   "oto servis muhasebe programı": 10
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "oto servis programı",
+   "title": "Oto Servis Programı: Araç Kabul, İş Emri ve Usta Takibi",
+   "description": "Oto servis programı: plaka ve kilometreyle araç kabul, müşteri onayı, yedek parça ve işçilik kalemleri, usta primi, bakım takibi. İlk 6 ay ücretsiz.",
+   "h1": "Oto Servis Programı ve Araç Servis Takibi",
+   "lead": "Araç kabulünden teslime kadar her iş emri plaka, kilometre, usta ve parça bilgisiyle tek panelde. Oto tamir atölyeleri için hazır kurulur, ilk 6 ay ücretsiz.",
+   "giris_h2": "Oto serviste gün nasıl geçer, program neyi toplar?",
+   "giris": [
+    "Sabah sekizde kapının önünde üç araç bekler: biri periyodik bakıma gelmiştir, birinin motor ışığı yanıyordur, üçüncüsünün sahibi “frenden ses geliyor” deyip anahtarı bırakır. Şikâyet bir kâğıda, kilometre başka bir deftere yazılır, parça fiyatı telefonda konuşulur. Öğleden sonra müşteri arayıp “araba ne zaman hazır?” diye sorduğunda cevap ustanın aklındadır. Oto servis programı bu dağınıklığı tek kayda indirir: araç teslim alınırken plaka, kilometre, şikâyet ve tahmini teslim günü aynı ekrana girilir.",
+    "Kayıt beş adımla ilerler: Teslim alındı, İnceleme, Müşteri onayı, Çalışılıyor, Hazır / teslim edildi. İnceleme sonunda çıkan parça ve işçilik tutarı müşteriye bildirilir, onay gelmeden araca el sürülmez. Her adım kimin elinde olduğunu gösterir; ödeme girilmeden kayıt kapanmaz. Müşteri aradığında aracın hangi adımda olduğunu kayda bakarak söylersiniz, ustayı işinden almanız gerekmez. Paranın tarafı [oto servis muhasebe programı](/oto-servis-muhasebe-programi.html) sayfasında ayrıca anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Araç kabulü: plaka, kilometre ve şikâyet tek ekranda",
+     "p": [
+      "Araç geldiğinde müşterinin önceki kayıtları adıyla ya da telefon numarasıyla bulunur. Kayda plaka, araç markası ve modeli, o anki kilometre ve müşterinin anlattığı şikâyet yazılır. Teslim kontrolündeki ilk madde araç teslim alınırken fotoğraf çekilmesidir; çizik ve göçük tartışması teslimde değil kabulde biter.",
+      "Aynı plakanın önceki kayıtları müşterinin kayıtlarında durur. Geçen yıl hangi kilometrede yağ değiştiği, hangi balatanın takıldığı ve neye ne ödendiği tek bakışta görünür. Marka ve model listesi panelde hazır gelir; Renault, Fiat, Volkswagen, Ford, Toyota gibi markalar seçilerek girilir."
+     ],
+     "liste": [
+      "Plaka, marka-model ve kilometre alanı",
+      "Şikâyet / istek notu",
+      "Kabulde araç fotoğrafı",
+      "Tahmini teslim günü",
+      "Aracın tüm servis geçmişi müşterinin kayıtlarında"
+     ]
+    },
+    {
+     "h2": "İnceleme, fiyat onayı ve iş emri",
+     "p": [
+      "Usta arızayı bulduğunda yapılacak işlemleri ve takılacak parçaları kayda kalem kalem ekler. Teslim kontrolünde “Fiyat müşteriye bildirildi” işaretlenir; kayıt Müşteri onayı adımında bekler. Onay gelince Çalışılıyor adımına geçilir ve iş, Günün İş Haritası’nda ilgili ustanın satırına düşer.",
+      "Servis formu marka, model, seri no ya da şasi bilgisi, yapılan işlem, takılan parça ve müşteri imzasıyla çıkar. Atölyede kalan araç için teslim fişi A4 ya da termal yazıcıda basılır. Boş şablona bakmak isterseniz [servis formu şablonu](/servis-formu-sablonu.html) sayfası var."
+     ],
+     "liste": [
+      "İşlem ve parça kalemleri",
+      "Müşteri onayı adımı",
+      "Servis formu ve müşteri imzası",
+      "Teslim fişi A4, 80 mm ya da 58 mm",
+      "Kayda bağlı QR etiket"
+     ]
+    },
+    {
+     "h2": "Usta, lift ve günlük iş dağılımı",
+     "p": [
+      "Günün İş Haritası her ustanın elindeki araçları ve sıradaki işleri gösterir. Bir usta fren ve rot-balansta, öbürü elektrik arızasındaysa işi kime vereceğiniz bellidir. Usta mobil ekranından kendi işlerini görür, işlem ve parça ekler, öncesi ve sonrası fotoğrafını yükler.",
+      "Teslimden önce “Teslimden önce test edildi” maddesi işaretlenir. Araç hazır olduğunda müşteriye hazır mesajı gönderilebilir; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız. Usta primi tamamlanan kayıtlardan hesaplanır."
+     ],
+     "liste": [
+      "Usta bazında günlük iş listesi",
+      "Usta mobil ekranı",
+      "İşten önce ve sonra fotoğraf",
+      "Araç hazır mesajı",
+      "Usta primi ve puanı"
+     ]
+    },
+    {
+     "h2": "Periyodik bakım ve sonraki ziyaret",
+     "p": [
+      "Oto serviste müşterinin geri gelmesi bakım takvimine bağlıdır. Kayıtta “Sonraki bakım (km / tarih)” alanı vardır; yağ ve filtre değişiminden sonra bir sonraki bakımın kilometresi ya da tarihi buraya yazılır. Bakım hatırlatma ayarını açarsanız son servisinden belirlediğiniz süre geçen müşteriler hatırlatma listesine düşer.",
+      "Raporlarda hangi işin ne sıklıkla geldiği, hangi ustanın kaç araç bitirdiği ve müşterilerin nereden geldiği görünür. Sektöre ait diğer sayfalar için [oto servis sektör sayfasına](/sektor-oto-servis.html) bakabilirsiniz."
+     ],
+     "liste": [
+      "Sonraki bakım kilometresi ya da tarihi",
+      "Bakım hatırlatma listesi",
+      "Sık gelen işler raporu",
+      "Müşteri kaynağı raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto servis programında araç geçmişi plakaya göre mi tutulur?",
+     "Araç, kayıtta plaka, marka ve modelle yazılıdır. O araca açılmış bütün kayıtlar, yapılan işlemler ve takılan parçalar tarih sırasıyla görünür."
+    ],
+    [
+     "Müşteri fiyatı onaylamadan işe başlanmasını nasıl önlerim?",
+     "Kayıt İnceleme’den sonra Müşteri onayı adımında bekler. Fiyatın bildirildiği teslim kontrolünde işaretlenir; onay gelince Çalışılıyor adımına geçersiniz."
+    ],
+    [
+     "Kilometre her kayıtta girilir mi?",
+     "Evet, araç kabulünde kilometre alanı vardır. Sonraki bakım alanına da kilometre ya da tarih yazabilirsiniz."
+    ],
+    [
+     "Ustalar kendi işlerini telefondan görebilir mi?",
+     "Usta mobil ekranında kendisine atanan araçları görür, işlem ve parça ekler, fotoğraf yükler. Yönetici tüm ustaları Günün İş Haritası’nda izler."
+    ],
+    [
+     "Araç teslim edilirken imza alınır mı?",
+     "Servis formunda müşteri imzası alınır; atölyede bekleyen araç için teslim fişi basılabilir. Teslim kontrolündeki maddeler de kayıtta saklanır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "oto servis web sitesi",
+   "title": "Oto Servis Web Sitesi: Randevu ve Servis Talebi Formlu",
+   "description": "Oto servis web sitesi: bakım ve tamir hizmetleri, marka listesi, harita ve servis talep formu hazır gelir. Talepler panele düşer, kayda çevrilir.",
+   "h1": "Oto Servis Web Sitesi",
+   "lead": "Hizmetler, çalıştığınız markalar, konum ve servis talep formu hazır gelen oto servis sitesi. Gelen talep atölyenizin paneline düşer.",
+   "giris_h2": "Araç sahibi oto servis sitesinde ne arar?",
+   "giris": [
+    "Arabasında sorun olan biri internete “yakınımdaki oto servis” yazdığında üç şeye bakar: servis nerede, hangi işleri yapıyor ve bugün araç bırakabilir mi. Haritası olmayan, ne iş yaptığı belli olmayan bir sayfa birkaç saniyede kapatılır ve arama sıradaki servise geçer. Oto servis web sitesi bu soruları ilk ekranda cevaplar: konum, çalışma saatleri, hizmet başlıkları ve tek dokunuşla arama ya da servis talebi. Sitede yalnızca gerçekten yaptığınız işleri ve çalıştığınız markaları göstermek, yanlış beklentiyle gelen müşteriyi de baştan ayıklar.",
+    "Site atölyenizin paneline bağlıdır. Ziyaretçi formda plakasını, aracını ve şikâyetini yazar; talep panelde listelenir, siz müşteriyi arayıp gün verir ve kaydı açarsınız. Böylece telefonu açamadığınız saatte gelen talep de kaybolmaz; akşam paneli açtığınızda gün içinde bırakılan bütün talepleri sırasıyla görürsünüz ve ertesi sabahın programını ona göre yaparsınız. Talebin kayda dönüştükten sonra atölyede nasıl ilerlediği [oto servis programı](/oto-servis-servis-takip-programi.html) sayfasında adım adım anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve çalıştığınız markalar",
+     "p": [
+      "Periyodik bakım, motor arızası, fren ve balata, yağ ve filtre değişimi, akü ve marş sorunu, lastik ve rot-balans, klima bakımı gibi hizmetler ayrı kartlarla gösterilir. Her kartın başlığını, açıklamasını ve görselini panelden yazarsınız.",
+      "Uzmanlaştığınız markaları ayrı bir bölümde listelersiniz. Yalnızca birkaç markaya bakan bir atölyeyseniz bunu açıkça yazmak, yanlış müşterinin aramasını da azaltır. Hafif ticari araçlara ya da dizel motorlara bakıyorsanız onu da ayrı bir başlıkla belirtebilirsiniz."
+     ],
+     "liste": [
+      "Hizmet kartları: başlık, açıklama, görsel",
+      "Marka listesi bölümü",
+      "Çalışma saatleri ve tatil günleri",
+      "Her bölüm panelden açılır, kapanır"
+     ]
+    },
+    {
+     "h2": "Servis talep formu: plaka, araç ve şikâyet",
+     "p": [
+      "Formda müşteri adını, telefonunu, plakasını, aracını ve şikâyetini yazar, uygun gününü seçer. Gelen talep panelde müşteri bilgisiyle birlikte görünür; aynı numaradan daha önce kayıt varsa telefon numarasıyla aradığınızda önceki kayıtları çıkar; kontrol edip servis kaydına çevirirsiniz. Talep otomatik onaylanmaz, günü siz belirlersiniz.",
+      "Formun alanlarını işinize göre düzenlersiniz. Sitede canlı destek sohbeti açarsanız ziyaretçi “aracı bugün bırakabilir miyim?” gibi sorularını yazar, siz panelden cevap verirsiniz. Sohbetten çıkan talebi de aynı şekilde kayda çevirirsiniz."
+     ],
+     "liste": [
+      "Plaka ve araç bilgisiyle talep",
+      "Talep panelde listelenir",
+      "Tek tıkla servis kaydına çevirme",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Telefondan bakan sürücü için mobil görünüm",
+     "p": [
+      "Oto servis arayanların çoğu yoldan, telefondan bakar. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve servis talebi düğmesi. Mobil menü ve alt bilgi temaya göre hazırlanmıştır, ikisini de panelden düzenlersiniz.",
+      "İletişim bölümünde harita ve adres yer alır. Sanayi sitesi içindeyseniz blok ve dükkân numarasını yazmak aracı getiren kişinin işini kolaylaştırır. Çekiciyle gelecek araçlar için giriş kapısını tarif eden kısa bir not da ekleyebilirsiniz."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve talep düğmesi",
+      "Mobil menü ve alt bilgi düzenlenir",
+      "Harita ve adres",
+      "Yol tarifi için açık konum"
+     ]
+    },
+    {
+     "h2": "Fotoğraflar, alan adı ve yasal metinler",
+     "p": [
+      "Galeriye atölyenizin, liftlerin ve bitmiş işlerin kendi fotoğraflarını koyarsınız; temadaki örnek görseller sizinkilerle değişir. Sayfa başlığı ve açıklaması gibi SEO alanlarını her sayfa için ayrı doldurursunuz.",
+      "KVKK aydınlatma metni, çerez bildirimi ve yasal metinler hazır gelir. Kendi alan adınızı panelden bağlarsınız. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakın."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "Sayfa başlığı ve SEO alanları",
+      "KVKK ve çerez metinleri",
+      "Kendi alan adınız"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto servis web sitesi kaç sayfadan oluşur?",
+     "Tema çok sayfalı gelir: ana sayfa, hizmetler, hakkımızda, galeri ve iletişim. İstemediğiniz sayfayı menüden kaldırabilir, yeni bölüm ekleyebilirsiniz."
+    ],
+    [
+     "Sitedeki servis talebi nereye gelir?",
+     "Panelinize. Talep müşteri adı, telefonu, plaka ve şikâyetle listelenir; siz kontrol edip servis kaydına çevirirsiniz."
+    ],
+    [
+     "Yedek parça satışı yapabilir miyim?",
+     "İsterseniz mağaza bölümünü açarsınız. Ürün sayfası, sepet ve sipariş gelir; stok panelde yedek parça stokundan takip edilir."
+    ],
+    [
+     "Sitedeki yazıları kendim değiştirebilir miyim?",
+     "Evet. Metin, yazı tipi, görsel, menü ve alt bilgi panelden düzenlenir, kaydettiğiniz anda yayına girer."
+    ],
+    [
+     "Telefon numaram sitede nasıl yer alır?",
+     "Arama düğmeleri numaranızı taşır; ziyaretçi düğmeye dokunarak sizi arar. Adres ve çalışma saatleri iletişim bölümündedir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "oto servis muhasebe programı",
+   "title": "Oto Servis Muhasebe Programı: Parça, İşçilik ve Kasa",
+   "description": "Oto servis muhasebe programı: işçilik ve parça ayrımı, veresiye ve filo ödemeleri, usta primi, parça alım gideri ve müşavire aylık rapor. İlk 6 ay ücretsiz.",
+   "h1": "Oto Servis Muhasebe ve Kasa Programı",
+   "lead": "İşçilik ile parça ayrı kalemde, tahsilat iş emrinin içinde. Ay sonunda parçadan ne kaldığını, işçilikten ne kazandığınızı ayrı ayrı görürsünüz.",
+   "giris_h2": "Oto serviste kâr nerede kaybolur?",
+   "giris": [
+    "Bir tamirhanenin cirosu yüksek görünür, çünkü içinde parça bedeli vardır. Sanayiden alınan balata, filtre ya da akü müşteriye satılır; aradaki fark ve işçilik asıl kazançtır. Parça alımı bir defterde, tahsilat başka bir yerde, kart slipleri de çekmecede tutulunca hangi işten gerçekte ne kaldığı belli olmaz. Bir de “ay sonu öderim” diyen müşteriler ve faturalı çalışan filo firmaları vardır. Bu alacaklar defterde kalınca hangisinin ne kadar geciktiği gözden kaçar.",
+    "Panelde her kayıtta İşçilik ve Parça ayrı hesap kalemidir. Ödeme kaydın içinde alınır, kasa kendiliğinden güncellenir ve ödeme girilmeden kayıt kapanmaz. Parça alımlarını ve atölye giderlerini de aynı yere girdiğinizde ay sonunda kâr tek raporda çıkar, ayrıca hesap tablosu tutmanız gerekmez. Aracın kabulü ve atölyedeki iş akışı [oto servis programı](/oto-servis-servis-takip-programi.html) sayfasında anlatılıyor; bu sayfa yalnızca paranın tarafını, yani gelir, gider ve alacakları anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "İşçilik ve parça ayrı, tahsilat kayıtta",
+     "p": [
+      "Usta yaptığı işlemi ve taktığı parçayı kaleme ekler; toplam bu iki kalemden oluşur. Müşteri öderken nakit, kart ya da havale seçilir, eksik ödemede kalan tutar kayıtta durur. Kasa raporunda ödeme şekline göre toplamlar ayrı görünür. İndirim yaptığınız kayıtta indirim tutarı da kayıtta kalır, neden düşük tahsilat yapıldığı sonradan anlaşılır.",
+      "Kayıt Hazır / teslim edildi adımına ödeme girilmeden geçmez. Böylece araç çıktıktan sonra parasının unutulması önlenir; kısmi ödeme yapan kayıt ödemesi kalan listesine düşer."
+     ],
+     "liste": [
+      "İşçilik ve parça ayrı kalem",
+      "Nakit, kart, havale ayrımı",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Ödeme girilmeden kayıt kapanmaz"
+     ]
+    },
+    {
+     "h2": "Filo firmaları ve veresiye",
+     "p": [
+      "Şirket araçlarına bakıyorsanız ödeme çoğunlukla ay sonunda toplu gelir. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Vadeli çek ya da senet alırsanız çek-senet portföyüne girilir.",
+      "E-fatura ya da e-arşiv kesiyorsanız fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır."
+     ],
+     "liste": [
+      "Kalan tutar ve alacak takibi",
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü",
+      "Fatura entegratörünüze aktarılır"
+     ]
+    },
+    {
+     "h2": "Parça alımı, stok ve atölye giderleri",
+     "p": [
+      "Yedek parça stoku panelde tutulur; kayda eklenen parça stoktan düşer, azalan parça için uyarı alırsınız. Sanayiden yapılan parça alımı gider olarak girilir. Kira, elektrik, kompresör bakımı, alet ve ekipman alımı gibi giderler kategoriyle girilir; sabit olanlar bir kez tanımlanır ve her ay tekrar yazılmaz.",
+      "Kasa, banka ve POS hesapları ayrı tutulur, aralarında virman yapılır. Banka ekstresini CSV olarak içe aktarabilir, gün sonunda kasa sayımı yapabilirsiniz."
+     ],
+     "liste": [
+      "Yedek parça stoku ve uyarı",
+      "Parça alımı gider kaydı",
+      "Sabit giderler",
+      "Kasa, banka ve POS hesapları",
+      "Banka ekstresi CSV içe aktarma"
+     ]
+    },
+    {
+     "h2": "Usta primi, kâr-zarar ve müşavir",
+     "p": [
+      "Prim oranını panelde belirlersiniz; tamamlanan kayıtlardan usta bazında hesaplanır. Ay sonunda kâr-zarar, nakit akışı ve KDV raporu hazırdır; bütçe ve hedef girip gerçekleşeni karşılaştırabilirsiniz. Kapanan ayı dönem kilidiyle kilitlediğinizde geçmiş kayıtlar sonradan değiştirilemez.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Müşavirinize salt okunur bir erişim bağlantısı verebilir ya da aylık Excel paketini gönderebilirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Usta bazında prim",
+      "Kâr-zarar ve nakit akışı",
+      "KDV raporu",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oto servis muhasebe programı parça kârını ayrı gösterir mi?",
+     "Her kayıtta işçilik ve parça ayrı kalemdir. Parça alımlarını gider olarak girdiğinizde parçadan ve işçilikten gelen tutarı ayrı ayrı izlersiniz."
+    ],
+    [
+     "Filo müşterisinin ay sonu ödemesini nasıl takip ederim?",
+     "Filo aracının her bakımı ayrı bir kayıttır; ay sonuna kadar ödemesi kalan filtresinde durur. Firmanın adıyla arayınca o ayın bekleyen işlerini görür, havale geldiğinde ödemeyi kayıtlara işlersiniz."
+    ],
+    [
+     "E-fatura kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Faturayı entegratörünüz düzenler; panel doğrudan GİB’e bağlanmaz."
+    ],
+    [
+     "Kartla alınan ödemeler ayrı görünür mü?",
+     "Evet. Her tahsilatta ödeme şekli seçilir; POS hesabı ve kasa raporu bunu ayrı toplar."
+    ],
+    [
+     "Mali müşavirim panele girebilir mi?",
+     "Ona yalnızca okuyabileceği bir bağlantı verirsiniz. İsterseniz aylık özeti Excel olarak da gönderebilirsiniz."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "k": "kombi",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "kombi servis takip programı": 0,
+   "kombi servis programı": 0,
+   "kombi servisi programı": 0,
+   "kombi servisi yazılımı": 0,
+   "kombi bakım takip programı": 0,
+   "kombi servisi iş takip programı": 0
+  },
+  "web": {
+   "kombi servisi web sitesi": 0,
+   "kombi web sitesi": 0,
+   "kombi servisi sitesi": 0
+  },
+  "muh": {
+   "kombi servisi muhasebe programı": 0,
+   "kombi servisi kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "kombi servis takip programı",
+   "title": "Kombi Servis Takip Programı: Bakım, Arıza ve Teknisyen",
+   "description": "Kombi servis takip programı: arıza ve yıllık bakım kaydı, marka ve seri no, gaz kaçak ve baca gazı kontrol listesi, teknisyen ekranı. İlk 6 ay ücretsiz.",
+   "h1": "Kombi Servis Takip Programı",
+   "lead": "Arıza çağrısı, yıllık bakım, petek temizliği ve garanti takibi tek panelde. Teknisyen sahada kontrol listesini doldurur, siz ofisten hangi işin nerede olduğunu görürsünüz.",
+   "giris_h2": "Kombi servisinde iş neden bir anda yığılır?",
+   "giris": [
+    "Kombi servisinin yılı iki farklı tempoda geçer. Yazın işler seyrek gelir; eylülle birlikte yıllık bakım ve petek temizliği talepleri başlar, ilk soğuk gecenin sabahında ise telefon “kombi ısıtmıyor”, “sıcak su yok”, “hata kodu veriyor” çağrılarıyla susmaz. Bu yoğunlukta adresi defterin kenarına, arızayı WhatsApp mesajına yazmak, ertesi gün hangi müşterinin hangi teknisyende kaldığını bilmemek demektir. Bakım günü verilen müşteri unutulur, aynı adrese iki teknisyen gider.",
+    "OnlineKaydet’in kombi servis takip programında her çağrı bir servis kaydı olur: müşteri, adres, cihaz, arıza, randevu ve teknisyen aynı kayıtta durur. Kayıt “Yeni iş, Teknisyen atandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme girilmeden kapanmaz. Ofisteki kişi telefonda konuşurken kaydı açar, teknisyen işi kendi ekranında görür; kimin hangi adreste olduğu, hangi işin parça beklediği ve hangisinin iptal edildiği tek listeden izlenir. Tahsilat ve parça giderinin ayrıntısı [kombi servisi muhasebe sayfasında](/kombi-muhasebe-programi.html) anlatılır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Arıza çağrısından servis kaydına",
+     "p": [
+      "Müşteri aradığında önce telefon numarasıyla kartını bulursunuz; daha önce gelinmişse cihazın markası, modeli, seri numarası ve geçmiş işlemler karşınızdadır. Yeni müşteride Baymak, Vaillant, Bosch, Demirdöküm, ECA, Buderus, Viessmann, Protherm ya da Immergas gibi markayı katalogdan seçer, arızayı “basınç düşüyor”, “petek ısınmıyor”, “sürekli kapanıyor” gibi hazır işlerden işaretlersiniz.",
+      "Garanti bitiş tarihi cihaz kaydına girildiğinde, garantisi devam eden cihaz ile ücretli onarım baştan ayrılır. Hata kodunu arıza notuna yazmak, teknisyenin yola çıkmadan hangi parçayı araca alacağına karar vermesini sağlar."
+     ],
+     "liste": [
+      "Telefon numarasıyla müşteri ve cihaz geçmişi",
+      "Marka ve model kataloğu, seri numarası alanı",
+      "Garanti bitiş tarihi cihaz kaydında",
+      "Hazır arıza türleri ve serbest arıza notu",
+      "İptal edilen işler ayrı durumda izlenir"
+     ]
+    },
+    {
+     "h2": "Teknisyen sahada: kontrol listesi, fotoğraf, imza",
+     "p": [
+      "Teknisyen kendisine atanan işleri telefonundan görür, “Yolda” ve “İşlemde” adımlarını oradan işaretler. Kombi servis kontrol listesi kayıtla gelir: gaz kaçak kontrolü, su basıncı (1–1,5 bar), brülör ve ateşleme, eşanjör kontrolü, baca gazı ölçümü. Fotoğraf adımını açarsanız teknisyen işe başlarken ve bitirirken fotoğraf çeker.",
+      "İş bitince yapılan işlem ve takılan parça servis formuna yazılır, müşteri imzayı telefon ekranına atar. Saha takibinde müşteri telefonunu maskeleyebilirsiniz; teknisyen müşteriyi panel üzerinden arar. Ayrıntılar [usta uygulaması](/usta-uygulamasi.html) sayfasında."
+     ],
+     "liste": [
+      "Gaz kaçak ve baca gazı ölçümü maddeleri",
+      "Su basıncı, brülör ve eşanjör kontrolü",
+      "İşlem öncesi ve sonrası fotoğraf (açılıp kapatılır)",
+      "Müşteri imzalı servis formu",
+      "Müşteri telefonunu teknisyenden gizleme seçeneği"
+     ]
+    },
+    {
+     "h2": "Yıllık bakım hatırlatması ve tek dokunuşla talep",
+     "p": [
+      "Kombi bakımı yılda bir yapılır ama müşteri bunu çoğu zaman ilk arıza çıkınca hatırlar. Panel, son bakımın üzerinden belirlediğiniz süre geçen müşterileri “bakım zamanı gelenler” listesinde gösterir. Listeden seçtiklerinize hatırlatma mesajı gider; mesajdaki bağlantıya dokunan müşteri uygun zaman aralığını seçer ve servis kaydı kendiliğinden açılır.",
+      "Böylece eylül ayındaki bakım yoğunluğunu ağustosta planlamaya başlarsınız. Mesaj SMS, WhatsApp ya da e-posta ile, kendi sağlayıcınız bağlandığında gider; kanalların ayrıntısı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Bakım zamanı gelen müşteriler listesi",
+      "Mesajdaki bağlantıdan tek dokunuşla servis talebi",
+      "İstemeyen müşteri hatırlatma dışında tutulur",
+      "Garantisi bitmek üzere olan cihazlar için hatırlatma",
+      "Düzenlenebilir hazır mesaj metinleri"
+     ]
+    },
+    {
+     "h2": "Atölyeye alınan kart ve teslim fişi",
+     "p": [
+      "Elektronik kart onarımı ya da parça beklemesi gereken durumlarda işi yerinde bitiremezsiniz. Servis kaydını atölyeye aldığınızda fiş numarası verilir, teslim alınan parça ya da cihaz ve dış durumu yazılır, müşteri imzalar. Fiş A4, 80 mm ya da 58 mm termal yazıcıdan çıkar.",
+      "Atölyedeki işler teknisyenin ekranında ayrı listelenir. Onarımdan sonra kombinin kapağına cihaz QR etiketi yapıştırabilirsiniz; etiketi okutan müşteri garanti durumunu ve servis geçmişini görür, formdan yeni talep bırakır. İş hazır olduğunda kayıt “hazır, teslim bekliyor” olarak görünür. Tüm akış [kombi sektör sayfasında](/sektor-kombi.html) özetlenir."
+     ],
+     "liste": [
+      "Atölye fiş numarası ve müşteri imzası",
+      "A4, 80 mm ve 58 mm termal çıktı",
+      "Cihaz QR etiketinden servis talebi",
+      "Atölyedeki işler teknisyen ekranında"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kombi servis takip programı yıllık bakım sezonunda nasıl yardımcı olur?",
+     "Son bakım tarihine göre bakımı gelen müşteriler listelenir. Seçtiğiniz müşterilere hatırlatma mesajı gider, müşteri mesajdaki bağlantıdan talep bırakır ve servis kaydı açılır. Siz de günleri teknisyenlere dağıtırsınız."
+    ],
+    [
+     "Teknisyen kontrol listesini atlayabilir mi?",
+     "Kontrol listesi kayıtla gelir ve işaretlenen maddeler kayıtta görünür. Hangi maddenin boş kaldığını ofisten görürsünüz; gaz kaçak ve baca gazı ölçümü gibi maddelerin yapıldığı servis formunda yer alır."
+    ],
+    [
+     "Seri numarası ve garanti bilgisini nereye girerim?",
+     "Cihaz kaydına. Marka ve model katalogdan seçilir, seri numarası ve garanti bitiş tarihi yazılır. Aynı müşteri tekrar aradığında bu bilgiler kartında hazırdır."
+    ],
+    [
+     "Yerinde onarılamayan kart için ne yapılır?",
+     "Servis kaydı atölyeye alınır, fiş numarası verilir ve müşteri imzalar. Teslim fişi A4 ya da termal yazıcıdan basılır, iş hazır olunca kayıtta görünür."
+    ],
+    [
+     "Müşteri talebi sitemden de gelebilir mi?",
+     "Evet. Sitenizdeki servis talep formu panele düşer, siz kontrol edip servis kaydına çevirir ve teknisyene atarsınız."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "kombi servisi web sitesi",
+   "title": "Kombi Servisi Web Sitesi: Bakım ve Arıza Talep Formlu Site",
+   "description": "Kombi servisi web sitesi: hizmetler, çalıştığınız markalar, bakım kampanyası, servis talep formu ve mobilde arama düğmesi. Talepler panele düşer.",
+   "h1": "Kombi Servisi Web Sitesi",
+   "lead": "Arıza ve bakım hizmetleriniz, çalıştığınız markalar ve servis talep formu hazır gelir. Ziyaretçi telefonundan tek dokunuşla arar ya da talep bırakır.",
+   "giris_h2": "Kombisi bozulan kişi sitenizde ne arar?",
+   "giris": [
+    "Kombi arızasıyla siteye gelen kişi acele eder: ev soğuktur ya da sıcak su yoktur. Uzun tanıtım yazısını okumaz; servisin bölgesine gelip gelmediğini, kendi markasına bakılıp bakılmadığını ve ne kadar hızlı ulaşabileceğini arar. Bakım için gelen ziyaretçi ise daha sakindir, fiyat ve randevu günü sorar. Kombi servisi web sitesi bu iki ziyaretçiye ayrı yol sunmalıdır. Biri hemen aramak ister, diğeri gün seçmek.",
+    "OnlineKaydet’in kombi servisi teması ilk ekranda arama düğmesini ve servis talep formunu öne koyar; hizmetler, bakımını yaptığınız markalar, hizmet bölgesi ve sık sorulan sorular hemen altında gelir. Acil arıza için gelen kişi aramaya, bakım için gelen kişi forma kolayca ulaşır. Formdan gelen talep e-postada kalmaz; [kombi servis takip programındaki](/kombi-servis-takip-programi.html) talepler listesine düşer, siz kontrol edip servis kaydına çevirirsiniz. Kayıt açıldığında müşterinin bıraktığı marka ve arıza notu da kayda geçer."
+   ],
+   "bolumler": [
+    {
+     "h2": "Arıza ve bakım hizmetleri ayrı kartlarda",
+     "p": [
+      "Hizmetler bölümünde “Kombi bakımı”, “Petek temizliği”, “Arıza onarımı”, “Kombi montajı ve değişimi” gibi kartlar açarsınız. Her kartın başlığı, açıklaması ve görseli panelden değişir. Bakım kartına sezon fiyatınızı, arıza kartına “ısıtmıyor, sıcak su yok, basınç düşüyor” gibi sık şikâyetleri yazmak ziyaretçinin kendi sorununu tanımasını kolaylaştırır.",
+      "Çalıştığınız markaları ayrı bölümde gösterirsiniz. Bir markanın yetkili servisi değilseniz metinde “yetkili servis” ifadesini kullanmamak, sizi marka sahibiyle yaşanabilecek sorunlardan korur; “bakımını ve onarımını yaptığımız markalar” gibi bir başlık yeterlidir."
+     ],
+     "liste": [
+      "Bakım, petek temizliği, arıza ve montaj kartları",
+      "Kart başına başlık, açıklama ve görsel",
+      "Markalar bölümü",
+      "Bakım kampanyası duyurusu için düzenlenebilir alan"
+     ]
+    },
+    {
+     "h2": "Servis talep formu telefonda kısa tutulur",
+     "p": [
+      "Ziyaretçilerin çoğu telefondan gelir. Mobil görünümde ekranın altında sabit bir çubuk vardır: arama düğmesi ve talep düğmesi. Numaranız düğmenin içindedir, sayfada ayrıca yazmanız gerekmez. Talep formunda ad, telefon, adres, kombi markası, arıza ve uygun zaman sorulur.",
+      "Talep panelde ayrı listede görünür. Teknisyeni ve günü siz belirlersiniz; müşteriye onay mesajı göndermek için SMS ya da WhatsApp sağlayıcınızı panelden bağlarsınız. Sitedeki canlı destek sohbeti, “hangi ilçelere geliyorsunuz?” gibi kısa soruları formdan önce yanıtlamanızı sağlar."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve talep düğmesi",
+      "Marka ve arıza seçilen kısa form",
+      "Talepler panelde servis kaydına çevrilir",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Hizmet bölgesi, sayfa başlıkları ve alan adı",
+     "p": [
+      "Kombi servisi yerel bir iştir; insanlar “ilçe adı + kombi servisi” diye arar. Hakkımızda ve iletişim bölümlerine hizmet verdiğiniz ilçeleri yazarsınız, harita ve çalışma saatleri iletişim bölümünde yer alır. Her sayfanın başlığını ve açıklamasını panelin SEO alanlarından kendiniz düzenlersiniz.",
+      "Kendi alan adınızı panelden bağlarsınız. KVKK aydınlatma metni, çerez bildirimi ve yasal metinler temayla hazır gelir; formdan alınan adres ve telefon bilgisi için bu metinler gereklidir."
+     ],
+     "liste": [
+      "Hizmet verilen ilçeler ve harita",
+      "Sayfa başlığı ve açıklama alanları",
+      "Kendi alan adınızla yayın",
+      "KVKK, çerez ve yasal metinler"
+     ]
+    },
+    {
+     "h2": "Her bölüm sizin elinizde",
+     "p": [
+      "Temadaki her bölümün yazısını, yazı tipini ve görselini panelden değiştirirsiniz: üst menü, mobil menü, alt bilgi ve mobil alt çubuk dahil. Kendi aracınızın, ekibinizin ve yaptığınız montajların fotoğraflarını yüklemek, hazır görsellerden daha güven verir. İstemediğiniz bölümü kapatırsınız.",
+      "Petek temizleme makinesi, oda termostatı ya da yedek parça satmak isterseniz mağaza bölümünü açabilirsiniz; ürün sayfası, sepet ve sipariş takibi gelir. Paketler ve fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakın."
+     ],
+     "liste": [
+      "Menü, alt bilgi ve mobil menü düzenleme",
+      "Kendi fotoğraflarınızla galeri",
+      "İsteğe bağlı mağaza: ürün, sepet, sipariş",
+      "Kampanya ve kupon (mağaza açıksa)"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kombi servisi web sitesinde fiyat yazmak zorunda mıyım?",
+     "Hayır. Bakım için sabit bir sezon fiyatı yazabilir, arıza onarımında “yerinde tespit sonrası bildirilir” diyebilirsiniz. Fiyatı panelden istediğiniz an değiştirirsiniz."
+    ],
+    [
+     "Sitedeki formdan gelen talebi nasıl görürüm?",
+     "Talep panelinize düşer; müşteri adı, telefonu, adresi, markası ve arızasıyla listelenir. Kontrol edip servis kaydına çevirir, teknisyene atarsınız."
+    ],
+    [
+     "Yetkili servis değilim, marka adlarını kullanabilir miyim?",
+     "Bakımını ve onarımını yaptığınız markaları listeleyebilirsiniz. Yetkili olmadığınız markada “yetkili servis” ifadesini kullanmamanız önerilir; metni panelden siz belirlersiniz."
+    ],
+    [
+     "Telefon numaram sayfada yazı olarak görünür mü?",
+     "Arama düğmeleri numaranızı taşır; ziyaretçi tek dokunuşla sizi arar. Numarayı ayrıca metin olarak yazmanız gerekmez."
+    ],
+    [
+     "Hizmet verdiğim ilçeleri nasıl gösteririm?",
+     "Hakkımızda ve iletişim bölümlerine ilçe adlarını yazarsınız, harita iletişim bölümünde yer alır. Sayfa başlıklarını da panelden düzenlersiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "kombi servisi muhasebe programı",
+   "title": "Kombi Servisi Muhasebe Programı: Kasa, Parça ve Bakım Geliri",
+   "description": "Kombi servisi muhasebe programı: işçilik ve yedek parça tahsilatı, bakım sözleşmesi geliri, toptancı ödemeleri ve çek-senet, sezon nakit akışı. İlk 6 ay ücretsiz.",
+   "h1": "Kombi Servisi Muhasebe ve Kasa Programı",
+   "lead": "İşçilik, yedek parça ve bakım geliri servis kaydından kasaya geçer. Parça toptancısına borcunuz, yaz aylarının sabit giderleri ve kışın girecek para tek raporda.",
+   "giris_h2": "Kombi servisinde para hangi mevsimde girer?",
+   "giris": [
+    "Kombi servisinin geliri kışa yığılır: ekimden ocağa kadar bakım, arıza onarımı, pompa, üç yollu vana, eşanjör ya da kart değişimi peş peşe gelir. Yazın ise kira, teknisyen maaşı, araç masrafı ve parça stoku için ödeme devam eder ama iş azdır. Bu dengesizlikte hangi ayın kâr, hangi ayın zarar olduğunu defterle görmek zordur. Kışın kasada görünen para, yaz aylarının giderini karşılamaya yetecek mi, bunu önceden bilmek gerekir.",
+    "OnlineKaydet’te tahsilat servis kaydının içinde yapılır: işçilik ve yedek parça kalemleri yazılır, ödeme alınmadan kayıt “Tamamlandı” olmaz. Teknisyenin sahada aldığı nakit, kartla çekilen tutar ve sonradan havale edecek müşterinin borcu ayrı ayrı görünür; gün sonunda kasadaki parayla paneldeki toplamı karşılaştırmak için kasa sayımı yaparsınız. Kaydın sahadaki tarafı [kombi servis takip programı](/kombi-servis-takip-programi.html) sayfasında; bu sayfa paranın tarafını anlatır. Böylece parayı kimin, ne zaman ve hangi işten aldığını sonradan aramazsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "İşçilik ve yedek parça ayrı kalem",
+     "p": [
+      "Her servis kaydında iki hesap kalemi vardır: işçilik ve yedek parça. Takılan pompa ya da ateşleme elektrodu parça kalemine, teknisyenin emeği işçilik kalemine yazılır. Böylece ay sonunda parçadan mı, emekten mi kazandığınız ayrı görünür.",
+      "Müşteri nakit, kart ya da havale ile öder; kısmi ödemede kalan tutar kayıtta durur ve müşteri borçlu müşteriler listesine girer. Apartman yönetimi gibi sonradan ödeyen müşterilerin alacağı cari yaşlandırma raporunda kaç gündür beklediğiyle görünür."
+     ],
+     "liste": [
+      "İşçilik ve yedek parça kalemleri",
+      "Nakit, kart ve havale ayrımı",
+      "Kalan tutar ve borçlu müşteri listesi",
+      "Ödeme alınmadan kayıt kapanmaz",
+      "Alacak yaşlandırma raporu"
+     ]
+    },
+    {
+     "h2": "Bakım sözleşmesi ve sezon nakit akışı",
+     "p": [
+      "Yıllık bakımı paket olarak satıyorsanız paketin adını, fiyatını, süresini ve ziyaret sayısını panelde tanımlarsınız; süresi dolan pakete yenileme hatırlatması gider. Bu gelir sezon başında toplu girer, gelecek aylara güven verir.",
+      "Kira, elektrik, araç kaskosu ve maaşları sabit gider olarak bir kez tanımlarsınız. Nakit akışı raporu, yaz aylarında kasanın sabit giderleri karşılayıp karşılamadığını gösterir; bütçe ve hedef ekranında kış sezonu için ciro hedefi koyarsınız."
+     ],
+     "liste": [
+      "Bakım paketi: fiyat, süre, ziyaret sayısı",
+      "Paket yenileme hatırlatması",
+      "Sabit gider tanımı",
+      "Nakit akışı ve kâr-zarar raporu",
+      "Bütçe ve ciro hedefi"
+     ]
+    },
+    {
+     "h2": "Parça toptancısı, ödemeler ve çek-senet",
+     "p": [
+      "Kombi parçası çoğu zaman vadeli alınır; toptancıya borç ay ay birikir. Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Verdiğiniz çek ya da senet portföyde vadesiyle durur, yaklaşan ödeme gözden kaçmaz.",
+      "Kasa, banka ve POS hesaplarını ayrı tutar, aralarındaki aktarımı virmanla yaparsınız. Banka ekstresini CSV olarak içe aktarmak, havaleyle ödeyen müşterileri tek tek aramadan eşleştirmenizi sağlar. Ayrıntı [çek senet takip programı](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Tedarikçi ödemeleri gider olarak",
+      "Çek ve senet portföyü, vade takibi",
+      "Kasa, banka ve POS hesapları, virman",
+      "Banka ekstresi (CSV) içe aktarma"
+     ]
+    },
+    {
+     "h2": "Mali müşavir ve e-fatura",
+     "p": [
+      "Panel günlük kasa ve alacak takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak indirirsiniz ya da müşavirinize yalnız okuyabileceği bir erişim bağlantısı verirsiniz. Kapanan ayı dönem kilidiyle değiştirilemez hale getirirsiniz.",
+      "E-fatura ya da e-arşiv kullanıyorsanız fatura servis kaydından hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi",
+      "Faturanın entegratörünüze aktarılması"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kombi servisi muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Kasa, tahsilat, alacak ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır; ona aylık Excel paketi ya da salt okunur erişim verirsiniz."
+    ],
+    [
+     "Parçadan ne kazandığımı nasıl görürüm?",
+     "Her servis kaydında yedek parça ve işçilik ayrı kalemdir. Raporlarda iki kalemin toplamı ayrı görünür, parça alımını da gider olarak girersiniz."
+    ],
+    [
+     "Toptancıya olan borcumu takip edebilir miyim?",
+     "Ayrı bir tedarikçi defteri yok; alımları gider olarak, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+    ],
+    [
+     "Yıllık bakım paketinin parasını nasıl izlerim?",
+     "Paketi fiyat, süre ve ziyaret sayısıyla tanımlarsınız. Satılan paketler ve süresi dolmak üzere olanlar listelenir, yenileme için hatırlatma gönderilir."
+    ],
+    [
+     "Yaz aylarında zarar edip etmediğimi görebilir miyim?",
+     "Sabit giderlerinizi tanımladığınızda kâr-zarar ve nakit akışı raporu ay ay görünür. Hangi ayların kasayı zorladığını buradan izlersiniz."
+    ]
+   ]
+  }
+ }
+}

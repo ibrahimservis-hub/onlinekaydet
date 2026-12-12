@@ -1,0 +1,207 @@
+{
+ "k": "market",
+ "tip": "menu",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "market sitesi": 50,
+   "market web sitesi": 10,
+   "online market sitesi": 10,
+   "market sitesi kurmak": 0,
+   "market web sitesi yapımı": 0
+  },
+  "muh": {
+   "market programı": 390,
+   "market kasa programı": 40,
+   "market muhasebe programı": 20,
+   "bakkal programı": 20,
+   "market ön muhasebe programı": 0,
+   "bakkal muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "market sitesi",
+   "title": "Market Sitesi: Mahalle Marketi ve Bakkal için Online Sipariş",
+   "description": "Market sitesi: kategorili ürün listesi, sepet, teslimat saat aralığı, en az sepet tutarı, kapıda ödeme ve günün fırsatları. Siparişler panele düşer.",
+   "h1": "Market ve Bakkal Web Sitesi",
+   "lead": "Mahallenize online sipariş açın: kategorili ürünler, sepet, teslimat saati seçimi ve kapıda ödeme. Sipariş adres ve saat aralığıyla panelinize düşer.",
+   "giris_h2": "Mahalle marketinden online sipariş nasıl işler?",
+   "giris": [
+    "Mahalle marketinin müşterisi çoğu zaman telefonla ya da WhatsApp’tan yazar: iki ekmek, bir süt, yarım kilo peynir, akşam yediye kadar gelsin. Liste kâğıda yazılır, fiyat telefonda söylenir, kapıda para üstü sorunu çıkar. Sipariş artınca hangi evin neyi istediği, kimin parayı ödediği karışır. OnlineKaydet’in market sitesi bu listeyi müşterinin kendisine hazırlatır: ürünü kategoriden seçer, sepete ekler, teslimat saatini ve ödeme şeklini seçip gönderir.",
+    "Site, marketinizin yönetim paneline bağlıdır. Sipariş müşterinin adresi, teslimat saat aralığı ve ödeme seçimiyle “Bugünkü Teslimatlar” listesine düşer; hazırlayan kişi rafları dolaşıp ürünleri toplar, eksik ürünü kayda not eder ve müşteriyi arayıp yerine ne konacağını sorar. Siparişin hazırlıktan kapıya yolu [sipariş programı sayfasında](/market-siparis-rezervasyon-programi.html) anlatılıyor. Market ve bakkallar için hazır gelen bütün ekranlar [market sayfasında](/sektor-market.html) bir arada duruyor; bu sayfa sitenin müşteriye ne gösterdiğini anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kategoriler, ürün arama ve sepet",
+     "p": [
+      "Meyve sebze, süt ürünleri ve kahvaltılık, et ve tavuk, temel gıda, içecek, temizlik ve kişisel bakım gibi kategoriler ziyaretçinin aradığını hızlı bulmasını sağlar. Her ürünün fotoğrafı, fiyatı ve birimi (adet, kilo, paket) görünür.",
+      "Ürünleri tek tek girebilirsiniz; tedarikçiniz size XML adresi veriyorsa ürün, fiyat ve stok toplu aktarılır. Nasıl yapıldığı [XML ile ürün aktarma](/bilgi-xml-ile-urun-aktarma.html) sayfasında."
+     ],
+     "liste": [
+      "Kategorili ürün listesi",
+      "Fotoğraf, fiyat ve birim",
+      "Sepet ve Hesabım bölümü",
+      "Stokta olmayan ürün için uyarı",
+      "Tedarikçi XML’iyle toplu ürün aktarma"
+     ]
+    },
+    {
+     "h2": "Teslimat saati, en az sepet ve kapıda ödeme",
+     "p": [
+      "Müşteri teslimat gününü ve saat aralığını seçer: sabah, öğleden sonra, akşam gibi aralıkları ve kapalı olduğunuz günü panelden tanımlarsınız. En az sepet tutarını belirlersiniz; bu tutarın altında sipariş tamamlanmaz.",
+      "Ödemede kapıda nakit, kapıda kart, havale ya da iyzico ile kartla ödeme seçeneklerinden istediklerinizi açarsınız. Kapıda ödemeye üst tutar sınırı koyabilir, belli tutarın üstündeki siparişlerde teslimatı ücretsiz yapabilirsiniz."
+     ],
+     "liste": [
+      "Teslimat günü ve saat aralığı",
+      "En az sepet tutarı",
+      "Kapıda nakit ve kapıda kart",
+      "Belli tutarın üstünde ücretsiz teslimat",
+      "Kapıda ödemeye üst sınır"
+     ]
+    },
+    {
+     "h2": "Günün fırsatları ve kampanyalar",
+     "p": [
+      "Raftaki ürünü hızlı çevirmek için “3 al 2 öde”, sepet indirimi, kupon kodu ya da ücretsiz teslimat kampanyası tanımlarsınız; başlangıç ve bitiş tarihini siz koyarsınız. Günün fırsatları bölümü ana sayfada öne çıkar.",
+      "Düzenli alışveriş yapan müşteriniz teslim edilen siparişlerden sadakat puanı kazanır. Toplu alım bölümünde ise kafe, ofis ya da apartman yönetimlerinden gelen koli koli talepleri ayrıca toplarsınız."
+     ],
+     "liste": [
+      "X al Y öde kampanyası",
+      "Kupon ve sepet indirimi",
+      "Günün fırsatları bölümü",
+      "Sadakat puanı",
+      "Toplu alım talebi"
+     ]
+    },
+    {
+     "h2": "Telefonda kullanılan site",
+     "p": [
+      "Market sitesini müşterileriniz neredeyse hep telefondan açar. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve sepet. Teslimat bölgesi, çalışma saatleri ve teslimat ücreti iletişim bölümünde yazılıdır.",
+      "Menü, mobil menü, alt bilgi ve bütün bölümlerin yazısı, yazı tipi ve görseli panelden değişir. Kendi alan adınızı bağlarsınız; mesafeli satış, KVKK ve çerez metinleri sitede hazır gelir."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve sepet",
+      "Teslimat bölgesi ve ücreti",
+      "Yasal metinler hazır",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Market sitesine yüzlerce ürünü tek tek mi gireceğim?",
+     "Gerekmez. Tedarikçiniz XML adresi veriyorsa ürünler fiyat ve stokla toplu gelir; diğerlerini ürün kartından eklersiniz."
+    ],
+    [
+     "Kiloyla satılan ürünler nasıl gösterilir?",
+     "Ürünün birimini kilo olarak yazarsınız. Tartı farkı olacak ürünlerde açıklamaya bunu not edip kesin tutarı teslimde söyleyebilirsiniz."
+    ],
+    [
+     "Siparişin en az tutarını belirleyebilir miyim?",
+     "Evet. En az sepet tutarını panelden girersiniz; bu tutarın altındaki sepet siparişe dönüşmez."
+    ],
+    [
+     "Siparişler bana nasıl ulaşır?",
+     "Panelinize düşer. Adres, teslimat saat aralığı, ürünler ve ödeme seçimiyle listelenir; hazırlayan kişi listeden toplar."
+    ],
+    [
+     "Pazaryerlerinde de satış yapabilir miyim?",
+     "Pazaryeri bağlantı kartlarından mağazanızı bağlayabilirsiniz; stok aynı panelden düşer. Ayrıntı [pazaryeri entegrasyonu](/pazaryeri-entegrasyonu.html) sayfasında."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "market kasa programı",
+   "title": "Market Kasa Programı: Barkodlu Satış, Veresiye ve Giderler",
+   "description": "Market kasa programı: barkodlu hızlı satış, online siparişlerin tahsilatı, veresiye defteri yerine ödemesi kalan kayıtlar, toptancı alımları ve kasa sayımı.",
+   "h1": "Market ve Bakkal Kasa Programı",
+   "lead": "Tezgâhta barkodlu satış, siteden gelen siparişlerin tahsilatı, veresiye müşteriler ve toptancı alımları tek kasada. Gün sonunda kasada ne olması gerektiğini panel gösterir.",
+   "giris_h2": "Bir markette kasa neden akşam tutmaz?",
+   "giris": [
+    "Markette gün boyunca yüzlerce küçük satış olur: ekmek, süt, bakliyat, deterjan. Bir kısmı nakit, bir kısmı kartla ödenir, bir kısmı veresiye deftere yazılır, telefonla gelen siparişin parası kapıda alınır. Akşam kasa sayıldığında aradaki fark çoğu zaman deftere yazılmayan bir veresiyeden ya da kapıda alınıp kasaya konmayan bir ödemeden çıkar. Gider tarafında toptancı ve dağıtıcı ödemeleri, kira, elektrik ve buzdolaplarının faturası vardır.",
+    "OnlineKaydet’in market kasa programı tezgâh satışını, online siparişi ve veresiyeyi aynı kasada toplar. Siteden gelen siparişin ödemesi siparişin içinde girilir ve ödeme alınmadan kayıt kapanmaz; tezgâhtaki satış ise hızlı satış ekranından geçer. Sitenin sipariş tarafı [market sitesi sayfasında](/market-web-sitesi.html) anlatılıyor; marketler için hazır gelen bütün ekranlar [market sayfasında](/sektor-market.html) bir arada. Bu sayfa kasayı ve parayı anlatır: tezgâh satışı, veresiye, toptancı ödemesi, kasa sayımı ve ay sonu raporu."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tezgâhta barkodlu hızlı satış",
+     "p": [
+      "Hızlı satış ekranında el tipi barkod okuyucuyla ürünü okutursunuz; barkodu olmayan ürün stok koduyla ya da adıyla bulunur. Aynı ürün tekrar okutulunca adet artar, sepete tutar olarak indirim yazılır, ödeme türü nakit, kart ya da havale seçilir. Satış tamamlanınca stok düşer ve tutar kasaya “Perakende satış” geliri olarak yazılır; her satış fiş numarası alır.",
+      "Bu ekran yazarkasaya (ÖKC) bağlanmaz, yasal fişi mevcut cihazınızdan kesersiniz; internet olmadan satış yapılmaz. Ayrıntı [barkodlu hızlı satış](/barkodlu-hizli-satis-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Barkod, stok kodu ya da adla ürün bulma",
+      "Tutar olarak indirim",
+      "Nakit, kart, havale",
+      "Fiş numaralı satış ve günün toplamı",
+      "Satılan ürün stoktan düşer"
+     ]
+    },
+    {
+     "h2": "Veresiye defteri yerine ödemesi kalan kayıtlar",
+     "p": [
+      "Hızlı satış ekranında veresiye seçeneği yoktur; veresiye alışveriş müşteri adına açılan kayıtta tutulur. Ödenmeyen tutar kayıtta kalır, müşteri ödemesi kalan kayıtlar listesine geçer. Müşteri ay sonunda ödediğinde tahsilat aynı kayda girilir.",
+      "Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Uzun süredir ödenmeyen hesapları defter karıştırmadan görürsünüz."
+     ],
+     "liste": [
+      "Müşteri adına veresiye kaydı",
+      "Ödemesi kalan kayıtlar listesi",
+      "Kısmi ödeme ve kalan tutar"
+     ]
+    },
+    {
+     "h2": "Toptancı alımları, stok ve sabit giderler",
+     "p": [
+      "Toptancı ve dağıtıcı alımları gider olarak girilir; Raf ve Depo Stoku bölümünde ürünlerin adedi tutulur, azalan ürün için uyarı alırsınız. Tezgâhta satılan ürün online mağaza ve bağlı pazaryerlerinin stoğundan da düşer.",
+      "Kira, elektrik, su ve çalışan maaşı sabit gider olarak bir kez tanımlanır. Dağıtıcıya verdiğiniz çek varsa çek portföyüne vadesiyle girer."
+     ],
+     "liste": [
+      "Toptancı alımları gider olarak",
+      "Raf ve depo stoku",
+      "Tek stok: tezgâh, site, pazaryeri",
+      "Sabit gider tanımı",
+      "Çek ve senet portföyü"
+     ]
+    },
+    {
+     "h2": "Kasa sayımı, banka ve mali müşavir",
+     "p": [
+      "Akşam kapanışta kasa sayımı yaparsınız; panelin hesapladığı tutarla saydığınız arasındaki fark kayda geçer. Kartla yapılan satışlar POS hesabında birikir, bankaya geçtiğinde virman yapılır; banka ekstresini CSV olarak içeri alıp hareketleri eşleştirirsiniz.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Aylık Excel paketini ve KDV raporunu gönderir ya da müşavirinize salt okunur erişim verirsiniz; ay kapanınca dönemi kilitlersiniz."
+     ],
+     "liste": [
+      "Kasa sayımı ve fark kaydı",
+      "POS ve banka hesapları, virman",
+      "Banka ekstresi CSV içe aktarma",
+      "KDV raporu ve aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Market kasa programı yazarkasa ile çalışır mı?",
+     "Yazarkasaya (ÖKC) bağlanmaz. Satışlar panelde fiş numarasıyla kayda geçer; yasal fişi mevcut yazarkasanızdan kesmeye devam edersiniz."
+    ],
+    [
+     "İnternet kesilince satış yapabilir miyim?",
+     "Hayır, hızlı satış ekranı internetle çalışır. Bağlantı gelince satışları ekrandan girmeye devam edersiniz."
+    ],
+    [
+     "Veresiye müşterilerimi nasıl takip ederim?",
+     "Veresiye alışveriş müşteri adına açılan kayıtta tutulur. Ödenmeyen tutarlar ödemesi kalan kayıtlar filtresinde görünür; müşteri ödedikçe kayda işlersiniz."
+    ],
+    [
+     "Barkod okuyucu için ayrı program kurmam gerekir mi?",
+     "Hayır. USB ya da Bluetooth barkod okuyucu klavye gibi çalışır; okuttuğunuz kod hızlı satış ekranına yazılır."
+    ],
+    [
+     "Siteden gelen siparişlerle tezgâh satışı aynı kasada mı?",
+     "Evet. İkisi de seçtiğiniz kasa ya da banka hesabına gelir olarak yazılır; gün sonu raporunda birlikte görünür."
+    ]
+   ]
+  }
+ }
+}

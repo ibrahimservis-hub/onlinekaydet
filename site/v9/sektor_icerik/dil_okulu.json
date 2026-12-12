@@ -1,0 +1,291 @@
+{
+ "k": "dil_okulu",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "dil kursu kayıt programı": 0,
+   "dil okulu programı": 0,
+   "dil kursu programı": 0,
+   "dil okulu yazılımı": 0,
+   "dil kursu otomasyonu": 0,
+   "dil okulu otomasyonu": 0,
+   "dil kursu öğrenci takip programı": 0
+  },
+  "web": {
+   "dil okulu web sitesi": 0,
+   "dil kursu web sitesi": 0
+  },
+  "muh": {
+   "dil okulu muhasebe programı": 0,
+   "dil kursu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "dil kursu kayıt programı",
+   "title": "Dil Kursu Kayıt Programı: Seviye, Kur ve Devam Takibi",
+   "description": "Dil okulu ve dil kursu kayıt programı: seviye tespiti, kur ve grup, birebir ders, eğitmen takvimi, yoklama ve taksit takibi tek panelde. İlk 6 ay ücretsiz.",
+   "h1": "Dil Okulu ve Dil Kursu Kayıt Programı",
+   "lead": "Seviye tespiti, kur ve grup ataması, birebir dersler, eğitmen takvimi, yoklama ve taksitler aynı panelde. Dil okulları için hazır kurulur.",
+   "giris_h2": "Dil okulunda bir öğrencinin yolu nasıl izlenir?",
+   "giris": [
+    "Dil okuluna gelen öğrenci önce seviye tespit sınavına girer, A1 mi B1 mi olduğu belli olur, ona uygun kura ve saate yerleştirilir. Sekiz ya da on haftalık kur biter, bir sonraki kura geçer ya da ara verir. Aynı anda IELTS hazırlık grubu, hafta sonu konuşma kulübü, bir şirketin çalışanlarına verilen kurumsal ders ve birebir öğrenciler yürür. Kimin hangi kurda olduğu, kimin kur atlayacağı ve kimin ödemesinin kaldığı ayrı tablolarda tutulunca dönem geçişleri karışır.",
+    "OnlineKaydet’in dil kursu kayıt programında her öğrenci bir kayıt olarak açılır ve Ön kayıt, Görüşme, Kayıt yapıldı, Eğitim sürüyor, Tamamlandı adımlarından geçer. Seviye tespit görüşmesi “Görüşme” adımında kalır, sonucu not alanına yazılır. Kayıtta ad soyad, veli ya da yakını, eğitmen, kayıt tarihi, program ve seviye-grup alanları vardır; seviye-grup alanına “B1 akşam grubu” gibi yazarsınız. Kurdan ayrılan öğrenci “Ayrıldı” durumuna alınır ve aktif listede görünmez."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kur, seviye ve grup ataması",
+     "p": [
+      "Genel İngilizce, Almanca, IELTS hazırlık, konuşma kulübü ya da çocuklar için dil programlarını panelde ayrı programlar olarak tanımlarsınız. Öğrenci seviyesine göre bir programa ve gruba bağlanır; aynı gruptaki öğrenciler listede bir arada görünür.",
+      "Kur bittiğinde bir üst seviyeye geçen öğrencinin seviye-grup alanını günceller ya da yeni kur için yeni kayıt açarsınız. Öğrencinin daha önce hangi kurları aldığı kartında sırayla durur. Kur sonunda bir üst kura geçecek öğrencileri seviye-grup alanına göre süzer, yeni grubun açılıp açılmayacağına karar verirsiniz."
+     ],
+     "liste": [
+      "Dil ve seviye bazında programlar",
+      "Seviye-grup alanı ile sınıf ataması",
+      "Kur geçmişi öğrenci kartında",
+      "Seviye tespit notu kayıtta"
+     ]
+    },
+    {
+     "h2": "Eğitmen takvimi ve birebir dersler",
+     "p": [
+      "“Günün Dersleri” ekranında her eğitmenin grup dersleri ve birebir dersleri görünür; “Sınıf Takibi” dersliklerin hangi saatlerde dolu olduğunu gösterir. Native eğitmenin haftalık saatleri doluysa birebir talebi başka eğitmene yönlendirirsiniz.",
+      "Birebir ders alan öğrencinin ders saatini hatırlatmak için hazır mesaj şablonu vardır; kendi SMS sağlayıcınızı ya da WhatsApp bağlantınızı ekleyerek gönderirsiniz. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Eğitmen bazında günlük ve haftalık ders",
+      "Derslik doluluğu",
+      "Birebir ve grup dersi aynı takvimde",
+      "Ders hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Yoklama ve devam durumu",
+     "p": [
+      "Dil öğreniminde devam, başarının yarısıdır. Öğrenci kartındaki yoklama satırlarına tarih, Geldi, Gelmedi ya da İzinli ve kısa not yazılır; liste ekranı devamsızlık gün sayısını gösterir. “3+ devamsızlık” filtresi kurun ortasında kopmaya başlayan öğrencileri erkenden gösterir.",
+      "Öğrencinin durumu Aktif, Mezun, Ayrıldı ya da Donduruldu olarak tutulur. Yaz tatilinde ara veren öğrenciyi dondurur, eylülde kaldığı kurdan devam ettirirsiniz."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli yoklama",
+      "3+ devamsızlık filtresi",
+      "Donduruldu durumu ile ara verme",
+      "Kurunu bitirenler Mezun olarak"
+     ]
+    },
+    {
+     "h2": "Kurumsal gruplar, taksit ve sitedeki programlar",
+     "p": [
+      "Şirket çalışanlarına verilen kurumsal eğitimde her katılımcı ayrı öğrenci kaydıdır, not alanına şirketin adı yazılır. Kur ücreti taksitle ödenebilir; kayıtta vade, tutar ve ödendi satırları bulunur. Paranın tarafı [dil okulu muhasebe programı](/dil-okulu-muhasebe-programi.html) sayfasında.",
+      "Tanımladığınız programlar ücret, süre ve gün-saat bilgisiyle sitenizdeki “Programlarımız” sayfasında yayınlanır. Kurumunuzun tüm sayfaları [dil okulu sektör sayfasında](/sektor-dil-okulu.html)."
+     ],
+     "liste": [
+      "Şirket adıyla kurumsal kayıtlar",
+      "Kur ücreti taksit planı",
+      "Programlar sitede yayında ya da taslak",
+      "Kayıt ödeme alınmadan kapanmaz"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dil kursu kayıt programında seviye tespit sınavı yapılabilir mi?",
+     "Panel sınav uygulamaz. Seviye tespitini kendi yönteminizle yapar, sonucu Görüşme adımında öğrencinin not alanına ve seviye-grup alanına yazarsınız."
+    ],
+    [
+     "Kur atlayan öğrenciyi nasıl işlerim?",
+     "Seviye-grup alanını yeni kura göre günceller ya da yeni kur için ayrı kayıt açarsınız. Eski kurlar öğrencinin kartında görünmeye devam eder."
+    ],
+    [
+     "Online ders veriyorum, takvimde ayırabilir miyim?",
+     "Evet. Online dersleri ayrı program olarak tanımlar, derslerini aynı takvimde tutarsınız; derslik ayırmanız gerekmez."
+    ],
+    [
+     "Birden fazla dil için aynı panel yeterli mi?",
+     "Evet. Her dil ve seviye ayrı program olarak tanımlanır, öğrenciler programa göre listelenir."
+    ],
+    [
+     "Eğitmen kendi öğrencilerini görebilir mi?",
+     "Eğitmeni ekip üyesi olarak ekler ve yetkisini belirlersiniz; kendisine atanan dersleri ve öğrencileri görür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "dil okulu web sitesi",
+   "title": "Dil Okulu Web Sitesi: Kurlar, Seviye Tespiti ve Ön Kayıt",
+   "description": "Dil okulu web sitesi: grup kursları, birebir ders, konuşma kulübü ve kurumsal eğitim sayfaları, seviye tespit randevusu ve ön kayıt formu panelde.",
+   "h1": "Dil Okulu Web Sitesi",
+   "lead": "Grup kursları, birebir ders, konuşma kulübü ve kurumsal eğitim bölümleri hazır gelen dil okulu sitesi. Seviye tespit ve kayıt talepleri panelinize düşer.",
+   "giris_h2": "Dil öğrenmek isteyen kişi sitenizde neyi arar?",
+   "giris": [
+    "Dil kursu arayan kişinin aklında genellikle bir hedef vardır: yurt dışında iş, üniversitede hazırlık, IELTS puanı ya da sadece konuşabilmek. Sitenize geldiğinde hangi dillerin öğretildiğini, kurların kaç hafta sürdüğünü, haftada kaç gün ders olduğunu, akşam ve hafta sonu grubu bulunup bulunmadığını, sınıfların kaç kişilik olduğunu ve seviyesini nasıl öğreneceğini arar. Bu bilgileri bulamazsa telefon etmek yerine çoğu zaman bir sonraki okulun sitesine geçer.",
+    "OnlineKaydet’in dil okulu web sitesi grup kursları, birebir ders, konuşma kulübü ve kurumsal dil eğitimi bölümleriyle gelir. Site okulunuzun paneline bağlıdır; ziyaretçinin bıraktığı seviye tespit ya da kayıt talebi [dil kursu kayıt programındaki](/dil-okulu-kayit-takip-programi.html) talepler listesine düşer. Siz kişiyi arayıp tespit saatini belirler, kaydı Ön kayıt adımıyla açarsınız. Talep kendiliğinden kayda dönüşmez, son karar sizdedir. Talepte kişinin öğrenmek istediği dil, tahmini seviyesi ve uygun saati yazılı olduğu için ilk aramada doğrudan tespit saatine geçersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kur kartları: dil, seviye, süre, ücret",
+     "p": [
+      "Her kursu ayrı kart olarak gösterirsiniz: hangi dil, hangi seviye aralığı, kaç hafta, hangi günler ve saatler, ücret. Kartlar paneldeki programlardan gelir; yeni kur açtığınızda programı yayına alır, dolan kuru taslağa çekersiniz.",
+      "Ücret alanı boş bırakılan kartta “Fiyat için arayın” yazar. IELTS, TOEFL ya da YDS hazırlık gibi sınav odaklı kurslar kendi kartında anlatılır. Çocuklar için dil programlarını yaş grubuna göre ayrı kartlarda göstermek de mümkündür."
+     ],
+     "liste": [
+      "Dil ve seviye bazında kurs kartları",
+      "Süre, gün-saat ve ücret",
+      "Sınav hazırlık kursları ayrı kartta",
+      "Yayında ya da taslak durumu"
+     ]
+    },
+    {
+     "h2": "Konuşma kulübü, birebir ders ve kurumsal eğitim",
+     "p": [
+      "Konuşma kulübü bölümünde buluşma günlerini ve konuları duyurursunuz. Birebir ders bölümünde esnek saatleri ve online seçeneği anlatırsınız. Kurumsal dil eğitimi bölümü şirketlerin İK birimlerine yöneliktir; formda şirket adı ve katılımcı sayısı istenir.",
+      "Eğitmen bölümünde her eğitmenin fotoğrafı, anadili ve kısa tanıtımı yer alır. Her bölümün metnini, yazı tipini ve görselini panelden değiştirir, kullanmadığınız bölümü kapatırsınız."
+     ],
+     "liste": [
+      "Konuşma kulübü duyuruları",
+      "Birebir ve online ders bölümü",
+      "Şirketler için kurumsal eğitim formu",
+      "Eğitmen tanıtım kartları"
+     ]
+    },
+    {
+     "h2": "Seviye tespit randevusu ve mobil kullanım",
+     "p": [
+      "Ziyaretçi formda öğrenmek istediği dili, kendi tahmini seviyesini ve uygun gün-saati yazar. Mobil görünümde ekranın altında sabit arama ve talep düğmeleri bulunur; mobil menü ve alt bilgi panelden düzenlenir.",
+      "Gelen talepler panelde tarih sırasıyla listelenir; ziyaretçinin hangi kanaldan geldiği raporlarda görünür. Sitede canlı destek sohbeti açıksa öğrenci adayı sorusunu yazarak sorabilir."
+     ],
+     "liste": [
+      "Dil, seviye ve gün-saat seçilen form",
+      "Mobilde arama ve talep düğmesi",
+      "Canlı destek sohbeti",
+      "Kaynak bazında talep raporu"
+     ]
+    },
+    {
+     "h2": "Alan adı, yasal metinler ve fiyat",
+     "p": [
+      "Kendi alan adınızı panelden bağlar, sayfa başlıklarını ve açıklamalarını kendiniz yazarsınız. KVKK aydınlatma metni ve çerez metni sitede hazır gelir, okulunuzun bilgileriyle güncellenir.",
+      "Hazır temaları [dil okulu sektör sayfasında](/sektor-dil-okulu.html) görebilirsiniz. Paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasındadır; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Kendi alan adınızla yayın",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK ve çerez metinleri",
+      "Dil okuluna hazır temalar"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dil okulu web sitesinde birden fazla dil gösterebilir miyim?",
+     "Evet. Her dil ve seviye ayrı program kartı olarak listelenir; menüye istediğiniz başlıkları eklersiniz."
+    ],
+    [
+     "Siteyi İngilizce de yayınlayabilir miyim?",
+     "Bölümlerin metnini istediğiniz dilde yazabilirsiniz; içerik sizin girdiğiniz metinle görünür."
+    ],
+    [
+     "Seviye tespit talebi otomatik randevu olur mu?",
+     "Hayır. Talep panele düşer, siz kişiyi arayıp uygun saati belirlersiniz."
+    ],
+    [
+     "Kur ücretlerini ben güncelleyebilir miyim?",
+     "Evet. Program kartındaki ücreti panelden değiştirirsiniz, kaydettiğinizde sitede görünür."
+    ],
+    [
+     "Telefonda form kolay doldurulur mu?",
+     "Evet. Mobilde altta sabit talep düğmesi formu açar; alanlar telefonda tek elle doldurulacak şekildedir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "dil okulu muhasebe programı",
+   "title": "Dil Okulu Muhasebe Programı: Kur Ücreti, Taksit ve Kasa",
+   "description": "Dil okulu muhasebe programı: kur ücreti taksitleri, kurumsal eğitim alacakları, kitap satışı, eğitmen ücretleri ve kira, kâr zarar ve KDV raporu tek panelde.",
+   "h1": "Dil Okulu Muhasebe Programı",
+   "lead": "Kur ücretleri, birebir ders paketleri, şirket ödemeleri, kitap satışı ve eğitmen ücretleri tek kasada. Her kurun ne bıraktığını dönem sonunda görürsünüz.",
+   "giris_h2": "Dil okulunda gelir neden parça parça gelir?",
+   "giris": [
+    "Dil okulunun geliri kur kur gelir: her yeni kurun başında peşinat ve ilk taksit, kurun ortasında kalan taksitler, kur bitince bir sonraki kurun kaydı. Birebir ders alan öğrenci on derslik paketini peşin öder, şirketler ise kurumsal eğitimin bedelini ay sonunda havaleyle gönderir. Gider tarafında eğitmen ücretleri, kira, ders kitapları ve sınav hazırlık materyali vardır. Bu kadar farklı ödeme biçimi aynı deftere yazılınca kimin ne kadar borcu kaldığı karışır.",
+    "OnlineKaydet’te ödeme öğrenci kaydının içinde alınır ve kasaya, bankaya ya da POS hesabına kendiliğinden işlenir. Kayıt ödeme alınmadan kapanmaz; kurunu bitirip ödemesi eksik kalan öğrenci listede açık durur. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Öğrenci, kur ve ders tarafı [dil kursu kayıt programında](/dil-okulu-kayit-takip-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Kur sonunda borcu kalan öğrenciyi yeni kura yazmadan önce görürsünüz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kur ücreti taksitleri ve geciken ödemeler",
+     "p": [
+      "Öğrenci kaydında toplam ücret ve taksit satırları bulunur: vade, tutar ve ödendi işareti. Liste ekranı kalan borcu ve geciken taksit sayısını gösterir; özet kutuları kalan toplam borç ile geciken tahsilat tutarını verir.",
+      "“Gecikmiş ödemesi olanlar” filtresiyle kimi arayacağınızı bulur, hazır ödeme hatırlatma mesajını kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz. Bir öğrencinin hangi kur için hangi tarihte ne ödediği kartında tarih sırasıyla görünür."
+     ],
+     "liste": [
+      "Kur bazında taksit planı",
+      "Kalan borç ve geciken taksit sütunu",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Kurumsal eğitim alacakları",
+     "p": [
+      "Çalışanlarına dil eğitimi aldıran şirketin öğrencilerini tek tek kaydedersiniz; şirketin ödemesi gelene kadar bu kayıtlar ödemesi kalan olarak listede durur. Toplu havale geldiğinde tutarı öğrenci kayıtlarına paylaştırırsınız.",
+      "Şirket çek ya da senetle ödüyorsa evrak çek-senet portföyüne girer, vadesi yaklaşanlar listelenir."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü",
+      "Havale ödemeleri banka hesabında"
+     ]
+    },
+    {
+     "h2": "Kitap satışı, eğitmen ücretleri ve giderler",
+     "p": [
+      "Ders kitapları ve çalışma kitapları “Kitap ve Materyal Stoku” bölümünde tutulur; öğrenciye satılan kitap ücret kalemlerine ayrı satır olarak eklenir. Böylece gelirin ne kadarının kurstan, ne kadarının kitaptan geldiği ayrılır.",
+      "Kira, elektrik, internet ve sabit maaşlar sabit gider olarak bir kez tanımlanır; ders başı ücret alan eğitmen ödemeleri gider olarak girilir. Kâr-zarar, nakit akışı ve bütçe-hedef ekranları dönemin sonucunu gösterir; banka ekstresini CSV olarak içe aktarırsınız."
+     ],
+     "liste": [
+      "Kitap ve materyal stoku",
+      "Sabit gider tanımı",
+      "Kâr-zarar ve nakit akışı",
+      "Banka ekstresi CSV içe aktarma"
+     ]
+    },
+    {
+     "h2": "Döviz, fatura ve mali müşavir",
+     "p": [
+      "Yurt dışı programlar ya da yabancı eğitmen ödemeleri için TCMB döviz kurunu panelde görürsünüz. Öğrenciye ya da şirkete fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da [mali müşavir paneli](/mali-musavir-paneli.html) üzerinden salt okunur erişim verirsiniz; KDV raporu ve dönem kilidi hazırdır."
+     ],
+     "liste": [
+      "TCMB döviz kuru",
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu ve dönem kilidi",
+      "Aylık Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dil okulu muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Kur ücreti, kasa ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Birebir ders paketini nasıl kaydederim?",
+     "Paketi ücret kalemi olarak girer, peşin ödemeyi kayda işlersiniz. Kalan ders sayısını not alanında ya da yoklama satırlarında izlersiniz."
+    ],
+    [
+     "Şirketin ödemesini çalışanlara nasıl dağıtırım?",
+     "Şirketten gelen toplu havaleyi ilgili öğrenci kayıtlarına paylaştırır, her birinde ödemeyi havale olarak işlersiniz. Ödemesi kalan kayıt kalmadığında bekleyen tahsilat sıfırlanır."
+    ],
+    [
+     "Kur bazında gelir görebilir miyim?",
+     "Öğrenciler program alanına göre listelenir; raporu Excel’e alıp kur bazında toplarsınız."
+    ],
+    [
+     "Kartla alınan ödemeler ayrı görünür mü?",
+     "Evet. Her ödemede nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrıdır."
+    ]
+   ]
+  }
+ }
+}

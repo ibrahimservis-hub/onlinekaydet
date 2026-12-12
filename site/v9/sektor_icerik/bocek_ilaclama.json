@@ -1,0 +1,292 @@
+{
+ "k": "bocek_ilaclama",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "ilaçlama programı": 10,
+   "ilaçlama takip programı": 10,
+   "ilaçlama yazılımı": 0,
+   "böcek ilaçlama programı": 0,
+   "ilaçlama firması programı": 0,
+   "ilaçlama servis takip programı": 0
+  },
+  "web": {
+   "ilaçlama firması web sitesi": 0,
+   "ilaçlama web sitesi": 0,
+   "böcek ilaçlama web sitesi": 0
+  },
+  "muh": {
+   "ilaçlama muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "ilaçlama takip programı",
+   "title": "İlaçlama Takip Programı: Böcek İlaçlama Servis Takibi",
+   "description": "İlaçlama takip programı: zararlı türü, alan (m²), kullanılan ilaç, tekrar ilaçlama tarihi, işyeri periyodik kontrolü ve ekip ataması. İlk 6 ay ücretsiz.",
+   "h1": "Böcek İlaçlama Programı ve İlaçlama Takip Sistemi",
+   "lead": "Her ilaçlama zararlı türü, alan, adres ve uygulayan ekiple kaydedilir; kullanılan ilaç stoktan düşer, tekrar uygulama tarihi kayıtta durur. İlk 6 ay ücretsiz.",
+   "giris_h2": "İlaçlamada iş tek seferde bitmez",
+   "giris": [
+    "Hamam böceği şikâyetiyle aranan bir dairede ilk uygulama yapılır, yumurtalardan çıkacak yeni nesil için iki üç hafta sonra ikinci uygulama gerekir. Bir lokantanın ise her ay düzenli kontrolü vardır, denetimde hangi tarihte ne yapıldığı sorulabilir. Fare şikâyetinde istasyonlar kurulur, birkaç gün sonra kontrol edilir. Bu tekrarlar takvimde değil de bir defterde tutulunca ikinci uygulama unutulur, müşteri “ilaçladınız ama yine çıktı” diye arar. İlaçlama takip programı her uygulamayı ve sonraki tarihini kayda bağlar.",
+    "Her uygulama Talep alındı, Planlandı, Yolda, İşlemde ve Tamamlandı adımlarından geçer. Kayıtta adres, zararlı türü, alan, uygulayan ekip ve planlanan saat yazılıdır. İş bitince öncesi ve sonrası fotoğraf yüklenir, müşteri onayı alınır, garanti ya da tekrar ilaçlama tarihi müşteriye bildirilir. Müşteri bir ay sonra aradığında o adreste ne zaman, hangi ekibin, hangi ürünle uygulama yaptığı tek kayıtta görünür. Ödeme girilmeden kayıt kapanmaz. İşyeri sözleşmeleri, ilaç gideri ve tahsilat tarafı [ilaçlama muhasebe programı](/bocek-ilaclama-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Zararlı türü, alan ve adres",
+     "p": [
+      "Talep alınırken zararlı türü yazılır: hamam böceği, karınca, fare, pire, tahtakurusu ya da sinek. Alan (m²) alanına evin ya da işyerinin metrekaresi girilir; fiyat ve kullanılacak ilaç miktarı buna göre belirlenir. Evde küçük çocuk, evcil hayvan ya da astımlı biri varsa servis notuna yazılır, ekip uygulamayı buna göre yapar.",
+      "Gerekirse önce keşif kaydı açılır. Depo ya da fabrika gibi büyük alanlarda ekip yeri görüp fiyatı keşiften sonra verir; keşif ve uygulama aynı müşterinin önceki kayıtlarında birlikte görünür."
+     ],
+     "liste": [
+      "Zararlı türü alanı",
+      "Alan (m²) ve adres",
+      "Servis notu: çocuk, evcil hayvan, hassasiyet",
+      "Keşif kaydı",
+      "Müşterinin önceki uygulamaları"
+     ]
+    },
+    {
+     "h2": "Günün iş haritası ve saha ekipleri",
+     "p": [
+      "Günün İş Haritası bugün hangi adrese hangi ekibin gideceğini saat sırasıyla gösterir. Saha Takibi her ekibin hangi işte ve hangi adımda olduğunu izler. Ekip mobil ekrandan kendi işlerini görür, Yolda ve İşlemde adımlarını ilerletir; müşterinin telefon numarası ekibe maskeli gösterilebilir.",
+      "Ekip yola çıktığında müşteriye bilgi mesajı gidebilir; böylece müşteri evi boşaltma ya da hayvanını dışarı çıkarma hazırlığını zamanında yapar. Mesajlar SMS, WhatsApp ya da e-postayla, kendi sağlayıcınız üzerinden gider."
+     ],
+     "liste": [
+      "Günün İş Haritası",
+      "Saha Takibi",
+      "Ekip mobil ekranı",
+      "Yola çıktı mesajı",
+      "Müşteri telefonu maskeleme"
+     ]
+    },
+    {
+     "h2": "Kullanılan ilaç, fotoğraf ve servis formu",
+     "p": [
+      "Uygulamada kullanılan ilaç ve sarf malzemesi kayda malzeme kalemi olarak eklenir ve ilaç ve ekipman stokundan düşer. Hangi adreste hangi ürünün kullanıldığı sonradan kayıttan görülür; azalan ilaç için stok uyarısı alırsınız.",
+      "Tamamlama listesinde öncesi ve sonrası fotoğraf, müşteri onayı ve garanti süresinin bildirildiği işaretlenir. Servis formu yapılan işlem ve müşteri imzasıyla basılabilir; boş şablon için [servis formu şablonu](/servis-formu-sablonu.html) sayfasına bakın."
+     ],
+     "liste": [
+      "Kullanılan ilaç kayda eklenir",
+      "İlaç ve ekipman stoku",
+      "Öncesi ve sonrası fotoğraf",
+      "Servis formu ve müşteri imzası"
+     ]
+    },
+    {
+     "h2": "Tekrar ilaçlama ve işyeri periyodik kontrolü",
+     "p": [
+      "Kayıtta “Tekrar ilaçlama tarihi” alanı vardır. İkinci uygulamanın günü burada durur, o gün geldiğinde yeni kayıt açılıp ekibe atanır. Lokanta, fırın, otel ve depo gibi düzenli müşteriler için ziyaret sayısı ve süresi olan bakım paketi tanımlarsınız; her kontrolde bir hak düşer.",
+      "Paketin bitişi yaklaşınca yenileme hatırlatması gönderilebilir. Raporlarda hangi zararlıyla ilgili ne kadar iş geldiği ve ekiplerin iş dağılımı görünür. Sektörün diğer sayfaları için [böcek ilaçlama sektör sayfasına](/sektor-bocek-ilaclama.html) bakın."
+     ],
+     "liste": [
+      "Tekrar ilaçlama tarihi",
+      "İşyeri bakım paketi",
+      "Paket yenileme hatırlatması",
+      "İş ve ekip raporları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "İlaçlama takip programında ikinci uygulama nasıl unutulmaz?",
+     "Her kayıtta tekrar ilaçlama tarihi alanı vardır. Tarih kayıtta ve müşterinin kayıtlarında durur, o gün yeni kayıt açıp ekibe atarsınız."
+    ],
+    [
+     "Hangi adreste hangi ilacın kullanıldığını görebilir miyim?",
+     "Kullanılan ilaç kayda malzeme kalemi olarak eklenir. Kaydı açtığınızda o uygulamada kullanılan ürünler görünür."
+    ],
+    [
+     "Lokanta gibi aylık kontrol müşterilerini nasıl takip ederim?",
+     "Ziyaret sayısı ve süresi olan bir bakım paketi tanımlarsınız. Her kontrolde bir hak düşer, kalan hak ve bitiş tarihi görünür."
+    ],
+    [
+     "Fare istasyonu kontrolü ayrı kayıt mı olur?",
+     "Her kontrol ziyareti ayrı bir servis kaydı olarak açılabilir; hepsi aynı müşterinin önceki kayıtlarında tarih sırasıyla görünür."
+    ],
+    [
+     "Müşteri ilaçlamadan sonra yine böcek çıktığını söylerse ne yaparım?",
+     "Kayıttaki fotoğraflara, kullanılan ilaca ve bildirilen garanti süresine bakarsınız. Garanti kapsamındaysa yeni kayıt açıp ekibi tekrar gönderirsiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "ilaçlama firması web sitesi",
+   "title": "İlaçlama Firması Web Sitesi: Keşif Talepli Hazır Site",
+   "description": "İlaçlama firması web sitesi: ev ve işyeri ilaçlama hizmetleri, zararlı türleri, uygulama sonrası bilgilendirme ve keşif talep formu. Talep panele düşer.",
+   "h1": "İlaçlama Firması Web Sitesi",
+   "lead": "Zararlı türleri, ev ve işyeri hizmetleri, uygulama sonrası dikkat edilecekler ve keşif talep formu hazır gelen ilaçlama sitesi. Talepler panelinize düşer.",
+   "giris_h2": "Evinde böcek gören kişi ilaçlama sitesinde ne arar?",
+   "giris": [
+    "Mutfakta hamam böceği gören biri genellikle aynı gün bir firma bulmak ister ve iki şeyi merak eder: bu ilaç evdeki çocuğa, kediye zarar verir mi ve bir kerede biter mi. İşyeri sahibi ise düzenli kontrol yapılıp yapılmadığına ve denetimde göstereceği kayda bakar. İlaçlama firması web sitesi bu kaygılara açık cevap verir: hangi zararlıya nasıl uygulama yapıldığını, uygulamadan sonra evde nelere dikkat edileceğini ve tekrar uygulama gerekip gerekmediğini anlatır.",
+    "Site firmanızın paneline bağlıdır. Ziyaretçi formda zararlı türünü, adresini, yaklaşık metrekareyi ve uygun gününü yazar; talep panelde listelenir. Siz fiyatı belirleyip müşteriyi arar, günü kesinleştirince servis kaydına çevirirsiniz. Talep kendiliğinden onaylanmaz, ekiplerin doluluğuna göre gün verirsiniz. Aynı numaradan daha önce iş yaptıysanız telefon numarasıyla aradığınızda önceki kayıtlar çıkar; önceki uygulamanın tarihini ve kullanılan ilacı da görerek konuşursunuz. Kayda dönüşen talebin sahada nasıl takip edildiği [ilaçlama takip programı](/bocek-ilaclama-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Zararlı türleri ve hizmetler",
+     "p": [
+      "Hamam böceği, karınca, fare, pire, tahtakurusu ve sinek gibi zararlıları ayrı kartlarla gösterirsiniz. Ev ilaçlaması, işyeri ilaçlaması, düzenli kontrol ve keşif hizmetlerini de ayrı başlıklarla anlatırsınız. Her kartın yazısını ve görselini panelden değiştirirsiniz. Zararlının nerede saklandığını, hangi belirtilerle fark edildiğini kısaca anlatmak ziyaretçinin sorununu tanımasına yardım eder.",
+      "Lokanta, otel ve gıda üretim yerleri gibi düzenli kontrol isteyen işletmeler için ayrı bir bölüm açmak, kurumsal müşterinin doğrudan size ulaşmasını kolaylaştırır."
+     ],
+     "liste": [
+      "Zararlı türüne göre kartlar",
+      "Ev ve işyeri hizmetleri",
+      "Düzenli kontrol bölümü",
+      "Keşif hizmeti"
+     ]
+    },
+    {
+     "h2": "Uygulama sonrası bilgilendirme",
+     "p": [
+      "İlaçlamadan sonra evin kaç saat havalandırılacağı, yüzeylerin ne zaman silineceği, evcil hayvanların ne zaman eve alınacağı gibi bilgileri bir bilgilendirme bölümünde yazarsınız. Müşteri bu bilgiyi sitede bulduğunda size ayrıca sormak zorunda kalmaz.",
+      "Tekrar uygulamanın neden gerektiğini anlatmak, ikinci ziyareti müşterinin gözünde gereksiz bir masraf olmaktan çıkarır. Bu bölümün metnini istediğiniz zaman panelden güncellersiniz; kullandığınız ürün değiştiğinde uyarıları da ona göre düzenlersiniz."
+     ],
+     "liste": [
+      "Havalandırma ve temizlik süreleri",
+      "Evcil hayvan ve çocuk uyarıları",
+      "Tekrar uygulama açıklaması",
+      "Metin panelden güncellenir"
+     ]
+    },
+    {
+     "h2": "Keşif talep formu ve mobil görünüm",
+     "p": [
+      "Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve keşif talebi düğmesi. Formda zararlı türü, adres, metrekare ve uygun gün sorulur; alanları işinize göre düzenlersiniz. Gelen talep panelde bu bilgilerle görünür.",
+      "Sitede canlı destek sohbeti açarsanız ziyaretçi “ilaçlamadan sonra evde kalabilir miyiz?” gibi sorularını yazar, siz panelden cevaplarsınız. Talep geldiğinde müşteriye “talebiniz alındı” mesajı gönderebilirsiniz."
+     ],
+     "liste": [
+      "Telefonda sabit arama ve keşif düğmesi",
+      "Zararlı türü, adres, metrekare alanları",
+      "Canlı destek sohbeti",
+      "Talep alındı mesajı"
+     ]
+    },
+    {
+     "h2": "Fotoğraflar, alan adı ve yasal metinler",
+     "p": [
+      "Galeriye kendi ekibinizin, ekipmanınızın ve araçlarınızın fotoğraflarını koyarsınız; temadaki örnek görseller sizinkilerle değişir. Sayfa başlıkları ve açıklamaları SEO alanlarından her sayfa için ayrı yazılır.",
+      "KVKK aydınlatma metni ve çerez bildirimi hazır gelir, kendi alan adınızı panelden bağlarsınız. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), sektörün diğer sayfaları için [böcek ilaçlama sektör sayfası](/sektor-bocek-ilaclama.html)."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "SEO alanları",
+      "KVKK ve çerez metinleri",
+      "Kendi alan adınız"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "İlaçlama firması web sitesinde hangi bölümler hazır gelir?",
+     "Hizmetler, zararlı türleri, bilgilendirme, galeri, hakkımızda ve iletişim bölümleri hazırdır. Her bölüm panelden düzenlenir, istemediğiniz kapatılır."
+    ],
+    [
+     "Sitedeki keşif talebi nereye gelir?",
+     "Panelinize. Talep zararlı türü, adres ve metrekareyle listelenir; siz günü belirleyip servis kaydına çevirirsiniz."
+    ],
+    [
+     "Uygulama sonrası uyarıları sitede gösterebilir miyim?",
+     "Evet. Bilgilendirme bölümüne havalandırma, temizlik ve evcil hayvanla ilgili uyarıları yazarsınız."
+    ],
+    [
+     "İşyerleri için ayrı bir sayfa olabilir mi?",
+     "Tema çok sayfalıdır; işyeri ve düzenli kontrol hizmetleri için ayrı bölüm ekleyip kurumsal müşterilere özel açıklama yazabilirsiniz."
+    ],
+    [
+     "Ziyaretçi bizi siteden nasıl arar?",
+     "Arama düğmeleri numaranızı taşır; ziyaretçi dokunarak sizi arar. Hangi saatlerde uygulamaya çıktığınız ve ofis adresiniz iletişim bölümünde görünür."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "ilaçlama muhasebe programı",
+   "title": "İlaçlama Muhasebe Programı: Sözleşme, İlaç ve Tahsilat",
+   "description": "İlaçlama muhasebe programı: ev uygulaması tahsilatı, işyeri bakım paketi geliri, bekleyen tahsilat, ilaç ve ekipman gideri, ekip primi, KDV raporu.",
+   "h1": "Böcek İlaçlama Muhasebe ve Kasa Programı",
+   "lead": "Tek seferlik ev uygulamaları, aylık işyeri sözleşmeleri, ilaç alımı ve araç giderleri aynı panelde. Hangi müşterinin ödemesinin geciktiği ve ilaca ne harcandığı belli olur.",
+   "giris_h2": "İlaçlamada gelirin bir kısmı tek seferlik, bir kısmı her ay",
+   "giris": [
+    "İlaçlama firmasının gelirinin bir kısmı evlerden gelir: uygulama bitince elden ya da havaleyle ödenen tek seferlik tutarlar. Diğer kısmı lokanta, otel, depo ve site yönetimleriyle yapılan aylık ya da yıllık anlaşmalardan gelir ve çoğu zaman faturayla, ay sonunda ödenir. Gider tarafında ilaç ve yem istasyonu alımı, pülverizatör ve ekipman bakımı, araç yakıtı ve ekip maaşı vardır. İlaçlar pahalıdır, hangi işte ne kadar kullanıldığı izlenmezse kâr görünmez.",
+    "Panelde ödeme servis kaydının içinde alınır: iş Tamamlandı adımına gelmeden tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Ödeme girilmeden kayıt kapanmaz; sahada yapılıp yazılmayan uygulama kalmaz. İşyeri bakım paketinin tutarı satıldığı gün gelir olarak yazılır, kontrol ziyaretlerinde paketin hakkı düşer. Giderler de aynı panele girildiğinde ay sonunda kâr-zarar tek raporda çıkar. Uygulamaların planlanması ve takibi [ilaçlama takip programı](/bocek-ilaclama-servis-takip-programi.html) sayfasında anlatılıyor; bu sayfa paranın tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Uygulama tahsilatı ve kalan tutar",
+     "p": [
+      "Her kayıtta yapılan işler ve kullanılan ilaç kalem kalem yazılır, toplam buradan çıkar. Müşteri öderken nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrı görünür. Ekibin sahada aldığı nakit de aynı kayda işlenir; gün sonunda kasa sayımı yapılır ve panel beklenen tutarla farkı gösterir.",
+      "Ödemenin bir kısmı alındıysa kalanı kayıtta görünür ve kayıt ödemesi kalan listesinde yer alır. Ödemesiz filtresi, uygulaması yapılmış ama parası alınmamış işleri tek listede gösterir."
+     ],
+     "liste": [
+      "İş ve ilaç kalemleri",
+      "Nakit, kart, havale ayrımı",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Ödemesiz filtresi"
+     ]
+    },
+    {
+     "h2": "İşyeri sözleşmeleri ve bekleyen ödemeler",
+     "p": [
+      "Düzenli kontrol yaptığınız işletmelerin her ziyareti, işletmenin adıyla açılan bir kayıttır. Ay sonunda ödeyen işletmelerin ziyaretleri ödemesi kalan filtresinde listelenir ve bekleyen tahsilat toplamı ekranın başında görünür.",
+      "Bakım paketinin süresi dolmadan yenileme hatırlatması gönderebilirsiniz; sözleşmesi biten bir işletmeyi fark etmeden kaybetmezsiniz. Vadeli çek ya da senet alırsanız çek-senet portföyünde izlenir."
+     ],
+     "liste": [
+      "Bakım paketi geliri",
+      "Ödemesi kalan kayıtlar filtresi",
+      "Paket yenileme hatırlatması"
+     ]
+    },
+    {
+     "h2": "İlaç, ekipman ve araç giderleri",
+     "p": [
+      "İlaç, jel, yem istasyonu ve koruyucu ekipman ilaç ve ekipman stokunda tutulur; kayda eklenen ürün stoktan düşer, azalan ürün için uyarı alırsınız. İlaç alımı gider olarak girilir; hangi ay ne kadar harcandığı raporda görünür.",
+      "Pülverizatör bakımı, araç yakıtı, kira ve maaş gibi giderler kategoriyle kaydedilir, sabit olanlar bir kez tanımlanır. Nakit kasa, banka ve POS ayrı hesaplarda izlenir; banka hareketleri CSV ekstreyle aktarılır."
+     ],
+     "liste": [
+      "İlaç ve ekipman stoku",
+      "İlaç alımı gideri",
+      "Araç ve ekipman giderleri",
+      "Ekstreden toplu banka kaydı"
+     ]
+    },
+    {
+     "h2": "Ekip primi, fatura ve müşavir",
+     "p": [
+      "Ekip primi tamamlanan işlerden hesaplanır, oranı siz belirlersiniz. Kâr-zarar, nakit akışı ve KDV raporu ay sonunda hazırdır; bütçe ve hedef girip gerçekleşenle karşılaştırırsınız.",
+      "İşletmeler genellikle fatura ister; fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır, ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında. Resmi defter mali müşavirinizde kalır; ona salt okunur erişim ya da aylık Excel paketi verirsiniz."
+     ],
+     "liste": [
+      "Ekip bazında prim",
+      "Kâr-zarar ve KDV raporu",
+      "Fatura entegratöre aktarılır",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "İlaçlama muhasebe programında işyeri sözleşmeleri nasıl izlenir?",
+     "Düzenli kontrol yaptığınız işyerinin bakım paketi ya da her ziyareti kayıt olarak durur. Ödemesi alınmamış ziyaretler ödemesi kalan filtresinde listelenir, havale geldiğinde ödemeyi ilgili kayıtlara işlersiniz."
+    ],
+    [
+     "Kullanılan ilacın maliyetini görebilir miyim?",
+     "İlaç alımı gider olarak girilir, uygulamada kullanılan ürün de kayda eklenip stoktan düşer. Raporda ilaç giderinin toplamı görünür."
+    ],
+    [
+     "Ekibin sahada aldığı nakdi nasıl kontrol ederim?",
+     "Tahsilat kayıtta nakit olarak girilir ve kasaya yazılır. Gün sonunda kasa sayımıyla beklenen tutar karşılaştırılır."
+    ],
+    [
+     "Bakım paketi geliri ne zaman yazılır?",
+     "Paket satıldığı gün gelir olarak kasaya yazılır. Kontrol ziyaretlerinde ayrıca tahsilat yapılmaz, paketin hakkı düşer."
+    ],
+    [
+     "Panel e-fatura keser mi?",
+     "Fatura panelde hazırlanır ve özel entegratörünüze aktarılır; faturayı entegratör düzenler. Resmi muhasebe mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "k": "etut_merkezi",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "dershane programı": 40,
+   "dershane yazılımı": 40,
+   "etüt merkezi programı": 10,
+   "dershane otomasyonu": 10,
+   "dershane öğrenci takip programı": 10,
+   "öğrenci takip programı": 110,
+   "etüt merkezi yazılımı": 0,
+   "etüt merkezi otomasyonu": 0,
+   "etüt merkezi öğrenci takip programı": 0,
+   "kurs merkezi öğrenci takip programı": 0
+  },
+  "web": {
+   "dershane web sitesi": 10,
+   "etüt merkezi web sitesi": 0
+  },
+  "muh": {
+   "dershane muhasebe programı": 10,
+   "etüt merkezi muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "dershane programı",
+   "title": "Dershane Programı: Etüt Merkezi Öğrenci ve Veli Takibi",
+   "description": "Etüt merkezi ve dershane programı: öğrenci kaydı, sınıf ve grup, eğitmen ders programı, yoklama, veli bilgisi, taksit takibi tek panelde. İlk 6 ay ücretsiz.",
+   "h1": "Etüt Merkezi ve Dershane Programı",
+   "lead": "Öğrenci kaydı, LGS ve YKS grupları, eğitmenlerin ders programı, yoklama, veli iletişimi ve aylık taksitler aynı panelde. Etüt merkezleri için hazır kurulur.",
+   "giris_h2": "Bir etüt merkezinde eğitim yılı nasıl geçer?",
+   "giris": [
+    "Eylülde kayıt yoğunluğu başlar: veliler gelip sınıfları gezer, deneme dersine katılmak ister, ücreti ve taksit sayısını sorar. Ekimde gruplar oturur; 8. sınıflar LGS’ye, 11 ve 12. sınıflar ve mezunlar YKS’ye hazırlanır, araya birebir etütler ve hafta sonu deneme sınavları girer. Kış boyunca devamsızlık, ödev, veli görüşmesi ve geciken aidat konuşulur. Bu bilgiler sekreterin defterinde, eğitmenlerin WhatsApp gruplarında ve muhasebenin Excel dosyasında dağınık durunca bir öğrencinin durumunu sormak üç kişiyi aramak demektir.",
+    "OnlineKaydet’in dershane programında her öğrenci bir kayıt olarak açılır ve Ön kayıt, Görüşme, Kayıt yapıldı, Eğitim sürüyor, Tamamlandı adımlarından geçer. Kayıtta ad soyad, veli ya da yakını, eğitmen, kayıt tarihi, program ve seviye-grup alanları bulunur. Yıl ortasında ayrılan öğrenci “Ayrıldı” olarak ayrılır. Görüşmeye gelip henüz karar vermemiş veliler Görüşme adımında bekler; dönem başında kaç kişiyi geri aramanız gerektiğini bu listeden görürsünüz. Kayıt döneminin sonunda hangi grupta kaç öğrenci olduğu da aynı ekrandan çıkar."
+   ],
+   "bolumler": [
+    {
+     "h2": "Sınıflar, gruplar ve günün dersleri",
+     "p": [
+      "LGS hazırlık, YKS sayısal, YKS eşit ağırlık, ara sınıf takviye ya da birebir etüt gibi programları panelde tanımlarsınız; her öğrenci bir programa ve gruba bağlanır. Aynı programdaki öğrenciler listede bir arada görünür, grup değiştiren öğrencinin kaydı tek alanla güncellenir.",
+      "“Günün Dersleri” ekranında hangi eğitmenin hangi saatte hangi grupla derste olduğu görünür; “Sınıf Takibi” dersliklerin doluluğunu verir. Birebir etüt için boş saat ararken matematik öğretmeninin o saatte grup dersinde olduğunu ekranda görürsünüz."
+     ],
+     "liste": [
+      "Program ve seviye-grup bazında öğrenci listesi",
+      "Eğitmen bazında günlük ve haftalık ders",
+      "Derslik doluluğu",
+      "Birebir etüt ve grup dersi aynı takvimde"
+     ]
+    },
+    {
+     "h2": "Yoklama, devamsızlık ve veli bilgilendirme",
+     "p": [
+      "Öğrenci kartındaki yoklama satırlarına tarih, Geldi, Gelmedi ya da İzinli ve kısa not yazılır. Liste ekranında devamsızlık gün sayısı ayrı sütundadır; “3+ devamsızlık” filtresiyle derslere düzenli gelmeyen öğrencileri tek ekranda bulursunuz.",
+      "Veliye devamsızlık, deneme sınavı tarihi ya da veli toplantısı için mesaj göndermek isterseniz hazır şablonlar vardır; metni düzenler, kendi SMS sağlayıcınız ya da WhatsApp bağlantınızla gönderirsiniz. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli yoklama satırları",
+      "3+ devamsızlık filtresi",
+      "Veli adı ve telefonu öğrenci kaydında",
+      "Düzenlenebilir veli mesaj şablonları"
+     ]
+    },
+    {
+     "h2": "Deneme sınavı ve veli görüşmesi notları",
+     "p": [
+      "Deneme sınavı tarihlerini takvime işler, sonucu ve eğitmenin yorumunu öğrencinin not alanına yazarsınız. Veli görüşmesinde konuşulanlar da aynı karta düşer; rehber öğretmen değişse bile öğrencinin yıl boyunca ne yaşadığı kaybolmaz.",
+      "Kayıttaki “Evrak” kontrol listesinde kayıt sözleşmesi, istenen belgeler ve KVKK onayı işaretlenir. Reşit olmayan öğrenciler için veli onayının alındığı bu listeden takip edilir."
+     ],
+     "liste": [
+      "Deneme sınavı tarihleri takvimde",
+      "Sonuç ve görüşme notları öğrenci kartında",
+      "Sözleşme, belge ve KVKK işaretleri",
+      "Öğrencinin tüm geçmişi tek kartta"
+     ]
+    },
+    {
+     "h2": "Aidat taksitleri ve sitede yayınlanan programlar",
+     "p": [
+      "Eğitim ücreti çoğunlukla aylara bölünür. Öğrenci kaydında taksit satırları (vade, tutar, ödendi) bulunur; liste ekranı kalan borcu ve geciken taksit sayısını gösterir. Paranın ayrıntısı [dershane muhasebe programı](/etut-merkezi-muhasebe-programi.html) sayfasında.",
+      "Tanımladığınız programlar ücret, süre ve gün-saat bilgisiyle sitenizdeki “Programlarımız” sayfasında yayınlanır; dönem bitince programı taslağa alırsınız. Kurumunuzun diğer sayfaları [etüt merkezi sektör sayfasında](/sektor-etut-merkezi.html)."
+     ],
+     "liste": [
+      "Aylık taksit planı",
+      "Kalan borç ve geciken taksit sütunu",
+      "Programlar sitede yayında ya da taslak",
+      "Kayıt ödeme alınmadan kapanmaz"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dershane programı özel okul yazılımı yerine geçer mi?",
+     "Hayır. Panel etüt merkezi ve kurs ölçeğindeki kayıt, ders, yoklama ve ödeme takibi içindir. e-Okul ya da MEBBİS gibi resmi sistemlerle bağlantısı yoktur."
+    ],
+    [
+     "Deneme sınavı sonuçlarını analiz eder mi?",
+     "Hayır, sınav analizi yapmaz. Sonucu ve yorumu öğrencinin not alanına yazarsınız; tarihleri takvimde tutarsınız."
+    ],
+    [
+     "Velilere toplu mesaj gönderebilir miyim?",
+     "Evet, kendi SMS sağlayıcınızı ya da WhatsApp bağlantınızı ekledikten sonra hazır şablonlarla mesaj gönderirsiniz. Gönderim ücreti sağlayıcınızla aranızdadır."
+    ],
+    [
+     "Eğitmenler kendi öğrencilerinin yoklamasını girebilir mi?",
+     "Eğitmeni ekip üyesi olarak ekler ve yetkisini belirlersiniz; kendisine atanan dersleri ve öğrencileri görür."
+    ],
+    [
+     "Yaz döneminde kursa ara veren öğrenciyi nasıl tutarım?",
+     "Öğrencinin durumunu Donduruldu yaparsınız; eylülde tekrar Aktif yaptığınızda geçmişi ve ödemeleri kartında durur."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "dershane web sitesi",
+   "title": "Dershane Web Sitesi: Etüt Merkezi İçin Hazır Kurum Sitesi",
+   "description": "Dershane web sitesi: LGS ve YKS programları, ders saatleri, öğretmen kadrosu, tanışma randevusu ve ön kayıt formu. Veli talepleri etüt merkezi paneline düşer.",
+   "h1": "Etüt Merkezi ve Dershane Web Sitesi",
+   "lead": "Programlar, ders saatleri, öğretmen kadrosu, deneme sınavı duyuruları ve ön kayıt formu hazır gelen kurum sitesi. Veli talepleri doğrudan panelinize düşer.",
+   "giris_h2": "Veli bir etüt merkezini seçerken neye bakar?",
+   "giris": [
+    "Çocuğu için etüt merkezi arayan veli birkaç kurumu karşılaştırır. Sorduğu sorular hemen hemen aynıdır: hangi sınıf seviyelerine ders veriliyor, LGS ve YKS grupları kaç kişilik, haftada kaç saat ders var, birebir etüt yapılıyor mu, öğretmenler kim, deneme sınavı ne sıklıkta, ücret taksitle ödenebiliyor mu. Kimi veli ayrıca servis olup olmadığını, kimi de deneme sonuçlarının nasıl paylaşıldığını merak eder. Bu cevaplar sitede düzenli durmazsa veli telefon eder, telefona çıkamadığınız saatte ise bir başka kurumu arar.",
+    "OnlineKaydet’in dershane web sitesi bu soruların cevabını bölüm bölüm sunar: birebir ve grup etütleri, ders programı, deneme ve takip, veli bilgilendirme. Site kurumunuzun paneline bağlıdır; velinin bıraktığı tanışma ya da ön kayıt talebi [dershane programındaki](/etut-merkezi-kayit-takip-programi.html) talepler listesine düşer. Siz veliyi arar, görüşme saatini belirler ve uygun bulursanız öğrenciyi Ön kayıt adımıyla açarsınız. Talepte öğrencinin sınıfı ve ilgilendiği program yazılı olduğu için ilk aramada doğrudan konuya girersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Programlar ve ders programı sayfası",
+     "p": [
+      "LGS hazırlık, YKS hazırlık, ara sınıf takviye ve birebir etüt programlarını kart olarak gösterirsiniz: süre, gün-saat, ücret ve kısa açıklama. Kartlar paneldeki programlardan gelir; dönem değiştiğinde programı güncellersiniz, sitede de değişir.",
+      "Haftalık ders düzenini ve etüt saatlerini ders programı bölümünde anlatırsınız. Ücret alanını boş bırakırsanız kartta fiyat yerine “Fiyat için arayın” yazar. Birebir etüt için saat ücreti, grup dersi için dönem ücreti yazabilirsiniz."
+     ],
+     "liste": [
+      "Seviye ve sınav bazında program kartları",
+      "Süre, gün-saat ve ücret",
+      "Haftalık ders düzeni bölümü",
+      "Taslak program sitede görünmez"
+     ]
+    },
+    {
+     "h2": "Öğretmen kadrosu, derslikler ve deneme duyuruları",
+     "p": [
+      "Veliler çocuğunu kime emanet edeceğini görmek ister. Öğretmen bölümünde her öğretmenin fotoğrafı, branşı ve kısa tanıtımı yer alır. Derslik ve etüt salonlarının fotoğraflarını galeriye kendiniz yüklersiniz.",
+      "Deneme sınavı tarihleri, veli toplantıları ve dönem başlangıçları ana sayfadaki duyuru alanında yayınlanır. Her bölümün metnini, yazı tipini ve görselini panelden değiştirirsiniz."
+     ],
+     "liste": [
+      "Branş ve fotoğrafla öğretmen kartları",
+      "Derslik fotoğraf galerisi",
+      "Deneme ve veli toplantısı duyuruları",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Tanışma randevusu ve ön kayıt formu",
+     "p": [
+      "Veli çoğu zaman önce kurumu görmek ister. Formda öğrencinin sınıfını, ilgilendiği programı, uygun gün ve saati yazar. Mobil görünümde ekranın altında sabit arama ve ön kayıt düğmeleri bulunur.",
+      "Talep panelde veli adı, telefonu ve notuyla listelenir. Velinin hangi kanaldan geldiği müşteri yolculuğu raporunda görünür; sitede canlı destek sohbeti açıksa veli sorusunu yazarak da sorabilir. Kayıt döneminde gelen talepleri tarih sırasıyla görür, geri dönülmemiş olanları atlamazsınız."
+     ],
+     "liste": [
+      "Sınıf ve program seçilen form",
+      "Mobilde arama ve ön kayıt düğmesi",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Alan adı, KVKK ve fiyat",
+     "p": [
+      "Öğrenci ve veli bilgisi toplayan bir form için KVKK aydınlatma metni ve çerez metni sitede hazır gelir, kurumunuzun bilgileriyle güncellenir. Kendi alan adınızı panelden bağlar, sayfa başlıklarını ve açıklamalarını kendiniz yazarsınız.",
+      "Hazır temaları [etüt merkezi sektör sayfasında](/sektor-etut-merkezi.html) görebilirsiniz. Paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "KVKK ve çerez metinleri",
+      "Kendi alan adınızla yayın",
+      "Sayfa başlığı ve açıklama alanları",
+      "Mobil menü ve alt bilgi düzenlenir"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dershane web sitesinde LGS ve YKS programlarını ayrı gösterebilir miyim?",
+     "Evet. Her programı panelde ayrı tanımlarsınız; sitede ayrı kart olarak listelenir."
+    ],
+    [
+     "Velinin bıraktığı talep otomatik kayda dönüşür mü?",
+     "Hayır. Talep panele düşer; veliyle görüştükten sonra öğrenciyi Ön kayıt adımıyla açarsınız."
+    ],
+    [
+     "Öğrenci başarılarını sitede yayınlayabilir miyim?",
+     "Galeri ve duyuru alanlarını kendiniz doldurursunuz. Öğrenci adı ve fotoğrafı yayınlamadan önce veliden açık rıza almanız gerekir."
+    ],
+    [
+     "Site telefondan nasıl görünür?",
+     "Mobil menü ve altta sabit arama ile ön kayıt düğmeleri vardır; form telefonda kolay doldurulur."
+    ],
+    [
+     "Ders saatlerini ben güncelleyebilir miyim?",
+     "Evet. Program kartlarındaki gün-saat ve ders programı bölümündeki metin panelden değişir, kaydettiğinizde sitede görünür."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "dershane muhasebe programı",
+   "title": "Dershane Muhasebe Programı: Aidat, Kitap Satışı ve Kasa",
+   "description": "Etüt merkezi ve dershane muhasebe programı: aylık taksitler, geciken aidat, kitap seti satışı, öğretmen ücreti ve kira, kâr zarar. İlk 6 ay ücretsiz.",
+   "h1": "Dershane Muhasebe Programı",
+   "lead": "Aylık aidatlar, peşinat, kitap seti satışı, öğretmen ücretleri ve kira tek kasada. Hangi velinin kaç taksidi geciktiği ay başında hazırdır.",
+   "giris_h2": "Etüt merkezinde nakit akışı neden dengesizdir?",
+   "giris": [
+    "Etüt merkezinin geliri eylül ve ekimde yoğunlaşır: peşinatlar, kitap setleri ve ilk taksitler aynı anda gelir. Sonraki aylarda taksitler düzenli gelmezse kira, öğretmen ücretleri ve fotokopi gibi sabit giderler ödenirken kasa daralır. Haziranda sınav biter, temmuz ve ağustosta gelir neredeyse durur ama kira devam eder. Bu yüzden ay ay hangi taksitin beklendiğini ve hangisinin geciktiğini bilmek, kasadaki parayı saymaktan daha önemlidir.",
+    "OnlineKaydet’te ödeme öğrenci kaydının içinde alınır ve kasaya, bankaya ya da POS hesabına kendiliğinden işlenir. Kayıt ödeme alınmadan kapanmaz; yıl sonunda borcu kalan öğrenci listede açık durur. Kardeş indirimi ya da peşin ödeme indirimi gibi farklar kayıttaki tutara yansır, aynı veliden iki öğrencinin ödemesi ayrı ayrı izlenir. Ders, yoklama ve veli tarafı [dershane programında](/etut-merkezi-kayit-takip-programi.html) anlatılır; bu sayfa paranın tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Aylık taksitler ve geciken aidat listesi",
+     "p": [
+      "Öğrenci kaydında toplam ücret ve taksit satırları bulunur: vade, tutar ve ödendi işareti. Liste ekranı kalan borcu ve geciken taksit sayısını gösterir; özet kutularında kalan toplam borç ve geciken tahsilat yazar.",
+      "“Gecikmiş ödemesi olanlar” filtresi ay başında aranacak velileri verir. Hatırlatma için hazır ödeme mesajını düzenleyip kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz. Velinin ödediği her taksit öğrencinin kartında tarih ve ödeme şekliyle görünür; veli “geçen ay ödemiştim” dediğinde kayda bakmanız yeterlidir."
+     ],
+     "liste": [
+      "Vade, tutar ve ödendi işaretli taksitler",
+      "Kalan toplam borç ve geciken tahsilat",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Veliye ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Kitap seti ve materyal satışı",
+     "p": [
+      "Yayın setleri, soru bankaları ve deneme kitapçıkları “Kitap ve Materyal Stoku” bölümünde adet ve alış fiyatıyla tutulur. Bir öğrenciye set sattığınızda tutarı öğrencinin ücret kalemlerine ayrı satır olarak eklersiniz; ödeme alındığında kasaya girer. Stok azaldığında uyarı alır, yayınevine yeni sipariş verirsiniz.",
+      "Eğitim ücreti ile kitap satışı ayrı kalem olduğu için yıl sonunda gelirin ne kadarının dersten, ne kadarının materyalden geldiğini ayrı görürsünüz. Yayınevine yapılan alımlar gider olarak girilir."
+     ],
+     "liste": [
+      "Kitap ve materyal stoku",
+      "Satış öğrencinin ücret kalemlerinde ayrı satır",
+      "Azalan stok uyarısı",
+      "Yayınevi alımları gider olarak"
+     ]
+    },
+    {
+     "h2": "Öğretmen ücretleri, kira ve dönem bütçesi",
+     "p": [
+      "Kira, aidat, elektrik, internet ve öğretmen maaşlarını sabit gider olarak bir kez tanımlarsınız. Ders başı ücret alan öğretmenlerin ödemeleri gider olarak girilir. Kâr-zarar ve nakit akışı raporu yaz aylarında kasanın ne kadar dayanacağını gösterir.",
+      "Bütçe ve hedef ekranında eğitim yılı için beklediğiniz geliri ve gideri yazar, ay ay gerçekleşeni izlersiniz. Banka ekstresini CSV olarak içe aktarır, havaleyle gelen aidatları tek tek yazmazsınız."
+     ],
+     "liste": [
+      "Sabit gider tanımı",
+      "Kâr-zarar ve nakit akışı raporu",
+      "Bütçe ve hedef",
+      "Banka ekstresi CSV içe aktarma"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Veliye fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da [mali müşavir paneli](/mali-musavir-paneli.html) üzerinden müşavirinize salt okunur erişim verirsiniz; kapanan ayı dönem kilidiyle korursunuz."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dershane muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Aidat, kasa ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Kardeş indirimini nasıl girerim?",
+     "İkinci öğrencinin toplam ücretini indirimli tutarla girersiniz; taksitler bu tutar üzerinden planlanır."
+    ],
+    [
+     "Taksidini aksatan velileri nasıl bulurum?",
+     "Öğrenciler listesindeki Gecikmiş ödemesi olanlar filtresi vadesi geçmiş ve ödenmemiş taksiti olan herkesi listeler."
+    ],
+    [
+     "Kitap seti satışını ayrı raporlayabilir miyim?",
+     "Evet. Kitap seti ücret kalemi olarak ayrı satırda girilir; raporu Excel’e alıp eğitim ücretinden ayırırsınız. Stok miktarı Kitap ve Materyal Stoku bölümünde izlenir."
+    ],
+    [
+     "Senetle ödeme alıyorum, takip edebilir miyim?",
+     "Evet. Senetler çek-senet portföyüne girer, vadesi yaklaşanlar listelenir."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "k": "arac_kiralama",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "rent a car yazılımı": 140,
+   "araç kiralama yazılımı": 110,
+   "rent a car programı": 90,
+   "araç kiralama programı": 50,
+   "araç kiralama otomasyonu": 10
+  },
+  "web": {
+   "araç kiralama sitesi": 260,
+   "rent a car sitesi": 20,
+   "araç kiralama web sitesi": 10,
+   "rent a car web sitesi": 10
+  },
+  "muh": {
+   "araç kiralama muhasebe programı": 0,
+   "rent a car muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "rent a car yazılımı",
+   "title": "Rent a Car Yazılımı: Araç Kiralama ve Filo Takibi",
+   "description": "Rent a car yazılımı: araç bazında rezervasyon, tarih çakışma kontrolü, teslim ve iade adımları, depozito, hasar kontrolü ve filo takibi. İlk 6 ay ücretsiz.",
+   "h1": "Araç Kiralama Müşteri ve Rezervasyon Programı",
+   "lead": "Hangi araç hangi tarihlerde kirada, kim teslim edecek, depozito alındı mı, iade de hasar var mı: hepsi tek panelde. Rent a car firmaları için hazır kurulur, ilk 6 ay ücretsiz.",
+   "giris_h2": "Rent a car yazılımı filoyu nasıl görünür kılar?",
+   "giris": [
+    "Araç kiralamada en pahalı hata aynı aracı aynı günlere iki müşteriye vermektir; ikincisi bir gün aracı park yerinde bekleyen boş bir müşteri olarak geri döner. Küçük filolarda bu takip çoğu zaman bir duvar takvimi ya da Excel tablosuyla yapılır, havalimanında bekleyen personel ise ofisi arayarak hangi aracın müsait olduğunu sorar. OnlineKaydet’in rent a car yazılımı her aracı bir kaynak olarak tanımlar; rezervasyonlar araç ve tarih aralığıyla girilir, onaylı bir kiralamayla çakışan tarih kaydedilmez.",
+    "Her kiralama ayrıca beş adımda ilerler: Rezervasyon, Araç teslim, Kirada, İade alındı ve Kapandı. Kayıtta müşteri, teslim eden personel, araç ve plaka, teslim ve iade noktası, teslim ve iade tarihi, depozito ile sigorta / anlaşma bilgisi tutulur. Günlük, uzun dönem, kurumsal ve havalimanı teslimli kiralamalar hazır iş türleri olarak gelir. Kira bedeli, depozito ve filo giderlerinin takibi [araç kiralama muhasebe programı](/arac-kiralama-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Araç kaynakları ve tarih çakışma kontrolü",
+     "p": [
+      "Filodaki her araç panelde bir kaynak olarak girilir: ad ve model, günlük ücret, kişi kapasitesi, açıklama ve fotoğraf. Rezervasyon açılırken araç, başlangıç ve bitiş tarihi seçilir; aynı araç için o tarihlerde onaylı bir rezervasyon varsa panel kaydı kabul etmez ve hangi tarihlerde dolu olduğunu söyler.",
+      "Rezervasyonlar “Bekliyor, Onaylandı, Tamamlandı, İptal” durumlarıyla izlenir. Onay bekleyenler, önümüzdeki yedi gün içinde başlayanlar ve kaporası alınmamış olanlar ayrı filtrelerle listelenir; bugün teslim edilecek araçlar “Bugünkü Teslimler” ekranında görünür."
+     ],
+     "liste": [
+      "Araç başına günlük ücret, kapasite, fotoğraf",
+      "Onaylı rezervasyonla çakışan tarih kaydedilmez",
+      "Onay bekleyenler filtresi",
+      "Önümüzdeki 7 gün filtresi",
+      "Kaporası alınmamış rezervasyonlar"
+     ]
+    },
+    {
+     "h2": "Teslim, kirada ve iade adımları",
+     "p": [
+      "Müşteri aracı almaya geldiğinde kiralama kaydı “Araç teslim” adımına alınır. Teslim kontrol listesinde üç madde vardır: araç fotoğrafı alındı, mevcut hasar işaretlendi, teslim imzası alındı. Personel aracın dört yanının fotoğrafını kendi telefonuyla çeker, var olan çizikleri ve yakıt seviyesini kayıt notuna yazar.",
+      "Araç kiradayken kayıt “Kirada” adımında bekler; iade günü yaklaşan araçlar listeden görülür. İadede kilometre, yakıt ve yeni hasar kontrol edilir, kayıt “İade alındı” adımına geçer. Kayıttan yazdırılan belgede araç, tarihler, kalemler, toplam ve imza kutuları bulunur."
+     ],
+     "liste": [
+      "Teslim ve iade tarihi alanları",
+      "Fotoğraf ve hasar kontrol maddeleri",
+      "Yakıt ve kilometre notu",
+      "İmza kutulu yazdırılabilir belge",
+      "Adım geçmişi: kim, ne zaman"
+     ]
+    },
+    {
+     "h2": "Filo Takibi, personel ve havalimanı teslimi",
+     "p": [
+      "“Filo Takibi” ekranı hangi aracın kirada, hangisinin ofiste olduğunu gösterir. Havalimanı ya da otel teslimlerinde alış ve bırakış noktası kayda yazılır, aracı götürecek personel atanır. Bebek koltuğu, kar zinciri ya da navigasyon cihazı gibi aksesuarlar Araç ve Aksesuar Stoku’nda izlenir.",
+      "Teslim ve iade yapan personel için kiralama kaydında prim oranı tutulur; prim tutarı kaydın toplamı üzerinden kayıtta hesaplanır. Ekip üyelerini panelden ekler, yetkilerini belirlersiniz. Ayrıntı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Filo Takibi ekranı",
+      "Alış ve bırakış noktası",
+      "Araç ve Aksesuar Stoku",
+      "Personel ataması ve prim",
+      "Bugünkü Teslimler listesi"
+     ]
+    },
+    {
+     "h2": "Site rezervasyonları ve müşteri mesajları",
+     "p": [
+      "Sitenizdeki rezervasyon sayfasında müşteri aracı ve tarihleri seçer; tarih seçer seçmez müsait olup olmadığını görür. Gönderilen talep panelde “Bekliyor” durumunda düşer; siz ehliyet ve ödeme koşullarını konuşup onaylarsınız. Sitenin tarafı [araç kiralama web sitesi](/arac-kiralama-web-sitesi.html) sayfasında.",
+      "Onay, teslim hatırlatması ya da iade günü mesajı için hazır şablonları düzenleyip kendi SMS sağlayıcınız, WhatsApp ya da e-posta bağlantınızla gönderirsiniz. Raporlarda müşterilerin hangi kanaldan geldiği görünür; listeler CSV ve Excel olarak dışa aktarılır."
+     ],
+     "liste": [
+      "Siteden gelen talepler Bekliyor durumunda",
+      "Müşteri tarih seçince müsaitliği görür",
+      "Onay ve hatırlatma mesajları",
+      "CSV ve Excel dışa aktarma"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Rent a car yazılımı aynı aracın çift kiralanmasını önler mi?",
+     "Evet. Bir araç için onaylı rezervasyon olan tarihlere ikinci bir rezervasyon kaydedilmez; panel hangi tarihlerde dolu olduğunu gösterir."
+    ],
+    [
+     "Siteden gelen rezervasyon kendiliğinden onaylanır mı?",
+     "Hayır. Talep Bekliyor durumunda gelir; ehliyet, depozito ve ödeme koşullarını müşteriyle konuştuktan sonra siz onaylarsınız."
+    ],
+    [
+     "Teslimde araç fotoğraflarını nereye kaydederim?",
+     "Fotoğrafları personel kendi telefonuyla çeker; kontrol listesindeki fotoğraf ve hasar maddeleri işaretlenir, mevcut hasar kayıt notuna yazılır. İmzalı teslim belgesi kayıttan yazdırılır."
+    ],
+    [
+     "Uzun dönem kiralamalar da takip edilir mi?",
+     "Evet. İş türü olarak uzun dönem seçilir, teslim ve iade tarihleri yazılır. Araç o süre boyunca dolu görünür, başka rezervasyon alınmaz."
+    ],
+    [
+     "Birden fazla ofisten kiralama yapıyoruz, nasıl izlenir?",
+     "Teslim ve iade noktaları her kayıtta yazılıdır; Filo Takibi ekranından araçların nerede olduğunu, Bugünkü Teslimler listesinden günün işlerini görürsünüz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "araç kiralama web sitesi",
+   "title": "Araç Kiralama Web Sitesi: Rezervasyonlu Rent a Car Sitesi",
+   "description": "Araç kiralama web sitesi: araç kartları ve günlük fiyat, tarih seçince müsaitlik, rezervasyon formu, kiralama koşulları, mobil arama. İlk 6 ay ücretsiz.",
+   "h1": "Araç Kiralama Web Sitesi",
+   "lead": "Araçlarınız fotoğraf ve günlük fiyatla vitrinde; müşteri tarihleri seçer, müsaitliği anında görür ve talep bırakır. Rezervasyonlar doğrudan firmanızın paneline düşer.",
+   "giris_h2": "Araç kiralayacak kişi sitede neye bakar?",
+   "giris": [
+    "Araç kiralamak isteyen kişinin üç sorusu vardır: hangi araçlar var, günlüğü ne kadar, istediğim tarihlerde boş mu. Bunların cevabı için telefon açmak istemez; özellikle tatil sezonunda gece geç saatte, havalimanına inmeden önce bakar. Sitenizde araçlar fotoğraf, model ve günlük fiyatla görünür, ziyaretçi tarih seçer seçmez müsaitliği öğrenir ve rezervasyon talebi bırakır. OnlineKaydet’in araç kiralama web sitesi bu akışla kurulur; kiralama koşulları da aynı sitede açıkça yazar.",
+    "Site firmanızın paneline bağlıdır. Rezervasyon talebi [rent a car yazılımındaki](/arac-kiralama-musteri-takip-programi.html) rezervasyonlar listesine “Bekliyor” durumunda düşer; ehliyet ve depozito koşullarını müşteriyle konuşup onaylarsınız. Müsaitlik bilgisi panelden geldiği için sitede ayrıca takvim tutmazsınız; panelde onayladığınız kiralama, sitede o aracın o tarihlerini dolu gösterir. Telefonla aldığınız rezervasyonlar da aynı takvime girdiği için iki taraf birbirini tutar. Sezon başında yeni araç eklediğinizde ya da servise giren bir aracı taslağa aldığınızda vitrin de aynı anda değişir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Araç kartları ve rezervasyon sayfası",
+     "p": [
+      "Rezervasyon sayfasında her araç bir kartla görünür: fotoğraf, model adı, günlük ücret ve kişi kapasitesi. Kartları panelde araç kaynağı olarak girersiniz; bir aracı taslağa aldığınızda sitede görünmez. Ekonomik, orta sınıf ya da SUV gibi grupları kartların açıklamasında belirtirsiniz.",
+      "Ziyaretçi aracı, alış ve dönüş tarihini seçer; tarih seçildiğinde “Bu tarihler müsait” ya da “Bu tarihlerde dolu görünüyor” bilgisi anında çıkar. Ad, telefon ve not yazarak talebini gönderir, ekranda talebinin alındığını görür."
+     ],
+     "liste": [
+      "Fotoğraf, model ve günlük ücretle araç kartları",
+      "Tarih seçince anlık müsaitlik bilgisi",
+      "Ad, telefon ve not alanlı talep",
+      "Taslaktaki araç sitede görünmez"
+     ]
+    },
+    {
+     "h2": "Günlük, uzun dönem ve havalimanı teslim",
+     "p": [
+      "Hizmet bölümünde günlük ve haftalık kiralama, uzun dönem kiralama, havalimanı teslim ve kurumsal kiralama ayrı ayrı anlatılır. Havalimanına ya da otele teslimde ek ücret alıyorsanız bunu hizmet kartına yazarsınız.",
+      "İlan vitrinini de açabilirsiniz: satışa çıkardığınız filo araçlarını ya da uzun dönem kiralık araçları ilan olarak fotoğraflarıyla yayınlarsınız. Her ilanın kendi sayfası olur ve arama motorları okuyabilir."
+     ],
+     "liste": [
+      "Günlük ve haftalık kiralama",
+      "Uzun dönem ve kurumsal kiralama",
+      "Havalimanı ve otel teslimi",
+      "İsteğe bağlı ilan vitrini"
+     ]
+    },
+    {
+     "h2": "Kiralama koşulları ve güven",
+     "p": [
+      "Kiralayanların en çok sorduğu şeyler koşullardır: ehliyet yaşı ve süresi, depozito tutarı, kilometre sınırı, yakıt politikası, sigorta kapsamı. Bunları sık sorulan sorular bölümünde açıkça yazarsınız; telefonda aynı soruya tekrar tekrar cevap vermek azalır.",
+      "Kendi ofis ve araç fotoğraflarınız galeride yer alır; Google yorumları bölümü isteğe bağlıdır. KVKK aydınlatma metni, çerez bildirimi ve yasal metinler hazır gelir. Her bölümün yazısı, yazı tipi ve görseli panelden değişir."
+     ],
+     "liste": [
+      "Ehliyet, depozito ve kilometre koşulları",
+      "Sık sorulan sorular bölümü",
+      "Ofis ve araç galerisi",
+      "KVKK, çerez ve yasal metinler"
+     ]
+    },
+    {
+     "h2": "Mobil görünüm, alan adı ve fiyat",
+     "p": [
+      "Kiralayanların çoğu telefondan girer. Mobil görünümde alt çubukta arama düğmesi ve rezervasyon düğmesi sabit durur; WhatsApp düğmesi de eklenebilir. Menü, alt bilgi ve mobil menü panelden düzenlenir.",
+      "Kendi alan adınızı bağlar, sayfa başlıklarını şehir ve havalimanı adıyla doldurursunuz. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları için [araç kiralama](/sektor-arac-kiralama.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve rezervasyon",
+      "WhatsApp düğmesi",
+      "Kendi alan adınızla yayın",
+      "Şehir ve havalimanı odaklı başlıklar"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Araç kiralama web sitesi müsaitliği nereden biliyor?",
+     "Panelinizdeki rezervasyonlardan. Onayladığınız kiralama o aracın tarihlerini dolu yapar; ziyaretçi tarih seçtiğinde bu bilgiyi görür."
+    ],
+    [
+     "Müşteri siteden ödeme yapabilir mi?",
+     "Rezervasyon sayfası talep toplar; kira bedelini ve depozitoyu teslimde ya da sizin belirlediğiniz yolla alırsınız. Ödeme koşullarını sık sorulan sorular bölümüne yazmanız yeterlidir."
+    ],
+    [
+     "Fiyatları sezona göre değiştirebilir miyim?",
+     "Evet. Araç kartındaki günlük ücreti panelden değiştirdiğiniz anda sitede güncellenir."
+    ],
+    [
+     "Kaç araç ekleyebilirim?",
+     "Araçları panelden kaynak olarak eklersiniz; her birinin fotoğrafı, ücreti ve açıklaması vardır. Paket ayrıntıları web sitesi fiyatları sayfasında."
+    ],
+    [
+     "Rezervasyon talebi gelince haberim olur mu?",
+     "Talep panelde onay bekleyenler listesine düşer. Müşteriye onay mesajı göndermek için SMS, WhatsApp ya da e-posta sağlayıcınızı panele bağlarsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "araç kiralama muhasebe programı",
+   "title": "Araç Kiralama Muhasebe Programı: Kira, Depozito, Filo Gideri",
+   "description": "Araç kiralama muhasebe programı: kira bedeli, kapora ve depozito, ek ücretler, bakım ve sigorta giderleri, kasa ve kâr zarar. İlk 6 ay ücretsiz.",
+   "h1": "Araç Kiralama Muhasebe ve Kasa Programı",
+   "lead": "Kira bedeli, kapora, depozito, havalimanı teslim ve kilometre aşım ücretleri ile bakım, sigorta, kasko ve taksit giderleri tek kasada. Her kiralamanın ne getirdiğini kayıttan görürsünüz.",
+   "giris_h2": "Kiralık araçtan gelen para nereye gider?",
+   "giris": [
+    "Rent a car firmasının geliri kira bedeliyle sınırlı değildir: havalimanı ya da otel teslim ücreti, tek yön ücreti, kilometre aşımı, geç iade, ek sürücü ve bebek koltuğu gibi kalemler eklenir. Depozito ise firmanın parası değildir; iade hasarsız ve eksiksiz olursa müşteriye döner. Gider tarafında araç taksitleri, kasko ve trafik sigortası, periyodik bakım, lastik, yıkama, otopark ve sonradan gelen geçiş ücretleri vardır. Bunlar karışınca hangi aracın gerçekten para kazandırdığı görünmez.",
+    "OnlineKaydet’te her kiralama kaydının kendi tutarı ve ek masraf satırları vardır; ödeme nakit, kart ya da havale olarak kayda bağlanır, ödemesi alınmadan kayıt kapanmaz. Rezervasyonda kapora ve “kapora alındı” işareti ayrıca tutulur. Teslim, iade ve filo takibi [rent a car yazılımı](/arac-kiralama-musteri-takip-programi.html) sayfasında; bu sayfa yalnızca paranın tarafını anlatır. Gider kayıtlarına plakayı yazdığınızda ay sonunda her aracın gelirini ve giderini yan yana koymak kolaylaşır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kira bedeli, kapora ve ek ücretler",
+     "p": [
+      "Rezervasyonda toplam tutar ve kapora yazılır; kapora alındığında işaretlenir, kaporası alınmamış rezervasyonlar ayrı filtrede görünür. Teslim günü kira bedelinin kalanı alınır. Havalimanı teslim, kilometre aşımı ya da geç iade gibi kalemler kiralama kaydının ek masraf satırına eklenir.",
+      "Ödeme alınmadan kayıt “Kapandı” adımına geçmez; iade günü fark edilen ek ücret tahsil edilmeden araç dosyası kapanmaz. Kurumsal müşterilerde aylık fatura ile çalışılıyorsa kalan tutar kayıtta ve ödemesi kalan kayıtlar listesinde durur."
+     ],
+     "liste": [
+      "Toplam tutar ve kapora alanı",
+      "Kaporası alınmamış rezervasyon filtresi",
+      "Ek ücretler kayıtta ayrı satır",
+      "Ödeme alınmadan kayıt kapanmaz",
+      "Kurumsal müşteride kalan tutar"
+     ]
+    },
+    {
+     "h2": "Depozitoyu gelirden ayırmak",
+     "p": [
+      "Depozito tutarı kiralama kaydındaki “Depozito (₺)” alanında görünür. Nakit alınan depozitoyu ayrı bir kasa hesabında tutarsanız firma gelirine karışmaz; iade hasarsız bittiğinde müşteriye çıkış kaydıyla geri verilir, hasar ya da ceza varsa kesilen kısım gelir olarak işlenir.",
+      "Hasar onarımı için sigortadan alınan ödeme ile müşteriden kesilen tutar ayrı kayıtlarla izlenir. Kiralama sonrasında gelen geçiş ücretleri ve cezalar için müşteriden alacak doğuyorsa kayıtta kalan tutar olarak takip edilir."
+     ],
+     "liste": [
+      "Kayıtta depozito alanı",
+      "Depozito için ayrı kasa hesabı",
+      "İade ya da kesinti kaydı",
+      "Sonradan gelen ücretler için müşteri alacağı"
+     ]
+    },
+    {
+     "h2": "Filo giderleri: bakım, sigorta, taksit",
+     "p": [
+      "Her aracın periyodik bakımı, lastik değişimi, yıkama ve temizliği, kasko ve trafik sigortası, motorlu taşıtlar vergisi ve kredi ya da leasing taksidi gider olarak girilir. Her ay sabit olan taksit ve sigorta ödemeleri sabit gider olarak bir kez tanımlanır.",
+      "Gelir ve gider karşılaştırması, kâr zarar özeti ve nakit akışı raporlarda görünür. Yaz sezonunda kazanılanın kış aylarındaki taksitleri karşılayıp karşılamadığını nakit akışından okursunuz; yıl başında bütçe ve hedef koyarsınız."
+     ],
+     "liste": [
+      "Bakım, lastik ve yıkama giderleri",
+      "Kasko, trafik sigortası ve vergi",
+      "Taksit ve leasing sabit gider",
+      "Kâr zarar ve nakit akışı",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "Kasa, banka, döviz ve mali müşavir",
+     "p": [
+      "Nakit kasa, banka ve kart tahsilatı ayrı hesaplarda durur; virman ve gün sonu kasa sayımı yapılır, banka ekstresi CSV olarak içe aktarılır. Yabancı turiste dövizle kiralama yapan firmalar için panel TCMB döviz kurlarını gösterir; tutarı Türk lirasına çevirip kaydedersiniz.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketi gönderir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz. Fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Kasa, banka ve POS hesapları",
+      "TCMB döviz kuru",
+      "Banka ekstresi (CSV) içe aktarma",
+      "KDV raporu ve aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Araç kiralama muhasebe programı depozitoyu gelir sayar mı?",
+     "Depozito kayıtta ayrı alanda durur. Nakit depozitoyu ayrı bir kasa hesabında tutarsanız gelire karışmaz; kesinti yaptığınız kısmı gelir olarak işlersiniz."
+    ],
+    [
+     "Kilometre aşım ücretini nasıl eklerim?",
+     "İadede fark ettiğiniz aşımı kiralama kaydının ek masraf satırına yazarsınız. Toplam ve kalan tutar güncellenir, ödeme alınınca kayıt kapanır."
+    ],
+    [
+     "Hangi aracın daha çok kazandırdığını görebilir miyim?",
+     "Rezervasyon listesinde her kaydın aracı ve tutarı görünür; listeyi Excel’e aktarıp araç bazında toplarsınız. Gider kayıtlarına plakayı yazarsanız gelir ve gideri karşılaştırabilirsiniz."
+    ],
+    [
+     "Kaporası alınmamış rezervasyonları nasıl bulurum?",
+     "Rezervasyonlar ekranında “Kaporası alınmamış” filtresi vardır; tutarı yazılmış ama işaretlenmemiş kaporalar listelenir."
+    ],
+    [
+     "Resmi muhasebem bu programda mı tutulur?",
+     "Hayır. Panel günlük kasa, alacak ve gider takibi içindir. Resmi defter mali müşavirinizde kalır; ay sonu özetini ona Excel olarak verirsiniz."
+    ]
+   ]
+  }
+ }
+}

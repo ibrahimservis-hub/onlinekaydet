@@ -1,0 +1,298 @@
+{
+ "k": "nakliye",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "nakliye programı": 140,
+   "nakliye yazılımı": 50,
+   "nakliye takip programı": 20,
+   "nakliyat programı": 10,
+   "evden eve nakliyat programı": 10
+  },
+  "web": {
+   "nakliyat sitesi": 40,
+   "nakliyat web sitesi": 20,
+   "nakliye web sitesi": 10,
+   "evden eve nakliyat web sitesi": 0
+  },
+  "muh": {
+   "nakliye muhasebe programı": 10,
+   "nakliyat muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "nakliye programı",
+   "title": "Nakliye Programı: Keşif, Teklif ve Taşıma Takibi",
+   "description": "Nakliye programı: keşif, oda ve kat bilgisi, teklif onayı, paketleme, yolda ve teslim adımları, hasar notu, teslim belgesi ve ekip ataması. İlk 6 ay ücretsiz.",
+   "h1": "Nakliye Müşteri ve İş Takip Programı",
+   "lead": "Keşif notu, oda ve kat bilgisi, teklif, ekip, araç ve teslim imzası tek kayıtta. Evden eve ve ofis taşıyan nakliye firmaları için hazır kurulur, ilk 6 ay ücretsiz.",
+   "giris_h2": "Nakliye programı taşıma gününü nasıl toparlar?",
+   "giris": [
+    "Bir taşıma işi telefonla başlar ama telefonla bitmez. Önce eve keşfe gidilir: kaç oda var, eşya ne kadar, bina kaçıncı katta, asansör var mı, dış cephe asansörü kurulacak mı. Sonra fiyat verilir, müşteri düşünür, gün kesinleşir; taşıma günü kamyon, şoför ve hamallar ayarlanır, koli ve streç hazırlanır. Bu bilgiler keşif yapanın defterinde, ofisteki takvimde ve şoförün telefonunda dağınık kalınca yanlış adrese yanlış ekip gider. OnlineKaydet’in nakliye programı bütün işi tek kayıtta toplar.",
+    "Her taşıma beş adımda ilerler: Keşif, Teklif onayı, Paketleme, Yolda ve Teslim edildi. Kayıtta müşteri, çağrı zamanı, sürücü / ekip, araç ve plaka, alış ve bırakış adresi, mesafe, oda / hacim ve kat / asansör bilgisi tutulur. Evden eve, ofis taşıma, parça eşya, asansörlü taşıma, şehirlerarası, eşya depolama ve piyano gibi özel eşya işleri hazır gelir. Taşıma bedeli, yakıt ve ekip primi tarafı [nakliye muhasebe programı](/nakliye-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Keşif kaydı: oda, kat, asansör, eşya",
+     "p": [
+      "Keşfe giden kişi evi kayda işler: oda / hacim alanına “3+1, dolu mutfak, iki gardırop” gibi bir özet, kat / asansör alanına “5. kat, bina asansörü küçük, dış asansör gerekir” yazılır. Piyano, cam vitrin ya da antika gibi özel parçalar çağrı notuna ayrıca düşülür; ekip taşıma günü neyle karşılaşacağını önceden bilir.",
+      "Bu bilgilerle teklif hesaplanır: çıkış ücreti, mesafe ile kilometre ücreti ve asansör, ambalaj, otoyol gibi ek masraflar kayıtta ayrı satırlar olarak durur. Müşteri fiyatı onayladığında kayıt “Teklif onayı” adımına geçer; yazılı teklif vermek isterseniz [fiyat teklifi şablonu](/fiyat-teklifi-sablonu.html) ile PDF hazırlayabilirsiniz."
+     ],
+     "liste": [
+      "Oda / hacim ve kat / asansör alanları",
+      "Alış ve bırakış adresi, mesafe (km)",
+      "Çıkış ücreti, kilometre ücreti, ek masraflar",
+      "Özel eşya notu",
+      "Teklif onayı adımı"
+     ]
+    },
+    {
+     "h2": "Günün Taşımaları ve ekip ataması",
+     "p": [
+      "Onaylanan işler “Günün Taşımaları” takviminde görünür. Her işe sürücü / ekip ve araç atanır; aynı kamyonun aynı sabaha iki işe yazıldığı takvimde fark edilir. “Araç Takibi” ekranı hangi aracın hangi işte olduğunu gösterir.",
+      "Paketleme günü ayrıysa kayıt “Paketleme” adımına alınır; koli, streç film ve balonlu naylon gibi malzemeler Malzeme Stoku’ndan düşülerek izlenir. Kamyon yola çıktığında “Yolda”, eşya yeni adrese indiğinde “Teslim edildi” adımı işaretlenir. Ekip yönetiminin ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Günün Taşımaları takvimi",
+      "İş başına sürücü / ekip ve araç",
+      "Araç Takibi ekranı",
+      "Malzeme Stoku: koli, streç, naylon",
+      "Bugünkü işler filtresi"
+     ]
+    },
+    {
+     "h2": "Hasar kaydı ve teslim imzası",
+     "p": [
+      "Taşımacılıkta en çok tartışma “bu çizik önceden var mıydı?” sorusundan çıkar. Yükleme kontrolü listesinde üç madde vardır: eşya fotoğrafı alındı, mevcut hasar işaretlendi, teslim imzası alındı. Ekip yüklemeden önce eşyanın fotoğrafını kendi telefonuyla çeker, siz de maddeyi işaretlersiniz; var olan çizik ve kırıklar çağrı notuna yazılır. Kayıttan yazdırılan belgede adresler, kalemler, toplam ve imza kutuları bulunur; teslimde müşteri bu belgeyi imzalar.",
+      "Nakliyat sigortası yapılan işlerde poliçe ya da anlaşma bilgisi “Sigorta / anlaşma” alanına yazılır. Bir hasar bildirimi geldiğinde hasar notu, imzalı belge ve işe hangi ekibin gittiği bellidir. Ödemesi alınmadan kayıt kapanmaz; teslim edildi denip parası unutulan iş kalmaz."
+     ],
+     "liste": [
+      "Fotoğraf çekildi işareti",
+      "Mevcut hasar notu",
+      "İmza kutulu yazdırılabilir belge",
+      "Sigorta / anlaşma alanı",
+      "Ödeme alınmadan kayıt kapanmaz"
+     ]
+    },
+    {
+     "h2": "Müşteriye mesaj, raporlar ve site talepleri",
+     "p": [
+      "Taşıma günü yaklaşırken ya da kamyon yola çıktığında müşteriye hazır şablonla mesaj gönderebilirsiniz; metinleri firmanıza göre düzenlersiniz. Mesajlar kendi SMS sağlayıcınız, WhatsApp ya da e-posta bağlantınızla gider.",
+      "Sitenizdeki teklif formundan gelen talepler İletişim Mesajları bölümüne düşer; keşif gününü ayarlayıp kaydı başlatırsınız. Kayıt listesinde ekip adıyla arayarak kimin hangi işlere çıktığını görürsünüz; müşteri yolculuğu raporu müşterilerin hangi kanaldan geldiğini gösterir. Sitenin tarafı [nakliyat web sitesi](/nakliye-web-sitesi.html) sayfasında."
+     ],
+     "liste": [
+      "Düzenlenebilir hazır mesaj metinleri",
+      "Site talepleri İletişim Mesajları’nda",
+      "İş türüne göre rapor",
+      "Ekip adıyla iş arama",
+      "Müşterinin geldiği kanal"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Nakliye programı taşıma fiyatını hesaplar mı?",
+     "Kayıtta çıkış ücreti, mesafe ve kilometre ücreti alanları vardır; ek masraflarla birlikte toplam kayıtta görünür. Birim fiyatları ve ek masrafları siz belirlersiniz."
+    ],
+    [
+     "Teslim imzasını nasıl alırım?",
+     "Kayıttan yazdırılabilir bir belge çıkar: adresler, kalemler, toplam, alınan ve kalan tutar ile imza kutuları vardır. Müşteri teslimde imzalar, siz yükleme kontrolündeki teslim imzası maddesini işaretlersiniz."
+    ],
+    [
+     "Aynı gün birden fazla taşıma nasıl planlanır?",
+     "Günün Taşımaları takviminde her iş ekip ve araçla birlikte görünür. Hangi kamyonun hangi işte olduğu Araç Takibi ekranından izlenir."
+    ],
+    [
+     "Şehirlerarası taşımada ara durak yazılabilir mi?",
+     "Alış ve bırakış noktası alanları adres metni alır; ara durağı ya da eşyanın depoda bekleyeceği günleri not alanına yazarsınız."
+    ],
+    [
+     "Depolama işleri de takip edilir mi?",
+     "Evet. İş türü olarak eşya depolama seçilir; eşyanın teslim alındığı gün, deponun yeri ve müşteriyle anlaşma notu kayıtta tutulur."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "nakliyat web sitesi",
+   "title": "Nakliyat Web Sitesi: Teklif Formlu Hazır Nakliye Sitesi",
+   "description": "Nakliyat web sitesi: evden eve, ofis ve şehirlerarası hizmetler, keşif ve teklif formu, tahmini fiyat hesaplayıcı, mobil arama düğmesi. İlk 6 ay ücretsiz.",
+   "h1": "Nakliyat ve Nakliye Web Sitesi",
+   "lead": "Hizmetleriniz, taşıma adımlarınız, yetki belgeniz ve teklif formu hazır gelen nakliyat sitesi. Keşif ve teklif talepleri doğrudan firmanızın paneline düşer.",
+   "giris_h2": "Taşınacak kişi nakliyat sitesinde ne arar?",
+   "giris": [
+    "Taşınma kararı veren kişi birkaç firmadan fiyat alır ve kararını çoğu zaman güvene göre verir. Sitenizde ilk baktığı şeyler bellidir: hangi işleri yapıyorsunuz, eşyayı nasıl paketliyorsunuz, sigorta var mı, yetki belgeniz hangisi, gerçek kamyon ve ekip fotoğrafı var mı, en hızlı nasıl teklif alınır. OnlineKaydet’in nakliyat web sitesi temaları bu sorulara göre dizilir; ziyaretçi birkaç kaydırmada teklif formuna ulaşır ve formu telefonundan kolayca doldurur.",
+    "Site firmanızın paneline bağlıdır. Teklif ve keşif talebi e-posta kutusunda kaybolmaz; [nakliye programındaki](/nakliye-musteri-takip-programi.html) İletişim Mesajları bölümüne düşer. Talebi okuyup keşif gününü ayarlar, kaydı “Keşif” adımında başlatırsınız. Müşteri yolculuğu raporu, ay sonunda sitenin kaç talep getirdiğini ve bunların kaçının taşımaya dönüştüğünü izlemenize yardım eder. Telefon trafiğinin yoğun olduğu yaz aylarında aranamayan müşteriler bu listede bekler, kimse unutulmaz. Formu dolduran kişiye taşıma gününden önce teklifinizi hatırlatan bir mesaj da gönderebilirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve taşıma adımları",
+     "p": [
+      "Evden eve nakliyat, ofis taşıma, parça eşya, asansörlü taşıma, şehirlerarası nakliyat, eşya depolama ve paketleme hizmetini ayrı kartlarda anlatırsınız. Her kartın metnini, görselini ve sırasını panelden değiştirirsiniz; yapmadığınız işi kaldırırsınız.",
+      "Süreç adımları bölümü taşımanın nasıl ilerlediğini anlatır: keşif, teklif, paketleme, taşıma, yerleştirme. Ziyaretçi neyle karşılaşacağını önceden bilir. Hizmet bölgeleri bölümünde çalıştığınız ilçeleri ve şehirleri listelersiniz."
+     ],
+     "liste": [
+      "Hizmet kartları: evden eve, ofis, şehirlerarası",
+      "Süreç adımları bölümü",
+      "Hizmet bölgeleri listesi",
+      "Depolama ve paketleme anlatımı"
+     ]
+    },
+    {
+     "h2": "Teklif formu ve tahmini fiyat",
+     "p": [
+      "Teklif formunda ziyaretçi nereden nereye taşınacağını, oda sayısını, kat ve asansör durumunu ve istediği tarihi yazar. Formdaki alanları panelden değiştirirsiniz. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve teklif düğmesi.",
+      "İsterseniz fiyat hesaplayıcı bölümünü açarsınız: oda sayısı ve mesafe gibi seçeneklere sizin belirlediğiniz katsayılarla tahmini bir tutar gösterilir. Kesin fiyat keşiften sonra verilir; hesaplayıcı yalnızca ziyaretçiye fikir verir. WhatsApp düğmesi ve geri arama talebi bölümü de eklenebilir."
+     ],
+     "liste": [
+      "Oda, kat, asansör ve tarih soran form",
+      "Mobil alt çubukta arama ve teklif düğmesi",
+      "Katsayıları sizin belirlediğiniz fiyat hesaplayıcı",
+      "WhatsApp ve geri arama bölümleri"
+     ]
+    },
+    {
+     "h2": "Güven veren bölümler: belge, araç, ekip",
+     "p": [
+      "Belgeler bölümüne yetki belgenizi ve sigorta anlaşmanızı görsel olarak eklersiniz. Galeride kendi kamyonlarınızın, ekibinizin ve paketlenmiş eşyanın gerçek fotoğrafları yer alır; temadaki örnek görseller sizin fotoğraflarınızla değişir.",
+      "Google yorumlarınızı gösteren bölüm isteğe bağlıdır. Hakkımızda bölümünde firmanızın çalışma şeklini anlatırsınız. Her bölümün yazısı, yazı tipi ve görseli panelden düzenlenir; menü, alt bilgi ve mobil menü de dahil."
+     ],
+     "liste": [
+      "Yetki belgesi ve sigorta görselleri",
+      "Kamyon ve ekip fotoğraflarıyla galeri",
+      "Google yorumları bölümü (isteğe bağlı)",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Alan adı, yasal metinler ve fiyat",
+     "p": [
+      "Kendi alan adınızı panelden bağlarsınız; sayfa başlığı ve arama motoru açıklamalarını “evden eve nakliyat” ve çalıştığınız şehirle doldurursunuz. KVKK aydınlatma metni, çerez bildirimi ve yasal metinler hazır gelir.",
+      "Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları için [nakliye ve taşımacılık](/sektor-nakliye.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kendi alan adınızla yayın",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK, çerez ve yasal metinler",
+      "Şehir ve ilçe odaklı içerik"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Nakliyat web sitesinde fiyat yazmak zorunda mıyım?",
+     "Hayır. Çoğu firma keşiften sonra fiyat verir. İsterseniz fiyat hesaplayıcı ile tahmini tutar gösterir, kesin fiyatı keşifte verirsiniz."
+    ],
+    [
+     "Teklif talepleri nereye gelir?",
+     "Firmanızın paneline, İletişim Mesajları bölümüne. Talep adres, oda sayısı, kat ve tarih bilgisiyle gelir; keşif gününü ayarlayıp kaydı başlatırsınız."
+    ],
+    [
+     "Kendi kamyon fotoğraflarımı koyabilir miyim?",
+     "Evet. Galeri ve hizmet kartlarındaki görselleri panelden değiştirirsiniz. Gerçek araç ve ekip fotoğrafı ziyaretçinin güvenini artırır."
+    ],
+    [
+     "Birden fazla şehirde hizmet veriyorum, nasıl gösteririm?",
+     "Hizmet bölgeleri bölümüne şehir ve ilçeleri yazarsınız; birden fazla adresiniz varsa şubeler bölümünde ayrı ayrı gösterilir."
+    ],
+    [
+     "Site telefondan rahat kullanılır mı?",
+     "Evet. Mobil görünümde alt çubukta arama ve teklif düğmeleri sabit durur; mobil menü ve alt bilgi de panelden düzenlenir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "nakliye muhasebe programı",
+   "title": "Nakliye Muhasebe Programı: Taşıma Bedeli ve Araç Gideri",
+   "description": "Nakliye muhasebe programı: taşıma bedeli, kapora, asansör ve ambalaj ücreti, yakıt, otoyol ve araç giderleri, ekip primi, kâr zarar. İlk 6 ay ücretsiz.",
+   "h1": "Nakliye Muhasebe ve Kasa Programı",
+   "lead": "Taşıma bedeli, kapora, asansör ve ambalaj ücretleri ile yakıt, otoyol, hamal yevmiyesi ve araç bakımı tek kasada. Her işten ne kaldığını kayıttan görürsünüz.",
+   "giris_h2": "Bir taşımadan gerçekte ne kalır?",
+   "giris": [
+    "Nakliyecinin cirosu yüksek görünür ama her işin arkasında büyük bir gider vardır. Taşıma bedelinden yakıt, otoyol ve köprü geçişi, hamal yevmiyesi, dış cephe asansörü kirası, koli ve streç film düşülür; bunun üstüne kamyonun bakımı, lastiği, sigortası ve kaskosu gelir. Kapora bir gün, kalan para taşıma günü, kurumsal ofis taşımasında ise haftalar sonra gelir. Bunları ayrı ayrı defterlerde tutan firma hangi iş türünün kazandırdığını, hangisinin zarar ettirdiğini göremez.",
+    "OnlineKaydet’te her taşıma kaydının tutarı belli satırlardan oluşur: çıkış ücreti, mesafe ile kilometre ücreti ve ek masraflar. Ödeme nakit, kart ya da havale olarak kayda bağlanır ve ödemesi alınmadan kayıt kapanmaz. Kalan tutar kayıtta görünür. Keşif, ekip ve teslim takibi [nakliye programı](/nakliye-musteri-takip-programi.html) sayfasında; bu sayfa yalnızca paranın tarafını anlatır. Ay sonunda kasaya ne girdiği, giderlere ne çıktığı ve müşterilerde ne kadar alacak beklediği ayrı ayrı görünür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Taşıma bedeli, kapora ve kalan tutar",
+     "p": [
+      "Teklif onaylandığında kayıtta çıkış ücreti ve kilometre ücreti bellidir; asansör, ambalaj, otoyol ya da piyano gibi ek kalemler “Ek masraflar” satırına eklenir. Müşteriden alınan kapora ilk ödeme olarak girilir, kalan tutar taşıma günü tahsil edilir.",
+      "Ödeme alınmadan kayıt “Teslim edildi” adımında kapanmaz; ödemesi eksik işler ayrı filtrede görünür. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz."
+     ],
+     "liste": [
+      "Çıkış ücreti ve kilometre ücreti satırları",
+      "Ek masraflar: asansör, ambalaj, otoyol",
+      "Kapora ve kalan tutar",
+      "Ödemesi alınmamış işler filtresi",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Yakıt, otoyol ve araç giderleri",
+     "p": [
+      "Her kamyonun yakıtı, otoyol ve köprü geçişleri, bakım ve lastik değişimi, sigorta, kasko ve vergi ödemeleri gider olarak girilir. Kira ile çalıştırılan depo ya da araçlar sabit gider olarak bir kez tanımlanır.",
+      "Koli, streç film, balonlu naylon ve battaniye gibi malzemeler Malzeme Stoku’nda tutulur; alım gider olarak kaydedilir, stok giriş ve çıkışlarını siz işlersiniz. Böylece ambalaj malzemesine ayda ne harcandığı görünür."
+     ],
+     "liste": [
+      "Yakıt, otoyol ve köprü giderleri",
+      "Bakım, lastik, sigorta ve kasko",
+      "Depo ve araç kirası sabit gider",
+      "Malzeme Stoku ve ambalaj gideri"
+     ]
+    },
+    {
+     "h2": "Ekip primi ve hamal yevmiyesi",
+     "p": [
+      "Her taşıma kaydında ekip primi için bir oran durur; oranı kayıt bazında değiştirebilirsiniz ve prim tutarı kaydın toplamı üzerinden kayıtta hesaplanır. Ay sonunda kayıt listesinde şoförün ya da ekibin adıyla arayıp kimin kaç işe çıktığını ve primlerini toplarsınız.",
+      "Günlük çalışan hamallara ödenen yevmiye nakit gider olarak kasadan düşülür; hangi işe ait olduğunu açıklamaya yazarsınız. Sabit maaşlı personel sabit gider olarak tanımlanır."
+     ],
+     "liste": [
+      "Kayıtta prim oranı ve tutarı",
+      "Kişi başı iş sayısı",
+      "Hamal yevmiyesi nakit gider",
+      "Sabit maaş tanımı"
+     ]
+    },
+    {
+     "h2": "Kasa, rapor ve mali müşavir",
+     "p": [
+      "Nakit kasa, banka ve kart tahsilatı ayrı hesaplarda durur; virman ve gün sonu kasa sayımı yapılır, banka ekstresi CSV olarak içe aktarılır. Raporlarda gelir gider karşılaştırması, kâr zarar ve nakit akışı görünür; giderleri evden eve ya da ofis taşıması diye açıklamayla ayırırsanız hangi işin daha çok kazandırdığını izlersiniz. Kurumsal müşteriden alınan çekler çek-senet portföyünde izlenir.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketi gönderir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz. Fatura kesiyorsanız fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Kasa, banka ve POS hesapları",
+      "Kâr zarar ve nakit akışı",
+      "İş türüne göre ciro",
+      "Çek-senet portföyü",
+      "Müşavire Excel paketi ve salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Nakliye muhasebe programı yakıt giderini işe bağlar mı?",
+     "Yakıt ve otoyol gibi giderleri gider kaydı olarak girersiniz; belirli bir işe ait olanları açıklamaya yazarsınız. İşe yansıtılan otoyol ücreti ise kaydın ek masraf satırına eklenir."
+    ],
+    [
+     "Kaporayı nasıl kaydederim?",
+     "Kapora kaydın ilk ödemesi olarak girilir. Kalan tutar kayıtta görünür; taşıma günü tahsil edildiğinde kayıt kapanabilir."
+    ],
+    [
+     "Ekip primi nasıl hesaplanır?",
+     "Her kayıtta prim oranı durur ve prim tutarı kaydın toplamı üzerinden hesaplanır. Ay sonunda kayıt listesinde şoför ya da ekip adıyla arayıp kişi başına toplarsınız."
+    ],
+    [
+     "Kurumsal müşteriye vadeli çalışıyorum, nasıl takip ederim?",
+     "Ödeme eksik kaldığında kalan tutar kayıtta durur ve ödemesi kalan kayıtlar filtresinde listelenir. Ödeme geldiğinde ilgili kayda işlersiniz."
+    ],
+    [
+     "Resmi muhasebemi bu program mı tutar?",
+     "Hayır. Panel günlük kasa, alacak ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır; ay sonu özetini Excel olarak verirsiniz."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "k": "temizlik",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "temizlik programı": 210,
+   "temizlik şirketi programı": 0,
+   "temizlik firması programı": 0,
+   "temizlik şirketi yazılımı": 0,
+   "temizlik iş takip programı": 0,
+   "temizlik servis takip programı": 0
+  },
+  "web": {
+   "temizlik şirketi web sitesi": 10,
+   "temizlik firması web sitesi": 0,
+   "temizlik şirketi sitesi": 0
+  },
+  "muh": {
+   "temizlik şirketi muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "temizlik şirketi programı",
+   "title": "Temizlik Şirketi Programı: Ekip, Adres ve İş Takibi",
+   "description": "Temizlik şirketi programı: ev, ofis ve inşaat sonrası işler için adres, metrekare, ekip ataması, öncesi-sonrası fotoğraf, düzenli müşteri. İlk 6 ay ücretsiz.",
+   "h1": "Temizlik Şirketi Programı ve Ekip Takibi",
+   "lead": "Her temizlik işi adres, kapsam, metrekare ve ekiple planlanır; ekip sahada adımı ilerletir, iş fotoğrafla ve müşteri onayıyla kapanır. İlk 6 ay ücretsiz.",
+   "giris_h2": "Temizlik şirketinde gün sabah yedide başlar",
+   "giris": [
+    "Bir temizlik şirketinin günü sabah erkenden ekiplerin dağıtılmasıyla başlar. Bir ekip üç katlı bir villanın inşaat sonrası temizliğine gider, öbürü iki ofisin haftalık temizliğini yapar, araya bir taşınma sonrası daire sıkışır. Adres WhatsApp grubunda, metrekare telefonda konuşulmuş, anahtarın kapıcıda mı müşteride mi olduğu bir kişinin aklındadır. Akşam hangi işin bittiği, hangisinin yarına kaldığı ve kimden ne tahsil edildiği ancak tek tek aranarak öğrenilir.",
+    "Temizlik şirketi programı her işi bir servis kaydı olarak tutar. Kayıt beş adımla ilerler: Talep alındı, Planlandı, Yolda, İşlemde, Tamamlandı. Kayıtta adres, hizmet kapsamı, alan ya da adet, planlanan gün ve saat, işe giden ekip yazılıdır. İş öncesi ve sonrası fotoğrafla, müşteri onayıyla kapanır; ödeme girilmeden kayıt tamamlanmaz. Tahsilat, malzeme gideri ve ekip primi tarafı [temizlik muhasebe programı](/temizlik-muhasebe-programi.html) sayfasında ayrıca anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Talep, kapsam ve metrekare",
+     "p": [
+      "Telefonla ya da siteden gelen talep kayda alınırken adres, hizmet türü ve kapsam yazılır: ev temizliği, ofis temizliği, inşaat sonrası, cam silme, koltuk yıkama, taşınma sonrası. Alan ya da adet alanına metrekareyi veya oda sayısını girersiniz; fiyatı ve ekibin kaç kişi olacağını buna göre belirlersiniz.",
+      "Kapıcıdan anahtar alınacak, evde evcil hayvan var, belirli bir yüzeye kimyasal kullanılmayacak gibi notlar servis notuna yazılır. Ekip sahaya gitmeden bu notu görür, müşteriyi yeniden aramak gerekmez."
+     ],
+     "liste": [
+      "Adres ve hizmet kapsamı",
+      "Alan (m²) ya da adet",
+      "Servis notu: anahtar, evcil hayvan, özel istek",
+      "Müşterinin önceki temizlikleri"
+     ]
+    },
+    {
+     "h2": "Günün Temizlikleri ve ekip dağılımı",
+     "p": [
+      "Günün Temizlikleri ekranı bugün hangi adreste hangi ekibin olacağını saat sırasıyla gösterir. Ekip Takibi ise hangi ekibin hangi işte, hangi adımda olduğunu izler. Bir ekip inşaat sonrası temizlikte uzadığında, öğleden sonraki işi başka ekibe vermeniz gerektiğini erkenden görürsünüz.",
+      "Ekip üyeleri mobil ekrandan kendi işlerini görür, Yolda ve İşlemde adımlarını kendileri ilerletir. Saha takibinde müşterinin telefon numarası ekibe maskeli gösterilebilir. Ekip ve yetki ayarlarının ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Günün Temizlikleri ekranı",
+      "Ekip Takibi",
+      "Ekip mobil ekranı",
+      "Müşteri telefonu maskeleme",
+      "Bugün ve ödemesiz filtreleri"
+     ]
+    },
+    {
+     "h2": "Öncesi-sonrası fotoğraf ve müşteri onayı",
+     "p": [
+      "Temizlikte memnuniyet tartışması çoğu zaman “burası silinmemiş” cümlesiyle başlar. Tamamlama kontrol listesinde üç madde vardır: öncesi ve sonrası fotoğraf, müşteri onayı alındı, bakım periyodu bildirildi. Ekip işi bitirdiğinde fotoğrafları kayda yükler, müşteri onayını alır.",
+      "Bir şikâyet geldiğinde o güne ait fotoğraflar kayıtta durur; neyin yapıldığı ve teslim anında nasıl göründüğü konuşmayı kısaltır. Kullanılan malzeme kayda eklendiğinde malzeme stokundan düşer."
+     ],
+     "liste": [
+      "Öncesi ve sonrası fotoğraf",
+      "Müşteri onayı işareti",
+      "Kullanılan malzeme kaydı",
+      "Malzeme stoku ve uyarı"
+     ]
+    },
+    {
+     "h2": "Düzenli müşteri, abonelik ve sonraki temizlik",
+     "p": [
+      "Ofis, apartman ya da haftalık ev temizliği gibi düzenli işlerde kayda sonraki temizlik tarihi yazılır. İsterseniz ziyaret sayısı ve süresi olan bir paket tanımlarsınız: örneğin ayda dört ziyaret. Her ziyarette bir hak düşer, paketin bitişi yaklaşınca yenileme hatırlatması gönderilebilir.",
+      "Müşteriye randevu hatırlatması, ekip yola çıktığında bilgi mesajı ve iş sonrası memnuniyet mesajı gönderebilirsiniz; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız. Sektörün diğer sayfaları için [temizlik sektör sayfasına](/sektor-temizlik.html) bakın."
+     ],
+     "liste": [
+      "Sonraki temizlik tarihi",
+      "Ziyaret haklı abonelik paketi",
+      "Paket yenileme hatırlatması",
+      "Randevu ve memnuniyet mesajı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Temizlik şirketi programında işler adrese göre mi tutulur?",
+     "Her servis kaydında müşterinin adresi, hizmet kapsamı ve metrekaresi yazılıdır. Aynı müşterinin farklı adresleri için yapılan işler müşterinin kayıtlarında birlikte görünür."
+    ],
+    [
+     "Ekiplerin hangi işte olduğunu nasıl görürüm?",
+     "Ekip Takibi ve Günün Temizlikleri ekranında her ekibin işi ve adımı görünür. Ekip, Yolda ve İşlemde adımlarını mobil ekrandan ilerletir."
+    ],
+    [
+     "İnşaat sonrası temizlik gibi uzun işler nasıl planlanır?",
+     "Kayda planlanan gün ve saat, metrekare ve ekip yazılır. Birden fazla güne yayılan işte servis notuna plan yazılır, ekip her gün aynı kaydı ilerletir."
+    ],
+    [
+     "Düzenli ofis temizliği için abonelik tanımlayabilir miyim?",
+     "Ziyaret sayısı ve süresi olan paket tanımlar, müşteriye satarsınız. Her ziyarette bir hak düşer, kalan hak ve bitiş tarihi görünür."
+    ],
+    [
+     "Müşteri işten memnun kalmadığını söylerse ne gösteririm?",
+     "Kayıttaki öncesi ve sonrası fotoğrafları ve müşteri onayı işaretini. Gerekirse aynı kayda yeni bir not ekleyip ekibi tekrar gönderirsiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "temizlik şirketi web sitesi",
+   "title": "Temizlik Şirketi Web Sitesi: Teklif Formlu Hazır Site",
+   "description": "Temizlik şirketi web sitesi: ev, ofis ve inşaat sonrası hizmetleri, metrekare soran teklif formu, önce-sonra galerisi ve mobil arama düğmesi hazır gelir.",
+   "h1": "Temizlik Şirketi Web Sitesi",
+   "lead": "Hizmetler, çalışma bölgesi, önce-sonra fotoğrafları ve metrekare soran talep formu hazır gelen temizlik sitesi. Talepler şirketinizin paneline düşer.",
+   "giris_h2": "Temizlik firması arayan kişi neye güvenir?",
+   "giris": [
+    "Evine ya da ofisine temizlik ekibi alacak kişi önce güven arar. Yabancı insanlar evine girecektir; şirketin gerçek olup olmadığını, hangi işleri yaptığını ve fiyatı neye göre belirlediğini anlamak ister. Sadece telefon numarası yazan bir sayfa bu soruların hiçbirini cevaplamaz. Temizlik şirketi web sitesi hizmetleri ayrı ayrı anlatır, çalıştığınız bölgeyi gösterir, kendi ekibinizin ve bitmiş işlerin fotoğraflarıyla güven verir. Ziyaretçi bir sonraki adımda ne olacağını da görür: formu doldurur, sizden dönüş alır, gün kesinleşir.",
+    "Site şirketinizin paneline bağlıdır. Ziyaretçi talep formunda hizmet türünü, adresini, metrekareyi ve uygun gününü yazar; talep panelde listelenir. Siz fiyatı hesaplayıp müşteriyi arar, günü kesinleştirince servis kaydına çevirirsiniz. Talep kendiliğinden onaylanmaz, ekiplerinizin doluluğuna göre gün verirsiniz. Böylece aynı sabaha iki büyük inşaat sonrası temizliği birden almazsınız; müşteriye verdiğiniz gün gerçekten tutulabilecek bir gün olur. Kayda dönüşen talebin sahada nasıl ilerlediği [temizlik şirketi programı](/temizlik-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve çalışma bölgesi",
+     "p": [
+      "Ev temizliği, ofis temizliği, inşaat sonrası temizlik, cam silme, koltuk ve halı yıkama, taşınma sonrası temizlik ve düzenli abonelik gibi hizmetleri ayrı kartlarla gösterirsiniz. Her kartta neyin dahil olduğunu yazmak önemlidir: dolap içi, fırın, balkon ya da cam dışı gibi.",
+      "Hangi ilçelere hizmet verdiğinizi bir bölümde listelersiniz. Komşu ilçelere ek ücretle gidiyorsanız bunu da aynı bölümde belirtebilirsiniz. Yazılar, görseller ve bölüm sırası panelden değiştirilir, istemediğiniz bölüm kapatılır."
+     ],
+     "liste": [
+      "Hizmet kartları ve dahil olan işler",
+      "Çalışma bölgesi ve ilçeler",
+      "Düzenli temizlik paketleri",
+      "Bölümler panelden açılır, kapanır"
+     ]
+    },
+    {
+     "h2": "Metrekare soran talep formu",
+     "p": [
+      "Temizlikte fiyat alan ve işin türüne bağlıdır. Talep formunda ziyaretçi hizmet türünü, adresini, metrekareyi ya da oda sayısını ve uygun gününü yazar. Gelen talep panelde bu bilgilerle görünür; telefonda tekrar sormanız gerekmez. Aynı numaradan daha önce iş yaptıysanız telefon numarasıyla aradığınızda önceki kayıtlar çıkar, önceki temizliğin fiyatını ve notlarını da görürsünüz.",
+      "Formun alanlarını işinize göre düzenlersiniz. Sitede canlı destek sohbeti açarsanız ziyaretçi “inşaat sonrası temizlikte malzeme sizden mi?” gibi sorularını yazar, siz panelden cevaplarsınız."
+     ],
+     "liste": [
+      "Hizmet, adres ve metrekare alanları",
+      "Talepler panelde tek listede",
+      "Servis kaydına çevirme",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Güven veren fotoğraflar ve ekip tanıtımı",
+     "p": [
+      "Galeriye kendi ekibinizin iş başında ve bitmiş işlerin fotoğraflarını koyarsınız; temadaki örnek görseller sizinkilerle değişir. Önce ve sonra fotoğrafları özellikle inşaat sonrası ve koltuk yıkama işlerinde etkilidir. Stok görsel yerine gerçek bir salonun boya lekeli ve temizlenmiş hali, ziyaretçiye ne alacağını açıkça gösterir.",
+      "Hakkımızda bölümünde ekibinizi, kullandığınız malzemeleri ve çalışma şeklinizi anlatırsınız. Sigortalı personel çalıştırıyorsanız ya da kendi malzemenizi getiriyorsanız bunu açıkça yazmak müşteriye güven verir."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "Önce ve sonra görselleri",
+      "Hakkımızda ve ekip bölümü",
+      "Sosyal medya bağlantıları"
+     ]
+    },
+    {
+     "h2": "Mobil görünüm, alan adı ve yasal metinler",
+     "p": [
+      "Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve talep düğmesi. Mobil menü ve alt bilgi temaya göre hazır gelir, panelden düzenlenir. Talep geldiğinde müşteriye “talebiniz alındı” mesajı gidebilir; SMS ya da WhatsApp için kendi sağlayıcınızı panelden bağlarsınız. Sayfa başlıkları ve açıklamaları için SEO alanları her sayfada ayrıdır.",
+      "KVKK aydınlatma metni ve çerez bildirimi hazırdır, kendi alan adınızı panelden bağlarsınız. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), sektörün diğer sayfaları için [temizlik sektör sayfası](/sektor-temizlik.html)."
+     ],
+     "liste": [
+      "Mobilde sabit arama ve teklif düğmesi",
+      "Mobil menü ve alt bilgi",
+      "Talep alındı mesajı",
+      "KVKK, çerez ve alan adı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Temizlik şirketi web sitesinde fiyat göstermek zorunda mıyım?",
+     "Hayır. İsterseniz hizmet kartlarına başlangıç fiyatı yazarsınız, isterseniz yalnızca “metrekareye göre fiyat verilir” deyip formdan talep alırsınız. İkisini değiştirmek de panelden birkaç dakikalık iştir."
+    ],
+    [
+     "Formdan gelen talebi nasıl işe çeviririm?",
+     "Talep panelde hizmet, adres ve metrekareyle görünür. Müşteriyle günü konuştuktan sonra tek tıkla servis kaydına çevirip ekibe atarsınız."
+    ],
+    [
+     "Ofis temizliği için ayrı sayfa olabilir mi?",
+     "Tema çok sayfalıdır; hizmetler sayfasında her hizmet ayrı kartla görünür, isterseniz kurumsal müşteriler için ayrı bölüm eklersiniz."
+    ],
+    [
+     "Sitedeki fotoğrafları ben değiştirebilir miyim?",
+     "Evet. Her bölümün yazısını, yazı tipini ve görselini panelden değiştirirsiniz."
+    ],
+    [
+     "Sitede telefon numaram nasıl görünür?",
+     "Arama düğmeleri numaranızı taşır, ziyaretçi dokunarak arar. Ofis adresiniz ve hangi günler ekip çıkardığınız iletişim bölümünde yazılıdır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "temizlik şirketi muhasebe programı",
+   "title": "Temizlik Şirketi Muhasebe Programı: Tahsilat ve Gider",
+   "description": "Temizlik şirketi muhasebe programı: iş bazında tahsilat, kurumsal müşteri ödemeleri, abonelik geliri, malzeme gideri, ekip primi ve KDV raporu.",
+   "h1": "Temizlik Şirketi Muhasebe ve Kasa Programı",
+   "lead": "Ev müşterisinden alınan nakit, ofis müşterisinin ay sonu ödemesi, abonelik geliri, kimyasal ve yol gideri aynı panelde. Ay sonunda neyin kâr bıraktığı belli olur.",
+   "giris_h2": "Temizlik işinde para nerede birikir, nerede kaçar?",
+   "giris": [
+    "Temizlik şirketinin gelirinin bir kısmı ev müşterilerinden iş bitince elden ya da havaleyle gelir, bir kısmı da ofis, site yönetimi ve mağaza gibi kurumsal müşterilerden ay sonunda faturayla. Gider tarafında deterjan ve kimyasal, bez ve makine, ekiplerin yol ve yemek masrafı, yevmiye ve maaş vardır. Ekipler sahada nakit tahsil ettiğinde bu paranın kasaya ne zaman girdiği belirsizleşir. Kurumsal alacaklar ise birkaç ay birikince hangisinin geciktiği gözden kaçar.",
+    "Panelde ödeme servis kaydının içinde alınır: iş Tamamlandı adımına gelmeden tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Kurumsal müşterinin işi ay sonuna kadar ödemesi kalan filtresinde bekler. Ödeme girilmeden kayıt kapanmaz, böylece sahada yapılıp yazılmayan iş kalmaz. Ay sonunda hangi müşteriden, hangi işten ne kadar kazandığınız ve hangi giderin büyüdüğü aynı raporda görünür. İşlerin planlanması ve ekiplerin dağıtılması [temizlik şirketi programı](/temizlik-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "İş bazında tahsilat ve kalan tutar",
+     "p": [
+      "Her servis kaydında yapılan işler ve kullanılan malzeme kalem kalem yazılır, toplam buradan çıkar. Ödemede nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrı görünür. İndirim yapılan işte indirim tutarı da kayıtta kalır. Ekibin sahada aldığı nakit de aynı kayda işlenir.",
+      "Eksik ödemede kalan tutar kayıtta durur, kayıt ödemesi kalan listesine düşer. Ödemesiz filtresi, bitmiş ama parası alınmamış işleri tek listede gösterir."
+     ],
+     "liste": [
+      "İş ve malzeme kalemleri",
+      "Nakit, kart, havale ayrımı",
+      "Sahada tahsilat kaydı",
+      "Kalan tutar ve ödemesiz filtresi"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteriler ve abonelik geliri",
+     "p": [
+      "Ofis, site yönetimi ya da mağaza gibi düzenli müşterilerin her işi müşterinin adıyla açılan bir kayıttır. Ay sonuna kadar bu işler ödemesi kalan filtresinde durur; vadeli çek ya da senet alırsanız çek-senet portföyüne girer.",
+      "Peşin satılan abonelik paketinin tutarı satış günü gelir olarak kasaya yazılır, sonraki ziyaretlerde paketin hakkı düşer. E-fatura ya da e-arşiv kesiyorsanız fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Abonelik paketi geliri",
+      "Fatura entegratörünüze aktarılır"
+     ]
+    },
+    {
+     "h2": "Malzeme, ekipman ve ekip giderleri",
+     "p": [
+      "Deterjan, kimyasal, bez, eldiven ve torba gibi sarf malzemeleri malzeme stokunda tutulur; kayda eklenen malzeme stoktan düşer, azalan ürün için uyarı alırsınız. Malzeme alımı, makine bakımı, araç yakıtı ve ekip yemeği gider olarak kategoriyle girilir.",
+      "Kira ve maaş gibi sabit giderler bir kez tanımlanır. Kasa, banka ve POS hesapları ayrı tutulur, banka ekstresini CSV olarak içe aktarabilir, gün sonunda kasa sayımı yapabilirsiniz."
+     ],
+     "liste": [
+      "Malzeme stoku ve uyarı",
+      "Gider kategorileri",
+      "Sabit giderler",
+      "Kasa sayımı ve banka ekstresi"
+     ]
+    },
+    {
+     "h2": "Ekip primi, kâr-zarar ve müşavir",
+     "p": [
+      "Ekip primi ya da hakedişi tamamlanan işlerden hesaplanır, oranı siz belirlersiniz. Ay sonunda kâr-zarar, nakit akışı ve KDV raporu hazırdır; bütçe ve hedef girip gerçekleşenle karşılaştırırsınız.",
+      "Defter tutmak ve beyanname vermek mali müşavirinizin işi olarak kalır. Müşavirinize salt okunur erişim bağlantısı verir ya da aylık Excel paketini gönderirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında. Kapanan ayı dönem kilidiyle kilitleyebilirsiniz."
+     ],
+     "liste": [
+      "Ekip bazında prim",
+      "Kâr-zarar ve nakit akışı",
+      "KDV raporu",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Temizlik şirketi muhasebe programında kurumsal alacaklar nasıl izlenir?",
+     "Kurumsal müşterinin her işi ayrı bir kayıt olarak durur; ay sonunda ödeyecek müşterinin işleri ödemesi kalan filtresinde listelenir. Havale geldiğinde ödemeyi ilgili kayıtlara işlersiniz."
+    ],
+    [
+     "Ekiplerin sahada aldığı nakit kasaya nasıl girer?",
+     "Tahsilat servis kaydında nakit olarak girilir ve kasaya yazılır. Gün sonunda kasa sayımıyla beklenen tutar karşılaştırılır."
+    ],
+    [
+     "Malzeme giderini iş bazında görebilir miyim?",
+     "Kayda eklenen malzeme o işte görünür ve stoktan düşer. Toplu malzeme alımları ise gider kategorisinde raporlanır."
+    ],
+    [
+     "Abonelik paketi geliri ne zaman kasaya yazılır?",
+     "Paket satıldığı gün gelir olarak kaydedilir. Sonraki ziyaretlerde para alınmaz, paketin hakkı düşer."
+    ],
+    [
+     "E-fatura kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır; faturayı entegratör düzenler, panel doğrudan GİB’e bağlanmaz."
+    ]
+   ]
+  }
+ }
+}

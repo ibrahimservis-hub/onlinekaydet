@@ -1,0 +1,204 @@
+{
+ "k": "mimar",
+ "tip": "cekim",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "mimar web sitesi": 70,
+   "mimarlık web sitesi": 70,
+   "iç mimar web sitesi": 0,
+   "mimarlık ofisi web sitesi": 0,
+   "mimar web sitesi yapımı": 0
+  },
+  "muh": {
+   "mimar muhasebe programı": 0,
+   "mimarlık muhasebe programı": 0,
+   "mimarlık ofisi programı": 0,
+   "iç mimar muhasebe programı": 0,
+   "mimar ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "mimar web sitesi",
+   "title": "Mimar Web Sitesi: Proje Portfolyosu ve Keşif Randevusu",
+   "description": "Mimar web sitesi: konut, ofis ve mağaza proje portfolyosu, 3B görseller, uygulama ve denetim hizmetleri ve keşif randevusu formu. Talepler panele düşer.",
+   "h1": "Mimarlık ve İç Mimarlık Web Sitesi",
+   "lead": "Proje portfolyosu, 3B görselleştirme, uygulama ve denetim hizmetleri ile keşif randevusu formu hazır gelir. Gelen talep doğrudan ofisinizin paneline düşer.",
+   "giris_h2": "Mimar arayan kişi sitede neyi görmek ister?",
+   "giris": [
+    "Evini yeniletmek ya da ofisini baştan tasarlatmak isteyen kişi önce bitmiş işlere bakar: önce ve sonra fotoğrafları, 3B görsellerin gerçekte nasıl uygulandığı, kullanılan malzemenin kalitesi. Sonra ofisin yalnız proje mi çizdiğini, uygulamayı da üstlenip üstlenmediğini ve keşfe nasıl gelindiğini sorar. OnlineKaydet’in mimar web sitesi bu sırayı izler: portfolyo, hizmetler ve keşif randevusu formu. Mimarlık ofisi, iç mimarlık stüdyosu ya da uygulama yapan dekorasyon firması aynı temayı kendi bölümleriyle kullanır.",
+    "Site, ofisinizin yönetim paneline bağlıdır. Keşif randevusu formundan gelen talep, seçilen proje türü, gün ve müşterinin notuyla panelinize düşer; siz “Günün Görüşmeleri” takviminde uygun saati ayarlayıp müşteriye dönersiniz; keşfe kimin gideceğini de aynı kayıtta belirlersiniz. Görüşmeden teslime kadar her proje bir dosyada ilerler; bu yol [proje ve görüşme takibi sayfasında](/mimar-rezervasyon-programi.html) anlatılıyor. Mimar ve iç mimarlar için hazır gelen bütün ekranlar [mimar sayfasında](/sektor-mimar.html) bir arada duruyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Proje portfolyosu: konut, ofis, mağaza",
+     "p": [
+      "Bitmiş projelerinizi konut, villa, ofis, mağaza, kafe ve otel gibi kategorilerde ayrı sayfalarda gösterirsiniz. Her projede kısa bir hikâye yazarsınız: müşterinin isteği, alan, kullanılan malzeme, süre. Önce ve sonra fotoğrafları aynı sayfada yan yana durur.",
+      "Fotoğrafları kendi projelerinizden yüklersiniz; temadaki örnek görseller sizinkilerle değişir. Bir projeyi vitrinden kaldırmak ya da sırasını değiştirmek panelden yapılır."
+     ],
+     "liste": [
+      "Kategoriye göre proje sayfaları",
+      "Proje hikâyesi ve alan bilgisi",
+      "Önce ve sonra fotoğrafları",
+      "Kendi görsellerinizle değişen tema"
+     ]
+    },
+    {
+     "h2": "Hizmetler: proje, uygulama, 3B görselleştirme",
+     "p": [
+      "Proje ve tasarım, uygulama ve denetim, 3B görselleştirme hizmetlerini ayrı bölümlerde anlatırsınız. Müşteri yalnız çizim mi alacağını, anahtar teslim uygulama mı isteyeceğini baştan anlar; yanlış beklentiyle gelen görüşme azalır.",
+      "3B görselleştirme bölümünde render ve önce sonra karşılaştırmalarını gösterirsiniz. Çalıştığınız süreç (görüşme, ön proje, onay, uygulama projesi, teslim) adım adım anlatılırsa müşteri neyin ne zaman olacağını bilir."
+     ],
+     "liste": [
+      "Proje ve tasarım bölümü",
+      "Uygulama ve denetim bölümü",
+      "3B görselleştirme galerisi",
+      "Çalışma sürecinin adım adım anlatımı",
+      "Ekip ve ofis tanıtımı"
+     ]
+    },
+    {
+     "h2": "Keşif randevusu formu",
+     "p": [
+      "Formda müşteri proje türünü ve uygun olduğu günü seçer, adını ve telefonunu yazar; yaklaşık alanı (m²), semti ve bütçe aralığını not alanına ekler. Talep panele düşer; siz keşif gününü ve saati belirleyip müşteriye bildirirsiniz.",
+      "Talebin hangi kanaldan geldiği kayda yazılır. Ay sonunda projelerinizin ne kadarının siteden, ne kadarının tavsiyeyle geldiğini müşteri kaynağı raporunda görürsünüz. Onay ve hatırlatma mesajı için kendi SMS ya da WhatsApp sağlayıcınızı bağlarsınız."
+     ],
+     "liste": [
+      "Proje türü ve gün seçimi",
+      "Alan, adres ve bütçe için not alanı",
+      "Talepler panelde tek listede",
+      "Müşterinin nereden geldiği kaydedilir",
+      "Onay mesajı (sağlayıcı bağlanınca)"
+     ]
+    },
+    {
+     "h2": "Sade, hızlı ve telefonda düzgün görünen site",
+     "p": [
+      "Mimar sitesinde görseller büyük, yazı az olmalı. Tema bu düzende gelir; mobil görünümde altta sabit çubukta arama ve keşif randevusu düğmesi bulunur. Ofis adresi ve harita iletişim bölümündedir.",
+      "Menü, mobil menü, alt bilgi ve her bölümün yazısı, yazı tipi ve görseli panelden değişir. Kendi alan adınızı bağlarsınız; paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Büyük görselli, sade düzen",
+      "Mobil alt çubukta arama ve randevu",
+      "Ofis adresi ve harita",
+      "Her bölüm panelden düzenlenir"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "İç mimarlık ofisi için de uygun mu?",
+     "Evet. Portfolyoyu iç mekân projeleriyle, hizmetleri dekorasyon ve uygulama işleriyle doldurursunuz; düzen aynı kalır."
+    ],
+    [
+     "Proje fotoğraflarını ben mi yüklerim?",
+     "Evet. Her projenin fotoğraflarını ve açıklamasını panelden eklersiniz; temadaki örnek görseller sizinkilerle değişir."
+    ],
+    [
+     "Keşif randevusu kendiliğinden takvime yazılır mı?",
+     "Hayır. Talep panele düşer; siz uygun gün ve saati belirleyip müşteriye bildirirsiniz."
+    ],
+    [
+     "Fiyat bilgisini sitede vermeli miyim?",
+     "Size kalmış. Çoğu ofis fiyatı keşiften sonra verir; sitede “keşif sonrası teklif” yazıp formu öne çıkarabilirsiniz."
+    ],
+    [
+     "Sitede telefon numaram görünür mü?",
+     "Arama düğmesi numaranızı taşır; ziyaretçi tek dokunuşla arar. Adres ve harita iletişim bölümünde yer alır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "mimar muhasebe programı",
+   "title": "Mimar Muhasebe Programı: Aşamalı Tahsilat ve Proje Masrafı",
+   "description": "Mimar muhasebe programı: ön proje ve uygulama aşamalarında tahsilat, malzeme ve taşeron masrafları, dövizli teklifler, çek ve senet, mali müşavir raporu.",
+   "h1": "Mimar ve İç Mimar Muhasebe Programı",
+   "lead": "Proje bedelinin aşama aşama tahsilatı, uygulama işlerindeki malzeme ve taşeron masrafı, çek ve senetler tek panelde. Her projenin size ne bıraktığı dosyada görünür.",
+   "giris_h2": "Mimarlık ofisinde para hangi aşamada gelir?",
+   "giris": [
+    "Mimarlık işinde para tek seferde gelmez. Görüşmeden sonra ön proje için bir avans alınır, müşteri onay verince ikinci ödeme gelir, uygulama projesi teslim edildiğinde kalan tutar istenir. Uygulamayı da üstlendiyseniz işin içine malzeme alımı, marangoz, elektrikçi, boyacı gibi taşeron ödemeleri girer; bu masrafların bir kısmını müşteriye yansıtırsınız. Bazı müşteriler dövizle anlaşmak ister, bazıları çek verir. Bunlar ayrı defterlerde kalınca bir projenin gerçekten kâr bırakıp bırakmadığı ancak iş bittikten aylar sonra anlaşılır.",
+    "OnlineKaydet’te her proje bir dosyadır ve “Görüşme, Ön proje, Onay, Uygulama projesi, Teslim” adımlarından geçer. Her aşamada alınan ödeme aynı dosyaya girer, kalan tutar dosyada durur, alan (m²) bilgisi de dosyadadır. Uygulama sürerken müşteri “ne kadar ödedim?” diye sorduğunda cevabı dosyayı açıp hemen verirsiniz. Sitedeki portfolyo ve keşif formu [mimar web sitesi sayfasında](/mimar-web-sitesi.html) anlatılıyor; mimarlar için hazır gelen bütün ekranlar [mimar sayfasında](/sektor-mimar.html) bir arada."
+   ],
+   "bolumler": [
+    {
+     "h2": "Aşama aşama tahsilat",
+     "p": [
+      "Ön proje avansı, onay ödemesi ve teslim ödemesi aynı dosyaya ayrı ayrı nakit, kart ya da havale olarak girilir. Dosyayı açınca müşterinin toplamda ne kadar ödediğini ve ne kadar kaldığını görürsünüz; kalan tutarı olan projeler ödemesi kalan kayıtlar listesinde durur.",
+      "Sözleşmenin imzalandığı, gerekli evrakın tamamlandığı ve teslim tutanağının alındığı dosyadaki Belgeler listesinde işaretlenir. Hangi projede sözleşme eksik kaldı, bir bakışta anlaşılır."
+     ],
+     "liste": [
+      "Her aşamanın ödemesi aynı dosyada",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Sözleşme ve teslim tutanağı işareti",
+      "Alan (m²) bilgisi dosyada"
+     ]
+    },
+    {
+     "h2": "Uygulama işlerinde malzeme ve taşeron masrafı",
+     "p": [
+      "Dosyada iki tür kalem vardır: müşteriye sattığınız hizmet (proje, tasarım, uygulama yönetimi) ve o proje için yaptığınız masraf (malzeme, mobilya, taşeron ustalar, nakliye). İkisi ayrı yazıldığı için projenin size bıraktığı tutar dosyanın içinde görünür.",
+      "Müşteriye gösterdiğiniz seramik, parke ve kumaş numuneleri Malzeme Numune Stoku bölümünde tutulur; hangi numunenin hangi müşteride olduğunu not edersiniz."
+     ],
+     "liste": [
+      "Hizmet kalemleri ve masraflar ayrı",
+      "Proje bazında kalan kazanç",
+      "Taşeron ödemeleri masraf kalemi",
+      "Malzeme numune stoku"
+     ]
+    },
+    {
+     "h2": "Dövizli işler, çek ve senet",
+     "p": [
+      "Yabancı müşteriyle ya da dövize bağlı malzemeyle çalışıyorsanız panel günün TCMB döviz kurunu gösterir ve dövizli tutarı TL karşılığına çevirir; teklifinizi ve tahsilatınızı bu karşılıkla yazarsınız.",
+      "Müşteriden aldığınız ya da taşerona verdiğiniz çek ve senetler vadesiyle portföye girer, tahsil edildiğinde kasaya ya da bankaya işlenir. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Ayrıntı [çek ve senet takibi](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "TCMB kuru ve TL karşılığı",
+      "Çek ve senet portföyü",
+      "Ödemesi kalan kayıtlar filtresi",
+      "Kasa, banka ve POS hesapları"
+     ]
+    },
+    {
+     "h2": "Ofis giderleri, raporlar ve mali müşavir",
+     "p": [
+      "Ofis kirası, çizim ve render yazılımı abonelikleri, çalışan maaşı ve araç giderleri sabit gider olarak bir kez tanımlanır. Kâr zarar özeti, nakit akışı ve bütçe hedefi raporlarda hazırdır.",
+      "Fatura panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır. Resmi defter ve beyanname mali müşavirinizde kalır; aylık Excel paketini ve KDV raporunu gönderir ya da müşavirinize salt okunur erişim verirsiniz."
+     ],
+     "liste": [
+      "Sabit gider tanımı",
+      "Kâr zarar ve nakit akışı",
+      "Bütçe ve hedef",
+      "Fatura entegratörünüze aktarılır",
+      "Aylık Excel paketi ve müşavir erişimi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mimar muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Tahsilat, proje masrafı ve alacak takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Bir projenin bana ne bıraktığını görebilir miyim?",
+     "Evet. Dosyada hizmet kalemleri ve o projenin masrafları ayrı yazıldığı için aradaki fark dosyanın içinde görünür."
+    ],
+    [
+     "Taşerona yaptığım ödemeyi nereye yazarım?",
+     "İlgili projenin dosyasına masraf kalemi olarak. Böylece ödeme hem kasadan düşer hem de projenin hesabında görünür."
+    ],
+    [
+     "Dövizle anlaştığım projeyi nasıl takip ederim?",
+     "Dövizli tutarı panelin TCMB kuruyla TL karşılığına çevirir, tahsilatı bu tutarla girersiniz. Kur farkının resmi kaydı müşavirinizde kalır."
+    ],
+    [
+     "Müşteriye yansıttığım malzeme bedelini ayrı görebilir miyim?",
+     "Evet. Müşteriye satılan malzeme hizmet kalemi olarak, sizin ödediğiniz bedel masraf olarak yazılır; ikisi dosyada yan yana görünür."
+    ]
+   ]
+  }
+ }
+}

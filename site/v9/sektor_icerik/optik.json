@@ -1,0 +1,292 @@
+{
+ "k": "optik",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "optik programı": 50,
+   "optik yazılımı": 20,
+   "gözlükçü programı": 20,
+   "optik takip programı": 10,
+   "optik randevu programı": 0,
+   "optik satış programı": 0
+  },
+  "web": {
+   "optik web sitesi": 0,
+   "optik sitesi": 0,
+   "gözlükçü web sitesi": 0
+  },
+  "muh": {
+   "optik muhasebe programı": 0,
+   "optik ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "optik programı",
+   "title": "Optik Programı: Gözlükçü Randevu ve Numara Takibi",
+   "description": "Optik programı: göz numarası (sağ ve sol), çerçeve ve cam seçimi, gözlük hazır mesajı, lens ve çerçeve stoku, optisyen primi tek panelde. İlk 6 ay ücretsiz.",
+   "h1": "Optik ve Gözlükçü Programı",
+   "lead": "Müşterinin sağ ve sol göz numarası, seçtiği çerçeve ve cam, gözlüğün hazır olacağı gün tek kayıtta. Optik ve gözlükçüler için, ilk 6 ay ücretsiz.",
+   "giris_h2": "Reçeteden teslime bir gözlüğün yolu",
+   "giris": [
+    "Optiğe gelen müşteri çoğunlukla elinde bir reçeteyle gelir ya da numarasını bilmez ve ölçüm ister. Ardından uzun bir seçim başlar: çerçeve denenir, cam türü konuşulur, inceltme ve kaplama seçenekleri anlatılır. Camlar laboratuvara gönderilir, birkaç gün sonra gözlük montajlanır ve müşteriye haber verilir. Bu sürede numara bir kâğıtta, çerçeve modeli bir notta, ödenen kapora kasada kalırsa teslim günü karışıklık çıkar.",
+    "Optik programında her müşteri bir randevu kaydıdır: optisyen, tarih ve saat, ölçüm odası, Numara (sağ / sol) ve Çerçeve / cam seçimi alanları ayrı ayrı yazılır. Kayıt Randevu alındı, Geldi, İşlemde, Ödeme ve Tamamlandı adımlarıyla ilerler; Gelmedi ve İptal yan durumlardır. Kasa ve giderler [optik muhasebe programı](/optik-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Göz numarası ve çerçeve seçimi kayıtta",
+     "p": [
+      "Numara (sağ / sol) alanına reçetedeki ya da ölçümdeki değerler yazılır. Çerçeve / cam seçimi alanına modeli, cam türünü ve kaplamayı not edersiniz. Müşteri bir yıl sonra yeni gözlük için geldiğinde önceki numarası ve seçtiği çerçeve kartında durur; değişimi karşılaştırmak kolaylaşır.",
+      "Müşteri kartı kontrol listesinde önceki işlem notunun kontrol edildiği işaretlenir. Lens kullanan müşteride hassasiyet ya da alerji sorusu da bu listede yer alır."
+     ],
+     "liste": [
+      "Numara (sağ / sol) alanı",
+      "Çerçeve ve cam seçimi alanı",
+      "Önceki numaralar ve gözlükler",
+      "Hassasiyet ve alerji sorusu"
+     ]
+    },
+    {
+     "h2": "Randevu, ölçüm odası ve çerçeve denemesi",
+     "p": [
+      "Ölçüm ya da uzun çerçeve denemesi için gelen müşteriye saat verilir. Günün Randevuları ekranında hangi optisyenin hangi saatte dolu olduğu ve ölçüm odasının kullanımı görünür; aynı saate iki ölçüm düşmez. Sitenizden gelen randevu talebi panele düşer, saati siz onaylarsınız.",
+      "Randevudan önce hatırlatma mesajı gönderilebilir; gelmeyen müşteri Gelmedi olarak işaretlenir. Müşterinin optiği nereden duyduğu “Müşteri kaynağı” alanında tutulur."
+     ],
+     "liste": [
+      "Günün Randevuları ekranı",
+      "Ölçüm odası takibi",
+      "Randevu hatırlatma",
+      "Müşteri kaynağı alanı"
+     ]
+    },
+    {
+     "h2": "Gözlük hazır olduğunda haber verin",
+     "p": [
+      "Camlar gelip montaj bittiğinde müşteriye “gözlüğünüz hazır” mesajı gönderilebilir. SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız; metinler optiğe göre hazırdır ve düzenlenebilir. Ayrıntı için [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasına bakın.",
+      "Çerçeve ayarı ve küçük onarımlar da kayda girer. Vida değişimi gibi ücretsiz işler bile müşterinin geçmişinde görünür, bir sonraki satışta konuşma konusu olur."
+     ],
+     "liste": [
+      "Gözlük hazır mesajı",
+      "Düzenlenebilir mesaj metinleri",
+      "Çerçeve ayarı ve onarım kaydı",
+      "Müşteri geçmişi"
+     ]
+    },
+    {
+     "h2": "Gözlük ve lens stoku, optisyen primi",
+     "p": [
+      "Çerçeveler, güneş gözlükleri, lensler ve solüsyonlar Gözlük ve Lens Stoku'nda tutulur. Satılan ürün kayda eklenir ve stoktan düşer; hangi modelden kaç adet kaldığını rafa bakmadan görürsünüz.",
+      "Satışı yapan optisyen kayda atanır, prim tamamlanan kayıtlardan hesaplanır. Panelde SGK reçeteli gözlük katkı payı ya da Medula bağlantısı yoktur; bu işlemler kendi sisteminizde kalır. Diğer sayfalar için [optik sektör sayfasına](/sektor-optik.html) bakabilirsiniz."
+     ],
+     "liste": [
+      "Gözlük ve Lens Stoku",
+      "Satılan ürün stoktan düşer",
+      "Optisyen primi",
+      "SGK ve Medula bağlantısı yok"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Optik programında müşterinin göz numarası saklanır mı?",
+     "Evet. Numara (sağ / sol) kayıtta ayrı bir alandır. Müşteri tekrar geldiğinde önceki numaraları kartında görünür."
+    ],
+    [
+     "SGK reçeteli gözlük işlemleri yapılabilir mi?",
+     "Hayır. Panelde SGK ya da Medula bağlantısı yoktur. Bu işlemleri kullandığınız sistemde yaparsınız; satış ve kasa panelde izlenebilir."
+    ],
+    [
+     "Gözlük hazır olduğunda müşteriye otomatik mesaj gider mi?",
+     "Mesaj sağlayıcınızı bağladığınızda kayıttan mesaj gönderebilirsiniz. Metinler hazırdır ve düzenlenebilir."
+    ],
+    [
+     "Lens kullanan müşterileri ayrı görebilir miyim?",
+     "Satılan lens kayda ürün olarak girer. Lens satın alan müşterileri kayıtlar ve satış raporu üzerinden bulabilirsiniz."
+    ],
+    [
+     "Birden fazla optisyen çalışıyorsa randevular karışır mı?",
+     "Her randevu bir optisyene ve ölçüm odasına atanır. Günün Randevuları ekranında kimin hangi saatte dolu olduğu görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "optik web sitesi",
+   "title": "Optik Web Sitesi: Çerçeve Vitrini ve Randevu Formu",
+   "description": "Optik web sitesi: çerçeve vitrini, cam, lens ve onarım bölümleri, ölçüm için randevu formu, isteğe bağlı güneş gözlüğü satışı. İlk 6 ay ücretsiz.",
+   "h1": "Optik ve Gözlükçü Web Sitesi",
+   "lead": "Çerçevelerinizi sergileyen, ölçüm randevusu talebini doğrudan panelinize düşüren hazır optik sitesi. Metin, görsel ve ürünler panelden düzenlenir.",
+   "giris_h2": "Gözlük almadan önce müşteri internette çerçeve bakar",
+   "giris": [
+    "Yeni gözlük düşünen kişi çoğu zaman önce internetten çerçeve modellerine bakar, sonra yakınındaki optiğe gider. Sitenizde markalar, çerçeve tipleri ve fiyat aralığı görünürse, müşteri dükkâna fikri netleşmiş olarak gelir. Ölçüm ya da çerçeve denemesi için saat alabilmesi, özellikle iş çıkışı gelen müşteriler için beklemeyi azaltır.",
+    "OnlineKaydet optik teması gözlük çerçevesi ve cam, muayene randevusu, lens ve onarım bölümleriyle gelir. Metinler, görseller ve ürünler panelden değiştirilir. Formdan gelen talep [optik programında](/optik-randevu-programi.html) bir randevu kaydına çevrilir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Çerçeve ve güneş gözlüğü vitrini",
+     "p": [
+      "Çerçeveleriniz fotoğrafı ve açıklamasıyla vitrinde görünür. Kadın, erkek ve çocuk çerçeveleri, güneş gözlükleri ve aksesuarlar ayrı gruplarda listelenir. Fiyat göstermek isteyip istemediğinize siz karar verirsiniz.",
+      "E-ticareti açarsanız güneş gözlüğü, kılıf ve lens solüsyonu gibi ürünleri sepet ve kargoyla satabilirsiniz. Numaralı gözlük ise ölçüm gerektirdiği için dükkânda tamamlanır."
+     ],
+     "liste": [
+      "Çerçeve grupları",
+      "Güneş gözlüğü vitrini",
+      "İsteğe bağlı online satış",
+      "Fiyatlı ya da fiyatsız gösterim"
+     ]
+    },
+    {
+     "h2": "Ölçüm ve çerçeve denemesi için randevu formu",
+     "p": [
+      "Formda müşteri adını, telefonunu ve uygun saatini yazar; numarası varsa ekleyebilir. Talep panelinize düşer, saati siz onaylarsınız. Göz muayenesi bir hekim işidir; sitenizde muayene için yönlendirme yaptığınızı ya da anlaşmalı bir hekimle çalıştığınızı belirtebilirsiniz.",
+      "Telefonda mobil alt çubukta arama ve randevu düğmeleri sabittir. Canlı destek sohbetinden çerçeve ya da lens sorusu gelebilir."
+     ],
+     "liste": [
+      "Ölçüm randevu formu",
+      "Talep panele düşer",
+      "Canlı destek sohbeti",
+      "Mobil alt çubuk"
+     ]
+    },
+    {
+     "h2": "Lens ve onarım bölümleri",
+     "p": [
+      "Lens bölümünde hangi lens türleriyle çalıştığınızı ve ilk lens kullanımında neler yaptığınızı anlatırsınız. Onarım bölümünde çerçeve ayarı, vida ve burunluk değişimi gibi işleri yazarsınız; müşteri bu işler için uğrayabileceğini bilir.",
+      "Online satışta X al Y öde, sepet indirimi ya da kupon tanımlanabilir; ayrıntılar [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında."
+     ],
+     "liste": [
+      "Lens bölümü",
+      "Onarım ve ayar bölümü",
+      "Kampanya ve kupon",
+      "Galeri"
+     ]
+    },
+    {
+     "h2": "Alan adı ve yasal metinler",
+     "p": [
+      "Kendi alan adınızı bağlarsınız; sayfa başlıkları ve açıklamaları panelden yazılır. Semt adını başlığa eklemek “yakınımdaki optik” aramalarında görünmenize yardım eder.",
+      "KVKK ve çerez metinleri hazır gelir. Paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), diğer sayfalar için [optik sektör sayfası](/sektor-optik.html)."
+     ],
+     "liste": [
+      "Kendi alan adı",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK ve çerez metinleri",
+      "Mobil uyumlu tema"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Optik web sitesinden numaralı gözlük satılabilir mi?",
+     "Numaralı gözlük ölçüm ve montaj gerektirdiği için dükkânda tamamlanır. Sitede güneş gözlüğü, kılıf ve solüsyon gibi ürünleri satabilirsiniz."
+    ],
+    [
+     "Çerçevelerin fiyatını göstermek zorunda mıyım?",
+     "Hayır. Ürünleri fiyatlı ya da fiyatsız gösterebilirsiniz."
+    ],
+    [
+     "Randevu talebi gelince otomatik onaylanır mı?",
+     "Hayır. Talep panelinize düşer, uygun saati siz onaylarsınız."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Evet. Metinler, görseller, ürünler, menü ve alt bilgi panelden değişir; kod bilgisi gerekmez."
+    ],
+    [
+     "Kendi alan adımı kullanabilir miyim?",
+     "Evet. Var olan alan adınızı bağlayabilir ya da yeni bir alan adı alabilirsiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "optik muhasebe programı",
+   "title": "Optik Muhasebe Programı: Kasa, Kapora ve Stok Maliyeti",
+   "description": "Optik muhasebe programı: gözlük kaporası ve kalan ödeme, çerçeve ve cam alış giderleri, laboratuvar ödemeleri, optisyen primi ve mali müşavir paketi. İlk 6 ay ücretsiz.",
+   "h1": "Optik ve Gözlükçü Muhasebe Programı",
+   "lead": "Gözlük siparişinde alınan kapora, teslimde kalan ödeme, cam laboratuvarına ve çerçeve tedarikçisine ödenenler aynı kasada.",
+   "giris_h2": "Bir gözlüğün parası iki seferde gelir",
+   "giris": [
+    "Optikte numaralı gözlük siparişi genellikle kaporayla başlar: müşteri çerçeveyi ve camı seçer, bir kısmını öder, kalanını gözlüğü almaya geldiğinde verir. Arada camlar laboratuvardan gelir ve bedeli ödenir. Güneş gözlüğü, lens ve solüsyon satışı ise tek seferde kapanır. Gider tarafında çerçeve tedarikçisi, cam laboratuvarı, kira ve personel vardır. Bu iki parçalı tahsilat ayrı tutulmazsa kimin ne kadar borcu kaldığı karışır.",
+    "Panelde ödeme randevu kaydının içinde alınır ve kayıt Ödeme adımı tamamlanmadan kapanmaz. Hizmetler ve satılan ürünler ayrı kalemlerdir. Randevu ve numara takibi [optik programında](/optik-randevu-programi.html) anlatılıyor; bu sayfa paranın tarafını konu alıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora, kalan ödeme ve bekleyen tahsilat",
+     "p": [
+      "Sipariş alınırken kapora kayda ilk ödeme olarak girer; kalan tutar kayıtta görünür ve gözlük teslim edilirken tamamlanır. Ödemesi bitmemiş gözlükler ödemesi kalan kayıtlar listesinde durur.",
+      "Ödeme nakit, kart ya da havale olarak ayrılır. Banka ekstresini CSV olarak içe aktarıp kart ve havale tahsilatlarını eşleştirebilirsiniz."
+     ],
+     "liste": [
+      "Kapora ve kalan tutar",
+      "Nakit, kart, havale",
+      "Ödemesi kalan kayıtlar listesi",
+      "Banka ekstresi içe aktarma"
+     ]
+    },
+    {
+     "h2": "Çerçeve, cam ve laboratuvar giderleri",
+     "p": [
+      "Çerçeve tedarikçisine ve cam laboratuvarına yaptığınız ödemeler gider olarak tedarikçisiyle girilir. Vadeli alımlar ve verilen çek-senetler portföyde izlenir; ayrıntı için [çek senet takip programı](/cek-senet-takip-programi.html).",
+      "Satılan çerçeve ve lens stoktan düşer. Alış tutarını gider olarak girdiğinizde aylık raporda satış ile maliyet yan yana görünür."
+     ],
+     "liste": [
+      "Tedarikçi ve laboratuvar giderleri",
+      "Çek-senet portföyü",
+      "Stoktan düşen ürünler",
+      "Satış ve maliyet karşılaştırması"
+     ]
+    },
+    {
+     "h2": "Optisyen primi ve sabit giderler",
+     "p": [
+      "Satışı yapan optisyen kayda atanır; prim tamamlanan kayıtlardan hesaplanır. Ay sonunda kimin ne kadar satış yaptığı ve ne kadar prim hak ettiği ekip ekranında görünür.",
+      "Kira, elektrik ve ölçüm cihazlarının bakımı sabit gider olarak tanımlanır. Kâr-zarar ve nakit akışı raporları aylık tabloyu verir, bütçe ve hedefle karşılaştırılabilir."
+     ],
+     "liste": [
+      "Optisyen primi",
+      "Sabit gider tanımları",
+      "Kâr-zarar raporu",
+      "Nakit akışı ve bütçe"
+     ]
+    },
+    {
+     "h2": "Fatura, KDV ve mali müşavir",
+     "p": [
+      "Panel faturayı hazırlar ve anlaştığınız özel entegratöre aktarır; ayrıntılar [e-fatura e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında. KDV raporu dönemin satış ve alışlarını özetler. SGK reçeteli satışların kurum tarafı paneldeki muhasebeye bağlı değildir.",
+      "Mali müşavirinize salt okunur erişim bağlantısı ya da aylık Excel paketi gönderirsiniz; ayrıntılar [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında. Resmi defter ve beyanname müşavirde kalır."
+     ],
+     "liste": [
+      "Fatura özel entegratöre aktarılır",
+      "KDV raporu",
+      "Mali müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Optik muhasebe programında kapora nasıl izlenir?",
+     "Kapora siparişin kaydına ilk ödeme olarak girer. Kalan tutar kayıtta görünür, gözlük teslim edilirken tamamlanır."
+    ],
+    [
+     "Cam laboratuvarına olan borcumu görebilir miyim?",
+     "Laboratuvar ödemelerini tedarikçi gideri olarak vadesiyle girersiniz. Nakit akışı raporu yaklaşan ödemeleri gösterir."
+    ],
+    [
+     "SGK reçeteli gözlük satışları muhasebeye nasıl girer?",
+     "Panelde SGK bağlantısı yoktur. Satışı ve müşteriden alınan tutarı kayda girersiniz; kurum alacağının takibi kendi sisteminizde kalır."
+    ],
+    [
+     "Optisyen primi nasıl hesaplanır?",
+     "Prim oranını siz belirlersiniz; tamamlanan kayıtlardan optisyen bazında hesaplanır."
+    ],
+    [
+     "Resmi muhasebeyi de bu program mı yapar?",
+     "Hayır. Ön muhasebe ve raporlar paneldedir; resmi defter ve beyannameler mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "k": "psikolog",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "psikolog randevu programı": 20,
+   "psikolog programı": 20,
+   "danışan takip programı": 20,
+   "psikolog randevu sistemi": 0,
+   "psikolog yazılımı": 0,
+   "psikolog danışan takip programı": 0,
+   "terapist randevu programı": 0
+  },
+  "web": {
+   "psikolog web sitesi": 90,
+   "psikolog sitesi": 90,
+   "psikolog web sitesi yapımı": 0,
+   "psikoterapist web sitesi": 0
+  },
+  "muh": {
+   "psikolog muhasebe programı": 0,
+   "psikolog ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "psikolog randevu programı",
+   "title": "Psikolog Randevu Programı ve Danışan Takip Programı",
+   "description": "Psikolog randevu programı: seans takvimi, görüşme odası, danışan dosyası, onam ve KVKK işareti, seans notu, sade hatırlatma mesajı ve kasa. İlk 6 ay ücretsiz.",
+   "h1": "Psikolog ve Psikoterapist Randevu Programı",
+   "lead": "Haftalık seansları, görüşme odalarını ve danışan dosyalarını tek panelde tutun. Onam ve KVKK onayının alınıp alınmadığı her dosyada görünür.",
+   "giris_h2": "Psikolog muayenehanesinde takvim nasıl işler?",
+   "giris": [
+    "Psikoterapide danışanların çoğu aynı gün ve saatte haftalık ya da iki haftada bir gelir. Elli dakikalık seanslar arka arkaya dizilir, araya ilk görüşmeler, çift ve aile seansları, çocuk ve ergen görüşmeleri ile online seanslar girer. Birden fazla terapistin çalıştığı bir merkezde odalar paylaşılır. Bir danışan saatini değiştirmek istediğinde boş saatlerin hangisinin gerçekten boş olduğunu bilmek gerekir. Defter, telefon takvimi ve mesajlaşma uygulaması arasında dağılan bu bilgi hem zaman kaybettirir hem de gizlilik açısından risklidir.",
+    "OnlineKaydet’in psikolog randevu programı her seansı danışan, terapist, tarih ve saat, süre, görüşme odası ve seans konusuyla Seans Defteri’ne kaydeder. Seans “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer; ödeme girilmeden kapanmaz. Her seansta bilgilendirilmiş onamın ve KVKK onayının alındığı ayrıca işaretlenir. Danışanın dosyası, seans notları ve sonraki görüşme tarihi yetkili kişilerin görebildiği ayrı bir bölümde durur. Sekreter takvimle ilgilenirken notlar terapistin alanında kalır, gün sonunda kasa ayrıca hesaplanmaz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Haftalık seanslar ve görüşme odaları",
+     "p": [
+      "Günün Seansları ekranı her terapistin gününü ayrı gösterir, Oda Takibi hangi görüşme odasının hangi saatte dolu olduğunu söyler. Seans süresini dakika olarak girersiniz; elli dakikalık bireysel seans ile doksan dakikalık çift seansı takvimde kendi uzunluğunda yer kaplar.",
+      "İlk görüşme, bireysel, çift ve aile, çocuk ve ergen ile online seans ayrı iş türleri olarak açılır. Online seansta oda seçmezsiniz; görüşme bağlantısını kendi kullandığınız görüntülü görüşme aracından alıp danışana iletirsiniz."
+     ],
+     "liste": [
+      "Terapist bazında haftalık takvim",
+      "Görüşme odası doluluğu",
+      "Seans türüne göre süre",
+      "Seans konusu alanı",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Danışan dosyası ve seans notu",
+     "p": [
+      "Her danışanın dosyasında seans seans not tutulur: tarih, danışanın getirdiği konu, seansta yapılan çalışma, verilen ödev ya da öneri ve sonraki görüşme tarihi. Not alanlarını nasıl kullanacağınıza siz karar verirsiniz; panel içerik önermez, yorum yapmaz.",
+      "Dosya listesindeki “30 gün içinde kontrolü olanlar” filtresi, yaklaşan görüşmeleri ve uzun aradan sonra yeniden görülmesi planlanan danışanları tek ekranda toplar. Danışan dosyaları bölümü yalnızca yönetici yetkisi olan hesaplarda açılır; bu yetkiyi kime vereceğinize siz karar verirsiniz."
+     ],
+     "liste": [
+      "Seans bazında not",
+      "Sonraki görüşme tarihi",
+      "30 gün içinde görüşmesi olanlar",
+      "Dosyalar yalnız yönetici yetkisiyle açılır"
+     ]
+    },
+    {
+     "h2": "Onam, KVKK ve açık rıza işareti",
+     "p": [
+      "Psikolojik danışmanlık kapsamında tutulan bilgiler özel nitelikli kişisel veri sayılabilir. Seans kontrol listesinde “Bilgilendirilmiş onam alındı” ve “KVKK onayı alındı” maddeleri vardır; danışan dosyasında da KVKK aydınlatma ve açık rıza işareti bulunur. “KVKK onayı eksik” filtresi bu işareti taşımayan dosyaları listeler.",
+      "Onam formunu ve aydınlatma metnini kendiniz hazırlar, danışana imzalatır ve panelde işaretlersiniz. Panel bu onayları sizin yerinize almaz; yalnızca alınıp alınmadığını görünür kılar."
+     ],
+     "liste": [
+      "Bilgilendirilmiş onam maddesi",
+      "KVKK onayı maddesi",
+      "Dosyada açık rıza işareti",
+      "KVKK onayı eksik filtresi"
+     ]
+    },
+    {
+     "h2": "Sade hatırlatma mesajı ve kasa",
+     "p": [
+      "Seanstan bir gün önce hatırlatma mesajı gidebilir. Mesaj şablonu düzenlenebilir olduğundan metni yalnızca gün ve saati içeren sade bir hale getirirsiniz; telefonu başkası görse bile içeriği bir şey anlatmaz. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gider.",
+      "Ödeme seansın içinde alınır ve kasa kendiliğinden güncellenir. Seans ücreti, paket ve gider tarafı [psikolog muhasebe programı](/psikolog-muhasebe-programi.html) sayfasında; sektörün tüm özellikleri [psikolog ve psikoterapist](/sektor-psikolog.html) sayfasında."
+     ],
+     "liste": [
+      "Düzenlenebilir hatırlatma metni",
+      "Kendi SMS ya da WhatsApp sağlayıcınız",
+      "Seans içinde ödeme",
+      "Terapist bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Psikolog randevu programında seans notlarını kim görebilir?",
+     "Danışan dosyaları ve seans notları yalnızca yönetici yetkisi olan hesaplarda açılır. Sekreter gibi ekip üyelerine bu yetkiyi vermeden takvimde çalışmalarını sağlayabilirsiniz."
+    ],
+    [
+     "Online seanslar için görüntülü görüşme aracı var mı?",
+     "Hayır. Online seans takvimde ayrı bir tür olarak tutulur; görüşmeyi kendi kullandığınız görüntülü görüşme aracıyla yapar, bağlantıyı danışana iletirsiniz."
+    ],
+    [
+     "Onam formunu panel mi hazırlıyor?",
+     "Hayır. Formu siz hazırlar ve imzalatırsınız. Panel her seansta onamın ve KVKK onayının alındığını işaretlemenizi ve eksik olanları görmenizi sağlar."
+    ],
+    [
+     "Hatırlatma mesajında seansın konusu yazar mı?",
+     "Yazmaz, metni siz belirlersiniz. Şablonu yalnızca tarih ve saat içerecek şekilde düzenleyebilirsiniz."
+    ],
+    [
+     "Panel e-Nabız ya da başka bir resmi sistemle bağlantılı mı?",
+     "Hayır. Panel resmi sağlık sistemlerine bağlanmaz; kayıtlarınız yalnızca kendi panelinizde durur."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "psikolog web sitesi",
+   "title": "Psikolog Web Sitesi: Randevu Formlu Sade ve Güvenilir Site",
+   "description": "Psikolog web sitesi: çalışma alanları, ilk görüşme bilgisi, online seans, yazılar, gizlilik ve KVKK metinleri, mobil randevu düğmesi. Talepler panele düşer.",
+   "h1": "Psikolog ve Psikoterapist Web Sitesi",
+   "lead": "Kim olduğunuzu, nasıl çalıştığınızı ve ilk görüşmenin nasıl geçtiğini sakin bir dille anlatan, randevu talebini telefondan kolayca alan bir site.",
+   "giris_h2": "Psikolog arayan kişi sitede neye bakar?",
+   "giris": [
+    "Psikolojik destek arayan biri karar vermeden önce uzun süre okur. Terapistin eğitimi ve hangi alanlarda çalıştığı, hangi yaklaşımı kullandığı, ilk görüşmenin nasıl geçtiği, seans süresi ve sıklığı, online seans olup olmadığı ve gizliliğin nasıl korunduğu en çok merak edilenlerdir. Bu kişi çoğu zaman telefonla aramaya çekinir; sitede sakin ve açık bir anlatım, kolay doldurulan bir form bulursa ilk adımı atar. Abartılı vaatler ve kalabalık sayfalar ise güveni azaltır.",
+    "OnlineKaydet’in psikolog web sitesi bu bilgileri sade bir düzenle sunar. Hakkımda, çalışma alanları, ilk görüşme, online seans, yazılar ve iletişim bölümleri hazır gelir; her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Ziyaretçinin bıraktığı talep [psikolog randevu programındaki](/psikolog-randevu-programi.html) listeye düşer ve siz uygun saati belirleyip onaylarsınız. Menü, alt bilgi, mobil menü ve mobil alt çubuk da panelden düzenlenir. Sektörün diğer özellikleri [psikolog ve psikoterapist](/sektor-psikolog.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hakkımda, eğitim ve çalışma alanları",
+     "p": [
+      "Hakkımda bölümünde eğitiminizi, aldığınız süpervizyon ve sertifika programlarını, çalıştığınız yaş grubunu yazarsınız. Çalışma alanları bölümünde bireysel, çift ve aile, çocuk ve ergen görüşmelerini kısa açıklamalarla anlatırsınız.",
+      "Metinlerde sonuç vaadi yerine sürecin nasıl işlediğini anlatmak hem meslek etiğine uygundur hem de okuyan kişiye gerçekçi bir beklenti verir. Fotoğrafınızı ve görüşme odasının gerçek görüntüsünü eklemek güven verir."
+     ],
+     "liste": [
+      "Eğitim ve süpervizyon bilgisi",
+      "Çalışma alanları kartları",
+      "Gerçek fotoğraf ve oda görüntüsü",
+      "Her metin panelden değişir"
+     ]
+    },
+    {
+     "h2": "İlk görüşme ve online seans bilgisi",
+     "p": [
+      "İlk görüşme bölümünde görüşmenin süresini, ne konuşulduğunu ve sonrasında nasıl ilerlendiğini anlatırsınız. Ücret bilgisini paylaşıp paylaşmamak sizin kararınızdır.",
+      "Online seans veriyorsanız hangi koşullarda yapıldığını, danışanın hazırlaması gereken sessiz ortamı ve bağlantının nasıl iletildiğini ayrı bir bölümde yazarsınız. Şehir dışındaki danışanlar için bu bölüm çoğu zaman en çok okunan yer olur."
+     ],
+     "liste": [
+      "İlk görüşme bölümü",
+      "Seans süresi ve sıklığı",
+      "Online seans koşulları",
+      "İsteğe bağlı ücret bilgisi"
+     ]
+    },
+    {
+     "h2": "Çekingen ziyaretçi için kolay randevu",
+     "p": [
+      "Randevu penceresinde ziyaretçi görüşme türünü, uygun gün ve saati seçer, adını ve telefonunu yazar; uzun formlar ve gereksiz sorular yoktur. Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur.",
+      "Talep panelde görünür, siz onaylayınca danışana onay mesajı gidebilir. Sitede üyelik bölümünü açarsanız kişi hesap oluştururken KVKK onay kutusunu işaretler; sağlık verisi için ayrı açık rıza kutusu da gösterilebilir."
+     ],
+     "liste": [
+      "Kısa randevu formu",
+      "Mobil alt çubukta arama ve randevu",
+      "Talep panele düşer, siz onaylarsınız",
+      "Üyelikte KVKK ve açık rıza kutusu"
+     ]
+    },
+    {
+     "h2": "Yazılar, gizlilik metinleri ve alan adı",
+     "p": [
+      "Yazılar bölümünde kaygı, ilişki, ebeveynlik gibi konularda bilgilendirici yazılar paylaşabilirsiniz; her yazı ayrı sayfa olur ve aramalarda bulunabilir. Sayfa başlıklarını ve açıklamalarını kendiniz yazarsınız.",
+      "KVKK aydınlatma metni, gizlilik ve çerez metinleri hazır gelir; içeriğini kendi uygulamanıza göre düzenlersiniz. Kendi alan adınızı panelden bağlarsınız. Fiyat seçenekleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Bilgilendirici yazılar bölümü",
+      "KVKK, gizlilik ve çerez metinleri",
+      "Kendi alan adınız",
+      "Sayfa başlığı ve açıklama alanları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Psikolog web sitesinde danışan yorumu yayınlamalı mıyım?",
+     "Danışan yorumu ve sonuç vaadi meslek etiği açısından tartışmalıdır. Bölüm zorunlu değildir; yerine çalışma yaklaşımınızı ve ilk görüşmenin nasıl geçtiğini anlatmanızı öneririz."
+    ],
+    [
+     "Randevu formunda hangi bilgiler isteniyor?",
+     "Görüşme türü, gün, saat, ad ve telefon. Danışanın konusunu formda sormanız gerekmez; bunu ilk görüşmede konuşursunuz."
+    ],
+    [
+     "Sitede telefon numaram görünür mü?",
+     "Arama düğmesi numaranızı taşır; ziyaretçi tek dokunuşla sizi arar. Numarayı metin olarak yazıp yazmamak size kalır."
+    ],
+    [
+     "Yazı eklemek için teknik bilgi gerekir mi?",
+     "Hayır. Yazıyı panelde yazar, başlığını ve görselini seçer, yayınlarsınız."
+    ],
+    [
+     "Online seans için siteden ödeme alabilir miyim?",
+     "Sitede mağaza bölümünü açarsanız seansı ürün olarak satabilirsiniz; çoğu terapist ise ödemeyi havaleyle alıp seans kaydına işler."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "psikolog muhasebe programı",
+   "title": "Psikolog Muhasebe Programı: Seans Ücreti ve Kasa Takibi",
+   "description": "Psikolog muhasebe programı: seans ücreti, paket ve ön ödeme, havale takibi, oda kirası ve süpervizyon gideri, terapist payı, KDV özeti ve müşavir erişimi.",
+   "h1": "Psikolog Muhasebe ve Kasa Programı",
+   "lead": "Seans ücretlerini, ön ödemeli paketleri, oda kirasını ve terapist paylarını tek kasada tutun. Ay sonunda müşavirinize düzenli bir özet verin.",
+   "giris_h2": "Psikolog muayenehanesinde para nasıl akar?",
+   "giris": [
+    "Serbest çalışan bir psikoloğun geliri büyük ölçüde seans ücretlerinden oluşur. Kimi danışan her seans sonunda nakit ya da kartla öder, kimi ay başında havaleyle dört seansı birden öder, kimi online seans öncesi ödeme yapar. Gider tarafında muayenehane ya da oda kirası, süpervizyon ve eğitim ücretleri, test ve materyal alımları, mesleki sigorta gibi kalemler vardır. Ortak çalışılan merkezlerde terapistlerle gelir paylaşılır. Bu hesaplar defterde tutulunca hangi danışanın hangi ayın seanslarını ödediği karışır.",
+    "OnlineKaydet’te ödeme seansın içinde alınır, kasa kendiliğinden güncellenir ve seans ödeme girilmeden kapanmaz. Ön ödemeli paketlerde danışanın kalan bakiyesi kartında görünür. Takvim ve danışan dosyası tarafı [psikolog randevu programı](/psikolog-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, gider, pay ve raporları ele alır. Resmi defter ve beyanname mali müşavirinizde kalır, panel ona düzenli bir özet hazırlar. Ay sonunda hangi danışanın hangi ayın seanslarını ödediği tek ekranda okunur."
+   ],
+   "bolumler": [
+    {
+     "h2": "Seans ücreti, ön ödeme ve havale",
+     "p": [
+      "Her seansta ödeme nakit, kart ya da havale olarak girilir. Danışan birden fazla seansı peşin öderse tutar kayda yazılır ve sonraki seanslarda kalan bakiye kartında görünür. Ödemesi eksik danışanlar borçlu listesinde toplanır.",
+      "Havaleyle gelen ödemeleri banka ekstresini CSV olarak içe aktararak kasadaki kayıtlarla karşılaştırırsınız; hangi ödemenin hangi seansa ait olduğu böylece netleşir."
+     ],
+     "liste": [
+      "Nakit, kart ve havale ayrımı",
+      "Ön ödeme ve kalan bakiye",
+      "Borçlu danışan listesi",
+      "Banka ekstresini CSV ile içe aktarma"
+     ]
+    },
+    {
+     "h2": "Ortak merkezde terapist payı",
+     "p": [
+      "Birkaç terapistin çalıştığı merkezlerde gelir genellikle yüzde payla bölüşülür. Pay oranını kişi bazında panelden belirlersiniz; ödemesi alınıp tamamlanan seanslardan terapist bazında hesaplanır. Ay sonunda her terapistin seans sayısı, cirosu ve hakkı ekip ekranında listelenir.",
+      "Sekreter ya da asistan maaşı gider olarak girilir. Ekip ve yetki konuları için [personel takip programı](/personel-takip-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kişi bazında pay oranı",
+      "Terapist bazında seans ve ciro",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak"
+     ]
+    },
+    {
+     "h2": "Kira, süpervizyon ve sabit giderler",
+     "p": [
+      "Oda kirası, aidat, internet, süpervizyon ücreti, mesleki eğitimler, test ve materyal alımları gider olarak girilir. Her ay tekrar edenleri bir kez tanımlarsınız. Materyaller Sarf Malzeme Stoku’nda izlenebilir.",
+      "Kasa, banka ve POS hesaplarını ayrı tutar, aralarında virman yaparsınız. Aylık bütçe ve hedef girip gerçekleşeni izler, hangi ayın daha yoğun geçtiğini karşılaştırırsınız."
+     ],
+     "liste": [
+      "Sabit gider tanımı",
+      "Süpervizyon ve eğitim giderleri",
+      "Kasa, banka ve POS hesapları",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "Raporlar, KDV ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Bireysel, çift ve online seanslardan gelen geliri ayrı ayrı görürsünüz. Geçmiş ayları dönem kilidiyle kapatırsınız.",
+      "Serbest meslek makbuzu ya da fatura işlemleri mali müşavirinizle birlikte yürür. Ay sonunda Excel paketini gönderir ya da müşavirinize salt okunur erişim verirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "Seans türüne göre gelir",
+      "KDV raporu ve dönem kilidi",
+      "Müşavire Excel paketi ve salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Psikolog muhasebe programı serbest meslek makbuzu keser mi?",
+     "Hayır. Panel günlük kasa, tahsilat ve gider takibi içindir. Makbuz, fatura ve beyanname işlemleri mali müşavirinizle yürür; panel ona aylık özet verir."
+    ],
+    [
+     "Dört seansı peşin ödeyen danışanı nasıl takip ederim?",
+     "Ödemeyi kayda girersiniz; sonraki seanslarda kalan bakiye danışanın kartında görünür."
+    ],
+    [
+     "Muayenehaneyi başka bir terapistle paylaşıyorum, kira nasıl bölünür?",
+     "Kirayı gider olarak girersiniz; her terapistin seans geliri ayrı raporlandığı için payları kendi anlaşmanıza göre hesaplarsınız."
+    ],
+    [
+     "Gelmeyen danışanın seans ücretini nasıl kaydederim?",
+     "Seansı Gelmedi olarak işaretler, iptal kuralınıza göre ücret alıyorsanız ödemeyi aynı kayda girersiniz."
+    ],
+    [
+     "Seans ücretini zamlarken eski kayıtlar değişir mi?",
+     "Hayır. Her seansın tutarı kendi kaydında saklanır; yeni ücret yalnızca sonraki seanslara yazılır. Geçmiş ayları dönem kilidiyle kapatabilirsiniz."
+    ]
+   ]
+  }
+ }
+}

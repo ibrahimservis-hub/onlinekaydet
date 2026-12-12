@@ -1,0 +1,292 @@
+{
+ "k": "lastikci",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "lastik otel programı": 20,
+   "lastik takip programı": 10,
+   "lastikçi programı": 0,
+   "lastik saklama programı": 0,
+   "lastikçi randevu programı": 0,
+   "lastikçi yazılımı": 0
+  },
+  "web": {
+   "lastikçi web sitesi": 0,
+   "lastikçi sitesi": 0
+  },
+  "muh": {
+   "lastikçi muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "lastikçi randevu programı",
+   "title": "Lastikçi Randevu Programı ve Lastik Otel Takibi",
+   "description": "Lastikçi randevu programı: mevsim değişiminde saatli randevu, plaka ve lastik ölçüsüyle iş emri, balans ve rot kaydı, lastik saklama, usta primi. İlk 6 ay ücretsiz.",
+   "h1": "Lastikçi Randevu Programı: Değişimden Saklamaya",
+   "lead": "Mevsim geçişindeki yoğunluk saatli randevuyla bölünür; her araç plaka, lastik ölçüsü ve yapılacak işle kaydedilir. Lastikçiler ve rot balans atölyeleri için, ilk 6 ay ücretsiz.",
+   "giris_h2": "Kasım ve nisan ayında lastikçinin önü neden kuyruk olur?",
+   "giris": [
+    "Lastikçinin yılı iki zirveyle geçer. İlk soğuklar ya da kış lastiği zorunluluğu başlayınca herkes aynı hafta gelir, nisanda aynı kalabalık yazlık lastik için tekrar oluşur. Arada patlak lastik, balans titremesi, rot kaçırma ve yeni lastik satışı gibi günlük işler sürer. Telefonla “yarın öğlene gelebilir miyim” diyen müşteri ile kapıda bekleyen araç aynı saate düşünce sıra karışır, saklamadaki lastikler de hangi rafta olduğu bir deftere bağlı kalır.",
+    "Lastikçi randevu programında her araç bir kayıt olarak açılır: plaka, araç, lastik ölçüsü (örneğin 205/55 R16), istenen iş ve işi yapacak usta. Kayıt beş adımla ilerler: Teslim alındı, İnceleme, Müşteri onayı, Çalışılıyor, Hazır / teslim edildi. Kimin aracının hangi adımda olduğu Atölye Takibi ekranında görünür. Fiyatlandırma, kasa ve giderler [lastikçi muhasebe programı](/lastikci-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Mevsim değişimi için saatli randevu",
+     "p": [
+      "Yoğun haftalarda en çok vakit kaybettiren şey, aynı saatte üç aracın kapıda buluşmasıdır. Randevular Günün İş Haritası ekranında saat sırasıyla görünür; bir lift ya da bir usta için kaç araç alabileceğinizi baştan görürsünüz. Sitenizdeki randevu formundan gelen talep de panele düşer, siz uygun saati onaylayıp kayda çevirirsiniz.",
+      "Randevudan önce hatırlatma, araç hazır olduğunda da “aracınız hazır” mesajı gönderilebilir. SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız; metinler lastikçiye göre hazırdır ve düzenlenebilir."
+     ],
+     "liste": [
+      "Günün İş Haritası ekranı",
+      "Siteden gelen randevu talebi",
+      "Randevu hatırlatma mesajı",
+      "Araç hazır mesajı",
+      "Usta bazında doluluk"
+     ]
+    },
+    {
+     "h2": "İş emri: plaka, lastik ölçüsü ve yapılacak iş",
+     "p": [
+      "Araç geldiğinde plaka yazılır; daha önce gelmiş bir müşteriyse adıyla ya da telefonuyla arayınca önceki değişimler, takılan lastiğin ölçüsü ve markası görünür. Kayıtta Lastik ölçüsü ayrı bir alandır, böylece doğru ebadı depodan çıkarmak için müşteriye tekrar sormazsınız. İstenen iş kısaca yazılır: dört lastik değişimi, balans, rot ayarı, patlak tamiri.",
+      "Teslim kontrolünde üç madde vardır: araç alınırken fotoğraf çekildi, fiyat müşteriye bildirildi, teslimden önce test edildi. Jantta önceden olan çizik fotoğrafla kayda girer, teslimde tartışma çıkmaz. İnceleme sonrası ek iş çıkarsa kayıt Müşteri onayı adımında bekler."
+     ],
+     "liste": [
+      "Plakayla müşteri ve araç geçmişi",
+      "Lastik ölçüsü alanı",
+      "Kabulde jant ve lastik fotoğrafı",
+      "Ek iş için müşteri onayı adımı",
+      "Teslim öncesi test maddesi"
+     ]
+    },
+    {
+     "h2": "Lastik saklama (lastik otel) kayıtları",
+     "p": [
+      "Mevsimlik saklama, lastikçinin en çok karışan işidir. Saklama da bir iş olarak kaydedilir: plaka, lastik ölçüsü, adet ve marka yazılır, rafın yeri not alanına girilir. Bir sonraki sezonda müşteri geldiğinde plakayı yazmanız yeterlidir; lastiklerin nerede durduğu ve saklama ücretinin ödenip ödenmediği kayıtta görünür.",
+      "Panelde ayrıca raf ve depo haritası çizen bir lastik otel modülü yoktur; raf bilgisi kaydın notunda tutulur. Saklamadaki lastikleri jantlı ya da jantsız olarak ayırmak için de notu kullanırsınız. Diğer lastikçi sayfaları için [lastikçi sektör sayfasına](/sektor-lastikci.html) bakabilirsiniz."
+     ],
+     "liste": [
+      "Saklama işi plakayla kaydedilir",
+      "Ölçü, adet ve marka bilgisi",
+      "Raf yeri kayıt notunda",
+      "Saklama ücretinin ödenme durumu"
+     ]
+    },
+    {
+     "h2": "Usta ataması, lastik ve jant stoku",
+     "p": [
+      "Her iş bir ustaya atanır. Usta primi tamamlanan kayıtlardan hesaplanır, kimin kaç araç bitirdiği ay sonunda hazırdır. Ekip ve yetki ayarlarının ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında.",
+      "Takılan lastik, supap, balans ağırlığı gibi kalemler kayda parça olarak eklenir ve Lastik ve Jant Stoku'ndan düşer. Kışlık lastikte hangi ebattan kaç adet kaldığını sezon başlamadan görürsünüz."
+     ],
+     "liste": [
+      "Usta ataması ve prim",
+      "Takılan lastik stoktan düşer",
+      "Supap ve balans ağırlığı kalemleri",
+      "Ebat bazında kalan adet"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Lastikçi randevu programında aynı saate iki araç verilmesi engellenir mi?",
+     "Günün İş Haritası o saatteki araçları ve ustaları gösterir; yeni randevuyu verirken doluluğu görürsünüz. Saati seçen ve onaylayan sizsiniz."
+    ],
+    [
+     "Müşterinin lastik ölçüsünü her seferinde sormam gerekir mi?",
+     "Hayır. Lastik ölçüsü kayıtta ayrı bir alandır; plakayı yazdığınızda önceki kayıtlardaki ölçü ve marka görünür."
+    ],
+    [
+     "Lastik otel için ayrı bir modül var mı?",
+     "Ayrı bir raf haritası yok. Saklama bir iş olarak plakayla kaydedilir, raf yeri ve adet not alanında tutulur; sezon gelince plakayla bulunur."
+    ],
+    [
+     "Balans ve rot gibi kısa işler de kayda girmeli mi?",
+     "Girmesi önerilir; birkaç saniyede açılır. Böylece usta primi ve günlük ciro eksiksiz hesaplanır, müşterinin geçmişi de tamam olur."
+    ],
+    [
+     "Müşteriye aracının hazır olduğu nasıl bildirilir?",
+     "Kayıt Hazır adımına geçtiğinde SMS, WhatsApp ya da e-posta ile mesaj gönderilebilir. Bunun için kendi mesaj sağlayıcınızı panele bağlarsınız."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "lastikçi web sitesi",
+   "title": "Lastikçi Web Sitesi: Randevu, Saklama ve Lastik Satışı",
+   "description": "Lastikçi web sitesi: değişim ve balans randevusu, lastik saklama bilgisi, rot ayarı, isteğe bağlı online lastik satışı ve panele düşen talepler. İlk 6 ay ücretsiz.",
+   "h1": "Lastikçi Web Sitesi",
+   "lead": "Müşteri aracının ebadını yazıp randevu ister, talep doğrudan panelinize düşer. Lastik değişimi, saklama ve rot balans hizmetlerinizi anlatan hazır, düzenlenebilir site.",
+   "giris_h2": "Lastik arayan müşteri sitenizde ne görmek ister?",
+   "giris": [
+    "Lastikçiyi arayan kişinin genellikle tek bir sorusu vardır: “Bu hafta gelip lastiklerimi değiştirebilir miyim?” Bir kısmı da fiyat sorar, saklama yapıp yapmadığınızı, rot ayarının ne kadar sürdüğünü merak eder. Sitenizin ilk ekranında bu soruların cevabı ve bir randevu düğmesi olursa, telefon trafiği azalır ve mevsim geçişinde sıra kendiliğinden düzene girer.",
+    "OnlineKaydet lastikçi teması dört bölümle gelir: lastik değişimi ve balans, lastik saklama, rot ayarı ve lastik satışı. Her bölümün metni, görseli ve sırası panelden düzenlenir. Siteden gelen talep, [lastikçi randevu programında](/lastikci-randevu-programi.html) bir kayda çevrilir; plaka ve ebat bilgisi talep formunda zaten yazılı olur."
+   ],
+   "bolumler": [
+    {
+     "h2": "Randevu formu: araç ve lastik ebadı",
+     "p": [
+      "Formda müşteri adını, telefonunu, aracını ve lastik ebadını yazar, istediği günü seçer. Talep panelinize düşer; siz uygun saati onaylar ve kayda alırsınız. Ebadı bildiğiniz için doğru lastiği depodan önceden ayırabilirsiniz.",
+      "Telefonda mobil alt çubukta arama ve talep düğmeleri sabit durur. Yolda lastiği patlayan biri sitenizi açtığında sizi tek dokunuşla arayabilir; numaranız sitede düğme olarak yer alır."
+     ],
+     "liste": [
+      "Ebat ve araç bilgili talep formu",
+      "Talep panele düşer, onayı siz verirsiniz",
+      "Mobil alt çubukta arama düğmesi",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Saklama ve rot balans hizmetlerini anlatın",
+     "p": [
+      "Lastik saklama bölümünde nasıl sakladığınızı, jantlı ya da jantsız teslim aldığınızı ve sezon değişiminde nasıl randevu verdiğinizi kendi cümlelerinizle yazarsınız. Müşteri, lastiklerinin nerede kaldığını merak ettiğinde ilk baktığı yer burasıdır.",
+      "Rot ve balans bölümünde hangi araç tiplerine hizmet verdiğinizi ve işin yaklaşık süresini belirtebilirsiniz. Fiyat yazmak isteyip istemediğiniz size kalmış; yazılı fiyat çoğu zaman gereksiz telefonları azaltır."
+     ],
+     "liste": [
+      "Saklama koşullarını anlatan bölüm",
+      "Rot ve balans bölümü",
+      "Hizmet süresi ve fiyat alanları",
+      "Fotoğraf ve galeri"
+     ]
+    },
+    {
+     "h2": "İsteğe bağlı online lastik satışı",
+     "p": [
+      "E-ticareti açarsanız lastik ve jant ürünleri için ürün sayfası, sepet ve üyelik çalışır. Stoktaki ebatlar sitede görünür, stok azaldığında uyarı alırsınız. Sipariş geldiğinde montajı atölyede yapmak isteyen müşteriyle randevu ayarlarsınız ya da kargoyla gönderirsiniz.",
+      "Kampanya olarak “4 al 3 öde”, kupon ya da bedava kargo tanımlanabilir. Kampanya seçenekleri [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında."
+     ],
+     "liste": [
+      "Lastik ve jant ürün sayfaları",
+      "Sepet ve Hesabım",
+      "X al Y öde ve kupon",
+      "Kargo ve stok uyarısı"
+     ]
+    },
+    {
+     "h2": "Alan adı, Google ve yasal metinler",
+     "p": [
+      "Kendi alan adınızı bağlarsınız; sayfa başlıkları ve açıklamaları panelden yazılır. “Kadıköy lastikçi” gibi semt aramalarında görünmek için sayfa başlığına semtinizi yazmanız yeterli bir başlangıçtır.",
+      "KVKK, çerez ve kullanım metinleri sitede hazır gelir. Paketler ve fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kendi alan adı",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK ve çerez metinleri",
+      "Mobil uyumlu tema"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Lastikçi web sitesinde fiyat listesi gösterebilir miyim?",
+     "Evet. Hizmet bölümlerine fiyat yazabilir ya da e-ticareti açıp lastikleri fiyatıyla satabilirsiniz. Fiyat göstermek zorunda değilsiniz."
+    ],
+    [
+     "Siteden gelen randevu kendiliğinden onaylanır mı?",
+     "Hayır. Talep panelinize düşer, uygun saati siz ayarlar ve kayda alırsınız. Böylece yoğun günlerde atölyenin kapasitesini aşmazsınız."
+    ],
+    [
+     "Müşteri lastik ebadını bilmiyorsa ne olur?",
+     "Ebat alanı boş bırakılabilir. Araç bilgisi yeterlidir; ebadı müşteri geldiğinde kayda siz yazarsınız."
+    ],
+    [
+     "Site telefonda düzgün görünür mü?",
+     "Evet. Tema mobil uyumludur; telefonda alt çubukta arama ve talep düğmeleri sabit durur, menü de mobile göre açılır."
+    ],
+    [
+     "Kendi alan adımı kullanabilir miyim?",
+     "Evet. Var olan alan adınızı bağlayabilir ya da yeni bir alan adı alabilirsiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "lastikçi muhasebe programı",
+   "title": "Lastikçi Muhasebe Programı: Kasa, Stok ve Usta Primi",
+   "description": "Lastikçi muhasebe programı: lastik satışı ve işçilik ayrımı, saklama ücreti, usta primi, toptancı borcu, çek-senet ve mali müşavire aylık paket. İlk 6 ay ücretsiz.",
+   "h1": "Lastikçi Muhasebe Programı",
+   "lead": "Lastik satışı, balans ve rot işçiliği, saklama ücreti ve toptancıya ödenenler aynı kasada. Sezon sonunda hangi işten ne kazandığınız görünür.",
+   "giris_h2": "Lastikçide para üç kanaldan girer",
+   "giris": [
+    "Lastikçinin geliri lastik satışı, işçilik ve saklama ücretinden oluşur. Satış tutarı yüksek ama kâr payı düşüktür; balans, rot ve montaj işçiliği küçük tutarlıdır ama kârın büyük kısmını getirir. Saklama ücreti sezon başında peşin alınır. Gider tarafında toptancıya ödenen lastik bedeli, kira, makine bakımı, usta maaşı ve primi vardır. Bunlar tek kalemde toplanınca hangi işin kazandırdığı görünmez.",
+    "Panelde her kayıtta yapılan işlemler, parça ve işçilik ayrı kalemlerdir. Ödeme kaydın içinde alınır ve kayıt ödeme girilmeden kapanmaz. Atölye tarafı, randevular ve saklama işleri [lastikçi randevu programında](/lastikci-randevu-programi.html) anlatılıyor; bu sayfa paranın tarafını konu alıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Lastik satışı ile işçiliği ayırın",
+     "p": [
+      "Dört lastik değişiminde müşteri tek tutar öder ama içinde iki farklı gelir vardır: lastiğin bedeli ve montaj, balans işçiliği. Kayda lastik parça olarak, montaj ve balans işçilik olarak girildiğinde raporlarda ikisi ayrı görünür. Ay sonunda işçilik gelirinizin satıştan ne kadar kâr getirdiğini karşılaştırabilirsiniz.",
+      "Ödeme nakit, kart ya da havale olarak girilir. Kısmi ödemede kalan tutar kayıtta durur ve ödemesi kalan kayıtlar listesinde görünür. Filo ya da şirket aracı getiren müşterinin açık tutarları ödemesi kalan filtresinde görünür."
+     ],
+     "liste": [
+      "Parça ve işçilik kalemleri ayrı",
+      "Nakit, kart ve havale",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Ödeme alınmadan kayıt kapanmaz"
+     ]
+    },
+    {
+     "h2": "Toptancı borcu, çek ve senet",
+     "p": [
+      "Sezon öncesi toptancıdan yüklü lastik alımı genellikle vadeli yapılır. Tedarikçiye olan borç gider olarak girilir, verilen çek ve senetler çek-senet portföyünde vadesiyle izlenir. Hangi hafta ne ödeyeceğiniz önünüzde durur.",
+      "Ayrıntılar için [çek senet takip programı](/cek-senet-takip-programi.html) sayfasına bakabilirsiniz. Nakit akışı raporu, sezon ortasındaki ödeme yükünü önceden görmenizi sağlar."
+     ],
+     "liste": [
+      "Tedarikçi gideri ve vadesi",
+      "Çek-senet portföyü",
+      "Nakit akışı raporu",
+      "Banka ekstresi içe aktarma"
+     ]
+    },
+    {
+     "h2": "Usta primi ve sabit giderler",
+     "p": [
+      "Usta primi tamamlanan kayıtlardan hesaplanır. Prim oranını siz belirlersiniz. Kira, elektrik, kompresör ve balans makinesi bakımı sabit gider olarak tanımlanır.",
+      "Kâr-zarar raporu gelirleri ve giderleri aylık gösterir. Sezonun iki zirvesinde kazandığınızı ve aradaki sakin aylarda ne kadar harcadığınızı bu raporda görürsünüz."
+     ],
+     "liste": [
+      "Usta bazında prim",
+      "Sabit gider tanımları",
+      "Aylık kâr-zarar",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "E-fatura, KDV ve mali müşavir",
+     "p": [
+      "Panel faturayı hazırlar ve anlaştığınız özel entegratöre aktarır; e-fatura ve e-arşiv ayrıntıları [e-fatura e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında. KDV raporu dönemin satış ve alışlarını özetler.",
+      "Mali müşavirinize salt okunur erişim bağlantısı verebilir ya da aylık Excel paketini gönderebilirsiniz. Resmi defter ve beyannameler müşavirinizde kalır. Dönem kilidi, kapanmış ayın sonradan değiştirilmesini engeller."
+     ],
+     "liste": [
+      "Fatura özel entegratöre aktarılır",
+      "KDV raporu",
+      "Mali müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Lastikçi muhasebe programı resmi defter tutar mı?",
+     "Hayır. Panel ön muhasebe yapar: kasa, banka, gelir, gider ve raporlar. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Saklama ücretini peşin aldığımda nasıl girerim?",
+     "Saklama kaydına ödeme olarak girersiniz. Ücretin alındığı kayıtta görünür, müşteri lastiklerini almaya geldiğinde tekrar sorulmaz."
+    ],
+    [
+     "Lastik satışından ne kadar kâr ettiğimi görebilir miyim?",
+     "Satış ve işçilik ayrı kalem olarak girildiği için raporlarda ayrı görünür. Alış tutarını gider olarak girdiğinizde aradaki fark ortaya çıkar."
+    ],
+    [
+     "Kart ile tahsilat POS cihazından otomatik gelir mi?",
+     "Hayır, POS cihazı bağlantısı yok. Kartla alınan ödeme kayıtta kart olarak işaretlenir; banka ekstresini CSV olarak içe aktarıp eşleştirebilirsiniz."
+    ],
+    [
+     "Filo müşterisinin borcunu ay sonunda toplu alabilir miyim?",
+     "Her kaydın kalan tutarı kayıtta ve ödemesi kalan kayıtlar listesinde görünür. Ay sonunda toplamı görür, ödemeyi aldığınızda ilgili kayıtlara işlersiniz."
+    ]
+   ]
+  }
+ }
+}

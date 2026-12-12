@@ -1,0 +1,297 @@
+{
+ "k": "tur_organizasyon",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "tur yazılımı": 20,
+   "tur programı": 320,
+   "acente programı": 10,
+   "tur organizasyon programı": 0,
+   "tur rezervasyon programı": 0,
+   "turizm acentesi programı": 0
+  },
+  "web": {
+   "tur web sitesi": 30,
+   "tur sitesi": 210,
+   "turizm web sitesi": 30,
+   "tur şirketi web sitesi": 0,
+   "tur organizasyon web sitesi": 0
+  },
+  "muh": {
+   "turizm muhasebe programı": 10,
+   "tur muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "tur yazılımı",
+   "title": "Tur Yazılımı: Rezervasyon, Kapora ve Rehber Takibi",
+   "description": "Tur yazılımı: tur ve araç kaynakları, tarih seçerek rezervasyon, çakışma kontrolü, kapora takibi, rehber ve araç ataması, Bugünkü Turlar ekranı. İlk 6 ay ücretsiz.",
+   "h1": "Tur ve Etkinlik Organizasyonu Rezervasyon ve İş Takip Programı",
+   "lead": "Günübirlik, grup, okul ve kurumsal turlarınız için rezervasyon, kapora, rehber ve araç takibi tek panelde. Bugün yola çıkacak turlar her sabah tek listede.",
+   "giris_h2": "Tur yazılımı organizatörün hangi işini toparlar?",
+   "giris": [
+    "Tur organizatörünün haftası telefonla başlar: bir okul bahar gezisi için tarih sorar, bir şirket yıl sonu etkinliği için teklif ister, bir arkadaş grubu hafta sonu günübirlik tur için yer ayırtmak ister. Hangi tarihin dolu olduğu, hangi grubun kaporayı gönderdiği, otobüsün ve rehberin hangi tura yazıldığı defterlere ve mesaj gruplarına dağılır. Aynı otobüsü aynı güne iki gruba vermek ya da kapora alınmamış bir grubun yerini tutmak sezon ortasında pahalıya patlar.",
+    "OnlineKaydet’in tur yazılımı turlarınızı ve araçlarınızı kaynak olarak tanımlar. Her kaynağa tarih seçerek rezervasyon açılır; kişi sayısı, toplam tutar, kapora ve durum aynı kayıtta durur. Bekliyor, Onaylandı, Tamamlandı ve İptal durumları vardır; onaylı bir rezervasyonla çakışan tarih panel tarafından reddedilir. Tur günü için rehber, araç ve plaka, alış ve bırakış noktası bir operasyon kaydında tutulur. Kapora, giriş bileti ve rehber ücretinin takibi [turizm muhasebe programı](/tur-organizasyon-muhasebe-programi.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Turlar ve araçlar kaynak olarak",
+     "p": [
+      "Her tur rotası ya da araç panelde bir kaynaktır: adı, türü (tur ya da araç), günlük ücreti, kapasitesi, açıklaması ve görseli girilir. Yayında olan kaynaklar sitenizdeki rezervasyon sayfasında görünür; taslak olanlar yalnız panelde kalır.",
+      "Günübirlik turlar, grup ve okul turları, kurumsal etkinlik ve rezervasyon hizmet grupları hazır gelir. Sezon dışında yapmadığınız bir turu taslağa alırsınız; silmeden saklanır ve sezon başında yeniden yayına girer."
+     ],
+     "liste": [
+      "Tur ve araç kaynakları",
+      "Günlük ücret ve kapasite",
+      "Yayında ya da taslak",
+      "Hazır hizmet grupları"
+     ]
+    },
+    {
+     "h2": "Rezervasyon, kapora ve çakışma kontrolü",
+     "p": [
+      "Rezervasyonda kaynak, müşteri, telefon, başlangıç ve bitiş tarihi, kişi sayısı, toplam, kapora ve not tutulur. “Onay bekleyen”, “önümüzdeki 7 gün” ve “kaporası alınmamış” filtreleri sabah bakılacak listeyi hazırlar.",
+      "Bir kaynağa onaylı rezervasyon varsa aynı tarihler için ikinci onay verilmez; aynı otobüs ya da aynı özel tur iki gruba yazılmaz. Bu yapı grup, okul ve özel turlar için uygundur; koltuk koltuk bilet satıyorsanız katılımcı sayısını kişi sayısı alanında ve notta izlersiniz. Ayrıntı [rezervasyon programı](/rezervasyon-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Kişi sayısı, toplam ve kapora",
+      "Bekliyor, Onaylandı, Tamamlandı, İptal",
+      "Onay bekleyen ve kaporası alınmamış filtreleri",
+      "Onaylı tarihle çakışma engeli",
+      "Önümüzdeki 7 gün listesi"
+     ]
+    },
+    {
+     "h2": "Tur günü: rehber, araç ve güzergâh",
+     "p": [
+      "Tur günü için açılan operasyon kaydında müşteri ya da grup sorumlusu, rehber veya sürücü, araç ve plaka, alış noktası ve bırakış noktası tutulur. Giriş biletleri, otopark ya da yemek gibi masraflar ek masraf satırlarına yazılır; grubun özel istekleri kayıt notunda durur.",
+      "“Bugünkü Turlar” ekranı o gün yola çıkacak grupları gösterir, “Program Takibi” hangi işin hangi aşamada olduğunu özetler. Her değişikliğin kim tarafından ve ne zaman yapıldığı kaydın geçmişinde kalır. Megafon, kulaklık seti ve ilk yardım çantası gibi ekipmanlar Ekipman Stoku’nda izlenir."
+     ],
+     "liste": [
+      "Rehber, araç ve plaka",
+      "Alış ve bırakış noktası",
+      "Giriş bileti ve yemek gibi ek masraflar",
+      "Bugünkü Turlar ve Program Takibi",
+      "Ekipman Stoku"
+     ]
+    },
+    {
+     "h2": "Gruba mesaj ve site talepleri",
+     "p": [
+      "Rezervasyon onayı, buluşma saati ve buluşma noktası için hazır mesaj şablonlarını düzenler, kendi SMS sağlayıcınız, WhatsApp ya da e-posta bağlantınızla gönderirsiniz. Okul gezilerinde veli bilgilendirmesini de aynı şablonlarla yaparsınız.",
+      "Sitenizdeki rezervasyon sayfasından gelen talepler panelde “Bekliyor” durumunda düşer; kişi sayısını ve tarihi kontrol edip onaylarsınız. Müşteri yolculuğu raporu grupların size hangi kanaldan ulaştığını gösterir. Sitenin tarafı [tur web sitesi](/tur-organizasyon-web-sitesi.html) sayfasında."
+     ],
+     "liste": [
+      "Onay ve buluşma saati mesajı",
+      "Veli bilgilendirme şablonu",
+      "Site talepleri Bekliyor durumunda",
+      "Müşteri yolculuğu raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tur yazılımı koltuk bazında bilet satar mı?",
+     "Hayır. Rezervasyon kaynak ve tarih bazındadır; bir tarihte onaylı rezervasyon varsa aynı kaynak yeniden onaylanmaz. Katılımcı sayısını kişi sayısı alanında tutarsınız."
+    ],
+    [
+     "Aynı gün iki farklı tur düzenleyebilir miyim?",
+     "Evet. Her tur ayrı kaynak olarak tanımlanır; çakışma kontrolü yalnız aynı kaynak için çalışır."
+    ],
+    [
+     "Kaporası gelmeyen grupları nasıl görürüm?",
+     "Kaporası alınmamış filtresi bu rezervasyonları tek listede toplar; kapora geldiğinde kayıtta işaretlersiniz."
+    ],
+    [
+     "Rezervasyon tutarı otomatik hesaplanır mı?",
+     "Toplam tutarı siz girersiniz. Kişi başı fiyat, grup indirimi ya da okul fiyatı gibi farklılıkları böylece kendiniz belirlersiniz."
+    ],
+    [
+     "Rehber panele giriş yapabilir mi?",
+     "Rehberler ekip üyesi olarak eklenebilir; yetkilerini panelden siz belirlersiniz. Operasyon kaydına rehberin adı yazılır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "tur web sitesi",
+   "title": "Tur Web Sitesi: Turlar, Tarih Seçimi ve Rezervasyon",
+   "description": "Tur web sitesi: tur kartları, fiyat ve kapasite, tarih seçerek rezervasyon talebi, müsaitlik kontrolü, galeri, okul ve kurumsal tur bölümleri. İlk 6 ay ücretsiz.",
+   "h1": "Tur ve Etkinlik Organizasyonu Web Sitesi",
+   "lead": "Turlarınız fotoğraf, fiyat ve açıklamayla listelenir; ziyaretçi tarih seçip rezervasyon talebi gönderir. Talepler onayınızı beklemek üzere panelinize düşer.",
+   "giris_h2": "Tur arayan ziyaretçi sitede neye bakar?",
+   "giris": [
+    "Tur arayan kişi önce gideceği yeri ve tarihi düşünür, sonra size güvenip güvenmeyeceğine karar verir. Sitenize geldiğinde tur programını, kaç kişilik olduğunu, fiyatı, nereden ve kaçta hareket edildiğini, rehberin kim olduğunu ve önceki turlardan fotoğrafları görmek ister. Okul müdürü ya da şirketin insan kaynakları sorumlusu ise grup koşullarını ve güvenlik düzenini arar. Bu bilgiler dağınık sosyal medya paylaşımlarında kalırsa ziyaretçi sizi ararken başka bir organizatöre geçer.",
+    "OnlineKaydet’in tur web sitesi bu sorulara göre dizilir ve [tur yazılımına](/tur-organizasyon-musteri-takip-programi.html) bağlıdır. Panelde yayına aldığınız her tur sitedeki rezervasyon sayfasında kart olarak görünür; ayrıca girmeniz gerekmez. Ziyaretçi tur ve tarih seçer, adını, telefonunu ve kişi sayısını yazar; talep panelde Bekliyor durumunda sizi bekler. Müşteri yolculuğu raporu sitenin kaç talep getirdiğini, sezon başında hangi turların daha çok ilgi gördüğünü izlemenize yardım eder."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tur kartları ve rezervasyon sayfası",
+     "p": [
+      "Rezervasyon sayfasında her tur görseli, adı, fiyatı, kapasitesi ve açıklamasıyla bir kart olarak listelenir. Fiyat girmediğiniz turlarda “Fiyat için arayın” yazar. Sezon dışındaki turları taslağa aldığınızda siteden kalkar.",
+      "Altta rezervasyon formu vardır: tur seçimi, başlangıç ve bitiş tarihi, ad, telefon, kişi sayısı ve not. Tarih seçildiğinde sayfa o turun müsait olup olmadığını hemen gösterir; dolu tarihte ziyaretçi başka bir gün seçer."
+     ],
+     "liste": [
+      "Görsel, fiyat ve kapasiteli tur kartları",
+      "Tarih seçerek talep formu",
+      "Anında müsaitlik bilgisi",
+      "Taslak turlar sitede görünmez"
+     ]
+    },
+    {
+     "h2": "Okul, grup ve kurumsal bölümler",
+     "p": [
+      "Günübirlik turlar, grup ve okul turları ile kurumsal etkinlik hizmetlerini ayrı kartlarda anlatırsınız. Okul gezileri için veli bilgilendirmesini, kurumsal etkinlikler için ekip programı seçeneklerini ayrı sayfalarda ya da sık sorulan sorularda açıklarsınız.",
+      "Teklif formu kurumsal ve okul gruplarının kişi sayısı, tarih ve istek bilgisini toplar; formdaki alanları panelden değiştirirsiniz. Gelen teklif talepleri panelin İletişim Mesajları bölümüne düşer."
+     ],
+     "liste": [
+      "Günübirlik, grup ve okul, kurumsal kartlar",
+      "Okul gezisi için sık sorulan sorular",
+      "Kurumsal teklif formu",
+      "Düzenlenebilir form alanları"
+     ]
+    },
+    {
+     "h2": "Galeri, rehberler ve güven",
+     "p": [
+      "Önceki turlardan fotoğraflarınızı galeride, Instagram paylaşımlarınızı kendi bölümünde gösterirsiniz. Ekip bölümünde rehberlerinizi ve konuştukları dilleri tanıtırsınız.",
+      "Belgeler bölümünde sahip olduğunuz yetki belgelerini, iptal ve iade koşulları bölümünde kapora iadesi ve iptal kurallarınızı açıkça yazarsınız. Google yorumları ve müşteri yorumları bölümleri isteğe bağlıdır."
+     ],
+     "liste": [
+      "Galeri ve Instagram",
+      "Rehber tanıtımı",
+      "Belgeler bölümü",
+      "İptal ve iade koşulları"
+     ]
+    },
+    {
+     "h2": "Mobil görünüm, alan adı ve fiyat",
+     "p": [
+      "Mobil görünümde alt çubukta arama ve talep düğmeleri sabit durur, WhatsApp düğmesi de eklenebilir; tur kartları ve form telefonda tek elle kullanılır. Duyuru çubuğuna yeni sezonun ilk turunu ya da son kontenjanı yazarsınız.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK aydınlatma metni ve çerez bildirimi hazır gelir. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları [tur ve etkinlik organizasyonu](/sektor-tur-organizasyon.html) sayfasında."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve talep düğmesi",
+      "Duyuru çubuğu",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tur web sitesinden gelen rezervasyon kesinleşir mi?",
+     "Hayır. Talep panelde Bekliyor durumuna düşer; kişi sayısı ve kaporayı konuşup siz onaylarsınız. Sayfada da talebin onaydan sonra kesinleşeceği yazar."
+    ],
+    [
+     "Siteden online ödeme alınır mı?",
+     "Rezervasyon sayfası ödeme almaz; kapora ve ödeme sizinle müşteri arasında konuşulur ve panelde kayda işlenir."
+    ],
+    [
+     "Tur fiyatı sitede nasıl görünür?",
+     "Kartta girdiğiniz fiyat “/ gün” ifadesiyle görünür. Kişi başı fiyat veriyorsanız bunu tur açıklamasında yazmanız önerilir."
+    ],
+    [
+     "Tur bilgilerini iki yerde güncellemem gerekir mi?",
+     "Hayır. Panelde değiştirdiğiniz tur bilgisi sitedeki kartta da değişir."
+    ],
+    [
+     "İptal koşullarımı nereye yazarım?",
+     "İptal ve iade koşulları bölümüne. Kapora iadesi, son iptal günü ve hava koşulu nedeniyle ertelenen turlar için kurallarınızı burada açıklarsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "turizm muhasebe programı",
+   "title": "Turizm Muhasebe Programı: Kapora, Tur Gideri ve Kasa",
+   "description": "Turizm muhasebe programı: tur kaporası, grup ve okul alacakları, otobüs, rehber ve giriş bileti giderleri, döviz tahsilatı, tur bazında kâr takibi. İlk 6 ay ücretsiz.",
+   "h1": "Tur Organizasyonu Muhasebe ve Kasa Programı",
+   "lead": "Kaporalar, kalan ödemeler, okul ve şirket gruplarının alacakları, otobüs kirası, rehber ücreti ve giriş biletleri tek kasada. Bir turun size ne bıraktığını tur kapanmadan görürsünüz.",
+   "giris_h2": "Bir turun parası nereden gelir, nereye gider?",
+   "giris": [
+    "Tur organizasyonunda para önce kapora olarak gelir, kalan tutar tur gününe ya da sonrasına kalır. Okul gezisinde ödemeler velilerden parça parça toplanır, şirket etkinliğinde fatura kesilir ve ödeme haftalar sonra gelir. Gider tarafı ise turdan önce çıkar: otobüs kirası, rehber ücreti, müze ve ören yeri giriş biletleri, öğle yemeği, konaklama ve sigorta. Kapora ile gider aynı kasada karışınca hangi turun kâr, hangisinin zarar ettiği sezon sonuna kadar anlaşılmaz.",
+    "OnlineKaydet’te her rezervasyonda toplam tutar ve kapora ayrı durur, kapora alındığında kayıtta işaretlenir. Tur günü operasyon kaydında giriş bileti ve yemek gibi ek masraflar satır satır yazılır; ödeme nakit, kart ya da havale olarak kayda bağlanır ve ödemesi alınmadan kayıt kapanmaz. Rezervasyon ve rehber takibi [tur yazılımı](/tur-organizasyon-musteri-takip-programi.html) sayfasında; bu sayfa paranın tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora ve kalan ödeme",
+     "p": [
+      "Rezervasyonda toplam tutar ve kapora girilir; kapora geldiğinde işaretlenir. Kaporası alınmamış filtresi, tarihi yaklaştığı hâlde parası gelmemiş grupları tek listede gösterir; yer tutup tutmamaya bu listeye bakarak karar verirsiniz.",
+      "Kalan ödeme tur günü ya da sonrasında operasyon kaydına işlenir; kısmi ödemeler sırayla eklenir ve kalan tutar her seferinde görünür. Ödemesi eksik kayıtlar filtresi tur bitmiş ama parası tamamlanmamış grupları listeler."
+     ],
+     "liste": [
+      "Toplam ve kapora ayrı",
+      "Kaporası alınmamış filtresi",
+      "Kısmi ödemeler",
+      "Ödemesi eksik kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Okul ve kurumsal grupların alacağı",
+     "p": [
+      "Okul, dernek ve şirket gruplarının bütün rezervasyonları ve ödemeleri müşterinin kayıtlarında toplanır. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Yabancı misafirlerden döviz aldığınızda tahsilatı Merkez Bankası kuruyla Türk lirasına çevirerek kaydedersiniz. Çekle ödeyen kurumların çekleri çek-senet portföyünde izlenir."
+     ],
+     "liste": [
+      "Grup adıyla arama ve kalan tutar",
+      "Ödemesi kalan kayıtlar filtresi",
+      "Merkez Bankası kuruyla döviz kaydı",
+      "Çek-senet portföyü"
+     ]
+    },
+    {
+     "h2": "Tur giderleri ve rehber primi",
+     "p": [
+      "Otobüs kirası, rehber ücreti, giriş biletleri, yemek ve konaklama gider olarak kaydedilir; açıklamaya turun adını ve tarihini yazarsanız dönem raporunda o turun giderlerini bir arada bulursunuz. Müşteriye yansıttığınız masraflar ise operasyon kaydında ek masraf satırı olur.",
+      "Rehber ya da sürücü için operasyon kaydında prim oranı durur; prim tutarı kaydın toplamı üzerinden kayıtta hesaplanır. Sabit maaşlı personel için maaş sabit gider olarak bir kez tanımlanır."
+     ],
+     "liste": [
+      "Otobüs, rehber, bilet, yemek giderleri",
+      "Açıklamada tur adı ve tarihi",
+      "Kayıtta prim oranı ve tutarı",
+      "Sabit maaş tanımı"
+     ]
+    },
+    {
+     "h2": "Kasa, rapor ve mali müşavir",
+     "p": [
+      "Nakit kasa, banka ve kart tahsilatı ayrı hesaplarda durur; virman ve gün sonu kasa sayımı yapılır, banka ekstresi CSV olarak içe aktarılır. Kâr zarar, nakit akışı ve bütçe raporları sezonun nasıl gittiğini gösterir.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketi gönderir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz. Kurumsal gruplara kesilen fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Kasa, banka ve POS hesapları",
+      "Kâr zarar, nakit akışı ve bütçe",
+      "KDV raporu ve aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Turizm muhasebe programı tur bazında kâr gösterir mi?",
+     "Ayrı bir tur kârlılık raporu yoktur. Gelir rezervasyon ve operasyon kaydında, giderler açıklamasında tur adıyla kasada durur; dönem raporunda bu açıklamayla süzerek turun sonucunu görürsünüz."
+    ],
+    [
+     "Kapora iade edilirse ne yapılır?",
+     "İade tutarını kasadan gider olarak çıkarır, rezervasyonu İptal durumuna alırsınız. Açıklamaya rezervasyonu yazmanız önerilir."
+    ],
+    [
+     "Veliden parça parça toplanan ödemeleri izleyebilir miyim?",
+     "Evet. Her ödeme kayda ayrı satır olarak eklenir; kalan tutar her seferinde güncellenir."
+    ],
+    [
+     "Döviz ile ödeme alırsam ne olur?",
+     "Tahsilatı Merkez Bankası kuruyla Türk lirasına çevirip kaydedersiniz; döviz tutarını açıklamaya yazabilirsiniz."
+    ],
+    [
+     "Resmi muhasebe bu programda mı tutulur?",
+     "Hayır. Panel günlük kasa, alacak ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

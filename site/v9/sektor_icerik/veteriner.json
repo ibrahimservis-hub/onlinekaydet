@@ -1,0 +1,294 @@
+{
+ "k": "veteriner",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "veteriner yazılımı": 140,
+   "veteriner programı": 70,
+   "veteriner takip programı": 20,
+   "veteriner klinik programı": 10,
+   "veteriner kliniği programı": 10,
+   "veteriner aşı takip programı": 10,
+   "veteriner randevu programı": 0
+  },
+  "web": {
+   "veteriner sitesi": 2900,
+   "veteriner web sitesi": 20,
+   "veteriner kliniği web sitesi": 0
+  },
+  "muh": {
+   "veteriner muhasebe programı": 0,
+   "veteriner ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "veteriner yazılımı",
+   "title": "Veteriner Yazılımı: Muayene, Aşı Takvimi ve Randevu",
+   "description": "Veteriner yazılımı: hayvan ve sahip kaydı, muayene notu, aşı ve ilaç takibi, sonraki aşı tarihi, muayene odası takvimi, mama ve ilaç stoku tek panelde.",
+   "h1": "Veteriner Klinik Programı ve Aşı Takibi",
+   "lead": "Hayvanın adı, türü, yaşı ve kilosuyla muayene kaydı; aşı takvimi, sonraki kontrol ve ilaç stoku tek panelde. Aşısı yaklaşan hastaları listeden görürsünüz.",
+   "giris_h2": "Veteriner kliniğinde gün nasıl geçer?",
+   "giris": [
+    "Veteriner kliniğinde sabah aşı randevularıyla başlar: yavru köpeğin karma aşısı, kedinin kuduz aşısı, iç dış parazit uygulaması. Öğleye doğru kısırlaştırma operasyonları planlanır, araya kusma şikâyetiyle gelen acil bir kedi girer, öğleden sonra kontrol muayeneleri ve mama satışları yapılır. Bir hayvan sahibinin evinde üç kedi olabilir, her birinin aşı takvimi ayrıdır. Bu bilgiler aşı karnesinde ve kâğıt dosyada kalınca bir sonraki aşının tarihi kaçar, hayvan sahibi aranmaz.",
+    "OnlineKaydet’in veteriner yazılımı her muayeneyi hayvan sahibi, veteriner hekim, tarih ve saat, süre ve muayene odasıyla kaydeder; kayıt ekranında “Hayvan adı / türü”, “Yaş / kilo” ve “Aşı / ilaç notu” alanları vardır, sonraki aşı ya da kontrol tarihi de aynı kayda yazılır. Muayene “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz. Her hasta için ayrı bir dosya tutulur; muayene notları ve aşı geçmişi orada birikir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hayvan ve sahip kaydı, muayene odası",
+     "p": [
+      "Dosyada sahibin adı ve telefonu ile hayvanın adı ve türü birlikte tutulur; isimle, telefonla ya da hayvanın adıyla arama yaparsınız. Doğum tarihini yazarsanız yaşı da dosyada görünür. Aynı sahibin birden fazla hayvanı varsa her biri için ayrı dosya açmak, aşı takvimlerinin karışmamasını sağlar.",
+      "Günün Randevuları ekranında her veteriner hekimin günü ayrı görünür, Muayene Odası Takibi hangi odanın dolu olduğunu gösterir. Muayene, aşı, kısırlaştırma, acil, mama ve ürün ile kontrol ayrı iş türleri olarak açılır."
+     ],
+     "liste": [
+      "Sahip ve hayvan bilgisi tek dosyada",
+      "Hayvan adıyla arama",
+      "Veteriner hekim bazında takvim",
+      "Muayene odası doluluğu",
+      "Acil için ayrı iş türü"
+     ]
+    },
+    {
+     "h2": "Aşı takvimi ve sonraki kontrol",
+     "p": [
+      "Hasta dosyasında aşı ve tekrar takibi için ayrı satırlar vardır: aşının adı, yapıldığı tarih ve bir sonraki tarih. Muayene notlarında tarih, şikâyet, yapılan işlem ya da tanı, reçete ve sonraki kontrol yazılır. Hangi ilacın verildiğini ve dozunu hekim belirler, notunu kendisi yazar.",
+      "“30 gün içinde kontrolü olanlar” filtresi, önümüzdeki ay aşısı ya da kontrolü gelen hastaları tek ekranda toplar. Resepsiyon bu listeden hayvan sahiplerini arar ya da mesaj gönderir."
+     ],
+     "liste": [
+      "Aşı adı, tarih ve sonraki tarih",
+      "Muayene notu, reçete ve öneri",
+      "Sonraki aşı / kontrol tarihi",
+      "30 gün içinde kontrolü olanlar"
+     ]
+    },
+    {
+     "h2": "Alerji sorusu, fotoğraf ve KVKK",
+     "p": [
+      "Müşteri kartındaki kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu ve önceki işlem notuna bakıldığı ayrıca işaretlenir; daha önce bir ilaca tepki vermiş hayvan için bu not önemlidir. İsterseniz yaranın ya da operasyon bölgesinin fotoğrafını kayda eklersiniz.",
+      "Hayvan sahibinin kişisel verileri için dosyada KVKK aydınlatma ve açık rıza işareti bulunur; “KVKK onayı eksik” filtresi bu işareti taşımayan dosyaları listeler."
+     ],
+     "liste": [
+      "Alerji ve hassasiyet sorusu",
+      "İsteğe bağlı işlem fotoğrafı",
+      "KVKK açık rıza işareti",
+      "KVKK onayı eksik filtresi"
+     ]
+    },
+    {
+     "h2": "Hatırlatma mesajı, mama ve ilaç stoku",
+     "p": [
+      "Randevudan bir gün önce hatırlatma mesajı gidebilir; uzun süredir gelmeyen hayvan sahibine de mesaj atabilirsiniz. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gönderilir.",
+      "Muayenede kullanılan ilaç ve aşılar ile satılan mama İlaç ve Mama Stoku’ndan düşer; azalan ürün için uyarı alırsınız. Para tarafı [veteriner muhasebe programı](/veteriner-muhasebe-programi.html) sayfasında, sektörün tüm özellikleri [veteriner](/sektor-veteriner.html) sayfasında."
+     ],
+     "liste": [
+      "Randevu hatırlatma mesajı",
+      "Uzun süredir gelmeyene mesaj",
+      "İlaç ve mama stoku",
+      "Veteriner hekim bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Veteriner yazılımında aşı takvimi nasıl tutulur?",
+     "Hasta dosyasında aşı satırları vardır: aşının adı, yapıldığı tarih ve sonraki tarih. Yaklaşan aşılar “30 gün içinde kontrolü olanlar” listesinde toplanır."
+    ],
+    [
+     "Aynı sahibin üç kedisini nasıl kaydederim?",
+     "Her hayvan için ayrı dosya açarsınız; sahibin adı ve telefonu her dosyada aynı olur. Telefonla arama yaptığınızda üç dosya birlikte listelenir."
+    ],
+    [
+     "PetVet ya da Türkvet sistemiyle bağlantısı var mı?",
+     "Hayır. Panel resmi kayıt sistemlerine bağlanmaz. Resmi kayıtları ilgili sistemde yapar, kendi kayıtlarınızı panelde tutarsınız."
+    ],
+    [
+     "Acil gelen hastayı takvime nasıl eklerim?",
+     "Acil iş türüyle yeni randevu açar, boş muayene odasına ve nöbetçi veteriner hekime yazarsınız."
+    ],
+    [
+     "Kısırlaştırma operasyonu için ayrı süre verebilir miyim?",
+     "Evet. Her randevunun süresi dakika olarak girilir; operasyon günü takvimde kendi uzunluğunda yer kaplar."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "veteriner web sitesi",
+   "title": "Veteriner Web Sitesi: Randevu Formlu Hazır Klinik Sitesi",
+   "description": "Veteriner web sitesi: hizmetler, acil durum bilgisi, aşı takvimi yazıları, mama satışı, mobil randevu düğmesi ve hayvan sahibi hesabı. Talepler panele düşer.",
+   "h1": "Veteriner Kliniği Web Sitesi",
+   "lead": "Kliniğinizin hizmetlerini, çalışma saatlerini ve acil durumda nasıl ulaşılacağını açıkça gösteren, hayvan sahibinin telefondan kolay randevu aldığı bir site.",
+   "giris_h2": "Hayvan sahibi veteriner sitesinde ne arar?",
+   "giris": [
+    "Veteriner arayan kişi çoğu zaman ya yeni bir hayvan sahiplenmiştir ve aşıları sorar ya da hayvanı hastalanmıştır ve hemen ulaşabileceği bir klinik arar. Siteye girdiğinde kliniğin hangi hayvanlara baktığı, aşı ve kısırlaştırma gibi hizmetlerin olup olmadığı, akşam ve hafta sonu açık olup olmadığı, acil durumda nasıl ulaşılacağı ve kliniğin nerede olduğu ilk baktığı bilgilerdir. Bu sorulara ilk ekranda cevap bulamayan kişi bir sonraki kliniği arar.",
+    "OnlineKaydet’in veteriner web sitesi bu bilgileri ilk ekranlarda sunacak şekilde kurulur: hizmetler, acil durum, hekimler, yazılar ve iletişim. Her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Hayvan sahibinin bıraktığı randevu talebi [veteriner yazılımındaki](/veteriner-randevu-programi.html) listeye düşer; siz veteriner hekimi ve muayene odasını seçip onaylarsınız. Menü, alt bilgi, mobil menü ve mobil alt çubuk da panelden düzenlenir. Sektörün diğer özellikleri [veteriner](/sektor-veteriner.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve acil durum bilgisi",
+     "p": [
+      "Hizmetler bölümünde muayene, aşı, kısırlaştırma, diş temizliği, mikroçip uygulaması gibi işleri kısa açıklamalarla listelersiniz. Kedi, köpek, kuş ya da egzotik hayvanlara bakıp bakmadığınızı açıkça yazmak gereksiz aramaları azaltır. Kliniğe yatış ve pansiyon hizmeti veriyorsanız onu da ayrı kartta anlatırsınız.",
+      "Acil durum kutusunda mesai dışında nasıl ulaşılacağını yazarsınız. Mobil alt çubuktaki arama düğmesi gece telaşla siteye giren hayvan sahibinin tek dokunuşla kliniği aramasını sağlar."
+     ],
+     "liste": [
+      "Hizmet kartları",
+      "Bakılan hayvan türleri",
+      "Acil durum kutusu",
+      "Mobil alt çubukta arama düğmesi"
+     ]
+    },
+    {
+     "h2": "Aşı rehberi ve bilgilendirici yazılar",
+     "p": [
+      "Yazılar bölümünde yavru kedi ve köpeklerde ilk aşılar, parazit uygulamaları, kısırlaştırma sonrası bakım gibi konularda genel bilgilendirici yazılar paylaşırsınız. Her yazı ayrı sayfa olur ve aramalarda bulunabilir; başlığını ve açıklamasını kendiniz yazarsınız.",
+      "Yazıların sonunda her hayvanın takviminin muayenede belirlendiğini hatırlatmak ve randevu sayfasına bağlantı vermek, okuyan kişiyi kliniğe yönlendirir."
+     ],
+     "liste": [
+      "Aşı ve bakım yazıları",
+      "Sayfa başlığı ve açıklama alanları",
+      "Yazıdan randevuya bağlantı",
+      "Görseller panelden yüklenir"
+     ]
+    },
+    {
+     "h2": "Hayvan sahibi hesabı ve randevu formu",
+     "p": [
+      "Randevu penceresinde ziyaretçi hizmeti, günü ve saati seçer, adını ve telefonunu yazar. Talep panelde görünür, siz onaylayınca hayvan sahibine onay mesajı gidebilir. Hayvanın türünü ve şikâyetini telefonda ayrıca sorarak randevunun süresini ona göre ayarlarsınız.",
+      "Sitede üyelik bölümünü açarsanız hayvan sahibi “Hesabım” sayfasında evcil hayvanlarını, randevularını ve kendi bilgilerini görür. Hesap oluştururken KVKK onay kutusunu işaretler."
+     ],
+     "liste": [
+      "Hizmet, gün ve saat seçilen form",
+      "Hesabım: evcil hayvanlarım bölümü",
+      "Randevularım bölümü",
+      "Üyelikte KVKK onay kutusu"
+     ]
+    },
+    {
+     "h2": "Mama ve aksesuar satışı, alan adı",
+     "p": [
+      "Mama, kum, tasma ve bakım ürünleri satmak isterseniz mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım gelir, stok ve sipariş aynı panelde izlenir. Kargo ile gönderim için [kargo entegrasyonu](/kargo-entegrasyonu.html) sayfasına bakabilirsiniz.",
+      "Kendi alan adınızı panelden bağlar, KVKK, çerez ve gizlilik metinlerini hazır kullanırsınız. Kliniğin ve hekimlerin gerçek fotoğrafları temadaki örnek görsellerin yerini alır. Sayfa başlıklarına ilçenizi ve “veteriner” kelimesini yazmak, yakınında klinik arayan hayvan sahibinin sizi bulmasını kolaylaştırır."
+     ],
+     "liste": [
+      "Mama ve aksesuar satışı",
+      "Stok ve sipariş takibi",
+      "Kendi alan adınız",
+      "KVKK, çerez ve gizlilik metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Veteriner web sitesinde acil numarası nasıl gösterilir?",
+     "Mobil alt çubuktaki arama düğmesi numaranızı taşır. Acil durum kutusunda mesai dışında nasıl ulaşılacağını ayrıca yazarsınız."
+    ],
+    [
+     "Hayvan sahibi sitede aşı tarihlerini görebilir mi?",
+     "Üyelik bölümünü açarsanız “Hesabım” sayfasında evcil hayvanlarım ve randevularım bölümleri yer alır. Üyelik ayarlarını panelden yaparsınız."
+    ],
+    [
+     "Siteden mama satışı yapabilir miyim?",
+     "Evet. Mağaza bölümünü açarsınız; ürün sayfası, sepet ve sipariş takibi gelir, stok panelde izlenir."
+    ],
+    [
+     "Randevu talepleri kendiliğinden onaylanır mı?",
+     "Hayır. Talep panele düşer; siz uygun saati ve veteriner hekimi seçip onaylarsınız."
+    ],
+    [
+     "Sitedeki yazıları kim hazırlıyor?",
+     "Tema örnek metinlerle gelir. Yazıları ve bölüm metinlerini panelden siz yazar ve güncellersiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "veteriner muhasebe programı",
+   "title": "Veteriner Muhasebe Programı: Muayene, İlaç ve Mama Kasası",
+   "description": "Veteriner muhasebe programı: muayene ve aşı tahsilatı, operasyon ön ödemesi, ilaç ve mama satışı, tedarikçi ödemeleri, hekim primi ve müşavire Excel paketi.",
+   "h1": "Veteriner Muhasebe ve Kasa Programı",
+   "lead": "Muayene ücreti, aşı bedeli, operasyon ödemesi ve mama satışı tek kasada. İlaç tedarikçilerine olan borcunuzu ve hayvan sahiplerinden alacağınızı ayrı ayrı görürsünüz.",
+   "giris_h2": "Veteriner kliniğinin kasası neden karışıktır?",
+   "giris": [
+    "Veteriner kliniğinde gelir birkaç farklı kalemden gelir. Muayene ücreti, aşı ve parazit uygulaması bedeli, kısırlaştırma ve diğer operasyonların ücreti, yatışlı tedavide günlük bakım bedeli, bir de resepsiyonda satılan mama, kum ve aksesuar. Gider tarafında ilaç ve aşı tedarikçileri, mama toptancısı, laboratuvar tahlilleri, kira, sterilizasyon ve atık bertarafı, hekim ve yardımcı personel maaşları vardır. Hepsi ayrı yerlerde tutulunca ay sonunda kliniğin gerçekten ne bıraktığını bulmak zorlaşır.",
+    "OnlineKaydet’te ödeme muayene kaydının içinde alınır, kasa kendiliğinden güncellenir ve kayıt ödeme girilmeden kapanmaz. Hizmet ve ürün kalemleri ayrı yazıldığı için muayene geliri ile mama satışı raporlarda ayrı görünür. Takvim ve hasta dosyası [veteriner yazılımı](/veteriner-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, gider, prim ve raporlar içindir. Resmi muhasebe mali müşavirinizde kalır; panel ona aylık Excel paketi ile düzenli bir özet verir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Muayene, aşı ve operasyon tahsilatı",
+     "p": [
+      "Her muayenede hizmetler ve kullanılan ilaç ya da aşı kalem kalem yazılır, ödeme nakit, kart ya da havale olarak girilir. Operasyon öncesi ön ödeme alınıyorsa aynı kayda girilir, kalan tutar operasyon sonrası tahsil edilir.",
+      "Sonra ödeyeceğini söyleyen hayvan sahibi ödemesi kalan listesinde görünür, kalan tutar dosyasında da yazar. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Yatışlı tedavide günlük bakım bedelini her gün kayda ekler, çıkışta toplamı tahsil edersiniz."
+     ],
+     "liste": [
+      "Hizmet ve ilaç kalemleri ayrı",
+      "Operasyon ön ödemesi",
+      "Borçlu hayvan sahibi listesi",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "İlaç, aşı ve mama stoku",
+     "p": [
+      "İlaç, aşı ve mama İlaç ve Mama Stoku’nda tutulur. Muayeneye eklenen ilaç ve satılan mama stoktan düşer, azalan ürün için uyarı alırsınız. Toptan alımlar gider olarak girilir.",
+      "İlaç ve aşı tedarikçilerinden yaptığınız alımları gider olarak işler, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+     ],
+     "liste": [
+      "İlaç ve mama stoku",
+      "Azalan ürün uyarısı",
+      "Tedarikçi ödemeleri gider olarak",
+      "Alım faturası gider olarak"
+     ]
+    },
+    {
+     "h2": "Hekim primi ve sabit giderler",
+     "p": [
+      "Prim oranını kişi bazında panelden belirlersiniz; ödemesi alınıp tamamlanan muayenelerden veteriner hekim bazında hesaplanır ve ekip ekranında listelenir. Maaşlar sabit gider olarak girilir.",
+      "Kira, elektrik, laboratuvar anlaşması ve atık bertarafı gibi her ay tekrar eden giderleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, gün sonunda kasa sayımı girersiniz."
+     ],
+     "liste": [
+      "Kişi bazında prim oranı",
+      "Aylık hakediş listesi",
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları"
+     ]
+    },
+    {
+     "h2": "Raporlar ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Muayene, aşı, operasyon ve ürün satışı gelirini ayrı ayrı görür, aylık bütçe ve hedef girip gerçekleşeni izlersiniz. Banka ekstresini CSV olarak içe aktarıp ödemeleri eşleştirirsiniz.",
+      "Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim verirsiniz. E-arşiv fatura kesiyorsanız fatura panelde hazırlanır ve entegratörünüze aktarılır; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "Hizmet ve ürün bazında gelir",
+      "KDV raporu",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Veteriner muhasebe programı beyanname verir mi?",
+     "Hayır. Panel günlük kasa, stok, prim ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Mama satışını muayene gelirinden ayrı görebilir miyim?",
+     "Evet. Mama ürün kalemi olarak girildiği için raporlarda ürün satışı ve hizmet geliri ayrı görünür."
+    ],
+    [
+     "İlaç tedarikçisine olan borcumu nasıl izlerim?",
+     "Ayrı bir tedarikçi defteri yok; alımları gider olarak, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+    ],
+    [
+     "Operasyon için alınan ön ödemeyi nereye girerim?",
+     "Ön ödeme operasyon kaydının ödeme kısmına girilir; kalan tutar kayıtta görünür ve operasyon sonrası tahsil edilir."
+    ],
+    [
+     "Kullanılan aşının stoktan düşmesi için ne yapmalıyım?",
+     "Aşıyı muayene kaydına ürün kalemi olarak eklersiniz; stoktan düşer ve tutarı hesaba girer."
+    ]
+   ]
+  }
+ }
+}

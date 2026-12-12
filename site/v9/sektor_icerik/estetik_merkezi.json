@@ -1,0 +1,293 @@
+{
+ "k": "estetik_merkezi",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "estetik merkezi programı": 10,
+   "estetik merkezi randevu programı": 0,
+   "lazer epilasyon randevu programı": 0,
+   "lazer epilasyon programı": 0,
+   "estetik klinik programı": 0,
+   "lazer epilasyon seans takip programı": 0
+  },
+  "web": {
+   "estetik merkezi web sitesi": 0,
+   "lazer epilasyon web sitesi": 0
+  },
+  "muh": {
+   "estetik merkezi muhasebe programı": 0,
+   "lazer epilasyon muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "estetik merkezi programı",
+   "title": "Estetik Merkezi Programı: Lazer Seans ve Hasta Dosyası",
+   "description": "Estetik merkezi programı: ön görüşme, lazer ve cilt bakımı seansları, oda takvimi, hasta dosyası, KVKK açık rıza işareti ve kontrol listesi. İlk 6 ay ücretsiz.",
+   "h1": "Estetik Merkezi Programı ve Lazer Seans Takibi",
+   "lead": "Ön görüşmeden son seansa kadar her hastanın dosyası, uygulama odaları ve uzman takvimi tek panelde. Yaklaşan kontrolleri ve eksik KVKK onaylarını listeden görürsünüz.",
+   "giris_h2": "Estetik ve lazer merkezinde iş nasıl ilerler?",
+   "giris": [
+    "Estetik merkezine gelen kişi çoğu zaman tek seansla işini bitirmez. Önce ön görüşmeye gelir, cilt tipi ve beklentisi konuşulur, ardından lazer epilasyon ya da bölgesel uygulama için birkaç haftada bir tekrarlanan seanslar planlanır. Bu süreçte hangi bölgeye hangi tarihte uygulama yapıldığı, bir sonraki seansın ne zaman olacağı ve onay formunun alınıp alınmadığı bilinmelidir. Defterde ya da dağınık mesajlarda tutulan bu bilgi, hasta başka uzmana geçtiğinde kaybolur.",
+    "OnlineKaydet’in estetik merkezi programı her randevuyu hasta, uzman, tarih ve saat, süre ve uygulama odasıyla kaydeder. Randevu “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer; ödeme girilmeden kapanmaz. Bunun yanında her hastanın ayrı bir dosyası vardır: seans notları, sonraki kontrol tarihi ve KVKK açık rıza işareti bu dosyada durur. Böylece ön görüşmeyi yapan uzman ile seansı yapan uzman aynı bilgiye bakar."
+   ],
+   "bolumler": [
+    {
+     "h2": "Ön görüşme, seans ve kontrol aynı takvimde",
+     "p": [
+      "Ön görüşme kısa sürer ama bir odayı ve bir uzmanı meşgul eder; lazer seansı bölgeye göre on beş dakikadan bir saate kadar uzar. Günün Randevuları ekranında her uzmanın günü ayrı görünür, Oda Takibi hangi uygulama odasının hangi saatte dolu olduğunu gösterir. Süre dakika olarak girildiği için uzun bir tüm vücut seansının arasına yeni randevu yazmadan önce çakışmayı görürsünüz.",
+      "Telefonla, Instagram mesajıyla ya da sitedeki formdan gelen talepler aynı listeye düşer. Her randevuda hastanın merkezi nereden bulduğu işaretlenir; böylece hangi kanalın ön görüşmeye, hangisinin pakete dönüştüğünü raporda karşılaştırırsınız."
+     ],
+     "liste": [
+      "Uzman ve uygulama odası bazında takvim",
+      "Dakika cinsinden seans süresi",
+      "Ön görüşme ayrı iş türü olarak açılır",
+      "Müşteri kaynağı ve kanal raporu",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Hasta dosyası: seans notları ve sonraki kontrol",
+     "p": [
+      "Her hastanın dosyasında seans seans not tutulur: tarih, hastanın dile getirdiği şikâyet ya da beklenti, yapılan uygulama, verilen öneri ve sonraki kontrol tarihi. Lazer seanslarında hangi bölgeye uygulama yapıldığını ve uzmanın notunu buraya yazarsınız. Tekrarlanan uygulamalar için ayrı bir tekrar takibi satırı da vardır.",
+      "Dosya listesinde “30 gün içinde kontrolü olanlar” filtresi, önümüzdeki haftalarda gelmesi gereken hastaları tek ekranda toplar. Resepsiyon bu listeden arama yapar ya da hatırlatma mesajı gönderir; paket yarıda kalmaz."
+     ],
+     "liste": [
+      "Seans bazında not: şikâyet, uygulama, öneri",
+      "Sonraki kontrol tarihi",
+      "Tekrar takibi satırları",
+      "30 gün içinde kontrolü olanlar listesi"
+     ]
+    },
+    {
+     "h2": "Onam, alerji sorusu ve KVKK açık rıza işareti",
+     "p": [
+      "Estetik uygulamalarda hastadan alınan bilgiler özel nitelikli kişisel veri sayılabilir. Hasta dosyasında “KVKK aydınlatma / açık rıza alındı” işareti bulunur ve “KVKK onayı eksik” filtresi bu işareti taşımayan dosyaları listeler. Onay formunu kendiniz hazırlar, imzalatır ve dosyada işaretlersiniz.",
+      "Her randevudaki kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu ve önceki işlem notunun okunduğu ayrıca işaretlenir. İsterseniz uygulama öncesi ve sonrası fotoğraf eklenir; fotoğraf zorunlu değildir, merkezin tercihine bırakılır."
+     ],
+     "liste": [
+      "KVKK açık rıza işareti",
+      "KVKK onayı eksik dosyalar filtresi",
+      "Alerji ve hassasiyet sorusu",
+      "İsteğe bağlı işlem fotoğrafı"
+     ]
+    },
+    {
+     "h2": "Hatırlatma mesajı, uzman primi ve kasa",
+     "p": [
+      "Randevudan bir gün önce hastaya hatırlatma mesajı gidebilir; metin hazırdır ve düzenlenebilir. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınız üzerinden gönderilir. Gelmeyen hasta Gelmedi olarak işaretlenir ve sık randevu kaçıranlar listede görünür.",
+      "Tamamlanan seanslardan uzman primi hesaplanır, satılan bakım ürünü stoktan düşer. Paket tahsilatı ve giderler [estetik merkezi muhasebe programı](/estetik-merkezi-muhasebe-programi.html) sayfasında anlatılıyor; sektörün tüm özellikleri [estetik merkezi](/sektor-estetik-merkezi.html) sayfasında."
+     ],
+     "liste": [
+      "Randevu öncesi hatırlatma mesajı",
+      "Kendi SMS ya da WhatsApp sağlayıcınız",
+      "Uzman bazında prim",
+      "Ürün ve sarf stoku"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Estetik merkezi programında hasta dosyası randevudan ayrı mı tutulur?",
+     "Randevu takvimde, hasta dosyası klinik bölümünde durur. Dosyada seans notları, sonraki kontrol tarihi, tekrar takibi ve KVKK açık rıza işareti yer alır; randevu geçmişi de hastanın kartında görünür."
+    ],
+    [
+     "Lazer paketinde bir sonraki seansı kaçıran hastayı nasıl fark ederim?",
+     "Sonraki kontrol tarihini dosyaya yazarsınız. “30 gün içinde kontrolü olanlar” listesi yaklaşan tarihleri toplar; randevusu olmayan hastayı oradan arar ya da mesaj gönderirsiniz."
+    ],
+    [
+     "KVKK onayını panel mi alıyor?",
+     "Hayır. Aydınlatma metnini ve açık rıza formunu siz hazırlar, hastaya imzalatırsınız. Panel bu onayın alındığını işaretlemenizi ve eksik olan dosyaları filtrelemenizi sağlar."
+    ],
+    [
+     "Uygulama odalarını ayrı ayrı görebilir miyim?",
+     "Evet. Her randevu bir uygulama odasıyla kaydedilir; Oda Takibi ekranında her odanın gün içindeki doluluğu ayrı görünür."
+    ],
+    [
+     "Programda tedavi ya da sonuç önerisi var mı?",
+     "Hayır. Panel kayıt, takvim ve not tutmak içindir; hangi uygulamanın yapılacağına uzmanınız karar verir ve notunu dosyaya kendisi yazar."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "estetik merkezi web sitesi",
+   "title": "Estetik Merkezi Web Sitesi: Lazer ve Cilt Bakımı Sitesi",
+   "description": "Estetik merkezi web sitesi: lazer epilasyon, cilt bakımı ve bölgesel uygulama sayfaları, ön görüşme formu, mobil randevu düğmesi ve KVKK metinleri.",
+   "h1": "Estetik Merkezi Web Sitesi",
+   "lead": "Uygulamalarınızı sade ve abartısız anlatan, ön görüşme talebini telefondan iki dokunuşla alan bir merkez sitesi. Talepler doğrudan panelinize düşer.",
+   "giris_h2": "Estetik merkezi sitesinde ziyaretçi neye bakar?",
+   "giris": [
+    "Lazer epilasyon ya da cilt bakımı için araştırma yapan kişi önce güven arar. Merkezde kimler çalışıyor, uygulama nasıl yapılıyor, kaç seans gerekebileceği nasıl belirleniyor, ön görüşme ücretli mi, merkez nerede ve ne zaman açık. Abartılı vaatlerle dolu bir sayfa bu kişiyi ikna etmez; açık bilgi, gerçek fotoğraflar ve kolay bir iletişim yolu eder. Ziyaretçi telefonda bu bilgilere ulaşamazsa randevuyu başka merkezde alır.",
+    "OnlineKaydet’in estetik merkezi web sitesi lazer epilasyon, cilt bakımı, bölgesel incelme uygulamaları ve ön görüşme için hazır bölümlerle gelir. Her bölümün metnini, yazı tipini ve görselini panelden siz yazarsınız. Ziyaretçinin bıraktığı ön görüşme talebi [estetik merkezi programındaki](/estetik-merkezi-randevu-programi.html) talepler listesine düşer; siz uygun uzmanı ve odayı seçip randevuyu oluşturursunuz. Temanın renkleri ve fotoğrafları merkezinizin tarzına göre değişir; menü, alt bilgi, mobil menü ve mobil alt çubuk da aynı panelden düzenlenir. Sektörün diğer özellikleri [estetik merkezi](/sektor-estetik-merkezi.html) sayfasında toplanmıştır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Uygulama sayfaları: ne yapılır, ne kadar sürer",
+     "p": [
+      "Lazer epilasyon, cilt bakımı ve bölgesel uygulamalar için ayrı bölümler vardır. Her birinde uygulamanın nasıl yapıldığını, ortalama süresini ve ön görüşmede neler konuşulduğunu kendi cümlelerinizle anlatırsınız. Kesin sonuç ya da seans sayısı vaadi yerine ön görüşmede belirlendiğini yazmak hem dürüst hem de güven verici olur.",
+      "Fiyat göstermek isteyip istemediğinize siz karar verirsiniz: bölge bölge fiyat listesi koyabilir ya da yalnızca “ön görüşmede bilgi verilir” yazabilirsiniz."
+     ],
+     "liste": [
+      "Lazer epilasyon bölümü",
+      "Cilt bakımı bölümü",
+      "Bölgesel uygulamalar bölümü",
+      "Ön görüşme bölümü",
+      "İsteğe bağlı bölgesel fiyat listesi"
+     ]
+    },
+    {
+     "h2": "Ön görüşme formu ve mobil alt çubuk",
+     "p": [
+      "Ziyaretçi ön görüşme formunda ilgilendiği uygulamayı, uygun gün ve saati seçer, adını ve telefonunu yazar. Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur; kişi sayfanın neresinde olursa olsun tek dokunuşla size ulaşır.",
+      "Talep panelde uygulama ve saat bilgisiyle görünür. Onayladığınızda hastaya mesaj gönderebilirsiniz; SMS ya da WhatsApp sağlayıcınızı panelden bağlarsınız. Sitede canlı destek sohbetini açarsanız ziyaretçinin sorusuna anında cevap verirsiniz."
+     ],
+     "liste": [
+      "Uygulama, gün ve saat seçilen form",
+      "Mobil alt çubukta arama ve randevu",
+      "Canlı destek sohbeti",
+      "Talep panele düşer, siz onaylarsınız"
+     ]
+    },
+    {
+     "h2": "Ekip, merkez fotoğrafları ve yasal metinler",
+     "p": [
+      "Ekip bölümünde uzmanlarınızın fotoğrafını ve çalıştığı alanı gösterirsiniz. Uygulama odalarının ve bekleme alanının gerçek fotoğrafları, temadaki örnek görsellerin yerini alır. Öncesi ve sonrası fotoğrafı yayınlayacaksanız hastanın yazılı iznini almayı unutmayın.",
+      "KVKK aydınlatma metni, çerez politikası ve gizlilik metni hazır gelir; içeriğini merkezinize göre düzenlersiniz. Sitede üyelik bölümünü açarsanız ziyaretçi hesap oluştururken KVKK onay kutusunu işaretler; sağlık verisi için ayrı bir açık rıza kutusu da gösterilebilir."
+     ],
+     "liste": [
+      "Uzman tanıtımı",
+      "Gerçek merkez fotoğrafları",
+      "KVKK, çerez ve gizlilik metinleri",
+      "Üyelikte KVKK ve açık rıza kutusu"
+     ]
+    },
+    {
+     "h2": "Alan adı, arama görünümü ve bakım ürünleri",
+     "p": [
+      "Kendi alan adınızı panelden bağlarsınız. Her sayfanın başlığını ve açıklamasını, ilçenizi ve uygulama adlarını içerecek şekilde kendiniz yazarsınız. Menü, alt bilgi ve mobil menü de panelden düzenlenir.",
+      "Merkezde sattığınız cilt bakım ürünleri için mağaza bölümünü açabilirsiniz: ürün sayfası, sepet ve Hesabım gelir. Paket fiyatlarının ayrıntısı için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Kendi alan adınızla yayın",
+      "Sayfa başlığı ve açıklama alanları",
+      "Düzenlenebilir menü ve alt bilgi",
+      "İsteğe bağlı ürün satışı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Estetik merkezi web sitesinde fiyat göstermek zorunda mıyım?",
+     "Hayır. Fiyat listesini açabilir ya da yalnızca ön görüşmede bilgi verildiğini yazabilirsiniz. Karar sizindir ve panelden istediğiniz zaman değiştirirsiniz."
+    ],
+    [
+     "Ön görüşme talebi nereye gelir?",
+     "Merkezinizin paneline. Talep ilgilenilen uygulama, gün, saat ve iletişim bilgisiyle listelenir; siz uzman ve odayı seçip randevuya çevirirsiniz."
+    ],
+    [
+     "Öncesi sonrası fotoğrafı yayınlayabilir miyim?",
+     "Galeriye kendi fotoğraflarınızı yükleyebilirsiniz. Hastaya ait fotoğraf yayınlamadan önce yazılı izin almanız gerekir; panel bu izni sizin yerinize almaz."
+    ],
+    [
+     "Siteyi telefondan bakan kişi nasıl arar?",
+     "Mobil alt çubuktaki arama düğmesi numaranızı taşır; ziyaretçi tek dokunuşla merkezinizi arar."
+    ],
+    [
+     "Sitedeki metinleri kim yazıyor?",
+     "Tema hazır metinlerle gelir; her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Sağlıkla ilgili iddialı ifadelerden kaçınmanızı öneririz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "estetik merkezi muhasebe programı",
+   "title": "Estetik Merkezi Muhasebe Programı: Paket ve Seans Kasası",
+   "description": "Estetik merkezi muhasebe programı: lazer paketi tahsilatı, kalan bakiye, uzman primi, sarf ve kira giderleri, POS ve banka hesapları, müşavir erişimi.",
+   "h1": "Estetik Merkezi Muhasebe ve Kasa Programı",
+   "lead": "Paket satışından tek seans ödemesine, sarf malzemesinden kira giderine kadar estetik merkezinizin parası tek kasada. Kalan bakiyeler ve uzman primleri kendiliğinden çıkar.",
+   "giris_h2": "Estetik merkezinin kasası neden karışık?",
+   "giris": [
+    "Estetik ve lazer merkezlerinde gelir çoğunlukla paketle gelir. Hasta altı ya da sekiz seanslık bir paketi alır, bir kısmını peşin öder, kalanını sonraki seanslarda kartla ya da havaleyle tamamlar. Aynı gün başka bir hasta tek seanslık cilt bakımı yaptırır, kasada bakım ürünü satılır. Gider tarafında kira, sarf malzemesi, uzman maaşları ve primleri, bakım ve servis sözleşmeleri vardır. Bu kalemler ayrı tutulunca paketi alıp borcunu kapatmayan hasta gözden kaçar.",
+    "OnlineKaydet’te her ödeme ilgili randevunun içinde alınır ve kasa kendiliğinden güncellenir. Hastanın kartında ödenen ve kalan tutar ayrı görünür, borcu olan hastalar tek listede toplanır. Randevu ve hasta dosyası tarafı [estetik merkezi programı](/estetik-merkezi-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, gider, prim ve rapor tarafını ele alır. Resmi muhasebe ve beyanname mali müşavirinizde kalır. Panel ona düzenli, okunur ve dönem dönem kapatılmış bir özet hazırlar."
+   ],
+   "bolumler": [
+    {
+     "h2": "Paket tahsilatı ve kalan bakiye",
+     "p": [
+      "Paket satıldığında tutar kayda yazılır, alınan kısım nakit, kart ya da havale olarak girilir. Sonraki seanslarda yapılan her ödeme aynı hastanın bakiyesinden düşer. Kalan tutar hem hastanın kartında hem ödemesi kalan listesinde görünür; seans günü resepsiyon tahsil edilecek tutarı tek bakışta bilir.",
+      "Randevu ödeme adımı geçilmeden Tamamlandı olmaz. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz."
+     ],
+     "liste": [
+      "Peşin ve parça ödeme",
+      "Hasta bazında kalan bakiye",
+      "Borçlu hasta listesi",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Uzman primi ve hakediş",
+     "p": [
+      "Estetik merkezlerinde uzmanlar genellikle yaptıkları seanstan ya da sattıkları paketten prim alır. Prim oranını panelde belirlersiniz; ödemesi alınıp tamamlanan randevulardan uzman bazında hesaplanır. Ay sonunda kimin kaç seans yaptığı, ne kadar ciro getirdiği ve ne kadar hak ettiği ekip ekranında listelenir.",
+      "Sabit maaşlar gider olarak girilir; prim ve maaş ayrı satırlarda durduğu için bordro konuşması kolaylaşır."
+     ],
+     "liste": [
+      "Uzman bazında seans ve ciro",
+      "Panelden ayarlanan prim oranı",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak"
+     ]
+    },
+    {
+     "h2": "Sarf, kira ve sabit giderler",
+     "p": [
+      "Jel, tek kullanımlık örtü, maske, serum gibi sarflar Ürün ve Sarf Stoku’nda tutulur; randevuya eklenen ürün stoktan düşer, azalan malzeme için uyarı alırsınız. Toptancı alımları gider olarak işlenir.",
+      "Kira, elektrik, internet ve bakım sözleşmesi gibi her ay tekrar eden giderleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, aralarında virman yapar, gün sonunda kasa sayımı girersiniz. Banka ekstresini CSV olarak içe aktarabilirsiniz."
+     ],
+     "liste": [
+      "Ürün ve sarf stoku",
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları",
+      "Gün sonu kasa sayımı"
+     ]
+    },
+    {
+     "h2": "Raporlar ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Hangi uygulamanın ve hangi uzmanın daha çok gelir getirdiğini ay ay karşılaştırır, aylık bütçe ve hedef girip gerçekleşeni izlersiniz. Geçmiş ayları dönem kilidiyle kapatırsınız; kapanmış aya sonradan kayıt girilmez.",
+      "Ay sonunda Excel paketini indirip müşavirinize gönderir ya da ona salt okunur erişim bağlantısı verirsiniz. E-fatura ya da e-arşiv kullanıyorsanız fatura panelde hazırlanır ve entegratörünüze aktarılır; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "KDV raporu",
+      "Dönem kilidi",
+      "Aylık Excel paketi ve salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Estetik merkezi muhasebe programı beyanname verir mi?",
+     "Hayır. Panel günlük kasa, tahsilat, prim ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır; ona Excel paketi ya da salt okunur erişim verirsiniz."
+    ],
+    [
+     "Paketin kalan tutarını resepsiyon nasıl görür?",
+     "Hastanın kartında ödenen ve kalan tutar ayrı yazar. Randevu Ödeme adımına geldiğinde tahsil edilecek tutar kayıtta görünür."
+    ],
+    [
+     "Kart ödemelerini banka hesabıyla nasıl eşleştiririm?",
+     "POS hesabını ayrı tanımlarsınız. Banka ekstresini CSV olarak içe aktarır, hareketleri kasadaki kayıtlarla karşılaştırırsınız."
+    ],
+    [
+     "Uzman primi otomatik mi hesaplanır?",
+     "Prim oranını bir kez belirlersiniz; ödemesi alınıp tamamlanan randevulardan uzman bazında hesaplanır ve ekip ekranında listelenir."
+    ],
+    [
+     "Hangi uygulamanın daha çok kazandırdığını nasıl görürüm?",
+     "Her randevuda hizmet kalemleri ayrı yazıldığı için raporlarda uygulama bazında ciro çıkar. Lazer, cilt bakımı ve paket satışlarını ay ay karşılaştırırsınız."
+    ]
+   ]
+  }
+ }
+}

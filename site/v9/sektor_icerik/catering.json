@@ -1,0 +1,200 @@
+{
+ "k": "catering",
+ "tip": "menu",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "catering web sitesi": 0,
+   "catering sitesi": 0,
+   "catering web sitesi yapımı": 0
+  },
+  "muh": {
+   "catering programı": 20,
+   "catering muhasebe programı": 0,
+   "catering ön muhasebe programı": 0,
+   "yemek firması muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "catering web sitesi",
+   "title": "Catering Web Sitesi: Menü Seçenekleri ve Tarih Sorgulama Formu",
+   "description": "Catering web sitesi: toplu yemek, düğün ve davet, kurumsal etkinlik menüleri, sunum fotoğrafları ve tarih sorgulama formu. Talepler panelinize düşer.",
+   "h1": "Catering ve Organizasyon Web Sitesi",
+   "lead": "Toplu yemek, davet ve kurumsal etkinlik menülerinizi tanıtan, tarih ve teklif talebi toplayan site. Gelen talep doğrudan panelinize düşer.",
+   "giris_h2": "Catering firması arayan kişi sitede neye bakar?",
+   "giris": [
+    "Catering arayan iki tür müşteri vardır. Biri fabrika, okul ya da şantiye için her gün belli sayıda öğün isteyen kurumdur; fiyat, hijyen ve düzenli teslim onun için önemlidir. Diğeri bir düğün, nişan, açılış ya da şirket yemeği için tek seferlik menü arayan kişidir; o da örnek menüleri, sunum fotoğraflarını ve tarihin boş olup olmadığını merak eder. OnlineKaydet’in catering web sitesi iki müşteriye ayrı kapı açar: toplu yemek bölümü ve organizasyon bölümü.",
+    "Site, firmanızın yönetim paneline bağlıdır. Formdan gelen talep, müşterinin seçtiği hizmet, tarih ve yazdığı notla panelinizdeki talepler listesine düşer; siz menüyü ve fiyatı müşteriyle konuşup talebi siparişe çevirirsiniz. Telefonla gelen talebi de aynı listeye yazdığınız için hiçbir organizasyon defterin kenarında unutulmaz. Siparişin mutfaktan teslime kadarki yolu [sipariş programı sayfasında](/catering-siparis-rezervasyon-programi.html) anlatılıyor. Catering ve organizasyon firmaları için hazır gelen diğer ekranlar [catering sayfasında](/sektor-catering.html) bir arada duruyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Toplu yemek ve ikram bölümü",
+     "p": [
+      "Kurumsal müşteriye günlük tabldot, kumanya ya da ara öğün hizmetini anlatırsınız: haftalık örnek menü, öğün sayısına göre çalışma şekli, teslim saatleri ve servis bölgesi. Haftalık menüyü her hafta panelden değiştirir, sitede güncel tutarsınız.",
+      "Kurum, formda adını ve telefonunu bırakır; günlük kaç kişiye yemek istediğini, adresini ve başlangıç tarihini not alanına yazar. Talep panele düştüğünde fiyat görüşmesini siz yapar, anlaşınca kaydı açarsınız."
+     ],
+     "liste": [
+      "Haftalık örnek menü",
+      "Servis bölgesi ve teslim saatleri",
+      "Kişi sayısı ve adres için not alanı",
+      "Menü her hafta panelden güncellenir"
+     ]
+    },
+    {
+     "h2": "Düğün, davet ve kurumsal etkinlik menüleri",
+     "p": [
+      "Kokteyl, açık büfe, oturmalı yemek ya da kahve arası gibi sunum türlerini fotoğraflarıyla ayrı kartlarda gösterirsiniz. Kişi başı fiyat yazmak ya da “kişi sayısına göre teklif” demek sizin tercihinizdir; her kart panelden ayrı düzenlenir.",
+      "Menü danışma bölümünde müşteri vejetaryen, çocuk menüsü ya da alerji gibi özel isteklerini yazar. Bu bilgi talebin içinde gelir ve mutfak ekibinizin göreceği notta kalır."
+     ],
+     "liste": [
+      "Sunum türlerine göre menü kartları",
+      "Kişi başı fiyat ya da teklif seçeneği",
+      "Özel istek ve alerji notu",
+      "Kendi sunum fotoğraflarınızla galeri",
+      "Kurumsal etkinlik bölümü"
+     ]
+    },
+    {
+     "h2": "Tarih sorgulama ve teklif formu",
+     "p": [
+      "Organizasyon müşterisinin ilk sorusu “o gün müsait misiniz?” olur. Tarih sorgulama formunda müşteri etkinlik türünü ve gününü seçer; kişi sayısını ve adresi not alanına yazar. Talep panele gelir, siz takviminize bakıp dönüş yaparsınız; uygun olmayan tarih için başka gün önerirsiniz.",
+      "Talebin hangi kanaldan geldiği kayda yazılır. Böylece ay sonunda organizasyon taleplerinin ne kadarının siteden, ne kadarının tavsiyeyle geldiğini müşteri kaynağı raporunda görürsünüz."
+     ],
+     "liste": [
+      "Etkinlik türü ve gün seçimi",
+      "Kişi sayısı ve adres için not alanı",
+      "Talep panelde tek listede",
+      "Müşterinin nereden geldiği kaydedilir"
+     ]
+    },
+    {
+     "h2": "Telefonda düzgün görünen, sizin düzenlediğiniz site",
+     "p": [
+      "Etkinlik planlayan kişi çoğu zaman telefondan bakar. Mobil görünümde altta sabit çubukta arama ve teklif düğmesi vardır. Mutfak, hijyen belgeleri ve ekip için ayrı bir “hakkımızda” bölümü açabilirsiniz.",
+      "Menü, mobil menü, alt bilgi ve bütün bölümlerin yazısı, yazı tipi ve görseli panelden değişir. Kendi alan adınızı bağlarsınız; paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve teklif düğmesi",
+      "Hakkımızda ve mutfak tanıtımı",
+      "Her bölüm panelden düzenlenir",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Catering web sitesinde fiyat göstermem gerekir mi?",
+     "Hayır. Kişi başı fiyat yazabilir ya da her menü kartına “teklif isteyin” düğmesi koyabilirsiniz. Ayar kart kart yapılır."
+    ],
+    [
+     "Haftalık menüyü sitede nasıl güncellerim?",
+     "Toplu yemek bölümündeki menü metnini panelden değiştirirsiniz; kaydettiğiniz anda sitede görünür."
+    ],
+    [
+     "Teklif formundan gelen talep nereye gider?",
+     "Panelinize. Talep müşterinin seçtiği hizmet, tarih ve yazdığı notla listelenir; siz görüşüp siparişe çevirirsiniz."
+    ],
+    [
+     "Dolu tarihler sitede kendiliğinden kapanır mı?",
+     "Hayır. Müşteri tarihi sorar, siz takviminize bakıp cevap verirsiniz. Bu sayede aynı güne kapasitenizi aşan iş almazsınız."
+    ],
+    [
+     "Sadece kurumsal yemek veriyorum, organizasyon bölümünü kapatabilir miyim?",
+     "Evet. İstemediğiniz bölümü panelden kapatırsınız; site yalnız toplu yemek hizmetinizi anlatır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "catering muhasebe programı",
+   "title": "Catering Muhasebe Programı: Kapora, Kurum Alacağı ve Giderler",
+   "description": "Catering muhasebe programı: organizasyon kaporası, kurumlardan aylık yemek alacağı, çek ve senet, gıda alımları ve personel gideri. İlk 6 ay ücretsiz.",
+   "h1": "Catering ve Organizasyon Muhasebe Programı",
+   "lead": "Organizasyon kaporası, kurumların aylık yemek ödemesi, çek ve senetler, gıda alımları ve ekstra personel ücreti tek kasada izlenir.",
+   "giris_h2": "Catering firmasında para nasıl döner?",
+   "giris": [
+    "Catering işinde para iki farklı hızda akar. Düğün ve davet gibi tek seferlik organizasyonlarda kapora alınır, kalan tutar etkinlikten önce ya da etkinlik günü ödenir. Kurumsal toplu yemekte ise ay boyunca her gün yemek gönderirsiniz, kurum ay sonunda faturayı alır ve çoğu zaman vadeli öder; bazıları çek verir. Bu arada et, sebze, bakliyat ve ekmek alımları her gün kasadan çıkar. İki akışı aynı defterde tutmazsanız nakdin neden sıkıştığını göremezsiniz.",
+    "OnlineKaydet’te ödeme siparişin içinde girilir, ödeme alınmadan kayıt kapanmaz; kısmi ödeme yapılan siparişin kalanı kayıtta görünür. Etkinlik günü kalan parayı almayı unutmak ya da kurumun hangi ayı ödemediğini hatırlamamak bu yüzden kolay olmaz. Siparişin mutfak tarafı [sipariş programı sayfasında](/catering-siparis-rezervasyon-programi.html) anlatılıyor. Catering firmaları için hazır gelen diğer ekranlar [catering sayfasında](/sektor-catering.html) bir arada. Bu sayfa yalnız paranın tarafını anlatır: kapora, kurum alacağı, çek ve senet, giderler ve mali müşavire giden rapor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Organizasyon kaporası ve kalan ödeme",
+     "p": [
+      "Düğün ya da davet siparişinde menü kalemleri kişi sayısıyla birlikte yazılır, toplam tutar ortaya çıkar. Alınan kapora siparişe girildiğinde kayıt kısmi ödenmiş görünür; kalan tutar etkinlik yaklaştığında aynı kayıttan tahsil edilir.",
+      "Kişi sayısı son anda artarsa sipariş kalemini güncellersiniz, kalan tutar yeniden hesaplanır. Etkinlik iptal olursa kayıt “İptal” durumuna alınır; iade ettiğiniz kapora gider olarak yazılır."
+     ],
+     "liste": [
+      "Menü kalemleri ve kişi sayısı",
+      "Kapora ve kalan tutar aynı kayıtta",
+      "Kişi sayısı değişince tutar güncellenir",
+      "İptal ve iade kaydı"
+     ]
+    },
+    {
+     "h2": "Kurumsal toplu yemek: aylık alacak ve vade",
+     "p": [
+      "Fabrika, okul ya da şantiyeye ay boyunca giden yemeğin karşılığı ay sonunda tahsil edilir. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Kurum ödemeyi çekle yapıyorsa çek portföyüne vadesiyle girilir. Ayrıntı [çek ve senet takibi](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar listesi",
+      "Çek ve senet portföyü",
+      "Vade tarihine göre çek listesi"
+     ]
+    },
+    {
+     "h2": "Gıda alımları, ekipman ve ekstra personel",
+     "p": [
+      "Kasap, manav ve toptancı alımları gider olarak girilir; Mutfak ve Malzeme Stoku bölümünde bakliyat, yağ, ambalaj ve tek kullanımlık malzemeyi tutar, azalan ürün için uyarı alırsınız.",
+      "Büyük organizasyonlarda çağırdığınız garson ve aşçı yardımcısının günlük ücretini, araç yakıtını ve kiraladığınız ekipmanı gider kalemi olarak yazarsınız. Kira, doğalgaz ve kadrolu personel maaşı sabit gider olarak bir kez tanımlanır."
+     ],
+     "liste": [
+      "Gıda alımları gider olarak",
+      "Mutfak ve malzeme stoku",
+      "Ekstra personel ve araç gideri",
+      "Sabit gider tanımı",
+      "Kâr zarar ve nakit akışı raporu"
+     ]
+    },
+    {
+     "h2": "Fatura, KDV ve mali müşavir",
+     "p": [
+      "Kurumsal müşteriler e-fatura ister. Fatura panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır; faturayı entegratörünüz keser. KDV raporu dönem dönem hazırdır.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini aylık Excel paketi olarak gönderir ya da müşavirinize yalnız okuyabileceği bir erişim bağlantısı verirsiniz. Ay kapanınca dönemi kilitleyerek eski kayıtların değişmesini önlersiniz."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Catering muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Kapora, tahsilat, alacak ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Kurumlara aylık toplu fatura kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır. Kesme işini entegratörünüz yapar."
+    ],
+    [
+     "Organizasyon başına harcadığım malzemeyi nasıl yazarım?",
+     "Alımı gider olarak girer, açıklamaya organizasyonun adını yazarsınız. Böylece gider listesinde o etkinliğe ait kalemleri bulursunuz."
+    ],
+    [
+     "Kurumdan gelen çekin vadesini takip edebilir miyim?",
+     "Evet. Çek portföyüne vadesi, bankası ve tutarıyla girilir; hangi çekin ne zaman tahsil edileceğini portföyde vadesine göre görürsünüz."
+    ],
+    [
+     "Kapora iade edildiğinde kasa nasıl düzelir?",
+     "Sipariş “İptal” durumuna alınır, iade ettiğiniz tutar gider olarak yazılır. Kasa ve raporlar buna göre güncellenir."
+    ]
+   ]
+  }
+ }
+}

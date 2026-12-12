@@ -1,0 +1,292 @@
+{
+ "k": "hali_yikama",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "halı yıkama programı": 260,
+   "halı yıkama yazılımı": 20,
+   "halı yıkama takip programı": 10,
+   "halı yıkama otomasyonu": 10,
+   "halı yıkama müşteri takip programı": 10,
+   "halı yıkama sipariş programı": 0
+  },
+  "web": {
+   "halı yıkama web sitesi": 20,
+   "halı yıkama sitesi": 20,
+   "halı yıkama web sitesi yapımı": 0
+  },
+  "muh": {
+   "halı yıkama muhasebe programı": 0,
+   "halı yıkama kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "halı yıkama programı",
+   "title": "Halı Yıkama Programı: Alım, Kurutma ve Teslim Takibi",
+   "description": "Halı yıkama programı: adresten alım, etiket no, halı türü ve ölçü, yıkama ve kurutma adımları, teslim fişi, kapıda tahsilat. İlk 6 ay ücretsiz.",
+   "h1": "Halı Yıkama Programı ve Halı Takip Sistemi",
+   "lead": "Adresten alınan her halı etiket numarası, türü, ölçüsü ve lekesiyle kaydedilir; yıkamada, kurutmada ya da teslime hazır olduğu tek ekranda görünür. İlk 6 ay ücretsiz.",
+   "giris_h2": "Halı yıkamada iş, halıyı karıştırmamakla başlar",
+   "giris": [
+    "Halı yıkamanın günü servis aracının adres adres dolaşmasıyla geçer. Sabah beş evden on iki halı, iki koltuk takımı kılıfı ve bir yorgan toplanır; hepsi atölyeye gelince yıkama sırasına girer. Kışın kurutma odası dolar, bir halı dört gün asılı kalır. Müşteri aradığında “benim halı ne zaman gelecek?” sorusunun cevabı, halıya bağlanan kâğıt etikete ve ustanın hafızasına kalır. Karışan bir halı ise hem para hem müşteri kaybıdır. Halı yıkama programı her halıyı alındığı anda kayda geçirir.",
+    "Kayıt beş adımla ilerler: Teslim alındı, Yıkamada, Kurutma, Hazır, Teslim edildi. Her halının etiket numarası, türü, ölçüsü ve üzerindeki leke ya da yanık kayda yazılır. Bugünkü Teslimler ekranı hangi adrese hangi halıların döneceğini gösterir, servis aracının teslim turu buna göre çıkar. Müşteri aradığında halısının hangi adımda olduğunu kayda bakarak söylersiniz. Ödeme girilmeden kayıt kapanmaz. Metrekare ücreti, kapıda tahsilat ve giderlerin tarafı [halı yıkama muhasebe programı](/hali-yikama-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Adresten alım: etiket no, halı türü, ölçü",
+     "p": [
+      "Halı teslim alınırken müşterinin önceki kayıtları telefon numarasından bulunur, adres kayıtta durur. Her halı için halı türü (makine, yün, ipek, shaggy), ölçüsü ve etiket numarası girilir; müşterinin söylediği leke, kedi idrarı ya da yanık gibi notlar şikâyet alanına yazılır. Birden fazla halı aynı kayda kalem kalem eklenir, kalemde miktar olarak metrekare tutulur.",
+      "Teslim kontrolündeki ilk madde, halı alınırken fotoğraf çekilmesidir. Saçağı kopuk, rengi akmış ya da yıpranmış bir halı teslimde tartışma yaratmasın diye durumu alımda kayda geçer. Kayda bağlı QR etiket basılabilir."
+     ],
+     "liste": [
+      "Etiket no ile halı ayrımı",
+      "Halı türü ve ölçü",
+      "Leke, yanık ve özel not",
+      "Alımda fotoğraf",
+      "Kayda bağlı QR etiket"
+     ]
+    },
+    {
+     "h2": "Yıkama ve kurutma takibi",
+     "p": [
+      "Yıkama ve Kurutma Takibi ekranı atölyedeki bütün halıları adımlarıyla gösterir: yıkamada olanlar, kurutma odasındakiler, paketlenip hazır bekleyenler. Yoğun dönemde kurutmanın kaç gündür sürdüğü ve hangi halının sırada beklediği bir bakışta görülür.",
+      "Yıkamayı yapan usta kayda atanır, kullanılan şampuan ve leke çıkarıcı malzeme kalemi olarak eklenirse kimyasal ve malzeme stokundan düşer. Teslimden önce son kontrol maddesi işaretlenir: leke çıktı mı, halı tam kurudu mu, paketlendi mi."
+     ],
+     "liste": [
+      "Yıkamada, Kurutma, Hazır adımları",
+      "Atölyedeki halıların listesi",
+      "Usta ataması ve prim",
+      "Teslim öncesi son kontrol"
+     ]
+    },
+    {
+     "h2": "Teslim turu, teslim fişi ve imza",
+     "p": [
+      "Bugünkü Teslimler ekranı bugün dönecek halıları adresleriyle listeler; servis aracı turunu buna göre planlar. Halı hazır olduğunda müşteriye “halınız hazır, yarın getiriyoruz” mesajı gönderilebilir; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız.",
+      "Teslimde müşteriye teslim fişi verilir ve imza alınır; fiş A4, 80 mm ya da 58 mm termal yazıcıda basılır. Kâğıt şablon için [teslim tutanağı](/teslim-tutanagi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Bugünkü Teslimler listesi",
+      "Halı hazır mesajı",
+      "Teslim fişi ve müşteri imzası",
+      "A4, 80 mm ve 58 mm baskı"
+     ]
+    },
+    {
+     "h2": "Koltuk, yorgan ve kurumsal işler",
+     "p": [
+      "Halının yanında koltuk takımı, yorgan, perde ve battaniye de aynı kayda kalem olarak eklenir. Otel, ofis, okul ya da cami gibi toplu işler kurumsal müşterinin önceki kayıtlarında birikir; hangi tarihte kaç metrekare yıkandığı geçmişte görünür.",
+      "Raporlarda hangi ayda ne kadar iş geldiği, müşterilerin nereden geldiği ve ustaların iş dağılımı görünür. Sektörün diğer sayfaları için [halı yıkama sektör sayfasına](/sektor-hali-yikama.html) bakın."
+     ],
+     "liste": [
+      "Koltuk, yorgan, perde kalemleri",
+      "Kurumsal müşterinin kayıtları",
+      "Aylık iş raporu",
+      "Müşteri kaynağı raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Halı yıkama programında halılar nasıl karışmaz?",
+     "Her halıya etiket numarası verilir ve kayda türü, ölçüsü, notu ile yazılır. Kayda bağlı QR etiket de basabilirsiniz."
+    ],
+    [
+     "Kurutmada bekleyen halıları ayrı görebilir miyim?",
+     "Evet. Kurutma ayrı bir adımdır; Yıkama ve Kurutma Takibi ekranında hangi halının kaç gündür kurutmada olduğu görünür."
+    ],
+    [
+     "Metrekare ücreti nasıl hesaplanır?",
+     "Her halı kayda kalem olarak eklenir; miktar alanına metrekareyi, fiyat alanına birim ücreti yazarsınız. Toplam kalemlerden oluşur."
+    ],
+    [
+     "Teslimde müşteriden imza alınır mı?",
+     "Teslim fişi basılır ve müşteri imzası alınır. Teslim kontrolündeki maddeler kayıtta saklanır."
+    ],
+    [
+     "Koltuk yıkamayı da aynı programda tutabilir miyim?",
+     "Koltuk takımı, yorgan ve perde aynı kayda kalem olarak eklenir; yerinde yapılan koltuk yıkama da ayrı kayıt olarak açılabilir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "halı yıkama web sitesi",
+   "title": "Halı Yıkama Web Sitesi: Alım Talepli Hazır Halı Yıkama Sitesi",
+   "description": "Halı yıkama web sitesi: halı, koltuk ve yorgan hizmetleri, metrekare fiyatı, servis bölgesi ve adresten alım talep formu. Talep panelinize düşer.",
+   "h1": "Halı Yıkama Web Sitesi",
+   "lead": "Metrekare fiyatı, hizmet verdiğiniz mahalleler, yıkama aşamaları ve “halımı alın” formu hazır gelen halı yıkama sitesi. Alım talebi panelinize düşer.",
+   "giris_h2": "Halı yıkatacak kişi sitede neyi merak eder?",
+   "giris": [
+    "Halısını yıkatmak isteyen kişi üç şeyi bilmek ister: halıyı evimden alıyorlar mı, metrekaresi kaç lira ve ne zaman geri gelir. Bir de halısının nasıl yıkanacağını merak eder, çünkü pahalı bir yün ya da ipek halıyı herkese vermek istemez. Halı yıkama web sitesi bu soruları ilk ekranda cevaplar: hizmet bölgesi, fiyat listesi, teslim süresi ve yıkama aşamaları. Sayfanın her yerinde de alım talebi ve arama düğmesi bulunur.",
+    "Site halı yıkamanızın paneline bağlıdır. Ziyaretçi formda adresini, kaç halı olduğunu ve uygun alım gününü yazar; talep panelde listelenir. Siz servis aracının güzergâhına göre alım gününü kesinleştirip kayda çevirirsiniz. Talep kendiliğinden onaylanmaz, alım turunu siz planlarsınız. Aynı mahalleden gelen talepleri aynı güne toplamak servis aracının yakıtını da, şoförün gününü de kısaltır. Halının alındıktan sonra atölyede nasıl takip edildiği [halı yıkama programı](/hali-yikama-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve metrekare fiyatları",
+     "p": [
+      "Makine halısı, yün ve el dokuması halı, shaggy, koltuk yıkama, yorgan, perde ve battaniye gibi hizmetleri ayrı kartlarla gösterirsiniz. Her kartta metrekare ya da adet fiyatını yazabilir, açıklamaya teslim süresini eklersiniz. Fiyatı değiştirmek için panelde düzenleyip kaydetmeniz yeterlidir.",
+      "Otel, ofis ve okul gibi kurumsal işler için ayrı bir bölüm açabilirsiniz. Toplu işlerde fiyatın görüşmeyle belirlendiğini yazmak, kurumsal müşteriyi forma yönlendirir. Kurum adına gelen talep de panelde aynı listeye düşer."
+     ],
+     "liste": [
+      "Halı türüne göre hizmet kartları",
+      "Metrekare ya da adet fiyatı",
+      "Teslim süresi notu",
+      "Kurumsal işler bölümü"
+     ]
+    },
+    {
+     "h2": "Yıkama aşamaları ve servis bölgesi",
+     "p": [
+      "Halının ön temizlik, şampuanlı yıkama, durulama, kurutma ve paketleme aşamalarını kendi fotoğraflarınızla anlatan bir bölüm müşterinin güvenini artırır. Temadaki örnek görseller yerine kendi atölyenizin, kurutma odanızın ve servis aracınızın fotoğraflarını koyarsınız.",
+      "Ücretsiz alım ve teslim yaptığınız mahalleleri ayrı bir bölümde listelersiniz; uzak semtler için ek ücret alıyorsanız bunu da aynı yerde belirtirsiniz. Haritada atölyenizin yeri görünür, müşteri isterse halısını kendisi de getirebilir."
+     ],
+     "liste": [
+      "Yıkama aşamaları bölümü",
+      "Kendi fotoğraflarınızla galeri",
+      "Alım yapılan mahalleler",
+      "Harita ve atölye adresi"
+     ]
+    },
+    {
+     "h2": "Mobilde alım talebi",
+     "p": [
+      "Halı yıkama müşterisi çoğunlukla telefondan bakar. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve alım talebi düğmesi. Formda adres, halı sayısı ve uygun gün sorulur; alanları işinize göre düzenlersiniz. Halı türünü ya da yaklaşık ölçüsünü de sormak isterseniz yeni alan eklersiniz.",
+      "Talep geldiğinde müşteriye “talebiniz alındı” mesajı, alım günü kesinleşince de bilgi mesajı gönderebilirsiniz. Mesaj kanallarının ayrıntısı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Mobilde alttan arama ve alım talebi",
+      "Adres, halı sayısı, gün alanları",
+      "Talep alındı mesajı",
+      "Mobil menü ve alt bilgi düzenlenir"
+     ]
+    },
+    {
+     "h2": "Kampanya, alan adı ve yasal metinler",
+     "p": [
+      "Sezon başında “ikinci halıya indirim” gibi kampanyaları sitede duyurabilir, kupon kodu tanımlayabilirsiniz. Kampanyanın süresi bitince bölümü kapatmanız yeterlidir. Sitede canlı destek sohbeti açarsanız müşterinin sorularını panelden cevaplarsınız.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK aydınlatma metni ve çerez bildirimi hazır gelir. Sayfa başlıkları ve SEO alanları her sayfada ayrıdır. Sektörün diğer sayfaları için [halı yıkama sektör sayfası](/sektor-hali-yikama.html)."
+     ],
+     "liste": [
+      "Kampanya ve kupon",
+      "Canlı destek sohbeti",
+      "Kendi alan adınız",
+      "KVKK, çerez ve SEO alanları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Halı yıkama web sitesinden gelen alım talebi nereye düşer?",
+     "Panelinize. Talep adres, halı sayısı ve istenen günle listelenir; siz alım gününü kesinleştirip kayda çevirirsiniz."
+    ],
+    [
+     "Metrekare fiyatlarını kendim değiştirebilir miyim?",
+     "Evet. Hizmet kartlarındaki fiyat ve açıklamalar panelden değiştirilir, kaydettiğiniz anda sitede görünür."
+    ],
+    [
+     "Hangi mahallelere hizmet verdiğimi nasıl gösteririm?",
+     "Servis bölgesi bölümüne mahalle ve ilçeleri yazarsınız. Harita da iletişim bölümünde yer alır."
+    ],
+    [
+     "Kendi atölye fotoğraflarımı koyabilir miyim?",
+     "Evet. Temadaki örnek görseller yerine kendi fotoğraflarınızı her bölüme panelden yüklersiniz."
+    ],
+    [
+     "Sitede telefon numaram görünür mü?",
+     "Arama düğmeleri numaranızı taşır; ziyaretçi dokunarak sizi arar. Yıkama tesisinin adresi ve teslim alma saatleri iletişim bölümünde durur."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "halı yıkama muhasebe programı",
+   "title": "Halı Yıkama Muhasebe Programı: Kapıda Tahsilat ve Gider",
+   "description": "Halı yıkama muhasebe programı: metrekare ücreti, kapıda nakit tahsilat, kurumsal müşteri ödemeleri, şampuan ve yakıt gideri, usta primi ve aylık rapor.",
+   "h1": "Halı Yıkama Muhasebe ve Kasa Programı",
+   "lead": "Teslimde kapıda alınan para, kurumsal müşterinin ay sonu ödemesi, şampuan, yakıt ve kurutma gideri aynı panelde. Sezon sonunda neyin kâr bıraktığı belli olur.",
+   "giris_h2": "Halı yıkamada para kapıda alınır, gider atölyede çıkar",
+   "giris": [
+    "Halı yıkamada tahsilatın çoğu teslim anında, servis aracının şoförü tarafından kapıda yapılır. Bir gün içinde on adrese halı dönerse on ayrı nakit ya da havale gelir; akşam şoförün getirdiği paranın listeyle tutup tutmadığı kontrol edilmelidir. Kurumsal müşteriler ise ay sonunda faturayla öder. Gider tarafında şampuan ve leke çıkarıcı, su ve elektrik, kurutma odasının ısıtması, servis aracının yakıtı ve personel maaşı vardır. Sezonluk bir iş olduğu için kışın gelen para yazın gideri karşılar.",
+    "Panelde ödeme, her müşterinin halı kaydının içinde ayrı ayrı alınır: kayıt Teslim edildi adımına gelmeden tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Ödeme girilmeden kayıt kapanmaz, böylece kapıda alınıp unutulan para kalmaz. Giderleri de aynı yere girdiğinizde ay ay kâr-zarar çıkar; yoğun sezonda kazanılanın sakin aylara ne kadar yettiğini önceden görürsünüz. Halının alımı, yıkama ve kurutma takibi [halı yıkama programı](/hali-yikama-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Metrekare ücreti ve kapıda tahsilat",
+     "p": [
+      "Her halı kayda kalem olarak eklenir; miktar metrekare, fiyat birim ücrettir. Koltuk ve yorgan gibi işler adet olarak girilir, toplam kalemlerden çıkar. Teslimde nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrı görünür.",
+      "Gün sonunda kasa sayımı yapılır, panel beklenen tutarı ve farkı gösterir. İstenirse müşteriye tahsilat makbuzu verilir; boş şablon için [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Metrekare ve adet kalemleri",
+      "Nakit, kart, havale ayrımı",
+      "Gün sonu kasa sayımı",
+      "Teslimde kalan tutar"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteri ve alacak takibi",
+     "p": [
+      "Otel, okul, ofis ve cami gibi kurumların her teslimi kurumun adıyla açılan bir kayıttır ve ay sonunda toplu tahsil edilir. O güne kadar teslimler ödemesi kalan filtresinde durur; havale geldiğinde ödemeyi ilgili kayıtlara işlersiniz.",
+      "Vadeli çek ya da senet alırsanız çek-senet portföyünde vadesiyle izlenir. Bir kurumun bütün yıkamaları ve ödemeleri kayıtlarında tarih sırasıyla durduğu için mutabakat da kolaylaşır. E-fatura veya e-arşiv için fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü",
+      "Fatura entegratörünüze aktarılır"
+     ]
+    },
+    {
+     "h2": "Kimyasal, enerji ve araç giderleri",
+     "p": [
+      "Şampuan, leke çıkarıcı, ambalaj naylonu ve benzeri malzemeler kimyasal ve malzeme stokunda tutulur; azalan ürün için uyarı alırsınız. Malzeme alımı gider olarak girilir; hangi ay ne kadar kimyasal harcandığı raporda görünür.",
+      "Su, elektrik, kurutma ısıtması, servis aracının yakıtı ve bakımı, kira gibi giderler kategoriyle kaydedilir, sabit olanlar bir kez tanımlanır. Kasa, banka ve POS hesapları ayrı tutulur; banka ekstresi CSV olarak içe aktarılabilir."
+     ],
+     "liste": [
+      "Kimyasal ve malzeme stoku",
+      "Enerji ve yakıt giderleri",
+      "Sabit giderler",
+      "Havale hareketlerinin ekstreden aktarımı"
+     ]
+    },
+    {
+     "h2": "Usta primi, sezon raporu ve müşavir",
+     "p": [
+      "Yıkama ustalarının ve servis şoförünün primi tamamlanan kayıtlardan hesaplanır, oranı siz belirlersiniz. Kâr-zarar ve nakit akışı raporu ay ay görünür; yoğun ve sakin ayları karşılaştırıp bütçe ve hedef girebilirsiniz.",
+      "Resmi kayıtlar ve beyannameler için mali müşavirinizle çalışmaya devam edersiniz. Ona salt okunur erişim bağlantısı verir ya da aylık Excel paketini gönderirsiniz; KDV raporu da bu pakette yer alır."
+     ],
+     "liste": [
+      "Usta ve şoför primi",
+      "Aylık kâr-zarar",
+      "Nakit akışı ve bütçe",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Halı yıkama muhasebe programında şoförün topladığı para nasıl kontrol edilir?",
+     "Her teslimde tahsilat kayıtta girilir. Gün sonunda kasa sayımı yapılır; panel beklenen nakdi ve farkı gösterir."
+    ],
+    [
+     "Kurumsal müşterinin borcunu nasıl izlerim?",
+     "Kurumun her teslimi ayrı bir kayıt olarak durur; ay sonunda ödeyecek kurumun teslimleri ödemesi kalan filtresinde listelenir. Kurumun adıyla arayınca yalnız onun bekleyen teslimlerini görürsünüz."
+    ],
+    [
+     "Kurutma için harcanan enerjiyi gider olarak girebilir miyim?",
+     "Elektrik, doğalgaz ve benzeri giderleri kategoriyle girersiniz; raporda kategori bazında toplanır."
+    ],
+    [
+     "Sezon boyunca hangi ayın kârlı olduğunu görebilir miyim?",
+     "Kâr-zarar ve nakit akışı raporu ay ay gelir ve gideri gösterir; ayları karşılaştırabilirsiniz."
+    ],
+    [
+     "Program resmi muhasebe yerine geçer mi?",
+     "Hayır. Günlük kasa, alacak ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "k": "klima",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "klima servis takip programı": 0,
+   "klima servis programı": 0,
+   "klima servisi programı": 0,
+   "klima servisi yazılımı": 0,
+   "klima montaj takip programı": 0,
+   "klima bakım takip programı": 0
+  },
+  "web": {
+   "klima servisi web sitesi": 0,
+   "klima web sitesi": 0,
+   "klima servisi sitesi": 0
+  },
+  "muh": {
+   "klima servisi muhasebe programı": 0,
+   "klima servisi ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "klima servis takip programı",
+   "title": "Klima Servis Takip Programı: Montaj, Bakım ve Gaz Dolumu",
+   "description": "Klima servis takip programı: montaj ve keşif, yıllık bakım, gaz basıncı ve drenaj kontrol listesi, işlem fotoğrafı, teknisyen ekranı. İlk 6 ay ücretsiz.",
+   "h1": "Klima Servis Takip Programı",
+   "lead": "Yaz başındaki montaj yoğunluğu, “soğutmuyor” çağrıları ve bahar bakımları tek panelde. Teknisyen kontrol listesini sahada doldurur, siz günün işlerini ofisten dağıtırsınız.",
+   "giris_h2": "Klima servisinde haziran neden zor geçer?",
+   "giris": [
+    "Klima işi havaya bağlıdır. Mayısta bakım ve montaj talepleri başlar, ilk sıcak haftada ise telefon “klima soğutmuyor”, “su damlatıyor”, “hata kodu veriyor” diye çalmaya başlar. Aynı günlerde mağazadan satılan cihazların montajı, apartman yönetiminin istediği dış ünite yer değişikliği ve gaz eksiği şikâyetleri üst üste gelir. Hangi montajın keşfi yapıldı, hangi müşteriye gaz dolumu sözü verildi, kimin cihazı garantide, defterle izlemek zorlaşır.",
+    "OnlineKaydet’in klima servis takip programında her talep bir servis kaydıdır: müşteri, adres, cihaz, arıza, randevu ve teknisyen. Kayıt “Yeni iş, Teknisyen atandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme girilmeden kapanmaz. Montaj, bakım ve arıza aynı takvimde ama ayrı iş türü olarak görünür; ofisteki kişi telefonda konuşurken kaydı açar, teknisyen hangi gün hangi ilçede olduğunu kendi ekranından izler. Paranın tarafı [klima servisi muhasebe sayfasında](/klima-muhasebe-programi.html)."
+   ],
+   "bolumler": [
+    {
+     "h2": "Montaj, bakım ve arıza aynı takvimde",
+     "p": [
+      "“Günün işleri” ekranında her teknisyenin günü ayrı görünür. Montaj, boru çekimi ve vakum yüzünden uzun sürer; bakım ve gaz kontrolü kısadır. İşi randevu saatiyle girdiğinizde bir montajın arasına sığmayacak işi başka teknisyene verirsiniz.",
+      "Montaj öncesi keşifte boru uzunluğu, dış ünite yeri ve elektrik hattı notu kayda yazılır. Daikin, Mitsubishi Electric, Samsung, LG, Arçelik, Vestel, Bosch ya da Airfel gibi markayı katalogdan seçer, model ve seri numarasını girersiniz; aynı müşterinin evinde birden çok cihaz varsa her biri ayrı kayıtlı kalır."
+     ],
+     "liste": [
+      "Teknisyen bazında günlük ve haftalık takvim",
+      "Keşif notu: boru uzunluğu, dış ünite yeri",
+      "Marka, model ve seri numarası",
+      "Bir müşteride birden çok cihaz",
+      "İptal edilen randevular ayrı durumda"
+     ]
+    },
+    {
+     "h2": "Sahada kontrol listesi ve fotoğraf",
+     "p": [
+      "Klima servis kontrol listesi kayıtla gelir: filtre temizliği, gaz basıncı kontrolü, drenaj hattı, iç ve dış ünite temizliği, elektrik bağlantıları. Teknisyen maddeleri telefonundan işaretler; ofiste hangi maddenin boş kaldığını görürsünüz.",
+      "Fotoğraf adımı açıkken teknisyen işe başlarken ve bitirirken çeker. Dış ünitenin askı aparatı, drenaj hortumunun çıkışı ya da kirli evaporatör sonradan çıkabilecek tartışmalarda kayıtta durur. Müşteri servis formunu telefon ekranında imzalar. Saha ekranının ayrıntısı [usta uygulaması](/usta-uygulamasi.html) sayfasında."
+     ],
+     "liste": [
+      "Filtre, drenaj ve ünite temizliği maddeleri",
+      "Gaz basıncı ve elektrik bağlantı kontrolü",
+      "İşlem öncesi ve sonrası fotoğraf",
+      "Müşteri imzalı servis formu"
+     ]
+    },
+    {
+     "h2": "Bahar bakımı için hatırlatma",
+     "p": [
+      "Klimasını yılda bir temizleten müşteri, sıcaklar başlamadan aranırsa işi size verir. Panel son bakımın üzerinden belirlediğiniz süre geçen müşterileri listeler. Seçtiklerinize gönderilen mesajdaki bağlantıya dokunan müşteri uygun zaman aralığını işaretler ve servis kaydı açılır.",
+      "Böylece nisan ve mayıs aylarını bakımla doldurur, hazirandaki arıza yoğunluğuna daha boş bir takvimle girersiniz. Garantisi bitmek üzere olan cihazlar için de hatırlatma gönderebilirsiniz. Mesaj kanalları [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında anlatılır."
+     ],
+     "liste": [
+      "Bakım zamanı gelen müşteri listesi",
+      "Mesajdaki bağlantıdan tek dokunuşla talep",
+      "Garanti bitiş hatırlatması",
+      "Hatırlatma istemeyen müşteriyi dışarıda tutma"
+     ]
+    },
+    {
+     "h2": "Kart arızası, atölye ve teslim",
+     "p": [
+      "İnverter kart ya da iç ünite elektronik arızasında kartı atölyeye almanız gerekir. Servis kaydını atölyeye aldığınızda fiş numarası verilir, parçanın durumu yazılır ve müşteri imzalar; fiş A4, 80 mm ya da 58 mm termal yazıcıdan çıkar. İç ünitenin altına yapıştırdığınız cihaz QR etiketini okutan müşteri garanti durumunu ve servis geçmişini görür, formdan talep bırakır.",
+      "Saha takibinde müşteri telefonunu teknisyenden gizleyebilir, işi bitiren teknisyeni müşteriye puanlatabilirsiniz. Tüm klima akışı [klima sektör sayfasında](/sektor-klima.html) özetlenir."
+     ],
+     "liste": [
+      "Atölye fişi ve müşteri imzası",
+      "Termal ya da A4 çıktı",
+      "Cihaz QR etiketinden servis talebi",
+      "Teknisyen puanlama ve numara maskeleme"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Klima servis takip programında montaj ile arızayı ayırabilir miyim?",
+     "Evet. İş türünü kayıtta seçersiniz; montaj, bakım ve arıza aynı takvimde ama ayrı iş olarak görünür. Raporlarda iş türüne göre sayıları görürsünüz."
+    ],
+    [
+     "Bir evde üç klima varsa nasıl kaydederim?",
+     "Müşteri kartına her cihazı ayrı ekler, marka, model ve seri numarasını yazarsınız. Servis kaydı hangi cihaz için açıldıysa geçmiş o cihazın altında birikir."
+    ],
+    [
+     "Gaz basıncı kontrolünün yapıldığını nereden bilirim?",
+     "Kontrol listesindeki “Gaz basıncı kontrolü” maddesi teknisyen tarafından işaretlenir ve servis formunda yer alır. Boş kalan madde ofisten görünür."
+    ],
+    [
+     "Bakım hatırlatması hangi kanaldan gider?",
+     "SMS, WhatsApp ya da e-posta ile, kendi sağlayıcınızı panele bağladığınızda gider. Mesaj metni hazırdır ve düzenlenebilir."
+    ],
+    [
+     "Teknisyen müşterinin numarasını görmeden arayabilir mi?",
+     "Saha takibinde numara maskeleme açıksa teknisyen numarayı kısmen gizli görür, aramayı panel üzerinden yapar."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "klima servisi web sitesi",
+   "title": "Klima Servisi Web Sitesi: Montaj ve Bakım Talep Formlu Site",
+   "description": "Klima servisi web sitesi: montaj, bakım, gaz dolumu ve arıza hizmetleri, markalar, talep formu ve mobilde arama düğmesi. Talepler panelinize düşer.",
+   "h1": "Klima Servisi Web Sitesi",
+   "lead": "Montaj, bakım, gaz dolumu ve arıza hizmetleriniz, çalıştığınız markalar ve talep formu hazır gelir. Sezon başında ziyaretçi telefonundan tek dokunuşla ulaşır.",
+   "giris_h2": "Klima servisi sitesine kim, ne zaman girer?",
+   "giris": [
+    "Klima sitesinin ziyaretçisi mevsime göre değişir. Baharda gelen kişi bakım fiyatını ve boş gün sorar; yeni klima alan kişi montajın ne kadar sürdüğünü, boru uzatma ücretini ve dış ünitenin nereye konacağını merak eder. Temmuzdaki ziyaretçi ise klimasının soğutmadığını yazar ve hemen ulaşmak ister. Sitenin bu üç kişiyi ayrı ayrı karşılaması, telefonda aynı soruları tekrar tekrar cevaplamanızı da azaltır. Montaj fotoğrafları ise kararsız ziyaretçiyi ikna eder.",
+    "OnlineKaydet’in klima servisi teması montaj, bakım ve arıza hizmetlerini ayrı kartlarda gösterir, arama düğmesini ve talep formunu ilk ekranda tutar. Formdan gelen talep [klima servis takip programındaki](/klima-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip servis kaydına çevirir, teknisyene ve güne atarsınız. Her bölümün yazısını, yazı tipini ve görselini panelden siz değiştirirsiniz; sezona göre ana sayfadaki duyuruyu bakımdan arızaya çevirmek birkaç dakikanızı alır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Montaj, bakım ve gaz dolumu ayrı anlatılır",
+     "p": [
+      "Hizmetler bölümünde montaj, demontaj ve taşıma, periyodik bakım, gaz dolumu ve arıza onarımı ayrı kartlarda yer alır. Montaj kartında standart montaja neyin dahil olduğunu, fazla boru metresinin nasıl ücretlendiğini yazmanız, sonradan çıkan fiyat tartışmasını azaltır.",
+      "Markalar bölümünde bakımını yaptığınız cihazları gösterirsiniz. Yetkili olmadığınız markada “yetkili servis” ifadesi yerine “montaj ve bakımını yaptığımız markalar” gibi bir başlık kullanmanız önerilir."
+     ],
+     "liste": [
+      "Montaj, bakım, gaz dolumu, arıza kartları",
+      "Montaja dahil olanlar açıklaması",
+      "Markalar bölümü",
+      "Sezon kampanyası için düzenlenebilir alan"
+     ]
+    },
+    {
+     "h2": "Talep formu: cihaz sayısı ve iş türü",
+     "p": [
+      "Formda ziyaretçi adını, telefonunu, adresini, iş türünü (montaj, bakım, arıza) ve isterse cihaz markasıyla notunu yazar. Bir evde birden çok klimanın bakımı için not alanına cihaz sayısını yazmak, teknisyenin süreyi baştan hesaplamasını sağlar.",
+      "Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir. Canlı destek sohbetiyle “bu hafta montaja gelir misiniz?” gibi soruları formdan önce yanıtlarsınız."
+     ],
+     "liste": [
+      "İş türü seçilen kısa talep formu",
+      "Mobil alt çubukta arama ve talep",
+      "Canlı destek sohbeti",
+      "Talepler panelde servis kaydına çevrilir"
+     ]
+    },
+    {
+     "h2": "Yaptığınız montajların fotoğrafları",
+     "p": [
+      "Klima müşterisi dış ünitenin cepheye nasıl asıldığına, boruların nasıl gizlendiğine bakar. Galeri bölümüne kendi montaj fotoğraflarınızı yüklersiniz; temadaki örnek görseller sizinkilerle değişir.",
+      "Hakkımızda bölümünde ekibinizi ve hizmet verdiğiniz ilçeleri, iletişim bölümünde harita ve çalışma saatlerini gösterirsiniz. Sayfa başlıkları ve açıklamaları SEO alanlarından düzenlenir."
+     ],
+     "liste": [
+      "Kendi montaj fotoğraflarınızla galeri",
+      "Hizmet verilen ilçeler ve harita",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK ve çerez metinleri hazır"
+     ]
+    },
+    {
+     "h2": "Klima satışı yapıyorsanız",
+     "p": [
+      "Cihaz satışı da yapıyorsanız mağaza bölümünü açarsınız: ürün sayfası, sepet, “Hesabım” ve sipariş takibi gelir. Klima ile montajı paket olarak satmak, kampanya ya da kupon tanımlamak panelden yapılır; stok azaldığında uyarı alırsınız.",
+      "Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölüm düzenlenir. Alan adınızı panelden bağlarsınız. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına, kampanya seçenekleri için [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet ve Hesabım",
+      "Klima ve montaj paketi",
+      "Kampanya, kupon ve stok uyarısı",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Klima servisi web sitesinde montaj fiyatını gösterebilir miyim?",
+     "Evet. Montaj kartına standart montaj fiyatını ve nelerin dahil olduğunu yazarsınız. Fiyatı panelden istediğiniz an değiştirirsiniz."
+    ],
+    [
+     "Sezon kampanyasını sitede nasıl duyururum?",
+     "Ana sayfadaki duyuru alanının yazısını ve görselini panelden değiştirirsiniz. Mağaza açıksa kupon ya da sepet indirimi de tanımlayabilirsiniz."
+    ],
+    [
+     "Ziyaretçi talep bıraktığında bana bildirim gelir mi?",
+     "Talep panelinize düşer ve talepler listesinde görünür. Kontrol edip servis kaydına çevirir, teknisyene atarsınız."
+    ],
+    [
+     "Sitede klima satıp montajını da yapabilir miyim?",
+     "Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir. Montajı ayrı ürün ya da paket olarak ekleyebilirsiniz."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü, alt bilgi ve altta sabit çubuk vardır. Çubukta arama ve talep düğmesi bulunur; ikisi de panelden düzenlenir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "klima servisi muhasebe programı",
+   "title": "Klima Servisi Muhasebe Programı: Montaj, Parça ve Kasa",
+   "description": "Klima servisi muhasebe programı: montaj ve bakım tahsilatı, gaz ve bakır boru gideri, döviz kuru, bayi cari hesabı, sezon nakit akışı. İlk 6 ay ücretsiz.",
+   "h1": "Klima Servisi Muhasebe ve Kasa Programı",
+   "lead": "Montaj, bakım, gaz dolumu ve parça tahsilatı servis kaydından kasaya geçer. Bayiye borcunuz, dövizli cihaz alımları ve kış aylarının giderleri aynı raporda.",
+   "giris_h2": "Klima servisinin kasası yaz ile kış arasında nasıl değişir?",
+   "giris": [
+    "Klima servisinin geliri mayıs ile ağustos arasına sıkışır. Montaj işçiliği, ek bakır boru ve kablo, gaz dolumu, bakım ve kart onarımı aynı aylarda kasaya girer. Kışın iş azalır ama teknisyen maaşı, araç masrafı, kira ve sezon öncesi alınan cihaz stokunun ödemesi devam eder. Cihazı dövize bağlı fiyatla alıp liraya satıyorsanız, kur farkı da kârı sessizce eritir. Bu yüzden klima servisinde aylık değil, yıllık düşünmek gerekir.",
+    "OnlineKaydet’te tahsilat servis kaydında yapılır: yedek parça ve işçilik kalemleri yazılır, ödeme alınmadan kayıt “Tamamlandı” olmaz. Nakit, kart ve havale ayrı görünür; kalan tutar kayıtta durur ve gün sonunda kasa sayımıyla paneldeki toplamı karşılaştırırsınız. Kaydın sahadaki tarafı [klima servis takip programı](/klima-servis-takip-programi.html) sayfasındadır; bu sayfa giren ve çıkan parayı, bayiye borcu ve müşavirle çalışmayı anlatır. Mağaza üzerinden gelen montajların parası ayrı takip edilir, bayi ödemeleri cari hesapta toplanır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Montaj ve bakım tahsilatı",
+     "p": [
+      "Her serviste iki hesap kalemi vardır: yedek parça ve işçilik. Montajda standart işçiliğin yanına fazla boru metresi, gaz ve askı aparatı parça olarak eklenir; müşteri neye ne ödediğini görür, siz malzemeden ne kazandığınızı.",
+      "Mağaza satışından gelen montajlarda bedel mağazadan toplu ödenebilir. Mağazayı cari hesap olarak açar, montajları bu cariye borç olarak işler ve ödemesi geldiğinde kapatırsınız; cari yaşlandırma raporu kaç gündür beklediğini gösterir."
+     ],
+     "liste": [
+      "Yedek parça ve işçilik kalemleri",
+      "Nakit, kart ve havale ayrımı",
+      "Kalan tutar ve borçlu müşteri listesi",
+      "Mağaza ve bayi için cari hesap",
+      "Alacak yaşlandırma"
+     ]
+    },
+    {
+     "h2": "Dövizli cihaz alımı ve stok",
+     "p": [
+      "Sezon öncesi cihaz alıyorsanız fatura çoğu zaman döviz üzerinden gelir. Panel güncel TCMB döviz kurunu gösterir ve dövizli tutarı liraya çevirir; ödeme gününden önce bayiye olan borcunuzun lira karşılığını bu kurla hesaplarsınız.",
+      "Gaz tüpü, bakır boru ve kablo gibi malzemeler stokta tutulur; azalan malzeme için uyarı alırsınız. Alımlar gider olarak, satılan cihazlar gelir olarak işlenir ve kâr-zarar raporuna yansır."
+     ],
+     "liste": [
+      "TCMB döviz kuru",
+      "Döviz tutarını liraya çevirme",
+      "Gaz, boru ve kablo stoku",
+      "Azalan stok uyarısı"
+     ]
+    },
+    {
+     "h2": "Kış aylarını önceden görmek",
+     "p": [
+      "Kira, maaş, araç ve depo giderlerini sabit gider olarak bir kez tanımlarsınız. Nakit akışı raporu, yaz gelirinin kış aylarını karşılayıp karşılamadığını ay ay gösterir; bütçe ve hedef ekranında sezon için ciro hedefi koyar, gerçekleşeni izlersiniz.",
+      "Kasa, banka ve POS hesaplarını ayrı tutar, virmanla para aktarırsınız. Banka ekstresini CSV olarak içe aktarmak havaleleri eşleştirmeyi hızlandırır. Bayiye verdiğiniz çek ve senetler için [çek senet takip programı](/cek-senet-takip-programi.html) sayfasına bakın."
+     ],
+     "liste": [
+      "Sabit gider tanımı",
+      "Nakit akışı ve kâr-zarar",
+      "Bütçe ve sezon hedefi",
+      "Banka ekstresi içe aktarma",
+      "Çek ve senet portföyü"
+     ]
+    },
+    {
+     "h2": "Mali müşavir ve fatura",
+     "p": [
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize salt okunur erişim bağlantısı açarsınız. Kapanan dönemi kilitlersiniz, geriye dönük değişiklik yapılmaz.",
+      "E-fatura ya da e-arşiv kullanıyorsanız fatura servis kaydından hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu, dönem kilidi",
+      "Faturanın entegratöre aktarılması"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Klima servisi muhasebe programında montaj malzemesi nasıl yazılır?",
+     "Servis kaydında fazla boru, gaz ve askı aparatı yedek parça kalemine, montaj emeği işçilik kalemine yazılır. Raporda iki kalem ayrı toplanır."
+    ],
+    [
+     "Dövizle aldığım cihazların lira karşılığını görebilir miyim?",
+     "Panel güncel TCMB kurunu gösterir ve döviz tutarını liraya çevirir. Bayiden alımları gider olarak işler, ödeme öncesi lira karşılığını bu kurla hesaplarsınız."
+    ],
+    [
+     "Mağazanın ödediği montajları nasıl takip ederim?",
+     "Mağazayı cari hesap olarak açar, montajları ona borç işlersiniz. Ödeme geldiğinde cari kapanır; bekleyen alacak yaşlandırma raporunda görünür."
+    ],
+    [
+     "Kış aylarında zararda mıyım, nereden görürüm?",
+     "Sabit giderleri tanımladığınızda kâr-zarar ve nakit akışı raporu aylık görünür. Bütçe ekranında hedef ile gerçekleşeni karşılaştırırsınız."
+    ],
+    [
+     "E-faturayı panelden kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır; resmileşme entegratör üzerinden olur."
+    ]
+   ]
+  }
+ }
+}

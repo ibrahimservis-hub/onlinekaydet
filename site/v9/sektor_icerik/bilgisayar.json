@@ -1,0 +1,295 @@
+{
+ "k": "bilgisayar",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "bilgisayar servis programı": 10,
+   "bilgisayar tamir programı": 10,
+   "bilgisayar servis takip programı": 0,
+   "bilgisayar teknik servis programı": 0,
+   "bilgisayar servisi yazılımı": 0,
+   "bilgisayar teknik servis takip programı": 0
+  },
+  "web": {
+   "bilgisayar servisi web sitesi": 0,
+   "bilgisayar tamir web sitesi": 0,
+   "bilgisayar servisi sitesi": 0
+  },
+  "muh": {
+   "bilgisayar servisi muhasebe programı": 0,
+   "bilgisayarcı muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "bilgisayar servis programı",
+   "title": "Bilgisayar Servis Programı: Tamir, Teslim ve Teknisyen Takibi",
+   "description": "Bilgisayar servis programı: dizüstü ve masaüstü tamir kaydı, seri no, aksesuar teslim listesi, yedek onayı, atölye fişi ve QR etiket. İlk 6 ay ücretsiz.",
+   "h1": "Bilgisayar Servis ve Tamir Takip Programı",
+   "lead": "Tezgâha gelen dizüstü, ofiste kurulan ağ ve evde çözülen yazılım sorunu aynı panelde. Cihazın şarj aleti, çantası ve dış durumu teslim alırken kayda girer.",
+   "giris_h2": "Bilgisayar servisinde en çok ne kaybolur?",
+   "giris": [
+    "Bilgisayar servisine gelen her cihazın yanında küçük ama önemli ayrıntılar vardır: şarj aleti, çanta, fare, kasanın köşesindeki ezik, müşterinin “fotoğraflarım silinmesin” uyarısı. Tezgâhta beş dizüstü yan yana beklerken hangisinin şarj aletiyle geldiği, hangisine format onayı alındığı unutulursa iş teslimde tartışmaya döner. Bir de ofis müşterileri vardır: yazıcısı ağdan düşen muhasebe bürosu, sunucusu yavaşlayan küçük firma, kurulum bekleyen yeni bilgisayarlar. Hepsi aynı günün içinde.",
+    "OnlineKaydet’in bilgisayar servis programında her iş bir servis kaydıdır: müşteri, adres, cihaz, arıza, randevu ve teknisyen birlikte tutulur. Kayıt “Yeni iş, Teknisyen atandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme girilmeden kapanmaz. Tezgâha alınan cihaz atölye fişiyle, ofiste yapılan iş saha kaydıyla izlenir. Tahsilatın ayrıntısı [bilgisayar servisi muhasebe sayfasında](/bilgisayar-muhasebe-programi.html) anlatılır. Kayda takılan parça stoktan düşer; müşteri aradığında cihazın hangi adımda olduğunu fiş numarasıyla hemen bulursunuz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Teslim alırken: dış durum, aksesuar, yedek onayı",
+     "p": [
+      "Bilgisayar servis kontrol listesi kayıtla gelir: şifre ve yedek bilgisinin alındığı, cihazın dış durum fotoğrafının çekildiği, aksesuar teslim listesinin yazıldığı ve test sonrası teslim edildiği işaretlenir. Müşteri verisinin yedeklenip yedeklenmeyeceği baştan konuşulup kayda geçer; formatlanan diskte sonradan sorun çıkmaz.",
+      "Apple, Samsung, Lenovo, HP, Dell, Asus, Huawei ya da Xiaomi gibi markayı katalogdan seçer, model ve seri numarasını yazarsınız. Müşterinin önceki tamirleri kartında durur; aynı menteşe ikinci kez kırıldığında geçmişte ne yapıldığı görünür."
+     ],
+     "liste": [
+      "Şifre ve yedek bilgisi işareti",
+      "Dış durum fotoğrafı",
+      "Aksesuar teslim listesi",
+      "Marka, model ve seri numarası",
+      "Test sonrası teslim maddesi"
+     ]
+    },
+    {
+     "h2": "Atölye fişi, cihaz etiketi ve tezgâh düzeni",
+     "p": [
+      "Cihazı teslim aldığınızda servis kaydını atölyeye alırsınız: fiş numarası verilir, dış durum ve yanında gelenler yazılır, müşteri imzalar. Fiş A4, 80 mm ya da 58 mm termal yazıcıdan çıkar; müşteri cihazı almaya fişle gelir.",
+      "Kurumsal müşterilerin bilgisayarlarına cihaz QR etiketi yapıştırabilirsiniz: etiketi telefonla okutan çalışan cihazın marka, model ve garanti bilgisini, son servis kayıtlarını görür ve kısa bir formla arıza bildirir; talep panelinize düşer. Atölyedeki işler teknisyenin ekranında ayrı listelenir, iş bittiğinde kayıt “hazır, teslim bekliyor” olarak görünür. Belge örnekleri için [servis formu şablonu](/servis-formu-sablonu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Fiş numarası ve müşteri imzası",
+      "A4, 80 mm ve 58 mm çıktı",
+      "Cihaz QR etiketiyle arıza bildirimi",
+      "Hazır, teslim bekliyor durumu"
+     ]
+    },
+    {
+     "h2": "Ofis ve ev ziyaretleri",
+     "p": [
+      "Ağ kurulumu, yazıcı paylaşımı ya da yerinde yazılım desteği gibi işlerde teknisyen adrese gider. “Günün işleri” ekranında kimin hangi ofiste olduğu görünür; teknisyen “Yolda” ve “İşlemde” adımlarını telefonundan işaretler, yaptığı işi ve kullandığı malzemeyi servis formuna yazar, müşteri ekranda imzalar.",
+      "Düzenli bakım yaptığınız firmalar için bakım paketini fiyatı, süresi ve ziyaret sayısıyla tanımlarsınız; süresi dolan paket için yenileme hatırlatması gelir. Teknisyen ekranının ayrıntısı [usta uygulaması](/usta-uygulamasi.html) sayfasında."
+     ],
+     "liste": [
+      "Teknisyen bazında ziyaret takvimi",
+      "Saha servis formu ve imza",
+      "Kurumsal bakım paketi",
+      "Paket yenileme hatırlatması"
+     ]
+    },
+    {
+     "h2": "Müşteriye haber vermek",
+     "p": [
+      "Arıza tespit edildiğinde fiyatı müşteriye bildirir, onayını aldıktan sonra parçayı siparişe verirsiniz; bu bilgi kayıt notunda kalır. Cihaz hazır olduğunda müşteriye SMS, WhatsApp ya da e-posta ile haber verirsiniz; mesaj metinleri hazırdır ve düzenlenir, kendi sağlayıcınız bağlanınca gider.",
+      "Teslimden sonra müşteriye kısa bir değerlendirme mesajı gönderip teknisyeni puanlamasını isteyebilirsiniz. Akışın özeti [bilgisayar sektör sayfasında](/sektor-bilgisayar.html)."
+     ],
+     "liste": [
+      "Fiyat onayı kayıt notunda",
+      "Hazır bildirimi mesajı",
+      "Düzenlenebilir mesaj şablonları",
+      "Teknisyen puanlama"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bilgisayar servis programında şarj aletinin teslim alındığını nasıl kaydederim?",
+     "Atölye fişinde yanında gelenler yazılır ve kontrol listesindeki “Aksesuar teslim listesi” işaretlenir. Müşteri fişi imzalar, teslimde aynı liste kontrol edilir."
+    ],
+    [
+     "Müşterinin verilerini yedeklemeden format atılmasını nasıl önlerim?",
+     "Kontrol listesinde şifre ve yedek bilgisinin alındığı işaretlenir, müşterinin yedek isteği kayıt notuna yazılır. Teknisyen işe başlamadan bu notu görür."
+    ],
+    [
+     "Ofislere giden teknisyeni de izleyebilir miyim?",
+     "Evet. Saha işleri aynı takvimde teknisyen bazında görünür; teknisyen adımları telefonundan işaretler ve servis formunu müşteriye imzalatır."
+    ],
+    [
+     "Cihaza QR etiket yapıştırmak ne işe yarar?",
+     "Etiketi okutan kişi cihazın marka, model, garanti ve servis geçmişini görür, formdan arıza bildirir. Talep panelinize düşer; özellikle çok bilgisayarlı ofislerde kimin hangi cihazı bildirdiği karışmaz."
+    ],
+    [
+     "Müşteri cihazının durumunu sorduğunda ne söylerim?",
+     "Kaydı fiş numarası ya da telefonla bulursunuz; hangi adımda olduğu, fiyat onayı ve teknisyen notu tek ekranda görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "bilgisayar servisi web sitesi",
+   "title": "Bilgisayar Servisi Web Sitesi: Tamir Talep Formlu Hazır Site",
+   "description": "Bilgisayar servisi web sitesi: dizüstü ve masaüstü tamir hizmetleri, kurumsal destek, talep formu, mobilde arama düğmesi ve isteğe bağlı mağaza.",
+   "h1": "Bilgisayar Servisi Web Sitesi",
+   "lead": "Ekran, batarya, şarj soketi ve yazılım hizmetleriniz, kurumsal destek bölümünüz ve tamir talep formu hazır gelir. Talep doğrudan servis panelinize düşer.",
+   "giris_h2": "Bilgisayarı bozulan kişi sitenizde neyi kontrol eder?",
+   "giris": [
+    "Bilgisayarı arızalanan kişinin ilk korkusu verileridir, ikincisi ne kadar süre bilgisayarsız kalacağıdır. Sitenize geldiğinde dizüstü onarımı yapıp yapmadığınızı, kendi markasına bakıp bakmadığınızı, cihazı bırakması mı yoksa sizin gelmeniz mi gerektiğini arar. Ofis sahibi ise başka bir şey sorar: düzenli bakım ve yerinde destek verip vermediğinizi. İki ziyaretçiye de ilk ekranda net bir yol göstermek gerekir. Atölyenizin nerede olduğu ve hangi saatlerde açık olduğu da bu ilk bakışta aranır.",
+    "OnlineKaydet’in bilgisayar servisi teması bireysel tamir ile kurumsal desteği ayrı bölümlerde anlatır, arama düğmesini ve talep formunu öne koyar. Formdan gelen talep [bilgisayar servis programındaki](/bilgisayar-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip servis kaydına çevirir, tezgâha ya da sahaya atarsınız. Sitenin her bölümünün yazısı, yazı tipi ve görseli panelden değişir. Kurumsal talepler de aynı listede ama ayrı işaretle görünür, kimin cihaz bırakacağını baştan bilirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tamir hizmetleri ve kurumsal destek ayrı",
+     "p": [
+      "Hizmetler bölümünde ekran değişimi, batarya ve şarj soketi, klavye ve menteşe onarımı, SSD ve bellek yükseltme, virüs temizliği ve sistem kurulumu gibi kartlar açarsınız. Her kartın başlığı, açıklaması ve görseli panelden düzenlenir.",
+      "Kurumsal bölümde ofis ağ kurulumu, yazıcı paylaşımı ve düzenli bakım hizmetinizi anlatırsınız. Ziyaretçi bireysel mi kurumsal mı olduğunu seçerek doğru forma ulaşır."
+     ],
+     "liste": [
+      "Ekran, batarya, soket ve menteşe kartları",
+      "Yükseltme ve yazılım hizmetleri",
+      "Kurumsal destek bölümü",
+      "Markalar bölümü"
+     ]
+    },
+    {
+     "h2": "Talep formu: cihaz bırakma ya da yerinde destek",
+     "p": [
+      "Formda ad, telefon, cihaz türü, marka ve sorun yazılır; ziyaretçi cihazı getireceğini ya da yerinde destek istediğini belirtir. Not alanına “veri yedeği gerekli” gibi bir uyarı eklemek, kaydı açarken bunu baştan görmenizi sağlar.",
+      "Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur, numaranız düğmenin içindedir. Canlı destek sohbetiyle “bu model için ekran var mı?” gibi soruları formdan önce yanıtlarsınız."
+     ],
+     "liste": [
+      "Cihaz bırakma ya da yerinde destek seçimi",
+      "Not alanında veri uyarısı",
+      "Mobil alt çubukta arama ve talep",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Atölye, çalışma saatleri ve yasal metinler",
+     "p": [
+      "İletişim bölümünde atölyenizin adresi, haritası ve çalışma saatleri yer alır; cihaz bırakmaya gelecek kişi kapınızı kolayca bulur. Galeriye tezgâhınızın ve yaptığınız onarımların gerçek fotoğraflarını yüklersiniz.",
+      "Bilgisayar servisi kişisel veriyle çalışır; KVKK aydınlatma metni, çerez bildirimi ve yasal metinler temayla gelir. Sayfa başlıklarını ve açıklamalarını SEO alanlarından düzenler, kendi alan adınızı panelden bağlarsınız."
+     ],
+     "liste": [
+      "Adres, harita ve çalışma saatleri",
+      "Gerçek fotoğraflarla galeri",
+      "KVKK, çerez ve yasal metinler",
+      "Kendi alan adı ve SEO alanları"
+     ]
+    },
+    {
+     "h2": "Aksesuar ve parça satışı",
+     "p": [
+      "Şarj aleti, klavye, SSD, çanta ya da ikinci el dizüstü satıyorsanız mağaza bölümünü açarsınız: ürün sayfası, sepet, Hesabım, sipariş ve kargo takibi gelir. Stok azaldığında uyarı alırsınız; kupon ve sepet indirimi tanımlayabilirsiniz.",
+      "İsterseniz ürünlerinizi pazaryeri bağlantı kartlarıyla da yönetirsiniz. Ayrıntılar [pazaryeri entegrasyonu](/pazaryeri-entegrasyonu.html) ve [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfalarında."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet, Hesabım",
+      "Stok uyarısı ve kargo takibi",
+      "Kupon ve sepet indirimi",
+      "Pazaryeri bağlantı kartları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bilgisayar servisi web sitesinde kurumsal hizmetleri ayrı gösterebilir miyim?",
+     "Evet. Kurumsal destek için ayrı bölüm açar, ağ kurulumu ve düzenli bakım hizmetlerinizi anlatırsınız. Bölümün yazısı ve görseli panelden düzenlenir."
+    ],
+    [
+     "Ziyaretçi cihazını getireceğini nasıl belirtir?",
+     "Talep formunda cihaz bırakma ya da yerinde destek seçeneği vardır. Seçim talep kaydıyla birlikte panelde görünür."
+    ],
+    [
+     "Sitede ikinci el dizüstü satabilir miyim?",
+     "Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir. Her ürünün açıklamasını ve fotoğraflarını siz girersiniz."
+    ],
+    [
+     "Kişisel veriler için sitede ne olmalı?",
+     "KVKK aydınlatma metni ve çerez bildirimi temayla hazır gelir; metinleri işletmenize göre panelden düzenlersiniz."
+    ],
+    [
+     "Talep geldiğinde ne yaparım?",
+     "Talep panelde listelenir. Kontrol edip servis kaydına çevirir, cihazı tezgâha ya da teknisyeni sahaya atarsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "bilgisayar servisi muhasebe programı",
+   "title": "Bilgisayar Servisi Muhasebe Programı: Parça, Kasa ve Cari",
+   "description": "Bilgisayar servisi muhasebe programı: parça ve işçilik tahsilatı, kurumsal müşteri cari hesabı, bakım paketi geliri, döviz kuru, KDV ve müşavir özeti.",
+   "h1": "Bilgisayar Servisi Muhasebe ve Kasa Programı",
+   "lead": "Tamir tahsilatı, aksesuar satışı, kurumsal müşterilerin aylık bakım ücreti ve parça alımları aynı kasada. Hangi müşterinin ne kadar borcu olduğu her an görünür.",
+   "giris_h2": "Bilgisayar servisinin geliri kaç kalemden oluşur?",
+   "giris": [
+    "Bir bilgisayar servisinin parası farklı yerlerden gelir. Tezgâhta ekran ya da batarya değişimi peşin ödenir; ofis müşterileri ay sonunda fatura ister ve vadeli öder; aksesuar ve parça satışı kasaya ayrı girer. Parça tarafında ekran, SSD ve bellek fiyatları kura göre değişir, tedarikçiye borç vadeli birikir. Hangi işin kâr bıraktığını görmek için parça, işçilik ve kurumsal alacağı ayrı izlemek gerekir. Teslimde ödemesi alınmayan cihaz ise en sık görülen kayıptır.",
+    "OnlineKaydet’te tahsilat servis kaydında yapılır: yedek parça ve işçilik kalemleri yazılır, ödeme alınmadan kayıt tamamlanmaz. Nakit, kart ve havale ayrı görünür, kısmi ödemede kalan tutar kayıtta durur. Tezgâh ve saha akışı [bilgisayar servis programı](/bilgisayar-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını, kurumsal cariyi ve müşavirle çalışmayı anlatır. Kayda eklenen parça stoktan düşer, ödemesi alınan tutar kasaya geçer; aynı işi ayrıca deftere yazmanız gerekmez."
+   ],
+   "bolumler": [
+    {
+     "h2": "Parça ve işçilik ayrımı",
+     "p": [
+      "Ekran değişiminde ekran parça kalemine, sökme takma emeği işçilik kalemine yazılır. Yazılım kurulumu gibi parçasız işlerde yalnız işçilik girilir. Raporlarda iki kalemin toplamı ayrı görünür; parça satışının ve emeğin payını ay ay karşılaştırırsınız.",
+      "Müşteri nakit, kart ya da havale ile öder. Eksik ödemede kalan tutar kayıtta durur ve müşteri borçlu listesine düşer; teslim anında ödeme alınmadan kayıt kapanmadığı için cihaz parası alınmadan çıkmaz."
+     ],
+     "liste": [
+      "Yedek parça ve işçilik kalemleri",
+      "Nakit, kart ve havale",
+      "Kalan tutar ve borçlu listesi",
+      "Ödeme alınmadan kayıt kapanmaz"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteri cari hesabı",
+     "p": [
+      "Ofislere yaptığınız işleri firmanın cari hesabına işler, ödemesi geldiğinde kapatırsınız. Cari yaşlandırma raporu hangi firmanın alacağının kaç gündür beklediğini gösterir. Aylık bakım anlaşmalarını bakım paketi olarak tanımlarsınız; paketin fiyatı, süresi ve ziyaret sayısı bellidir.",
+      "Kurumsal müşteriler genellikle fatura ister. Fatura servis kaydından hazırlanır ve anlaştığınız özel entegratöre aktarılır. Cari takibinin ayrıntısı [cari hesap takip programı](/cari-hesap-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Firma bazında cari hesap",
+      "Alacak yaşlandırma",
+      "Bakım paketi: fiyat, süre, ziyaret",
+      "Faturanın entegratörünüze aktarılması",
+      "Paket yenileme hatırlatması"
+     ]
+    },
+    {
+     "h2": "Parça alımı, kur ve giderler",
+     "p": [
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Dövizle fiyatlanan parçada panelin gösterdiği güncel TCMB kuruyla lira karşılığını hesaplarsınız. Aksesuar ve parça stoku azaldığında uyarı alırsınız.",
+      "Dükkân kirası, internet, yazılım lisansları ve maaşlar sabit gider olarak tanımlanır. Kâr-zarar ve nakit akışı raporu aylık görünür; banka ekstresini CSV olarak içe aktarıp havaleleri hızla eşleştirirsiniz."
+     ],
+     "liste": [
+      "Tedarikçi ödemeleri gider olarak",
+      "TCMB döviz kuru",
+      "Stok ve azalan ürün uyarısı",
+      "Sabit gider ve kâr-zarar",
+      "Banka ekstresi içe aktarma"
+     ]
+    },
+    {
+     "h2": "Mali müşavirinize ay sonu",
+     "p": [
+      "Panel günlük kasa ve alacak takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz.",
+      "Kapanan ayı dönem kilidiyle korursunuz; geriye dönük değişiklik yapılmaz. Müşavirle çalışmanın ayrıntısı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bilgisayar servisi muhasebe programında kurumsal müşterinin borcunu nasıl izlerim?",
+     "Firmayı cari hesap olarak açar, yapılan işleri borç olarak işlersiniz. Ödeme geldiğinde kapanır; bekleyen tutar alacak yaşlandırma raporunda görünür."
+    ],
+    [
+     "Aylık bakım anlaşmasını panelde tutabilir miyim?",
+     "Evet. Bakım paketini fiyatı, süresi ve ziyaret sayısıyla tanımlarsınız; süresi dolmak üzere olan paketler için yenileme hatırlatması gelir."
+    ],
+    [
+     "Dövizle aldığım parçanın lira karşılığını görebilir miyim?",
+     "Panel güncel TCMB kurunu gösterir ve döviz tutarını liraya çevirir."
+    ],
+    [
+     "Aksesuar satışı kasaya nasıl girer?",
+     "Servis kaydına parça olarak eklenir ya da mağaza bölümünden sipariş olarak gelir. Her iki durumda tutar kasaya, ürün stoktan düşer."
+    ],
+    [
+     "Fatura kesmek için ayrı program gerekir mi?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Resmi defter işleri mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

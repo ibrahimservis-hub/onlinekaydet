@@ -1,0 +1,295 @@
+{
+ "k": "dis_klinigi",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "dental yazılım": 40,
+   "diş kliniği yazılımı": 30,
+   "diş hekimi hasta takip programı": 30,
+   "diş hekimi programı": 20,
+   "diş kliniği randevu programı": 10,
+   "diş hekimi randevu programı": 10,
+   "diş kliniği programı": 10,
+   "diş hekimi randevu sistemi": 0
+  },
+  "web": {
+   "diş kliniği web sitesi": 30,
+   "diş hekimi web sitesi": 30,
+   "diş kliniği sitesi": 0
+  },
+  "muh": {
+   "diş kliniği muhasebe programı": 0,
+   "diş hekimi muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "dental yazılım",
+   "title": "Dental Yazılım: Diş Kliniği Randevu ve Hasta Takip Programı",
+   "description": "Dental yazılım: hekim ve ünite takvimi, diş no ve tedavi planı, anamnez, KVKK onamı ve röntgen kontrolü, hasta dosyası, kontrol randevusu ve kasa tek panelde.",
+   "h1": "Diş Kliniği Randevu ve Hasta Takip Programı",
+   "lead": "Hekim ve ünite takvimini, diş numarasıyla tedavi planını ve hasta dosyasını tek panelde tutun. Anamnez, onam ve röntgen kontrolü her randevuda işaretlenir.",
+   "giris_h2": "Diş kliniğinde randevu neden çok parçalıdır?",
+   "giris": [
+    "Diş kliniğinde bir hastanın tedavisi çoğu zaman birkaç randevuya yayılır. İlk muayenede ağız taranır, röntgen alınır, tedavi planı çıkarılır; ardından dolgu, kanal tedavisi, diş eti uygulaması ya da protez aşamaları ayrı günlere bölünür. Her randevunun süresi, kullanılacak ünite ve hekimi farklıdır. Ağrıyla gelen acil hastalar araya girer, çocuk randevuları okul saatlerine sıkışır, altı ay sonra kontrolü gereken hastalar unutulur. Kâğıt kartlar ve ajanda bu yükü taşıyamaz.",
+    "OnlineKaydet’in dental yazılımı her hasta randevusunu hasta, hekim, tarih ve saat, süre ve diş ünitesiyle kaydeder; kayıt ekranında “Diş no / bölge” ve “Tedavi planı” alanları vardır. Randevu “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz. Hasta kontrol listesinde anamnez formunun doldurulduğu, KVKK ve onamın alındığı ve röntgenin eklendiği ayrı ayrı işaretlenir. Bir sonraki kontrol randevusu da aynı kayda yazılır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hekim ve ünite takvimi",
+     "p": [
+      "Günün Randevuları ekranında her hekimin günü yan yana görünür, Oda Takibi hangi ünitenin hangi saatte dolu olduğunu gösterir. Süre dakika olarak girildiği için uzun bir kanal tedavisinin arasına kısa bir kontrol sığıp sığmayacağını yazmadan önce görürsünüz.",
+      "Muayene, ağrı, tedavi, estetik, çocuk randevusu ve kontrol ayrı iş türleri olarak açılır. Hastanın kliniği nereden bulduğu işaretlenir; tavsiye, web sitesi ya da harita araması gibi kanalları raporda karşılaştırırsınız."
+     ],
+     "liste": [
+      "Hekim bazında takvim",
+      "Diş ünitesi doluluğu",
+      "Dakika cinsinden süre",
+      "Ağrı ve acil için ayrı iş türü",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Diş no, bölge ve tedavi planı",
+     "p": [
+      "Her randevuda işlem yapılan dişin numarasını ya da bölgeyi ve tedavi planını yazarsınız. Hastanın dosyasında her ziyaret için tarih, şikâyet, yapılan işlem, reçete ya da öneri ve sonraki kontrol tarihi not edilir. Plan ve işlem kararını hekim verir; panel kaydı tutar.",
+      "Dosya listesindeki “30 gün içinde kontrolü olanlar” filtresi, protez provası ya da altı aylık kontrolü yaklaşan hastaları toplar. Tekrar takibi satırlarına periyodik kontrol ve temizlik tarihlerini yazabilirsiniz."
+     ],
+     "liste": [
+      "Diş no / bölge alanı",
+      "Tedavi planı alanı",
+      "Ziyaret bazında işlem ve öneri",
+      "30 gün içinde kontrolü olanlar"
+     ]
+    },
+    {
+     "h2": "Anamnez, onam, röntgen ve KVKK",
+     "p": [
+      "Hasta kontrol listesinde üç madde vardır: anamnez formu dolduruldu, KVKK ve onam alındı, röntgen eklendi. İşaretlenmeyen madde kayıtta açıkça görünür; asistan hastayı koltuğa almadan eksik olanı fark eder.",
+      "Hasta dosyasında KVKK aydınlatma ve açık rıza işareti bulunur, “KVKK onayı eksik” filtresi bu işareti taşımayan dosyaları listeler. Formları siz hazırlar, hastaya imzalatırsınız; röntgen görüntüsünü kayda fotoğraf olarak ekleyebilirsiniz."
+     ],
+     "liste": [
+      "Anamnez formu maddesi",
+      "KVKK ve onam maddesi",
+      "Röntgen eklendi maddesi",
+      "KVKK onayı eksik filtresi"
+     ]
+    },
+    {
+     "h2": "Hatırlatma, hekim payı ve kasa",
+     "p": [
+      "Randevudan bir gün önce hatırlatma mesajı gidebilir; uzun süredir gelmeyen hastaya da mesaj atabilirsiniz. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gider.",
+      "Tedavi bedeli taksitle ödenebilir, kalan tutar hastanın kartında görünür; tamamlanan randevulardan hekim payı hesaplanır. Para tarafı [diş kliniği muhasebe programı](/dis-klinigi-muhasebe-programi.html) sayfasında, sektörün tüm özellikleri [diş kliniği](/sektor-dis-klinigi.html) sayfasında."
+     ],
+     "liste": [
+      "Randevu hatırlatma mesajı",
+      "Taksit ve kalan tutar",
+      "Hekim bazında pay",
+      "Sarf malzeme stoku"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dental yazılımda röntgen görüntüsü saklanır mı?",
+     "Röntgen görüntüsünü kayda fotoğraf olarak ekleyebilirsiniz ve kontrol listesinde “Röntgen eklendi” işaretlenir. Görüntüleme sisteminizle doğrudan bağlantı yoktur."
+    ],
+    [
+     "Birden fazla randevuya yayılan tedaviyi nasıl izlerim?",
+     "Tedavi planını ilk randevuya yazar, her aşamayı ayrı randevu olarak açarsınız. Hastanın kartında tüm randevular diş numarası ve işlemle birlikte sırayla görünür."
+    ],
+    [
+     "Altı aylık kontrolü gelen hastaları nasıl bulurum?",
+     "Sonraki kontrol tarihini dosyaya yazarsınız. “30 gün içinde kontrolü olanlar” listesi yaklaşan kontrolleri toplar."
+    ],
+    [
+     "Programda medikal karar desteği var mı?",
+     "Hayır. Panel kayıt, takvim ve kasa içindir. Tanı ve tedavi kararını hekim verir ve notunu kendisi yazar."
+    ],
+    [
+     "e-Nabız ya da SGK ile bağlantısı var mı?",
+     "Hayır. Panel resmi sağlık sistemlerine bağlanmaz; kayıtlar kendi panelinizde durur."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "diş kliniği web sitesi",
+   "title": "Diş Kliniği Web Sitesi: Randevu Formlu Hazır Klinik Sitesi",
+   "description": "Diş kliniği web sitesi: hekim tanıtımı, uygulama alanları, çocuk hastalar için bilgi, mobil randevu düğmesi, KVKK metinleri. Randevu talepleri panele düşer.",
+   "h1": "Diş Kliniği ve Diş Hekimi Web Sitesi",
+   "lead": "Hekimlerinizi, çalıştığınız alanları ve klinik bilgilerinizi mevzuata uygun, sade bir dille anlatan; randevu talebini telefondan kolayca alan bir klinik sitesi.",
+   "giris_h2": "Diş kliniği sitesinde ziyaretçi ne arar?",
+   "giris": [
+    "Diş kliniği arayan kişi çoğu zaman bir ağrıyla ya da uzun süredir ertelediği bir kontrolle uğraşır. Klinik nerede ve ne zaman açık, hangi hekimler çalışıyor, çocuklara bakılıyor mu, acil durumda aynı gün randevu verilebiliyor mu, ilk muayene nasıl geçiyor; en çok aranan bilgiler bunlardır. Sağlık hizmetlerinde tanıtım mevzuat ve meslek kurallarıyla sınırlıdır, bu yüzden abartılı vaatler yerine açık ve bilgilendirici bir anlatım hem daha güvenli hem daha ikna edicidir.",
+    "OnlineKaydet’in diş kliniği web sitesi bu bilgileri sade bir düzende sunar: hekimler, uygulama alanları, ilk muayene, çocuk hastalar, iletişim. Her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Ziyaretçinin bıraktığı randevu talebi [dental yazılımdaki](/dis-klinigi-randevu-programi.html) listeye düşer; siz hekimi ve üniteyi seçip onaylarsınız. Menü, alt bilgi, mobil menü ve mobil alt çubuk da panelden düzenlenir; sektörün diğer özellikleri [diş kliniği](/sektor-dis-klinigi.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hekimler ve uygulama alanları",
+     "p": [
+      "Hekimler bölümünde her diş hekiminin fotoğrafını, mezun olduğu fakülteyi, uzmanlık alanını ve çalıştığı günleri yazarsınız. Uygulama alanları bölümünde koruyucu diş hekimliği, dolgu ve kanal tedavisi, diş eti, protez, ortodonti gibi konuları kısa ve bilgilendirici açıklamalarla anlatırsınız.",
+      "Fiyat, kampanya ve sonuç vaadi içeren ifadeler sağlık tanıtımında sorun yaratabilir. Metinleri bilgilendirme amacıyla, kliniğinizin tabi olduğu kurallara göre yazmanızı öneririz."
+     ],
+     "liste": [
+      "Hekim fotoğrafı ve uzmanlık alanı",
+      "Uygulama alanları kartları",
+      "Hekimlerin çalışma günleri",
+      "Her metin panelden değişir"
+     ]
+    },
+    {
+     "h2": "İlk muayene, çocuk hastalar ve acil durum",
+     "p": [
+      "İlk muayene bölümünde görüşmenin nasıl geçtiğini, röntgen gerekip gerekmediğini ve tedavi planının nasıl konuşulduğunu anlatırsınız. Çocuk hastalar bölümünde ilk ziyaret için ebeveynlere öneriler verirsiniz.",
+      "Ağrı ya da acil durumda nasıl ulaşılacağını ayrı bir kutuda yazmak, gece arayan hastanın ne yapacağını bilmesini sağlar. Çalışma saatleri, adres ve harita iletişim bölümündedir."
+     ],
+     "liste": [
+      "İlk muayene bölümü",
+      "Çocuk hastalar için bilgi",
+      "Acil durum bilgisi",
+      "Adres, harita ve çalışma saatleri"
+     ]
+    },
+    {
+     "h2": "Telefondan randevu talebi",
+     "p": [
+      "Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur. Randevu penceresinde ziyaretçi muayene, ağrı, kontrol gibi randevu türünü, uygun gün ve saati seçer, adını ve telefonunu yazar.",
+      "Talep panelde görünür, siz onaylayınca hastaya onay mesajı gidebilir. Sitede üyelik bölümünü açarsanız hasta hesap oluştururken KVKK onay kutusunu işaretler; sağlık verisi için ayrı açık rıza kutusu da gösterilebilir."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Randevu türü, gün ve saat seçimi",
+      "Talep panele düşer, siz onaylarsınız",
+      "Üyelikte KVKK ve açık rıza kutusu"
+     ]
+    },
+    {
+     "h2": "Klinik fotoğrafları, yazılar ve alan adı",
+     "p": [
+      "Bekleme salonunun, tedavi odalarının ve sterilizasyon alanının gerçek fotoğrafları temadaki örnek görsellerin yerini alır. Yazılar bölümünde diş fırçalama, çocuklarda ilk diş, diş eti sağlığı gibi konularda bilgilendirici yazılar paylaşırsınız.",
+      "KVKK, gizlilik ve çerez metinleri hazır gelir. Kendi alan adınızı panelden bağlar, sayfa başlıklarını ve açıklamalarını kendiniz yazarsınız; fiyat seçenekleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Gerçek klinik fotoğrafları",
+      "Bilgilendirici yazılar",
+      "KVKK, gizlilik ve çerez metinleri",
+      "Kendi alan adınız"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Diş kliniği web sitesinde fiyat yazabilir miyim?",
+     "Panel teknik olarak buna izin verir; ancak sağlık hizmetlerinde fiyat ve kampanya duyurusu kurallara tabidir. Yayınlamadan önce bağlı olduğunuz kuralları kontrol etmenizi öneririz."
+    ],
+    [
+     "Randevu talebi hangi bilgilerle gelir?",
+     "Randevu türü, gün, saat, ad ve telefon. Talep panele düşer; siz hekimi ve üniteyi seçip onaylarsınız."
+    ],
+    [
+     "Her hekim için ayrı tanıtım yapabilir miyim?",
+     "Evet. Hekimler bölümünde her diş hekimi fotoğrafı, eğitimi ve uzmanlık alanıyla ayrı görünür."
+    ],
+    [
+     "Hasta yorumlarını yayınlamalı mıyım?",
+     "Bölüm zorunlu değildir. Sağlık tanıtımında hasta yorumu ve öncesi sonrası görseli dikkat ister; kurallara uygunluğunu kontrol etmeden açmamanızı öneririz."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Evet. Metin, görsel, menü ve alt bilgi panelden değişir; değişiklik kaydettiğiniz anda yayına geçer."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "diş kliniği muhasebe programı",
+   "title": "Diş Kliniği Muhasebe Programı: Taksit, Hekim Payı, Lab",
+   "description": "Diş kliniği muhasebe programı: tedavi taksitleri, kalan bakiye, hekim payı, laboratuvar ve sarf gideri, POS ve banka hesapları, müşavire Excel paketi.",
+   "h1": "Diş Kliniği Muhasebe ve Kasa Programı",
+   "lead": "Taksitli tedavi ödemeleri, hekim payları, laboratuvar faturaları ve sarf giderleri tek kasada. Hangi hastanın ne kadar borcu kaldığını tek listede görürsünüz.",
+   "giris_h2": "Diş kliniğinde para neden zor izlenir?",
+   "giris": [
+    "Diş kliniğinde tedavi bedelleri çoğu zaman tek seferde ödenmez. İmplant ya da protez gibi uzun tedavilerde hasta bir kısmını başta, kalanını aşamalar ilerledikçe öder; kartla taksitli ödeme, havale ve nakit bir arada kullanılır. Gider tarafında protez ve kron işleri için laboratuvar faturaları, anestezi ve dolgu malzemesi gibi sarflar, ünite bakımı, kira ve hekimlere ödenen ciro payları vardır. Bunlar ayrı defterlerde tutulunca hangi hastanın borcunun kaldığı ve ay sonunda kliniğin ne kazandığı belirsizleşir.",
+    "OnlineKaydet’te ödeme hasta randevusunun içinde alınır, kasa kendiliğinden güncellenir ve randevu ödeme girilmeden kapanmaz. Hastanın kartında ödenen ve kalan tutar ayrı görünür, borçlu hastalar tek listede toplanır. Takvim ve hasta dosyası [dental yazılım](/dis-klinigi-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, gider, hekim payı ve raporlar içindir. Resmi muhasebe ve beyanname mali müşavirinizde kalır; panel ona aylık Excel paketiyle düzenli bir özet verir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tedavi bedeli, taksit ve kalan bakiye",
+     "p": [
+      "Tedavi planının toplam bedeli kayda yazılır, alınan her ödeme nakit, kart ya da havale olarak girilir. Kalan tutar hastanın kartında ve ödemesi kalan listesinde görünür; hasta bir sonraki aşamaya geldiğinde resepsiyon tahsil edilecek tutarı bilir.",
+      "Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Senetle çalışıyorsanız senetleri çek-senet portföyünde vadesiyle izlersiniz; ayrıntı [çek senet takip programı](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Peşin ve aşama aşama ödeme",
+      "Hasta bazında kalan bakiye",
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü"
+     ]
+    },
+    {
+     "h2": "Hekim payı ve ekip",
+     "p": [
+      "Birçok klinikte hekimler yaptıkları tedavinin cirosundan yüzde pay alır. Oranı kişi bazında panelden belirlersiniz; ödemesi alınıp tamamlanan randevulardan hekim bazında hesaplanır. Ay sonunda her hekimin cirosu ve hakkı ekip ekranında listelenir.",
+      "Asistan ve sekreter maaşları sabit gider olarak girilir. Ekip ve yetki konuları için [personel takip programı](/personel-takip-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kişi bazında pay oranı",
+      "Hekim bazında ciro",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak"
+     ]
+    },
+    {
+     "h2": "Laboratuvar, sarf ve sabit giderler",
+     "p": [
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Dolgu malzemesi, anestezik, eldiven ve tek kullanımlık malzemeler Sarf Malzeme Stoku’nda tutulur.",
+      "Kira, ünite bakımı, sterilizasyon ve atık bertarafı gibi her ay tekrar eden giderleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, aralarında virman yaparsınız."
+     ],
+     "liste": [
+      "Tedarikçi ödemeleri gider olarak",
+      "Sarf malzeme stoku",
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları"
+     ]
+    },
+    {
+     "h2": "Raporlar ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Hekim, hizmet türü ve ay bazında geliri karşılaştırır, aylık bütçe ve hedef girip gerçekleşeni izlersiniz. Banka ekstresini CSV olarak içe aktarıp kart ve havale ödemelerini eşleştirirsiniz.",
+      "Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim verirsiniz. Kapanan ayları dönem kilidiyle kapatırsınız."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "Hekim ve hizmet bazında gelir",
+      "KDV raporu ve dönem kilidi",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Diş kliniği muhasebe programı resmi defter tutar mı?",
+     "Hayır. Panel günlük kasa, taksit, hekim payı ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Taksitle ödeme yapan hastanın borcunu nasıl görürüm?",
+     "Her ödeme kayda girildikçe kalan tutar güncellenir; hastanın kartında ve ödemesi kalan listesinde görünür."
+    ],
+    [
+     "Laboratuvara olan borcumu takip edebilir miyim?",
+     "Ayrı bir tedarikçi defteri yok; alımları gider olarak, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+    ],
+    [
+     "Hekimlere farklı pay oranı verebilir miyim?",
+     "Evet. Oran kişi bazında tanımlanır; tamamlanan randevulardan her hekim için ayrı hesaplanır."
+    ],
+    [
+     "Fatura kesmem gerekirse ne yapmalıyım?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+    ]
+   ]
+  }
+ }
+}

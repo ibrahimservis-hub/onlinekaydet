@@ -1,0 +1,293 @@
+{
+ "k": "transfer",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "transfer programı": 30,
+   "transfer yazılımı": 30,
+   "vip transfer programı": 0,
+   "transfer rezervasyon programı": 0,
+   "transfer otomasyonu": 0
+  },
+  "web": {
+   "transfer sitesi": 40,
+   "transfer web sitesi": 10,
+   "vip transfer web sitesi": 0,
+   "transfer web sitesi yapımı": 0
+  },
+  "muh": {
+   "transfer muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "transfer programı",
+   "title": "Transfer Programı: VIP Transfer ve Havalimanı Operasyonu",
+   "description": "Transfer programı: uçuş numarası, yolcu sayısı, alış ve bırakış noktası, sürücü ve araç ataması, günün transferleri ve araç takvimi. İlk 6 ay ücretsiz.",
+   "h1": "Transfer Müşteri ve Rezervasyon Programı",
+   "lead": "Uçuş numarası, yolcu sayısı, alış saati, sürücü ve araç tek kayıtta; günün bütün transferleri tek listede. Havalimanı ve VIP transfer firmaları için hazır kurulur, ilk 6 ay ücretsiz.",
+   "giris_h2": "Transfer programı operasyonu nasıl toplar?",
+   "giris": [
+    "Transfer işinde gün, uçuş saatlerine göre dilimlenir. Sabah beşte havalimanından üç ayrı karşılama, öğlen otelden dönüş, akşam on kişilik bir grup; her birinin uçuş numarası, yolcu sayısı, bagajı ve karşılama tabelasındaki ismi farklıdır. Rötar olduğunda sürücü bekler, bir sonraki iş kayar. Bu bilgiler mesajlaşma gruplarında ve operasyoncunun defterinde dağılınca yanlış saatte yanlış araç gönderilir. OnlineKaydet’in transfer programı her seferi tek bir kayıt olarak açar.",
+    "Kayıtta yolcu ya da müşteri adı, çağrı zamanı, uçuş / sefer numarası, yolcu sayısı, alış ve bırakış noktası, mesafe, sürücü, araç ve plaka ile anlaşmalı acenta ya da otel bilgisi tutulur. Kayıt beş adımda ilerler: Çağrı alındı, Araç yönlendirildi, Yolda, Yükleme / taşıma ve Teslim edildi. Havalimanı, şehirlerarası, grup ve kurumsal transferler hazır iş türleri olarak gelir. Sefer ücreti, acenta alacakları ve araç giderleri [transfer muhasebe programı](/transfer-muhasebe-programi.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Uçuş numarası, yolcu sayısı ve karşılama",
+     "p": [
+      "Havalimanı karşılamasında uçuş numarası kayıtta ayrı alandadır; sürücü inmeden önce uçuşun durumunu kontrol eder. Yolcu sayısı alanı hangi aracın gideceğini belirler: iki kişi için binek, yedi kişi için Vito, on beş kişi için midibüs. Bagaj, bebek koltuğu ya da tabelada yazacak isim çağrı notuna düşülür.",
+      "Gidiş ve dönüş transferi ayrı kayıtlar olarak açılır; dönüş kaydına otel adı ve alış saati yazılır. Böylece müşterinin tatil boyunca iki seferi de listede ayrı ayrı görünür, hiçbiri unutulmaz."
+     ],
+     "liste": [
+      "Uçuş / sefer numarası alanı",
+      "Yolcu sayısı alanı",
+      "Bagaj, bebek koltuğu ve tabela notu",
+      "Gidiş ve dönüş için ayrı kayıt",
+      "Alış ve bırakış noktası"
+     ]
+    },
+    {
+     "h2": "Bugünkü Transferler ve sürücü ataması",
+     "p": [
+      "Günün bütün seferleri “Bugünkü Transferler” listesinde saat sırasıyla görünür. Her kayda sürücü ve araç atanır; araç yola çıktığında “Yolda”, yolcu araca alındığında “Yükleme / taşıma”, otele ya da havalimanına bırakıldığında “Teslim edildi” işaretlenir. “Araç Takibi” ekranı hangi aracın hangi seferde olduğunu gösterir.",
+      "Sürücüye sefer bilgisi göndermek ya da yolcuya “sürücünüz yola çıktı” mesajı atmak için hazır şablonları düzenleyip kendi SMS sağlayıcınız, WhatsApp ya da e-posta bağlantınızla gönderirsiniz. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Bugünkü Transferler listesi",
+      "Sefer başına sürücü ve araç",
+      "Araç Takibi ekranı",
+      "Düzenlenebilir sürücü ve yolcu mesajları",
+      "Adım geçmişi: kim, ne zaman"
+     ]
+    },
+    {
+     "h2": "Araç tahsisi ve çok günlük grup işleri",
+     "p": [
+      "Filodaki araçlar kaynak olarak tanımlanır: model, kişi kapasitesi ve günlük ücret. Bir düğün, kongre ya da tur için aracı birkaç günlüğüne şoförüyle tahsis ettiğinizde rezervasyonu tarih aralığıyla girersiniz; aynı aracın o günlerde onaylı başka bir rezervasyonu varsa panel kaydı kabul etmez.",
+      "Rezervasyonlar onay bekleyen, önümüzdeki yedi gün ve kaporası alınmamış filtreleriyle izlenir. Kişi sayısı ve kapora alanları grup işlerinde neyin kesinleştiğini gösterir."
+     ],
+     "liste": [
+      "Araç kaynakları ve kapasite",
+      "Çok günlük tahsiste çakışma kontrolü",
+      "Kapora ve kişi sayısı alanları",
+      "Onay bekleyen ve yaklaşan rezervasyonlar"
+     ]
+    },
+    {
+     "h2": "Acenta ve otel anlaşmaları, raporlar",
+     "p": [
+      "Acenta ya da otel üzerinden gelen işlerde anlaşma adı “Sigorta / anlaşma” alanına yazılır; ay sonunda hangi acentanın kaç sefer gönderdiği listeden görülür. Doğrudan gelen yolcu ile acenta işi ayrı izlenir.",
+      "Sürücü için transfer kaydında prim oranı tutulur, prim tutarı kaydın toplamı üzerinden hesaplanır. Kayıt listesinde sürücünün adıyla arayarak onun seferlerini görürsünüz; müşteri yolculuğu raporu müşterilerin hangi kanaldan geldiğini gösterir. Sitenizden gelen transfer talepleri de İletişim Mesajları bölümüne düşer; sitenin tarafı [transfer web sitesi](/transfer-web-sitesi.html) sayfasında."
+     ],
+     "liste": [
+      "Anlaşmalı acenta ve otel bilgisi",
+      "Sürücü adıyla sefer arama",
+      "Kayıtta sürücü primi",
+      "Site talepleri İletişim Mesajları’nda"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Transfer programı uçuş rötarını takip eder mi?",
+     "Hayır, panel uçuş bilgisi çekmez. Uçuş numarası kayıtta durur; sürücü ya da operasyoncu uçuşun durumuna bakıp alış saatini güncelleyebilir."
+    ],
+    [
+     "Gidiş ve dönüş transferini nasıl kaydederim?",
+     "İki ayrı kayıt açarsınız: biri havalimanından otele, diğeri dönüş günü otelden havalimanına. İkisi de müşterinin kayıtlarında birlikte görünür."
+    ],
+    [
+     "Aynı aracın iki sefere yazılmasını nasıl önlerim?",
+     "Bugünkü Transferler listesinde her sefer saat, sürücü ve araçla görünür. Çok günlük tahsislerde ise onaylı rezervasyonla çakışan tarih kaydedilmez."
+    ],
+    [
+     "Acentalardan gelen işler ayrı izlenir mi?",
+     "Evet. Anlaşma alanına acenta adını yazarsınız; o acentanın seferleri ve ödemeleri müşterinin kayıtlarında toplanır."
+    ],
+    [
+     "Sürücüler kaydı kendileri günceller mi?",
+     "Sürücülerinizi ekip üyesi olarak panele ekler, her sefere birini atarsınız. Hangi ekranlara erişeceğini siz belirlersiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "transfer web sitesi",
+   "title": "Transfer Web Sitesi: Rezervasyonlu VIP Transfer Sitesi",
+   "description": "Transfer web sitesi: güzergâh ve fiyat ilanları, araç tanıtımı, uçuş numaralı transfer talep formu, WhatsApp ve mobil arama düğmesi. İlk 6 ay ücretsiz.",
+   "h1": "Transfer ve VIP Taşımacılık Web Sitesi",
+   "lead": "Güzergâhlarınız fiyatlarıyla, araçlarınız fotoğraflarıyla, transfer talep formu uçuş numarası alanıyla hazır. Talepler doğrudan firmanızın paneline düşer.",
+   "giris_h2": "Transfer arayan yolcu sitede ne görmek ister?",
+   "giris": [
+    "Tatile çıkacak bir aile ya da iş için şehre gelen bir yönetici transferi genellikle uçak biletini aldıktan sonra arar. Bilmek istedikleri bellidir: havalimanından otele ne kadar, araç ne tür, kaç kişi sığar, karşılama nasıl olur, nasıl rezervasyon yapılır. Yabancı yolcu için fiyatın açık yazması ve formun kısa olması daha da önemlidir. OnlineKaydet’in transfer web sitesi temaları bu sorulara göre dizilir; güzergâh fiyatları, araç fotoğrafları ve talep formu ilk sayfalarda yer alır.",
+    "Site firmanızın paneline bağlıdır. Ziyaretçinin bıraktığı transfer talebi [transfer programındaki](/transfer-musteri-takip-programi.html) İletişim Mesajları bölümüne düşer; uçuş numarası ve yolcu sayısını kontrol edip sürücü ve araç atarsınız. Fiyatı ya da güzergâhı panelde değiştirdiğinizde sitede de değişir; ayrı bir site yönetimi gerekmez. Müşteri yolculuğu raporu sitenin kaç talep getirdiğini gösterir; sezon başında hangi güzergâhların ilgi gördüğünü buradan izlersiniz. Gece yarısı bırakılan talepler de sabah listede sizi bekler."
+   ],
+   "bolumler": [
+    {
+     "h2": "Güzergâh ve fiyat ilanları",
+     "p": [
+      "Her güzergâhı fotoğraf, açıklama ve fiyatla ayrı bir ilan olarak yayınlarsınız: havalimanından şehir merkezine, tatil bölgesine ya da başka bir şehre. İlanlar sitede listelenir, her birinin kendi sayfası olur ve arama motorları bu sayfaları okuyabilir. Öne çıkardığınız güzergâhlar listenin başında durur.",
+      "İlan sayfasında yer alan WhatsApp düğmesi, mesajı güzergâhın adıyla hazır açar; yolcu hangi transferi sorduğunu yazmak zorunda kalmaz. Sezon dışında kullanmadığınız güzergâhı taslağa alırsınız."
+     ],
+     "liste": [
+      "Güzergâh başına fiyat ve açıklama",
+      "İlan başına sekiz fotoğraf",
+      "Güzergâh adıyla hazır WhatsApp mesajı",
+      "Öne çıkan güzergâhlar",
+      "Taslağa alma"
+     ]
+    },
+    {
+     "h2": "Transfer talep formu ve mobil görünüm",
+     "p": [
+      "Talep formunda ad, telefon, uçuş numarası, tarih ve saat, yolcu sayısı ve otel adı sorulur; formdaki alanları panelden değiştirirsiniz. Mobil görünümde alt çubukta arama düğmesi ve talep düğmesi sabit durur.",
+      "Birkaç günlüğüne şoförlü araç tahsisi de yapıyorsanız rezervasyon sayfasını açabilirsiniz: araç kartları kapasite ve günlük ücretle görünür, ziyaretçi tarih seçince müsaitliği anında öğrenir. Gelen her talep panelde onayınızı bekler."
+     ],
+     "liste": [
+      "Uçuş numarası ve yolcu sayısı soran form",
+      "Mobil alt çubukta arama ve talep düğmesi",
+      "Şoförlü araç için rezervasyon sayfası",
+      "Talepler onayınızı bekler"
+     ]
+    },
+    {
+     "h2": "Araç tanıtımı ve güven",
+     "p": [
+      "Araç bölümünde Vito, minibüs ya da binek araçlarınızın iç ve dış fotoğrafları, kişi kapasitesi ve bagaj hacmi yer alır. Belgeler bölümüne yolcu taşımacılığı yetki belgenizi ve sigorta poliçenizi görsel olarak eklersiniz.",
+      "Karşılama hizmetinin nasıl işlediğini süreç adımları bölümünde anlatırsınız: uçuş takibi, isim tabelası, bagaj yardımı. Google yorumları bölümü isteğe bağlıdır. Her bölümün yazısı, yazı tipi ve görseli panelden değişir."
+     ],
+     "liste": [
+      "Araç fotoğrafları ve kapasite",
+      "Yetki belgesi ve sigorta görselleri",
+      "Karşılama süreci anlatımı",
+      "Google yorumları bölümü (isteğe bağlı)"
+     ]
+    },
+    {
+     "h2": "Çok dilli yolcu, alan adı ve fiyat",
+     "p": [
+      "Yabancı yolcuya hizmet veren firmalar dil seçici bölümünü açabilir. Sayfa başlıkları ve arama motoru açıklamalarını havalimanı ve bölge adlarıyla doldurursunuz. KVKK aydınlatma metni, çerez bildirimi ve yasal metinler hazır gelir.",
+      "Kendi alan adınızı panelden bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları için [transfer ve VIP taşımacılık](/sektor-transfer.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Dil seçici bölümü",
+      "Havalimanı ve bölge odaklı başlıklar",
+      "KVKK, çerez ve yasal metinler",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Transfer web sitesinde güzergâh fiyatlarını nasıl gösteririm?",
+     "Her güzergâhı panelde ilan olarak girersiniz; fiyat, açıklama ve fotoğrafla sitede listelenir. Fiyatı değiştirdiğiniz anda sitede güncellenir."
+    ],
+    [
+     "Yolcu siteden kesin rezervasyon yapabilir mi?",
+     "Yolcu talep bırakır; talep panelde onayınızı bekler. Uçuş ve araç uygunluğunu kontrol edip onayladığınızda yolcuya mesaj gönderebilirsiniz."
+    ],
+    [
+     "Formda uçuş numarası sorabilir miyim?",
+     "Evet. Form alanlarını panelden düzenlersiniz; uçuş numarası, yolcu sayısı ve otel adı gibi alanlar eklenir."
+    ],
+    [
+     "Sitede araç fotoğraflarımı gösterebilir miyim?",
+     "Evet. Galeri ve araç bölümündeki görselleri kendi fotoğraflarınızla değiştirirsiniz."
+    ],
+    [
+     "Site yabancı dilde de yayınlanabilir mi?",
+     "Sitede dil seçici bölümü vardır; diğer dildeki metinleri panelden siz girersiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "transfer muhasebe programı",
+   "title": "Transfer Muhasebe Programı: Sefer, Acenta ve Araç Gideri",
+   "description": "Transfer muhasebe programı: sefer ücreti, ek bekleme ve gece ücreti, acenta ve otel alacakları, yakıt ve araç giderleri, sürücü primi. İlk 6 ay ücretsiz.",
+   "h1": "Transfer Muhasebe ve Kasa Programı",
+   "lead": "Sefer ücretleri, acenta ve otel alacakları, yakıt, otoyol ve köprü geçişleri, araç taksitleri ve sürücü primi tek kasada. Hangi acentanın ne kadar borcu olduğunu görürsünüz.",
+   "giris_h2": "Transfer firmasında para nasıl döner?",
+   "giris": [
+    "Transfer firmasının geliri iki yoldan gelir: doğrudan yolcudan alınan sefer ücreti ve acentaların ya da otellerin gönderdiği işler. Yolcu çoğu zaman araçta nakit ya da kartla öder, bazen avro ya da dolar uzatır; acenta ise ay sonunda toplu öder, bazen de iki ay gecikir. Gider tarafında yakıt, otoyol ve köprü geçişleri, havalimanı otoparkı, araç taksitleri, sigorta, bakım ve sürücü maaşı ile primi vardır. Sezonda yoğun çalışan firma kışın bu giderleri karşılayabilmek için nakdini görmek zorundadır.",
+    "OnlineKaydet’te her seferin tutarı çıkış ücreti, mesafe ile kilometre ücreti ve ek masraflardan oluşur; ödeme nakit, kart ya da havale olarak kayda bağlanır ve ödemesi alınmadan kayıt kapanmaz. Acenta işlerinde ödenmeyen seferler ödemesi kalan filtresinde durur. Sefer, sürücü ve araç takibi [transfer programı](/transfer-musteri-takip-programi.html) sayfasında; bu sayfa paranın tarafını anlatır. Ay sonunda doğrudan yolcudan ve acentalardan gelen gelir ayrı ayrı görünür; sezonun hangi ayında ne kadar nakit biriktiği de nakit akışı raporundan okunur."
+   ],
+   "bolumler": [
+    {
+     "h2": "Sefer ücreti, bekleme ve ek kalemler",
+     "p": [
+      "Sabit fiyatlı güzergâhlarda tutar çıkış ücreti alanına yazılır; kilometre ile çalışan işlerde mesafe ve kilometre ücreti girilir, toplam kendiliğinden hesaplanır. Rötar nedeniyle uzun bekleme, gece saati, ek durak ya da bebek koltuğu ücreti “Ek masraflar” satırına eklenir.",
+      "Yolcudan araçta alınan ödeme ilgili sefer kaydına işlenir; gün sonunda hangi sürücünün kasaya ne kadar teslim etmesi gerektiği ödemelerden görülür. Ödemesi eksik seferler ayrı filtrede listelenir."
+     ],
+     "liste": [
+      "Çıkış ücreti ve kilometre ücreti",
+      "Bekleme, gece ve ek durak ücreti",
+      "Ödeme alınmadan kayıt kapanmaz",
+      "Ödemesi eksik seferler filtresi"
+     ]
+    },
+    {
+     "h2": "Acenta ve otel alacakları",
+     "p": [
+      "Acentanın gönderdiği her sefer o acentanın müşterinin adıyla kaydedilir. Ay sonunda acentanın adıyla arayınca hangi seferlerin ödendiği, hangilerinin beklediği görünür; acentaya mutabakat göndermek kolaylaşır.",
+      "Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Acentadan alınan çekler çek-senet portföyünde vade ve banka bilgisiyle izlenir."
+     ],
+     "liste": [
+      "Acenta adıyla arama ve bekleyen tutar",
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek-senet portföyü"
+     ]
+    },
+    {
+     "h2": "Araç giderleri ve sürücü primi",
+     "p": [
+      "Yakıt, otoyol ve köprü geçişleri, havalimanı otoparkı, bakım, lastik, sigorta, kasko ve araç taksitleri gider olarak girilir; her ay sabit olan taksit ve sigorta ödemeleri sabit gider olarak tanımlanır. Gider kaydına plakayı yazarak aracın masrafını izlersiniz.",
+      "Sürücü primi için her sefer kaydında bir oran durur; prim tutarı kaydın toplamı üzerinden kayıtta hesaplanır, ay sonunda sürücünün adıyla arayıp toplarsınız. Sabit maaşlar sabit gider olarak girilir."
+     ],
+     "liste": [
+      "Yakıt, geçiş ve otopark giderleri",
+      "Bakım, sigorta ve taksit",
+      "Sefer kaydında prim oranı ve tutarı",
+      "Sabit maaş tanımı"
+     ]
+    },
+    {
+     "h2": "Döviz, kasa ve mali müşavir",
+     "p": [
+      "Yabancı yolcudan dövizle alınan ödemelerde panel TCMB döviz kurlarını gösterir; tutarı Türk lirasına çevirip kaydedersiniz. Nakit kasa, banka ve kart tahsilatı ayrı hesaplarda durur; virman ve gün sonu kasa sayımı yapılır, banka ekstresi CSV olarak içe aktarılır.",
+      "Sezon boyunca kâr zarar, nakit akışı ve bütçe raporları elinizin altındadır. Resmi defter ve beyanname mali müşavirinizde kalır; ay sonunda Excel paketi gönderir ya da salt okunur erişim bağlantısı verirsiniz. Fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "TCMB döviz kuru",
+      "Kasa, banka ve POS hesapları",
+      "Kâr zarar, nakit akışı, bütçe",
+      "Müşavire Excel paketi ve salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Transfer muhasebe programı acenta borçlarını takip eder mi?",
+     "Evet. Acentanın seferleri kayıt olarak durur; ödemesi kalan seferler ayrı bir filtreyle listelenir, havale geldiğinde ödemeyi ilgili seferlere işlersiniz."
+    ],
+    [
+     "Sürücünün araçta aldığı parayı nasıl izlerim?",
+     "Araçta alınan ödeme ilgili sefer kaydına girilir. Gün sonunda kayıt listesinde sürücünün adıyla arayıp seferlerini ve ödemelerini görür, kasa sayımıyla karşılaştırırsınız."
+    ],
+    [
+     "Avro ile alınan ödeme nasıl kaydedilir?",
+     "Panel TCMB kurlarını gösterir; tutarı güncel kurla Türk lirasına çevirip kayda yazarsınız. Raporlar Türk lirası üzerinden tutulur."
+    ],
+    [
+     "Rötarda bekleme ücreti nasıl eklenir?",
+     "Bekleme ücretini sefer kaydının ek masraf satırına yazarsınız; toplam ve kalan tutar güncellenir."
+    ],
+    [
+     "Resmi muhasebe bu programda mı tutulur?",
+     "Hayır. Panel günlük kasa, alacak ve gider takibi içindir. Resmi defter mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

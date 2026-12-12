@@ -1,0 +1,292 @@
+{
+ "k": "fizyoterapi",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "fizyoterapi programı": 20,
+   "fizik tedavi programı": 10,
+   "fizyoterapi randevu programı": 0,
+   "fizik tedavi randevu programı": 0,
+   "fizyoterapist randevu programı": 0,
+   "fizik tedavi merkezi programı": 0,
+   "fizyoterapi yazılımı": 0
+  },
+  "web": {
+   "fizyoterapi web sitesi": 0,
+   "fizik tedavi web sitesi": 0,
+   "fizyoterapist web sitesi": 0
+  },
+  "muh": {
+   "fizyoterapi muhasebe programı": 0,
+   "fizik tedavi muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "fizyoterapi randevu programı",
+   "title": "Fizyoterapi Randevu Programı: Seans ve Hasta Takibi",
+   "description": "Fizyoterapi randevu programı: seans no ve bölge kaydı, tedavi odası ve fizyoterapist takvimi, hasta dosyası, KVKK açık rıza işareti, paket ve hatırlatma.",
+   "h1": "Fizyoterapi Randevu Programı",
+   "lead": "Seans seans ilerleyen programları, tedavi odalarını ve fizyoterapist takvimini tek panelde tutun. Hastanın kaçıncı seansta olduğu her kayıtta yazar.",
+   "giris_h2": "Fizyoterapi merkezinde takvim neden yoğundur?",
+   "giris": [
+    "Fizyoterapide hasta bir kez gelip gitmez. İlk değerlendirmenin ardından haftada iki ya da üç kez gelinen, on ya da on beş seanslık programlar planlanır. Her seansın süresi, kullanılan oda ve onu yapacak fizyoterapist bellidir; egzersiz salonu, masaj odası ve elektroterapi kabini aynı saatte farklı hastalara ayrılır. Hasta bir seansı kaçırdığında programın kalanını yeniden dizmek gerekir. Kâğıt seans kartı ve telefondaki takvim bu yoğunluğu taşıyamaz; aynı odaya iki hasta yazılır, kaçıncı seansta olunduğu karışır.",
+    "OnlineKaydet’in fizyoterapi randevu programı her seansı hasta, fizyoterapist, tarih ve saat, süre ve tedavi odasıyla kaydeder; kayıt ekranında “Bölge / şikâyet” ve “Seans no” alanları vardır. Seans “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz. Hastanın dosyasında seans notları, sonraki kontrol tarihi ve KVKK açık rıza işareti birlikte durur. Böylece hangi hastanın programında kaç seans kaldığını takvime bakarak görürsünüz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tedavi odası ve fizyoterapist takvimi",
+     "p": [
+      "Günün Seansları ekranında her fizyoterapistin günü ayrı görünür, Kabin Takibi hangi tedavi odasının hangi saatte dolu olduğunu gösterir. Seans süresi dakika olarak girildiği için kırk beş dakikalık bir egzersiz seansının arkasına yeni hasta yazmadan önce odanın ne zaman boşalacağını görürsünüz.",
+      "İlk değerlendirme, seans randevusu, egzersiz ve masaj ayrı iş türleri olarak açılır. Hastanın merkezi nereden bulduğu, örneğin bir hekimin yönlendirmesi ya da tavsiye, müşteri kaynağı alanına işaretlenir."
+     ],
+     "liste": [
+      "Fizyoterapist bazında takvim",
+      "Tedavi odası doluluğu",
+      "İş türüne göre seans süresi",
+      "Müşteri kaynağı alanı",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Seans no, bölge ve seans notu",
+     "p": [
+      "Her seansta çalışılan bölgeyi ve seans numarasını yazarsınız: “Sol diz, 6. seans” gibi. Hasta dosyasında her seans için tarih, hastanın ifade ettiği şikâyet, yapılan uygulama, önerilen ev egzersizi ve sonraki kontrol tarihi not edilir. Değerlendirmeyi ve uygulama kararını fizyoterapist verir; panel yalnızca kaydı tutar.",
+      "Dosya listesindeki “30 gün içinde kontrolü olanlar” filtresi programı biten ve kontrole çağrılacak hastaları toplar. Tekrar takibi satırlarına periyodik kontrolleri yazabilirsiniz."
+     ],
+     "liste": [
+      "Bölge / şikâyet alanı",
+      "Seans no alanı",
+      "Seans bazında not ve öneri",
+      "30 gün içinde kontrolü olanlar listesi"
+     ]
+    },
+    {
+     "h2": "Alerji sorusu, KVKK ve açık rıza",
+     "p": [
+      "Uygulamada kullanılan jel, krem ya da bantlara hassasiyeti olan hastalar vardır. Müşteri kartındaki kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu ve önceki seans notunun okunduğu ayrıca işaretlenir.",
+      "Hastadan alınan sağlık bilgileri özel nitelikli kişisel veri sayılabilir. Hasta dosyasında KVKK aydınlatma ve açık rıza işareti bulunur, “KVKK onayı eksik” filtresi bu işareti taşımayan dosyaları listeler. Onay formunu siz hazırlar ve imzalatırsınız."
+     ],
+     "liste": [
+      "Alerji ve hassasiyet sorusu",
+      "Önceki seans notu kontrolü",
+      "KVKK açık rıza işareti",
+      "KVKK onayı eksik filtresi"
+     ]
+    },
+    {
+     "h2": "Hatırlatma mesajı, paket ve prim",
+     "p": [
+      "Seanstan bir gün önce hatırlatma mesajı gidebilir; haftada üç gelen hastada kaçırılan seans sayısı azalır. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gönderilir.",
+      "Seans paketlerinin ödemesi kayda girilir, kalan tutar hastanın kartında görünür; tamamlanan seanslardan fizyoterapist primi hesaplanır. Para tarafı [fizyoterapi muhasebe programı](/fizyoterapi-muhasebe-programi.html) sayfasında, sektörün tüm özellikleri [fizyoterapi ve masaj](/sektor-fizyoterapi.html) sayfasında."
+     ],
+     "liste": [
+      "Seans öncesi hatırlatma",
+      "Paket ödemesi ve kalan tutar",
+      "Fizyoterapist bazında prim",
+      "Sarf malzeme stoku"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Fizyoterapi randevu programında hastanın kaçıncı seansta olduğunu nasıl görürüm?",
+     "Her seans kaydında “Seans no” alanı vardır. Hastanın kartında geçmiş seanslar numaralarıyla sırayla listelenir."
+    ],
+    [
+     "Kaçırılan seansı programın sonuna eklemek kolay mı?",
+     "Kaçırılan seans Gelmedi olarak işaretlenir, yeni randevu takvimdeki boş saate yazılır ve seans numarası ona göre girilir."
+    ],
+    [
+     "Programda tedavi protokolü ya da egzersiz önerisi var mı?",
+     "Hayır. Panel kayıt, takvim ve not tutmak içindir. Uygulamaya ve egzersize fizyoterapist karar verir ve notunu dosyaya kendisi yazar."
+    ],
+    [
+     "SGK ya da e-Nabız ile bağlantısı var mı?",
+     "Hayır. Panel resmi sağlık sistemlerine bağlanmaz. Kayıtlarınız kendi panelinizde durur."
+    ],
+    [
+     "Masaj ve egzersiz salonunu aynı takvimde tutabilir miyim?",
+     "Evet. Her alanı ayrı oda ya da kabin olarak tanımlarsınız; Kabin Takibi her birinin doluluğunu ayrı gösterir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "fizyoterapi web sitesi",
+   "title": "Fizyoterapi Web Sitesi: Randevu Formlu Hazır Merkez Sitesi",
+   "description": "Fizyoterapi web sitesi: uygulama alanları, ilk değerlendirme, ekip tanıtımı, bilgi yazıları, mobil randevu düğmesi ve KVKK metinleri. Talepler panele düşer.",
+   "h1": "Fizyoterapi ve Masaj Merkezi Web Sitesi",
+   "lead": "Hangi alanlarda çalıştığınızı, ilk değerlendirmenin nasıl yapıldığını ve ekibinizi sade bir dille anlatan, telefondan kolay randevu alınan bir merkez sitesi.",
+   "giris_h2": "Fizyoterapi merkezi arayan kişi ne görmek ister?",
+   "giris": [
+    "Fizyoterapi merkezi arayan biri çoğu zaman bir ağrı ya da ameliyat sonrası süreçle uğraşır ve hızlı bir cevap ister. Merkezde hangi alanlarda çalışıldığı, ilk değerlendirmenin nasıl yapıldığı, seansların ne kadar sürdüğü, fizyoterapistlerin kim olduğu, merkezin nerede olduğu ve otopark gibi pratik bilgiler en çok bakılan yerlerdir. Uzun ve iddialı tedavi vaatleri ise güven vermez. Telefonda bu bilgilere hızla ulaşamayan kişi bir sonraki arama sonucuna geçer.",
+    "OnlineKaydet’in fizyoterapi web sitesi bu bilgileri sade bir düzende sunar: uygulama alanları, ilk değerlendirme, ekip, yazılar ve iletişim. Her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Ziyaretçinin bıraktığı randevu talebi [fizyoterapi randevu programındaki](/fizyoterapi-randevu-programi.html) listeye düşer; siz fizyoterapisti ve odayı seçip onaylarsınız. Menü, alt bilgi, mobil menü ve mobil alt çubuk da panelden düzenlenir; temanın renklerini merkezinizin kimliğine göre ayarlarsınız. Sektörün diğer özellikleri [fizyoterapi ve masaj](/sektor-fizyoterapi.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Uygulama alanları ve ilk değerlendirme",
+     "p": [
+      "Uygulama alanları bölümünde ortopedik rehabilitasyon, sporcu sağlığı, manuel terapi, masaj gibi çalıştığınız konuları kısa açıklamalarla listelersiniz. İlk değerlendirme bölümünde görüşmenin süresini, hastanın yanında getirmesi gereken belgeleri ve programın nasıl planlandığını yazarsınız.",
+      "Metinlerde iyileşme vaadi yerine sürecin nasıl işlediğini anlatmak hem mesleki açıdan doğru hem de okuyan kişi için daha güvenilirdir. Hangi durumlarda önce hekime başvurulması gerektiğini kısaca yazmak da ziyaretçiye yol gösterir."
+     ],
+     "liste": [
+      "Uygulama alanları kartları",
+      "İlk değerlendirme bölümü",
+      "Getirilmesi gereken belgeler",
+      "Her metin panelden değişir"
+     ]
+    },
+    {
+     "h2": "Ekip ve merkez fotoğrafları",
+     "p": [
+      "Ekip bölümünde her fizyoterapistin fotoğrafını, eğitimini ve çalıştığı alanı gösterirsiniz. Egzersiz salonunun ve tedavi odalarının gerçek fotoğrafları temadaki örnek görsellerin yerini alır. Hasta ilk kez geleceği yeri ve çalışacağı kişiyi önceden görmüş olur.",
+      "Engelli erişimi, asansör ve otopark bilgisini iletişim bölümüne yazmak, hareket kısıtlılığı olan ziyaretçinin en çok aradığı bilgidir."
+     ],
+     "liste": [
+      "Fizyoterapist tanıtımı",
+      "Gerçek merkez fotoğrafları",
+      "Erişim ve otopark bilgisi",
+      "Adres, harita ve çalışma saatleri"
+     ]
+    },
+    {
+     "h2": "Ev egzersizi ve bilgi yazıları",
+     "p": [
+      "Yazılar bölümünde duruş, masa başı çalışma, spor sonrası bakım gibi konularda genel bilgilendirici yazılar paylaşırsınız. Her yazı ayrı sayfa olur ve aramalarda bulunabilir; başlığını ve açıklamasını kendiniz yazarsınız.",
+      "Yazıların kişiye özel bir programın yerine geçmediğini belirtmek ve yazının sonuna randevu sayfasına bağlantı koymak, okuyan kişiyi değerlendirmeye yönlendirir."
+     ],
+     "liste": [
+      "Bilgilendirici yazı sayfaları",
+      "Sayfa başlığı ve açıklama alanları",
+      "Yazıdan randevuya bağlantı",
+      "Görseller panelden yüklenir"
+     ]
+    },
+    {
+     "h2": "Telefondan randevu ve yasal metinler",
+     "p": [
+      "Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur. Randevu penceresinde ziyaretçi hizmeti, günü ve saati seçer, adını ve telefonunu yazar. Talep panelde görünür, siz onaylayınca hastaya onay mesajı gidebilir. Akşam gelen talepleri sabah tek listeden değerlendirir, uygun saati hastaya mesajla bildirirsiniz.",
+      "KVKK aydınlatma metni, gizlilik ve çerez metinleri hazır gelir. Kendi alan adınızı panelden bağlarsınız; fiyat seçenekleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında, yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Hizmet, gün ve saat seçimi",
+      "KVKK, gizlilik ve çerez metinleri",
+      "Kendi alan adınız"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Fizyoterapi web sitesinde fiyat listesi olmalı mı?",
+     "Karar sizindir. Seans ya da paket fiyatlarını gösterebilir veya ilk değerlendirmede bilgi verildiğini yazabilirsiniz."
+    ],
+    [
+     "Randevu talebi hangi bilgilerle gelir?",
+     "Hizmet, gün, saat, ad ve telefon. Talep panele düşer; siz fizyoterapisti ve tedavi odasını seçip onaylarsınız."
+    ],
+    [
+     "Hasta yorumlarını sitede yayınlayabilir miyim?",
+     "Sağlık hizmetlerinde yorum ve sonuç paylaşımı mevzuat ve meslek kuralları açısından dikkat ister. Bölüm zorunlu değildir; yayınlamadan önce kurallara uygunluğunu kontrol etmenizi öneririz."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Evet. Metin, yazı tipi, görsel, menü ve alt bilgi panelden değişir; değişiklik kaydettiğiniz anda yayına geçer."
+    ],
+    [
+     "Sitede masaj hizmetini ayrı gösterebilir miyim?",
+     "Evet. Masajı ayrı bir hizmet kartı olarak eklersiniz; randevu formunda ziyaretçi bu hizmeti seçebilir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "fizyoterapi muhasebe programı",
+   "title": "Fizyoterapi Muhasebe Programı: Seans Paketi ve Kasa",
+   "description": "Fizyoterapi muhasebe programı: seans paketi tahsilatı, kalan bakiye, fizyoterapist primi, kira ve sarf gideri, kurum alacakları ve müşavire Excel paketi.",
+   "h1": "Fizyoterapi Muhasebe ve Kasa Programı",
+   "lead": "On seanslık paketlerden tek masaj seansına, kira giderinden fizyoterapist primine kadar merkezin parası tek kasada. Kalan bakiyeler hastanın kartında yazar.",
+   "giris_h2": "Fizyoterapi merkezinde tahsilat neden karışır?",
+   "giris": [
+    "Fizyoterapi merkezinde ödemeler seans paketleri üzerinden döner. Hasta on seanslık programın bir kısmını ilk gün öder, kalanını ilerleyen seanslarda tamamlar; bir başkası yalnızca tek bir masaj seansına gelir. Bazı merkezler kurumlarla, spor kulüpleri ya da şirketlerle anlaşmalı çalışır ve ödeme ay sonunda toplu gelir. Gider tarafında kira, ekipman bakımı, jel, bant ve havlu gibi sarflar, fizyoterapist maaşları ve primleri vardır. Bunlar ayrı yerlerde tutulunca kimin ne kadar borcu kaldığı gözden kaçar.",
+    "OnlineKaydet’te ödeme seansın içinde alınır, kasa kendiliğinden güncellenir ve seans ödeme girilmeden kapanmaz. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Seans takvimi [fizyoterapi randevu programı](/fizyoterapi-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, prim, gider ve raporlar içindir. Resmi muhasebe ve beyanname mali müşavirinizde kalır; panel ona aylık Excel paketi ve salt okunur erişimle düzenli bir özet verir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Seans paketi ve kalan bakiye",
+     "p": [
+      "Paket satıldığında toplam tutar kayda yazılır, alınan ödeme nakit, kart ya da havale olarak girilir. Sonraki seanslarda yapılan ödemeler bakiyeden düşer; kalan miktar hastanın kartında ve ödemesi kalan listesinde görünür. Paket tutarı değişse bile eski hastanın paketi kendi tutarıyla kalır.",
+      "Seans ödeme adımı geçilmeden Tamamlandı olmaz. Böylece programın sonunda kapanmamış bakiye kalmaz ya da kalan bakiye herkesin gözünün önünde durur."
+     ],
+     "liste": [
+      "Peşin ve parça ödeme",
+      "Hasta bazında kalan bakiye",
+      "Borçlu hasta listesi",
+      "Ödeme alınmadan seans kapanmaz"
+     ]
+    },
+    {
+     "h2": "Anlaşmalı kurum ve kulüp alacakları",
+     "p": [
+      "Spor kulübü, şirket ya da anlaşmalı kurumlardan gelen hastaların seansları ay sonunda toplu ödeniyorsa kayıtlar o güne kadar ödemesi kalan listesinde durur. Kurumun havalesi geldiğinde ödemeyi ilgili kayıtlara işlersiniz.",
+      "Kurum fatura istiyorsa fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Fatura entegratöre aktarılır"
+     ]
+    },
+    {
+     "h2": "Fizyoterapist primi ve giderler",
+     "p": [
+      "Prim oranını kişi bazında panelden belirlersiniz; ödemesi alınıp tamamlanan seanslardan fizyoterapist bazında hesaplanır ve ekip ekranında listelenir. Maaşlar sabit gider olarak girilir.",
+      "Kira, elektrik, ekipman bakımı ve sarf alımları gider olarak kaydedilir; her ay tekrar edenleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, gün sonunda kasa sayımı girersiniz. Ekipman bakım sözleşmesi gibi yıllık giderleri de aynı ekrandan girer, ilgili aya yazarsınız."
+     ],
+     "liste": [
+      "Kişi bazında prim oranı",
+      "Aylık hakediş listesi",
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları"
+     ]
+    },
+    {
+     "h2": "Raporlar ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Paket, tek seans ve masaj gelirini ayrı ayrı görür, aylık bütçe ve hedef girip gerçekleşeni izlersiniz. Banka ekstresini CSV olarak içe aktarıp havaleleri eşleştirirsiniz. Geçmiş ayları dönem kilidiyle kapattığınızda o aya sonradan kayıt eklenmez.",
+      "Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim verirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "Hizmet türüne göre gelir",
+      "KDV raporu",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Fizyoterapi muhasebe programı SGK faturası keser mi?",
+     "Hayır. Panel SGK sistemine bağlanmaz. Günlük kasa, paket tahsilatı ve gider takibi içindir; resmi işlemler mali müşavirinizle yürür."
+    ],
+    [
+     "Paketin yarısında bırakan hastanın bakiyesini nasıl görürüm?",
+     "Kalan tutar hastanın kartında ve ödemesi kalan listesinde görünür. İade ya da mahsup kararınızı kayda not olarak yazarsınız."
+    ],
+    [
+     "Anlaşmalı kulübe aylık toplu fatura nasıl hazırlanır?",
+     "Kulüp adına gelen sporcuların seansları kayıt olarak durur. Ay sonunda faturayı panelde hazırlar, anlaştığınız entegratöre aktarırsınız; havale geldiğinde ödemeyi ilgili kayıtlara işlersiniz."
+    ],
+    [
+     "Fizyoterapistlere farklı prim oranı verebilir miyim?",
+     "Evet. Oran kişi bazında tanımlanır; tamamlanan seanslardan her fizyoterapist için ayrı hesaplanır."
+    ],
+    [
+     "Hangi hizmetin daha çok kazandırdığını görebilir miyim?",
+     "Hizmet kalemleri ayrı yazıldığı için raporlarda paket, tek seans ve masaj geliri ayrı ayrı görünür."
+    ]
+   ]
+  }
+ }
+}

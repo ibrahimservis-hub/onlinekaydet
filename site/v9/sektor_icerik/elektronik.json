@@ -1,0 +1,294 @@
+{
+ "k": "elektronik",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "elektronik servis takip programı": 0,
+   "elektronik servis programı": 0,
+   "elektronik tamir programı": 0,
+   "tv tamir programı": 0,
+   "elektronik servis yazılımı": 0,
+   "televizyon servisi programı": 0
+  },
+  "web": {
+   "elektronik servis web sitesi": 0,
+   "tv tamir web sitesi": 0,
+   "elektronik tamir sitesi": 0
+  },
+  "muh": {
+   "elektronik servis muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "elektronik servis takip programı",
+   "title": "Elektronik Servis Takip Programı: TV ve Cihaz Tamiri",
+   "description": "Elektronik servis takip programı: TV, monitör ve ses sistemi tamir kaydı, kumanda teslim listesi, atölye fişi, cihaz etiketi, fiyat onayı. İlk 6 ay ücretsiz.",
+   "h1": "Elektronik Servis Takip Programı",
+   "lead": "Televizyon, monitör, ses sistemi ve küçük elektronik cihazlar için servis kaydı, atölye fişi ve teslim takibi. Hangi cihazın tezgâhta, hangisinin parça beklediği tek listede.",
+   "giris_h2": "Elektronik serviste tezgâh neden dolup taşar?",
+   "giris": [
+    "Elektronik servisin en büyük sorunu raflardır. “Görüntü yok”, “ses var görüntü yok”, “açılmıyor” diye gelen televizyonların bir kısmı LED şerit değişimiyle iki günde çıkar, bir kısmı anakart ya da güç kartı bekler, bir kısmının paneli kırıktır ve müşteri onarıma karar veremez. Aylar önce hazır olduğu halde alınmayan cihazlar da yer kaplar. Hangi televizyonun kumandasıyla geldiği, hangisine fiyat verildiği unutulursa raf karmaşası teslimde müşteriyle tartışmaya dönüşür.",
+    "OnlineKaydet’in elektronik servis takip programında her cihaz bir servis kaydıdır: müşteri, adres, cihaz, arıza, randevu ve teknisyen birlikte durur. Kayıt “Yeni iş, Teknisyen atandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler, ödeme alınmadan kapanmaz. Tezgâha alınan cihaz atölye fişiyle, evde yapılan iş saha kaydıyla izlenir; hazır olup teslim bekleyen cihazlar ayrı görünür. Tahsilatın ayrıntısı [elektronik servis muhasebe sayfasında](/elektronik-muhasebe-programi.html). Müşteri aradığında cihazını fiş numarasıyla bulursunuz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Teslim alırken: dış durum ve aksesuar",
+     "p": [
+      "Elektronik servis kontrol listesi kayıtla gelir: cihaz dış durum fotoğrafı, aksesuar teslim listesi, deneme çalıştırma. Televizyonun çerçevesindeki çizik, kumandanın ve ayağın gelip gelmediği teslim alırken yazılır; teslimde aynı liste kontrol edilir.",
+      "Samsung, LG, Sony, Philips, Vestel, Arçelik, TCL ya da Hisense gibi markayı katalogdan seçer, model ve seri numarasını girersiniz. Panel kodunu ve garanti bitiş tarihini yazmak, parça siparişinde ve garanti sorusunda işinizi kolaylaştırır."
+     ],
+     "liste": [
+      "Dış durum fotoğrafı",
+      "Kumanda, ayak ve kablo listesi",
+      "Marka, model ve seri numarası",
+      "Garanti bitiş tarihi",
+      "Deneme çalıştırma maddesi"
+     ]
+    },
+    {
+     "h2": "Atölye fişi, cihaz etiketi ve raf düzeni",
+     "p": [
+      "Servis kaydını atölyeye aldığınızda fiş numarası verilir, müşteri imzalar; fiş A4, 80 mm ya da 58 mm termal yazıcıdan çıkar. Fişte cihazın dış durumu ve yanında gelenler yazar, ücretli işlem öncesi fiyatın bildirileceği şartı da yer alır.",
+      "Rafta aynı boyda üç siyah televizyon yan yana durduğunda fiş numarası hangisinin kime ait olduğunu gösterir. Onarılan cihazın arkasına cihaz QR etiketi yapıştırırsanız müşteri sonradan etiketi okutup garanti durumunu görür ve servis talebi bırakır. Atölyedeki cihazlar teknisyenin ekranında listelenir. Teslim belgesi için [teslim tutanağı](/teslim-tutanagi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Fiş numarası ve imza",
+      "A4 ve termal çıktı",
+      "Cihaz QR etiketinden servis talebi",
+      "Atölyedeki cihaz listesi"
+     ]
+    },
+    {
+     "h2": "Arıza tespiti, fiyat onayı ve parça bekleyen iş",
+     "p": [
+      "Teknisyen arızayı bulduğunda tespitini ve önerdiği işlemi kayıt notuna yazar. Fiyatı müşteriye bildirir, onay gelince parçayı siparişe verirsiniz; onay ve tarih kayıtta kalır. Panel kırık olduğu için onarıma değmeyen cihazda müşterinin kararı da nota yazılır.",
+      "Parça bekleyen işler “İşlemde” adımında kalır, notunda beklenen kart ya da LED şerit yazar. Parça kayda eklendiğinde stoktan düşer; sık kullanılan şeritler azaldığında uyarı alırsınız."
+     ],
+     "liste": [
+      "Arıza tespiti notu",
+      "Fiyat onayı kayıtta",
+      "Parça bekleyen işler",
+      "Parça stoktan düşer, azalan uyarısı"
+     ]
+    },
+    {
+     "h2": "Evde servis ve hazır bildirimi",
+     "p": [
+      "Büyük ekranlı televizyonlarda teknisyen önce eve gider. “Günün işleri” ekranında kimin hangi adreste olduğu görünür; teknisyen adımları telefonundan işaretler, servis formunu müşteriye ekranda imzalatır. Fotoğraf adımı açıksa duvara asılı cihazın işten önceki ve sonraki hali kayda girer.",
+      "Cihaz hazır olduğunda müşteriye SMS, WhatsApp ya da e-posta ile haber verirsiniz; kendi sağlayıcınız bağlı olmalıdır. Uzun süredir alınmayan cihazları atölye listesinde görürsünüz. Akışın özeti [elektronik sektör sayfasında](/sektor-elektronik.html)."
+     ],
+     "liste": [
+      "Saha işi ve imzalı servis formu",
+      "Önce ve sonra fotoğraf",
+      "Hazır bildirimi mesajı",
+      "Teslim bekleyen cihazlar listesi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Elektronik servis takip programında kumandanın teslim alındığını nasıl kaydederim?",
+     "Atölye fişinde yanında gelenler yazılır ve kontrol listesindeki “Aksesuar teslim listesi” işaretlenir. Müşteri fişi imzalar, teslimde aynı liste kontrol edilir."
+    ],
+    [
+     "Müşteri fiyatı onaylamadan işleme başlamamak için ne yaparım?",
+     "Tespit ve fiyat kayıt notuna yazılır, onay geldiğinde tarihiyle işlenir. Atölye fişinde ücretli işlem öncesi fiyatın bildirileceği şartı yer alır."
+    ],
+    [
+     "Onarılan televizyona etiket yapıştırmak ne işe yarar?",
+     "Cihaz QR etiketini okutan müşteri marka, model, garanti durumu ve servis geçmişini görür, kısa bir formla yeni servis talebi bırakır. Talep panelinize düşer."
+    ],
+    [
+     "Parça bekleyen televizyonları ayrı görebilir miyim?",
+     "Kayıt “İşlemde” adımında kalır ve notuna beklenen parça yazılır; atölye listesinde bu cihazları birlikte görürsünüz."
+    ],
+    [
+     "Teknisyen evde onarım yaptığında form doldurur mu?",
+     "Evet. Yapılan işlem ve takılan parça servis formuna yazılır, müşteri telefon ekranında imzalar."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "elektronik servis web sitesi",
+   "title": "Elektronik Servis Web Sitesi: TV Tamir Talep Formlu Site",
+   "description": "Elektronik servis web sitesi: TV, monitör ve ses sistemi tamir hizmetleri, markalar, talep formu, mobilde arama düğmesi ve isteğe bağlı mağaza.",
+   "h1": "Elektronik Servis Web Sitesi",
+   "lead": "Televizyon, monitör ve ses sistemi onarım hizmetleriniz, markalar ve tamir talep formu hazır gelir. Ziyaretçi cihazını getirmeden önce formdan ya da aramayla size ulaşır.",
+   "giris_h2": "Televizyonu bozulan kişi sitede ne öğrenmek ister?",
+   "giris": [
+    "Televizyonu bozulan kişinin aklındaki ilk soru “tamir etmeye değer mi?” sorusudur. Sitenize geldiğinde kendi markasına ve arızasına baktığınızı, cihazı getirmesi mi yoksa sizin gelmeniz mi gerektiğini, yaklaşık ne kadar sürede biteceğini arar. Büyük ekranlı bir televizyonu arabaya sığdırmak zordur; evde servis verip vermediğinizi bilmek ister. Bu soruların cevabını sayfanın ilk bölümünde görürse aramaya ya da forma geçer. Kararsız ziyaretçiyi ikna eden ise gerçek atölye fotoğraflarıdır.",
+    "OnlineKaydet’in elektronik servis teması atölye ve evde servis seçeneklerini ayrı anlatır, arama ve talep düğmesini ilk ekranda tutar. Formdan gelen talep [elektronik servis takip programındaki](/elektronik-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip servis kaydına çevirir, tezgâha ya da teknisyene atarsınız. Her bölümün yazısını, yazı tipini ve görselini panelden değiştirirsiniz; sezona ya da kampanyaya göre ana sayfa duyurusunu güncellemek kısa sürer, kimseden yardım istemezsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Cihaz türüne göre hizmetler",
+     "p": [
+      "Hizmetler bölümünde televizyon, monitör, ses sistemi ve projeksiyon gibi kartlar açar, her kartta sık arızaları yazarsınız: görüntü yok, ses yok, ekranda çizgi, açılmıyor, kumanda çalışmıyor. Ziyaretçi kendi şikâyetini tanır.",
+      "Markalar bölümünde onarımını yaptığınız markaları gösterirsiniz. Yetkili servisi olmadığınız markada “yetkili servis” ifadesi yerine “onarımını yaptığımız markalar” başlığını kullanmanız önerilir."
+     ],
+     "liste": [
+      "Televizyon, monitör, ses sistemi kartları",
+      "Sık arızaların kısa açıklaması",
+      "Markalar bölümü",
+      "Atölye ve evde servis açıklaması"
+     ]
+    },
+    {
+     "h2": "Talep formu ve fotoğraf",
+     "p": [
+      "Formda ad, telefon, adres, cihaz türü, marka, ekran boyu ve arıza sorulur. Ekran boyu, evde servis mi atölye mi gerektiğine baştan karar vermenizi sağlar. Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir.",
+      "Talep panelde listelenir. Canlı destek sohbeti “bu model için LED şerit var mı?” gibi soruları formdan önce yanıtlamanızı sağlar; kaydı açtıktan sonra müşteriye randevu bilgisini mesajla gönderirsiniz."
+     ],
+     "liste": [
+      "Cihaz türü, marka ve ekran boyu",
+      "Mobil alt çubukta arama ve talep",
+      "Canlı destek sohbeti",
+      "Talepler panelde kayda çevrilir"
+     ]
+    },
+    {
+     "h2": "Atölye bilgisi ve güven",
+     "p": [
+      "İletişim bölümünde atölyenizin adresi, haritası ve çalışma saatleri yer alır. Hakkımızda bölümünde kaç yıldır bu işi yaptığınızı ve ekibinizi anlatırsınız; galeriye tezgâhınızın ve onarılan kartların gerçek fotoğraflarını yüklersiniz.",
+      "Sık sorulan sorular bölümünde arıza tespit ücreti, garanti süresi ve teslim süresi gibi konuları kendi kurallarınızla yazarsınız. Sayfa başlıkları SEO alanlarından düzenlenir, KVKK ve çerez metinleri hazır gelir."
+     ],
+     "liste": [
+      "Adres, harita ve çalışma saatleri",
+      "Gerçek fotoğraflarla galeri",
+      "Kendi kurallarınızla SSS",
+      "SEO alanları ve yasal metinler"
+     ]
+    },
+    {
+     "h2": "Yenilenmiş cihaz ve aksesuar satışı",
+     "p": [
+      "Onarıp sattığınız ikinci el televizyonları, kumanda ve duvar askı aparatı gibi aksesuarları mağaza bölümünde listeleyebilirsiniz: ürün sayfası, sepet, Hesabım, sipariş ve kargo takibi gelir, stok azaldığında uyarı alırsınız.",
+      "Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölüm panelden düzenlenir; kendi alan adınızı bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Yenilenmiş cihaz ilanları",
+      "Kumanda ve aksesuar satışı",
+      "Stok ve kargo takibi",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Elektronik servis web sitesinde evde servis verdiğimi nasıl gösteririm?",
+     "Hizmetler bölümünde evde servis için ayrı kart açar, hangi ekran boylarında eve geldiğinizi yazarsınız. Metin panelden düzenlenir."
+    ],
+    [
+     "Formda ekran boyunu sormak neden işe yarar?",
+     "Büyük ekranlı cihazlarda evde servis gerekir. Ekran boyu talep kaydında görünür, buna göre teknisyen ya da atölye randevusu açarsınız."
+    ],
+    [
+     "Arıza tespit ücretini sitede yazabilir miyim?",
+     "Evet. Sık sorulan sorular ya da hizmet kartına kendi kuralınızı yazarsınız; panelden istediğiniz zaman değiştirirsiniz."
+    ],
+    [
+     "Onardığım ikinci el televizyonları satabilir miyim?",
+     "Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir; her cihazın fotoğrafını ve açıklamasını siz girersiniz."
+    ],
+    [
+     "Talepler nereye gelir?",
+     "Servis panelinize. Talep listesinden kontrol edip servis kaydına çevirir, atölyeye ya da teknisyene atarsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "elektronik servis muhasebe programı",
+   "title": "Elektronik Servis Muhasebe Programı: Kart, Parça ve Kasa",
+   "description": "Elektronik servis muhasebe programı: kart ve LED şerit parça tahsilatı, tespit ücreti, teslimde ödeme, parça alım gideri, döviz kuru ve müşavir özeti.",
+   "h1": "Elektronik Servis Muhasebe ve Kasa Programı",
+   "lead": "Onarım ücreti, tespit bedeli, parça alımları ve tedarikçiye borç tek kasada. Hazır olup ödemesi alınmamış cihazlar ve kalan tutarlar ayrı listede görünür.",
+   "giris_h2": "Elektronik serviste kasaya giren para nereden gelir?",
+   "giris": [
+    "Elektronik servisin geliri onarımdan, parçadan ve tespit ücretinden oluşur. LED şerit, güç kartı ya da anakart çoğu zaman ithal edilir; fiyatı kura göre değişir, tedarikçiden vadeli alınır. Müşteri bazen onarımı onaylamaz, yalnız tespit ücretini öder. Bazı cihazlar hazır olduğu halde haftalarca alınmaz, parası da kasaya girmez. Bu kalemleri ayrı görmeden hangi işin kâr bıraktığını söylemek zordur. Üstelik parça parası çoğu zaman cihaz teslim edilmeden önce ödenmiştir.",
+    "OnlineKaydet’te tahsilat servis kaydında yapılır: parça yedek parça kalemine, emek ve tespit ücreti işçilik kalemine yazılır, ödeme girilmeden kayıt tamamlanmaz. Cihaz teslim edilirken ödeme alınır; kalan tutar kayıtta görünür. Tezgâh tarafı [elektronik servis takip programı](/elektronik-servis-takip-programi.html) sayfasındadır. Bu sayfa paranın tarafını, tedarikçi borcunu, giderleri ve müşavirle çalışmayı anlatır. Ödemesi alınmamış hazır cihazlar ve borçlu müşteriler ayrı listelerde durur, gün sonunda kasa sayımıyla paneldeki toplamı karşılaştırırsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Parça, işçilik ve tespit ücreti",
+     "p": [
+      "Her servis kaydında iki kalem vardır: yedek parça ve işçilik. LED şerit ya da kart parça kalemine, onarım emeği işçilik kalemine yazılır. Onarılmayan cihazda yalnız tespit ücretini işçilik olarak girer, ödemeyi alıp kaydı kapatırsınız.",
+      "Müşteri nakit, kart ya da havale ile öder; ödeme şekli kasa raporunda ayrı toplanır. Eksik ödemede kalan tutar kayıtta durur, müşteri borçlu listesine girer."
+     ],
+     "liste": [
+      "Parça ve işçilik kalemleri",
+      "Tespit ücreti işçilik olarak",
+      "Nakit, kart ve havale",
+      "Kalan tutar ve borçlu listesi"
+     ]
+    },
+    {
+     "h2": "Teslim bekleyen cihazın parası",
+     "p": [
+      "Hazır olup alınmayan cihaz, parası ödenmiş parça demektir. Atölye listesinde teslim bekleyen cihazları görür, müşterilere hazır mesajını yeniden gönderirsiniz. Ödeme alınmadan kayıt tamamlanmadığı için cihaz parası alınmadan teslim edilmez.",
+      "Kurumsal müşterilere, örneğin otel ya da okullara yapılan toplu onarımlarda tutarı cari hesaba işler, ödemesi gelince kapatırsınız. Alacak yaşlandırma raporu kaç gündür beklediğini gösterir. Tahsilat belgesi için [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasına bakın."
+     ],
+     "liste": [
+      "Teslim bekleyen cihaz listesi",
+      "Ödeme alınmadan kayıt kapanmaz",
+      "Kurumsal müşteri cari hesabı",
+      "Alacak yaşlandırma"
+     ]
+    },
+    {
+     "h2": "Parça tedarikçisi, kur ve stok",
+     "p": [
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Dövizle fiyatlanan parçada panelin gösterdiği güncel TCMB kuruyla lira karşılığını hesaplarsınız. Verdiğiniz çek ve senetler portföyde vadesiyle durur.",
+      "Kayda eklenen parça stoktan düşer, azalan ürün için uyarı alırsınız. Dükkân kirası, ölçü cihazları ve maaşlar gider olarak girilir; sabit giderleri bir kez tanımlarsınız. Kâr-zarar ve nakit akışı raporu aylık görünür."
+     ],
+     "liste": [
+      "Tedarikçi ödemeleri gider olarak",
+      "TCMB döviz kuru",
+      "Parça stoku ve uyarı",
+      "Sabit gider, kâr-zarar, nakit akışı",
+      "Çek ve senet portföyü"
+     ]
+    },
+    {
+     "h2": "Müşavir ve e-fatura",
+     "p": [
+      "Panel günlük kasa ve alacak takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize salt okunur erişim bağlantısı açarsınız. Kapanan ay dönem kilidiyle korunur.",
+      "Fatura servis kaydından hazırlanır ve anlaştığınız özel entegratöre aktarılır. Kasa, banka ve POS hesaplarını ayrı tutar, banka ekstresini CSV olarak içe aktarırsınız. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu, dönem kilidi",
+      "Faturanın entegratöre aktarılması",
+      "Banka ekstresi içe aktarma"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Elektronik servis muhasebe programında tespit ücretini nasıl girerim?",
+     "Onarım yapılmayan cihazda tespit ücreti işçilik kalemine yazılır, ödeme alınır ve kayıt kapanır. Raporda diğer işçilik gelirleriyle birlikte görünür."
+    ],
+    [
+     "Hazır olup alınmayan cihazların parasını nasıl takip ederim?",
+     "Atölye listesinde teslim bekleyen cihazlar görünür. Ödeme alınmadan kayıt tamamlanmadığı için tutar açık kalır; müşteriye hazır mesajını yeniden gönderirsiniz."
+    ],
+    [
+     "İthal parçanın lira karşılığını görebilir miyim?",
+     "Panel güncel TCMB kurunu gösterir ve döviz tutarını liraya çevirir. Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz."
+    ],
+    [
+     "Kullandığım LED şerit stoktan düşer mi?",
+     "Kayda eklenen parça stoktan düşer; azalan parça için uyarı alırsınız."
+    ],
+    [
+     "Resmi muhasebe de panelde mi yapılır?",
+     "Hayır. Resmi defter ve beyanname mali müşavirinizde kalır; ona aylık Excel paketi ya da salt okunur erişim verirsiniz."
+    ]
+   ]
+  }
+ }
+}

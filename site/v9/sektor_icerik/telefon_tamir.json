@@ -1,0 +1,296 @@
+{
+ "k": "telefon_tamir",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "telefoncu programı": 70,
+   "telefon tamir programı": 10,
+   "cep telefonu servis programı": 10,
+   "telefon servis takip programı": 0,
+   "telefon tamir takip programı": 0,
+   "telefon tamir yazılımı": 0,
+   "telefoncu teknik servis programı": 0
+  },
+  "web": {
+   "telefon tamir sitesi": 70,
+   "telefon tamir web sitesi": 0,
+   "telefoncu web sitesi": 0
+  },
+  "muh": {
+   "telefoncu muhasebe programı": 0,
+   "telefoncu ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "telefoncu programı",
+   "title": "Telefoncu Programı: Telefon Tamir ve Servis Takip",
+   "description": "Telefoncu programı: telefon tamir kaydı, IMEI ve cihaz kilidi, teslim alırken fotoğraf, fiyat onayı, tahmini teslim ve usta primi. İlk 6 ay ücretsiz.",
+   "h1": "Telefon Tamir ve Servis Takip Programı",
+   "lead": "Tezgâha gelen her telefon IMEI’si, kilit bilgisi, fotoğrafı ve tahmini teslim tarihiyle kayda girer. Müşteri fiyatı onaylamadan işe başlanmaz, teslimden önce test edilir.",
+   "giris_h2": "Telefon tamircisinde tezgâh neden karışır?",
+   "giris": [
+    "Telefon tamircisine gün içinde onlarca cihaz gelir: kırık ekran, şişmiş batarya, şarj almayan soket, suya düşmüş telefon. Kimi yarım saatte çıkar, kimi parça bekler. Çekmecede aynı modelden üç telefon durduğunda hangisinin ekranı değişecek, hangisinin müşterisi fiyatı onayladı, hangisinin kilit şifresi alındı karışır. Teslimde “bu çizik önceden yoktu” tartışması çıkar. Bunları deftere ve kâğıt fişe yazmak yoğun günde yetmez. Müşteri aradığında cihazını bulmak bile vakit alır.",
+    "OnlineKaydet’in telefoncu programında her cihaz bir kayıttır: müşteri, usta, teslim alma ve tahmini teslim tarihi, şikâyet, IMEI ya da seri numarası ve cihaz kilidi bilgisi birlikte durur. Kayıt “Teslim alındı, İnceleme, Müşteri onayı, Çalışılıyor, Hazır / teslim edildi” adımlarıyla ilerler ve ödeme alınmadan kapanmaz. “Bugünkü Teslimler” ekranı o gün çıkması gereken cihazları gösterir. Paranın tarafı [telefoncu muhasebe sayfasında](/telefon-tamir-muhasebe-programi.html). Ustalar kendi kayıtlarını görür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Teslim alırken: IMEI, kilit ve fotoğraf",
+     "p": [
+      "Cihazı tezgâhta teslim alırken IMEI ya da seri numarasını yazarsınız; aynı telefon tekrar geldiğinde geçmişi buradan bulunur. “Cihaz kilidi var mı?” alanı, ustanın test için kilidi açtırması gerekip gerekmediğini baştan gösterir.",
+      "Teslim kontrolündeki ilk madde “teslim alırken fotoğraf çekildi”dir: kasadaki çizik, kamera camındaki çatlak müşterinin önünde kayda girer. Atölye fişinde dış durum ve yanında gelenler (kılıf, SIM kart, hafıza kartı) yazılır, müşteri imzalar; fiş 80 mm ya da 58 mm termal yazıcıdan çıkar."
+     ],
+     "liste": [
+      "IMEI ya da seri numarası",
+      "Cihaz kilidi var mı alanı",
+      "Teslim alırken fotoğraf",
+      "Kılıf ve SIM gibi yanında gelenler",
+      "İmzalı fiş, termal çıktı"
+     ]
+    },
+    {
+     "h2": "İnceleme ve müşteri onayı",
+     "p": [
+      "Usta cihazı açar, arızayı bulur ve kayda yazar; kayıt “İnceleme” adımındadır. Fiyatı müşteriye bildirdiğinizde teslim kontrolündeki “fiyat müşteriye bildirildi” maddesi işaretlenir, kayıt “Müşteri onayı” adımına geçer. Onay gelmeden “Çalışılıyor” adımına geçmemek, sonradan çıkan fiyat itirazını bitirir.",
+      "Fiyatı ve onay isteğini SMS ya da WhatsApp ile gönderebilirsiniz; kendi sağlayıcınızı panele bağlamanız gerekir. Mesaj metinleri hazırdır, Türkçe karakterli SMS’in kaç parçaya bölüneceği yazarken görünür. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Arıza tespiti kayıtta",
+      "Fiyat bildirildi maddesi",
+      "Müşteri onayı adımı",
+      "Düzenlenebilir mesaj şablonları"
+     ]
+    },
+    {
+     "h2": "Tezgâh takibi ve bugünkü teslimler",
+     "p": [
+      "“Tezgâh Takibi” ekranı hangi cihazın hangi adımda olduğunu gösterir: parça bekleyen, onay bekleyen, hazır olan. Kayda tahmini teslim tarihi girildiği için “Bugünkü Teslimler” ekranında o gün sözü verilmiş cihazları görürsünüz.",
+      "Ekran, batarya, şarj soketi ve arka kapak gibi parçalar “Yedek Parça” stokunda tutulur. Kayda eklenen parça stoktan düşer, azalan parça için uyarı alırsınız; hangi modelin ekranını sık değiştirdiğinizi görüp alımı ona göre yaparsınız."
+     ],
+     "liste": [
+      "Tezgâh takibi ekranı",
+      "Tahmini teslim tarihi",
+      "Bugünkü teslimler listesi",
+      "Yedek parça stoku ve uyarı"
+     ]
+    },
+    {
+     "h2": "Teslimden önce test, usta ve prim",
+     "p": [
+      "Teslim kontrolünün son maddesi “teslimden önce test edildi”dir: dokunmatik, kamera, hoparlör, şarj ve Face ID gibi işlevler müşteri gelmeden kontrol edilir. Cihaz hazır olunca kayıt “Hazır / teslim edildi” adımına geçer, müşteriye mesajla haber verirsiniz.",
+      "Birden çok usta çalışıyorsa her kayıt bir ustaya atanır. Prim oranını belirlersiniz; tamamlanan kayıtlardan usta bazında prim hesaplanır. Akışın özeti [telefon tamir sektör sayfasında](/sektor-telefon-tamir.html)."
+     ],
+     "liste": [
+      "Teslimden önce test maddesi",
+      "Hazır bildirimi mesajı",
+      "Kayıt başına usta",
+      "Usta bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Telefoncu programında IMEI kaydı neden önemli?",
+     "Aynı cihaz tekrar geldiğinde geçmişi IMEI ya da seri numarasıyla bulursunuz. Hangi tarihte hangi parçanın değiştiği kayıtta görünür."
+    ],
+    [
+     "Müşteri fiyatı onaylamadan işe başlamamak için ne yaparım?",
+     "Kayıt “Müşteri onayı” adımında bekler. Fiyat bildirildi maddesi işaretlenir, onay geldiğinde kaydı “Çalışılıyor” adımına geçirirsiniz."
+    ],
+    [
+     "Cihazın kasasındaki çiziği nasıl kayda alırım?",
+     "Teslim alırken fotoğraf çekersiniz; teslim kontrolündeki ilk madde budur. Fotoğraf kayıtta kalır, teslimde gösterirsiniz."
+    ],
+    [
+     "Bugün teslim etmem gereken telefonları nereden görürüm?",
+     "“Bugünkü Teslimler” ekranından. Kayda girdiğiniz tahmini teslim tarihine göre listelenir."
+    ],
+    [
+     "Usta primi otomatik hesaplanır mı?",
+     "Prim oranını bir kez belirlersiniz; ödemesi alınıp tamamlanan kayıtlardan usta bazında hesaplanır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "telefon tamir sitesi",
+   "title": "Telefon Tamir Sitesi: Ekran ve Batarya Talep Formlu Site",
+   "description": "Telefon tamir sitesi: ekran, batarya, şarj soketi ve su teması hizmetleri, model seçilen talep formu, mobilde arama düğmesi ve aksesuar mağazası.",
+   "h1": "Telefon Tamir Web Sitesi",
+   "lead": "Ekran, batarya, şarj soketi ve su teması onarım hizmetleriniz, model seçilen talep formu ve aksesuar mağazanız hazır gelir. Talepler doğrudan tezgâh panelinize düşer.",
+   "giris_h2": "Ekranı kırılan kişi sitede neyi arar?",
+   "giris": [
+    "Telefonu kırılan kişi telefonsuz kalmamak için acele eder ve genellikle başka bir telefondan ya da bilgisayardan arar. Sitenizde üç şeye bakar: kendi modelinin ekranını değiştirip değiştirmediğiniz, yaklaşık fiyat ve aynı gün teslim olup olmadığı. Bir de güven: cihazındaki fotoğraflara ve verilere ne olacağı. Bu soruların cevabı ilk ekranda değilse bir sonraki siteye geçer. Dükkânın nerede olduğu ve akşam kaça kadar açık olduğu da hemen aranan bilgilerdir.",
+    "OnlineKaydet’in telefon tamir teması hizmetleri arıza türüne göre ayırır, aramayı ve talep formunu öne koyar. Formdan gelen talep [telefon tamir programındaki](/telefon-tamir-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip kayda çevirir, ustayı ve tahmini teslim gününü belirlersiniz. Aksesuar satıyorsanız mağaza bölümünü aynı siteye açarsınız. Her bölümün yazısı, yazı tipi ve görseli panelden değişir. Talep listesinde müşterinin yazdığı model görünür; parçayı stokta kontrol edip müşteriye geliş saatini bildirirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Arıza türüne göre hizmet kartları",
+     "p": [
+      "Hizmetler bölümünde ekran değişimi, batarya değişimi, şarj soketi, su teması, arka kapak ve kamera camı, yazılım işlemleri için ayrı kartlar açarsınız. Her kartta yaklaşık süreyi ve başlangıç fiyatını yazabilirsiniz; panelden istediğiniz an güncellenir.",
+      "Ekran değişimi kartında parça seçeneklerini açıkça anlatmak güven verir: orijinal, muadil, OLED ya da LCD. Ziyaretçi ne aldığını bilerek gelir, tezgâhta fiyat tartışması kısalır."
+     ],
+     "liste": [
+      "Ekran, batarya, soket, su teması kartları",
+      "Süre ve başlangıç fiyatı",
+      "Parça seçeneklerinin açıklaması",
+      "Kart başına yazı ve görsel"
+     ]
+    },
+    {
+     "h2": "Model ve arıza seçilen talep formu",
+     "p": [
+      "Formda ad, telefon, marka ve model, arıza ve not sorulur. Model bilgisi, parçanın stokta olup olmadığını müşteri gelmeden kontrol etmenizi sağlar. Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir.",
+      "Canlı destek sohbeti “bu modelin ekranı var mı?” sorusunu formdan önce yanıtlamanızı sağlar. Kaydı açtıktan sonra müşteriye geliş saatini mesajla gönderebilirsiniz."
+     ],
+     "liste": [
+      "Marka ve model alanı",
+      "Mobil alt çubukta arama ve talep",
+      "Canlı destek sohbeti",
+      "Talepler panelde kayda çevrilir"
+     ]
+    },
+    {
+     "h2": "Veri güvenliği ve dükkân bilgisi",
+     "p": [
+      "Sık sorulan sorular bölümünde müşterinin verilerine nasıl davrandığınızı kendi sözlerinizle yazarsınız: kilit şifresini ne zaman istediğiniz, yedek almasını önerdiğiniz. KVKK aydınlatma metni ve çerez bildirimi temayla gelir.",
+      "İletişim bölümünde dükkânınızın adresi, haritası ve çalışma saatleri yer alır. Galeriye tezgâhınızın gerçek fotoğraflarını yüklersiniz. Sayfa başlıklarını ve açıklamalarını SEO alanlarından düzenlersiniz."
+     ],
+     "liste": [
+      "Veri ve kilit konusunda SSS",
+      "KVKK ve çerez metinleri",
+      "Adres, harita ve çalışma saatleri",
+      "SEO alanları"
+     ]
+    },
+    {
+     "h2": "Aksesuar mağazası",
+     "p": [
+      "Kılıf, kırılmaz cam, şarj aleti ve kulaklık satıyorsanız mağaza bölümünü açarsınız: ürün sayfası, sepet, Hesabım, sipariş ve kargo takibi gelir. Stok azaldığında uyarı alırsınız; “2 al 1 öde” ya da kupon kampanyası tanımlayabilirsiniz.",
+      "Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölüm panelden düzenlenir; kendi alan adınızı bağlarsınız. Kampanya seçenekleri [kampanya ve kupon](/kampanya-ve-kupon.html), paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet, Hesabım",
+      "X al Y öde ve kupon",
+      "Stok uyarısı ve kargo",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Telefon tamir sitesinde model bazında fiyat gösterebilir miyim?",
+     "Hizmet kartlarına başlangıç fiyatı yazabilir, açıklamada model gruplarına göre fiyatı belirtebilirsiniz. Fiyatlar panelden güncellenir."
+    ],
+    [
+     "Ziyaretçi talep bırakınca ne olur?",
+     "Talep panelinize düşer; marka, model ve arıza bilgisiyle listelenir. Kontrol edip kayda çevirir, ustayı ve teslim gününü belirlersiniz."
+    ],
+    [
+     "Sitede aksesuar satabilir miyim?",
+     "Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir; kampanya ve kupon tanımlarsınız."
+    ],
+    [
+     "Müşteri verisi konusunda sitede ne yazmalıyım?",
+     "Sık sorulan sorulara kendi uygulamanızı yazarsınız. KVKK aydınlatma metni ve çerez bildirimi temayla hazır gelir."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü, alt bilgi ve altta sabit bir çubuk vardır; çubukta arama ve talep düğmesi bulunur."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "telefoncu muhasebe programı",
+   "title": "Telefoncu Muhasebe Programı: Parça, Usta Primi ve Kasa",
+   "description": "Telefoncu muhasebe programı: tamir ve parça tahsilatı, aksesuar satışı, usta primi, parçacı ödemeleri ve döviz kuru, kasa sayımı ve müşavir için aylık özet.",
+   "h1": "Telefoncu Muhasebe ve Kasa Programı",
+   "lead": "Tamir ücreti, ekran ve batarya parçası, aksesuar satışı ve usta primi tek kasada. Gün sonunda tezgâhtan ne girdiğini ve parçacıya ne kadar borcunuz olduğunu görürsünüz.",
+   "giris_h2": "Telefoncuda kasa neden akşam tutmaz?",
+   "giris": [
+    "Telefoncunun kasasına gün boyu küçük tutarlar girer: bir ekran değişimi, bir batarya, iki kırılmaz cam, bir şarj aleti. Kimisi nakit, kimisi kart öder; ustalar parça alımına kasadan para çeker. Ekran fiyatları kura göre değişir, parçacıya borç haftalık ödenir. Bir de garanti dönüşleri vardır: bir ay önce takılan ekran arıza verdiğinde yeniden takılır ve parası bir kez daha sizden çıkar. Akşam kasadaki para ile yapılan işin tutması bu kalemler ayrılınca mümkün olur.",
+    "OnlineKaydet’te tahsilat kaydın içinde yapılır: yapılan işlemler, parça ve işçilik kalemleri yazılır, ödeme alınmadan kayıt kapanmaz. Kayda eklenen parça yedek parça stokundan düşer. Tezgâhtaki akış [telefoncu programı](/telefon-tamir-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını, usta primini, parçacı borcunu ve müşavirle çalışmayı anlatır. Kasa, kart ve havale tahsilatı ayrı görünür; gün sonunda kasa sayımı yapar, eldeki parayı paneldeki toplamla karşılaştırırsınız. Fark çıkarsa hangi kayıttan geldiğini liste üzerinden bulursunuz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Parça, işçilik ve aksesuar",
+     "p": [
+      "Her kayıtta yapılan işlemler, parça ve işçilik ayrı yazılır. Ekran parça, sökme takma işçilik olarak girer; raporda parçadan ve emekten gelen pay ayrı görünür. Aksesuar satışı mağaza bölümünden ya da kayda ürün olarak eklenir, stoktan düşer.",
+      "Müşteri nakit, kart ya da havale ile öder. Eksik ödemede kalan tutar kayıtta durur, kayıt ödemesi kalan listesine girer. Garanti kapsamında yeniden yapılan işi ayrı kayıt olarak açar, notuna ilk kaydın numarasını yazarsınız; kullanılan parça stoktan düşer, maliyeti raporda görünür."
+     ],
+     "liste": [
+      "İşlem, parça ve işçilik kalemleri",
+      "Aksesuar satışı ve stok",
+      "Nakit, kart ve havale",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Ödeme alınmadan kayıt kapanmaz"
+     ]
+    },
+    {
+     "h2": "Usta primi ve hakediş",
+     "p": [
+      "Tezgâhta birden çok usta varsa her kayıt bir ustaya bağlıdır. Prim oranını belirlersiniz; ödemesi alınıp tamamlanan kayıtlardan usta bazında prim hesaplanır ve ekip ekranında görünür.",
+      "Ustaların maaşı sabit gider olarak girilir. Ay sonunda kimin kaç cihaz çıkardığı, ne kadar ciro yaptığı ve ne kadar prim hak ettiği tek listede durur. Ekip yönetimi için [personel takip programı](/personel-takip-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kayıt başına usta",
+      "Prim oranı panelden",
+      "Usta bazında ciro",
+      "Aylık hakediş listesi"
+     ]
+    },
+    {
+     "h2": "Parçacı, kur ve gün sonu",
+     "p": [
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Dövizle fiyatlanan ekranda panelin gösterdiği güncel TCMB kuruyla lira karşılığını hesaplarsınız. Kasadan parça alımına çıkan nakit gider olarak girilir.",
+      "Gün sonunda kasa sayımı yapar, eldeki parayı paneldeki toplamla karşılaştırırsınız. Kasa, banka ve POS hesaplarını ayrı tutar, nakdi bankaya yatırdığınızda virman yaparsınız. Kira ve faturalar sabit gider olarak tanımlanır; kâr-zarar raporu aylık görünür."
+     ],
+     "liste": [
+      "Parçacı ödemeleri gider olarak",
+      "TCMB döviz kuru",
+      "Kasa sayımı",
+      "Kasa, banka, POS ve virman",
+      "Sabit gider ve kâr-zarar"
+     ]
+    },
+    {
+     "h2": "Müşavir ve fatura",
+     "p": [
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize salt okunur erişim bağlantısı açarsınız; kapanan ay dönem kilidiyle korunur.",
+      "E-arşiv ya da e-fatura kullanıyorsanız fatura kayıttan hazırlanır ve anlaştığınız özel entegratöre aktarılır. Banka ekstresini CSV olarak içe aktararak havaleleri eşleştirirsiniz. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi",
+      "Faturanın entegratöre aktarılması"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Telefoncu muhasebe programında aksesuar satışı nasıl girilir?",
+     "Mağaza bölümünden sipariş olarak gelir ya da kayda ürün olarak eklenir. Her iki durumda tutar kasaya girer, ürün stoktan düşer."
+    ],
+    [
+     "Usta primi nasıl hesaplanır?",
+     "Prim oranını panelden belirlersiniz. Ödemesi alınıp tamamlanan kayıtlardan usta bazında hesaplanır ve ekip ekranında listelenir."
+    ],
+    [
+     "Garanti kapsamında yeniden taktığım ekranı nasıl kaydederim?",
+     "Ayrı bir kayıt açar, notuna ilk kaydın numarasını yazarsınız. Kullanılan parça stoktan düşer; garanti dönüşlerinin size maliyetini raporda görürsünüz."
+    ],
+    [
+     "Gün sonu kasayı nasıl kontrol ederim?",
+     "Kasa sayımı yapar, eldeki parayı paneldeki nakit toplamıyla karşılaştırırsınız. Kart ve havale tahsilatı ayrı görünür."
+    ],
+    [
+     "Parçacıya olan borcumu görebilir miyim?",
+     "Evet. Parçacıdan alımları gider olarak işler, vadeli ödemeleri çek-senet portföyünde izlersiniz."
+    ]
+   ]
+  }
+ }
+}

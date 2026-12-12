@@ -1,0 +1,292 @@
+{
+ "k": "tadilat",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "şantiye takip programı": 110,
+   "tadilat programı": 0,
+   "tadilat iş takip programı": 0,
+   "tadilat takip programı": 0,
+   "inşaat iş takip programı": 0
+  },
+  "web": {
+   "dekorasyon web sitesi": 10,
+   "tadilat firması web sitesi": 0,
+   "tadilat web sitesi": 0,
+   "boya badana web sitesi": 0
+  },
+  "muh": {
+   "inşaat muhasebe programı": 90,
+   "tadilat muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "şantiye takip programı",
+   "title": "Tadilat ve Şantiye Takip Programı: Keşiften Teslime",
+   "description": "Tadilat ve şantiye takip programı: iş adresi ve metrekareyle keşif, teklif, onay, uygulama, teslim tutanağı, malzeme stoku ve sorumlu ataması.",
+   "h1": "Tadilat İş Takip Programı ve Şantiye Takibi",
+   "lead": "Boya badana, banyo ve mutfak yenileme, alçıpan ve küçük onarım işleri birer dosya: keşif notu, teklif, uygulama ve teslim aynı yerde. İlk 6 ay ücretsiz.",
+   "giris_h2": "Tadilatta aynı anda birkaç şantiye açıktır",
+   "giris": [
+    "Tadilat firmasının haftası birkaç adrese bölünür. Bir dairede banyo kırılmış, fayans bekleniyordur; bir başka evde boya ustaları ikinci kata geçmiştir; bir de yarın sabah keşfe gidilecek mutfak vardır. Müşteri arayıp “bizim iş ne zaman biter?” diye sorar, malzemeci “hangi adrese getireyim?” der, usta da hangi işe gideceğini sabah öğrenir. Keşifte alınan ölçüler bir deftere, teklif ise bir Word dosyasına yazılınca hangi işin hangi aşamada olduğu yalnızca firma sahibinin aklında kalır.",
+    "Şantiye takip programı her işi bir dosya olarak tutar. Dosya beş adımla ilerler: Keşif, Teklif, Onay, Uygulama, Teslim. Dosyada müşteri, sorumlu, iş türü, iş adresi, alan (m²), açılış ve hedef teslim tarihi yazılıdır. Hizmet kalemleri ile malzeme ve masraflar ayrı listelenir; sözleşme, evrak ve teslim tutanağı belgeler listesinden işaretlenir. Şantiye Takibi ekranı açık işleri adımlarıyla gösterir. Avans, ara ödeme ve malzeme gideri tarafı [tadilat muhasebe programı](/tadilat-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Keşif: iş adresi, metrekare ve ölçüler",
+     "p": [
+      "Keşif dosyası açılırken iş türü yazılır: boya badana, banyo yenileme, mutfak yenileme, alçıpan ve asma tavan, parke ya da küçük onarım. İş adresi ve alan (m²) dosyanın kendi alanlarıdır; keşifte alınan ölçüler, duvarların durumu ve müşterinin istekleri iş notuna eklenir, fotoğraflar dosyaya yüklenir.",
+      "Aynı müşterinin daha önce yaptırdığı işler müşterinin kayıtlarında durur. Apartman yöneticisi ya da emlak ofisi gibi birden fazla adres için iş veren müşterilerin bütün dosyaları adıyla aranınca birlikte görünür."
+     ],
+     "liste": [
+      "İş türü ve iş adresi",
+      "Alan (m²) alanı",
+      "Keşif notu ve fotoğraflar",
+      "Müşterinin önceki dosyaları"
+     ]
+    },
+    {
+     "h2": "Teklif ve onay",
+     "p": [
+      "Teklif adımında hizmet kalemleri metrekare ya da adetle fiyatlanır, malzemeler ayrı listelenir. Müşteri isterse fiyat teklifi onay bağlantısıyla gönderilir; müşteri telefonundan onaylar ya da not yazıp reddeder, size bildirim gelir. Ayrıntı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında.",
+      "Onaylanan dosya Onay adımına geçer, sözleşme imzalandığında belgeler listesinde işaretlenir. Bekleyen teklifler listede ayrı görünür; üç gündür cevap gelmeyen müşteriyi aramayı unutmazsınız."
+     ],
+     "liste": [
+      "Metrekare ve adetle kalemler",
+      "Malzeme listesi",
+      "Onay bağlantılı teklif",
+      "Sözleşme imzalandı işareti"
+     ]
+    },
+    {
+     "h2": "Uygulama: şantiye, sorumlu ve malzeme",
+     "p": [
+      "Uygulama adımında her dosyanın bir sorumlusu ve hedef tarihi vardır. Günün İş Haritası bugün hangi adreste kimin çalıştığını gösterir, Şantiye Takibi açık dosyaları adımlarıyla listeler. Hedef tarihi geçen ya da yaklaşan işler öne çıkar.",
+      "Boya, alçı, seramik, yapıştırıcı ve sıhhi tesisat malzemesi malzeme stokunda tutulur. Dosyaya eklenen malzeme stoktan düşer, azalan ürün için uyarı alırsınız. Hangi şantiyeye ne malzeme gittiği dosyada görünür."
+     ],
+     "liste": [
+      "Sorumlu ve hedef tarih",
+      "Günün İş Haritası",
+      "Şantiye Takibi ekranı",
+      "Malzeme stoku ve uyarı"
+     ]
+    },
+    {
+     "h2": "Teslim tutanağı ve müşteri bilgilendirme",
+     "p": [
+      "İş bitince son durum fotoğraflanır, teslim tutanağı imzalatılır ve dosya Teslim adımına geçer. Belgeler listesinde sözleşme, evrak ve teslim tutanağının tamam olduğu görünür; eksik madde açık kalır.",
+      "Müşteriye işin başladığını, malzemenin geldiğini ya da teslim gününü mesajla bildirebilirsiniz; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız. Sektörün diğer sayfaları [tadilat sektör sayfasında](/sektor-tadilat.html)."
+     ],
+     "liste": [
+      "Teslim fotoğrafları",
+      "Teslim tutanağı",
+      "Belgeler listesi",
+      "Müşteriye bilgi mesajı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Şantiye takip programında birden fazla işi aynı anda izleyebilir miyim?",
+     "Evet. Şantiye Takibi ekranı açık dosyaları adımlarıyla listeler; her dosyanın sorumlusu ve hedef tarihi görünür."
+    ],
+    [
+     "Keşifte aldığım ölçüleri nereye yazarım?",
+     "Dosyanın iş notuna; alan (m²) ve iş adresi ayrı alanlardır. Keşif fotoğraflarını da dosyaya eklersiniz."
+    ],
+    [
+     "Malzemenin hangi işe gittiğini görebilir miyim?",
+     "Malzeme dosyaya kalem olarak eklenir ve stoktan düşer. Dosyayı açtığınızda o işe giden malzemeler görünür."
+    ],
+    [
+     "Bu program büyük inşaat projeleri için uygun mu?",
+     "Panel tadilat, dekorasyon ve onarım ölçeğindeki işler için kurulmuştur. Metraj, hakediş cetveli ya da proje çizimi gibi büyük inşaat araçları içermez."
+    ],
+    [
+     "Teklifi müşteri telefonundan onaylayabilir mi?",
+     "Onay bağlantılı teklif gönderirseniz müşteri onaylar ya da reddeder, size bildirim gelir. Bu özellik Kurumsal pakettedir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "dekorasyon web sitesi",
+   "title": "Tadilat ve Dekorasyon Web Sitesi: Hazır Firma Sitesi",
+   "description": "Tadilat ve dekorasyon web sitesi: boya badana, banyo ve mutfak yenileme, önce-sonra galerisi ve keşif talep formu. Talepler panelinize düşer.",
+   "h1": "Tadilat ve Dekorasyon Web Sitesi",
+   "lead": "Önce-sonra fotoğraflarıyla proje galerisi, hizmetler, çalışma bölgesi ve keşif talep formu hazır gelen tadilat sitesi. Gelen talep panelinize düşer.",
+   "giris_h2": "Evini yeniletecek kişi tadilat firmasında ne arar?",
+   "giris": [
+    "Evini yeniletmek isteyen biri tadilat firmasına güvenmekte zorlanır; çünkü işin ne kadar süreceğini ve sonunda nasıl görüneceğini önceden bilemez. Bu yüzden önce yapılmış işlere bakar: eski bir banyonun yenilenmiş hali, boyası değişmiş bir salon, alçıpanla yeniden düzenlenmiş bir tavan. Ardından firmanın kendi bölgesinde çalışıp çalışmadığını ve keşfe ne zaman gelebileceğini öğrenmek ister. Tadilat ve dekorasyon web sitesi bu sırayla kurulur: galeri, hizmetler, çalışma bölgesi ve keşif talebi.",
+    "Site firmanızın paneline bağlıdır. Ziyaretçi formda iş adresini, yaptırmak istediği işi, yaklaşık metrekareyi ve uygun keşif gününü yazar; talep panelde listelenir. Siz keşif gününü belirleyip müşteriyi arar, bir iş dosyası açarsınız. Talep kendiliğinden onaylanmaz, keşif programınızı siz yaparsınız. Aynı numaradan daha önce iş yaptıysanız telefon numarasıyla aradığınızda önceki kayıtlar çıkar; önceki işin adresini ve fiyatını görerek konuşursunuz. Dosyanın keşiften teslime nasıl izlendiği [şantiye takip programı](/tadilat-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Önce-sonra galerisi",
+     "p": [
+      "Tadilatta müşteriyi ikna eden şey yapılmış işin önce ve sonra fotoğrafıdır. Galeriye kendi çektiğiniz fotoğrafları yüklersiniz; temadaki örnek görseller sizinkilerle değişir. Her projeye kısa bir açıklama ekleyebilirsiniz: ne yapıldı, kaç günde bitti, hangi malzeme kullanıldı.",
+      "Banyo, mutfak, boya ve tavan işlerini ayrı başlıklarla gruplamak, ziyaretçinin kendi işine benzer örneği bulmasını kolaylaştırır. Fotoğrafların sırası ve açıklamaları panelden değiştirilir. Yeni bir iş bittiğinde birkaç fotoğrafı eklemek birkaç dakikanızı alır, galeri böylece hep güncel kalır."
+     ],
+     "liste": [
+      "Önce ve sonra fotoğrafları",
+      "Proje açıklamaları",
+      "İş türüne göre gruplama",
+      "Kendi görsellerinizle galeri"
+     ]
+    },
+    {
+     "h2": "Hizmetler ve çalışma bölgesi",
+     "p": [
+      "Boya badana, banyo yenileme, mutfak yenileme, alçıpan ve asma tavan, parke ve küçük onarımlar gibi hizmetleri ayrı kartlarla gösterirsiniz. Her kartın yazısı, yazı tipi ve görseli panelden değiştirilir; istemediğiniz bölüm kapatılır.",
+      "Hizmet verdiğiniz ilçeleri bir bölümde listelersiniz. Anahtar teslim çalışıyorsanız ya da malzemeyi müşteri alıyorsa bunu açıkça yazmak, fiyat görüşmesini baştan netleştirir. Çalıştığınız boya ve seramik markalarını da bu bölümde anabilirsiniz."
+     ],
+     "liste": [
+      "Boya, banyo, mutfak, tavan kartları",
+      "Küçük onarım hizmeti",
+      "Çalışma bölgesi",
+      "Anahtar teslim ya da işçilik notu"
+     ]
+    },
+    {
+     "h2": "Keşif formu ve mobil görünüm",
+     "p": [
+      "Telefonda ekranın altında iki düğme hep görünür: arama ve keşif talebi. Formda iş adresi, iş türü, yaklaşık metrekare ve uygun gün sorulur; alanları panelden düzenler, isterseniz yeni alan eklersiniz.",
+      "Sitede canlı destek sohbeti açarsanız ziyaretçi “banyo yenileme kaç gün sürer?” gibi sorularını yazar, siz panelden cevaplarsınız. Talep geldiğinde müşteriye “talebiniz alındı” mesajı gönderilebilir."
+     ],
+     "liste": [
+      "Telefonda alttan arama ve keşif",
+      "İş türü ve metrekare soran form",
+      "Canlı destek sohbeti",
+      "Talep alındı mesajı"
+     ]
+    },
+    {
+     "h2": "Alan adı, SEO ve yasal metinler",
+     "p": [
+      "Tadilat firmanızın alan adını panelden siteye yönlendirirsiniz. Sayfa başlıklarını ve açıklamalarını SEO alanlarından yazarsınız; “boya badana” ya da “banyo tadilatı” ile ilçe adını başlıklara koymak yerel aramalarda görünmenize yardım eder.",
+      "KVKK aydınlatma metni ve çerez bildirimi hazır gelir; menü, mobil menü ve alt bilgi panelden düzenlenir. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), sektörün diğer sayfaları için [tadilat sektör sayfası](/sektor-tadilat.html)."
+     ],
+     "liste": [
+      "Kendi alan adınız",
+      "SEO alanları",
+      "Menü ve alt bilgi",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dekorasyon web sitesinde fiyat listesi göstermek gerekir mi?",
+     "Zorunlu değil. Tadilatta fiyat keşiften sonra belli olduğu için hizmetleri anlatıp formdan talep almanız yeterlidir."
+    ],
+    [
+     "Keşif talebi nereye gelir?",
+     "Panelinize. Talep iş adresi, iş türü ve metrekareyle listelenir; siz keşif gününü belirleyip iş dosyası açarsınız."
+    ],
+    [
+     "Önce-sonra fotoğraflarını nasıl eklerim?",
+     "Galeri bölümüne panelden yüklersiniz; her fotoğrafa açıklama yazar, sırasını değiştirirsiniz."
+    ],
+    [
+     "Sitedeki yazıları kendim değiştirebilir miyim?",
+     "Evet. Her bölümün metni, yazı tipi ve görseli panelden düzenlenir, kaydettiğiniz anda yayına girer."
+    ],
+    [
+     "Telefon numaram sitede nasıl görünür?",
+     "Arama düğmesine dokunan ziyaretçi telefonla size bağlanır. Ofisinizin adresi ve keşfe çıktığınız günler iletişim bölümünde yer alır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "inşaat muhasebe programı",
+   "title": "Tadilat ve İnşaat Muhasebe Programı: Avans ve Malzeme",
+   "description": "Tadilat ve küçük ölçekli inşaat muhasebe programı: iş başı avansı, ara ödeme, malzeme ve usta gideri, verilen çek, bekleyen tahsilat, KDV raporu ve müşavir.",
+   "h1": "Tadilat ve İnşaat Muhasebe Programı",
+   "lead": "Her işin avansı, ara ödemesi, malzemesi ve usta gideri kendi dosyasında. Hangi şantiyenin para kazandırdığı, hangisinin malzemeye gömüldüğü belli olur.",
+   "giris_h2": "Tadilatta para işin başında gelir, sonunda eksik kalır",
+   "giris": [
+    "Tadilat işinde müşteri iş başında avans verir, uygulama sürerken ara ödeme yapar, kalanını teslimde öder. Firma ise bu sırada boya, seramik, alçıpan ve armatür alır; ustalara ve taşeronlara haftalık öder. Birkaç şantiye aynı anda açıkken bir işin avansı başka işin malzemesine harcanır ve hangi dosyanın gerçekten kâr bıraktığı ancak iş bittikten aylar sonra anlaşılır. Teslimde kalan son ödeme de çoğu zaman “ufak eksikler” bahanesiyle uzar ve bir süre sonra unutulur.",
+    "Panelde her ödeme iş dosyasının içinde alınır; avans, ara ödeme ve son ödeme ayrı ayrı girilir, kasa kendiliğinden güncellenir. Dosyanın toplamı hizmet bedeli ile malzeme ve masraf kalemlerinden oluşur, kalan tutar dosyada her an görünür. Dosya ödeme beklerken de kapanabilir; ödemesiz filtresi teslim edilmiş ama parası tamamlanmamış işleri listeler. Giderleri de aynı panele girdiğinizde her ayın kârı tek raporda çıkar. Keşif, teklif ve uygulamanın takibi [şantiye takip programı](/tadilat-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Dosya bazında gelir, malzeme ve kalan tutar",
+     "p": [
+      "Her dosyada hizmet kalemleri ile malzeme ve masraflar ayrı listelenir; hesapta hizmet bedeli ve malzeme / masraf iki ayrı satırdır. Avans, ara ödeme ve son ödeme nakit, kart ya da havale olarak girilir; kalan tutar dosyada durur.",
+      "Bir dosyaya bakınca o işin malzemeye ne harcadığı ve işçilikten ne kaldığı görünür. Kalan tutarı olan dosyalar ödemesi kalan listesinde, teslim tarihleriyle birlikte izlenir."
+     ],
+     "liste": [
+      "Hizmet bedeli ve malzeme ayrı",
+      "Avans, ara ödeme, son ödeme",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Ödemesiz dosyalar filtresi"
+     ]
+    },
+    {
+     "h2": "Çek, senet ve bekleyen tahsilat",
+     "p": [
+      "Kurumsal müşteriler ve site yönetimleri genellikle faturayla, bazen vadeli çekle öder. Ödemesi gelmemiş işler kalan tutarlarıyla ödemesi kalan filtresinde durur. Yönetimin adıyla arayınca birden fazla dairedeki işleri bir arada görürsünüz.",
+      "Aldığınız çekler ve malzemeciye verdiğiniz çekler çek-senet portföyünde vadesiyle izlenir; vadesi yaklaşan ödenecek çekler listede görünür. Ayrıntı [çek senet takip programı](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Alınan ve verilen çekler",
+      "Vadesi yaklaşan ödemeler"
+     ]
+    },
+    {
+     "h2": "Malzeme, usta ve şantiye giderleri",
+     "p": [
+      "Malzeme alımları gider olarak girilir; malzeme stoku panelde tutulur, dosyaya eklenen ürün stoktan düşer. Usta yevmiyeleri, taşeron ödemeleri, moloz atımı, nakliye ve araç giderleri kategoriyle kaydedilir; açıklamaya dosyanın adresini yazarsanız hangi şantiyeye ait olduğu raporda okunur.",
+      "Kasa, banka ve POS hesapları ayrı tutulur, aralarında virman yapılır; banka ekstresi CSV olarak içe aktarılabilir. Dövizle fiyatlanan malzemelerde TCMB döviz kuru panelde görünür."
+     ],
+     "liste": [
+      "Malzeme alımı ve stok",
+      "Usta yevmiyesi ve taşeron gideri",
+      "Moloz ve nakliye gideri",
+      "TCMB döviz kuru"
+     ]
+    },
+    {
+     "h2": "Kâr-zarar, KDV ve mali müşavir",
+     "p": [
+      "Kâr-zarar ve nakit akışı raporu ay ay gelir ve gideri gösterir; bütçe ve hedef girip gerçekleşenle karşılaştırırsınız. KDV raporu her ay hazırdır; faturalar panelde hazırlanır ve anlaştığınız entegratöre aktarılır.",
+      "Resmi defteri ve beyannameleri mali müşaviriniz hazırlamaya devam eder. Müşavirinize salt okunur erişim bağlantısı verir ya da aylık Excel paketini gönderirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında. Kapanan dönemi kilitleyebilirsiniz."
+     ],
+     "liste": [
+      "Kâr-zarar ve nakit akışı",
+      "KDV raporu",
+      "Fatura entegratöre aktarılır",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "İnşaat muhasebe programı tadilat firması için uygun mu?",
+     "Tadilat, dekorasyon ve küçük inşaat işleri yapan firmalar için uygundur. Dosya bazında avans, malzeme ve kalan tutar takibi yapar; büyük projelerin metraj ve hakediş cetvellerini içermez."
+    ],
+    [
+     "Bir işe verilen avansı nasıl kaydederim?",
+     "Avans iş dosyasının içinde ödeme olarak girilir; dosyanın toplamından düşülür, kalan tutar görünür."
+    ],
+    [
+     "Taşeron ödemelerini nereye yazarım?",
+     "Gider olarak, kategorisiyle kaydedersiniz. Kâr-zarar raporunda diğer giderlerle birlikte toplanır."
+    ],
+    [
+     "Malzemeciye verdiğim çeki izleyebilir miyim?",
+     "Verilen çek çek-senet portföyüne ödenecek olarak vadesiyle girilir; vadesi yaklaşanlar listede görünür."
+    ],
+    [
+     "Program resmi muhasebe yerine geçer mi?",
+     "Hayır. Panel kasa, alacak ve iş maliyeti takibi içindir; beyanname ve yasal defter müşavirinizin işidir."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "k": "evcil_hayvan",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "pet shop programı": 10,
+   "pet kuaför randevu programı": 0,
+   "pet kuaför programı": 0,
+   "pet otel programı": 0,
+   "pet kuaför randevu sistemi": 0
+  },
+  "web": {
+   "pet kuaför web sitesi": 0,
+   "pet otel web sitesi": 0
+  },
+  "muh": {
+   "pet kuaför muhasebe programı": 0,
+   "pet otel muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "pet kuaför randevu programı",
+   "title": "Pet Kuaför Randevu Programı: Tıraş, Banyo ve Pansiyon",
+   "description": "Pet kuaför randevu programı: bakım masası ve bakım uzmanı takvimi, ırka göre süre, huy ve alerji notu, pansiyon girişi, hatırlatma mesajı ve kasa tek panelde.",
+   "h1": "Pet Kuaför ve Pansiyon Randevu Programı",
+   "lead": "Tıraş, banyo, tırnak kesimi ve pansiyon kayıtlarını bakım masası ve bakım uzmanı bazında planlayın. Her hayvanın huyu ve tıraş tercihi sahibinin kartında hazır olsun.",
+   "giris_h2": "Pet kuaförde gün nasıl planlanır?",
+   "giris": [
+    "Evcil hayvan kuaföründe her randevunun süresi hayvana göre değişir. Küçük ırk bir köpeğin banyosu kırk beş dakika sürer, uzun tüylü bir golden ya da düğümlenmiş tüylü bir kedi iki saati bulur. Bazı hayvanlar kurutma makinesinden korkar, bazıları tırnak kesiminde gerilir; bakım uzmanının bunu önceden bilmesi gerekir. Aynı gün pansiyona giren hayvanlar, eğitim seansları ve mama satışı da araya girer. Bu bilgiler sahibinin mesajlarında ve defterde kalınca masa çakışır, hayvan sahibi beklenmedik bir saatte çağrılır.",
+    "OnlineKaydet’in pet kuaför randevu programı her randevuyu hayvan sahibi, bakım uzmanı, tarih ve saat, süre ve bakım masasıyla kaydeder. Randevu “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz. Hayvanın adı, cinsi, huyu ve tıraş tercihi sahibinin kartında işlem notu olarak birikir; bir sonraki gelişte başka bakım uzmanı çalışsa bile aynı sonuç verilir. Kullanılan şampuan ya da satılan mama da aynı randevuya kalem olarak eklenir ve stoktan düşer."
+   ],
+   "bolumler": [
+    {
+     "h2": "Bakım masası ve ırka göre süre",
+     "p": [
+      "Günün Randevuları ekranında her bakım uzmanının günü ayrı görünür. Süreyi dakika olarak girdiğiniz için uzun tüylü bir ırkın tıraşı takvimde kendi uzunluğunda yer kaplar ve arkasına yeni randevu yazmadan önce masanın ne zaman boşalacağını görürsünüz.",
+      "Tıraş, banyo, pansiyon, eğitim ve ürün satışı ayrı iş türleri olarak açılır. Hayvan sahibinin sizi nereden bulduğu, örneğin veteriner tavsiyesi, Instagram ya da web sitesi, müşteri kaynağı alanına işaretlenir."
+     ],
+     "liste": [
+      "Bakım uzmanı bazında takvim",
+      "Bakım masası seçimi",
+      "Dakika cinsinden süre",
+      "Müşteri kaynağı alanı",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Huy, alerji ve tıraş tercihi notu",
+     "p": [
+      "Sahibinin kartına hayvanın adını, cinsini, yaşını ve huyunu yazarsınız: “makineden korkar, ağızlık gerekir” gibi. Her randevuda tıraş boyu ve şekli işlem notu olarak eklenir; isterseniz önce ve sonra fotoğrafı da kayda girer.",
+      "Kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu ve önceki işlem notuna bakıldığı ayrıca işaretlenir. Belirli bir şampuana tepki veren hayvan için bu not bakım uzmanını uyarır."
+     ],
+     "liste": [
+      "Hayvan adı, cinsi ve huyu",
+      "Tıraş boyu ve şekli notu",
+      "Alerji ve hassasiyet sorusu",
+      "İsteğe bağlı önce ve sonra fotoğrafı"
+     ]
+    },
+    {
+     "h2": "Pansiyon girişi ve çıkış günü",
+     "p": [
+      "Pansiyona giren hayvan için giriş günü randevu açılır; kalacağı yer, çıkış tarihi, mama düzeni ve sahibine ulaşılacak ikinci telefon nota yazılır. Pansiyondaki hayvanların kaydı çıkışa kadar İşlemde durumunda kalır, böylece o gün kimin içeride olduğunu listeden görürsünüz.",
+      "Aşı karnesini kontrol ettiğinizi ve hayvanın kullandığı ilaçları da nota eklemek, birkaç gün boyunca bakım yapan herkesin aynı bilgiye bakmasını sağlar. Çıkışta pansiyon bedeli ve yapılan ek bakımlar aynı kayıtta tahsil edilir."
+     ],
+     "liste": [
+      "Giriş günü kaydı",
+      "Kalacağı yer ve çıkış tarihi notu",
+      "Mama ve ilaç düzeni notu",
+      "Çıkışa kadar İşlemde durumu"
+     ]
+    },
+    {
+     "h2": "Hatırlatma, prim ve ürün stoku",
+     "p": [
+      "Randevudan bir gün önce hatırlatma mesajı gidebilir; uzun süredir tıraşa gelmeyen hayvanın sahibine de mesaj atabilirsiniz. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gönderilir.",
+      "Tamamlanan randevulardan bakım uzmanı primi hesaplanır, kullanılan şampuan ve satılan mama Ürün ve Sarf Stoku’ndan düşer. Para tarafı [pet kuaför muhasebe programı](/evcil-hayvan-muhasebe-programi.html) sayfasında, sektörün tüm özellikleri [evcil hayvan kuaförü ve pansiyonu](/sektor-evcil-hayvan.html) sayfasında."
+     ],
+     "liste": [
+      "Randevu hatırlatma mesajı",
+      "Uzun süredir gelmeyene mesaj",
+      "Bakım uzmanı primi",
+      "Ürün ve sarf stoku"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Pet kuaför randevu programında aynı sahibin iki köpeğini nasıl kaydederim?",
+     "Her köpek için ayrı randevu açarsınız; sahibin kartında iki hayvanın notları ayrı başlıklarla durur. Aynı saatte iki masaya ya da art arda yazabilirsiniz."
+    ],
+    [
+     "Pansiyonda kalan hayvanı nasıl takip ederim?",
+     "Giriş günü randevu açılır, kalacağı yer ve çıkış tarihi nota yazılır. Kayıt çıkışa kadar İşlemde durumunda kalır; çıkışta tüm bedel aynı kayıtta tahsil edilir."
+    ],
+    [
+     "Huysuz hayvan için uyarı notu ekleyebilir miyim?",
+     "Evet. Sahibin kartına işlem notu olarak yazarsınız; her randevuda bakım uzmanı bu notu görür."
+    ],
+    [
+     "Eğitim seanslarını aynı takvimde tutabilir miyim?",
+     "Evet. Eğitim ayrı iş türü olarak açılır; eğitmeni ekibe ekleyip randevuları ona yazarsınız."
+    ],
+    [
+     "Programda veteriner kaydı tutulur mu?",
+     "Hayır. Bu panel bakım, pansiyon ve satış içindir. Aşı ve muayene kaydı için veteriner hekimin kaydı esastır; siz yalnızca aşı karnesini gördüğünüzü not edersiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "pet kuaför web sitesi",
+   "title": "Pet Kuaför Web Sitesi: Bakım, Pansiyon ve Mama Satışı",
+   "description": "Pet kuaför web sitesi: tıraş ve bakım fiyatları, pansiyon bilgisi, eğitim, mama ve ürün satışı, galeri ve mobil randevu düğmesi. Talepler panelinize düşer.",
+   "h1": "Pet Kuaför ve Pansiyon Web Sitesi",
+   "lead": "Tıraş ve banyo hizmetlerinizi, pansiyon koşullarınızı ve mama satışınızı tek sitede gösterin. Hayvan sahibi telefondan iki dokunuşla randevu talebi bırakır.",
+   "giris_h2": "Hayvan sahibi pet kuaför sitesinde ne arar?",
+   "giris": [
+    "Köpeğini ya da kedisini kuaföre götürecek kişi önce güven arar. Hayvanına nasıl davranılacağı, kafes kullanılıp kullanılmadığı, işlemin ne kadar süreceği ve ırka göre fiyatı en çok sorulanlardır. Tatile çıkacak kişi pansiyon için alanın fotoğraflarını, günlük düzeni, aşı karnesi şartını ve hayvanını nasıl takip edebileceğini öğrenmek ister. Bu bilgiler yalnızca Instagram gönderilerinde dağınık durunca her gün aynı sorulara mesajla cevap verirsiniz.",
+    "OnlineKaydet’in pet kuaför web sitesi tıraş ve bakım, pansiyon, eğitim ile mama ve ürün için hazır bölümlerle gelir. Her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Hayvan sahibinin bıraktığı randevu talebi [pet kuaför randevu programındaki](/evcil-hayvan-randevu-programi.html) listeye düşer; siz bakım masasını ve bakım uzmanını seçip onaylarsınız. Menü, alt bilgi, mobil menü ve mobil alt çubuk da panelden düzenlenir; sektörün diğer özellikleri [evcil hayvan kuaförü ve pansiyonu](/sektor-evcil-hayvan.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tıraş ve bakım: ırka göre fiyat",
+     "p": [
+      "Tıraş ve bakım bölümünde banyo, tıraş, tırnak kesimi, kulak temizliği gibi hizmetleri listeler, fiyatı küçük, orta ve büyük ırka ya da tüy tipine göre ayırırsınız. Düğümlü tüy açma gibi ek işleri ayrı satırda yazmak, randevu günü sürpriz fiyatı önler.",
+      "Bakım alanının ve kullandığınız ürünlerin fotoğraflarını eklemek, hayvanını ilk kez bırakacak sahibe güven verir."
+     ],
+     "liste": [
+      "Irka ve tüy tipine göre fiyat",
+      "Ek işler ayrı satırda",
+      "Bakım alanı fotoğrafları",
+      "Fiyatlar panelden güncellenir"
+     ]
+    },
+    {
+     "h2": "Pansiyon ve eğitim bölümleri",
+     "p": [
+      "Pansiyon bölümünde alanın fotoğraflarını, günlük yürüyüş ve beslenme düzenini, kabul şartlarını ve aşı karnesi gerekliliğini yazarsınız. Bayram ve yaz tatili öncesi yoğun dönemde erken talep bırakılmasını bu bölümde hatırlatırsınız.",
+      "Eğitim bölümünde temel itaat ya da yavru eğitimi gibi programları süresiyle anlatırsınız. Talep her iki bölümden de aynı panele düşer. Yavru köpek sahipleri için ilk banyo ve ilk tıraş yaşını anlatan kısa bir paragraf da bu bölümde iyi durur."
+     ],
+     "liste": [
+      "Pansiyon fotoğrafları ve günlük düzen",
+      "Kabul şartları ve aşı karnesi",
+      "Eğitim programları",
+      "Talepler aynı panelde"
+     ]
+    },
+    {
+     "h2": "Galeri ve telefondan randevu",
+     "p": [
+      "Galeriye kendi çektiğiniz önce ve sonra fotoğraflarını yüklersiniz; temadaki örnek görseller sizinkilerle değişir. Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur.",
+      "Randevu penceresinde hayvan sahibi hizmeti, günü ve saati seçer, adını ve telefonunu yazar. Talep panelde görünür, siz onaylayınca onay mesajı gidebilir; canlı destek sohbetini açarsanız ırka göre fiyat sorusuna anında cevap verirsiniz."
+     ],
+     "liste": [
+      "Önce ve sonra galerisi",
+      "Mobil alt çubukta arama ve randevu",
+      "Hizmet, gün ve saat seçimi",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Mama ve ürün satışı, kargo",
+     "p": [
+      "Mama, ödül maması, tasma, şampuan ve oyuncak satmak isterseniz mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım gelir, kupon ve sepet indirimi tanımlanır, stok ve sipariş aynı panelde izlenir. Kargo ile gönderim için [kargo entegrasyonu](/kargo-entegrasyonu.html) sayfasına bakabilirsiniz.",
+      "Kendi alan adınızı panelden bağlar, KVKK, çerez ve gizlilik metinlerini hazır kullanırsınız. Bayram öncesi pansiyon notu ya da yeni ürün haberi için ilgili bölümün metnini panelden değiştirmeniz yeterli olur; tasarımcıya ya da yazılımcıya iş göndermeniz gerekmez."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet ve Hesabım",
+      "Kupon ve sepet indirimi",
+      "Stok, sipariş ve kargo",
+      "Kendi alan adınız"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Pet kuaför web sitesinde ırka göre fiyat gösterebilir miyim?",
+     "Evet. Hizmet listesini küçük, orta ve büyük ırka ya da tüy tipine göre satırlara bölersiniz. Fiyatlar panelden güncellenir."
+    ],
+    [
+     "Pansiyon talebi nasıl gelir?",
+     "Hayvan sahibi pansiyon hizmetini seçip giriş gününü ve iletişim bilgisini bırakır. Talep panele düşer, siz uygunluğa bakıp onaylarsınız."
+    ],
+    [
+     "Siteden mama satabilir miyim?",
+     "Evet. Mağaza bölümünü açarsınız; ürün sayfası, sepet, sipariş ve stok takibi gelir."
+    ],
+    [
+     "Galeriye müşterilerin hayvanlarının fotoğraflarını koyabilir miyim?",
+     "Koyabilirsiniz; sahibinden izin almanızı öneririz. Fotoğraflar panelden yüklenir ve istediğiniz zaman değişir."
+    ],
+    [
+     "Randevu talepleri kendiliğinden onaylanır mı?",
+     "Hayır. Talep panele düşer; siz masayı ve bakım uzmanını seçip onaylarsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "pet kuaför muhasebe programı",
+   "title": "Pet Kuaför Muhasebe Programı: Bakım, Pansiyon ve Mama",
+   "description": "Pet kuaför muhasebe programı: tıraş ve banyo tahsilatı, pansiyon kaporası ve çıkış ödemesi, mama satışı, bakım uzmanı primi, şampuan ve sarf giderleri.",
+   "h1": "Pet Kuaför ve Pansiyon Muhasebe Programı",
+   "lead": "Tıraş ödemeleri, pansiyon kaporaları, mama satışı ve bakım giderleri tek kasada. Ay sonunda hangi hizmetin kazandırdığını görürsünüz.",
+   "giris_h2": "Pet kuaförün geliri hangi kalemlerden oluşur?",
+   "giris": [
+    "Evcil hayvan kuaförü ve pansiyonunun geliri üç ana kaynaktan gelir: tıraş, banyo ve tırnak kesimi gibi bakım hizmetleri, günlük ücretli pansiyon ve eğitim, bir de mama, ödül maması ve aksesuar satışı. Pansiyonda yoğun dönemlerde kapora alınır, çıkışta kalan tutar ve ek bakımlar tahsil edilir. Gider tarafında şampuan, kurutma havlusu, tek kullanımlık malzeme, mama toptancısı, kira, su ve elektrik ile bakım uzmanlarının maaş ve primleri vardır. Bunlar ayrı tutulunca pansiyonun mu bakımın mı daha çok kazandırdığı belirsiz kalır.",
+    "OnlineKaydet’te ödeme randevunun içinde alınır, kasa kendiliğinden güncellenir ve randevu ödeme girilmeden kapanmaz. Hizmet ve ürün kalemleri ayrı yazıldığı için tıraş geliri, pansiyon geliri ve mama satışı raporlarda ayrı görünür. Takvim tarafı [pet kuaför randevu programı](/evcil-hayvan-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, gider, prim ve raporlar içindir. Resmi muhasebe mali müşavirinizde kalır, panel ona aylık Excel paketiyle özet verir. Böylece aylık rakamları mesaj ve defter yerine tek ekrandan okursunuz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Bakım ödemesi ve pansiyon kaporası",
+     "p": [
+      "Her randevuda hizmetler ve kullanılan ya da satılan ürün kalem kalem yazılır, ödeme nakit, kart ya da havale olarak girilir. Pansiyonda giriş günü alınan kapora aynı kayda girer, çıkışta kalan tutar ve ek bakımlar tahsil edilir.",
+      "Sonra ödeyeceğini söyleyen hayvan sahibi ödemesi kalan listesinde görünür, kalan tutar kartında da yazar. Tahsilattan sonra belge vermek isterseniz [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasındaki şablonu kullanabilirsiniz."
+     ],
+     "liste": [
+      "Hizmet ve ürün kalemleri ayrı",
+      "Pansiyon kaporası ve çıkış ödemesi",
+      "Kalan tutar ve borçlu listesi",
+      "Ödeme alınmadan randevu kapanmaz"
+     ]
+    },
+    {
+     "h2": "Mama satışı ve stok",
+     "p": [
+      "Mama, ödül maması ve aksesuarlar Ürün ve Sarf Stoku’nda tutulur; satış randevuya eklendiğinde ya da sitedeki mağazadan sipariş geldiğinde stoktan düşer. Azalan ürün için uyarı alırsınız.",
+      "Mama toptancısından yaptığınız alımları gider olarak işler, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+     ],
+     "liste": [
+      "Mama ve aksesuar stoku",
+      "Azalan ürün uyarısı",
+      "Tedarikçi ödemeleri gider olarak",
+      "Mağaza siparişi stoktan düşer"
+     ]
+    },
+    {
+     "h2": "Bakım uzmanı primi ve giderler",
+     "p": [
+      "Prim oranını kişi bazında panelden belirlersiniz; ödemesi alınıp tamamlanan randevulardan bakım uzmanı bazında hesaplanır ve ekip ekranında listelenir. Maaşlar sabit gider olarak girilir.",
+      "Kira, su, elektrik ve şampuan gibi giderleri girer, her ay tekrar edenleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, gün sonunda kasa sayımı girersiniz. Pansiyon yoğunluğunda çağırdığınız günlük yardımcıya yapılan ödemeyi de ayrı gider kalemi olarak yazabilirsiniz."
+     ],
+     "liste": [
+      "Kişi bazında prim oranı",
+      "Aylık hakediş listesi",
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları"
+     ]
+    },
+    {
+     "h2": "Raporlar ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Bakım, pansiyon, eğitim ve ürün satışı gelirini ayrı ayrı görür; bayram ve yaz dönemindeki pansiyon yoğunluğunu ay ay karşılaştırırsınız. Banka ekstresini CSV olarak içe aktarabilirsiniz.",
+      "Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim verirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "Hizmet ve ürün bazında gelir",
+      "KDV raporu",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Pet kuaför muhasebe programı resmi defter tutar mı?",
+     "Hayır. Panel günlük kasa, prim, stok ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Pansiyon kaporasını nereye girerim?",
+     "Giriş günü açılan kaydın ödeme kısmına. Çıkışta kalan tutar ve ek bakımlar aynı kayıtta tahsil edilir."
+    ],
+    [
+     "Mama satışını bakım gelirinden ayrı görebilir miyim?",
+     "Evet. Mama ürün kalemi olarak girildiği için raporlarda ürün satışı ve hizmet geliri ayrı görünür."
+    ],
+    [
+     "Bakım uzmanlarına farklı prim oranı verebilir miyim?",
+     "Evet. Oran kişi bazında tanımlanır; tamamlanan randevulardan her bakım uzmanı için ayrı hesaplanır."
+    ],
+    [
+     "E-arşiv fatura kesmem gerekiyorsa ne yapmalıyım?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "k": "cicekci",
+ "tip": "menu",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "çiçekçi sitesi": 170,
+   "çiçekçi web sitesi": 50,
+   "çiçekçi web sitesi yapımı": 0,
+   "çiçek sitesi kurmak": 0
+  },
+  "muh": {
+   "çiçekçi programı": 20,
+   "çiçekçi muhasebe programı": 0,
+   "çiçekçi ön muhasebe programı": 0,
+   "çiçekçi kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "çiçekçi sitesi",
+   "title": "Çiçekçi Sitesi: Online Siparişli Hazır Çiçekçi Web Sitesi",
+   "description": "Çiçekçi sitesi: buket ve aranjman ürün sayfaları, kart notu, teslim günü ve saat aralığı, kapıda ya da kartla ödeme, özel gün kampanyası. İlk 6 ay ücretsiz.",
+   "h1": "Çiçekçi Web Sitesi",
+   "lead": "Buket ve aranjman ürün sayfaları, kart notu, teslim günü ve saat aralığı seçimi hazır gelir. Sipariş alıcının adresi ve kart notuyla panelinize düşer.",
+   "giris_h2": "Çiçek siparişinde ziyaretçi neyi bilmek ister?",
+   "giris": [
+    "Çiçek sipariş eden kişi çoğu zaman kendisi için değil, başkası için alır. Bu yüzden üç şeyden emin olmak ister: çiçek fotoğraftaki gibi mi gelecek, karta yazdığı not doğru basılacak mı, bugün akşamüstü ya da yarın sabah teslim edilebilir mi? Telefonla alınan siparişte alıcının adresi, teslim alacak kişinin adı ve kart yazısı ayrı ayrı not edilir, yoğun günde biri mutlaka eksik kalır. OnlineKaydet’in çiçekçi sitesi bu bilgileri sipariş sırasında ayrı ayrı ister: alıcının adı ve adresi, teslim günü ve saat aralığı, kart notu.",
+    "Site, dükkânınızın yönetim paneline bağlıdır. Gelen sipariş alıcının adı ve adresi, kart notu ve teslim saatiyle “Bugünkü Teslimatlar” listesine düşer; hazırlayan kişi buketi yaparken kart notunu kayıtta görür. Telefonla ya da WhatsApp’tan aldığınız siparişi de aynı listeye yazarsınız, böylece yoğun günde hiçbir teslimat iki ayrı defterde kalmaz. Siparişin hazırlıktan teslime yolu [sipariş programı sayfasında](/cicekci-siparis-rezervasyon-programi.html) anlatılıyor. Çiçekçiler için hazır gelen diğer ekranlar ise [çiçekçi sayfasında](/sektor-cicekci.html) bir arada duruyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Buket, aranjman ve saksı çiçeği ürün sayfaları",
+     "p": [
+      "Gül buketi, kutuda aranjman, orkide, sukulent ve saksı çiçekleri kendi fotoğrafınız, fiyatı ve açıklamasıyla ürün sayfası olur. Kategoriler (doğum günü, sevgiliye, yeni iş, geçmiş olsun, cenaze çelengi) ziyaretçinin aradığını hızlı bulmasını sağlar.",
+      "Stokta olmayan çiçeği ya da biten aranjmanı satıştan kaldırırsınız; stok azaldığında uyarı alırsınız. Ürün açıklamasına çiçeğin mevsime göre benzer türle değişebileceğini yazmak sizin elinizde."
+     ],
+     "liste": [
+      "Fotoğraflı ve fiyatlı ürün sayfası",
+      "Özel güne göre kategoriler",
+      "Stok ve azalan ürün uyarısı",
+      "Sepet ve Hesabım bölümü"
+     ]
+    },
+    {
+     "h2": "Kart notu, alıcı adresi ve teslim saati",
+     "p": [
+      "Sipariş sırasında gönderen kendi bilgisini verir, teslimat adresine alıcının adını, telefonunu ve adresini yazar. Hediye paketini işaretlediğinde kart için hediye notu alanı açılır; hediye paketine ücret koyabilir ya da ücretsiz bırakabilirsiniz. Teslim günü ve saat aralığı seçilir: sabah, öğleden sonra ya da akşam gibi aralıkları ve kapalı günleri panelden siz tanımlarsınız.",
+      "Aynı gün teslim alıyorsanız en az kaç saat önce sipariş verilmesi gerektiğini ayarlarsınız; yetişmeyecek saat seçilemez."
+     ],
+     "liste": [
+      "Alıcının adı ve telefonu teslimat adresinde",
+      "Kart için hediye notu alanı",
+      "Hediye paketi ücreti",
+      "Teslim günü ve saat aralığı",
+      "En az kaç saat önce sipariş ayarı"
+     ]
+    },
+    {
+     "h2": "Ödeme seçenekleri ve özel gün kampanyaları",
+     "p": [
+      "Havale, kapıda nakit, kapıda kart ya da iyzico hesabınızı bağlayarak kartla ödeme seçeneklerinden hangilerinin açık olacağına siz karar verirsiniz. Kapıda ödemeye üst tutar sınırı koyabilirsiniz.",
+      "Sevgililer Günü, Anneler Günü ya da öğretmenler günü için kupon kodu, sepet indirimi ya da belli tutarın üstünde ücretsiz teslim kampanyası tanımlarsınız; başlangıç ve bitiş tarihini önceden girersiniz. Kampanya türleri [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında."
+     ],
+     "liste": [
+      "Havale, kapıda ödeme, kartla ödeme",
+      "Kapıda ödemeye üst sınır",
+      "Kupon ve sepet indirimi",
+      "Ücretsiz teslim kampanyası",
+      "Sadakat puanı"
+     ]
+    },
+    {
+     "h2": "Düğün çiçeği, abonelik ve mobil görünüm",
+     "p": [
+      "Gelin buketi, gelin arabası süslemesi, nikâh masası ve salon çiçeği için ayrı bir organizasyon bölümü açarsınız; bu taleplerde müşteri tarih ve mekânı yazar, fiyatı siz görüşerek verirsiniz. Ofislere ve otellere haftalık çiçek gönderiyorsanız abonelik bölümünde bunu anlatıp talep toplarsınız.",
+      "Telefondan bakan ziyaretçi için altta sabit çubukta arama ve sipariş düğmesi vardır. Her bölümün yazısı, yazı tipi ve görseli panelden değişir."
+     ],
+     "liste": [
+      "Düğün ve organizasyon çiçeği talebi",
+      "Ofis ve otel için abonelik bölümü",
+      "Mobil alt çubukta arama ve sipariş",
+      "Her bölüm panelden düzenlenir"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Çiçekçi sitesinde aynı gün teslim seçeneği olur mu?",
+     "Olur. En az kaç saat önce sipariş verileceğini ve teslim saat aralıklarını siz belirlersiniz; yetişmeyecek saat formda seçilemez."
+    ],
+    [
+     "Kart notu bana nasıl ulaşır?",
+     "Müşterinin yazdığı hediye notu siparişle birlikte gelir ve siparişin içinde durur. Buketi hazırlayan kişi kartı bu nottan yazar."
+    ],
+    [
+     "Alıcının adresi ile gönderenin bilgisi karışır mı?",
+     "Hayır. Teslimat adresinde alıcının adı ve telefonu ayrıca yazılır; gönderenin bilgisi siparişi veren müşteri olarak kalır."
+    ],
+    [
+     "Kartla ödeme almak için ne gerekir?",
+     "iyzico hesabınızın anahtarlarını panele girersiniz. Bağlanmadan önce havale ve kapıda ödeme seçenekleriyle satışa başlayabilirsiniz."
+    ],
+    [
+     "Ürün fotoğraflarını ben mi yüklerim?",
+     "Evet. Kendi yaptığınız buketlerin fotoğrafını yüklersiniz; temadaki örnek görseller sizin fotoğraflarınızla değişir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "çiçekçi muhasebe programı",
+   "title": "Çiçekçi Muhasebe Programı: Kasa, Çiçek Alımı ve Özel Günler",
+   "description": "Çiçekçi muhasebe programı: dükkân, site ve telefon siparişlerinin tahsilatı, halden çiçek alımı, kurye ve kargo gideri, kurumsal alacak. İlk 6 ay ücretsiz.",
+   "h1": "Çiçekçi Muhasebe ve Kasa Programı",
+   "lead": "Dükkân satışı, site siparişi, kurumsal çiçek gönderimi ve halden yapılan alımlar tek kasada. Özel gün haftasının size ne bıraktığını gün gün görürsünüz.",
+   "giris_h2": "Çiçekçide gelir ve gider neden hızlı karışır?",
+   "giris": [
+    "Çiçekçinin parası yıl boyunca eşit gelmez. Sevgililer Günü, Anneler Günü ve düğün sezonunda birkaç günde aylık ciro yapılır, sonra sakin haftalar gelir. Para da tek yoldan girmez: tezgâhta nakit ve kart, sitede kartla ödeme ya da havale, kapıda ödeme, kurumsal müşterilerden ay sonu tahsilat. Gider tarafında halden ya da toptancıdan çiçek alımı, kurdele, vazo ve kutu, kurye ve kargo ücreti, kira ve soğuk oda elektriği vardır. Çiçek bozulan bir ürün olduğu için alımı satışla birlikte izlemek gerekir.",
+    "OnlineKaydet’te her siparişin ödemesi siparişin içinde girilir; sipariş “Ödeme onayı” adımından geçer ve ödeme alınmadan kapanmaz. Kısmi ödenen siparişin kalanı kayıtta görünür; kapıda ödemeli bir siparişin parasının kuryeden alınıp alınmadığı bu sayede akşam kapanışta belli olur. Sitenin sipariş tarafı [çiçekçi sitesi sayfasında](/cicekci-web-sitesi.html) anlatılıyor; çiçekçiler için hazır gelen bütün ekranlar [çiçekçi sayfasında](/sektor-cicekci.html) bir arada. Bu sayfa yalnız paranın tarafını anlatır: tahsilat, alım, gider, alacak ve ay sonunda müşavire giden rapor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Dükkân, site ve telefon siparişleri tek kasada",
+     "p": [
+      "Siteden gelen sipariş, telefonla alınan sipariş ve tezgâhta satılan buket aynı panelde kayda girer. Her kayıtta siparişin hangi kanaldan geldiği yazılır; ay sonunda gelirin ne kadarının siteden, ne kadarının dükkândan geldiğini görürsünüz.",
+      "Kapıda ödemeli siparişte kurye parayı getirdiğinde tahsilat kasaya işlenir; kartla ödenen site siparişleri banka hesabına yazılır. Tezgâh satışı için [barkodlu hızlı satış](/barkodlu-hizli-satis-programi.html) ekranını kullanabilirsiniz."
+     ],
+     "liste": [
+      "Siparişin geldiği kanal kayıtta",
+      "Nakit, kart ve havale ayrımı",
+      "Kapıda ödeme tahsilatı",
+      "Kasa, banka ve POS hesapları",
+      "Ödeme alınmadan sipariş kapanmaz"
+     ]
+    },
+    {
+     "h2": "Halden çiçek alımı ve malzeme stoku",
+     "p": [
+      "Halden ya da toptancıdan yapılan çiçek alımı gider olarak girilir; Çiçek ve Malzeme Stoku bölümünde kurdele, vazo, kutu, süngerli oasis ve ambalaj kâğıdını tutarsınız. Azalan malzeme için uyarı alırsınız.",
+      "Özel gün öncesi yapılan büyük alımı ayrı açıklamayla yazarsanız o haftanın gelirini aynı haftanın alımıyla karşılaştırabilirsiniz. Satılamayıp atılan çiçeği de ayrı bir gider kalemi olarak yazmak sizin elinizde."
+     ],
+     "liste": [
+      "Çiçek alımı gider olarak",
+      "Malzeme stoku ve azalan ürün uyarısı",
+      "Özel gün haftası karşılaştırması",
+      "Fire için ayrı gider kalemi"
+     ]
+    },
+    {
+     "h2": "Kurye, kargo ve sabit giderler",
+     "p": [
+      "Şehir içi teslimatta kurye ücreti, şehir dışında kargo ücreti doğar. Müşteriden aldığınız teslimat ücreti sipariş kaleminde, kuryeye ya da kargo firmasına ödediğiniz tutar giderde durur; ikisini gelir ve gider raporunda karşılaştırırsınız.",
+      "Kira, soğuk oda ve dükkân elektriği, internet ve personel maaşı sabit gider olarak bir kez tanımlanır. Kâr zarar özeti ve nakit akışı raporu ay ay hazırdır."
+     ],
+     "liste": [
+      "Teslimat ücreti sipariş kaleminde",
+      "Kurye ve kargo gideri",
+      "Sabit gider tanımı",
+      "Kâr zarar ve nakit akışı"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteriler, fatura ve mali müşavir",
+     "p": [
+      "Açılış çiçeği, çelenk ve haftalık ofis çiçeği gönderdiğiniz firmalar çoğu zaman ay sonunda öder. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Firmaya fatura gerekiyorsa panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır. Resmi defter ve beyanname mali müşavirinizde kalır; aylık Excel paketini ve KDV raporunu ona gönderir ya da salt okunur erişim verirsiniz."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar listesi",
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu ve aylık Excel paketi",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Çiçekçi muhasebe programı yazarkasaya bağlanır mı?",
+     "Hayır. Satışları, siparişleri, giderleri ve kasayı tutar; yasal fişi mevcut yazarkasanızdan kesmeye devam edersiniz."
+    ],
+    [
+     "Sevgililer Günü haftasının kazancını ayrı görebilir miyim?",
+     "Raporları tarih aralığıyla açarsınız. O haftanın gelirini ve aynı haftaki çiçek alımlarını yan yana görürsünüz."
+    ],
+    [
+     "Kapıda ödemeli siparişin parası kasaya nasıl girer?",
+     "Kurye parayı getirdiğinde siparişe tahsilat girilir; nakitse kasaya, kartla ödendiyse POS hesabına yazılır."
+    ],
+    [
+     "Atılan çiçeği nasıl kaydederim?",
+     "Satılamayan çiçeği ayrı bir gider kalemiyle yazabilirsiniz. Ay sonunda bu kalemin toplamı gider raporunda görünür."
+    ],
+    [
+     "Kurumlara aylık fatura kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız e-fatura ya da e-arşiv entegratörüne aktarılır; kesme işini entegratörünüz yapar."
+    ]
+   ]
+  }
+ }
+}

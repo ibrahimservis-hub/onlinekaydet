@@ -1,0 +1,204 @@
+{
+ "k": "matbaa",
+ "tip": "cekim",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "matbaa sitesi": 40,
+   "matbaa web sitesi": 10,
+   "reklam ajansı web sitesi": 10,
+   "matbaa web sitesi yapımı": 0
+  },
+  "muh": {
+   "matbaa yazılımı": 20,
+   "matbaa programı": 10,
+   "matbaa takip programı": 10,
+   "matbaa muhasebe programı": 0,
+   "matbaa ön muhasebe programı": 0,
+   "reklam ajansı muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "matbaa sitesi",
+   "title": "Matbaa Sitesi: Kartvizit, Broşür, Tabela ve Teklif Formu",
+   "description": "Matbaa sitesi: kartvizit, broşür, katalog, tabela, branda ve promosyon ürünleri, teklif formu ve hazır paketlerde online satış. Talepler panele düşer.",
+   "h1": "Matbaa ve Reklam Firması Web Sitesi",
+   "lead": "Kartvizitten tabelaya ürün gruplarınız, teklif formu ve hazır paketler için online satış tek sitede. Gelen talep panelinize düşer.",
+   "giris_h2": "Matbaa arayan müşteri sitede neyi arar?",
+   "giris": [
+    "Matbaaya gelen müşterinin çoğu ne istediğini bilir ama teknik dili bilmez: “500 tane kartvizit, arkalı önlü, mat olsun, perşembeye yetişir mi?” Bir kısmı tabela ya da branda ister ve ölçüyü telefonda yanlış söyler. Kurumsal müşteri ise katalog, antetli kâğıt ve promosyon ürününü tek seferde ister. Bu talepler WhatsApp’ta ve telefonda dağınık gelince hangi teklifin verildiği, hangisinin onaylandığı karışır. OnlineKaydet’in matbaa sitesi bu talepleri ürün grubuna göre ayrı ve eksiksiz toplar.",
+    "Site, matbaanızın yönetim paneline bağlıdır. Teklif formundan gelen talep, müşterinin yazdığı ürün, adet, ebat ve teslim tarihiyle panelinize düşer; siz fiyatı hesaplayıp müşteriye dönersiniz, onay gelince talebi siparişe çevirirsiniz. Telefonla ya da WhatsApp’tan gelen işleri de aynı listeye yazınca hangi teklifin beklediği tek yerde görünür. Siparişin üretimden teslime yolu [sipariş takip sayfasında](/matbaa-rezervasyon-programi.html) anlatılıyor; matbaa ve reklam firmaları için hazır gelen bütün ekranlar [matbaa sayfasında](/sektor-matbaa.html) bir arada duruyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Ürün grupları: kartvizitten brandaya",
+     "p": [
+      "Kartvizit, broşür, el ilanı, katalog, antetli kâğıt, zarf, etiket, branda, tabela, kutu harf ve promosyon ürünlerini ayrı ürün gruplarında anlatırsınız. Her grupta kullandığınız kâğıt ve malzeme türlerini, ebat seçeneklerini ve yaklaşık hazırlık süresini yazarsınız.",
+      "Örnek işlerinizin fotoğrafını kendiniz yüklersiniz; temadaki görseller sizinkilerle değişir. Müşteri hangi ürünü nasıl istediğini görerek seçer, yanlış anlaşılma azalır."
+     ],
+     "liste": [
+      "Kartvizit ve broşür",
+      "Katalog, antetli kâğıt, etiket",
+      "Tabela, branda ve kutu harf",
+      "Promosyon ürünleri",
+      "Örnek iş fotoğrafları"
+     ]
+    },
+    {
+     "h2": "Teklif formu: ne, kaç adet, ne zaman?",
+     "p": [
+      "Teklif formunda müşteri adını ve telefonunu bırakır, “Ne yaptırmak istiyorsunuz?” alanına ürünü, adedi, ebadı, tek ya da çift yön baskıyı ve istediği teslim tarihini yazar. Formun başlığına ve açıklamasına bu bilgileri istediğinizi yazarsanız, tabela ve branda için en, boy ve montaj adresi de baştan gelir.",
+      "Teklifi hazırlayıp müşteriye gönderir, onay gelince siparişe çevirirsiniz. Teklif hazırlama ekranı için [teklif hazırlama](/teklif-hazirlama-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Ad, telefon ve iş tanımı alanı",
+      "Form başlığı ve açıklaması panelden yazılır",
+      "Tabela için ölçü ve montaj adresi notu",
+      "Talepler panelde tek listede"
+     ]
+    },
+    {
+     "h2": "Hazır paketler için online satış",
+     "p": [
+      "Standart kartvizit paketi, el ilanı ya da etiket gibi fiyatı belli ürünleri sitede satmak isterseniz mağaza bölümünü açarsınız. Ürün sayfası, sepet ve “Hesabım” gelir; müşteri ödemeyi havale, kapıda ödeme ya da iyzico ile kartla yapar.",
+      "Kargo ücretini ve belli tutarın üstünde ücretsiz kargoyu panelden belirlersiniz. Kurumsal müşteriler için kupon kodu ya da sepet indirimi tanımlayabilirsiniz."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet ve Hesabım",
+      "Havale, kapıda ödeme, kartla ödeme",
+      "Kargo ücreti ve ücretsiz kargo sınırı",
+      "Kupon ve sepet indirimi"
+     ]
+    },
+    {
+     "h2": "Mobil görünüm ve düzenleme",
+     "p": [
+      "Müşteri çoğu zaman telefondan bakar ve hızlıca sormak ister. Mobil görünümde altta sabit çubukta arama ve teklif düğmesi bulunur; adres, harita ve çalışma saatleri iletişim bölümündedir.",
+      "Menü, mobil menü, alt bilgi ve her bölümün yazısı, yazı tipi ve görseli panelden değişir; istemediğiniz bölümü kapatırsınız. Kendi alan adınızı bağlarsınız."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve teklif",
+      "Adres, harita ve çalışma saatleri",
+      "Her bölüm panelden düzenlenir",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Müşteri baskı dosyasını nasıl iletir?",
+     "Teklif formunda dosyayı nasıl göndereceğini yazar; siz dosyayı e-posta ya da WhatsApp üzerinden alırsınız. Dosyanın geldiğini siparişin notuna yazarak takip edersiniz."
+    ],
+    [
+     "Fiyatları sitede göstermem gerekir mi?",
+     "Hayır. Hazır paketlerde fiyat gösterip özel işlerde teklif isteyebilirsiniz; her bölüm ayrı ayarlanır."
+    ],
+    [
+     "Reklam ajansı olarak da kullanabilir miyim?",
+     "Evet. Tasarım, tabela, promosyon ve baskı hizmetlerini ayrı bölümlerde anlatır, teklif formunu aynı şekilde kullanırsınız."
+    ],
+    [
+     "Teklif formundan gelen talepler nereye düşer?",
+     "Panelinize. Müşterinin adı, telefonu ve yazdığı iş tanımıyla listelenir; fiyatı verip onay gelince siparişe çevirirsiniz."
+    ],
+    [
+     "Online satışta kargo ücretini nasıl belirlerim?",
+     "Sabit kargo ücretini ve hangi sepet tutarının üstünde kargonun ücretsiz olacağını panelden girersiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "matbaa muhasebe programı",
+   "title": "Matbaa Muhasebe Programı: Sipariş Tahsilatı, Kâğıt ve Fason",
+   "description": "Matbaa muhasebe programı: sipariş tahsilatı, kurumsal müşterilerin vadeli ödemesi, çek ve senet, kâğıt ve mürekkep alımı, fason baskı gideri ve KDV raporu.",
+   "h1": "Matbaa ve Reklam Muhasebe Programı",
+   "lead": "Sipariş tahsilatı, kurumsal müşterilerin vadeli ödemesi, çekler, kâğıt ve mürekkep alımı ve dışarıya yaptırılan baskı tek panelde. Ödemesi alınmadan sipariş kapanmaz.",
+   "giris_h2": "Matbaada para neden hep sonradan gelir?",
+   "giris": [
+    "Matbaada iş teslim edilir ama parası çoğu zaman sonra gelir. Esnaf müşteri kartvizitini alırken öder, kurumsal müşteri faturayı bekler, ajanslar ay sonunda toplu öder, bazıları çek verir. Gider tarafı ise peşin döner: kâğıt, mürekkep, kalıp, branda ve folyo alımı, makine bakımı, kendi makinenizde basmadığınız işler için başka bir matbaaya ödenen fason baskı bedeli. Bunlar aynı yerde izlenmezse ciro yüksek görünür ama kasada para kalmaz.",
+    "OnlineKaydet’te her siparişin ödemesi siparişin içinde girilir; sipariş “Ödeme onayı” adımından geçer ve ödeme alınmadan kapanmaz. Kısmi ödenen siparişin kalanı kayıtta görünür; peşinatı alınıp kalanı teslimde istenecek iş bu yüzden gözden kaçmaz. Sitedeki teklif formu ve ürün grupları [matbaa sitesi sayfasında](/matbaa-web-sitesi.html) anlatılıyor; matbaa ve reklam firmaları için hazır gelen bütün ekranlar [matbaa sayfasında](/sektor-matbaa.html) bir arada. Bu sayfa paranın tarafını anlatır: tahsilat, alacak, çek, gider ve müşavire giden rapor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Sipariş tahsilatı ve teslimde kalan ödeme",
+     "p": [
+      "Siparişte ürünler kalem kalem durur: adet, birim fiyat, tasarım ücreti, montaj ya da kargo ücreti. Peşinat alındığında kayıt kısmi ödenmiş görünür; teslimde kalan tutar aynı siparişten tahsil edilir. Nakit, kart ya da havale ayrımı kasaya ve bankaya ne girdiğini gösterir.",
+      "Hatalı baskı yüzünden yeniden basılan ya da iade edilen iş “İade” durumuna alınır; bu işin maliyetini gider olarak yazarsınız."
+     ],
+     "liste": [
+      "Sipariş kalemleri ve ek ücretler",
+      "Peşinat ve kalan tutar",
+      "Nakit, kart, havale ayrımı",
+      "İade ve iptal durumları",
+      "Ödeme alınmadan sipariş kapanmaz"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteri, ajans ve çek",
+     "p": [
+      "Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Yeni bir iş almadan önce o müşterinin eski borcunu buradan kontrol edersiniz.",
+      "Müşteriden aldığınız ve kâğıtçıya verdiğiniz çekler vadesi ve bankasıyla portföye girer. Ayrıntı [çek ve senet takibi](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar listesi",
+      "Alınan ve verilen çekler",
+      "Senet portföyü"
+     ]
+    },
+    {
+     "h2": "Kâğıt, mürekkep ve fason baskı giderleri",
+     "p": [
+      "Kâğıt, mürekkep, kalıp, branda ve folyo alımları gider olarak girilir; Kâğıt ve Mürekkep Stoku bölümünde malzemeleri tutar, azalan ürün için uyarı alırsınız. Dışarıya yaptırdığınız ofset ya da dijital baskı bedeli de ayrı gider kalemi olarak yazılır.",
+      "Makine bakımı, kira, elektrik ve çalışan maaşı sabit gider olarak bir kez tanımlanır. Kâr zarar özeti ve nakit akışı raporu ay ay hazırdır."
+     ],
+     "liste": [
+      "Kâğıt ve mürekkep stoku",
+      "Azalan malzeme uyarısı",
+      "Fason baskı ayrı gider kalemi",
+      "Sabit gider tanımı",
+      "Kâr zarar ve nakit akışı"
+     ]
+    },
+    {
+     "h2": "Fatura, KDV ve mali müşavir",
+     "p": [
+      "Kurumsal müşterilerin hemen hepsi fatura ister. Fatura panelde hazırlanır ve anlaştığınız e-fatura ya da e-arşiv entegratörüne aktarılır; faturayı entegratörünüz keser. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. KDV raporunu ve aylık Excel paketini gönderir ya da müşavirinize salt okunur erişim verirsiniz; ay kapanınca dönemi kilitlersiniz."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Matbaa muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Tahsilat, alacak, çek ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Teslim ettiğim ama parasını almadığım işleri nasıl görürüm?",
+     "Ödemesi eksik siparişler kalan tutarlarıyla ödemesi kalan filtresinde listelenir; bekleyen tahsilat toplamı da aynı ekranda görünür."
+    ],
+    [
+     "Başka matbaaya yaptırdığım baskıyı nereye yazarım?",
+     "Fason baskı bedelini gider olarak, açıklamaya sipariş numarasını yazarak girersiniz. Böylece o işin maliyeti gider listesinde bulunur."
+    ],
+    [
+     "Kâğıtçıya verdiğim çekleri takip edebilir miyim?",
+     "Evet. Verilen çekler de vadesi ve tutarıyla portföye girer; ödendiğinde banka hesabından düşer."
+    ],
+    [
+     "Faturayı panel mi keser?",
+     "Hayır. Fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; kesme işini entegratörünüz yapar."
+    ]
+   ]
+  }
+ }
+}

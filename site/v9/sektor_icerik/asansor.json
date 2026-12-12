@@ -1,0 +1,294 @@
+{
+ "k": "asansor",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "asansör bakım yazılımı": 2400,
+   "asansör bakım programı": 1600,
+   "asansör programı": 1600,
+   "asansör yazılımı": 1600,
+   "asansör bakım takip programı": 1300,
+   "asansör servis programı": 590,
+   "asansör servis takip programı": 0
+  },
+  "web": {
+   "asansör firması web sitesi": 0,
+   "asansör web sitesi": 0
+  },
+  "muh": {
+   "asansör muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "asansör bakım yazılımı",
+   "title": "Asansör Bakım Yazılımı ve Asansör Bakım Takip Programı",
+   "description": "Asansör bakım yazılımı: bina ve asansör no ile aylık bakım planı, arıza ve kurtarma çağrısı, yedek parça, bakım formu ve imza, QR etiket. İlk 6 ay ücretsiz.",
+   "h1": "Asansör Bakım Programı: Aylık Bakım ve Arıza Takibi",
+   "lead": "Bakımını üstlendiğiniz her asansör bina ve asansör numarasıyla kayıtlı; aylık bakım, arıza çağrısı, takılan parça ve yönetici imzası aynı servis kaydında. İlk 6 ay ücretsiz.",
+   "giris_h2": "Asansör firmasında her ay aynı binalar, her gün yeni arızalar",
+   "giris": [
+    "Bir asansör bakım firmasının işi takvime bağlıdır: sözleşmeli her asansöre ayda en az bir kez bakıma gidilir, bakım föyü bina yöneticisine imzalatılır. Bunun yanında gün içinde arıza çağrıları gelir; kapısı kapanmayan, katta durmayan ya da içinde biri mahsur kalmış bir asansör beklemez. Yüz binayı aşan bir portföyde hangi binanın bu ay bakıma girmediği, hangi asansöre hangi kartın takıldığı ve yıllık periyodik kontrolde hangi eksiklerin yazıldığı ancak düzenli bir kayıtla izlenir.",
+    "Asansör bakım yazılımı her ziyareti bir servis kaydı olarak tutar. Arıza ya da bakım kaydı sırasıyla Talep alındı, Planlandı, Yolda, İşlemde ve Tamamlandı adımlarına geçer. Kayıtta bina ve asansör numarası, adres, yapılan iş, takılan yedek parça ve sonraki bakım tarihi yazılıdır. İş bittiğinde öncesi ve sonrası fotoğraf yüklenir, yönetici onayı alınır. Ödeme girilmeden kayıt kapanmaz. Bakım sözleşmesi geliri, parça gideri ve site yönetimi alacakları [asansör muhasebe programı](/asansor-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Bina ve asansör numarasıyla portföy",
+     "p": [
+      "Her kayıtta bina ve asansör numarası yazılır; yönetimin adıyla arayınca bütün binaları ve asansörleri listelenir. Site yönetimi gibi tek müşterinin onlarca bloğu varsa bütün asansörler aynı listede, ayrı numaralarla görünür. Bir asansöre gittiğinizde o asansöre ait önceki bakımlar, arızalar ve takılan parçalar tarih sırasıyla açılır.",
+      "Asansöre QR etiket yapıştırabilirsiniz; bina sakini ya da yönetici etiketi telefonuyla okutarak asansörün servis geçmişini görür. Bu, “bu ay bakım yapıldı mı?” sorusuna yazılı bir cevap verir."
+     ],
+     "liste": [
+      "Bina / asansör no alanı",
+      "Site yönetimi için çok bloklu kart",
+      "Asansör bazında servis geçmişi",
+      "QR etiketle servis geçmişi",
+      "Yönetici adı ve iletişim bilgisi"
+     ]
+    },
+    {
+     "h2": "Aylık bakım planı ve sonraki bakım tarihi",
+     "p": [
+      "Her bakım kaydında “Sonraki bakım tarihi” alanı vardır; bir sonraki ziyaretin günü burada durur. Günün İş Haritası bugün bakıma gidilecek binaları ve ekipleri gösterir, Bakım Takibi ise hangi ekibin hangi binada olduğunu izler. Ay sonuna doğru bakımı yapılmamış asansörleri listeleyip ekiplere dağıtırsınız.",
+      "Bakım föyündeki kontrol maddeleri servis notuna ve yapılan işler kalemine yazılır; tamamlama listesinde yönetici onayının alındığı ve bakım periyodunun bildirildiği işaretlenir. Servis formu müşteri imzasıyla basılabilir."
+     ],
+     "liste": [
+      "Sonraki bakım tarihi",
+      "Günün İş Haritası ve Bakım Takibi",
+      "Yapılan işler kalemi",
+      "Yönetici onayı ve imza",
+      "Öncesi ve sonrası fotoğraf"
+     ]
+    },
+    {
+     "h2": "Arıza ve kurtarma çağrıları",
+     "p": [
+      "Arıza çağrısı geldiğinde kayıt hemen açılır, en yakın ekip atanır ve kayıt Yolda adımına geçer. Ekip mobil ekrandan kendi işlerini görür, adımı ilerletir, takılan parçayı ve yaptığı işi ekler. İçinde kişi mahsur kalan çağrılar servis notunda belirtilir ve öne alınır.",
+      "Ekip yola çıktığında yöneticiye bilgi mesajı gidebilir; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız. Saha takibinde müşteri telefonu ekibe maskeli gösterilebilir. Teknisyen ekranının ayrıntısı [usta uygulaması](/usta-uygulamasi.html) sayfasında."
+     ],
+     "liste": [
+      "Arıza kaydı ve ekip ataması",
+      "Ekip mobil ekranı",
+      "Yola çıktı mesajı",
+      "Takılan parça ve yapılan iş",
+      "Telefon maskeleme"
+     ]
+    },
+    {
+     "h2": "Yedek parça, modernizasyon ve teklif",
+     "p": [
+      "Kapı kilidi, kart, halat, buton ve fotosel gibi parçalar yedek parça stokunda tutulur; kayda eklenen parça stoktan düşer, azalan parça için uyarı alırsınız. Periyodik kontrolde çıkan eksikler ya da modernizasyon işi için fiyat teklifi hazırlanır, onaylanan teklif servis kaydına çevrilir.",
+      "Raporlarda arıza sıklığı yüksek asansörler, ekiplerin iş dağılımı ve müşteri bazında ziyaretler görünür. Sektörün diğer sayfaları için [asansör sektör sayfasına](/sektor-asansor.html) bakın."
+     ],
+     "liste": [
+      "Yedek parça stoku ve uyarı",
+      "Fiyat teklifi ve onay",
+      "Teklifin servis kaydına dönüşmesi",
+      "Arıza ve ekip raporları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Asansör bakım yazılımında aylık bakımı yapılmayan binaları nasıl görürüm?",
+     "Her bakım kaydında sonraki bakım tarihi yazılıdır. Günün İş Haritası ve kayıt listesi bu tarihe göre bakıma gidilecek asansörleri gösterir."
+    ],
+    [
+     "Bir site yönetiminin birden fazla asansörünü ayrı tutabilir miyim?",
+     "Evet. Her asansör kayıtta ayrı bina ve asansör numarasıyla yazılır; her birinin bakım ve arıza geçmişi ayrıdır."
+    ],
+    [
+     "Bakım föyüne yöneticinin imzası alınır mı?",
+     "Servis formu yapılan iş ve müşteri imzasıyla basılır. Tamamlama listesinde yönetici onayının alındığı da işaretlenir."
+    ],
+    [
+     "Arıza çağrısında hangi parçanın takıldığı kayda geçer mi?",
+     "Ekip takılan parçayı kayda ekler; parça stoktan düşer ve o asansörün geçmişinde görünür."
+    ],
+    [
+     "Yıllık periyodik kontrolde çıkan eksikleri nasıl takip ederim?",
+     "Eksikleri servis notuna yazar, gereken iş için fiyat teklifi hazırlarsınız. Onaylanan teklif servis kaydına çevrilip ekibe atanır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "asansör firması web sitesi",
+   "title": "Asansör Firması Web Sitesi: Bakım ve Arıza Talepli Site",
+   "description": "Asansör firması web sitesi: bakım, montaj ve modernizasyon hizmetleri, referans binalar, arıza bildirim ve bakım teklifi formu. Talepler panele düşer.",
+   "h1": "Asansör Firması Web Sitesi",
+   "lead": "Bakım, arıza, montaj ve modernizasyon hizmetleri, referans projeler ve bakım teklifi formu hazır gelen asansör sitesi. Gelen talep panelinize düşer.",
+   "giris_h2": "Bina yöneticisi asansör firması seçerken neye bakar?",
+   "giris": [
+    "Asansör firmasını çoğu zaman bina yöneticisi ya da site yönetim şirketi seçer. Önce firmanın hangi binalarda çalıştığına, arızaya ne kadar sürede geldiğine ve bakım sözleşmesinin neleri kapsadığına bakar. Bir de mevcut firmasından memnun değilse, yıllık periyodik kontrolde çıkan eksikleri kimin hızlıca giderebileceğini araştırır. Asansör firması web sitesi bu kişiye derli toplu bir tablo sunar: hizmetler, referans binalar, çalışma bölgesi ve teklif isteme yolu.",
+    "Site firmanızın paneline bağlıdır. Yönetici formda binanın adresini, asansör sayısını, durak sayısını ve ihtiyacını yazar; bakım teklifi, arıza ya da modernizasyon. Talep panelde listelenir, siz keşfe gidip teklif hazırlarsınız. Talep kendiliğinden onaylanmaz; hangi işe ne zaman gideceğinizi siz belirlersiniz. Arıza bildirimleri de aynı listeye düşer. Talebin kayda dönüştükten sonra bakım ve arıza tarafında nasıl izlendiği [asansör bakım programı](/asansor-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler: bakım, arıza, montaj, modernizasyon",
+     "p": [
+      "Periyodik bakım, arıza ve kurtarma, yeni asansör montajı, modernizasyon ve revizyon hizmetlerini ayrı kartlarla gösterirsiniz. Bakım sözleşmesinin kapsamını, yani hangi kontrollerin yapıldığını ve parça değişiminin nasıl fiyatlandığını açıkça yazmak, yöneticinin firmaları karşılaştırmasını kolaylaştırır.",
+      "Hidrolik, halatlı ya da yük asansörü gibi çalıştığınız tipleri ayrı bir bölümde listelersiniz. Her bölümün metni ve görseli panelden değiştirilir."
+     ],
+     "liste": [
+      "Bakım, arıza, montaj, modernizasyon kartları",
+      "Bakım sözleşmesi kapsamı",
+      "Asansör tipleri bölümü",
+      "Metin ve görseller panelden"
+     ]
+    },
+    {
+     "h2": "Referans binalar ve çalışma bölgesi",
+     "p": [
+      "Bakımını yaptığınız ya da montajını tamamladığınız binaların fotoğraflarını referans bölümüne koyarsınız; temadaki örnek görseller sizinkilerle değişir. Bina adlarını yayınlamak için yönetimlerden izin aldığınızdan emin olun. Montajını yaptığınız bir asansörün kabin, kapı ve kumanda panelinin yakın fotoğrafı, işçiliğinizi uzun bir yazıdan daha iyi gösterir.",
+      "Hizmet verdiğiniz ilçeleri ayrı bir bölümde listelersiniz; arızaya ortalama ne kadar sürede ulaşabildiğinizi bölge bölge yazmak yöneticinin en çok sorduğu soruya cevap verir. Harita ve adres iletişim bölümünde yer alır; atölyenizin ya da deponuzun yeri görünür."
+     ],
+     "liste": [
+      "Referans projeler galerisi",
+      "Kendi fotoğraflarınız",
+      "Hizmet verilen ilçeler",
+      "Harita ve adres"
+     ]
+    },
+    {
+     "h2": "Arıza bildirimi ve teklif formu",
+     "p": [
+      "Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve talep düğmesi. Asansörde kalan biri için arama düğmesi her ekranda tek dokunuş uzaklıktadır. Teklif formunda bina adresi, asansör ve durak sayısı, mevcut firma ve ihtiyaç sorulur; alanları panelden düzenlersiniz.",
+      "Sitede canlı destek sohbeti açarsanız yönetici sorusunu yazar, siz panelden cevaplarsınız. Talep geldiğinde yöneticiye “talebiniz alındı” mesajı gönderilebilir. Onaylanacak bir teklif hazırladığınızda [teklif hazırlama programı](/teklif-hazirlama-programi.html) ile onay bağlantısı gönderebilirsiniz."
+     ],
+     "liste": [
+      "Mobilde alttan arama ve arıza talebi",
+      "Asansör ve durak sayısı soran form",
+      "Canlı destek sohbeti",
+      "Talep alındı mesajı"
+     ]
+    },
+    {
+     "h2": "Alan adı, SEO ve yasal metinler",
+     "p": [
+      "Asansör firmanızın alan adını panelden siteye bağlarsınız. Her sayfanın başlığını ve açıklamasını SEO alanlarından ayrı yazarsınız; “asansör bakım” ve ilçe adı gibi aranan ifadeleri başlıklara koyabilirsiniz.",
+      "KVKK aydınlatma metni, çerez bildirimi ve yasal metinler hazır gelir. Menü, mobil menü ve alt bilgi panelden düzenlenir; firmanızın belgelerini ve yetki numaralarını alt bilgiye ya da hakkımızda sayfasına kendiniz yazarsınız. Asansör işine ait bütün sayfalar [asansör sektör sayfasında](/sektor-asansor.html) toplanır."
+     ],
+     "liste": [
+      "Kendi alan adınız",
+      "Sayfa başlığı ve SEO alanları",
+      "KVKK ve çerez metinleri",
+      "Menü ve alt bilgi düzenleme"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Asansör firması web sitesinden gelen teklif talebi nereye düşer?",
+     "Panelinize. Talep bina adresi, asansör sayısı ve ihtiyaçla listelenir; keşiften sonra teklif hazırlayıp gönderirsiniz."
+    ],
+    [
+     "Arıza bildirimi de site üzerinden alınabilir mi?",
+     "Evet. Form arıza bildirimi için de kullanılır; acil durumlarda ziyaretçi mobil alt çubuktaki arama düğmesiyle doğrudan arar."
+    ],
+    [
+     "Referans binaları nasıl eklerim?",
+     "Referans bölümüne fotoğraf ve kısa açıklama yüklersiniz; sırasını ve içeriğini panelden değiştirirsiniz."
+    ],
+    [
+     "Bakım sözleşmesinin kapsamını sitede anlatabilir miyim?",
+     "Hizmetler sayfasında bakım kartına sözleşmenin kapsamını yazarsınız; istediğiniz zaman güncellersiniz."
+    ],
+    [
+     "Sitede telefon numaram yazar mı?",
+     "Sitedeki arama düğmesine dokunan yönetici doğrudan sizi arar. Firma adresi ve arıza hattının çalıştığı saatler iletişim bölümünde yer alır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "asansör muhasebe programı",
+   "title": "Asansör Muhasebe Programı: Bakım Sözleşmesi ve Alacak",
+   "description": "Asansör muhasebe programı: aylık bakım ücreti, site yönetimlerinden bekleyen ödemeler, arıza ve parça faturası, yedek parça gideri, ekip primi, çek takibi.",
+   "h1": "Asansör Bakım Firması Muhasebe Programı",
+   "lead": "Her ay tekrar eden bakım ücreti, arızada takılan parçanın bedeli, site yönetimlerinin geciken ödemeleri ve parça alımı aynı panelde izlenir.",
+   "giris_h2": "Asansör firmasında gelir düzenli, tahsilat düzensiz",
+   "giris": [
+    "Asansör bakım firmasının geliri kâğıt üzerinde düzenlidir: sözleşmeli her asansör için her ay bakım ücreti tahakkuk eder. Bunun yanında arızalarda takılan parça ve işçilik, modernizasyon ve revizyon işleri ayrıca faturalanır. Ama tahsilat düzenli değildir; apartman yönetimleri aidat toplandıkça öder, site yönetim şirketleri birkaç ayı birden kapatır, bazıları çekle öder. Gider tarafında kart, kapı kilidi ve halat gibi pahalı parçalar, araç ve yakıt, teknisyen maaşları vardır.",
+    "Panelde ödeme servis kaydının içinde alınır; iş Tamamlandı adımına gelmeden tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Peşin ödenmeyen bakım ücreti ve parça bedeli kayıtta kalan tutar olarak durur ve ödemesi kalan filtresinde listelenir. Ödeme girilmeden kayıt kapanmaz; sahada takılıp faturaya yazılmayan parça kalmaz. Bakım planı ve arıza takibi [asansör bakım programı](/asansor-servis-takip-programi.html) sayfasında anlatılıyor; bu sayfa gelir, gider ve alacak tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Bakım ücreti, arıza ve parça bedeli",
+     "p": [
+      "Her servis kaydında yapılan işler ve takılan parça ayrı kalem olarak yazılır; toplam bu kalemlerden çıkar. Yıllık bakım anlaşmalarını ziyaret sayısı ve süresi olan bakım paketi olarak tanımlayabilirsiniz; paket satıldığında tutarı gelir olarak kaydedilir, her aylık bakımda bir hak düşer.",
+      "Ödemede nakit, kart ya da havale seçilir. Eksik ödemede kalan tutar kayıtta durur, ödemesiz filtresi yapılmış ama parası alınmamış işleri listeler. Arıza sırasında yöneticiye sözlü verilen fiyat da kalemlerde yazılı kalır, ay sonunda tartışma çıkmaz."
+     ],
+     "liste": [
+      "İş ve parça kalemleri",
+      "Bakım paketi ve ziyaret hakkı",
+      "Nakit, kart, havale ayrımı",
+      "Ödemesiz iş listesi"
+     ]
+    },
+    {
+     "h2": "Site yönetimleri ve bekleyen ödemeler",
+     "p": [
+      "Her binanın bakım ve arıza işleri, yönetimin adıyla açılan kayıtlarda durur. Ödemesi alınmamış kayıtlar ödemesi kalan filtresinde listelenir, bekleyen tahsilat toplamı ekranın başında görünür; yönetimin adıyla arayınca yalnız o binanın işlerini görürsünüz.",
+      "Çekle ödeyen yönetimlerin çekleri çek-senet portföyünde vadesiyle izlenir; portföyde, tahsil edildi ya da ciro edildi durumu görünür. Ayrıntı [çek senet takip programı](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü",
+      "Paket yenileme hatırlatması"
+     ]
+    },
+    {
+     "h2": "Yedek parça, araç ve ekip giderleri",
+     "p": [
+      "Yedek parça alımları gider olarak girilir, parçalar stokta tutulur; kayda eklenen parça stoktan düşer, azalan parça için uyarı alırsınız. Dövizli parça alıyorsanız TCMB döviz kuru panelde görünür.",
+      "Araç, yakıt, kira, teknisyen maaşı ve sigorta gibi giderler kategoriyle kaydedilir, sabit olanlar bir kez tanımlanır. Yönetimlerden gelen havaleleri banka hesabında, nakit tahsilatı kasada ayrı görürsünüz; ekstre CSV ile içe alınır."
+     ],
+     "liste": [
+      "Yedek parça gideri ve stok",
+      "TCMB döviz kuru",
+      "Araç ve maaş giderleri",
+      "Yönetim havalelerini ekstreden eşleme"
+     ]
+    },
+    {
+     "h2": "Ekip primi, KDV ve müşavir",
+     "p": [
+      "Teknisyen primi tamamlanan servis kayıtlarından hesaplanır, oranı siz belirlersiniz. Gece ve hafta sonu kurtarma çağrılarına çıkan ekiplerin işleri de aynı listede görünür. Kâr-zarar, nakit akışı ve KDV raporu ay sonunda hazırdır; bütçe ve hedef girip gerçekleşenle karşılaştırırsınız.",
+      "Faturalar panelde hazırlanır ve anlaştığınız entegratöre aktarılır. Resmi defter ve beyanname mali müşavirinizde kalır; ona salt okunur erişim bağlantısı ya da aylık Excel paketi verirsiniz. Kapanan dönemi kilitleyebilirsiniz."
+     ],
+     "liste": [
+      "Teknisyen primi",
+      "Kâr-zarar ve nakit akışı",
+      "KDV raporu",
+      "Fatura entegratöre aktarılır",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Asansör muhasebe programında aylık bakım ücreti nasıl izlenir?",
+     "Bakım ücreti her bakım kaydına ya da yıllık bakım paketine yazılır. Ödenmeyen bakım kayıtları ödemesi kalan filtresinde listelenir; yönetimin havalesi geldiğinde ödemeyi ilgili kayıtlara işlersiniz."
+    ],
+    [
+     "Hangi apartman yönetiminin borcunun geciktiğini nasıl görürüm?",
+     "Ödemesi kalan filtresi parası alınmamış bakım ve arıza kayıtlarını listeler. Yönetimin adıyla arama yaptığınızda yalnız o binanın bekleyen kayıtlarını görürsünüz."
+    ],
+    [
+     "Arızada takılan parçanın bedeli ayrı yazılır mı?",
+     "Parça kayda ayrı kalem olarak eklenir, tutara girer ve stoktan düşer."
+    ],
+    [
+     "Çekle ödeme alıyorum, nasıl takip ederim?",
+     "Çek, çek-senet portföyüne vadesi ve keşidecisiyle girilir; vadesi yaklaşan çekler listede görünür."
+    ],
+    [
+     "Asansör muhasebe programı müşavirin yerini tutar mı?",
+     "Hayır. Panel bakım ücreti, alacak ve gider takibini yapar; resmi defter ve beyannameyi müşaviriniz hazırlar."
+    ]
+   ]
+  }
+ }
+}

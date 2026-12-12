@@ -1,0 +1,291 @@
+{
+ "k": "peyzaj",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "peyzaj programı": 40,
+   "peyzaj iş takip programı": 0,
+   "peyzaj takip programı": 0,
+   "peyzaj yazılımı": 0,
+   "bahçe bakım programı": 0,
+   "peyzaj servis takip programı": 0
+  },
+  "web": {
+   "peyzaj sitesi": 10,
+   "peyzaj firması web sitesi": 0,
+   "peyzaj web sitesi": 0
+  },
+  "muh": {
+   "peyzaj muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "peyzaj iş takip programı",
+   "title": "Peyzaj İş Takip Programı: Keşif, Teklif, Uygulama",
+   "description": "Peyzaj iş takip programı: keşiften teklife, bitki ve malzeme listesi, çim ve sulama uygulaması, sözleşme, teslim tutanağı ve aylık bakım. İlk 6 ay ücretsiz.",
+   "h1": "Peyzaj Programı: Bahçe ve Peyzaj İş Takibi",
+   "lead": "Her bahçe işi bir dosya: keşif notu, teklif, onay, uygulama ve teslim aynı yerde. Bitki ve malzeme listesi, sözleşme ve aylık bakım da bu dosyaya bağlanır. İlk 6 ay ücretsiz.",
+   "giris_h2": "Peyzajda bir iş haftalarca sürer, bakımı yıllarca",
+   "giris": [
+    "Bir peyzaj işi genellikle telefonla gelen bir keşif isteğiyle başlar. Villanın bahçesi ölçülür, toprak ve eğim incelenir, müşteriyle hangi bitkilerin isteneceği konuşulur. Ardından teklif hazırlanır: rulo çim metrekaresi, otomatik sulama hattı, ağaç ve çalı listesi, toprak ve gübre, işçilik. Onay gelince fidanlıktan bitki alınır, ekip sahaya çıkar, iş birkaç haftaya yayılır. Teslimden sonra da çoğu müşteri aylık bakım ister. Bu süreç dağınık defterlerde tutulunca hangi teklifin beklediği ve hangi işin ne kadar malzeme yediği kaybolur.",
+    "Peyzaj iş takip programı her işi bir dosya olarak tutar. Dosya beş adımla ilerler: Yeni talep, Teklif, Onay, Çalışma sürüyor, Teslim / kapanış. Dosyada müşteri, sorumlu kişi, iş türü, açılış tarihi ve hedef teslim tarihi yazılıdır. Hizmet kalemleri ile malzeme ve masraflar ayrı listelenir; sözleşme, evrak ve teslim tutanağı belgeler listesinden işaretlenir. Hakediş, avans ve malzeme gideri tarafı [peyzaj muhasebe programı](/peyzaj-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Keşif ve teklif",
+     "p": [
+      "Yeni talep dosyası açılırken iş türü yazılır: bahçe düzenleme, çim serimi, sulama sistemi, ağaç budama ya da aylık bakım. Keşifte alınan ölçüler, toprak durumu ve müşterinin istekleri iş notuna yazılır; fotoğraflar dosyaya eklenir.",
+      "Teklif adımında hizmet kalemleri ve malzemeler fiyatıyla girilir. İsterseniz fiyat teklifi müşteriye onay bağlantısıyla gönderilir, müşteri telefonundan onaylar ya da reddeder; ayrıntı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında. Onaylanan iş Onay adımına geçer."
+     ],
+     "liste": [
+      "İş türü ve keşif notu",
+      "Keşif fotoğrafları",
+      "Hizmet ve malzeme kalemleri",
+      "Onay bağlantılı fiyat teklifi",
+      "Bekleyen teklifler listesi"
+     ]
+    },
+    {
+     "h2": "Uygulama: ekip, malzeme ve hedef tarih",
+     "p": [
+      "Onaylanan dosya Çalışma sürüyor adımına geçtiğinde sorumlu kişi ve hedef tarih bellidir. Günün İş Haritası bugün hangi bahçede hangi ekibin çalıştığını, Saha Takibi ise işlerin hangi adımda olduğunu gösterir. Hedef tarihi yaklaşan dosyalar listede öne çıkar.",
+      "Rulo çim, fidan, ağaç, toprak, gübre ve sulama malzemesi bitki ve malzeme stokunda tutulur. Dosyaya eklenen malzeme stoktan düşer; azalan malzeme için uyarı alırsınız. Fidanlıktan gelen bitkinin hangi işe gittiği dosyada görünür."
+     ],
+     "liste": [
+      "Sorumlu ve hedef tarih",
+      "Günün İş Haritası ve Saha Takibi",
+      "Bitki ve malzeme stoku",
+      "Malzeme dosyadan düşer"
+     ]
+    },
+    {
+     "h2": "Sözleşme, belgeler ve teslim tutanağı",
+     "p": [
+      "Büyük işlerde sözleşme imzalanır, site yönetimi ya da firma işlerinde istenen evraklar tamamlanır. Dosyanın belgeler listesinde üç madde vardır: sözleşme imzalandı, gerekli evraklar tamam, teslim tutanağı. Eksik olan madde dosyada açık kalır.",
+      "İş bitince bahçe fotoğraflanır ve teslim tutanağı imzalatılır; dosya Teslim / kapanış adımına geçer. Kâğıt şablon isterseniz [teslim tutanağı](/teslim-tutanagi.html) sayfasında var."
+     ],
+     "liste": [
+      "Sözleşme imzalandı işareti",
+      "Evrak kontrolü",
+      "Teslim tutanağı",
+      "Teslim fotoğrafları"
+     ]
+    },
+    {
+     "h2": "Aylık bakım ve tekrar eden işler",
+     "p": [
+      "Teslim edilen bahçelerin çoğu bakım sözleşmesine döner: çim biçme, budama, gübreleme, yabani ot temizliği ve sulama kontrolü. Ziyaret sayısı ve süresi olan bir bakım paketi tanımlarsınız; her ziyaret dosyası açıldığında paketin hakkı düşer, kalan hak görünür.",
+      "Müşteriye ziyaret günü hatırlatması ya da teklif bilgisi gönderebilirsiniz; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız. Sektörün diğer sayfaları [peyzaj sektör sayfasında](/sektor-peyzaj.html)."
+     ],
+     "liste": [
+      "Aylık bakım paketi",
+      "Ziyaret hakkı takibi",
+      "Hatırlatma mesajı",
+      "Müşterinin adıyla arayınca bütün dosyaları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Peyzaj iş takip programında teklif ile uygulama aynı dosyada mı?",
+     "Evet. Dosya Yeni talep, Teklif, Onay, Çalışma sürüyor ve Teslim / kapanış adımlarıyla ilerler; keşif notu, teklif kalemleri ve uygulama aynı dosyada kalır."
+    ],
+    [
+     "Bitki ve çim stoku tutabilir miyim?",
+     "Bitki ve malzeme stoku panelde vardır; dosyaya eklenen malzeme stoktan düşer, azalan ürün için uyarı alırsınız."
+    ],
+    [
+     "Sulama sistemi kurulumunu ayrı iş olarak açabilir miyim?",
+     "Her iş türü ayrı dosya olarak açılabilir. Aynı müşterinin düzenleme, sulama ve bakım dosyaları müşterinin kayıtlarında birlikte görünür."
+    ],
+    [
+     "Müşteri teklifi telefonundan onaylayabilir mi?",
+     "Fiyat teklifi onay bağlantısıyla gönderilirse müşteri onaylar ya da reddeder, size bildirim gelir. Bu özellik Kurumsal pakettedir."
+    ],
+    [
+     "Peyzaj programı çizim ya da proje tasarımı yapar mı?",
+     "Hayır. Panel iş takibi, teklif, malzeme ve tahsilat içindir; peyzaj projesi çizimini kendi çizim programınızda yaparsınız, isterseniz dosyaya ekleyebilirsiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "peyzaj sitesi",
+   "title": "Peyzaj Web Sitesi: Projeli Hazır Peyzaj Sitesi",
+   "description": "Peyzaj sitesi: bahçe düzenleme, çim ve sulama, ağaç bakımı ve düzenli bakım hizmetleri, proje galerisi ve keşif formu. Talepler panelinize düşer.",
+   "h1": "Peyzaj ve Bahçe Düzenleme Web Sitesi",
+   "lead": "Yaptığınız bahçelerin fotoğrafları, hizmetler, çalışma bölgesi ve keşif talep formu hazır gelen peyzaj sitesi. Gelen keşif talebi panelinize düşer.",
+   "giris_h2": "Bahçesini yaptıracak kişi peyzaj sitesinde ne görmek ister?",
+   "giris": [
+    "Peyzaj hizmeti alacak kişi önce yapılmış işlere bakar. Yeni taşındığı villanın çıplak bahçesinin nasıl bir yere dönüşebileceğini fotoğraflarda görmek ister; ardından firmanın sulama sistemi de kurup kurmadığını, bakımı sürdürüp sürdürmediğini ve kendi bölgesine gelip gelmediğini öğrenmek ister. Site yöneticileri ise düzenli bakım ve faturalı çalışma arar. Peyzaj sitesi bu yüzden proje galerisi üzerine kurulur: önce ve sonra fotoğrafları, hizmetler, çalışma bölgesi ve keşif talebi.",
+    "Site firmanızın paneline bağlıdır. Ziyaretçi formda bahçenin yerini, yaklaşık büyüklüğünü ve istediği işi yazar; talep panelde listelenir. Siz keşif gününü belirleyip müşteriyi arar, yeni bir iş dosyası açarsınız. Talep kendiliğinden onaylanmaz; keşif rotanızı siz planlarsınız. İlkbahar başındaki yoğun dönemde gelen talepler de böylece sırayla değerlendirilir, aynı bölgedeki keşifler aynı güne toplanır. Dosyanın keşiften teslime nasıl ilerlediği [peyzaj iş takip programı](/peyzaj-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Proje galerisi: önce ve sonra",
+     "p": [
+      "Peyzajda müşteriyi ikna eden şey bitmiş bahçenin fotoğrafıdır. Galeriye kendi çektiğiniz önce ve sonra fotoğraflarını yüklersiniz; temadaki örnek görseller sizinkilerle değişir. Her proje için kısa bir açıklama yazabilirsiniz: alan büyüklüğü, kullanılan bitkiler, sulama sistemi.",
+      "Mevsimlere göre fotoğraf eklemek, bahçenin ilkbaharda ve sonbaharda nasıl göründüğünü gösterir; teslimden bir yıl sonra çekilen bir fotoğraf, bitkilerin tuttuğunu ve bakımın sürdüğünü kanıtlar. Fotoğrafların sırasını ve açıklamalarını panelden değiştirirsiniz."
+     ],
+     "liste": [
+      "Önce ve sonra fotoğrafları",
+      "Proje açıklamaları",
+      "Kendi görsellerinizle galeri",
+      "Sıralama panelden"
+     ]
+    },
+    {
+     "h2": "Hizmetler ve çalışma bölgesi",
+     "p": [
+      "Bahçe düzenleme, rulo çim serimi, otomatik sulama sistemi, ağaç ve bitki bakımı, budama ve düzenli bakım hizmetlerini ayrı kartlarla gösterirsiniz. Her kartın yazısı, yazı tipi ve görseli panelden değiştirilir.",
+      "Hizmet verdiğiniz ilçeleri ve villa bölgelerini ayrı bir bölümde listelersiniz. Site yönetimleri için düzenli bakım ve faturalı çalışma bilgisini ayrı bir başlıkla yazmak kurumsal müşteriyi doğrudan forma yönlendirir."
+     ],
+     "liste": [
+      "Düzenleme, çim, sulama, budama kartları",
+      "Düzenli bakım bölümü",
+      "Çalışma bölgesi",
+      "Site yönetimleri için bilgi"
+     ]
+    },
+    {
+     "h2": "Keşif formu ve mobil görünüm",
+     "p": [
+      "Sitenin mobil görünümünde arama ve keşif talebi düğmeleri ekranın altına sabitlenir. Formda bahçenin adresi, yaklaşık metrekaresi ve istenen iş sorulur; alanları panelden düzenler, isterseniz bütçe aralığı gibi yeni alan eklersiniz.",
+      "Sitede canlı destek sohbeti açarsanız ziyaretçi “hangi mevsimde çim serilir?” gibi sorularını yazar, siz panelden cevaplarsınız. Talep geldiğinde müşteriye “talebiniz alındı” mesajı gönderilebilir; keşif günü kesinleşince ikinci bir bilgi mesajı da gidebilir."
+     ],
+     "liste": [
+      "Mobilde alt çubuktan keşif talebi",
+      "Adres ve metrekare soran form",
+      "Canlı destek sohbeti",
+      "Talep alındı mesajı"
+     ]
+    },
+    {
+     "h2": "Alan adı, SEO ve yasal metinler",
+     "p": [
+      "Peyzaj firmanız için aldığınız alan adını panelden tanımlarsınız. Sayfa başlıklarını ve açıklamalarını SEO alanlarından yazarsınız; “bahçe düzenleme” ve ilçe adı gibi aranan ifadeleri başlıklara koyabilirsiniz. Menü, mobil menü ve alt bilgi panelden düzenlenir.",
+      "KVKK aydınlatma metni ve çerez bildirimi hazır gelir; galeride müşteri evlerinin fotoğrafını kullanırken izin almayı unutmayın. Fiyatlar için [web sitesi fiyatları](/web-sitesi-fiyatlari.html), sektörün diğer sayfaları için [peyzaj sektör sayfası](/sektor-peyzaj.html)."
+     ],
+     "liste": [
+      "Kendi alan adınız",
+      "Sayfa başlıkları ve SEO alanları",
+      "Menü ve alt bilgi düzenleme",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Peyzaj sitesinde proje fotoğraflarını nasıl eklerim?",
+     "Galeri bölümüne panelden yüklersiniz. Her fotoğrafa açıklama yazabilir, sırasını değiştirebilirsiniz."
+    ],
+    [
+     "Keşif talebi nereye gelir?",
+     "Panelinize. Talep adres, metrekare ve istenen işle listelenir; siz keşif gününü belirleyip iş dosyası açarsınız."
+    ],
+    [
+     "Fiyat listesi koymak zorunda mıyım?",
+     "Hayır. Peyzajda fiyat keşiften sonra belli olduğu için hizmetleri anlatıp formdan talep almanız yeterlidir. Düzenli bakım için başlangıç fiyatı yazmak isterseniz hizmet kartına eklersiniz."
+    ],
+    [
+     "Sitedeki bölümleri kapatabilir miyim?",
+     "Evet. Her bölüm panelden açılır ya da kapatılır, yazısı ve görseli değiştirilir."
+    ],
+    [
+     "Telefonumu sitede nereye koyarım?",
+     "Sitenin arama düğmeleri numaranıza bağlıdır, dokunan kişi sizi arar. Fidanlık ya da ofis adresi ve keşif saatleri iletişim bölümüne yazılır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "peyzaj muhasebe programı",
+   "title": "Peyzaj Muhasebe Programı: Avans, Hakediş ve Malzeme",
+   "description": "Peyzaj muhasebe programı: iş başı avansı, ara ödeme, bitki ve çim alımı, verilen çek, bakım sözleşmesi geliri, bekleyen tahsilat ve müşavire rapor.",
+   "h1": "Peyzaj Firması Muhasebe Programı",
+   "lead": "Bir bahçe işinin parası parça parça gelir: avans, ara ödeme, teslimde kalan. Fidanlığa verilen çek, bitki ve malzeme gideri, aylık bakım geliri aynı panelde izlenir.",
+   "giris_h2": "Peyzaj işinde para avansla başlar, teslimde kapanır",
+   "giris": [
+    "Peyzaj işinde müşteri genellikle iş başında avans verir, uygulama sürerken ara ödeme yapar, kalanı teslimde öder. Bu arada firma fidanlıktan bitki, rulo çim, toprak ve sulama malzemesi alır; bunların bir kısmı peşin, bir kısmı vadeli ödenir. Aylık bakım müşterileri her ay ya da peşin öder. Gider tarafında ayrıca işçilik, araç ve iş makinesi kirası vardır. Bir iş bittiğinde ne kadar kazandırdığını bilmek için o işin bütün tahsilatını ve malzemesini bir arada görmek gerekir.",
+    "Panelde her ödeme iş dosyasının içinde alınır; avans, ara ödeme ve son ödeme ayrı ayrı girilir, kasa kendiliğinden güncellenir. Müşteri “ne kadar ödemiştim?” diye sorduğunda cevap dosyadadır. Dosyanın toplamı hizmet bedeli ile malzeme ve masraf kalemlerinden oluşur, kalan tutar her an dosyada görünür. Dosya ödeme beklerken de kapanabilir; ödemesiz filtresi teslim edilmiş ama parası tamamlanmamış işleri listeler. İşin keşiften teslime takibi [peyzaj iş takip programı](/peyzaj-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmet bedeli, malzeme ve kalan tutar",
+     "p": [
+      "Dosyada hizmet kalemleri ve malzeme ve masraflar ayrı listelenir; hesapta hizmet bedeli ve malzeme / masraf olarak iki satır görünür. Avans, ara ödeme ve son ödeme nakit, kart ya da havale olarak girilir, kalan tutar dosyada durur.",
+      "Hangi işte malzemeye ne harcandığı ve hizmetten ne kaldığı dosyaya bakınca anlaşılır. Kalan tutarı olan müşteriler ödemesi kalan listesinde görünür; teslimden sonra uzayan son ödemeler gözden kaçmaz."
+     ],
+     "liste": [
+      "Hizmet bedeli ve malzeme ayrı",
+      "Avans ve ara ödeme",
+      "Kalan tutar dosyada",
+      "Ödemesiz dosyalar filtresi"
+     ]
+    },
+    {
+     "h2": "Site yönetimleri, tahsilat ve çek",
+     "p": [
+      "Site yönetimi ya da firma işlerinde hakediş ay sonunda ya da iş bitiminde faturayla ödenir. Ödemesi gelmemiş işler kalan tutarlarıyla ödemesi kalan filtresinde durur, ödeme geldikçe ilgili kayda işlersiniz.",
+      "Vadeli çekle ödeme alırsanız ya da fidanlığa çek verirseniz çek-senet portföyünde vadesiyle izlenir; ayrıntı [çek senet takip programı](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Alınan ve verilen çekler",
+      "Fatura entegratöre aktarılır"
+     ]
+    },
+    {
+     "h2": "Bitki, çim ve sulama malzemesi gideri",
+     "p": [
+      "Fidanlıktan ve tedarikçiden yapılan alımlar gider olarak girilir; bitki ve malzeme stoku panelde tutulur, dosyaya eklenen malzeme stoktan düşer. Azalan ürün için uyarı alırsınız.",
+      "Araç yakıtı, iş makinesi kirası, işçi yevmiyesi ve depo kirası gibi giderler kategoriyle kaydedilir. Nakit, banka ve kart tahsilatları ayrı hesaplarda durur; banka ekstresini CSV olarak yükleyip eşleştirirsiniz."
+     ],
+     "liste": [
+      "Bitki ve malzeme alımı gideri",
+      "Fidanlığa verilen çek ve senet",
+      "Yevmiye ve makine kirası",
+      "Hakediş havalelerini ekstreden aktarma"
+     ]
+    },
+    {
+     "h2": "Bakım geliri, kâr-zarar ve müşavir",
+     "p": [
+      "Aylık bakım sözleşmeleri bakım paketi olarak tanımlanır; paket satıldığında tutarı gelir olarak yazılır, ziyaretlerde hakkı düşer. Kâr-zarar ve nakit akışı raporu ay ay gelir ve gideri gösterir; bütçe ve hedef girebilirsiniz.",
+      "Beyanname ve yasal defter tarafını müşaviriniz yürütür. Ona salt okunur erişim bağlantısı verir ya da KDV raporuyla birlikte aylık Excel paketini gönderirsiniz."
+     ],
+     "liste": [
+      "Bakım paketi geliri",
+      "Kâr-zarar ve nakit akışı",
+      "KDV raporu",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Peyzaj muhasebe programında avans nasıl kaydedilir?",
+     "Avans iş dosyasının içinde ödeme olarak girilir. Dosyanın toplamından düşülür, kalan tutar dosyada görünür."
+    ],
+    [
+     "Bir işin malzeme maliyetini görebilir miyim?",
+     "Malzeme ve masraflar dosyada ayrı kalemdir. Hizmet bedeli ile malzemeyi ayrı satırlarda görürsünüz."
+    ],
+    [
+     "Fidanlığa verdiğim çeki takip edebilir miyim?",
+     "Verdiğiniz çek ya da senet çek-senet portföyüne ödenecek olarak vadesiyle girilir; vadesi yaklaşanlar listede görünür. Peşin alımlar gider olarak kaydedilir."
+    ],
+    [
+     "Dosya parası alınmadan kapanır mı?",
+     "Evet, peyzaj dosyası ödeme beklerken de kapanabilir. Ödemesiz filtresi bu dosyaları kalan tutarlarıyla listeler."
+    ],
+    [
+     "Bu panelle defter tutmama gerek kalır mı?",
+     "Hayır. Panel iş bazında tahsilat ve gideri izler; yasal defter ve beyanname mali müşavirde kalır."
+    ]
+   ]
+  }
+ }
+}

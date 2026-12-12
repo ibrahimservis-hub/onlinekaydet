@@ -1,0 +1,296 @@
+{
+ "k": "guvenlik",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "güvenlik kamera servis takip programı": 0,
+   "kamera sistemleri programı": 0,
+   "güvenlik sistemleri programı": 0,
+   "güvenlik kamera firması programı": 0,
+   "güvenlik sistemleri yazılımı": 0,
+   "kamera montaj takip programı": 0
+  },
+  "web": {
+   "güvenlik kamera web sitesi": 0,
+   "güvenlik sistemleri web sitesi": 0,
+   "kamera sistemleri web sitesi": 0
+  },
+  "muh": {
+   "güvenlik sistemleri muhasebe programı": 0,
+   "güvenlik kamera muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "güvenlik kamera servis takip programı",
+   "title": "Güvenlik Kamera Servis Takip Programı: Kurulum ve Bakım",
+   "description": "Güvenlik kamera servis takip programı: keşif ve kurulum kaydı, görüş açısı, disk ve uzaktan erişim testi, bakım anlaşması, teknisyen ekranı. İlk 6 ay ücretsiz.",
+   "h1": "Güvenlik Kamera Servis Takip Programı",
+   "lead": "Kamera ve alarm kurulumu, “kayıt almıyor” arızası ve sitelerin periyodik bakımı tek panelde. Teknisyen görüş açısı, disk ve uzaktan erişim testini sahada işaretler.",
+   "giris_h2": "Güvenlik sistemi firmasında iş nerede tıkanır?",
+   "giris": [
+    "Güvenlik kamera işinde iki ayrı tempo vardır. Bir yanda keşfi yapılmış, teklifi verilmiş, malzemesi beklenen kurulumlar; öbür yanda “kamera görüntü vermiyor”, “kayıt almıyor”, “alarm gece çalıyor” diye arayan müşteriler. Sitelere, fabrikalara ve dükkânlara yapılan periyodik bakımlar da araya girer. Hangi müşterinin kayıt cihazında hangi disk takılı, uzaktan izleme kimin telefonuna kuruldu, hangi kameranın açısı geçen bakımda değiştirildi, bu bilgiler teknisyenin hafızasında kalırsa iş her seferinde sıfırdan başlar.",
+    "OnlineKaydet’in güvenlik kamera servis takip programında her kurulum ve arıza bir servis kaydıdır: müşteri, adres, cihaz, arıza, randevu ve teknisyen birlikte durur. Kayıt “Yeni iş, Teknisyen atandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme girilmeden kapanmaz. Kurulumlar, arızalar ve bakım ziyaretleri aynı takvimde görünür; kimin hangi adreste olduğunu ofisten izlersiniz. Paranın tarafı [güvenlik sistemleri muhasebe sayfasında](/guvenlik-muhasebe-programi.html). Teknisyen de kendi işlerini telefonundan görür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Keşif, teklif ve kurulum",
+     "p": [
+      "Keşifte kamera sayısı, iç ve dış mekân ayrımı, kablo güzergâhı, kayıt cihazının yeri ve kaç günlük kayıt istendiği kayıt notuna yazılır. Teklifi panelde hazırlarsınız; müşteri onayladığında teklif servis kaydına çevrilir ve keşif notları kayıtta kalır.",
+      "Hikvision, Dahua, Uniview, Ajax ya da Hilook gibi markayı katalogdan seçer, kayıt cihazının model ve seri numarasını yazarsınız. Kurulumda kullanılan kamera, disk ve kablo kayda eklendikçe stoktan düşer. Teklif tarafı için [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Keşif notu: kamera sayısı, kablo güzergâhı",
+      "Teklifin servis kaydına çevrilmesi",
+      "Marka, model ve seri numarası",
+      "Kullanılan malzeme stoktan düşer",
+      "Birkaç gün süren kurulumda günlük not"
+     ]
+    },
+    {
+     "h2": "Teslimden önce üç test",
+     "p": [
+      "Güvenlik servis kontrol listesi kayıtla gelir: kamera görüş açısı testi, kayıt cihazı ve disk kontrolü, uzaktan erişim testi. Kurulum ya da arıza bitmeden teknisyen bu üç maddeyi işaretler; müşteri “kamera kaydetmiyormuş” diye aradığında son ziyarette diskin kontrol edilip edilmediği kayıtta görünür.",
+      "Fotoğraf adımı açıksa teknisyen kameranın konumunu ve kayıt cihazının ekranını işten önce ve sonra çeker. Yapılan işlem servis formuna yazılır, müşteri ekranda imzalar. Ayrıntı [usta uygulaması](/usta-uygulamasi.html) sayfasında."
+     ],
+     "liste": [
+      "Kamera görüş açısı testi",
+      "Kayıt cihazı ve disk kontrolü",
+      "Uzaktan erişim testi",
+      "Önce ve sonra fotoğraf",
+      "Müşteri imzalı servis formu"
+     ]
+    },
+    {
+     "h2": "Sitelere ve işletmelere periyodik bakım",
+     "p": [
+      "Apartman siteleri, fabrikalar ve mağazalar kameralarının düzenli bakımını ister. Bakım anlaşmasını paket olarak tanımlarsınız: fiyatı, süresi ve ziyaret sayısı. Süresi dolan paketler için yenileme hatırlatması gelir; son ziyaretin üzerinden belirlediğiniz süre geçen müşteriler de hatırlatma listesinde görünür.",
+      "Her bakım ziyareti ayrı servis kaydı olarak müşterinin geçmişine eklenir. Bir sitenin yönetimi değiştiğinde yeni yöneticiye hangi tarihte hangi kameranın onarıldığını kayıttan gösterirsiniz."
+     ],
+     "liste": [
+      "Bakım paketi: fiyat, süre, ziyaret sayısı",
+      "Paket yenileme hatırlatması",
+      "Periyodik bakım listesi",
+      "Ziyaret geçmişi müşteri kartında"
+     ]
+    },
+    {
+     "h2": "Ekip, gizlilik ve müşteriye haber",
+     "p": [
+      "Güvenlik işinde müşteri bilgisi hassastır. Saha takibinde müşteri telefonunu teknisyenden gizleyebilir, teknisyenin yalnız kendisine atanan işleri görmesini sağlarsınız. Kayıt cihazı ve uzaktan erişim şifrelerini kayda yazmamanız, müşteriye teslimde kendi belirlemesini istemeniz önerilir.",
+      "Teknisyen yola çıktığında ve iş bittiğinde müşteriye SMS, WhatsApp ya da e-posta gidebilir; kendi sağlayıcınızı panele bağlamanız gerekir. Akışın özeti [güvenlik sektör sayfasında](/sektor-guvenlik.html)."
+     ],
+     "liste": [
+      "Müşteri telefonunu gizleme",
+      "Teknisyen yalnız kendi işini görür",
+      "Yolda ve tamamlandı mesajları",
+      "Teknisyen puanlama"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Güvenlik kamera servis takip programında kurulum ile arızayı ayırabilir miyim?",
+     "Evet. İş türü kayıtta seçilir; kurulum, arıza ve bakım aynı takvimde ayrı iş olarak görünür, raporlarda ayrı sayılır."
+    ],
+    [
+     "Disk kontrolünün yapıldığını nereden bilirim?",
+     "Kontrol listesindeki “Kayıt cihazı ve disk kontrolü” maddesi teknisyen tarafından işaretlenir ve servis formunda yer alır."
+    ],
+    [
+     "Sitelerle yaptığım bakım anlaşmasını takip edebilir miyim?",
+     "Bakım paketini fiyatı, süresi ve ziyaret sayısıyla tanımlarsınız. Her ziyaret servis kaydı olur, süresi dolan paket için yenileme hatırlatması gelir."
+    ],
+    [
+     "Keşiften teklif hazırlayabilir miyim?",
+     "Evet. Teklifi panelde hazırlarsınız; onaylanan teklif servis kaydına çevrilir ve keşif notları kayıtta kalır."
+    ],
+    [
+     "Kamera şifrelerini panele yazmalı mıyım?",
+     "Önerilmez. Şifreyi müşterinin kendisinin belirlemesi ve kayda yazılmaması daha güvenlidir; teknisyen yalnız uzaktan erişim testinin yapıldığını işaretler."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "güvenlik kamera web sitesi",
+   "title": "Güvenlik Kamera Web Sitesi: Keşif Talep Formlu Hazır Site",
+   "description": "Güvenlik kamera web sitesi: kamera, alarm ve geçiş sistemi hizmetleri, ücretsiz keşif talep formu, referans fotoğrafları ve isteğe bağlı ürün mağazası.",
+   "h1": "Güvenlik Kamera Web Sitesi",
+   "lead": "Kamera, alarm ve uzaktan izleme hizmetleriniz, keşif talep formu ve yaptığınız kurulumların fotoğrafları hazır gelir. Keşif talebi doğrudan panelinize düşer.",
+   "giris_h2": "Kamera sistemi kurdurmak isteyen kişi neye bakar?",
+   "giris": [
+    "Güvenlik kamerası araştıran kişi çoğu zaman bir olaydan sonra gelir: dükkânına hırsız girmiştir, sitenin otoparkında araç çizilmiştir, evden uzun süre uzak kalacaktır. Kaç kamera gerektiğini, gece görüntüsünün ne kadar net olduğunu, telefondan izleyip izleyemeyeceğini ve kaç gün geriye kayıt tutulacağını bilmez. Sitenizde bu soruların sade cevabını ve keşif için nasıl ulaşacağını arar. Kurumsal alıcı ise referanslarınıza ve bakım hizmetinize bakar.",
+    "OnlineKaydet’in güvenlik sistemleri teması hizmetleri ev, işyeri ve site olarak ayırır, keşif talep formunu ve arama düğmesini öne koyar. Formdan gelen talep [güvenlik kamera servis takip programındaki](/guvenlik-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip keşif randevusunu servis kaydı olarak açarsınız. Sitenin her bölümünün yazısı, yazı tipi ve görseli panelden değişir. Kurumsal talepler ile ev sahiplerinin talepleri formda seçilen mekân türüyle ayrışır; site yönetimine ayrı, ev sahibine ayrı dönüş yaparsınız. Kampanya ya da yeni ürün duyurusunu ana sayfadan kendiniz güncellersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Ev, işyeri ve site için ayrı anlatım",
+     "p": [
+      "Hizmetler bölümünde kamera sistemi kurulumu, alarm sistemi, uzaktan izleme kurulumu, arıza ve bakım hizmeti için kartlar açarsınız. Ev sahibine sade bir paket, işyerine kayıt süresi ve kamera sayısı, siteye bakım anlaşması anlatılır.",
+      "Kartlarda teknik terimleri açıklamak güven verir: kayıt cihazı nedir, disk kapasitesi kaç günlük kayıt demektir, gece görüşü nasıl çalışır. Bu metinleri panelden siz yazarsınız."
+     ],
+     "liste": [
+      "Kamera, alarm ve uzaktan izleme kartları",
+      "Ev, işyeri ve site bölümleri",
+      "Bakım anlaşması anlatımı",
+      "Markalar bölümü"
+     ]
+    },
+    {
+     "h2": "Keşif talep formu",
+     "p": [
+      "Formda ad, telefon, adres, mekân türü, yaklaşık kamera sayısı ve not sorulur. Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir.",
+      "Talep panelde listelenir, siz keşif randevusunu açar ve müşteriye mesajla bildirirsiniz. Canlı destek sohbeti “mevcut kameralarıma bakım yapıyor musunuz?” gibi soruları formdan önce yanıtlamanızı sağlar."
+     ],
+     "liste": [
+      "Mekân türü ve kamera sayısı",
+      "Mobil alt çubukta arama ve talep",
+      "Canlı destek sohbeti",
+      "Talep panelde servis kaydına çevrilir"
+     ]
+    },
+    {
+     "h2": "Referanslar ve kurulum fotoğrafları",
+     "p": [
+      "Galeriye kendi kurulumlarınızın fotoğraflarını yüklersiniz: düzgün çekilmiş kablolar, cepheye oturan kameralar, toplu kayıt dolabı. Müşterinin izni olmadan iç mekân ya da kamera görüntüsü paylaşmamaya dikkat edin.",
+      "Hakkımızda bölümünde ekibinizi ve hizmet bölgenizi, iletişim bölümünde adres, harita ve çalışma saatlerini gösterirsiniz. KVKK aydınlatma metni ve çerez bildirimi temayla gelir; sayfa başlıklarını SEO alanlarından düzenlersiniz."
+     ],
+     "liste": [
+      "Kurulum fotoğraflarıyla galeri",
+      "Hizmet bölgesi ve harita",
+      "KVKK ve çerez metinleri",
+      "Sayfa başlığı ve açıklama alanları"
+     ]
+    },
+    {
+     "h2": "Kamera ve alarm ürünü satışı",
+     "p": [
+      "Kamera seti, kayıt cihazı, disk ya da kablosuz alarm ürünü satıyorsanız mağaza bölümünü açarsınız: ürün sayfası, sepet, Hesabım, sipariş ve kargo takibi gelir. Stok azaldığında uyarı alırsınız; “kurulum dahil” paketleri ayrı ürün olarak eklersiniz.",
+      "Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölüm panelden düzenlenir; kendi alan adınızı bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet, Hesabım",
+      "Kurulum dahil paketler",
+      "Stok ve kargo takibi",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Güvenlik kamera web sitesinde ücretsiz keşif yazabilir miyim?",
+     "Evet. Keşif koşullarınızı hizmet kartına ve sık sorulan sorulara siz yazarsınız; panelden istediğiniz an değiştirirsiniz."
+    ],
+    [
+     "Keşif talebinde hangi bilgiler gelir?",
+     "Ad, telefon, adres, mekân türü, yaklaşık kamera sayısı ve not. Talep panelinize düşer, keşif randevusunu servis kaydı olarak açarsınız."
+    ],
+    [
+     "Yaptığım kurulumların fotoğraflarını koyabilir miyim?",
+     "Evet, galeriye kendi fotoğraflarınızı yüklersiniz. Müşterinin izni olmadan kamera görüntüsü ya da iç mekân paylaşmamanız önerilir."
+    ],
+    [
+     "Sitede kamera seti satabilir miyim?",
+     "Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir; kurulum dahil paketleri ayrı ürün olarak eklersiniz."
+    ],
+    [
+     "Telefon numaram sitede yazı olarak görünür mü?",
+     "Arama düğmeleri numaranızı taşır; ziyaretçi tek dokunuşla arar, numarayı metin olarak yazmanız gerekmez."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "güvenlik sistemleri muhasebe programı",
+   "title": "Güvenlik Sistemleri Muhasebe Programı: Proje, Malzeme, Kasa",
+   "description": "Güvenlik sistemleri muhasebe programı: kurulum avansı ve kalan tutar, kamera ve disk malzemesi, distribütör ödemeleri, döviz kuru, bakım anlaşması geliri.",
+   "h1": "Güvenlik Sistemleri Muhasebe ve Kasa Programı",
+   "lead": "Kurulum avansı, malzeme tutarı, bakım anlaşması ödemeleri ve distribütöre borç tek kasada. Hangi kurulumun parası tamamlandı, hangisinde kalan var, her an görünür.",
+   "giris_h2": "Kamera kurulumunda para hangi sırayla akar?",
+   "giris": [
+    "Bir kamera kurulumunda para üç aşamada hareket eder. Keşif ve tekliften sonra müşteriden avans alınır; distribütörden kamera, kayıt cihazı, disk ve kablo çoğu zaman döviz üzerinden ve vadeli alınır; kurulum bitince kalan tutar tahsil edilir. Sitelerle yapılan bakım anlaşmaları ise yıl boyunca düzenli gelir getirir. Avansı alınmış ama kalanı ödenmemiş işler, distribütörün vadesi ve kur farkı bir arada izlenmezse kâr kâğıt üzerinde kalır.",
+    "OnlineKaydet’te tahsilat servis kaydında yapılır: malzeme yedek parça kalemine, kurulum emeği işçilik kalemine yazılır. Avans aynı kayda ödeme olarak girer, kalan tutar kayıtta görünür ve ödeme tamamlanmadan kayıt kapanmaz. Kayda eklenen malzeme stoktan düşer. Sahadaki akış [güvenlik kamera servis takip programı](/guvenlik-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını anlatır. Distribütöre borç, bakım anlaşmalarının geliri ve müşavire giden aylık özet de aynı kasa ve aynı raporlar üzerinden izlenir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Avans, kalan tutar ve proje kârı",
+     "p": [
+      "Kurulumda alınan avans ve sonraki ödemeler aynı servis kaydına girer; kalan tutar kayıtta durur, müşteri borçlu listesine düşer. Nakit, kart ve havale ayrı görünür. Uzun süren işlerde alacağın kaç gündür beklediğini cari yaşlandırma raporunda izlersiniz.",
+      "Malzeme ve işçilik ayrı kalem olduğu için her kurulumun malzeme payını ve emeğin payını görürsünüz. Malzeme alım fiyatını gider olarak girdiğinizde işin gerçekte ne bıraktığı ortaya çıkar."
+     ],
+     "liste": [
+      "Avans ve kalan tutar aynı kayıtta",
+      "Malzeme ve işçilik kalemleri",
+      "Borçlu müşteri listesi",
+      "Alacak yaşlandırma",
+      "Ödeme tamamlanmadan kayıt kapanmaz"
+     ]
+    },
+    {
+     "h2": "Distribütör, döviz ve stok",
+     "p": [
+      "Distribütör alımlarını gider olarak işler, vadeli ödemeleri çek-senet portföyünde izlersiniz. Dövizle fiyatlanan üründe panelin gösterdiği güncel TCMB kuruyla lira karşılığını hesaplarsınız. Verdiğiniz çek ve senetler portföyde vadesiyle durur.",
+      "Kamera, disk, adaptör ve kablo stokta tutulur; azalan ürün için uyarı alırsınız. Teklif verirken stoktaki ürünün maliyetini bilmek fiyatı doğru kurmanızı sağlar. Ayrıntı [çek senet takip programı](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Distribütör ödemeleri gider olarak",
+      "TCMB döviz kuru",
+      "Çek ve senet portföyü",
+      "Malzeme stoku ve uyarı"
+     ]
+    },
+    {
+     "h2": "Bakım anlaşması geliri ve giderler",
+     "p": [
+      "Sitelerle ve işletmelerle yaptığınız bakım anlaşmalarını paket olarak tanımlarsınız; satılan paketler ve süresi dolanlar listelenir, yenileme hatırlatması gelir. Düzenli gelir, kurulumların dalgalı nakdini dengeler.",
+      "Araç, depo kirası, maaşlar ve ölçüm cihazları gider olarak girilir, sabit olanları bir kez tanımlarsınız. Kâr-zarar ve nakit akışı raporu aylık görünür; bütçe ekranında hedef koyup gerçekleşeni izlersiniz. Kasa, banka ve POS hesapları arasında virman yaparsınız."
+     ],
+     "liste": [
+      "Bakım paketi geliri",
+      "Paket yenileme hatırlatması",
+      "Sabit gider, kâr-zarar, nakit akışı",
+      "Bütçe ve hedef",
+      "Kasa, banka, POS ve virman"
+     ]
+    },
+    {
+     "h2": "Kurumsal fatura ve müşavir",
+     "p": [
+      "Site yönetimleri ve şirketler fatura ister. Fatura servis kaydından hazırlanır ve anlaştığınız özel entegratöre aktarılır. Banka ekstresini CSV olarak içe aktararak gelen havaleleri hızla eşleştirirsiniz.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize salt okunur erişim bağlantısı açarsınız; kapanan ay dönem kilidiyle korunur. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Faturanın entegratöre aktarılması",
+      "Banka ekstresi içe aktarma",
+      "Aylık Excel paketi ve müşavir erişimi",
+      "KDV raporu ve dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Güvenlik sistemleri muhasebe programında kurulum avansını nasıl girerim?",
+     "Avans kurulumun servis kaydına ödeme olarak girilir. Kalan tutar kayıtta durur; iş bitince kalan ödeme alınmadan kayıt tamamlanmaz."
+    ],
+    [
+     "Bir kurulumun ne kadar kâr bıraktığını görebilir miyim?",
+     "Malzeme ve işçilik ayrı kalemdir. Malzeme alımını gider olarak girdiğinizde raporlarda kurulumun bıraktığı farkı görürsünüz."
+    ],
+    [
+     "Dövizle aldığım kameraların lira karşılığını görebilir miyim?",
+     "Panel güncel TCMB kurunu gösterir ve döviz tutarını liraya çevirir; distribütöre vadeli ödemeleri çek-senet portföyünde izlersiniz."
+    ],
+    [
+     "Bakım anlaşmalarının gelirini ayrı izleyebilir miyim?",
+     "Evet. Bakım anlaşmaları paket olarak tanımlanır; satılan ve süresi dolan paketler listelenir, yenileme hatırlatması gelir."
+    ],
+    [
+     "Kullandığım diskler stoktan düşer mi?",
+     "Kayda eklenen malzeme stoktan düşer; azalan ürün için uyarı alırsınız."
+    ]
+   ]
+  }
+ }
+}

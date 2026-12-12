@@ -1,0 +1,290 @@
+{
+ "k": "cilingir",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "çilingir programı": 0,
+   "çilingir takip programı": 0,
+   "çilingir yazılımı": 0,
+   "çilingir servis takip programı": 0
+  },
+  "web": {
+   "çilingir sitesi": 140,
+   "çilingir web sitesi": 0,
+   "çilingir web sitesi yapımı": 0
+  },
+  "muh": {
+   "çilingir muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "çilingir programı",
+   "title": "Çilingir Programı: Çağrı, Kilit Türü ve Ekip Takibi",
+   "description": "Çilingir programı: kapı açma ve kilit değişimi çağrıları, kilit türü, ekip ataması, takılan barel, kilit stoku, gece ücreti ve tahsilat. İlk 6 ay ücretsiz.",
+   "h1": "Çilingir Programı ve Çağrı Takibi",
+   "lead": "Kapıda kalan müşteriden gelen her çağrı adres, kilit türü ve ekiple kaydedilir; takılan barel stoktan düşer, iş fotoğraf ve müşteri onayıyla kapanır. İlk 6 ay ücretsiz.",
+   "giris_h2": "Çilingirde iş hızlı gelir, kayıt geride kalır",
+   "giris": [
+    "Çilingirin telefonu gece yarısı da çalar: anahtarını içeride unutan biri apartman kapısında bekliyordur, başka biri arabasının anahtarını kaybetmiştir, sabah da taşınan bir aile kilitlerin değiştirilmesini ister. Usta motorla adrese gider, kapıyı açar, gerekiyorsa bareli değiştirir, parasını alır ve bir sonraki çağrıya geçer. Gün sonunda kaç kapı açıldığı, hangi kilitlerin takıldığı ve kimden ne alındığı ustanın aklında kalır. Bir müşteri bir ay sonra “taktığınız kilit bozuldu” dediğinde ise elde bir kayıt yoktur.",
+    "Çilingir programı her çağrıyı bir servis kaydı olarak tutar. Çağrı Talep alındı olarak açılır, Planlandı, Yolda ve İşlemde adımlarından geçip Tamamlandı ile kapanır. Kayıtta adres, hizmet türü, kilit türü, atanan ekip ve planlanan saat yazılıdır. Takılan barel ya da kilit kayda eklenir, iş öncesi ve sonrası fotoğrafla ve müşteri onayıyla kapanır, garanti süresi bildirilir. Ödeme girilmeden kayıt kapanmaz; acele bir gecede parası alınıp yazılmayan iş kalmaz. Tahsilat ve stok tarafı [çilingir muhasebe programı](/cilingir-muhasebe-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Çağrı kaydı: adres, hizmet ve kilit türü",
+     "p": [
+      "Telefon açıldığında müşteri adı ve numarası, adres ve hizmet türü kayda alınır: kapı açma, kilit değişimi, çelik kapı bakımı, araç anahtarı ya da kasa açma. Kilit türü alanına barel, çelik kapı kilidi, elektronik kilit ya da aracın marka ve modeli yazılır; usta yola çıkmadan hangi parçayı yanına alacağını bilir.",
+      "Kapı açma işlerinde ev sahibinin kimliğini ve adresini kontrol ettiğinizi servis notuna yazarsınız. Bu not, sonradan bir soru çıktığında işin nasıl yapıldığını gösterir."
+     ],
+     "liste": [
+      "Müşteri, adres ve hizmet türü",
+      "Kilit türü alanı",
+      "Servis notu: kimlik ve adres kontrolü",
+      "Müşterinin önceki çağrıları"
+     ]
+    },
+    {
+     "h2": "Günün çağrıları ve ekip ataması",
+     "p": [
+      "Günün Çağrıları ekranı bugün açılan bütün işleri ve hangi ustaya verildiğini gösterir; Araç ve Ekip Takibi her ekibin hangi işte, hangi adımda olduğunu izler. Acil kapı açma çağrısını, o an boşta olan ve adrese yakın ustaya verirsiniz.",
+      "Usta mobil ekrandan kendi çağrılarını görür, Yolda ve İşlemde adımlarını ilerletir, fotoğraf yükler. Ekip yola çıktığında müşteriye bilgi mesajı gidebilir; saha takibinde müşteri telefonu ustaya maskeli gösterilebilir."
+     ],
+     "liste": [
+      "Günün Çağrıları ekranı",
+      "Araç ve Ekip Takibi",
+      "Usta mobil ekranı",
+      "Yola çıktı mesajı",
+      "Telefon maskeleme"
+     ]
+    },
+    {
+     "h2": "Takılan kilit, fotoğraf ve garanti",
+     "p": [
+      "Değiştirilen barel, takılan kilit ya da kopyalanan anahtar kayda malzeme kalemi olarak eklenir ve kilit ve anahtar stokundan düşer. Azalan model için stok uyarısı alırsınız; sık takılan barel ölçüsü bitmeden sipariş verirsiniz.",
+      "Tamamlama listesinde öncesi ve sonrası fotoğraf, müşteri onayı ve garanti süresinin bildirildiği işaretlenir. Servis formu yapılan işlem ve müşteri imzasıyla basılabilir; boş şablon için [servis formu şablonu](/servis-formu-sablonu.html) sayfasına bakın."
+     ],
+     "liste": [
+      "Takılan kilit ve barel kaydı",
+      "Kilit ve anahtar stoku",
+      "Öncesi ve sonrası fotoğraf",
+      "Garanti bildirimi ve imza"
+     ]
+    },
+    {
+     "h2": "Randevulu işler ve kurumsal müşteriler",
+     "p": [
+      "Kilit değişimi, çelik kapı bakımı ya da bir apartmanın bütün dairelerine aynı anahtar sistemi gibi işler randevuyla yapılır. Planlanan gün ve saat kayda yazılır, müşteriye hatırlatma mesajı gönderilebilir.",
+      "Site yönetimi, emlak ofisi ve otel gibi düzenli iş veren müşterilerin bütün çağrıları adıyla aranınca birlikte listelenir. Raporlarda hangi hizmetin ne sıklıkla geldiği ve ustaların iş dağılımı görünür. Sektörün diğer sayfaları [çilingir sektör sayfasında](/sektor-cilingir.html)."
+     ],
+     "liste": [
+      "Randevulu kilit değişimi",
+      "Hatırlatma mesajı",
+      "Kurumsal müşterinin kayıtları",
+      "Hizmet ve usta raporları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Çilingir programında gece çağrıları ayrı görünür mü?",
+     "Her çağrı açıldığı saatle kaydedilir. Gece ücretini ayrı kalem olarak eklerseniz tutarda ve raporda ayrıca görünür."
+    ],
+    [
+     "Takılan kilidin garantisini nasıl takip ederim?",
+     "Takılan kilit kayda eklenir ve garanti süresinin bildirildiği işaretlenir. Müşteri sonra aradığında kayıtta hangi tarihte ne takıldığı görünür."
+    ],
+    [
+     "Usta hangi parçayı götüreceğini nereden bilir?",
+     "Kayıttaki kilit türü alanından. Barel ölçüsü, kilit modeli ya da aracın marka ve modeli buraya yazılır."
+    ],
+    [
+     "Kapı açma işinde kimlik kontrolünü kayda geçirebilir miyim?",
+     "Kontrolü yaptığınızı ve gördüğünüz belgeyi servis notuna yazarsınız; not kayıtta saklanır."
+    ],
+    [
+     "Araç anahtarı işlerini de aynı ekrandan mı takip ederim?",
+     "Evet. Hizmet türünde araç anahtarı seçilir, kilit türü alanına aracın marka ve modeli yazılır."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "çilingir sitesi",
+   "title": "Çilingir Web Sitesi: Acil Çağrı Düğmeli Çilingir Sitesi",
+   "description": "Çilingir sitesi: kapı açma, kilit değişimi, çelik kapı ve araç anahtarı hizmetleri, hizmet bölgesi, tek dokunuşla arama ve talep formu hazır gelir.",
+   "h1": "Çilingir Web Sitesi",
+   "lead": "Arama düğmesi her ekranda, hizmetler ve hizmet verdiğiniz semtler açıkça yazılı. Formdan gelen talep doğrudan çağrı listenize düşer.",
+   "giris_h2": "Kapıda kalan biri çilingir sitesine nasıl bakar?",
+   "giris": [
+    "Kapıda kalan birinin sayfayı okuyacak vakti yoktur. Telefonu elindedir, şarjı azalıyor olabilir, aradığı şey en yakın çilingirin numarasıdır. Siteye girdiğinde ilk saniyede arama düğmesini görmeli, ardından bu firmanın kendi semtine geldiğini anlamalıdır. Kilit değiştirmek ya da çelik kapı yaptırmak isteyen ise acelesi olmadan bakar; fiyat, kilit modelleri ve garanti hakkında bilgi arar. Çilingir sitesi bu iki ziyaretçiye göre kurulur: üstte arama ve hizmet bölgesi, altta hizmetlerin ayrıntısı.",
+    "Site çilingir firmanızın paneline bağlıdır. Aramak yerine yazmayı tercih eden ziyaretçi formda adresini, hizmet türünü ve kilit bilgisini bırakır; talep panelde çağrı listesine düşer. Siz müşteriyi arayıp adresi teyit eder, ustayı yönlendirirsiniz. Talep kendiliğinden onaylanmaz. Randevulu kilit değişimi talepleri de aynı listeye gelir, uygun günü siz verirsiniz. Aynı numaradan daha önce iş yaptıysanız telefon numarasıyla aradığınızda önceki kayıtlar çıkar, önceki kilidin modeli de görünür. Talebin çağrı kaydına dönüştükten sonra nasıl izlendiği [çilingir programı](/cilingir-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler: kapı açma, kilit, çelik kapı, araç",
+     "p": [
+      "Kapı açma, kilit ve barel değişimi, çelik kapı bakımı ve ayarı, araç anahtarı ve kasa açma gibi hizmetleri ayrı kartlarla gösterirsiniz. Kapıya zarar vermeden açma yapıyorsanız bunu açıkça yazmak, kapıda bekleyen kişinin en çok merak ettiği soruyu cevaplar.",
+      "Sattığınız ve taktığınız kilit modellerini, güvenlik seviyelerini kısa açıklamalarla anlatan bir bölüm ekleyebilirsiniz. Her kartın yazısı ve görseli panelden değiştirilir; yeni bir model taktığınızda bölüme eklemeniz birkaç dakika sürer."
+     ],
+     "liste": [
+      "Kapı açma ve kilit değişimi kartları",
+      "Çelik kapı bakımı",
+      "Araç anahtarı hizmeti",
+      "Kilit modelleri bölümü"
+     ]
+    },
+    {
+     "h2": "Hizmet bölgesi ve güven",
+     "p": [
+      "Hizmet verdiğiniz semtleri ve ilçeleri bir bölümde listelersiniz; ziyaretçi kendi semtini gördüğünde arar. Haritada dükkânınızın yeri görünür; dükkânı olan bir çilingir, kapıda kalan kişiye daha çok güven verir.",
+      "Hakkımızda bölümünde ekibinizi ve kaç yıldır bu işi yaptığınızı kendi sözlerinizle anlatırsınız. Galeriye kendi dükkânınızın, aracınızın ve taktığınız kilitlerin fotoğraflarını koyarsınız; temadaki örnek görseller sizinkilerle değişir."
+     ],
+     "liste": [
+      "Hizmet verilen semtler",
+      "Harita ve dükkân adresi",
+      "Hakkımızda ve ekip",
+      "Kendi fotoğraflarınız"
+     ]
+    },
+    {
+     "h2": "Mobilde tek dokunuşla arama",
+     "p": [
+      "Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve talep düğmesi. Sayfanın neresinde olursa olsun ziyaretçi tek dokunuşla sizi arar. Mobil menü ve alt bilgi temaya göre hazır gelir, panelden düzenlenir. Sayfalar sade tutulduğu için zayıf çeken bir apartman girişinde de çabuk açılır.",
+      "Talep geldiğinde müşteriye “talebiniz alındı” mesajı gönderebilirsiniz; SMS, WhatsApp ya da e-posta için kendi sağlayıcınızı bağlarsınız. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Mobilde tek dokunuşla arama",
+      "Hızlı açılan sade sayfalar",
+      "Talep alındı mesajı",
+      "Mobil menü ve alt bilgi"
+     ]
+    },
+    {
+     "h2": "Kilit satışı, alan adı ve yasal metinler",
+     "p": [
+      "Barel, kapı kolu ya da elektronik kilit satmak isterseniz mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım gelir, sipariş panelde listelenir, ürün kilit ve anahtar stokundan düşer.",
+      "Kendi alan adınızı panelden bağlarsınız; sayfa başlıkları ve SEO alanları her sayfada ayrıdır. KVKK aydınlatma metni ve çerez bildirimi hazır gelir. Çilingir işine ait bütün sayfalar [çilingir sektör sayfasında](/sektor-cilingir.html) toplanır."
+     ],
+     "liste": [
+      "Kilit ve barel satışı",
+      "Sepet ve sipariş",
+      "Kendi alan adınız",
+      "KVKK, çerez ve SEO alanları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Çilingir sitesinde arama düğmesi nerede?",
+     "Mobilde ekranın altındaki sabit çubukta, masaüstünde üst bölümde. Düğme numaranızı taşır, dokununca arama başlar."
+    ],
+    [
+     "Formdan gelen talep ustaya kendiliğinden gider mi?",
+     "Hayır. Talep panelinize düşer; siz adresi teyit edip çağrı kaydı açar ve ustayı atarsınız."
+    ],
+    [
+     "Hizmet verdiğim semtleri nasıl gösteririm?",
+     "Hizmet bölgesi bölümüne semt ve ilçe adlarını yazarsınız; harita iletişim bölümünde yer alır."
+    ],
+    [
+     "Sitede kilit satabilir miyim?",
+     "Mağaza bölümünü açarak ürün sayfası, sepet ve sipariş takibini kullanırsınız; satılan ürün stoktan düşer."
+    ],
+    [
+     "Sitedeki yazı ve fotoğrafları kendim değiştirebilir miyim?",
+     "Evet. Her bölümün metni, yazı tipi ve görseli panelden düzenlenir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "çilingir muhasebe programı",
+   "title": "Çilingir Muhasebe Programı: Tahsilat, Kilit ve Kasa",
+   "description": "Çilingir muhasebe programı: kapı açma ve gece ücreti, takılan kilit bedeli, nakit ve kart tahsilat, kilit alım gideri, usta primi ve aylık rapor.",
+   "h1": "Çilingir Muhasebe ve Kasa Programı",
+   "lead": "Kapıda alınan nakit, kartla ödenen kilit bedeli, gece ücreti ve kilit alımları aynı kasada. Ay sonunda işçilikten mi kilit satışından mı kazandığınız belli olur.",
+   "giris_h2": "Çilingirde para kapıda, hızlı ve parça parça gelir",
+   "giris": [
+    "Çilingirin tahsilatı çoğunlukla iş biter bitmez kapıda yapılır: kapı açma ücreti, gece farkı, takılan bareli ya da kilidin bedeli. Bir kısmı nakit, bir kısmı kartla ya da havaleyle gelir. Emlak ofisi, site yönetimi ve otel gibi düzenli müşteriler ise ay sonunda öder. Gider tarafında kilit, barel, anahtar taslağı ve makine alımı, motor ya da araç yakıtı, dükkân kirası vardır. Ustalar sahadayken aldığı nakit akşam kasaya girene kadar kayıt dışı kalır; hangi çağrının parasının alındığı karışır.",
+    "Panelde ödeme servis kaydının içinde alınır; iş Tamamlandı adımına gelmeden tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Kayıtta işçilik ve takılan malzeme ayrı kalemdir; hangi tutarın kilit bedeli, hangisinin emek olduğu görünür. Ödeme girilmeden kayıt kapanmaz. Giderleri de aynı panele girdiğinizde ay ay kâr-zarar çıkar ve kilit satışının ne kadar kazandırdığı ayrıca görünür. Çağrıların alınması ve ekiplerin yönlendirilmesi [çilingir programı](/cilingir-servis-takip-programi.html) sayfasında anlatılıyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "İşçilik, kilit bedeli ve gece ücreti",
+     "p": [
+      "Her kayıtta yapılan iş ve takılan malzeme ayrı kalem olarak yazılır; gece ya da bayram ücretini ayrı bir kalemle eklersiniz. Müşteri öderken nakit, kart ya da havale seçilir, kasa raporunda her ödeme şeklinin toplamı ayrı görünür.",
+      "Müşteri isterse tahsilat makbuzu verilir; boş şablon için [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasına bakabilirsiniz. Tutarın tamamı alınmadıysa kalan kayıtta görünür, kayıt ödemesi kalan listesine eklenir."
+     ],
+     "liste": [
+      "İş ve malzeme kalemleri",
+      "Gece ücreti ayrı kalem",
+      "Nakit, kart, havale ayrımı",
+      "Tahsilat makbuzu"
+     ]
+    },
+    {
+     "h2": "Sahadaki nakit ve gün sonu",
+     "p": [
+      "Usta kapıda aldığı nakdi kayda işler; para kasaya yazılır. Gün sonunda kasa sayımı yapılır, panel beklenen tutarı ve farkı gösterir. Gece alınan nakit kasada, kartla alınan tutar POS hesabında durur; bankaya yatırılan para virmanla aktarılır.",
+      "Ödemesiz filtresi yapılmış ama parası alınmamış çağrıları listeler; ay sonunda ödeyen kurumsal müşterilerin çağrıları da burada bekler."
+     ],
+     "liste": [
+      "Sahada tahsilat kaydı",
+      "Gün sonu kasa sayımı",
+      "Ödemesiz çağrılar",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Kilit stoku ve giderler",
+     "p": [
+      "Kilit, barel, kapı kolu ve anahtar taslağı kilit ve anahtar stokunda tutulur; kayda eklenen ürün stoktan düşer, azalan model için uyarı alırsınız. Toptancıdan yapılan alımlar gider olarak girilir; hangi ay kilide ne kadar para bağladığınız raporda görünür.",
+      "Anahtar makinesi, motor ya da araç yakıtı, dükkân kirası ve elektrik gibi giderler kategoriyle kaydedilir, sabit olanlar bir kez tanımlanır. Banka ekstresi CSV olarak içe aktarılabilir."
+     ],
+     "liste": [
+      "Kilit ve anahtar stoku",
+      "Kilit alım gideri",
+      "Yakıt ve dükkân giderleri",
+      "Banka ekstresini CSV dosyasıyla yükleme"
+     ]
+    },
+    {
+     "h2": "Usta primi, fatura ve müşavir",
+     "p": [
+      "Usta primi tamamlanan çağrılardan hesaplanır, oranı siz belirlersiniz. Kâr-zarar, nakit akışı ve KDV raporu ay sonunda hazırdır; bütçe ve hedef girip gerçekleşenle karşılaştırabilir, kapanan ayı dönem kilidiyle kilitleyebilirsiniz.",
+      "Fatura isteyen müşteri için fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında. Resmi defter mali müşavirinizde kalır; ona salt okunur erişim ya da aylık Excel paketi verirsiniz."
+     ],
+     "liste": [
+      "Usta bazında prim",
+      "Kâr-zarar ve KDV raporu",
+      "Fatura entegratöre aktarılır",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Çilingir muhasebe programında kilit satışını ayrı görebilir miyim?",
+     "Takılan kilit kayda malzeme kalemi olarak eklenir; işçilik ayrı kalemdedir. Toplamda ikisini ayrı satırlarda görürsünüz."
+    ],
+    [
+     "Ustanın kapıda aldığı nakit nasıl izlenir?",
+     "Tahsilat kayıtta nakit olarak girilir ve kasaya yazılır. Gün sonunda kasa sayımı beklenen tutarla farkı gösterir."
+    ],
+    [
+     "Gece ücretini nasıl eklerim?",
+     "Kayda ayrı bir kalem olarak yazarsınız; tutarda ve raporda ayrıca görünür."
+    ],
+    [
+     "Emlak ofisi gibi düzenli müşterilere ay sonu fatura kesebilir miyim?",
+     "Her çağrı emlak ofisinin adıyla ayrı bir kayıt olarak durur ve ödemesi kalan filtresinde listelenir. Ay sonunda toplam üzerinden faturayı panelde hazırlar, entegratörünüze aktarırsınız."
+    ],
+    [
+     "Panel kullanınca mali müşavire ihtiyacım kalır mı?",
+     "Hayır. Panel gün içindeki tahsilatı, alacağı ve gideri tutar; defter ve beyanname için müşavirinizle çalışırsınız."
+    ]
+   ]
+  }
+ }
+}

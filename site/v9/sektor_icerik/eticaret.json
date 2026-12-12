@@ -1,0 +1,210 @@
+{
+ "k": "eticaret",
+ "tip": "urun",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "e-ticaret sitesi": 2900,
+   "e ticaret sitesi": 2900,
+   "e ticaret sitesi kurmak": 880,
+   "eticaret sitesi": 880,
+   "e ticaret web sitesi": 170,
+   "e-ticaret sitesi yapımı": 10
+  },
+  "muh": {
+   "e ticaret muhasebe": 140,
+   "e-ticaret muhasebe programı": 20,
+   "e ticaret muhasebe programı": 20,
+   "e-ticaret ön muhasebe programı": 10,
+   "e ticaret kasa programı": 0,
+   "online mağaza muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "e-ticaret sitesi",
+   "title": "E-Ticaret Sitesi: Ürün, Sepet, Kampanya ve Kargo Tek Panelde",
+   "description": "E-ticaret sitesi: varyantlı ürün sayfası, sepet ve üyelik, kartla ya da kapıda ödeme, kampanya ve kupon, kargo ve pazaryeri bağlantısı. İlk 6 ay ücretsiz.",
+   "h1": "E-Ticaret Web Sitesi",
+   "lead": "Ürün sayfası, sepet, üyelik, ödeme seçenekleri, kampanyalar ve kargo bağlantısı hazır gelen mağaza. Siparişler stok ve kasayla aynı panelde yönetilir.",
+   "giris_h2": "Bir e-ticaret sitesinde satışı ne belirler?",
+   "giris": [
+    "Online mağazaya gelen ziyaretçi birkaç saniyede karar verir: ürün fotoğrafı net mi, bedeni ya da rengi stokta mı, kargo ücreti ne kadar, iade nasıl yapılıyor, kapıda ödeme var mı? Bu soruların birine cevap bulamayan ziyaretçi sepeti bırakır. Satıcının tarafında ise sipariş, stok, kargo ve tahsilat ayrı yerlerde tutulunca bir pazaryerinde satılan ürün sitede hâlâ stokta görünür. OnlineKaydet’in e-ticaret sitesi mağazayı, siparişi, stoğu ve kasayı aynı panelde toplar.",
+    "Site, işletmenizin yönetim paneline bağlıdır. Sipariş “Yeni sipariş, Ödeme onayı, Hazırlanıyor, Kargoda, Teslim edildi” adımlarından geçer, kargoya verilecekler “Bugünkü Kargolar” ekranında görünür, siparişi kimin hazırladığı da kayıtta yazar. Sitede satılan ürün stoktan düşer, ödemesi kasaya işlenir. Depo ve paketleme tarafı [stok ve sipariş programı sayfasında](/eticaret-stok-siparis-programi.html) anlatılıyor. E-ticaret mağazaları için hazır gelen bütün ekranlar [e-ticaret sayfasında](/sektor-eticaret.html) bir arada duruyor; bu sayfa mağazanın ziyaretçiye ne gösterdiğini anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Ürün sayfası, varyant ve kişiselleştirme",
+     "p": [
+      "Giyim, ayakkabı ve çanta, ev ve yaşam, kozmetik, elektronik aksesuar ya da hediyelik ürünleri kategorilere ayırırsınız. Her ürün sayfasında fotoğraflar, açıklama, fiyat ve indirimli fiyat bulunur; renk ve beden gibi seçenekler için stok ayrı tutulur.",
+      "İsim yazdırma, not ya da hediye kutusu gibi kişiselleştirme alanlarını ürüne eklersiniz; bir alan dolduğunda ürün fiyatına ek ücret yansıtılabilir. Tedarikçiniz XML adresi veriyorsa ürün, fiyat ve stok toplu aktarılır."
+     ],
+     "liste": [
+      "Kategori, arama ve süzgeçler",
+      "Renk ve beden seçeneği bazında stok",
+      "Ücretli kişiselleştirme alanları",
+      "Tedarikçi XML’iyle ürün aktarma",
+      "Stoğa gelince haber ver"
+     ]
+    },
+    {
+     "h2": "Sepet, üyelik ve ödeme seçenekleri",
+     "p": [
+      "Ziyaretçi üye olmadan ya da “Hesabım” bölümünden giriş yaparak alışveriş yapar; kayıtlı adreslerini ve siparişlerini orada görür. Teslim edilen siparişlerden sadakat puanı kazanır.",
+      "Ödemede havale, kapıda nakit, kapıda kart ve iyzico ile kartla ödeme seçeneklerinden istediklerinizi açarsınız. En az sepet tutarını, kapıda ödemenin üst sınırını, kargo ücretini ve ücretsiz kargo sınırını panelden belirlersiniz. Teslim günü ve saat aralığı seçimi ile hediye paketi isteğe bağlı açılır."
+     ],
+     "liste": [
+      "Hesabım ve üyelik",
+      "Sadakat puanı",
+      "Havale, kapıda ödeme, kartla ödeme",
+      "En az sepet ve ücretsiz kargo sınırı",
+      "Hediye paketi ve hediye notu"
+     ]
+    },
+    {
+     "h2": "Kampanya, kupon ve terk edilen sepet",
+     "p": [
+      "X al Y öde, sepet indirimi, bedava kargo ve kupon kodu gibi kampanyaları başlangıç ve bitiş tarihiyle tanımlarsınız; kampanyalara öncelik sırası verirsiniz. Ayrıntı [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında.",
+      "Ödeme adımına gelip siparişi tamamlamayan ziyaretçilerin sepetleri panelde terk edilen sepetler listesinde tutarıyla görünür. Çarkıfelek ile ziyaretçiye bir kez kupon kazandırabilirsiniz."
+     ],
+     "liste": [
+      "X al Y öde ve sepet indirimi",
+      "Kupon kodu ve bedava kargo",
+      "Kampanya tarihleri ve öncelik",
+      "Terk edilen sepet listesi",
+      "Çarkıfelek kuponu"
+     ]
+    },
+    {
+     "h2": "Kargo, pazaryeri ve ürün beslemeleri",
+     "p": [
+      "Sipariş kargoya verildiğinde takip numarası siparişe yazılır, müşteri “Hesabım” bölümünden durumu görür. Pazaryeri bağlantı kartlarından mağazalarınızı bağlarsanız sitede ve pazaryerinde satılan ürün aynı stoktan düşer.",
+      "Google Alışveriş ve fiyat karşılaştırma siteleri için ürün beslemesi hazırlanır. Mesafeli satış, iade, KVKK ve çerez metinleri hazır gelir, her bölüm panelden düzenlenir."
+     ],
+     "liste": [
+      "Kargo takip numarası",
+      "Pazaryeri bağlantı kartları",
+      "Tek stok: site ve pazaryeri",
+      "Google Alışveriş ve fiyat karşılaştırma beslemesi",
+      "Yasal metinler hazır"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "E-ticaret sitesi kurmak için yazılım bilgisi gerekir mi?",
+     "Hayır. Temayı seçer, ürünleri, ödeme ve kargo ayarlarını panelden girersiniz. Kendi alan adınız için panelden başvurursunuz; evrak incelenip onaylanınca bağlantı açılır."
+    ],
+    [
+     "Kartla ödeme almak için ne gerekir?",
+     "iyzico hesabınızın anahtarlarını panele girersiniz. Bağlamadan önce havale ve kapıda ödemeyle satışa başlayabilirsiniz."
+    ],
+    [
+     "Pazaryerinde satılan ürün sitede de stoktan düşer mi?",
+     "Pazaryeri mağazanızı bağlantı kartından bağladıysanız evet; stok tek yerden yönetilir."
+    ],
+    [
+     "Yasal metinleri kendim mi yazmalıyım?",
+     "Mesafeli satış, iade, KVKK ve çerez metinleri satıcı bilgilerinizle hazır gelir. İsterseniz metni kendiniz değiştirirsiniz."
+    ],
+    [
+     "Bedava kargo kampanyası nasıl açılır?",
+     "Belli bir sepet tutarının üstünde kargoyu ücretsiz yapabilir ya da tarihli bir bedava kargo kampanyası tanımlayabilirsiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "e-ticaret muhasebe programı",
+   "title": "E-Ticaret Muhasebe Programı: Kanal Geliri, Komisyon, İade",
+   "description": "E-ticaret muhasebe programı: site ve pazaryeri siparişlerinin tahsilatı, komisyon ve kargo gideri, iadeler, banka ekstresi eşleştirme ve KDV raporu.",
+   "h1": "E-Ticaret Muhasebe ve Kasa Programı",
+   "lead": "Siteden ve pazaryerinden gelen siparişin parası, komisyon ve kargo gideri, iadeler ve banka hareketleri tek panelde. Hangi kanalın size gerçekte ne bıraktığını görürsünüz.",
+   "giris_h2": "Online satışta para neden geç ve parça parça gelir?",
+   "giris": [
+    "Online mağazada siparişin parası tek seferde ve tek yerden gelmez. Kartla ödenen sipariş ödeme kuruluşunun hesabına, havale banka hesabına, kapıda ödeme kargo firmasının tahsilatıyla girer. Pazaryeri siparişlerinin parası ise komisyon ve kargo kesildikten sonra belli günlerde toplu yatar. Bir de iadeler vardır: ürün geri gelir, para müşteriye döner. Bunlar aynı yerde izlenmezse ciro yüksek görünür ama bankaya yatan tutar beklenenden düşük çıkar.",
+    "OnlineKaydet’te her siparişin ödemesi siparişin içinde girilir ve ödeme alınmadan sipariş kapanmaz; siparişin hangi kanaldan geldiği kayıtta yazar. Kasa, banka ve POS hesaplarındaki para, giderler ve iadeler aynı ekranda toplanır, ay sonunda rapor tek yerden çıkar. Mağazanın ziyaretçi tarafı [e-ticaret sitesi sayfasında](/eticaret-web-sitesi.html) anlatılıyor; e-ticaret mağazaları için hazır gelen bütün ekranlar [e-ticaret sayfasında](/sektor-eticaret.html) bir arada. Bu sayfa paranın tarafını anlatır: tahsilat, komisyon, kargo, iade, banka ve ay sonu raporu."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kanal kanal tahsilat",
+     "p": [
+      "Her siparişte kalemler, kargo ücreti, kapıda ödeme bedeli ve varsa hediye paketi ücreti ayrı durur. Siparişin siteden mi, pazaryerinden mi, telefondan mı geldiği “Kanal” alanında yazılıdır; raporlarda gelir kanala göre ayrılır.",
+      "Kartla ödenen siparişleri ödeme kuruluşu için açtığınız hesaba, havaleyi bankaya, kapıda ödemeyi kargo tahsilatı hesabına yazarsınız. Hesaplar arası aktarım virmanla yapılır."
+     ],
+     "liste": [
+      "Sipariş kalemleri ve ek ücretler",
+      "Siparişin geldiği kanal",
+      "Kasa, banka ve POS hesapları",
+      "Hesaplar arası virman",
+      "Ödeme alınmadan sipariş kapanmaz"
+     ]
+    },
+    {
+     "h2": "Pazaryeri komisyonu, kargo ve iade",
+     "p": [
+      "Pazaryerinin kestiği komisyonu, hizmet bedelini ve kargo giderini ayrı gider kalemleri olarak yazarsınız. Böylece aynı ürünün sitede ve pazaryerinde size ne bıraktığını karşılaştırırsınız. Satış fiyatını belirlerken [kâr marjı hesaplama](/kar-marji-hesaplama.html) aracından yararlanabilirsiniz.",
+      "İade gelen sipariş “İade” durumuna alınır; müşteriye geri ödenen tutarı gider olarak yazar, ürünü stoğa geri eklersiniz."
+     ],
+     "liste": [
+      "Komisyon ayrı gider kalemi",
+      "Kargo gideri",
+      "İade durumu ve geri ödeme kaydı",
+      "İade ürünün stoğa dönmesi"
+     ]
+    },
+    {
+     "h2": "Banka ekstresi, ürün alımı ve sabit giderler",
+     "p": [
+      "Pazaryeri ve ödeme kuruluşu ödemeleri bankaya toplu yatar. Banka ekstresini CSV olarak içeri alır, yatan tutarları hareketlerle eşleştirirsiniz; eksik ya da fazla yatan tutar böylece ortaya çıkar.",
+      "Tedarikçiden ürün alımı, ambalaj ve koli gideri, reklam harcaması, depo kirası ve yazılım abonelikleri gider olarak girilir. Kâr zarar özeti, nakit akışı ve bütçe hedefi raporlarda hazırdır."
+     ],
+     "liste": [
+      "Banka ekstresi CSV içe aktarma",
+      "Ürün ve ambalaj alımı gider olarak",
+      "Reklam harcaması ayrı kalem",
+      "Kâr zarar ve nakit akışı",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "E-arşiv fatura, KDV ve mali müşavir",
+     "p": [
+      "Bireysel müşterinin siparişi için e-arşiv, şirket müşterisi için e-fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; faturayı entegratörünüz keser. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. KDV raporunu ve aylık Excel paketini gönderir ya da müşavirinize salt okunur erişim verirsiniz; ay kapanınca dönemi kilitleyerek eski kayıtların değişmesini önlersiniz."
+     ],
+     "liste": [
+      "E-arşiv ve e-fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "E-ticaret muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Sipariş tahsilatı, gider, iade ve banka takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Pazaryerinin yatırdığı tutar siparişlerle tutmuyor, nasıl bulurum?",
+     "Banka ekstresini CSV olarak içeri alıp yatan tutarları eşleştirirsiniz. Komisyon ve kargo kesintisini gider olarak yazdığınızda aradaki fark açıklanır."
+    ],
+    [
+     "Faturayı panel mi keser?",
+     "Hayır. Fatura panelde hazırlanır ve anlaştığınız e-fatura ya da e-arşiv entegratörüne aktarılır; kesme işini entegratörünüz yapar."
+    ],
+    [
+     "İade edilen ürünün parası kasadan nasıl düşer?",
+     "Sipariş “İade” durumuna alınır, müşteriye geri ödediğiniz tutar gider olarak yazılır ve ilgili kasa ya da banka hesabından düşer."
+    ],
+    [
+     "Hangi kanalın daha kârlı olduğunu görebilir miyim?",
+     "Siparişte kanal bilgisi tutulur. Kanal bazında geliri ve o kanala yazdığınız komisyon ve kargo giderini raporda karşılaştırırsınız."
+    ]
+   ]
+  }
+ }
+}

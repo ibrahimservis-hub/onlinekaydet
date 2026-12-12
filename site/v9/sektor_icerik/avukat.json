@@ -1,0 +1,303 @@
+{
+ "k": "avukat",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "avukat dava takip programı": 0,
+   "dava takip programı": 0,
+   "avukat programı": 0,
+   "hukuk bürosu programı": 0,
+   "avukat yazılımı": 0,
+   "avukat müşteri takip programı": 0,
+   "avukat otomasyonu": 0
+  },
+  "web": {
+   "avukat web sitesi": 0,
+   "avukat sitesi": 0,
+   "hukuk bürosu web sitesi": 0,
+   "avukat web sitesi yapımı": 0
+  },
+  "muh": {
+   "avukat muhasebe programı": 0,
+   "hukuk bürosu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "avukat dava takip programı",
+   "title": "Avukat Dava Takip Programı: Dosya, Duruşma ve Müvekkil",
+   "description": "Avukat dava takip programı: müvekkil bilgisi, esas no, mahkeme, karşı taraf, sonraki duruşma, vekâletname kontrolü ve sorumlu avukat. İlk 6 ay ücretsiz.",
+   "h1": "Avukat Müşteri ve Dava Takip Programı",
+   "lead": "Müvekkil görüşmesi, vekâletname, esas no, karşı taraf ve sonraki duruşma tarihi tek dosyada. Hukuk büroları için hazır kurulur, ilk 6 ay ücretsiz.",
+   "giris_h2": "Avukat dava takip programı neyi bir araya getirir?",
+   "giris": [
+    "Bir hukuk bürosunda bilgi genellikle üç yere dağılır: dolaptaki klasör, telefondaki ajanda ve stajyerin tuttuğu Excel tablosu. Duruşma tarihi ajandada, esas numarası klasörün kapağında, müvekkilin en son ne zaman aradığı ise kimsenin aklında değildir. OnlineKaydet’in avukat dava takip programı her işi bir dosya olarak açar: müvekkil, sorumlu avukat, konu, mahkeme ya da birim, esas no, karşı taraf ve sonraki duruşma aynı ekranda durur. Dosyayı kim açarsa açsın büroda herkes aynı bilgiyi görür.",
+    "Dosya beş adımda ilerler: Görüşme, Vekalet, Dava / işlem açıldı, Duruşma / takip ve Karar / kapanış. Hangi dosyanın hangi aşamada beklediği listede görünür; vazgeçilen iş “İptal” olarak ayrılır. Danışma, aile hukuku, iş hukuku, ticari uyuşmazlık ve sözleşme hazırlama gibi iş türleri hazır gelir. Vekalet ücreti ve masrafların takibi [avukat muhasebe programı](/avukat-muhasebe-programi.html) sayfasında anlatılıyor; bu sayfa dosyanın kendisine odaklanır. Dosyanın adımı değiştiğinde kimin değiştirdiği ve ne zaman değiştirdiği de kayıtta kalır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Dosya kartı: mahkeme, esas no, karşı taraf",
+     "p": [
+      "Dava dosyasında aranan bilgi çoğu zaman bellidir: hangi mahkemede, hangi esas numarasıyla, kime karşı. Bu alanlar dosya kartında ayrı ayrı tutulur; arama kutusuna müvekkilin adını ya da telefonunu yazdığınızda tüm dosyaları listelenir. Aynı müvekkilin hem işçilik alacağı davası hem kira sözleşmesi işi varsa ikisi de aynı müvekkilin adıyla aranınca birlikte görünür.",
+      "İhtarname, arabuluculuk ya da sözleşme hazırlama gibi mahkemeye taşınmayan işler de aynı yapıda açılır; mahkeme alanını boş bırakır, konu ve hedef tarihi yazarsınız. Dosyaya not ekler, müvekkille yapılan görüşmeyi tarihiyle kaydedersiniz. Panel mahkeme sistemlerinden bilgi çekmez; esas no ve duruşma tarihini dosyaya siz girersiniz, bilgi büroda tek yerde durur."
+     ],
+     "liste": [
+      "Mahkeme / birim, esas no ve karşı taraf alanları",
+      "İş türü: danışma, aile, iş, ticari, sözleşme",
+      "Müvekkil adıyla tüm dosyalar ve ödemeler",
+      "İsim ya da telefonla arama",
+      "Dosya notları ve görüşme kayıtları"
+     ]
+    },
+    {
+     "h2": "Duruşma günü ve hedef tarih",
+     "p": [
+      "Avukatın en çok çekindiği şey bir tarihi kaçırmaktır. Her dosyada “Sonraki duruşma” ve “Hedef tarih” alanı vardır: duruşma gününü birine, cevap dilekçesi ya da itiraz için kendi belirlediğiniz son günü diğerine yazarsınız. “Günün Görüşmeleri” takviminde o gün kimle görüşüleceği ve hangi dosyanın duruşması olduğu sorumlu avukatla birlikte listelenir.",
+      "Yasal süreleri panel sizin yerinize hesaplamaz; tebliğ tarihine göre sürenin bittiği günü siz girersiniz, panel o günü gözünüzün önünde tutar. Duruşmadan sonra ara kararı dosya notuna yazar, bir sonraki duruşma tarihini güncellersiniz; dosya “Duruşma / takip” adımında kalmaya devam eder."
+     ],
+     "liste": [
+      "Her dosyada sonraki duruşma tarihi",
+      "Hedef tarih ile süre takibi",
+      "Günün Görüşmeleri takvimi",
+      "Dosya listesinde avukat adıyla arama",
+      "Haftalık görünüm"
+     ]
+    },
+    {
+     "h2": "Vekâletname ve evrak kontrolü",
+     "p": [
+      "Dosya “Vekalet” adımına geçtiğinde evrak listesi işe girer: vekâletname alındı, kimlik / nüfus kaydı, delil ve belgeler dosyada. İşaretlenmeyen madde dosyada açık kalır; dava açılmadan önce eksik vekâletnameyi ya da henüz gelmemiş tapu kaydını büroda herkes görür.",
+      "Müvekkilden belge istemek ya da duruşma öncesi bilgi vermek için hazır mesaj şablonlarını kullanırsınız; metni büronuzun diline göre düzenlersiniz. Mesajlar kendi SMS sağlayıcınız, WhatsApp ya da e-posta bağlantınızla gider. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Vekâletname alındı işareti",
+      "Kimlik / nüfus kaydı kontrolü",
+      "Delil ve belgeler dosyada mı?",
+      "Eksik evrakı olan dosyalar görünür kalır",
+      "Müvekkile düzenlenebilir bilgilendirme mesajı"
+     ]
+    },
+    {
+     "h2": "Büroda iş dağılımı: sorumlu avukat ve stajyer",
+     "p": [
+      "Birden fazla avukatın çalıştığı büroda her dosyanın bir sorumlusu olur. Dosya açılırken sorumlu seçilir; yeni gelen danışma talebi müsait avukata atanır. Ekip üyelerini panelden ekler, kimin hangi ekranı göreceğini yetkiyle belirlersiniz.",
+      "Dosya listesinde avukatın adıyla arama yaptığınızda o avukatın üzerindeki dosyalar sıralanır; ay sonunda kimin kaç dosyayı kapattığını buradan görürsünüz. Müşteri yolculuğu raporu müvekkillerin büroya nereden geldiğini gösterir. Büronuzun sitesinden gelen görüşme talepleri de panelin İletişim Mesajları bölümüne düşer; sitenin ziyaretçiye ne gösterdiği [avukat web sitesi](/avukat-web-sitesi.html) sayfasında."
+     ],
+     "liste": [
+      "Dosya başına sorumlu avukat",
+      "Ekip üyesi ve yetki ayarı",
+      "Avukat adıyla dosya arama",
+      "İş türüne göre rapor",
+      "Müvekkilin büroya nereden geldiği"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Avukat dava takip programı duruşma tarihlerini nasıl gösterir?",
+     "Her dosyada sonraki duruşma ve hedef tarih alanı vardır; bu tarihler Günün Görüşmeleri takviminde ve dosya listesinde görünür. Müvekkile duruşma öncesi mesaj göndermek isterseniz SMS, WhatsApp ya da e-posta sağlayıcınızı panele bağlarsınız."
+    ],
+    [
+     "Mahkeme sistemindeki dosya bilgileri panele aktarılır mı?",
+     "Hayır, panel mahkeme sistemlerine bağlanmaz. Esas no, mahkeme ve duruşma tarihini dosyaya siz yazarsınız; bilgiler büro içinde tek yerde ve yetki verdiğiniz herkesin görebileceği şekilde durur."
+    ],
+    [
+     "Danışmanlık ve sözleşme işleri de dosya olarak açılır mı?",
+     "Evet. Konu / iş türü olarak danışma ya da sözleşme seçilir, mahkeme alanı boş kalır. Hedef tarih, evrak listesi ve ücret kalemleri dava dosyasındaki gibi çalışır."
+    ],
+    [
+     "Aynı müvekkilin birden fazla dosyası nasıl görünür?",
+     "Müvekkilin adıyla arayınca tüm dosyalar listelenir. Her dosyanın kendi adımı, sorumlusu, notları ve ödemeleri vardır; birini açtığınızda diğerine karışmaz."
+    ],
+    [
+     "Müvekkil bilgileri kimlerin elinde kalır?",
+     "Kayıtlar büronuzun hesabındadır ve ekip üyelerine verdiğiniz yetkiyle sınırlıdır. Sitenizde KVKK aydınlatma ve çerez metinleri hazır gelir; içeriğini büronuza göre düzenlersiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "avukat web sitesi",
+   "title": "Avukat Web Sitesi: Görüşme Formlu Hukuk Bürosu Sitesi",
+   "description": "Avukat web sitesi: çalışma alanları, avukat özgeçmişi, adres ve harita, mobil görüşme talep formu. Talepler büronuzun paneline düşer. İlk 6 ay ücretsiz.",
+   "h1": "Avukat Web Sitesi",
+   "lead": "Çalışma alanları, avukat tanıtımı, büro adresi ve görüşme talep formu hazır gelen hukuk bürosu sitesi. Talepler doğrudan büronuzun paneline düşer.",
+   "giris_h2": "Avukat web sitesi nasıl olmalı?",
+   "giris": [
+    "Bir avukatın sitesi reklam panosu değildir. Meslek kuralları avukatın kendini övmesine, sonuç vaat etmesine ve iş toplamak için reklam yapmasına izin vermez; site tanıtım amaçlı ve ölçülü olmalıdır. Ziyaretçi de zaten sade bilgi arar: büro hangi alanlarda çalışıyor, avukatlar kim, büro nerede ve görüşme nasıl istenir. OnlineKaydet’in avukat web sitesi temaları bu yapıyla hazırlanır; övgü cümleleri yerine çalışma alanları ve iletişim öne çıkar.",
+    "Site büronuzun paneline bağlıdır. Ziyaretçinin bıraktığı görüşme talebi e-posta kutusunda kaybolmaz; [avukat dava takip programındaki](/avukat-musteri-takip-programi.html) İletişim Mesajları bölümüne düşer. Talebi okuyup uygun gördüğünüzde “Görüşme” adımında bir dosya açar, sorumlu avukatı atarsınız. Müşteri yolculuğu raporu sitenin büroya kaç talep getirdiğini gösterir. Görüşme talebi bırakıp aranmayı bekleyen kimse unutulmaz; bekleyen talepler listede ayrıca görünür, siz de büroda müsait olan avukata atarsınız. Aynı talep için iki avukatın ayrı ayrı aramasının da önüne geçilir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Çalışma alanları ve avukat tanıtımı",
+     "p": [
+      "Aile hukuku, iş hukuku, ticaret ve şirketler hukuku, sözleşmeler, gayrimenkul, ceza ya da icra iflas gibi çalışma alanlarınızı ayrı kartlarda anlatırsınız. Her kartta alanın kısa açıklaması ve o alanda hangi işlere baktığınız yer alır; temadaki örnek metinleri büronuza göre değiştirirsiniz.",
+      "Ekip bölümünde her avukatın fotoğrafı, mezun olduğu okul, kayıtlı olduğu baro ve çalıştığı alanlar yer alır. Ziyaretçi kiminle görüşeceğini önceden bilir. Büroya yeni bir avukat katıldığında kartını panelden eklersiniz, ayrılanın kartını kaldırırsınız."
+     ],
+     "liste": [
+      "Çalışma alanı kartları",
+      "Avukat fotoğrafı, baro ve özgeçmiş",
+      "Büro hakkında bölümü",
+      "Örnek metinler sizin metninizle değişir"
+     ]
+    },
+    {
+     "h2": "Görüşme talep formu ve mobil görünüm",
+     "p": [
+      "Hukuki sorunu olan kişi siteye çoğunlukla telefondan, akşam ya da hafta sonu girer. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve talep düğmesi. Formda ad, telefon, konu başlığı ve kısa bir açıklama istenir; ziyaretçi kendisi için uygun günü de yazabilir.",
+      "Gelen talep panelde konu ve iletişim bilgisiyle listelenir. Talebi kontrol eder, görüşme gününü belirler ve isterseniz müvekkil adayına onay mesajı gönderirsiniz. Formdaki soruları değiştirebilir, gereksiz alanı kaldırabilirsiniz. Sitede canlı destek sohbeti de açılabilir; yazılan mesajlar panelde görünür."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve talep düğmesi",
+      "Konu seçimli görüşme talep formu",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti (isteğe bağlı)",
+      "Onay mesajı (sağlayıcı bağlanınca)"
+     ]
+    },
+    {
+     "h2": "Meslek kurallarına uygun, sade içerik",
+     "p": [
+      "Avukat sitesinde “en başarılı büro” ya da “kazanma garantisi” gibi ifadeler yer almamalıdır; temalarımızdaki örnek metinler de bu dikkatle yazılmıştır. Sayfa başlıkları ve arama motoru açıklamaları panelde ayrı alanlardır; büro adı, şehir ve çalışma alanıyla doldurursunuz.",
+      "KVKK aydınlatma metni, çerez bildirimi ve diğer yasal metinler hazır gelir; büronuzun unvanı ve iletişim bilgileriyle güncellenir. Müvekkil adayının formda bıraktığı bilgiler yalnızca büronuzun panelinde durur."
+     ],
+     "liste": [
+      "Övgü ve vaat içermeyen örnek metinler",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK, çerez ve yasal metinler",
+      "Büro unvanı ve iletişim alt bilgide"
+     ]
+    },
+    {
+     "h2": "Adres, harita ve alan adı",
+     "p": [
+      "İletişim bölümünde büro adresi, harita, çalışma saatleri ve adliyeye ulaşım gibi yol tarifi bilgileri yer alır. Birden fazla ofisi olan bürolar her adresi ayrı yazar. Menü, alt bilgi ve mobil menü panelden düzenlenir; her bölümün yazısını, yazı tipini ve görselini değiştirir, istemediğiniz bölümü kapatırsınız.",
+      "Kendi alan adınızı panelden bağlarsınız; site büronuzun adıyla yayına girer. Paketler ve ücretler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları için [avukat ve hukuk bürosu](/sektor-avukat.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Adres, harita ve çalışma saatleri",
+      "Menü, alt bilgi ve mobil menü düzenleme",
+      "Kendi alan adınızla yayın",
+      "Her bölümün yazısı, yazı tipi ve görseli panelden"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Avukat web sitesi reklam yasağına uygun mu?",
+     "Temalardaki örnek metinler tanıtım amaçlıdır; övgü ya da sonuç vaadi içermez. Siteye ne yazacağınıza siz karar verirsiniz; metinleri baronuzun kurallarına göre düzenlemek sizin elinizdedir."
+    ],
+    [
+     "Görüşme talepleri nereye gelir?",
+     "Büronuzun paneline. Talep ad, telefon, konu ve açıklamayla listelenir; uygun gördüğünüzde dosya olarak açar, sorumlu avukatı atarsınız."
+    ],
+    [
+     "Birden fazla avukatı sitede tanıtabilir miyim?",
+     "Evet. Ekip bölümüne her avukat için fotoğraf, baro bilgisi ve çalışma alanlarıyla ayrı kart eklersiniz; sıralamayı siz belirlersiniz."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Evet. Her bölümün yazısı, yazı tipi ve görseli panelden değişir; yeni bir çalışma alanı eklemek ya da adres değiştirmek için kimseye haber vermeniz gerekmez."
+    ],
+    [
+     "Ziyaretçi büroyu telefondan nasıl arar?",
+     "Mobil alt çubuktaki arama düğmesi büronuzun numarasını taşır; ziyaretçi tek dokunuşla arar. Adres ve çalışma saatleri iletişim bölümündedir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "avukat muhasebe programı",
+   "title": "Avukat Muhasebe Programı: Vekalet Ücreti ve Masraf Takibi",
+   "description": "Avukat muhasebe programı: vekalet ücreti, masraf avansı, harç ve dosya giderleri, dosya bakiyesi, büro giderleri ve kâr zarar. İlk 6 ay ücretsiz.",
+   "h1": "Avukat Muhasebe ve Kasa Programı",
+   "lead": "Vekalet ücreti taksitleri, müvekkilden alınan masraf avansı, harç ve bilirkişi giderleri ile büro masrafları tek kasada. Hangi müvekkilin ne kadar borcu kaldığını dosyadan görürsünüz.",
+   "giris_h2": "Hukuk bürosunda para nasıl akar?",
+   "giris": [
+    "Avukatın geliri parça parça gelir: ücret sözleşmesinde kararlaştırılan vekalet ücreti çoğu zaman peşinat ve taksitlerle alınır, dava sonunda karşı taraf vekalet ücreti ayrıca tahsil edilir, danışmanlık verilen şirketten düzenli ücret yatar. Bir de müvekkilin parası vardır: dava açılırken alınan masraf avansı harca, tebligata, bilirkişi ücretine harcanır. Bu iki parayı aynı defterde karıştırmak hem hesabı hem müvekkille ilişkiyi zorlaştırır. Üstelik bu paranın hangi dosyaya ait olduğu da her an bilinmelidir.",
+    "OnlineKaydet’te her dosyanın “Vekalet ücreti ve masraflar” kalemleri vardır. Alınan her ödeme nakit, kart ya da havale olarak dosyaya bağlanır; kalan tutar dosyada görünür. Büro giderleri ise ayrı hesaplarda tutulur. Dosyanın kendisi, duruşma ve evrak takibi [avukat dava takip programı](/avukat-musteri-takip-programi.html) sayfasında; bu sayfa yalnızca paranın tarafını anlatır. Böylece ay sonunda hangi dosyadan ne kadar ücret alındığı, hangi müvekkilde ne kadar avans kaldığı ve büronun kendi giderlerinin ne tuttuğu ayrı ayrı görülür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Vekalet ücreti, taksit ve kalan tutar",
+     "p": [
+      "Ücret sözleşmesindeki tutarı dosyaya kalem olarak yazarsınız; peşinat alındığında ödemeyi girer, kalanı dosyada bırakırsınız. Müvekkil sonraki ay bir taksit daha getirdiğinde aynı dosyaya eklenir. Borcu kalan müvekkiller ayrı listede görünür; hangi dosyada ne kadar alacağınız olduğunu klasör açmadan bilirsiniz.",
+      "Uzun süren dosyalarda alacak eskir. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz."
+     ],
+     "liste": [
+      "Vekalet ücreti dosyaya kalem olarak",
+      "Peşinat ve taksit ödemeleri",
+      "Kalan tutar dosyada",
+      "Ödemesi kalan dosyalar listesi",
+      "Ödemesi kalan kayıtlar filtresi"
+     ]
+    },
+    {
+     "h2": "Masraf avansı, harç ve dosya giderleri",
+     "p": [
+      "Dava açılırken müvekkilden alınan masraf avansı ile ondan yapılan harcamalar aynı dosyada izlenir. Başvuru ve peşin harç, tebligat gideri, bilirkişi ücreti ya da noter masrafı dosyanın masraf kalemlerine yazılır. Alınan avans ve yapılan harcama yan yana durduğu için dosya kapanırken müvekkile ne kadar iade edileceği ya da ondan ne kadar daha isteneceği dosyada okunur.",
+      "Büronun kendi masrafı ayrı tutulur: kira, aidat, baro aidatı, kırtasiye, ulaşım ve personel maaşı gider olarak girilir. Her ay tekrarlanan giderleri sabit gider olarak bir kez tanımlarsınız. Dosya kâğıdı, toner gibi malzemeler Kırtasiye Stoku bölümünde izlenir."
+     ],
+     "liste": [
+      "Harç, tebligat, bilirkişi ve noter masrafı kalemleri",
+      "Avans ve harcama aynı dosyada",
+      "Büro giderleri ayrı kayıtta",
+      "Sabit giderler bir kez tanımlanır",
+      "Kırtasiye Stoku"
+     ]
+    },
+    {
+     "h2": "Kasa, banka ve büro raporları",
+     "p": [
+      "Nakit kasa, banka hesabı ve kart tahsilatı için ayrı hesaplar açarsınız; havaleyle gelen ücret bankaya, elden alınan avans kasaya düşer. Hesaplar arası virman yapılır, gün sonunda kasa sayımı girilir. Banka ekstresini CSV olarak içe aktarır, hareketleri tek tek yazmaktan kurtulursunuz.",
+      "Ay sonunda gelir ve gider karşılaştırması, kâr zarar özeti ve nakit akışı raporu hazırdır. Yıl için bütçe ve hedef tanımlayıp nerede olduğunuzu izlersiniz. Dövizle anlaşılan yabancı müvekkil işlerinde panel TCMB döviz kurlarını gösterir; tutarı Türk lirasına çevirip dosyaya yazarsınız."
+     ],
+     "liste": [
+      "Kasa, banka ve POS hesapları",
+      "Virman ve kasa sayımı",
+      "Banka ekstresi (CSV) içe aktarma",
+      "Kâr zarar ve nakit akışı",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "Serbest meslek makbuzu ve mali müşavir",
+     "p": [
+      "Panel büronuzun günlük para takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır. Serbest meslek makbuzunu kullandığınız e-SMM uygulamasından kesmeye devam edersiniz, tahsilatı panelde ilgili dosyaya bağlarsınız. E-fatura ya da e-arşiv kullanan bürolarda fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır.",
+      "Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak müşavirinize gönderebilir ya da ona yalnızca okuyabileceği bir erişim bağlantısı verebilirsiniz. Kapattığınız ayı dönem kilidiyle sabitlersiniz; sonradan yanlışlıkla değişiklik yapılmaz. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim bağlantısı",
+      "KDV raporu",
+      "Dönem kilidi",
+      "E-fatura ve e-arşiv için entegratöre aktarım"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Avukat muhasebe programı serbest meslek makbuzu keser mi?",
+     "Hayır. Makbuzu e-SMM uygulamanızdan kesersiniz; panel tahsilatı dosyaya bağlar, kalan tutarı ve kasayı tutar. Resmi kayıtlar mali müşavirinizde kalır."
+    ],
+    [
+     "Masraf avansını vekalet ücretinden ayrı görebilir miyim?",
+     "Evet. Vekalet ücreti ve masraflar dosyada ayrı kalemler olarak yazılır; alınan avans ve yapılan harcamalar yan yana görünür, ücret alacağınız ayrıca izlenir."
+    ],
+    [
+     "Karşı taraf vekalet ücreti nasıl kaydedilir?",
+     "Dava sonunda tahsil edilen karşı taraf vekalet ücretini dosyaya ayrı bir kalem ve ödeme olarak girersiniz; o dosyadan elde edilen toplam gelir raporda görünür."
+    ],
+    [
+     "Taksitle ödeyen müvekkili nasıl takip ederim?",
+     "Her ödeme dosyaya eklenir, kalan tutar dosyada görünür. Ödemesi kalan dosyalar ayrı bir filtreyle listelenir, bekleyen toplam tutar da ekranda durur."
+    ],
+    [
+     "Büro giderlerini dosya masraflarından nasıl ayırırım?",
+     "Dosyaya ait harç ve tebligat gibi masraflar dosyanın kalemlerine, kira, aidat ve maaş gibi büro giderleri gider kayıtlarına girilir. Kâr zarar raporu ikisini karıştırmadan gösterir."
+    ]
+   ]
+  }
+ }
+}

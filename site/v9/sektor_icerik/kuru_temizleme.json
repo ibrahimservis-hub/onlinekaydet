@@ -1,0 +1,291 @@
+{
+ "k": "kuru_temizleme",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "kuru temizleme programı": 260,
+   "kuru temizleme yazılımı": 30,
+   "kuru temizleme otomasyonu": 10,
+   "kuru temizleme takip programı": 0,
+   "kuru temizleme fiş programı": 0,
+   "kuru temizleme randevu programı": 0,
+   "çamaşırhane programı": 0,
+   "çamaşırhane otomasyonu": 0
+  },
+  "web": {
+   "kuru temizleme web sitesi": 0,
+   "çamaşırhane web sitesi": 0
+  },
+  "muh": {
+   "kuru temizleme muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "kuru temizleme programı",
+   "title": "Kuru Temizleme Programı: Teslim Fişi, Etiket ve Takip",
+   "description": "Kuru temizleme programı: teslim fişi ve etiket no, parça ve leke notu, tahmini teslim, adresten alma, hazır mesajı, kurumsal müşteri ve kasa tek panelde.",
+   "h1": "Kuru Temizleme ve Çamaşırhane Programı",
+   "lead": "Teslim alınan her parça etiket numarası, leke notu ve tahmini teslim günüyle kaydedilir; hazır olunca müşteriye mesaj gider. Kuru temizleme ve çamaşırhaneler için hazır kurulur.",
+   "giris_h2": "Kuru temizlemede en büyük sorun: hangi parça kimin?",
+   "giris": [
+    "Kuru temizleme dükkânına gün boyunca torbalar gelir: beş gömlek ve iki pantolon, lekeli bir takım elbise, kış öncesi montlar, bir gelinlik, perdeler ve yorganlar. Her parça işlem için ayrılır, makineye girer, ütüye geçer ve askıya döner. Müşteri birkaç gün sonra geldiğinde fişini getirmeyi unutmuştur; askıda adının yazdığı poşet aranır. Bir gömleğin düğmesi eksik çıkar, “bu leke bırakırken de vardı” konuşması yapılır. Kâğıt fiş ve el yazısı etiketle bu karışıklık her gün tekrar eder.",
+    "OnlineKaydet’in kuru temizleme programında müşterinin bıraktığı her teslim bir kayıt olarak açılır ve Teslim alındı, İşlemde, Hazır, Teslim edildi, Ödendi adımlarından geçer; vazgeçilen iş “İptal” olarak ayrılır. Kayıtta müşteri, işi yapan personel, teslim alma tarihi, tahmini teslim günü, kıyafet türü, etiket numarası, işlem türü ve leke yeri, renk gibi ayrıntılar yazılır. Müşteri fişini unutsa da adı ya da telefonuyla bulunur; askıdaki poşetin etiketindeki numara kayıttaki numarayla aynıdır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Teslim alırken: fotoğraf, leke notu, fiyat",
+     "p": [
+      "Parçayı teslim alırken kontrol listesi doldurulur: teslim alırken fotoğraf çekildi, fiyat müşteriye bildirildi, teslimden önce kontrol edildi. Lekenin, yırtığın ya da eksik düğmenin fotoğrafı kayıtta durur; teslimde tartışma çıkmaz.",
+      "Ayrıntı alanına leke yerini, kumaş uyarısını ve rengi yazarsınız. Müşteriye bir teslim fişi verilir; fişteki numara parçanın etiketiyle aynıdır. Beş gömlek ve iki pantolon gibi çok parçalı teslimler aynı kayıtta kalem kalem yazılır."
+     ],
+     "liste": [
+      "Teslim alırken fotoğraf",
+      "Leke yeri ve kumaş notu",
+      "Etiket numaralı teslim fişi",
+      "Çok parçalı teslim tek kayıtta"
+     ]
+    },
+    {
+     "h2": "Bugünkü teslimler ve üretim takibi",
+     "p": [
+      "“Bugünkü Teslimler” ekranı o gün hazır olması gereken siparişleri gösterir. “Üretim Takibi” hangi işin temizlemede, hangisinin ütüde ya da hazır olduğunu izler. Tahmini teslim günü geçmiş iş listede öne çıkar; müşteri gelmeden önce eksik fark edilir.",
+      "Her iş bir personele atanır, kimin elinde kaç iş olduğu ekip ekranında görünür. Leke çıkarma gibi özen isteyen işler deneyimli çalışana verilir."
+     ],
+     "liste": [
+      "Günlük teslim listesi",
+      "Temizlemede, hazır, teslim edildi durumları",
+      "Geciken teslimler öne çıkar",
+      "Personele iş atama"
+     ]
+    },
+    {
+     "h2": "Adresten alma ve kurumsal müşteriler",
+     "p": [
+      "Kapıdan alım yapıyorsanız kayıttaki adres alanına alım adresini yazarsınız; o günün alım listesini çıkarıp sürücüye verirsiniz. Teslim de aynı adresle planlanır.",
+      "Otel, restoran, kuaför ya da spor salonu gibi düzenli çalıştığınız işletmelerin teslimleri işletmenin adıyla açılır; her hafta gelen havlu ve örtü teslimleri aynı listede sıralanır. Toplu iş için fiyat teklifini “Fiyat Teklifleri” bölümünde hazırlarsınız."
+     ],
+     "liste": [
+      "Alım adresi kayıtta",
+      "Günlük alım ve teslim listesi",
+      "Kurumsal müşteri geçmişi",
+      "Toplu iş için fiyat teklifi"
+     ]
+    },
+    {
+     "h2": "Hazır mesajı ve ödeme",
+     "p": [
+      "Sipariş hazır olduğunda müşteriye “kıyafetleriniz hazır” mesajı gönderirsiniz; metin kuru temizlemeye göre hazırdır ve düzenlenir. Mesaj kendi SMS sağlayıcınız ya da WhatsApp bağlantınızla gider; ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında.",
+      "Teslimde ödeme alınır; ödeme girilmeden kayıt “Ödendi” adımına geçmez. Paranın tarafı [kuru temizleme muhasebe programı](/kuru-temizleme-muhasebe-programi.html) sayfasında; dükkânınızın diğer sayfaları [kuru temizleme sektör sayfasında](/sektor-kuru-temizleme.html)."
+     ],
+     "liste": [
+      "Düzenlenebilir hazır mesajı",
+      "Kendi SMS ve WhatsApp bağlantınız",
+      "Ödeme alınmadan kayıt kapanmaz",
+      "Personel bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kuru temizleme programında teslim fişi yazdırılır mı?",
+     "Evet. Her kayıt için müşteriye verilen bir teslim fişi hazırlanır; fişteki numara parçanın etiket numarasıyla aynıdır."
+    ],
+    [
+     "Fişini kaybeden müşterinin kıyafetini nasıl bulurum?",
+     "Müşteri adı, telefonu ya da etiket numarasıyla arama yaparsınız; kayıtta hangi parçaların bırakıldığı yazılıdır."
+    ],
+    [
+     "Teslim almaya gelmeyen müşterileri görebilir miyim?",
+     "Hazır adımında bekleyen kayıtlar listede durur. Uzun süredir bekleyenlere hatırlatma mesajı gönderirsiniz."
+    ],
+    [
+     "Halı ve yorgan yıkama da aynı programda izlenir mi?",
+     "Evet. Perde, yorgan ve halı işlerini ayrı işlem türü olarak kaydedersiniz; tahmini teslim günü daha uzun girilir."
+    ],
+    [
+     "Birden fazla şubem var, kullanabilir miyim?",
+     "Her işin hangi personelde olduğu görünür; şube bilgisini kayıt notuna yazarak ayırabilirsiniz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "kuru temizleme web sitesi",
+   "title": "Kuru Temizleme Web Sitesi: Fiyat Listesi ve Kapıdan Alım",
+   "description": "Kuru temizleme web sitesi: kuru temizleme, çamaşır ve ütü, halı, perde ve yorgan, kurumsal hizmet bölümleri, fiyat listesi ve kapıdan alım formu panelde.",
+   "h1": "Kuru Temizleme ve Çamaşırhane Web Sitesi",
+   "lead": "Hizmetler ve fiyat listesi, kapıdan alım formu, kurumsal hizmet bölümü hazır gelen kuru temizleme sitesi. Alım talepleri dükkânınızın paneline düşer.",
+   "giris_h2": "Kuru temizleme müşterisi sitede neye bakar?",
+   "giris": [
+    "Kuru temizleme arayan kişi çoğunlukla bir şeye yetişmeye çalışır: yarınki toplantı için takım elbise, haftaya düğün için abiye, kış gelmeden montlar. Sitenize girdiğinde önce fiyatlara, ne zaman hazır olacağına ve dükkânın nerede olduğuna bakar. Yoğun çalışanlar ise kapıdan alım olup olmadığını arar; perde ya da yorgan yıkatmak isteyen de bunları taşımak zorunda kalmak istemez. Bu bilgiler net değilse ziyaretçi telefonu açmaz, haritada bir sonraki dükkâna geçer.",
+    "OnlineKaydet’in kuru temizleme web sitesi kuru temizleme, çamaşır ve ütü, halı, perde ve yorgan, kurumsal hizmet bölümleriyle gelir. Site dükkânınızın paneline bağlıdır; ziyaretçinin bıraktığı kapıdan alım talebi [kuru temizleme programındaki](/kuru-temizleme-randevu-programi.html) talepler listesine düşer. Siz alım gününü belirler, parçalar dükkâna geldiğinde teslim kaydını açarsınız. Talep kendiliğinden kayda dönüşmez; adres ve saat sizin onayınızla kesinleşir. Böylece telefonla gelen, siteden gelen ve dükkâna uğrayan müşterinin talepleri ayrı defterlerde dağılmaz; hepsini aynı listede görür, kime ne zaman dönüleceğini kaçırmazsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve fiyat listesi",
+     "p": [
+      "Takım elbise, gömlek, pantolon, mont, kaban, abiye ve gelinlik gibi parçaların fiyatını ayrı ayrı listelersiniz. Halı, perde ve yorgan için metrekare ya da adet fiyatı yazarsınız. Fiyatları panelden değiştirirsiniz, kaydettiğinizde sitede görünür.",
+      "Her hizmetin yanına yaklaşık hazır olma süresini yazmak müşterinin en çok sorduğu soruyu baştan cevaplar. Ekspres hizmet veriyorsanız ayrı başlıkta anlatırsınız. Gelinlik ve abiye gibi özel parçalar için fiyatı inceleme sonrası bildirdiğinizi yazmak da yanlış beklentiyi önler."
+     ],
+     "liste": [
+      "Parça başına fiyat listesi",
+      "Halı, perde, yorgan fiyatları",
+      "Yaklaşık hazır olma süresi",
+      "Fiyat panelden güncellenir"
+     ]
+    },
+    {
+     "h2": "Kapıdan alım formu ve mobil alt çubuk",
+     "p": [
+      "Alım formunda ziyaretçi adresini, bırakacağı parçaları ve uygun gün-saati yazar. Mobil görünümde ekranın altında sabit arama ve talep düğmeleri bulunur; ziyaretçi formu telefondan bir dakikada doldurur.",
+      "Gelen talepler panelde listelenir; ziyaretçinin hangi kanaldan geldiği raporlarda görünür. Canlı destek sohbeti açıksa “gelinlik temizliği kaç gün sürer?” sorusu yazarak sorulur."
+     ],
+     "liste": [
+      "Adres, parça ve gün seçilen form",
+      "Mobilde arama ve talep düğmesi",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Kurumsal hizmet bölümü",
+     "p": [
+      "Otel, restoran, kuaför ve spor salonları gibi işletmelere yönelik bölümde düzenli alım, havlu ve örtü yıkama, iş kıyafeti temizliğini anlatırsınız. İşletme yetkilisi formda işletme adını ve haftalık yaklaşık miktarı yazar.",
+      "Talep diğer taleplerle aynı listede görünür; fiyatı konuştuktan sonra teklif hazırlayıp gönderirsiniz. Ayrıntı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında."
+     ],
+     "liste": [
+      "İşletmelere yönelik hizmet bölümü",
+      "Haftalık miktar soran form",
+      "Teklif hazırlama aynı panelde",
+      "Talepler tek listede"
+     ]
+    },
+    {
+     "h2": "Adres, galeri, alan adı",
+     "p": [
+      "İletişim bölümünde dükkânın adresi, haritası ve çalışma saatleri yer alır. Galeriye dükkânın ve temiz, askıya alınmış parçaların fotoğraflarını yüklersiniz. Her bölümün metnini, yazı tipini ve görselini panelden değiştirirsiniz. Fotoğraflar telefonla çekilip doğrudan yüklenir; ayrı bir tasarımcıya ihtiyaç duymazsınız.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK ve çerez metinleri hazır gelir. Hazır temalar [kuru temizleme sektör sayfasında](/sektor-kuru-temizleme.html), yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Adres, harita, çalışma saatleri",
+      "Dükkân galerisi",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kuru temizleme web sitesinde fiyat listesi zorunlu mu?",
+     "Hayır. İsterseniz fiyat yazarsınız, istemezseniz yalnız hizmetleri ve süreleri anlatırsınız."
+    ],
+    [
+     "Kapıdan alım talebi otomatik planlanır mı?",
+     "Hayır. Talep panele düşer, siz alım gününü ve saatini belirleyip müşteriye dönersiniz."
+    ],
+    [
+     "Müşteri siparişinin durumunu sitede görebilir mi?",
+     "Sipariş hazır olduğunda müşteriye mesaj gider; durumunu öğrenmek isterse sizi arar ya da canlı destekten yazar."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü, alt bilgi ve altta sabit arama ile talep düğmeleri vardır."
+    ],
+    [
+     "Fiyatları sezona göre değiştirebilir miyim?",
+     "Evet. Fiyat listesini panelden günceller, kampanya dönemlerini duyuru alanında yayınlarsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "kuru temizleme muhasebe programı",
+   "title": "Kuru Temizleme Muhasebe Programı: Kasa, Alacak ve Gider",
+   "description": "Kuru temizleme muhasebe programı: teslimde tahsilat, kurumsal müşterinin ay sonu ödemesi, kimyasal ve enerji giderleri, personel primi, gün sonu kasası tek panelde.",
+   "h1": "Kuru Temizleme Muhasebe Programı",
+   "lead": "Tezgâhtaki günlük tahsilat, ay sonunda ödeyen kurumsal müşteriler, kimyasal ve enerji giderleri tek kasada. Gün sonunda kasa ile panel aynı rakamı gösterir.",
+   "giris_h2": "Kuru temizlemede para iki hızda akar",
+   "giris": [
+    "Kuru temizleme dükkânının kasasına gün boyunca teslimde ödenen küçük tutarlar girer: bir takım elbise, birkaç gömlek, bir mont. Otel, restoran ve kuaför gibi kurumsal müşteriler ise her hafta teslim alır, ödemeyi ay sonunda tek seferde havaleyle yapar. Gider tarafında temizleme solüsyonu ve kimyasallar, poşet ve askı, makine bakımı, yüksek elektrik ve su faturası, kira ve personel vardır. Bireysel ve kurumsal gelir aynı deftere yazılınca kimin ne kadar borçlu olduğu kaybolur.",
+    "OnlineKaydet’te ödeme teslim kaydının içinde alınır; yapılan işlemler ve kullanılan malzeme kalem kalem yazılır, nakit, kart ya da havale seçilir. Kayıt ödeme girilmeden “Ödendi” adımına geçmez; teslim edilip parası alınmamış iş listede açık kalır. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Teslim ve üretim tarafı [kuru temizleme programında](/kuru-temizleme-randevu-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Böylece gün sonunda kasadaki para, tezgâhtan geçen işler ve ödemesi kalan kayıtlar aynı ekranda karşılaştırılır; hangi işletmenin ne kadar ödemesi kaldığı ay sonunu beklemeden görünür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Teslimde tahsilat ve kalan ödeme",
+     "p": [
+      "Müşteri parçasını almaya geldiğinde ödeme kayda girilir; kısmi ödemede kalan tutar kayıtta görünür. Parçasını alıp sonra ödeyecek müşterinin borcu kayıtta ve ödemesi kalan kayıtlar listesinde durur.",
+      "Gün sonunda kasa sayımı girilir; nakit, kart ve havale toplamları ayrı görünür. Hesaplar arasında virman yapar, kasadaki parayı bankaya yatırdığınızda kaydı tek adımda girersiniz."
+     ],
+     "liste": [
+      "Teslimde ödeme kayda girer",
+      "Kalan tutar ve bekleyen tahsilat",
+      "Gün sonu kasa sayımı",
+      "Nakit, kart, havale ayrımı"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşterinin ay sonu ödemesi",
+     "p": [
+      "Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Çekle ödeyen işletmenin çeki çek-senet portföyüne girer, vadesi yaklaşanlar listelenir."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek ve senet portföyü",
+      "Havale banka hesabında"
+     ]
+    },
+    {
+     "h2": "Kimyasal, enerji ve personel giderleri",
+     "p": [
+      "Temizleme solüsyonu, leke çıkarıcı, poşet ve askı “Kimyasal ve Malzeme Stoku” bölümünde tutulur, azalan ürün için uyarı alırsınız. Kira, elektrik, su, doğalgaz ve sabit maaşlar sabit gider olarak bir kez tanımlanır.",
+      "Personele yüzde prim veriyorsanız oranı panelde belirlersiniz; ödemesi alınıp tamamlanan işlerden hesaplanır. Kâr-zarar ve nakit akışı raporu ayın sonucunu, bütçe-hedef ekranı sezon beklentinizi gösterir; banka ekstresini CSV olarak içe aktarırsınız."
+     ],
+     "liste": [
+      "Kimyasal ve malzeme stoku",
+      "Enerji ve kira sabit gider",
+      "Personel primi",
+      "Kâr-zarar ve nakit akışı"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Kurumsal müşteriye fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz; KDV raporu ve dönem kilidi hazırdır."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kuru temizleme muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Tahsilat, kasa ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Otelin haftalık teslimlerini ay sonunda nasıl faturalarım?",
+     "Otelin teslimleri ayrı kayıtlar olarak durur ve ödemesi kalan listesinde görünür. Ay sonunda toplam üzerinden faturayı panelde hazırlar, entegratörünüze aktarırsınız; havale geldiğinde ödemeyi kayıtlara işlersiniz."
+    ],
+    [
+     "Teslim edilmiş ama ödenmemiş işleri nasıl görürüm?",
+     "Ödendi adımına geçmeyen kayıtlar listede açık kalır; ödemesi kalan kayıtlar ayrı listede görünür."
+    ],
+    [
+     "Elektrik ve su giderini nasıl takip ederim?",
+     "Fatura tutarlarını gider olarak girersiniz; her ay tekrar edenleri sabit gider tanımlarsınız, kâr-zarar raporunda görünür."
+    ],
+    [
+     "Kartla alınan ödemeler ayrı görünür mü?",
+     "Evet. Ödemede nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrıdır."
+    ]
+   ]
+  }
+ }
+}

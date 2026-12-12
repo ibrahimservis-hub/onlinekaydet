@@ -1,0 +1,203 @@
+{
+ "k": "pastane",
+ "tip": "menu",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "pastane sitesi": 50,
+   "pastane web sitesi": 20,
+   "pasta sitesi": 20,
+   "pastane web sitesi yapımı": 0,
+   "fırın web sitesi": 0
+  },
+  "muh": {
+   "fırın muhasebe programı": 10,
+   "pastane programı": 10,
+   "pastane muhasebe programı": 0,
+   "pastane ön muhasebe programı": 0,
+   "pastane kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "pastane sitesi",
+   "title": "Pastane Sitesi: Özel Gün Pastası Siparişli Pastane Web Sitesi",
+   "description": "Pastane sitesi: özel gün pastası siparişi, teslim günü ve saat aralığı seçimi, pasta üstü yazı alanı, günlük ürün vitrini ve online satış. İlk 6 ay ücretsiz.",
+   "h1": "Pastane ve Butik Fırın Web Sitesi",
+   "lead": "Özel gün pastası siparişi, günlük ürün vitrini, toplu sipariş talebi ve online satış hazır gelir. Sipariş teslim günü ve pasta yazısıyla panelinize düşer.",
+   "giris_h2": "Pastane sitesinden sipariş veren ne bilmek ister?",
+   "giris": [
+    "Doğum günü pastası arayan kişi önce görsele bakar, sonra üç soru sorar: kaç kişilik yaptırabilirim, kaç gün önceden söylemeliyim, cumartesi öğlen teslim alabilir miyim? Bu soruların cevabı telefonda ya da mesajda tek tek verilince sipariş defteri karışır, pastanın üzerine yazılacak isim yanlış not alınır. OnlineKaydet’in pastane sitesi bu bilgileri sipariş anında ister: teslim günü ve saat aralığı, pastanın üzerine yazılacak yazı, tasarım notu ve teslim alacak kişi.",
+    "Site pastanenizin paneline bağlıdır. Gelen sipariş “Bugünkü Siparişler” listesine düşer; pastayı hazırlayacak kişinin göreceği yazı ve tasarım notu siparişin içinde durur. Siparişin fırından teslime kadarki yolculuğu [sipariş programı sayfasında](/pastane-siparis-rezervasyon-programi.html) anlatılıyor. Pastaneler ve butik fırınlar için hazır gelen diğer ekranlar [pastane sayfasında](/sektor-pastane.html) toplu duruyor. Bu sayfa sitenin ziyaretçiye ne gösterdiğiyle ilgili: pasta siparişi, ürün vitrini, online satış ve telefondan bakan ziyaretçi için mobil düzen."
+   ],
+   "bolumler": [
+    {
+     "h2": "Özel gün pastası siparişi",
+     "p": [
+      "Doğum günü, nişan, söz ya da şirket kutlaması için pasta isteyen kişi sipariş sırasında teslim gününü ve saat aralığını seçer. Pasta ürününe “pastanın üzerine yazılacak isim” gibi bir yazı alanı ve “kaç kişilik” gibi ücretli bir seçenek eklersiniz; müşteri bunları ürün sayfasında doldurur, tasarım isteğini ve alerji bilgisini sipariş notuna yazar.",
+      "Siparişin en az kaç saat önceden verilebileceğini, hangi günlerin kapalı olduğunu ve teslim saat aralıklarını panelden ayarlarsınız. Böylece yarın sabaha yetişmeyecek bir pasta siparişi baştan gelmez."
+     ],
+     "liste": [
+      "Teslim günü ve saat aralığı seçimi",
+      "Pasta üstü yazı alanı ve kişilik seçeneği",
+      "En az kaç saat önce sipariş verileceği ayarı",
+      "Kapalı gün tanımı",
+      "Teslim alacak kişi ve adres"
+     ]
+    },
+    {
+     "h2": "Günlük ürün vitrini ve toplu sipariş",
+     "p": [
+      "Poğaça, simit, kurabiye, ekler, tatlılar ve ekmek çeşitleri “Günlük ürünler” bölümünde fotoğrafı ve fiyatıyla görünür. Mevsimlik ürünleri ekler, biten ürünü vitrinden kaldırırsınız.",
+      "Toplu sipariş bölümü toplantı ikramı, okul etkinliği ya da açılış için kurabiye ve börek isteyen kurumlara yöneliktir. Talep adet ve teslim tarihiyle panele gelir; fiyatı siz konuşup siparişe çevirirsiniz."
+     ],
+     "liste": [
+      "Fotoğraflı ve fiyatlı ürün kartları",
+      "Mevsimlik ürün ekleme ve kaldırma",
+      "Kurumlar için toplu sipariş talebi",
+      "Talepler panelde tek listede"
+     ]
+    },
+    {
+     "h2": "Online satış, hediye notu ve ödeme seçenekleri",
+     "p": [
+      "Kurabiye kutusu, kuru pasta, tahin helvası ya da paketli ürünleri sitede satmak isterseniz mağaza bölümünü açarsınız. Ürün sayfası, sepet ve “Hesabım” bölümü gelir; hediye olarak gönderilen kutuya not eklenebilir. Ödeme seçeneklerinden havale, kapıda nakit, kapıda kart ya da iyzico ile kartla ödemeyi siz açıp kapatırsınız.",
+      "Şehir dışına kargo gönderiyorsanız kargo ücretini ve belli bir tutarın üstünde ücretsiz kargoyu panelden belirlersiniz. Ayrıntı [kargo entegrasyonu](/kargo-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet ve Hesabım",
+      "Hediye notu ve hediye paketi ücreti",
+      "Havale, kapıda ödeme ya da kartla ödeme",
+      "Belli tutarın üstünde ücretsiz kargo",
+      "Stok biten ürün için uyarı"
+     ]
+    },
+    {
+     "h2": "Fotoğraflar sizin pastalarınız olsun",
+     "p": [
+      "Pastane sitesinde ziyaretçiyi ikna eden şey yaptığınız pastaların fotoğrafıdır. Galeriye kendi çektiğiniz fotoğrafları yüklersiniz; temadaki örnek görseller sizinkilerle değişir. Her bölümün yazısını, yazı tipini ve görselini panelden değiştirir, istemediğiniz bölümü kapatırsınız.",
+      "Telefondan bakan ziyaretçi için altta sabit çubukta arama ve sipariş düğmesi bulunur. Adres, harita ve çalışma saatleri iletişim bölümündedir. Kendi alan adınızı panelden bağlarsınız."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "Mobil alt çubukta arama ve sipariş",
+      "Adres, harita ve çalışma saatleri",
+      "Her bölüm panelden düzenlenir"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Pasta siparişini kaç gün önceden alabilirim?",
+     "Siz belirlersiniz. En az kaç saat önceden sipariş verileceğini ve en fazla kaç gün ileriye sipariş alınacağını panelden ayarlarsınız."
+    ],
+    [
+     "Pastanın üzerine yazılacak isim bana nasıl ulaşır?",
+     "Müşterinin ürün sayfasında doldurduğu yazı alanı siparişle birlikte gelir ve siparişin içinde durur. Hazırlayan kişi pastayı yaparken bu yazıyı siparişte görür."
+    ],
+    [
+     "Sitede pasta fiyatlarını göstermek zorunda mıyım?",
+     "Hayır. Günlük ürünlerde fiyat gösterip özel pastalarda “fiyat için bize yazın” diyebilirsiniz; her bölüm ayrı ayarlanır."
+    ],
+    [
+     "Butik fırın için de uygun mu?",
+     "Evet. Ekşi mayalı ekmek, kruvasan ve günlük ürünleri vitrine koyar, özel sipariş bölümünü kapalı tutabilirsiniz."
+    ],
+    [
+     "Siparişler e-postaya mı gelir?",
+     "Panelinize gelir. Sipariş teslim günü, saat aralığı, yazı notu ve teslim alacak kişiyle “Bugünkü Siparişler” ekranında listelenir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "fırın muhasebe programı",
+   "title": "Fırın Muhasebe Programı: Pastane Kasası, Kapora ve Hammadde",
+   "description": "Pastane ve fırın muhasebe programı: pasta kaporası, tezgâh satışı, toplu sipariş alacağı, un, şeker ve tereyağı alımları, kasa ve KDV raporu. İlk 6 ay ücretsiz.",
+   "h1": "Pastane ve Fırın Muhasebe Programı",
+   "lead": "Özel pasta kaporası, tezgâh satışı, kurum siparişlerinin alacağı ve hammadde alımları tek kasada. Ay sonunda ne kazandığınızı hesap makinesi açmadan görürsünüz.",
+   "giris_h2": "Pastanenin parası nereden girer, nereye çıkar?",
+   "giris": [
+    "Bir pastanede gelir üç yoldan gelir: vitrinden günlük satış, önceden kaporası alınan özel gün pastası ve kurumlardan gelen toplu sipariş. Kurumlar çoğu zaman ay sonunda öder; kaporası alınan pastanın kalanı teslimde ödenir. Gider tarafında un, şeker, tereyağı, krema, çikolata ve meyve alımları, fırının elektrik ve doğalgazı, kutu ve ambalaj, kira ve ustaların maaşı vardır. Bunlar aynı defterde toplanmazsa hangi ayın neden kârlı geçtiğini anlamak zorlaşır.",
+    "OnlineKaydet’te ödeme siparişin içinde girilir. Sipariş “Ödeme onayı” adımından geçer, ödeme alınmadan kayıt kapanmaz; kısmi ödenen siparişin kalanı kayıtta görünür. Pastanenin sitesi ve sipariş formu [pastane sitesi sayfasında](/pastane-web-sitesi.html) anlatılıyor. Pastane ve fırınlar için hazır gelen bütün ekranlar [pastane sayfasında](/sektor-pastane.html) duruyor. Bu sayfa paranın tarafını anlatır: kapora ve tahsilat, tezgâh satışı, hammadde gideri, kurum alacağı ve ay sonunda mali müşavire giden rapor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Pasta kaporası ve teslimde kalan ödeme",
+     "p": [
+      "Özel pastada kapora alıp kalanını teslimde almak yaygındır. Kapora siparişe girildiğinde kayıt kısmi ödenmiş görünür; teslim günü kalan tutar aynı kayıttan tahsil edilir. Nakit, kart ya da havale ayrı seçildiği için kasaya ve bankaya ne girdiği bellidir.",
+      "Sipariş iptal edilirse ya da müşteri pastayı iade ederse kayıt “İptal” veya “İade” durumuna alınır; geri ödeme yaptıysanız bunu gider olarak yazarsınız."
+     ],
+     "liste": [
+      "Kapora ve kalan tutar aynı siparişte",
+      "Nakit, kart, havale ayrımı",
+      "İptal ve iade durumları",
+      "Ödeme alınmadan sipariş kapanmaz"
+     ]
+    },
+    {
+     "h2": "Tezgâh satışı için hızlı satış ekranı",
+     "p": [
+      "Vitrinden satılan poğaça, ekmek ve kurabiye için her satışa sipariş açmak gerekmez. Hızlı satış ekranında ürünü barkodla, stok koduyla ya da adıyla bulur, ödeme türünü seçip satışı tamamlarsınız; tutar kasaya “Perakende satış” geliri olarak yazılır, her satış fiş numarası alır.",
+      "Bu ekran yazarkasaya bağlanmaz, yasal fişi mevcut cihazınızdan kesersiniz. Ayrıntı [barkodlu hızlı satış](/barkodlu-hizli-satis-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Barkod, stok kodu ya da adla ürün bulma",
+      "Fiş numaralı satış kaydı",
+      "Günün satış toplamı ekranda",
+      "Satış stoktan düşer"
+     ]
+    },
+    {
+     "h2": "Hammadde stoku ve fırın giderleri",
+     "p": [
+      "Un, şeker, tereyağı, krema, kuvertür ve meyve Hammadde Stoku bölümünde tutulur; azalan ürün için uyarı alırsınız. Toptancıdan yapılan alımlar gider olarak girilir, böylece ay ay hangi malzemeye ne harcadığınız raporda görünür.",
+      "Fırının elektrik ve doğalgazı, kira, kutu ve ambalaj gibi her ay tekrarlayan giderleri bir kez tanımlarsınız. Gelir ile gider karşılaştırması, nakit akışı ve kâr zarar özeti raporlarda hazırdır."
+     ],
+     "liste": [
+      "Hammadde stoku ve azalan ürün uyarısı",
+      "Toptancı alımları gider olarak",
+      "Sabit gider tanımı",
+      "Kâr zarar ve nakit akışı"
+     ]
+    },
+    {
+     "h2": "Kurum siparişleri, alacak ve mali müşavir",
+     "p": [
+      "Okul, şirket ya da otel gibi düzenli toplu sipariş veren müşterilerin ödemesi çoğu zaman vadelidir. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Kuruma fatura kesmeniz gerekiyorsa fatura panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır. Resmi defter ve beyanname mali müşavirinizde kalır; ay sonunda KDV raporunu ve aylık Excel paketini ona gönderirsiniz."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar listesi",
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu ve aylık Excel paketi",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Fırın muhasebe programı yazarkasa yerine geçer mi?",
+     "Hayır. Yazarkasaya bağlanmaz; satışları, kaporaları, giderleri ve kasayı tutar. Yasal fişi mevcut yazarkasanızdan kesmeye devam edersiniz."
+    ],
+    [
+     "Kaporası alınmış ama teslim edilmemiş pastaları görebilir miyim?",
+     "Evet. Kısmi ödenmiş siparişler kalan tutarlarıyla listelenir; teslim günü kalan ödeme aynı kayda girilir."
+    ],
+    [
+     "Un ve şeker alımlarını nasıl girerim?",
+     "Alımı gider olarak yazar, malzemeyi Hammadde Stoku’na eklersiniz. Gider kaleminin aylık toplamı raporda ayrı görünür."
+    ],
+    [
+     "Kurumlara aylık toplu fatura kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız e-fatura ya da e-arşiv entegratörüne aktarılır. Faturayı entegratörünüz keser."
+    ],
+    [
+     "Birden fazla şubem varsa kasalar ayrı tutulur mu?",
+     "Kasa ve banka hesaplarını kendiniz açarsınız. Her şube için ayrı kasa hesabı açıp satışları ilgili hesaba yazabilirsiniz."
+    ]
+   ]
+  }
+ }
+}

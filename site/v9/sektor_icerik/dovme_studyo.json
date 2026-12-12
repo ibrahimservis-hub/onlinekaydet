@@ -1,0 +1,291 @@
+{
+ "k": "dovme_studyo",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "dövme stüdyosu randevu programı": 0,
+   "dövme randevu programı": 0,
+   "dövmeci programı": 0,
+   "tattoo randevu programı": 0,
+   "dövme stüdyosu programı": 0
+  },
+  "web": {
+   "dövme sitesi": 40,
+   "dövme stüdyosu web sitesi": 0,
+   "dövmeci web sitesi": 0
+  },
+  "muh": {
+   "dövme stüdyosu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "dövme stüdyosu randevu programı",
+   "title": "Dövme Stüdyosu Randevu Programı: Tasarım, Seans, Kapora",
+   "description": "Dövme stüdyosu randevu programı: tasarım görüşmesi, çok seanslı çalışmalar, sanatçı ve koltuk takvimi, kapora, piercing randevusu ve bakım notu.",
+   "h1": "Dövme ve Piercing Stüdyosu Randevu Programı",
+   "lead": "Tasarım görüşmesinden son rötuşa kadar her çalışmayı sanatçı ve koltuk bazında planlayın. Kaporası alınan randevular ve kalan tutarlar kayıtta görünür.",
+   "giris_h2": "Dövme stüdyosunda randevu neden karışık?",
+   "giris": [
+    "Dövme stüdyosunda iş çoğu zaman bir mesajla başlar: “Kolumun iç tarafına şu tarzda bir çalışma istiyorum, fiyat ne olur?” Ardından tasarım görüşmesi yapılır, çizim hazırlanır, kapora alınır ve büyük çalışmalar haftalar arayla birkaç seansa bölünür. Aynı gün kısa bir piercing randevusu, eski bir dövmenin kapatma görüşmesi ve iyileşmesi biten bir çalışmanın rötuşu da gelir. Bu süreç Instagram mesajlarında ve defterde dağınık kalınca hangi çalışmanın kaçıncı seansta olduğu, kaporanın alınıp alınmadığı unutulur.",
+    "OnlineKaydet’in dövme stüdyosu randevu programı her randevuyu müşteri, sanatçı, tarih ve saat, süre ve seans koltuğuyla kaydeder. Randevu “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarından geçer ve ödeme girilmeden kapanmaz. Tasarım görüşmesi, dövme, piercing ve yenileme ayrı iş türleri olarak açılır. Müşterinin kartında tüm seansları, notları ve ödemeleri birlikte durur; çok seanslı bir çalışmanın geçmişini tek ekranda görürsünüz. Bir sonraki seansın tarihini konuşurken önceki seansta neyin bittiğini ve neyin kaldığını notlardan okursunuz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Sanatçı ve koltuk takvimi",
+     "p": [
+      "Her sanatçının tarzı ve takvimi farklıdır; biri ince çizgi çalışır, öteki büyük renkli parçalarla. Günün Randevuları ekranında her sanatçının günü ayrı görünür, Koltuk Takibi hangi koltuğun ne zaman dolu olduğunu gösterir. Dört saatlik bir seansın arasına kısa bir piercing sığıp sığmayacağını süreye bakarak anlarsınız.",
+      "Misafir sanatçı ağırlıyorsanız onu da ekibe ekler, kendi takvimini açarsınız. Her randevuda müşterinin stüdyoyu nereden bulduğu işaretlenir; Instagram, tavsiye ya da web sitesi."
+     ],
+     "liste": [
+      "Sanatçı bazında takvim",
+      "Seans koltuğu doluluğu",
+      "Dakika cinsinden süre",
+      "Tasarım görüşmesi ayrı iş türü",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Çok seanslı çalışma ve kapora",
+     "p": [
+      "Sırt ya da kol gibi büyük çalışmalar birkaç seansa bölünür. Her seans ayrı randevu olarak açılır ve müşterinin kartında sırayla görünür. Kapora tasarım görüşmesinden sonra ilk randevuya girilir; toplam tutar, alınan kapora ve kalan tutar kayıtta yazar.",
+      "Ödemesi eksik kalan çalışmalar borçlu listesinde toplanır. Kapora yakan, yani gelmeyen müşteri Gelmedi olarak işaretlenir ve bir sonraki talebinde bu geçmişi görürsünüz. Para tarafının ayrıntısı [dövme stüdyosu muhasebe programı](/dovme-studyo-muhasebe-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Her seans ayrı randevu",
+      "Kapora ve kalan tutar",
+      "Ödemesi kalan kayıtlar listesi",
+      "Gelmeyen müşteri geçmişi"
+     ]
+    },
+    {
+     "h2": "Müşteri kartı: bölge, renk, cilt notu",
+     "p": [
+      "Dövmenin bölgesi, kullanılan renkler, iğne grubu tercihleri ve sanatçının notu işlem notu olarak kartta birikir. Rötuş için geldiğinde müşterinin önceki seansında ne yapıldığı hemen görünür. İsterseniz bitmiş çalışmanın fotoğrafını karta eklersiniz.",
+      "Kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu ve önceki işlem notuna bakıldığı ayrıca işaretlenir. Piercing randevularında takılan takının türünü de aynı nota yazarsınız."
+     ],
+     "liste": [
+      "Bölge ve renk notu",
+      "Alerji ve hassasiyet sorusu",
+      "İsteğe bağlı çalışma fotoğrafı",
+      "Piercing takısı notu"
+     ]
+    },
+    {
+     "h2": "Hatırlatma, rötuş zamanı ve prim",
+     "p": [
+      "Randevudan bir gün önce hatırlatma mesajı gidebilir; uzun saatlik seanslarda müşterinin geleceğinden emin olmak önemlidir. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gönderilir.",
+      "Tamamlanan seanslardan sanatçı primi ya da payı hesaplanır, kullanılan iğne, mürekkep ve takılar stoktan düşer. Mesaj kanalları için [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Randevu hatırlatma mesajı",
+      "Rötuş için yeni randevu",
+      "Sanatçı bazında prim",
+      "İğne, mürekkep ve takı stoku"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dövme stüdyosu randevu programında tasarım görüşmesi ayrı mı tutulur?",
+     "Evet. Tasarım görüşmesi kendi süresiyle ayrı randevu olarak açılır; ardından dövme seansları ayrı randevular olarak eklenir ve hepsi müşterinin kartında görünür."
+    ],
+    [
+     "Kaporayı nereye girerim?",
+     "Kapora randevunun ödeme kısmına girilir. Toplam tutar ve kalan miktar kayıtta yazar; çalışma bittiğinde kalan tahsil edilir."
+    ],
+    [
+     "Misafir sanatçı için takvim açabilir miyim?",
+     "Evet. Ekibe yeni kişi ekler, yetkisini belirler ve randevularını ona yazarsınız. Primi ya da payı da ayrı hesaplanır."
+    ],
+    [
+     "Piercing takısı satışını stoktan düşebilir miyim?",
+     "Takıları ürün olarak tanımlarsınız; randevuya eklendiğinde stoktan düşer ve tutar kasaya girer."
+    ],
+    [
+     "Programda tasarım çizimi yapılır mı?",
+     "Hayır. Panel randevu, kayıt ve kasa içindir. Çizimi kendi araçlarınızla hazırlar, notunu randevu kaydına yazarsınız; müşterinin kartındaki geçmişte görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "dövme stüdyosu web sitesi",
+   "title": "Dövme Stüdyosu Web Sitesi: Portfolyo ve Danışma Formu",
+   "description": "Dövme stüdyosu web sitesi: sanatçı portfolyoları, piercing ve kapatma bölümleri, danışma randevusu formu, mobil arama düğmesi. Talepler panele düşer.",
+   "h1": "Dövme Stüdyosu Web Sitesi",
+   "lead": "Sanatçılarınızın işlerini gösteren, piercing ve kapatma çalışmalarını anlatan ve danışma talebini telefondan iki dokunuşla alan bir stüdyo sitesi.",
+   "giris_h2": "Dövme sitesi neden Instagram’dan fazlasıdır?",
+   "giris": [
+    "Dövme yaptırmak isteyen biri önce işlere bakar. Instagram bunun için iyidir ama orada aynı sorular her gün tekrar gelir: fiyat ne, kapora var mı, kaç yaşından itibaren yapılıyor, iyileşme sürecinde nelere dikkat etmeliyim, stüdyo nerede. Aramada “ilçe adı ile dövme stüdyosu” yazan kişi de çoğu zaman bir web sitesine düşer. Kendi siteniz bu soruların cevaplarını, sanatçılarınızın tarzını ve danışma yolunu tek yerde toplar; mesaj kutunuzdaki yükü azaltır.",
+    "OnlineKaydet’in dövme stüdyosu web sitesi dövme tasarımı, piercing, kapatma ve yenileme ile danışma randevusu için hazır bölümlerle gelir. Her bölümün metnini, yazı tipini ve görselini panelden siz değiştirirsiniz. Ziyaretçinin bıraktığı danışma talebi [dövme stüdyosu randevu programındaki](/dovme-studyo-randevu-programi.html) listeye düşer; siz uygun sanatçıyı seçip tasarım görüşmesini takvime yazarsınız. Sektörün diğer özellikleri [dövme ve piercing stüdyosu](/sektor-dovme-studyo.html) sayfasında. Temanın renklerini ve yazı tiplerini stüdyonuzun karakterine göre değiştirirsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Sanatçı tanıtımı ve portfolyo",
+     "p": [
+      "Her sanatçının fotoğrafını, çalıştığı tarzı ve seçili işlerini gösterirsiniz: ince çizgi, realistik, geleneksel, yazı. Galeriye kendi çektiğiniz fotoğrafları yüklersiniz; temadaki örnek görseller sizinkilerle değişir.",
+      "Ziyaretçi hangi sanatçının tarzını beğendiğini sayfada görür ve danışma talebinde onu belirtir. Böylece talep doğru kişiye gider, gereksiz yazışma azalır."
+     ],
+     "liste": [
+      "Sanatçı fotoğrafı ve tarzı",
+      "Kendi fotoğraflarınızla portfolyo",
+      "Tarz başlıklarıyla düzen",
+      "Instagram bağlantıları"
+     ]
+    },
+    {
+     "h2": "Piercing, kapatma ve bakım bilgisi",
+     "p": [
+      "Piercing bölümünde yaptığınız bölgeleri ve kullandığınız takı türlerini anlatırsınız. Kapatma ve yenileme bölümünde eski bir dövmenin nasıl değerlendirildiğini, ön görüşmenin neden gerekli olduğunu yazarsınız. Kapatma çalışmalarının önce ve sonra fotoğraflarını, müşterinin izniyle, bu bölümde göstermek güven verir.",
+      "Bakım önerilerini, kapora ve iptal kurallarını, yaş sınırıyla ilgili stüdyo kuralınızı ayrı bir bölümde açıkça yazmak, randevu günü yaşanacak tartışmaları önler. Bu metinlerin hepsi panelden düzenlenir."
+     ],
+     "liste": [
+      "Piercing bölümü",
+      "Kapatma ve yenileme bölümü",
+      "Bakım önerileri sayfası",
+      "Kapora ve iptal kuralları"
+     ]
+    },
+    {
+     "h2": "Danışma formu ve mobil alt çubuk",
+     "p": [
+      "Danışma penceresinde ziyaretçi istediği hizmeti, günü ve saati seçer, adını ve telefonunu yazar. Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur.",
+      "Talep panelde görünür, siz onaylayınca müşteriye onay mesajı gidebilir. Sitede canlı destek sohbetini açarsanız fiyat sorusunu orada karşılarsınız. Gece gelen talepleri sabah tek listeden değerlendirir, uygun sanatçıya yönlendirirsiniz; hiçbir mesaj farklı hesaplar arasında kaybolmaz."
+     ],
+     "liste": [
+      "Hizmet, gün ve saat seçilen form",
+      "Mobil alt çubukta arama ve randevu",
+      "Canlı destek sohbeti",
+      "Talep panele düşer, siz onaylarsınız"
+     ]
+    },
+    {
+     "h2": "Takı ve bakım ürünü satışı, alan adı",
+     "p": [
+      "Piercing takıları ya da dövme bakım kremi satmak isterseniz mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım gelir, stok ve sipariş aynı panelde izlenir.",
+      "Kendi alan adınızı panelden bağlar, KVKK, çerez ve gizlilik metinlerini hazır kullanırsınız. Fiyat seçenekleri için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz; yeni hesaplar ilk 6 ay ücretsizdir. Sayfa başlıklarını ve açıklamalarını ilçenizi ve tarzlarınızı içerecek şekilde kendiniz yazarsınız."
+     ],
+     "liste": [
+      "Takı ve bakım ürünü satışı",
+      "Stok ve sipariş takibi",
+      "Kendi alan adınız",
+      "KVKK, çerez ve gizlilik metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dövme stüdyosu web sitesinde her sanatçının ayrı sayfası olabilir mi?",
+     "Ekip bölümünde her sanatçıyı fotoğrafı, tarzı ve işleriyle ayrı gösterirsiniz. Bölümlerin düzenini ve metnini panelden değiştirirsiniz."
+    ],
+    [
+     "Danışma talebi nasıl gelir?",
+     "Ziyaretçi formda hizmeti, günü ve saati seçip iletişim bilgisini bırakır. Talep panele düşer; siz sanatçıyı seçip tasarım görüşmesini takvime yazarsınız."
+    ],
+    [
+     "Fiyatları sitede yazmak zorunda mıyım?",
+     "Hayır. Dövmede fiyat çoğunlukla tasarıma bağlıdır; “danışmada bilgi verilir” yazabilir ya da piercing gibi sabit işlerin fiyatını gösterebilirsiniz."
+    ],
+    [
+     "Kapora kurallarını nereye yazarım?",
+     "Ayrı bir bölümde ya da sayfada. Metin panelden düzenlenir ve istediğiniz zaman güncellenir."
+    ],
+    [
+     "Siteye kendi alan adımı bağlayabilir miyim?",
+     "Evet, alan adı bağlama panelden yapılır. Sayfa başlıklarını ve açıklamalarını da kendiniz yazarsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "dövme stüdyosu muhasebe programı",
+   "title": "Dövme Stüdyosu Muhasebe Programı: Kapora, Pay ve Kasa",
+   "description": "Dövme stüdyosu muhasebe programı: kapora ve kalan tutar, çok seanslı çalışma tahsilatı, sanatçı payı, iğne ve mürekkep gideri, takı satışı ve kasa.",
+   "h1": "Dövme Stüdyosu Muhasebe ve Kasa Programı",
+   "lead": "Kaporalar, çok seanslı çalışmaların ödemeleri, sanatçı payları ve sarf giderleri tek kasada. Ay sonunda stüdyonun gerçekten ne bıraktığını görürsünüz.",
+   "giris_h2": "Dövme stüdyosunun kasası neden ayrı ilgi ister?",
+   "giris": [
+    "Dövme stüdyosunda ödeme tek seferde gelmez. Tasarım görüşmesinden sonra kapora alınır, büyük çalışmalarda her seans sonunda bir kısım ödenir, piercing ve takı satışı küçük ama sık tutarlarla kasaya girer. Birçok stüdyoda sanatçılar maaş yerine yaptıkları işten pay alır; misafir sanatçılarla farklı oranlar konuşulur. Gider tarafında tek kullanımlık iğne, mürekkep, eldiven, folyo, sterilizasyon malzemesi ve kira vardır. Bunlar defterde tutulunca hangi kaporanın hangi çalışmaya ait olduğu karışır.",
+    "OnlineKaydet’te her ödeme ilgili randevunun içinde alınır; kapora, ara ödeme ve son ödeme aynı müşterinin kartında sırayla görünür. Randevu ödeme alınmadan Tamamlandı olmaz. Takvim tarafı [dövme stüdyosu randevu programı](/dovme-studyo-randevu-programi.html) sayfasında anlatılıyor; bu sayfa tahsilat, pay, gider ve raporlar içindir. Resmi muhasebe mali müşavirinizde kalır; panel ona aylık Excel paketi ve salt okunur erişimle düzenli bir özet verir. Kapora defteri ile kasa defteri ayrı tutulmaz, ikisi tek yerde birleşir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora, ara ödeme ve kalan tutar",
+     "p": [
+      "Kapora ilk randevuya girilir, sonraki seanslarda alınan her ödeme aynı çalışmanın bakiyesini azaltır. Kalan tutar müşterinin kartında ve ödemesi kalan listesinde görünür. Ödemeler nakit, kart ya da havale olarak ayrı kaydedilir.",
+      "Kapora bırakıp gelmeyen müşterinin randevusu Gelmedi olarak işaretlenir; kaporanın ne olacağına stüdyo kuralınıza göre siz karar verirsiniz ve notunu yazarsınız."
+     ],
+     "liste": [
+      "Kapora ilk randevuda",
+      "Seans seans ara ödeme",
+      "Kalan tutar ve borçlu listesi",
+      "Nakit, kart ve havale ayrımı"
+     ]
+    },
+    {
+     "h2": "Sanatçı payı ve misafir sanatçı",
+     "p": [
+      "Pay ya da prim oranını panelden belirlersiniz; ödemesi alınıp tamamlanan randevulardan sanatçı bazında hesaplanır. Oran kişi bazında tanımlandığı için misafir sanatçıya farklı oran verebilirsiniz. Ay sonunda her sanatçının kaç seans yaptığı, ne kadar ciro getirdiği ve ne kadar hak ettiği ekip ekranında listelenir.",
+      "Maaşlı çalışan varsa maaşı gider olarak girilir. Ekip yönetimi için [personel takip programı](/personel-takip-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Sanatçı bazında ciro",
+      "Pay ya da prim oranı",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak"
+     ]
+    },
+    {
+     "h2": "Sarf malzemesi, takı stoku ve giderler",
+     "p": [
+      "İğne, kartuş, mürekkep, eldiven ve folyo gibi sarflar ile piercing takıları Ürün ve Sarf Stoku’nda tutulur. Randevuya eklenen malzeme stoktan düşer, azalan ürün için uyarı alırsınız. Toptan alım gider olarak girilir.",
+      "Kira, elektrik, sterilizasyon hizmeti ve atık bertarafı gibi her ay tekrar eden giderleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, gün sonunda kasa sayımı girersiniz."
+     ],
+     "liste": [
+      "Sarf ve takı stoku",
+      "Azalan ürün uyarısı",
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları"
+     ]
+    },
+    {
+     "h2": "Raporlar ve mali müşavir",
+     "p": [
+      "Kâr zarar, nakit akışı ve KDV raporu panelde hazırdır. Dövme, piercing ve ürün satışından gelen geliri ayrı ayrı görür, aylık hedef girip gerçekleşeni izlersiniz. Banka ekstresini CSV ile içe aktarıp kart ödemelerini eşleştirirsiniz.",
+      "Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim verirsiniz. E-arşiv fatura kesiyorsanız fatura panelde hazırlanır ve entegratörünüze aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "KDV raporu",
+      "Hizmet türüne göre gelir",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dövme stüdyosu muhasebe programı beyanname verir mi?",
+     "Hayır. Günlük kasa, kapora, pay ve gider takibi içindir. Beyanname ve resmi defter mali müşavirinizde kalır."
+    ],
+    [
+     "Birden çok seansa bölünen çalışmanın borcunu nasıl izlerim?",
+     "Toplam tutar ilk randevuya yazılır, her seansta alınan ödeme girilir. Kalan tutar müşterinin kartında ve ödemesi kalan listesinde görünür."
+    ],
+    [
+     "Sanatçıya farklı pay oranı verebilir miyim?",
+     "Pay ya da prim oranını panelden belirlersiniz; tamamlanan randevulardan sanatçı bazında hesaplanır ve ekip ekranında listelenir."
+    ],
+    [
+     "Takı satışını hizmetten ayrı görebilir miyim?",
+     "Evet. Takılar ürün olarak girildiği için raporlarda ürün satışı ile hizmet geliri ayrı görünür."
+    ],
+    [
+     "Sarf malzemesinin ne kadar harcandığını görebilir miyim?",
+     "Randevuya eklenen ve satılan ürünler stoktan düşer; alımları gider olarak girdiğiniz için ay sonunda sarf giderini raporda görürsünüz."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "k": "beyaz_esya",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "beyaz eşya servis programı": 40,
+   "beyaz eşya servis takip programı": 10,
+   "beyaz eşya servisi programı": 0,
+   "beyaz eşya servisi yazılımı": 0,
+   "beyaz eşya teknik servis programı": 0
+  },
+  "web": {
+   "beyaz eşya servisi web sitesi": 0,
+   "beyaz eşya servisi sitesi": 0,
+   "beyaz eşya web sitesi": 0
+  },
+  "muh": {
+   "beyaz eşya servisi muhasebe programı": 0,
+   "beyaz eşya teknik servis muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "beyaz eşya servis programı",
+   "title": "Beyaz Eşya Servis Programı ve Servis Takip Programı",
+   "description": "Beyaz eşya servis programı: çamaşır makinesi, bulaşık makinesi, buzdolabı ve fırın arıza kaydı, seri no, garanti, atölye fişi. İlk 6 ay ücretsiz.",
+   "h1": "Beyaz Eşya Servis Takip Programı",
+   "lead": "Çamaşır makinesinden buzdolabına her arıza bir servis kaydı olur. Cihazın markası, seri numarası, garantisi ve atölyeye alınıp alınmadığı tek ekranda görünür.",
+   "giris_h2": "Beyaz eşya servisinde gün nasıl karışır?",
+   "giris": [
+    "Beyaz eşya servisine gelen çağrılar birbirine benzer ama işler çok farklıdır. “Makine su boşaltmıyor” çoğu zaman pompa filtresinde biten yarım saatlik bir iştir; “buzdolabı soğutmuyor” ise gaz kaçağı, termostat ya da kompresör olabilir ve ikinci ziyaret ister. Rulmanı dağılan çamaşır makinesi atölyeye taşınır, parçası bekleyen bulaşık makinesi günlerce askıda kalır. Bunları defterle ve hafızayla izlediğinizde müşteri “cihazım ne oldu?” diye aradığında cevap bulmak uzun sürer.",
+    "OnlineKaydet’in beyaz eşya servis programında her çağrı bir servis kaydıdır: müşteri, adres, cihaz, arıza, randevu ve teknisyen birlikte durur. Kayıt “Yeni iş, Teknisyen atandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme alınmadan kapanmaz. Hangi cihazın atölyede, hangisinin parça beklediği ayrı görünür. Tahsilat ve parça giderinin ayrıntısı [beyaz eşya servisi muhasebe sayfasında](/beyaz-esya-muhasebe-programi.html). Teknisyen kendi işlerini telefonundan görür; ofis hangi adreste kimin olduğunu ve hangi müşterinin geri dönüş beklediğini tek listeden izler."
+   ],
+   "bolumler": [
+    {
+     "h2": "Arıza kaydı: cihaz türü, marka, seri numarası",
+     "p": [
+      "Müşteri aradığında telefon numarasıyla kartını bulursunuz; evdeki çamaşır makinesi, bulaşık makinesi, buzdolabı ve fırın ayrı cihazlar olarak kartta durur. Arçelik, Beko, Bosch, Siemens, Samsung, LG, Vestel, Profilo ya da Altus gibi markayı katalogdan seçer, modeli ve seri numarasını yazarsınız.",
+      "Arıza “su almıyor”, “su boşaltmıyor”, “kapak açılmıyor”, “hata kodu veriyor” gibi hazır işlerden seçilir; hata kodunu nota yazmak teknisyenin doğru parçayla yola çıkmasını sağlar. Garanti bitiş tarihi girilen cihazda garantili iş ile ücretli onarım baştan ayrılır."
+     ],
+     "liste": [
+      "Müşteri başına birden çok cihaz",
+      "Marka ve model kataloğu, seri numarası",
+      "Hazır arıza türleri ve hata kodu notu",
+      "Garanti bitiş tarihi",
+      "Cihazın tüm servis geçmişi"
+     ]
+    },
+    {
+     "h2": "Evde onarım: kontrol listesi ve deneme çalıştırma",
+     "p": [
+      "Teknisyen kendisine atanan işi telefonundan açar, “Yolda” ve “İşlemde” adımlarını işaretler. Beyaz eşya kontrol listesi kayıtla gelir: elektrik ve priz kontrolü, su giriş ve çıkış hortumları, filtre temizliği, deneme çalıştırma. Deneme yapılmadan işin kapanmaması, aynı hafta geri dönen arızaları azaltır.",
+      "Fotoğraf adımını açtığınızda teknisyen işe başlarken ve bitirirken fotoğraf çeker; cihazın kasasındaki çizik ya da tezgâh altındaki su izi kayda girer. Takılan parça servis formuna yazılır, müşteri ekranda imzalar. Ayrıntı [usta uygulaması](/usta-uygulamasi.html) sayfasında."
+     ],
+     "liste": [
+      "Priz, hortum ve filtre kontrolü",
+      "Deneme çalıştırma maddesi",
+      "İşlem öncesi ve sonrası fotoğraf",
+      "Takılan parça ve müşteri imzası"
+     ]
+    },
+    {
+     "h2": "Atölyeye alınan cihaz ve teslim fişi",
+     "p": [
+      "Rulman, kazan ya da motor kartı gibi işler evde yapılamaz. Servis kaydını atölyeye aldığınızda fiş numarası verilir; cihazın dış durumu, yanında gelen hortum ya da kapak parçası yazılır ve müşteri imzalar. Fiş A4, 80 mm ya da 58 mm termal yazıcıdan çıkar.",
+      "Onardığınız makinenin yan yüzüne cihaz QR etiketi yapıştırabilirsiniz: müşteri bir sonraki arızada etiketi okutur, cihazın garanti durumunu ve servis geçmişini görür, formdan talep bırakır. Cihaz hazır olduğunda kayıt “hazır, teslim bekliyor” olarak görünür, müşteriye mesajla haber verirsiniz. Teslim belgesi için [teslim tutanağı](/teslim-tutanagi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Atölye fiş numarası ve imza",
+      "Dış durum ve yanında gelenler listesi",
+      "Cihaz QR etiketinden servis talebi",
+      "Hazır, teslim bekliyor durumu"
+     ]
+    },
+    {
+     "h2": "Teknisyen dağılımı ve servis sonrası",
+     "p": [
+      "“Günün işleri” ekranında her teknisyenin hangi ilçede, kaç işi olduğu görünür. Buzdolabı gaz işini bilen teknisyene soğutma arızalarını, ankastre montajı yapana fırın ve ocak işlerini verirsiniz. Saha takibinde müşteri telefonunu teknisyenden gizleyebilirsiniz.",
+      "İş bittikten sonra müşteriye servis puanlama mesajı gönderip teknisyeni değerlendirmesini isteyebilirsiniz. Teknisyen bazında tamamlanan iş, puan ve iptaller raporlarda görünür. Akışın özeti [beyaz eşya sektör sayfasında](/sektor-beyaz-esya.html)."
+     ],
+     "liste": [
+      "Teknisyen bazında günlük iş listesi",
+      "Müşteri telefonunu gizleme",
+      "Servis sonrası teknisyen puanlama",
+      "Teknisyen raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Beyaz eşya servis programı ile parça bekleyen işi nasıl takip ederim?",
+     "Kayıt “İşlemde” adımında kalır, notuna beklenen parçayı yazarsınız. Cihaz atölyedeyse atölye listesinde de görünür; parça gelince teknisyen işi kaldığı yerden sürdürür."
+    ],
+    [
+     "Evdeki her cihazı ayrı kaydetmek gerekir mi?",
+     "Önerilir. Çamaşır makinesi ve buzdolabı aynı müşteri kartında ayrı cihaz olur; her birinin servis geçmişi, seri numarası ve garantisi ayrı tutulur."
+    ],
+    [
+     "Atölyeye alınan makine için müşteriye ne veririm?",
+     "Fiş numaralı teslim fişi. Cihazın dış durumu ve yanında gelenler yazılır, müşteri imzalar. Fiş A4 ya da termal yazıcıdan basılır."
+    ],
+    [
+     "Garantili işi ücretli işten nasıl ayırırım?",
+     "Cihaz kaydına garanti bitiş tarihini girersiniz. Servis kaydı açılırken cihazın garantide olup olmadığı görünür."
+    ],
+    [
+     "Teknisyen sahadan ödeme alabilir mi?",
+     "Evet. Teknisyen tutarı ve ödeme şeklini kayda girer; ödeme girilmeden kayıt tamamlanmaz ve tutar kasaya o kayıttan geçer."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "beyaz eşya servisi web sitesi",
+   "title": "Beyaz Eşya Servisi Web Sitesi: Arıza Talep Formlu Hazır Site",
+   "description": "Beyaz eşya servisi web sitesi: cihaz türüne göre hizmet kartları, markalar, arıza talep formu, mobilde arama ve talep düğmesi. Talepler panele düşer.",
+   "h1": "Beyaz Eşya Servisi Web Sitesi",
+   "lead": "Çamaşır makinesi, bulaşık makinesi, buzdolabı ve fırın için ayrı hizmet kartları, markalar ve arıza talep formu hazır gelir. Talep doğrudan servis panelinize düşer.",
+   "giris_h2": "Arızalı makinesiyle siteye gelen kişi neye bakar?",
+   "giris": [
+    "Beyaz eşya servisi arayan kişi genellikle zor durumdadır: makine yarı yıkamada durmuş, mutfakta su birikmiş ya da buzdolabındaki yiyecekler bozulmak üzeredir. Sitenizde önce kendi cihazını arar, sonra bölgesine gelip gelmediğinize ve ne kadar hızlı ulaşabileceğinize bakar. Markasını ve arızasını tanıdığı bir sayfa, ona doğru yere geldiğini hissettirir. Ardından ya arama düğmesine basar ya da kısa bir form doldurur. Bu kararı genellikle bir dakika içinde verir.",
+    "OnlineKaydet’in beyaz eşya servisi teması hizmetleri cihaz türüne göre ayırır, arama ve talep düğmesini ilk ekranda tutar. Formdan gelen talep e-posta kutusunda kaybolmaz; [beyaz eşya servis programındaki](/beyaz-esya-servis-takip-programi.html) talepler listesine düşer. Siz kontrol edip servis kaydına çevirir, teknisyeni ve günü belirlersiniz. Sitenin her bölümü panelden düzenlenir, ayrı bir tasarımcıya ihtiyaç duymazsınız. Talep listesinde müşterinin seçtiği cihaz türü ve yazdığı not da görünür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Cihaz türüne göre hizmet kartları",
+     "p": [
+      "Çamaşır makinesi, bulaşık makinesi, buzdolabı, kurutma makinesi, fırın ve ocak için ayrı kartlar açarsınız. Her kartta o cihazın sık arızalarını yazmak işe yarar: “su almıyor”, “su boşaltmıyor”, “soğutmuyor”, “kapak açılmıyor”. Ziyaretçi kendi şikâyetini görünce doğru yere geldiğini anlar.",
+      "Markalar bölümünde onarımını yaptığınız markaları listelersiniz. Yetkili servisi olmadığınız markada “yetkili servis” ifadesi yerine “bakım ve onarımını yaptığımız markalar” başlığı kullanmanız önerilir."
+     ],
+     "liste": [
+      "Cihaz türü başına hizmet kartı",
+      "Sık arızaların kısa açıklaması",
+      "Markalar bölümü",
+      "Ankastre montaj gibi ek hizmetler"
+     ]
+    },
+    {
+     "h2": "Arıza talep formu",
+     "p": [
+      "Form ad, telefon, adres, cihaz türü, marka ve arıza notunu sorar. Ziyaretçinin ekrandaki hata kodunu yazması, teknisyenin doğru parçayla gelmesini sağlar. Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir.",
+      "Talep panelde müşteri adı ve arızayla listelenir. Kaydı açtıktan sonra müşteriye randevu bilgisini SMS ya da WhatsApp ile gönderebilirsiniz; bunun için kendi sağlayıcınızı panele bağlarsınız. Canlı destek sohbeti kısa soruları yanıtlamanız için sitede durur."
+     ],
+     "liste": [
+      "Cihaz türü ve marka seçimi",
+      "Hata kodu için not alanı",
+      "Mobil alt çubukta arama ve talep",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Güven veren bölümler",
+     "p": [
+      "Hakkımızda bölümünde ekibinizi, kaç araçla çalıştığınızı ve hizmet verdiğiniz ilçeleri anlatırsınız. Galeriye atölyenizin ve yaptığınız işlerin gerçek fotoğraflarını yüklersiniz; temadaki örnek görseller sizinkilerle değişir.",
+      "Sık sorulan sorular bölümünde “servis ücreti nasıl hesaplanır?”, “parça orijinal mi?” gibi soruları kendiniz cevaplarsınız. İletişim bölümünde harita ve çalışma saatleri yer alır; KVKK ve çerez metinleri hazır gelir."
+     ],
+     "liste": [
+      "Hakkımızda ve hizmet bölgesi",
+      "Kendi fotoğraflarınızla galeri",
+      "Düzenlenebilir sık sorulan sorular",
+      "KVKK, çerez ve yasal metinler"
+     ]
+    },
+    {
+     "h2": "Yedek parça ve ikinci el satışı",
+     "p": [
+      "Filtre, hortum, kapak contası ya da yenilenmiş cihaz satıyorsanız mağaza bölümünü açarsınız. Ürün sayfası, sepet, Hesabım ve sipariş takibi gelir; stok azaldığında uyarı alırsınız, kargo durumu panelde görünür.",
+      "Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölümün yazısı, yazı tipi ve görseli panelden değişir. Kendi alan adınızı bağlar, sayfa başlıklarını SEO alanlarından düzenlersiniz. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Parça ve yenilenmiş cihaz satışı",
+      "Stok uyarısı ve kargo takibi",
+      "Her bölüm panelden düzenlenir",
+      "Kendi alan adı ve sayfa başlıkları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Beyaz eşya servisi web sitesinde her cihaz için ayrı sayfa olabilir mi?",
+     "Hizmetler bölümünde her cihaz türü için ayrı kart açarsınız; başlığı, açıklaması ve görseli panelden düzenlenir."
+    ],
+    [
+     "Ziyaretçi hata kodunu nereye yazar?",
+     "Talep formundaki not alanına. Kod talep kaydıyla birlikte panelde görünür, teknisyen yola çıkmadan okur."
+    ],
+    [
+     "Sitedeki talep otomatik servis kaydı olur mu?",
+     "Talep panelde ayrı listede durur. Siz kontrol edip servis kaydına çevirir, teknisyen ve randevu atarsınız."
+    ],
+    [
+     "Yetkili servis olmadan marka logosu kullanabilir miyim?",
+     "Onarımını yaptığınız markaları listeleyebilirsiniz. Yetkili olmadığınız markada “yetkili servis” ifadesini kullanmamanız önerilir."
+    ],
+    [
+     "Sitede yedek parça satabilir miyim?",
+     "Evet. Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir; stok panelden izlenir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "beyaz eşya servisi muhasebe programı",
+   "title": "Beyaz Eşya Servisi Muhasebe Programı: Kasa ve Parça Takibi",
+   "description": "Beyaz eşya servisi muhasebe programı: işçilik ve parça tahsilatı, teknisyenin sahadan getirdiği nakit, parçacı ödemeleri, giderler ve KDV özeti.",
+   "h1": "Beyaz Eşya Servisi Muhasebe ve Kasa Programı",
+   "lead": "Teknisyenin sahada aldığı nakit, kartla ödenen onarım, parçacıya borç ve atölye giderleri tek kasada. Gün sonunda hangi parayı kimden beklediğinizi görürsünüz.",
+   "giris_h2": "Beyaz eşya servisinde para nerede kaybolur?",
+   "giris": [
+    "Beyaz eşya servisinde paranın büyük kısmı sahada alınır. Teknisyen pompa değiştirir, işçiliği nakit alır, akşam ofise gelir; arada bir kartla ödeme, bir havale sözü, bir de “parayı yarın veririm” diyen müşteri vardır. Parça tarafında yan sanayi ile orijinal parça arasında fiyat farkı büyüktür, parçacıya borç vadeli birikir. Ay sonunda hangi işin kâr bıraktığını bulmak, bu kalemler ayrılmadan mümkün olmaz. Gün sonunda kasayı saymak da işin parçasıdır.",
+    "OnlineKaydet’te tahsilat servis kaydının içinde yapılır: yedek parça ve işçilik kalemleri ayrı yazılır, ödeme girilmeden kayıt tamamlanmaz. Teknisyenin hangi kayıttan ne topladığı kayıt kayıt görünür; akşam kasa sayımıyla eldeki parayı paneldeki toplamla karşılaştırırsınız. Kaydın saha tarafı [beyaz eşya servis programı](/beyaz-esya-servis-takip-programi.html) sayfasındadır. Bu sayfa paranın tarafını anlatır: kalan tutarlar, parçacıya borç, atölye ve araç giderleri, müşavire giden aylık özet. Hepsi aynı kasa ve aynı raporlar üzerinden izlenir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Parça ve işçilik ayrı kalem",
+     "p": [
+      "Her servis kaydında yedek parça ve işçilik iki ayrı kalemdir. Takılan rezistans ya da kapak kilidi parça kalemine, teknisyenin emeği işçilik kalemine yazılır. Raporlarda iki kalemin toplamı ayrı görünür; parça satışından mı, servis ücretinden mi kazandığınızı anlarsınız.",
+      "Müşteri nakit, kart ya da havale ile öder. Eksik ödemede kalan tutar kayıtta durur, müşteri borçlu müşteriler listesine girer. Kurumsal müşterilerin ve site yönetimlerinin alacakları cari yaşlandırma raporunda kaç gündür beklediğiyle görünür."
+     ],
+     "liste": [
+      "Yedek parça ve işçilik kalemleri",
+      "Nakit, kart ve havale",
+      "Kalan tutar ve borçlu müşteri listesi",
+      "Ödeme alınmadan kayıt kapanmaz",
+      "Alacak yaşlandırma"
+     ]
+    },
+    {
+     "h2": "Teknisyenin sahadan getirdiği para",
+     "p": [
+      "Her ödeme hangi kayıtta, hangi teknisyen tarafından ve hangi şekilde alındıysa öyle kaydedilir. Akşam teknisyen nakdi teslim ettiğinde kasa sayımı yaparsınız; fark varsa hangi kayıttan kaynaklandığını kayıt listesinden bulursunuz.",
+      "Kasa, banka ve POS hesaplarını ayrı tutar, nakdi bankaya yatırdığınızda virmanla aktarırsınız. Tahsilat belgesi gerektiğinde [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasındaki şablonu kullanabilirsiniz."
+     ],
+     "liste": [
+      "Kayıt bazında tahsilat",
+      "Kasa sayımı",
+      "Kasa, banka ve POS hesapları",
+      "Virman"
+     ]
+    },
+    {
+     "h2": "Parçacı, nakliye ve atölye giderleri",
+     "p": [
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Vadeli çek ya da senet verdiyseniz portföyde vadesiyle görünür. Banka ekstresini CSV olarak içe aktarmak, havale ödemelerini tek tek aramadan eşleştirmenizi sağlar.",
+      "Atölye kirası, nakliye aracının yakıtı ve sigortası, teknisyen maaşları sabit gider olarak tanımlanır. Kâr-zarar ve nakit akışı raporu ay ay görünür; bütçe ekranında aylık ciro hedefi koyup gerçekleşeni izlersiniz."
+     ],
+     "liste": [
+      "Tedarikçi ödemeleri gider olarak",
+      "Çek ve senet vadesi",
+      "Banka ekstresi (CSV) içe aktarma",
+      "Sabit gider, kâr-zarar, nakit akışı",
+      "Bütçe ve hedef"
+     ]
+    },
+    {
+     "h2": "Müşavir, KDV ve e-fatura",
+     "p": [
+      "Panel resmi muhasebenin yerine geçmez; defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz. Kapattığınız ayı dönem kilidiyle korursunuz.",
+      "E-fatura ya da e-arşiv kullanıyorsanız fatura servis kaydından hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi",
+      "Entegratöre fatura aktarımı"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Beyaz eşya servisi muhasebe programında teknisyenin topladığı parayı nasıl görürüm?",
+     "Her ödeme kayda, ödeme şekline ve teknisyene bağlı girilir. Gün sonunda kayıt listesinden teknisyen bazında tahsilatı görür, kasa sayımıyla karşılaştırırsınız."
+    ],
+    [
+     "Orijinal parça ile muadil parçanın kârını ayırabilir miyim?",
+     "Parça kalemine adı ve fiyatıyla yazılır; alım fiyatını gider olarak girdiğinizde aradaki fark raporlarda görünür."
+    ],
+    [
+     "Site yönetimi gibi sonradan ödeyen müşteriyi nasıl izlerim?",
+     "Kalan tutar kayıtta durur ve müşteri borçlu listesine girer. Alacak yaşlandırma raporu kaç gündür beklediğini gösterir."
+    ],
+    [
+     "Parçacıya borcumu panelden takip edebilir miyim?",
+     "Ayrı bir tedarikçi defteri yok; alımları gider olarak, vadeli ödemeleri çek-senet portföyünde vadesiyle izlersiniz."
+    ],
+    [
+     "Mali müşavirim panele girebilir mi?",
+     "Ona yalnız okuyabileceği, süreli bir erişim bağlantısı verirsiniz. İsterseniz aylık Excel paketini de gönderirsiniz."
+    ]
+   ]
+  }
+ }
+}

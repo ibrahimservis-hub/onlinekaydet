@@ -1,0 +1,296 @@
+{
+ "k": "muhasebe",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "mali müşavir programı": 110,
+   "mali müşavir müşteri takip programı": 0,
+   "muhasebe bürosu programı": 0,
+   "mali müşavir iş takip programı": 0,
+   "muhasebe bürosu müşteri takip programı": 0
+  },
+  "web": {
+   "mali müşavir sitesi": 70,
+   "mali müşavir web sitesi": 50,
+   "muhasebe bürosu web sitesi": 0,
+   "muhasebeci web sitesi": 0
+  },
+  "muh": {
+   "mali müşavir tahsilat takip programı": 0,
+   "muhasebe bürosu kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "mali müşavir programı",
+   "title": "Mali Müşavir Programı: Mükellef, Dönem ve İş Takibi",
+   "description": "Mali müşavir programı: mükellef dosyaları, dönem bazında evrak, beyanname ve müşteri onayı adımları, sorumlu personel ve hatırlatma mesajı. İlk 6 ay ücretsiz.",
+   "h1": "Mali Müşavir Müşteri ve İş Takip Programı",
+   "lead": "Her mükellefin her dönemi ayrı dosya: evrak geldi mi, beyanname hazır mı, müşteri onayladı mı. Muhasebe büroları için hazır kurulur, ilk 6 ay ücretsiz.",
+   "giris_h2": "Mali müşavir programı büroda neyi takip eder?",
+   "giris": [
+    "Muhasebe bürosunun takvimi beyanname günlerine göre döner. Ayın ilk günlerinde faturalar, banka dökümleri ve kart slipleri beklenir; bir kısmı zamanında gelir, bir kısmı için mükellef defalarca aranır. KDV ve muhtasar beyannameleri, bordrolar ve geçici vergi dönemleri üst üste biner. Hangi mükellefin evrakı eksik, hangisinin beyannamesi hazır ama onay bekliyor, kimin işi hangi personelde, çoğu büroda bir Excel tablosunda ya da duvar takviminde izlenir. OnlineKaydet’in mali müşavir programı bu tabloyu dönem bazında dosyalara çevirir.",
+    "Her mükellef için her dönem bir dosya açılır ve dosya beş adımda ilerler: Evrak alındı, İşlemde, Beyanname, Müşteri onayı ve Tamamlandı. Dosyada müşteri, sorumlu personel, açılış tarihi, konu / iş türü, hedef tarih ve dönem alanları vardır. Şirket kuruluşu, beyanname, bordro, danışmanlık ve belge teslimi gibi iş türleri hazır gelir. Panel resmi beyannameyi göndermez; beyanname adımı işin büroda hangi aşamada olduğunu gösterir. Büronuzun kendi tahsilatı [muhasebe bürosu kasa ve tahsilat](/muhasebe-muhasebe-programi.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Dönem dosyası: evrak alındı, işlemde, beyanname",
+     "p": [
+      "Ay başında her mükellef için o dönemin dosyasını açar, “Dönem” alanına ayı ya da çeyreği yazarsınız. Evrak geldikçe dosya “Evrak alındı” adımına geçer, kayıtlar işlenirken “İşlemde”, beyanname hazırlandığında “Beyanname” adımında durur. Listede hangi mükellefte hangi adımın beklediği tek bakışta görülür; hedef tarihi yaklaşan ama hâlâ evrak bekleyen dosyaları ayırmak kolaylaşır.",
+      "Belgeler kontrol listesi her dosyada aynıdır: sözleşme imzalandı, gerekli evraklar tamam, teslim tutanağı. Mükelleften aldığınız asıl belgeleri geri verirken [teslim tutanağı](/teslim-tutanagi.html) hazırlayabilirsiniz. Eksik belgeyi dosya notuna yazarsınız; personel değişse bile neyin beklendiği bilinir."
+     ],
+     "liste": [
+      "Dönem alanıyla aylık ve üç aylık dosyalar",
+      "Beş adımlı iş akışı",
+      "Belgeler kontrol listesi",
+      "Dosya notu ve eksik evrak bilgisi",
+      "Adım geçmişi: kim, ne zaman değiştirdi"
+     ]
+    },
+    {
+     "h2": "Müşteri onayı ve bilgilendirme mesajları",
+     "p": [
+      "Beyanname hazırlandığında tutarı mükellefe bildirip onay almak çoğu büroda telefonla yapılır. Dosya “Müşteri onayı” adımına geldiğinde mükellefe hazır mesaj şablonuyla bilgi gönderebilirsiniz; metni büronuzun üslubuna göre değiştirirsiniz. Onay geldiğinde dosya “Tamamlandı” adımına geçer.",
+      "Evrak hatırlatması da aynı yolla gider. Mesajlar kendi SMS sağlayıcınız (Netgsm, Verimor gibi), WhatsApp ya da e-posta bağlantınızla gönderilir; Türkçe karakterli mesajın kaç SMS’e bölüneceği yazarken görünür."
+     ],
+     "liste": [
+      "Müşteri onayı adımı",
+      "Düzenlenebilir hazır mesaj metinleri",
+      "SMS, WhatsApp ve e-posta",
+      "SMS parça sayısı yazarken görünür"
+     ]
+    },
+    {
+     "h2": "Personel, sorumlu ve iş yükü",
+     "p": [
+      "Büroda her mükellefin bir sorumlusu vardır; stajyer evrakı işler, müşavir kontrol eder. Dosya açılırken sorumlu seçilir, gerektiğinde iş başka personele devredilir. “Günün Görüşmeleri” takviminde mükellef ziyaretleri ve randevular sorumlu kişiyle birlikte görünür.",
+      "Dosya listesinde personelin adıyla arama yaptığınızda onun üzerindeki dosyalar sıralanır; beyanname döneminde kimin üzerinde kaç dosya biriktiği bellidir ve iş yükünü dengelemek kolaylaşır. Müşteri yolculuğu raporu yeni müşterilerin büroya nereden geldiğini gösterir."
+     ],
+     "liste": [
+      "Dosya başına sorumlu personel",
+      "Günün Görüşmeleri takvimi",
+      "Personel adıyla dosya arama",
+      "İş türü raporu",
+      "Ekip üyesi ve yetki"
+     ]
+    },
+    {
+     "h2": "OnlineKaydet kullanan mükellefler için salt okunur bağlantı",
+     "p": [
+      "Mükellefiniz işini OnlineKaydet panelinde yürütüyorsa evrak beklemeniz gerekmez. Mükellef size salt okunur bir erişim bağlantısı verir; gelir, gider, KDV raporu ve kasa hareketlerine kendi tarayıcınızdan bakarsınız. Ay sonunda aylık Excel paketini indirip kendi kayıtlarınıza işlersiniz.",
+      "Bu bağlantıdan hiçbir kayıt değiştirilemez; mükellef dilediği zaman kapatır. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında. Büronuzun sitesinden gelen yeni müşteri talepleri de panelin İletişim Mesajları bölümüne düşer; sitenin tarafı [mali müşavir sitesi](/muhasebe-web-sitesi.html) sayfasında."
+     ],
+     "liste": [
+      "Salt okunur erişim bağlantısı",
+      "Gelir, gider ve KDV raporu",
+      "Aylık Excel paketi",
+      "Mükellef bağlantıyı dilediğinde kapatır"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mali müşavir programı beyannameyi gönderir mi?",
+     "Hayır. Beyanname adımı büroda işin hangi aşamada olduğunu gösterir; beyannameyi kullandığınız muhasebe yazılımı ve resmi sistem üzerinden gönderirsiniz."
+    ],
+    [
+     "Her ay her mükellef için ayrı dosya mı açılır?",
+     "Dönem bazında açmanız önerilir: dosyadaki “Dönem” alanı ayı ya da çeyreği gösterir. Böylece aynı mükellefin geçmiş dönemleri müşterinin kayıtlarında sırayla durur."
+    ],
+    [
+     "Mükellef evrakını geç getirirse ne yaparım?",
+     "Dosya “Evrak alındı” adımına geçmemişse listede beklediği görünür. Mükellefe hazır hatırlatma mesajı gönderir, eksik belgeyi dosya notuna yazarsınız."
+    ],
+    [
+     "Şirket kuruluşu gibi tek seferlik işler nasıl izlenir?",
+     "Konu / iş türü olarak şirket kuruluşu seçilir, hedef tarih yazılır. Sözleşme ve evrak kontrolü aynı listeden işaretlenir; iş bittiğinde dosya kapanır."
+    ],
+    [
+     "Yeni müşterilerin büroya nereden geldiğini görebilir miyim?",
+     "Evet. Müşteri yolculuğu raporu yeni müşterilerin hangi kanaldan, örneğin sitedeki formdan mı telefonla mı geldiğini gösterir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "mali müşavir sitesi",
+   "title": "Mali Müşavir Sitesi ve Muhasebe Bürosu Web Sitesi",
+   "description": "Mali müşavir sitesi: hizmetler, büro ve ekip tanıtımı, şirket kuruluşu ve muhasebe teklif formu, mobil arama düğmesi, KVKK metinleri. İlk 6 ay ücretsiz.",
+   "h1": "Mali Müşavir Web Sitesi",
+   "lead": "Hizmetleriniz, büro ve ekip tanıtımı, adresiniz ve teklif formu hazır gelen muhasebe bürosu sitesi. Yeni mükellef talepleri doğrudan büronuzun paneline düşer.",
+   "giris_h2": "Mali müşavir sitesine kim, ne için girer?",
+   "giris": [
+    "Muhasebe bürosunun sitesine gelen kişi çoğunlukla yeni bir işe başlamak üzeredir: şahıs şirketi açmak isteyen bir esnaf, limited şirket kuracak iki ortak, internetten satışa başlayan biri ya da muhasebecisini değiştirmek isteyen bir işletme sahibi. Hepsinin sorusu benzerdir: bu büro hangi işleri yapıyor, nerede, benim işletmem için nasıl teklif alırım. OnlineKaydet’in mali müşavir sitesi bu sorulara ilk ekranda cevap verecek şekilde kurulur; hizmetler, büro tanıtımı ve teklif formu öne çıkar.",
+    "Site büronuzun paneline bağlıdır. Teklif ya da görüşme talebi e-postada kaybolmaz; [mali müşavir programındaki](/muhasebe-musteri-takip-programi.html) İletişim Mesajları bölümüne düşer. Talebi okuyup görüşme gününü belirler, uygun gördüğünüzde yeni müşteri için dosya açar ve sorumlu personeli atarsınız. Müşteri yolculuğu raporu, ay sonunda sitenin büroya kaç talep getirdiğini izlemenize yardım eder. Beyanname dönemine yaklaşırken sitedeki duyuru çubuğuna kısa bir hatırlatma koymak da panelden birkaç dakikalık iştir; mükellefleriniz siteye girdiğinde son evrak teslim gününü görür."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler: defter, beyanname, bordro, kuruluş",
+     "p": [
+      "Hizmet bölümünde büronuzun yaptığı işleri ayrı kartlarda anlatırsınız: şirket kuruluşu, defter tutma ve beyanname, bordro ve personel işlemleri, e-dönüşüm geçişinde destek, danışmanlık. Her kartın metnini kendi büronuza göre yazar, yapmadığınız işi kaldırırsınız.",
+      "Ziyaretçinin en çok merak ettiği konulara kısa cevaplar eklemek için sık sorulan sorular bölümü vardır: şahıs şirketi mi limited mi, kuruluş için hangi belgeler gerekir, büroyla nasıl çalışılır. Sayfa başlıkları ve arama motoru açıklamaları panelde ayrı alanlardır; büro adı ve şehirle doldurursunuz."
+     ],
+     "liste": [
+      "Hizmet kartları ve açıklamaları",
+      "Sık sorulan sorular bölümü",
+      "Sayfa başlığı ve açıklama alanları",
+      "Yapmadığınız hizmeti tek tıkla kaldırma"
+     ]
+    },
+    {
+     "h2": "Teklif formu: işletme türü ve iş hacmi",
+     "p": [
+      "Muhasebe ücreti işletmenin türüne, çalışan sayısına ve aylık fatura hacmine göre değişir. Teklif formuna bu soruları koyarsınız: şahıs mı şirket mi, kaç çalışan var, ayda yaklaşık kaç fatura kesiliyor. Formdaki alanları panelden değiştirir, gereksiz olanı kaldırırsınız.",
+      "Gelen talep panelde bu bilgilerle listelenir; görüşmeye hazırlıklı girersiniz. Teklifi yazılı vermek isterseniz [fiyat teklifi şablonu](/fiyat-teklifi-sablonu.html) ile PDF hazırlayabilirsiniz. Mobil görünümde altta sabit bir çubuk vardır: arama düğmesi ve teklif düğmesi."
+     ],
+     "liste": [
+      "İşletme türü, çalışan ve fatura sayısı soruları",
+      "Form alanları panelden düzenlenir",
+      "Talepler panelde tek listede",
+      "Mobil alt çubukta arama ve teklif düğmesi"
+     ]
+    },
+    {
+     "h2": "Büro ve ekip tanıtımı",
+     "p": [
+      "Mükellef parasını ve belgelerini emanet edeceği kişiyi tanımak ister. Hakkımızda bölümünde büronun kuruluşunu ve çalışma şeklini, ekip bölümünde mali müşavirlerin ve personelin fotoğrafını, unvanını ve oda sicil bilgisini paylaşırsınız.",
+      "İletişim bölümünde adres, harita ve çalışma saatleri yer alır. Canlı destek sohbetini açarsanız ziyaretçinin kısa soruları panelde görünür. Menü, alt bilgi ve mobil menü dahil her bölümün yazısı, yazı tipi ve görseli panelden değişir."
+     ],
+     "liste": [
+      "Hakkımızda ve çalışma şekli",
+      "Müşavir ve personel kartları",
+      "Adres, harita ve çalışma saatleri",
+      "Canlı destek sohbeti (isteğe bağlı)"
+     ]
+    },
+    {
+     "h2": "Yasal metinler ve alan adı",
+     "p": [
+      "Mükellefle çalışan bir büro kişisel veriyi yoğun işler; sitede KVKK aydınlatma metni, çerez bildirimi ve diğer yasal metinler hazır gelir, büronuzun unvanıyla güncellenir. Formdan gelen bilgiler yalnızca büronuzun panelinde durur.",
+      "Kendi alan adınızı panelden bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları için [mali müşavir ve muhasebe](/sektor-muhasebe.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "KVKK, çerez ve yasal metinler",
+      "Kendi alan adınızla yayın",
+      "Büro unvanı ve iletişim alt bilgide",
+      "Örnek metinler sizin metninizle değişir"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mali müşavir sitesinde ücret listesi yayınlamam gerekir mi?",
+     "Hayır. Ücret işletmeye göre değiştiği için çoğu büro teklif formunu tercih eder; isterseniz başlangıç ücretlerini hizmet kartlarına yazabilirsiniz."
+    ],
+    [
+     "Teklif formunda hangi sorular olur?",
+     "Ad, telefon, işletme türü, çalışan sayısı ve aylık fatura hacmi gibi alanlar hazır gelir. Alanları panelden değiştirir, ekler ya da kaldırırsınız."
+    ],
+    [
+     "Teklif talepleri nereye gelir?",
+     "Büronuzun paneline. Talep bilgileriyle listelenir; görüşme sonrası yeni müşteri için dosya açar, sorumlu personeli atarsınız."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Evet. Hizmet metinleri, ekip kartları, fotoğraflar ve iletişim bilgileri panelden değişir; kaydettiğiniz anda sitede görünür."
+    ],
+    [
+     "Mükellef siteden belge gönderebilir mi?",
+     "Sitedeki form talep ve iletişim içindir. Düzenli belge akışını yine kendi yönteminizle sürdürürsünüz; mükellef OnlineKaydet kullanıyorsa raporlarına salt okunur bağlantıyla bakabilirsiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "mali müşavir tahsilat takip programı",
+   "title": "Mali Müşavir Tahsilat Takip Programı ve Büro Kasası",
+   "description": "Mali müşavir tahsilat takip programı: aylık muhasebe ücreti, kuruluş ve bordro ücreti, geciken alacak, büro giderleri, kâr zarar. İlk 6 ay ücretsiz.",
+   "h1": "Muhasebe Bürosu Kasa ve Tahsilat Programı",
+   "lead": "Aylık muhasebe ücretleri, kuruluş ve bordro ücretleri, geciken mükellef ödemeleri ve büro giderleri tek kasada. Kimin kaç aydır ödemediği listede görünür.",
+   "giris_h2": "Muhasebe bürosunun kendi kasası neden ayrı tutulmalı?",
+   "giris": [
+    "Mali müşavir başkalarının hesabını kuruşu kuruşuna tutar, kendi bürosunun alacağı ise çoğu zaman bir deftere ya da hafızaya kalır. Aylık muhasebe ücretleri ay ay birikir; bazı mükellefler düzenli öder, bazıları üç ayı birden getirir, bazıları da işi bıraktıktan sonra borcunu unutur. Bunun yanında şirket kuruluşu, bordro, danışmanlık ve tek seferlik işler için alınan ücretler vardır. Hangi mükellefin ne kadar borcu olduğunu bilmeden büronun gerçek gelirini görmek zordur.",
+    "Panel büronun resmi defteri değildir; onu zaten kendi muhasebe yazılımınızda tutuyorsunuz. Burada amaç günlük tahsilatı ve kasayı izlemektir: her dosyanın hizmet bedeli ve masraf kalemleri vardır, alınan ödeme nakit, kart ya da havale olarak dosyaya bağlanır, kalan tutar dosyada görünür. Dönem dosyalarının iş akışı [mali müşavir programı](/muhasebe-musteri-takip-programi.html) sayfasında; bu sayfa yalnızca büronun para tarafını anlatır. Ay sonunda büronun kendi gelir gider tablosu da buradan çıkar."
+   ],
+   "bolumler": [
+    {
+     "h2": "Aylık muhasebe ücreti ve geciken alacak",
+     "p": [
+      "Her dönem dosyasına o ayın muhasebe ücretini hizmet bedeli olarak yazarsınız; bordro hazırladığınız mükellefte bordro ücreti ayrı kalem olur. Ödeme geldiğinde dosyaya eklenir; ödenmeyen tutar dosyada kalır. Böylece mükellefin hangi aylarının ödendiği, hangilerinin beklediği müşterinin kayıtlarında sırayla görünür.",
+      "Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Mükellefe nazik bir hatırlatma mesajı göndermek için hazır şablonu düzenleyebilirsiniz."
+     ],
+     "liste": [
+      "Dosya başına aylık ücret ve bordro ücreti",
+      "Ödenen ve bekleyen aylar müşterinin kayıtlarında",
+      "Ödemesi kalan kayıtlar listesi",
+      "Düzenlenebilir ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Tek seferlik işler ve masraf yansıtma",
+     "p": [
+      "Şirket kuruluşu, adres değişikliği ya da danışmanlık gibi işlerde ücret bir kez alınır. Bu işler kendi dosyasında hizmet bedeli olarak yazılır, mükellef adına ödenen noter, ticaret sicil ya da kargo masrafları “Malzeme / masraf” kalemine girer. İş kapanırken mükelleften ne kadar alınacağı dosyada toplanmış olur.",
+      "Mükellefin çeki ya da senedi ile ödediği durumlar da olur. Çek-senet portföyünde vadesi, bankası ve durumu izlenir; tahsil edildiğinde ilgili hesaba geçer."
+     ],
+     "liste": [
+      "Kuruluş ve danışmanlık ücreti",
+      "Mükellef adına yapılan masraf kalemi",
+      "Çek-senet portföyü",
+      "Dosya kapanışında toplam tutar"
+     ]
+    },
+    {
+     "h2": "Büro giderleri, kasa ve banka",
+     "p": [
+      "Büronun giderleri belli kalemlerde toplanır: personel maaşları, kira ve aidat, muhasebe yazılımı lisansları, e-imza ve mali mühür yenilemeleri, meslek odası aidatı, kırtasiye. Her ay tekrarlanan giderleri sabit gider olarak bir kez tanımlarsınız.",
+      "Nakit kasa, banka hesapları ve kart tahsilatı ayrı hesaplarda durur; hesaplar arası virman ve kasa sayımı yapılır. Banka ekstresini CSV olarak içe aktarıp gelen havaleleri dosyalarla eşleştirirsiniz."
+     ],
+     "liste": [
+      "Maaş, kira, lisans ve aidat giderleri",
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları",
+      "Virman ve kasa sayımı",
+      "Banka ekstresi (CSV) içe aktarma"
+     ]
+    },
+    {
+     "h2": "Kâr zarar, bütçe ve kendi defteriniz",
+     "p": [
+      "Ay sonunda gelir ve gider karşılaştırması, kâr zarar özeti ve nakit akışı hazırdır. Yıl başında büro için bütçe ve tahsilat hedefi koyar, yıl içinde nerede olduğunuzu izlersiniz. KDV raporu ve aylık Excel paketi, büronun kendi kayıtlarını işlerken elinizin altındadır.",
+      "Serbest meslek makbuzunu kullandığınız e-SMM uygulamasından kesmeye devam edersiniz; e-fatura kullanıyorsanız fatura panelde hazırlanıp anlaştığınız entegratöre aktarılır. Kapattığınız ayı dönem kilidiyle sabitlersiniz."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "Bütçe ve tahsilat hedefi",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mali müşavir tahsilat takip programı resmi defterin yerine geçer mi?",
+     "Hayır. Büronun resmi kayıtlarını kendi muhasebe yazılımınızda tutmaya devam edersiniz. Panel günlük tahsilatı, mükellef borcunu ve büro kasasını izlemek içindir."
+    ],
+    [
+     "Aylık ücreti her ay elle mi yazacağım?",
+     "Her dönem dosyasını açarken ücreti hizmet bedeli olarak girersiniz. Dosya açmak zaten iş takibinin parçası olduğu için ayrıca bir tahakkuk defteri tutmanız gerekmez."
+    ],
+    [
+     "Birden çok ayı birden ödeyen mükellefi nasıl işlerim?",
+     "Ödemeyi ilgili dönem dosyalarına bölerek girersiniz; her dosyanın kalan tutarı sıfırlanır, kasa ve banka toplamları buna göre güncellenir."
+    ],
+    [
+     "Mükellef adına yaptığım harcamaları nasıl geri isterim?",
+     "Noter, ticaret sicil ya da kargo gibi masrafları dosyanın masraf kalemine yazarsınız. Dosyanın toplamında ücretle birlikte görünür ve kalan tutara eklenir."
+    ],
+    [
+     "Serbest meslek makbuzu panelden kesilir mi?",
+     "Hayır. Makbuzu e-SMM uygulamanızdan kesersiniz; panel ödemeyi dosyaya bağlar ve kasayı tutar."
+    ]
+   ]
+  }
+ }
+}

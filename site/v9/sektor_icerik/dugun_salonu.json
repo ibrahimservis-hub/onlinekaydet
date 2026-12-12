@@ -1,0 +1,200 @@
+{
+ "k": "dugun_salonu",
+ "tip": "menu",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "düğün salonu web sitesi": 10,
+   "düğün salonu sitesi": 10,
+   "düğün salonu web sitesi yapımı": 0
+  },
+  "muh": {
+   "düğün salonu programı": 20,
+   "düğün salonu muhasebe programı": 0,
+   "düğün salonu ön muhasebe programı": 0,
+   "düğün salonu kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "düğün salonu web sitesi",
+   "title": "Düğün Salonu Web Sitesi: Tarih Sorgulama ve Salon Görme Formu",
+   "description": "Düğün salonu web sitesi: tarih sorgulama, salon görme randevusu, düğün, nişan ve kına paketleri, salon fotoğrafları ve harita. Talepler panele düşer.",
+   "h1": "Düğün Salonu Web Sitesi",
+   "lead": "Tarih sorgulama, salon görme randevusu, düğün, nişan ve kına paketleri ile salon galerisi hazır gelir. Gelen talep doğrudan salonunuzun paneline düşer.",
+   "giris_h2": "Düğün salonu arayan çift sitede ne arar?",
+   "giris": [
+    "Salon arayan bir çift önce tarihe bakar: istedikleri cumartesi boş mu? Sonra salonun kaç kişi aldığını, yemekli mi kokteyl mi olduğunu, otopark ve gelin odası bulunup bulunmadığını sorar. Bu sorular telefonda ve mesajda tek tek cevaplanınca hangi çiftin hangi tarihi sorduğu karışır, salonu görmeye gelecek aileler unutulur. OnlineKaydet’in düğün salonu web sitesi bu bilgileri ilk ekranda verir ve tarih sorgusunu bir forma bağlar.",
+    "Site, salonunuzun yönetim paneline bağlıdır. Tarih sorgusu ya da salon görme talebi, ailenin seçtiği gün ve yazdığı notla panele düşer; siz Salon Takibi ekranında o günün dolu olup olmadığına bakıp aileye dönersiniz. Telefonla sorulan tarihleri de aynı listeye yazdığınızda, hangi aileye hangi gün için söz verdiğiniz tek yerde kalır. Talebin sözleşmeye ve etkinlik gününe kadarki yolu [rezervasyon programı sayfasında](/dugun-salonu-siparis-rezervasyon-programi.html) anlatılıyor. Düğün salonları için hazır gelen diğer ekranlar [düğün salonu sayfasında](/sektor-dugun-salonu.html) bir arada."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tarih sorgulama formu",
+     "p": [
+      "Formda aile etkinlik türünü (düğün, nişan, kına, söz, sünnet) ve istediği tarihi seçer, adını ve telefonunu yazar. Yaklaşık davetli sayısını ve ikinci tarih seçeneğini not alanına ekler; sezonun dolu haftalarında bu çok işe yarar.",
+      "Dolu tarihler sitede kendiliğinden kapanmaz. Talep panele düşer, siz takvimde salonun o günkü durumuna bakarsınız. Aynı salona aynı gün iki etkinlik yazılmaya çalışılırsa panel çakışmayı gösterir."
+     ],
+     "liste": [
+      "Etkinlik türü ve tarih seçimi",
+      "Davetli sayısı için not alanı",
+      "İkinci tarih için not alanı",
+      "Salon bazında çakışma kontrolü",
+      "Talepler panelde tek listede"
+     ]
+    },
+    {
+     "h2": "Salon görme randevusu",
+     "p": [
+      "Çoğu aile karar vermeden önce salonu yerinde görmek ister. Salon görme bölümünde aile uygun olduğu gün ve saati seçer; talep panelinize düşer, siz kayda çevirdiğinizde dosya ilk adım olan “Salon gezme” ile açılır. Hangi ailenin ne zaman geleceği ve onlarla kimin ilgileneceği kayıtta durur.",
+      "Hafta sonu ziyaretleri yoğun olur. Randevuları sorumlu kişiye atadığınızda, gelen aileyi karşılayacak kişi kendi listesini görür."
+     ],
+     "liste": [
+      "Gün ve saat seçilen ziyaret formu",
+      "Kayıt “Salon gezme” adımıyla açılır",
+      "Sorumlu kişiye atama",
+      "Hatırlatma mesajı (sağlayıcı bağlanınca)"
+     ]
+    },
+    {
+     "h2": "Düğün, nişan ve kına paketleri",
+     "p": [
+      "Yemekli düğün, kokteyl, nişan ve kına gecesi için hazırladığınız paketleri ayrı kartlarda anlatırsınız: menü içeriği, süsleme, ses ve ışık, gelin odası, ikram. Fiyat yazmak ya da “tarih ve kişi sayısına göre teklif” demek size kalmış.",
+      "Salon fotoğraflarını ve önceki organizasyonlardan kareleri galeriye siz yüklersiniz. Birden fazla salonunuz varsa her biri için kapasite, oturma düzeni ve fotoğraflarla ayrı bölüm açarsınız."
+     ],
+     "liste": [
+      "Paket kartları ve içerikleri",
+      "Fiyat ya da teklif seçeneği",
+      "Salon bazında kapasite ve fotoğraf",
+      "Kendi fotoğraflarınızla galeri"
+     ]
+    },
+    {
+     "h2": "Konum, otopark ve mobil görünüm",
+     "p": [
+      "Davetliler de siteye bakar: adres, harita, otopark bilgisi ve ulaşım. Bu bilgiler iletişim bölümünde durur; mobil görünümde altta sabit çubukta arama ve tarih sorgulama düğmesi bulunur.",
+      "Her bölümün yazısı, yazı tipi ve görseli panelden değişir, istemediğiniz bölümü kapatırsınız. Kendi alan adınızı bağlarsınız. Paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Harita, adres ve otopark bilgisi",
+      "Mobil alt çubukta arama ve tarih sorgulama",
+      "Her bölüm panelden düzenlenir",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Dolu tarihleri sitede gösterebilir miyim?",
+     "Tarihler sitede kendiliğinden kapanmaz. Aile tarihi sorar, siz panelde salonun takvimine bakıp cevap verirsiniz."
+    ],
+    [
+     "İki salonum var, site ikisini de anlatır mı?",
+     "Evet. Her salon için kapasite, fotoğraf ve açıklamayla ayrı bölüm açarsınız; panelde de salonlar ayrı kaynak olarak takip edilir."
+    ],
+    [
+     "Kına ve sünnet organizasyonu da yapıyorum, nasıl gösteririm?",
+     "Her biri için ayrı paket kartı eklersiniz. Tarih sorgulama formunda etkinlik türü olarak da seçilebilir."
+    ],
+    [
+     "Salon görmek isteyen aileler nereye kaydedilir?",
+     "Talepleri panelinize düşer; kayda çevirdiğinizde dosya “Salon gezme” adımıyla açılır. Ziyaretten sonra aile karar verirse aynı dosya kapora adımına geçer."
+    ],
+    [
+     "Sitede telefon numaramız görünür mü?",
+     "Arama düğmesi numaranızı taşır; ziyaretçi tek dokunuşla arar. Adres ve harita iletişim bölümünde yer alır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "düğün salonu muhasebe programı",
+   "title": "Düğün Salonu Muhasebe Programı: Kapora, Senet ve Giderler",
+   "description": "Düğün salonu muhasebe programı: kapora, kaporası alınmamış rezervasyonlar, senetli ödemeler, organizasyon giderleri ve sezon nakit akışı. İlk 6 ay ücretsiz.",
+   "h1": "Düğün Salonu Muhasebe ve Kasa Programı",
+   "lead": "Kapora, düğünden önce kalan ödeme, senetler, dışarıdan alınan hizmetler ve salon giderleri tek kasada. Hangi dosyada ne kadar alacağınız kaldığını tek listede görürsünüz.",
+   "giris_h2": "Düğün salonunda para hangi sırayla gelir?",
+   "giris": [
+    "Düğün salonunda para aylar öncesinden gelmeye başlar. Çift salonu gezer, tarihi tutmak için kapora verir, düğüne kadar kalan tutarı parça parça ya da senetle öder, bazı aileler son ödemeyi düğün günü yapar. Gider tarafında yemek ve ikram malzemesi, dışarıdan çağrılan orkestra ve süsleme, garson ücreti, elektrik, kira ve bakım vardır. Yaz sezonu dolu, kış ayları sakin geçtiği için yazın gelen paranın kışa nasıl yeteceğini önceden görmek gerekir.",
+    "OnlineKaydet’te her organizasyon bir dosyadır: “Salon gezme, Kapora, Hazırlık, Etkinlik günü, Kapandı” adımlarından geçer. Kapora ve sonraki her ödeme aynı dosyaya girer, kalan tutar dosyada durur. Düğünden bir hafta önce hangi ailenin ne kadar ödemesi kaldığını aramadan, dosya dosya bakmadan görürsünüz. Salonun sitesi ve tarih sorgulama formu [düğün salonu web sitesi sayfasında](/dugun-salonu-web-sitesi.html) anlatılıyor. Düğün salonları için hazır gelen bütün ekranlar [düğün salonu sayfasında](/sektor-dugun-salonu.html) bir arada duruyor."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora ve kaporası alınmamış rezervasyonlar",
+     "p": [
+      "Tarih tutulduğunda alınan kapora dosyaya nakit, kart ya da havale olarak girilir. Söz verilmiş ama kaporası henüz gelmemiş rezervasyonlar ayrı bir filtreyle listelenir; bu liste sezon başında boş görünen ama aslında söz verilmiş tarihleri yakalamanızı sağlar.",
+      "Dosyada sözleşmenin imzalandığı ve gerekli evrakın tamamlandığı Belgeler listesinde işaretlenir. Sözleşmesi imzalanmadan kapora alınmış dosya böylece gözden kaçmaz."
+     ],
+     "liste": [
+      "Kapora dosyaya ödeme şekliyle girer",
+      "Kaporası alınmamış rezervasyon filtresi",
+      "Sözleşme imzalandı işareti",
+      "Kalan tutar dosyada görünür"
+     ]
+    },
+    {
+     "h2": "Taksitli ödeme ve senetler",
+     "p": [
+      "Kalan tutarı birkaç parçada ödeyen ailenin her ödemesi aynı dosyaya eklenir; ne kadar ödendiği ve ne kadar kaldığı tek bakışta görünür. Ödemesi tamamlanmamış dosyalar kalan tutarlarıyla ödemesi kalan kayıtlar listesinde görünür.",
+      "Senetle ya da çekle ödeme alıyorsanız her senet vadesi ve tutarıyla portföye girer; tahsil edildiğinde kasaya ya da bankaya işlenir. Ayrıntı [çek ve senet takibi](/cek-senet-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Parça parça ödeme aynı dosyada",
+      "Ödemesi kalan kayıtlar listesi",
+      "Senet ve çek portföyü",
+      "Tahsilat kasaya ya da bankaya işlenir"
+     ]
+    },
+    {
+     "h2": "Hizmet kalemleri ve organizasyon masrafları",
+     "p": [
+      "Her dosyada iki tür kalem vardır: aileye sattığınız hizmetler (salon, menü, süsleme, ses ve ışık) ve organizasyon için yaptığınız masraflar (dışarıdan gelen orkestra, çiçek, pasta, ekstra garson). İkisi ayrı yazıldığı için bir düğünün size ne bıraktığını dosyanın içinde görürsünüz.",
+      "Masa örtüsü, sandalye giydirme ve süsleme malzemesi Ekipman ve Malzeme Stoku bölümünde tutulur. Kira, elektrik, doğalgaz ve kadrolu personel maaşı sabit gider olarak bir kez tanımlanır."
+     ],
+     "liste": [
+      "Hizmet kalemleri ve malzeme masrafları ayrı",
+      "Dosya bazında gelir ve masraf",
+      "Ekipman ve malzeme stoku",
+      "Sabit gider tanımı"
+     ]
+    },
+    {
+     "h2": "Sezon planı, raporlar ve mali müşavir",
+     "p": [
+      "Nakit akışı raporu kasaya giren ve çıkan parayı ay ay gösterir; yazın gelen kaporaların kış aylarının sabit giderlerini ne kadar karşıladığını buradan izlersiniz. Bütçe ve hedef ekranında sezon için koyduğunuz gelir hedefini gerçekleşenle karşılaştırırsınız.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Aylık Excel paketini gönderir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz. Fatura gerekiyorsa panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır."
+     ],
+     "liste": [
+      "Nakit akışı raporu",
+      "Bütçe ve hedef",
+      "KDV raporu",
+      "Aylık Excel paketi ve müşavir erişimi",
+      "Fatura entegratörünüze aktarılır"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Düğün salonu muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Kapora, ödeme, senet ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Kaporası gelmemiş tarihleri nasıl görürüm?",
+     "Rezervasyon listesinde “kaporası alınmamış” filtresini açarsınız. Söz verilmiş ama ödemesi gelmemiş tarihler orada listelenir."
+    ],
+    [
+     "Bir düğünün bana ne bıraktığını görebilir miyim?",
+     "Evet. Dosyada hizmet kalemleri ve organizasyon masrafları ayrı yazıldığı için ikisinin farkını dosyanın içinde görürsünüz."
+    ],
+    [
+     "Düğün iptal olursa kapora nasıl kaydedilir?",
+     "Dosya “İptal” durumuna alınır. Kaporayı iade ettiyseniz iade tutarını gider olarak yazarsınız; iade etmediyseniz tahsilat kayıtta kalır."
+    ],
+    [
+     "Senetlerin vadesini takip edebilir miyim?",
+     "Evet. Her senet vadesi, tutarı ve aileyle birlikte portföyde durur; tahsil edildiğinde kasaya ya da bankaya işlenir."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "k": "fotografci",
+ "tip": "cekim",
+ "kelimeler": {
+  "prog": {},
+  "web": {
+   "fotoğrafçı sitesi": 320,
+   "fotoğrafçı web sitesi": 20,
+   "fotoğrafçı web sitesi yapımı": 0,
+   "fotoğraf stüdyosu web sitesi": 0
+  },
+  "muh": {
+   "fotoğrafçı programı": 260,
+   "fotoğraf stüdyosu programı": 10,
+   "fotoğrafçı muhasebe programı": 0,
+   "fotoğrafçı ön muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "web": {
+   "karar": "zengin",
+   "hedef": "fotoğrafçı sitesi",
+   "title": "Fotoğrafçı Sitesi: Portfolyo, Paketler ve Çekim Tarihi Formu",
+   "description": "Fotoğrafçı sitesi: kategorili portfolyo galerisi, düğün, dış çekim ve ürün çekimi paketleri, çekim tarihi sorgulama formu. Talepler panelinize düşer.",
+   "h1": "Fotoğrafçı ve Video Prodüksiyon Web Sitesi",
+   "lead": "Kategorili portfolyo, çekim paketleri ve çekim tarihi sorgulama formu hazır gelir. Gelen talep doğrudan stüdyonuzun paneline düşer.",
+   "giris_h2": "Fotoğrafçı seçen kişi sitede neye bakar?",
+   "giris": [
+    "Fotoğrafçı arayan kişi önce işinize bakar: düğün karelerinin ışığı, dış çekimdeki renkler, ürün fotoğraflarındaki temizlik. Beğenirse ikinci adımda paketleri ve fiyat aralığını, üçüncü adımda istediği tarihin boş olup olmadığını merak eder. Instagram işinizi gösterir ama paket içeriği, albüm seçenekleri ve tarih sorusu orada mesaj kutusunda, onlarca sorunun arasında kaybolur. OnlineKaydet’in fotoğrafçı sitesi bu üç adımı sırayla verir: portfolyo, paketler ve tarih formu.",
+    "Site, stüdyonuzun yönetim paneline bağlıdır. Tarih formundan gelen talep, seçilen çekim türü, gün ve müşterinin notuyla panelinize düşer; siz takvimde o günün dolu olup olmadığına bakıp dönüş yaparsınız. Instagram’dan ya da telefonla sorulan tarihleri de aynı listeye yazdığınızda, hangi çifte hangi gün için söz verdiğiniz tek yerde kalır. Anlaşma olunca talep dosyaya çevrilir ve teklif, çekim, düzenleme, teslim adımlarından geçer; bu yolculuk [rezervasyon programı sayfasında](/fotografci-rezervasyon-programi.html) anlatılıyor. Fotoğrafçılar için hazır gelen bütün ekranlar [fotoğrafçı sayfasında](/sektor-fotografci.html) bir arada."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kategorili portfolyo galerisi",
+     "p": [
+      "Düğün, nişan, dış çekim, hamile ve yenidoğan, portre, ürün çekimi ve kurumsal çekim gibi kategorilerde ayrı galeriler açarsınız. Ziyaretçi yalnız ilgilendiği işi görür; ürün fotoğrafı için gelen bir marka, düğün karelerinin arasında kaybolmaz.",
+      "Fotoğrafları kendi çekimlerinizden yüklersiniz; temadaki örnek görseller sizinkilerle değişir. Video işleriniz varsa video bölümünde kısa tanıtım ve sosyal medya hesaplarınıza bağlantı verirsiniz."
+     ],
+     "liste": [
+      "Kategoriye göre ayrı galeriler",
+      "Kendi fotoğraflarınızla değişen görseller",
+      "Video ve sosyal medya bağlantıları",
+      "Her galeri panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Çekim paketleri ve albüm seçenekleri",
+     "p": [
+      "Düğün hikâyesi, dış çekim, nişan ya da ürün çekimi paketlerinin içeriğini ayrı kartlarda yazarsınız: çekim süresi, teslim edilecek fotoğraf sayısı, albüm ve video seçenekleri. Fiyat yazmak ya da “tarih ve kapsama göre teklif” demek sizin tercihinizdir.",
+      "Ürün çekimi yapan stüdyolar için ayrı bir kurumsal bölüm açabilirsiniz; e-ticaret firmaları ürün adedi ve fon rengi gibi bilgileri talep formunun not alanına yazar."
+     ],
+     "liste": [
+      "Paket kartları ve içerikleri",
+      "Albüm ve video seçenekleri",
+      "Fiyat ya da teklif seçeneği",
+      "Kurumsal ve ürün çekimi bölümü"
+     ]
+    },
+    {
+     "h2": "Çekim tarihi sorgulama formu",
+     "p": [
+      "Formda ziyaretçi çekim türünü ve istediği günü seçer, adını ve telefonunu yazar; mekânı ya da şehri not alanına ekler. Düğün fotoğrafçısı için en önemli bilgi tarihtir; aynı güne iki düğün almamak için talebi takviminize bakarak cevaplarsınız. Dolu tarih sitede kendiliğinden kapanmaz.",
+      "Talebin hangi kanaldan geldiği kayda yazılır. Ay sonunda işlerinizin ne kadarının siteden, ne kadarının Instagram’dan ya da tavsiyeyle geldiğini müşteri kaynağı raporunda görürsünüz."
+     ],
+     "liste": [
+      "Çekim türü ve gün seçimi",
+      "Talepler panelde tek listede",
+      "Müşterinin nereden geldiği kaydedilir",
+      "Onay mesajı (sağlayıcı bağlanınca)"
+     ]
+    },
+    {
+     "h2": "Telefonda büyük görünen fotoğraflar",
+     "p": [
+      "Fotoğrafçı sitesine gelenlerin çoğu telefondan bakar. Fotoğraflar ekran genişliğine göre büyür, altta sabit çubukta arama ve tarih sorma düğmesi bulunur. İletişim bölümünde stüdyo adresi ve harita yer alır.",
+      "Menü, mobil menü, alt bilgi ve her bölümün yazısı, yazı tipi ve görseli panelden değişir. Kendi alan adınızı bağlarsınız. Paketler için [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve tarih sorma",
+      "Stüdyo adresi ve harita",
+      "Her bölüm panelden düzenlenir",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Fotoğrafçı sitesine kaç fotoğraf yükleyebilirim?",
+     "Galerileri kategori kategori doldurursunuz. Sayfanın hızlı açılması için her galeride en güçlü karelerinizi seçmenizi öneririz."
+    ],
+    [
+     "Dolu tarihler sitede görünür mü?",
+     "Hayır. Ziyaretçi tarihi sorar, siz takviminize bakıp cevap verirsiniz. Böylece aynı güne iki çekim yazılmaz."
+    ],
+    [
+     "Ürün çekimi için ayrı sayfa açabilir miyim?",
+     "Evet. Kurumsal ve ürün çekimi için ayrı bölüm açar, kendi galerisi ve talep formuyla gösterirsiniz."
+    ],
+    [
+     "Fiyatları sitede yazmak zorunda mıyım?",
+     "Hayır. Her paket kartında fiyat göstermeyi ya da teklif istemeyi ayrı ayrı seçersiniz."
+    ],
+    [
+     "Video prodüksiyon da yapıyorum, site bunu anlatır mı?",
+     "Evet. Video bölümünde klip, tanıtım ve düğün filmi gibi işlerinizi anlatır, sosyal medya hesaplarınıza bağlantı verirsiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "fotoğrafçı muhasebe programı",
+   "title": "Fotoğrafçı Muhasebe Programı: Kapora, Albüm ve Ekip Gideri",
+   "description": "Fotoğrafçı muhasebe programı: düğün kaporası, albüm teslimindeki kalan ödeme, baskı ve asistan masrafı, ekipman gideri ve kurumsal alacak tek panelde.",
+   "h1": "Fotoğrafçı ve Stüdyo Muhasebe Programı",
+   "lead": "Tarih tutma kaporası, çekim günü ödemesi, albüm teslimindeki kalan tutar, baskı masrafı ve ekipman gideri tek kasada izlenir.",
+   "giris_h2": "Fotoğrafçının parası neden aylara yayılır?",
+   "giris": [
+    "Bir düğün çekiminde para üç parçada gelir: tarih tutulurken kapora, çekim günü bir ödeme, albüm teslim edilirken kalan tutar. Albüm bazen düğünden iki üç ay sonra hazırlanır, kalan ödeme de o zamana kayar. Bu arada albüm baskısı, ikinci kameraman ya da asistan ücreti, yol ve konaklama, dron kirası gibi masraflar o işe aittir. Stüdyo kirası, ekipman taksiti ve yazılım abonelikleri ise her ay ödenir. Bunlar ayrı tutulmazsa yazın çok iş yapıp kışın nakitsiz kalmak kolaydır.",
+    "OnlineKaydet’te her iş bir dosyadır ve “Teklif, Çekim planı, Çekim, Düzenleme, Teslim” adımlarından geçer. Kapora ve sonraki her ödeme aynı dosyaya girer, dosyada kalan tutar her zaman görünür. Albüm teslimine gelen çiftin ne kadar ödemesi kaldığını eski mesajları karıştırmadan bilirsiniz. Sitedeki tarih formu ve portfolyo [fotoğrafçı sitesi sayfasında](/fotografci-web-sitesi.html) anlatılıyor; fotoğrafçılar için hazır gelen bütün ekranlar [fotoğrafçı sayfasında](/sektor-fotografci.html) bir arada duruyor. Bu sayfa işin para tarafını anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora, çekim günü ve albüm teslimi ödemesi",
+     "p": [
+      "Tarih tutulduğunda alınan kapora dosyaya nakit, kart ya da havale olarak girilir. Çekim günü alınan ödeme ve albüm tesliminde alınan kalan tutar aynı dosyaya eklenir; çiftin ne kadar ödediğini ve ne kadar kaldığını dosyayı açınca görürsünüz.",
+      "Teslim tutanağı dosyadaki Belgeler listesinde işaretlenir; albümü kime, hangi tarihte teslim ettiğiniz kayıtta kalır. Tutanak örneği için [teslim tutanağı](/teslim-tutanagi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kapora ve kalan tutar aynı dosyada",
+      "Nakit, kart, havale ayrımı",
+      "Sözleşme ve teslim tutanağı işareti",
+      "Kalan ödemesi olan dosyalar ödemesi kalan listesinde"
+     ]
+    },
+    {
+     "h2": "İşe ait masraflar: baskı, asistan, yol",
+     "p": [
+      "Her dosyada iki tür kalem vardır: çifte ya da firmaya sattığınız hizmet (çekim, video, albüm) ve o iş için yaptığınız masraf (albüm baskısı, ikinci kameraman, asistan, yol, konaklama, ekipman kirası). İkisi ayrı yazıldığı için bir düğünün size ne bıraktığını dosyanın içinde görürsünüz.",
+      "Albüm, kutu ve baskı malzemesi Ekipman ve Albüm Stoku bölümünde tutulur; azalan ürün için uyarı alırsınız."
+     ],
+     "liste": [
+      "Hizmet kalemleri ve masraflar ayrı",
+      "Dosya bazında kalan kazanç",
+      "Albüm ve baskı malzemesi stoku",
+      "Azalan ürün uyarısı"
+     ]
+    },
+    {
+     "h2": "Ekipman, stüdyo ve aylık giderler",
+     "p": [
+      "Stüdyo kirası, elektrik, internet ve yazılım abonelikleri sabit gider olarak bir kez tanımlanır. Kamera, lens ya da ışık alımını gider olarak yazarsınız; taksitli aldıysanız her taksiti ödediğiniz ay gider olarak girersiniz.",
+      "Nakit akışı raporu, kaporaların ve kalan ödemelerin hangi aylarda geldiğini, giderlerin hangi aylarda çıktığını gösterir. Bütçe ve hedef ekranında sezon için koyduğunuz gelir hedefini gerçekleşenle karşılaştırırsınız."
+     ],
+     "liste": [
+      "Sabit gider tanımı",
+      "Ekipman alımı gider olarak",
+      "Nakit akışı raporu",
+      "Bütçe ve hedef",
+      "Kâr zarar özeti"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteriler, fatura ve mali müşavir",
+     "p": [
+      "Ürün ve kurumsal çekim yaptığınız firmalar çoğu zaman vadeli öder. Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz.",
+      "Firmaya fatura gerekiyorsa panelde hazırlanır ve anlaştığınız e-fatura entegratörüne aktarılır. Resmi defter ve beyanname mali müşavirinizde kalır; aylık Excel paketini ve KDV raporunu gönderir ya da müşavirinize salt okunur erişim verirsiniz."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar listesi",
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu ve aylık Excel paketi",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Fotoğrafçı muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Kapora, tahsilat, masraf ve alacak takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Albümü teslim edilmemiş ama kalan ödemesi olan işleri görebilir miyim?",
+     "Evet. Kalan ödemesi olan dosyalar ödemesi kalan kayıtlar listesinde tutarlarıyla görünür; dosyayı açtığınızda işin “Düzenleme” ya da “Teslim” adımında olduğunu görürsünüz."
+    ],
+    [
+     "İkinci kameramana ödediğim ücret nereye yazılır?",
+     "O düğünün dosyasına masraf kalemi olarak yazılır. Böylece işin size bıraktığı tutar dosyada doğru görünür."
+    ],
+    [
+     "Kamera taksitlerini nasıl girerim?",
+     "Her taksiti ödediğiniz ayda gider olarak yazarsınız. Nakit akışı raporunda hangi ay ne kadar ekipman gideri çıktığı görünür."
+    ],
+    [
+     "Düğün iptal olursa kapora ne olur?",
+     "Dosya “İptal” durumuna alınır. Kaporayı iade ettiyseniz iade tutarını gider olarak yazarsınız; sözleşmenize göre iade etmediyseniz tahsilat kayıtta kalır."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "k": "ozel_ders",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "özel ders takip programı": 50,
+   "özel ders programı": 30,
+   "özel ders öğrenci takip programı": 0,
+   "özel ders takip uygulaması": 0,
+   "özel öğretmen programı": 0
+  },
+  "web": {
+   "özel ders sitesi": 70,
+   "özel ders web sitesi": 0
+  },
+  "muh": {
+   "özel ders muhasebe": 10,
+   "özel ders muhasebe programı": 0,
+   "özel ders ödeme takibi": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "özel ders takip programı",
+   "title": "Özel Ders Takip Programı: Öğrenci, Konu ve Ders Saati",
+   "description": "Özel ders takip programı: öğrenci ve veli bilgisi, ders saati takvimi, işlenen konu ve ödev notu, online ders, devam ve ödeme takibi tek panelde.",
+   "h1": "Özel Ders ve Mentörlük Takip Programı",
+   "lead": "Birebir ve online dersler, öğrencinin konu ilerlemesi, ders saatleri, devam durumu ve ödemeler aynı panelde. Özel ders veren öğretmenler ve mentörler için.",
+   "giris_h2": "Özel ders veren öğretmenin haftası neye benzer?",
+   "giris": [
+    "Özel ders veren bir öğretmenin haftası parça parçadır: pazartesi akşam 8. sınıf bir öğrenciye LGS matematiği, salı online bir üniversite adayına fizik, çarşamba bir yetişkine KPSS hazırlık, cumartesi sabah iki kardeşe ödev desteği. Her öğrencide nerede kalındığı, hangi konunun eksik olduğu, bir sonraki derste ne yapılacağı ve ayın kaç dersinin ödendiği akılda tutulmaya çalışılır. Ders iptal edilip başka güne alındığında not defteri ile telefon takvimi birbirini tutmaz.",
+    "OnlineKaydet’in özel ders takip programında her öğrenci bir kayıt olarak açılır ve Ön kayıt, Görüşme, Kayıt yapıldı, Eğitim sürüyor, Tamamlandı adımlarından geçer. İlk tanışma dersi “Görüşme” adımında kalır, devam kararı verilirse kayıt ilerler. Kayıtta ad soyad, veli ya da yakını, eğitmen, başlangıç tarihi, program ve seviye-grup alanları bulunur. Program alanına dersi ve hedef sınavı, seviye alanına sınıfını yazarsınız. Ders almayı bırakan öğrenci “Ayrıldı” olarak ayrılır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Ders saatleri ve günün dersleri",
+     "p": [
+      "“Günün Dersleri” ekranında o gün kimin, saat kaçta, hangi dersi aldığı görünür. Birden fazla öğretmenle çalışan bir özel ders bürosunda her öğretmenin günü ayrı listelenir; “Ders Takibi” hangi saatlerin dolu olduğunu gösterir.",
+      "Dersten bir gün önce öğrenciye ya da veliye hatırlatma mesajı göndermek için hazır şablon vardır. Kendi SMS sağlayıcınızı ya da WhatsApp bağlantınızı ekleyerek gönderirsiniz; ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Öğretmen bazında günlük ve haftalık ders",
+      "Yüz yüze ve online dersler aynı takvimde",
+      "Ders hatırlatma mesajı",
+      "Ders kaydırırken boş saat görünür"
+     ]
+    },
+    {
+     "h2": "İşlenen konu, ödev ve hedef",
+     "p": [
+      "Her dersin ardından öğrencinin kartındaki yoklama satırına tarih ve “Geldi” işaretiyle birlikte kısa bir not düşersiniz: işlenen konu, verilen ödev, zorlandığı başlık. Bir sonraki derse başlamadan önce kartı açar, kaldığınız yeri görürsünüz.",
+      "Deneme sınavı sonuçları, veliyle yapılan görüşmeler ve hedef okul gibi bilgiler not alanında birikir. Sınav dönemi yaklaştığında öğrencinin yıl boyunca hangi konuları çalıştığını tek ekranda görürsünüz."
+     ],
+     "liste": [
+      "Ders başına konu ve ödev notu",
+      "Deneme ve görüşme notları",
+      "Hedef sınav program alanında",
+      "Öğrencinin tüm geçmişi tek kartta"
+     ]
+    },
+    {
+     "h2": "İptal, telafi ve devam durumu",
+     "p": [
+      "Öğrenci haber vererek gelemiyorsa yoklama satırında İzinli, habersiz gelmediyse Gelmedi işaretlenir. Liste ekranında devamsızlık gün sayısı görünür, “3+ devamsızlık” filtresi derslerini sık aksatan öğrencileri gösterir.",
+      "Yaz tatilinde ara veren öğrencinin durumu Donduruldu yapılır; eylülde tekrar Aktif olduğunda geçmişi kartında durur. Sınavını veren öğrenci Mezun olarak ayrılır, bir sonraki yıl kardeşi geldiğinde veli bilgisi elinizdedir."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli",
+      "3+ devamsızlık filtresi",
+      "Donduruldu ve Mezun durumları",
+      "Telafi tarihi not alanında"
+     ]
+    },
+    {
+     "h2": "Ders ücreti ve sitede yayınlanan dersler",
+     "p": [
+      "Aylık ya da paket ders ücreti taksit satırlarıyla izlenir: vade, tutar, ödendi. Liste ekranı kalan borcu ve geciken ödemeyi gösterir; paranın tarafı [özel ders muhasebe programı](/ozel-ders-muhasebe-programi.html) sayfasında.",
+      "Verdiğiniz dersler ücret, süre ve gün-saat bilgisiyle sitenizdeki “Programlarımız” sayfasında yayınlanır. Öğrenci takibine dair pratik öneriler [özel derste öğrenci ve ders takibi](/blog-ozel-ders-ogrenci-ve-ders-takibi.html) yazısında."
+     ],
+     "liste": [
+      "Aylık ya da paket ders ücreti",
+      "Kalan borç ve geciken ödeme",
+      "Dersler sitede yayında ya da taslak",
+      "Kayıt ödeme alınmadan kapanmaz"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Özel ders takip programını tek başına çalışan öğretmen kullanabilir mi?",
+     "Evet. Tek öğretmen olarak kullanırsınız; ileride ekibe öğretmen eklediğinizde dersler kişiye atanır."
+    ],
+    [
+     "Online dersin bağlantısını panel oluşturur mu?",
+     "Hayır, görüntülü görüşme bağlantısı oluşturmaz. Kullandığınız platformun bağlantısını dersin notuna ya da hatırlatma mesajına eklersiniz."
+    ],
+    [
+     "Velinin de bilgilendirilmesini nasıl sağlarım?",
+     "Veli adı ve telefonu öğrenci kaydında durur. Ders hatırlatması ya da ödeme mesajını veliye gönderebilirsiniz."
+    ],
+    [
+     "Ders paketinden kaç ders kaldığını görebilir miyim?",
+     "Yoklama satırları her dersi tarihiyle tutar; paketteki ders sayısından düşerek kalanı not alanında izlersiniz."
+    ],
+    [
+     "Mentörlük görüşmeleri için de uygun mu?",
+     "Evet. Mentörlük programını ayrı program olarak tanımlar, görüşmeleri aynı takvimde ve notlarla tutarsınız."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "özel ders sitesi",
+   "title": "Özel Ders Sitesi: Öğretmenin Kendi Web Sitesi ve Ders Talebi",
+   "description": "Kendi özel ders sitesi: branş ve dersler, online ders, sınav hazırlık, öğretmen özgeçmişi, ilk ders talep formu ve mobil arama düğmesi. Talepler panele düşer.",
+   "h1": "Özel Ders Web Sitesi",
+   "lead": "Branşınız, verdiğiniz dersler, online ders seçeneği ve ilk ders talep formu hazır gelen kişisel özel ders sitesi. Talepler doğrudan panelinize düşer.",
+   "giris_h2": "Kendi özel ders siteniz neden işe yarar?",
+   "giris": [
+    "Özel ders arayan veli ya da öğrenci, öğretmeni çoğunlukla tavsiyeyle bulur; ama tavsiye edilen ismi mutlaka internette arar. Karşısına yalnızca bir ilan sitesindeki kısa profil çıkarsa öğretmenin kim olduğunu, hangi okullarda ders verdiğini, nasıl çalıştığını ve ücretini anlamak zorlaşır. Kendi adınızla açılan bir özel ders sitesi bu soruları sizin anlatımınızla cevaplar: branşınız, tecrübeniz, ders düzeniniz, online seçenek ve hangi sınavlara hazırladığınız aynı sayfada durur.",
+    "OnlineKaydet’in özel ders web sitesi birebir özel ders, online ders, sınav hazırlık ve ders takibi bölümleriyle gelir. Site panelinize bağlıdır; ziyaretçinin bıraktığı ilk ders talebi [özel ders takip programındaki](/ozel-ders-kayit-takip-programi.html) talepler listesine düşer. Siz öğrenciyi ya da veliyi arar, seviyesini konuşur ve uygun gün belirlersiniz. Talep kendiliğinden derse dönüşmez; kimi öğrenci olarak alacağınıza siz karar verirsiniz. Talepte öğrencinin sınıfı, istediği ders ve uygun saati yazılı olduğu için ilk aramada doğrudan ders planına geçersiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Branş, dersler ve sınav hazırlık",
+     "p": [
+      "Verdiğiniz her dersi ayrı kart olarak gösterirsiniz: matematik 5-8. sınıf, LGS hazırlık, YKS fizik, KPSS, İngilizce konuşma gibi. Kartta süre, gün ve saat düzeni ve ücret yer alır; ücret alanını boş bırakırsanız “Fiyat için arayın” yazar.",
+      "Kartlar paneldeki programlardan gelir. Sınav dönemi bitince hazırlık kartını taslağa alır, yaz için yeni bir program açarsınız. Grup dersi veriyorsanız kontenjanı açıklamaya yazar, dolduğunda kartı taslağa çekersiniz."
+     ],
+     "liste": [
+      "Ders ve seviye bazında kartlar",
+      "Süre, gün-saat ve ücret",
+      "Sınav hazırlık programları",
+      "Yayında ya da taslak durumu"
+     ]
+    },
+    {
+     "h2": "Öğretmen tanıtımı ve çalışma biçimi",
+     "p": [
+      "Hakkımda bölümünde fotoğrafınız, mezun olduğunuz okul, tecrübeniz ve ders anlatma biçiminiz yer alır. Ders takibi bölümünde öğrencinin ilerlemesini nasıl izlediğinizi, veliye nasıl bilgi verdiğinizi anlatırsınız.",
+      "Online ders bölümünde hangi platformu kullandığınızı ve dersin nasıl işlediğini yazarsınız. Her bölümün metnini, yazı tipini ve görselini panelden değiştirirsiniz."
+     ],
+     "liste": [
+      "Fotoğraf ve özgeçmiş bölümü",
+      "Ders takibi ve veli bilgilendirme anlatımı",
+      "Online ders bölümü",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "İlk ders talebi ve mobil alt çubuk",
+     "p": [
+      "Formda ziyaretçi öğrencinin sınıfını, istediği dersi, yüz yüze mi online mı çalışmak istediğini ve uygun gün-saati yazar. Mobil görünümde ekranın altında sabit arama ve talep düğmeleri bulunur.",
+      "Gelen talepler panelde listelenir; ziyaretçinin hangi kanaldan geldiği raporlarda görünür. Canlı destek sohbetini açarsanız veli sorusunu yazarak sorabilir, siz uygun olduğunuzda cevaplarsınız. Cevap vermediğiniz talep listede bekler, yoğun haftalarda bile atlanmaz."
+     ],
+     "liste": [
+      "Sınıf, ders ve ders biçimi seçilen form",
+      "Mobilde arama ve talep düğmesi",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Kendi alan adınız ve yasal metinler",
+     "p": [
+      "Sitenizi kendi adınızla açılan bir alan adına bağlarsınız; kurulum adımları [alan adı bağlama](/bilgi-alan-adi.html) rehberinde. Sayfa başlıklarını ve açıklamalarını kendiniz yazarsınız.",
+      "Öğrenci ve veli bilgisi toplayan form için KVKK aydınlatma metni ve çerez metni hazır gelir. Hazır temalar [özel ders sektör sayfasında](/sektor-ozel-ders.html) yer alır; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Kendi alan adınızla yayın",
+      "Sayfa başlığı ve açıklama alanları",
+      "KVKK ve çerez metinleri",
+      "Özel derse hazır temalar"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Özel ders sitesi ilan sitelerinden farklı mı?",
+     "Evet. Bu sizin kendi sitenizdir; yalnız sizin derslerinizi ve tanıtımınızı gösterir, talepler doğrudan size gelir."
+    ],
+    [
+     "Telefon numaram sitede açıkça yazar mı?",
+     "Arama düğmesi numaranızı taşır; ziyaretçi tek dokunuşla sizi arar. İletişim bölümünde neyi göstereceğinizi siz seçersiniz."
+    ],
+    [
+     "İlk ders talebi otomatik ders olur mu?",
+     "Hayır. Talep panele düşer, siz arayıp konuştuktan sonra öğrenciyi kaydedersiniz."
+    ],
+    [
+     "Ücretlerimi sitede göstermek zorunda mıyım?",
+     "Hayır. Ücret alanı boş kalırsa kartta Fiyat için arayın yazar."
+    ],
+    [
+     "Birkaç öğretmenle çalışıyorum, hepsini tanıtabilir miyim?",
+     "Evet. Ekip bölümüne her öğretmenin fotoğrafını ve branşını eklersiniz."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "özel ders muhasebe",
+   "title": "Özel Ders Muhasebe Programı: Ödeme, Paket ve Gelir Takibi",
+   "description": "Özel ders muhasebe programı: aylık ve paket ders ödemeleri, geciken ücretler, ulaşım ve materyal giderleri, aylık gelir raporu. İlk 6 ay ücretsiz.",
+   "h1": "Özel Ders Muhasebe ve Ödeme Takibi",
+   "lead": "Aylık ve paket ders ücretleri, geciken ödemeler, yol ve materyal giderleri tek ekranda. Ay sonunda kaç ders verdiğinizi ve ne kazandığınızı görürsünüz.",
+   "giris_h2": "Özel derste para neden takip edilmesi zor bir konudur?",
+   "giris": [
+    "Özel derste ödeme biçimi öğrenciden öğrenciye değişir. Biri her dersin sonunda nakit öder, biri ay sonunda havale gönderir, biri on derslik paketi peşin alır, biri iki ay sonra “hesaplaşırız” der. Ders iptal edildiğinde ya da telafi yapıldığında tutar değişir. Üstüne öğrencinin evine gidip gelirken yapılan yol masrafı, kitap ve fotokopi gideri eklenir. Bu bilgiler kafada ya da telefon notlarında tutulunca ay sonunda hangi öğrenciden ne kadar alacağınızı hatırlamak zorlaşır.",
+    "OnlineKaydet’te ödeme öğrencinin kaydı içinde alınır ve kasaya ya da banka hesabına kendiliğinden işlenir. Kayıt ödeme alınmadan kapanmaz; dersi biten ama ödemesi eksik kalan öğrenci listede açık durur. Nakit ve havale ayrı hesaplarda toplandığı için cebinizdeki parayla bankadaki parayı karıştırmazsınız. Ders ve konu tarafı [özel ders takip programında](/ozel-ders-kayit-takip-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Hangi ay kaç ders verdiğinizi de aynı ekrandan sayarsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Aylık ve paket ders ödemeleri",
+     "p": [
+      "Öğrenci kaydında toplam ücret ve ödeme satırları bulunur: vade, tutar, ödendi. Aylık ödeyen öğrenci için her ay bir satır, paket alan öğrenci için tek satır açarsınız. Liste ekranı kalan borcu ve geciken ödemeyi gösterir.",
+      "“Gecikmiş ödemesi olanlar” filtresiyle kimden ödeme beklediğinizi görür, hazır ödeme hatırlatma mesajını kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz."
+     ],
+     "liste": [
+      "Aylık ya da paket ödeme satırları",
+      "Kalan borç ve geciken ödeme",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Kibar ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Nakit, havale ve kart ayrımı",
+     "p": [
+      "Her ödemede nakit, kart ya da havale seçilir. Nakit kasa hesabına, havale banka hesabına yazılır; kasadan bankaya yatırdığınız parayı virman olarak girersiniz. Banka ekstresini CSV olarak içe aktararak gelen havaleleri tek tek yazmaktan kurtulursunuz.",
+      "Öğrenci bazında ödeme geçmişi kartında tarih sırasıyla görünür. Veli “geçen ayı ödemiştim” dediğinde kayda bakmanız yeterlidir; makbuz isteyen veliye [ücretsiz tahsilat makbuzu oluşturucu](/tahsilat-makbuzu.html) ile hızlıca makbuz hazırlarsınız."
+     ],
+     "liste": [
+      "Kasa ve banka hesapları",
+      "Virman ve kasa sayımı",
+      "Banka ekstresi CSV içe aktarma",
+      "Öğrenci bazında ödeme geçmişi"
+     ]
+    },
+    {
+     "h2": "Yol, materyal ve platform giderleri",
+     "p": [
+      "Öğrencinin evine gidip gelirken yaptığınız yol masrafını, kitap, soru bankası ve fotokopi alımlarını, online ders platformunun aylık ücretini gider olarak girersiniz. Her ay tekrar eden kalemleri sabit gider olarak bir kez tanımlarsınız.",
+      "Kâr-zarar ve nakit akışı raporu ayın sonucunu gösterir. Bütçe ve hedef ekranında aylık gelir hedefinizi yazar, gerçekleşeni izlersiniz. Yaz aylarında ders sayısı düştüğünde kasanın ne kadar dayanacağını nakit akışından görürsünüz."
+     ],
+     "liste": [
+      "Yol ve materyal giderleri",
+      "Platform aboneliği sabit gider",
+      "Kâr-zarar ve nakit akışı",
+      "Aylık gelir hedefi"
+     ]
+    },
+    {
+     "h2": "Vergi tarafı mali müşavirde kalır",
+     "p": [
+      "Panel gelir ve giderinizi düzenli tutmanız içindir; vergi kaydı, resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir ve gider özetini Excel paketi olarak indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz.",
+      "Fatura düzenliyorsanız fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "Fatura entegratörünüze aktarılır",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Özel ders muhasebe programı vergi beyannamemi hazırlar mı?",
+     "Hayır. Gelir ve gider takibi içindir; beyanname ve resmi kayıtlar mali müşavirinizde kalır."
+    ],
+    [
+     "Ders iptal olunca ücreti nasıl düzeltirim?",
+     "Öğrencinin o ayki ödeme satırındaki tutarı değiştirirsiniz; kalan borç kendiliğinden güncellenir."
+    ],
+    [
+     "Her dersin sonunda nakit alıyorum, kolay girilir mi?",
+     "Evet. Ödemeyi kayıttan bir dokunuşla nakit olarak girersiniz, kasa güncellenir."
+    ],
+    [
+     "Hangi öğrenciden ne kadar kazandığımı görebilir miyim?",
+     "Öğrenci kartında ödeme geçmişi durur; raporu Excel’e alıp öğrenci bazında toplarsınız."
+    ],
+    [
+     "Kardeşlere indirimli ücret uyguluyorum, nasıl girerim?",
+     "Her kardeşi ayrı kayıt olarak açar, ücreti indirimli tutarla girersiniz."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "k": "kurye",
+ "tip": "ilan",
+ "kelimeler": {
+  "prog": {
+   "kurye yazılımı": 210,
+   "kurye programı": 70,
+   "kurye takip programı": 30,
+   "kurye otomasyonu": 10,
+   "kurye yönetim programı": 0
+  },
+  "web": {
+   "kurye sitesi": 20,
+   "kurye web sitesi": 0,
+   "kurye firması web sitesi": 0
+  },
+  "muh": {
+   "kurye muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "kurye yazılımı",
+   "title": "Kurye Yazılımı: Alım, Dağıtım ve Teslim Takibi",
+   "description": "Kurye yazılımı: alım ve teslim adresi, kilometre ücreti, kurye ataması, alındı, yolda, teslim edildi ve imzalandı adımları, kurye primi. İlk 6 ay ücretsiz.",
+   "h1": "Kurye Müşteri ve Teslimat Takip Programı",
+   "lead": "Alım adresi, teslim adresi, kurye, mesafe ve teslim imzası tek kayıtta; günün bütün teslimatları tek listede. Moto kurye ve kurumsal dağıtım yapan firmalar için hazır, ilk 6 ay ücretsiz.",
+   "giris_h2": "Kurye yazılımı dağıtım gününü nasıl toparlar?",
+   "giris": [
+    "Kurye firmasında iş dakikalarla ölçülür. Bir müşteri öğleden önce noterden evrak aldırmak ister, bir mağaza akşama kadar on paketi dağıtmak ister, bir şirket bankaya acil dosya gönderir. Telefonla gelen her iş bir kağıda ya da mesaj grubuna yazılır; hangi kuryenin elinde kaç paket olduğu, hangi evrakın imzayla teslim edildiği ancak tek tek aranarak öğrenilir. OnlineKaydet’in kurye yazılımı her gönderiyi bir kayıt olarak açar ve günün tamamını tek listede gösterir.",
+    "Kayıtta gönderen müşteri, çağrı zamanı, kurye, araç ve plaka, alış ve bırakış adresi, mesafe, kilometre ücreti ve çıkış ücreti tutulur. Gönderi beş adımda ilerler: Alındı, Kuryede, Yolda, Teslim edildi ve İmzalandı. Aynı gün, kurumsal, toplu, evrak ve paket teslimatı hizmet grupları olarak hazır gelir. Teslimat ücreti, kurye primi ve yakıt giderlerinin takibi [kurye muhasebe programı](/kurye-muhasebe-programi.html) sayfasında anlatılıyor; bu sayfa dağıtımın kendisini anlatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Gönderi kaydı: alım, teslim ve mesafe",
+     "p": [
+      "Müşteri aradığında operasyoncu alım ve teslim adresini, gönderinin evrak mı paket mi olduğunu ve teslim saatini kayda yazar. Mesafe ve kilometre ücreti girildiğinde çıkış ücretiyle birlikte tutar kendiliğinden hesaplanır; köprü, otopark ya da bekleme gibi kalemler “Ek masraflar” satırına eklenir.",
+      "Teslim edilecek kişinin adı, kat ve daire bilgisi ya da “resepsiyona bırakılabilir” gibi talimatlar çağrı notuna düşülür. Aynı müşterinin her gün tekrar eden gönderileri müşterinin kayıtlarında birikir; adresleri yeniden sormanız gerekmez."
+     ],
+     "liste": [
+      "Alış ve bırakış adresi",
+      "Mesafe, kilometre ücreti ve çıkış ücreti",
+      "Ek masraflar: köprü, otopark, bekleme",
+      "Teslim talimatı notu",
+      "Müşterinin kayıtlarında gönderi geçmişi"
+     ]
+    },
+    {
+     "h2": "Bugünkü Teslimatlar ve kurye ataması",
+     "p": [
+      "Günün bütün gönderileri “Bugünkü Teslimatlar” listesinde saat sırasıyla görünür. Her kayda kurye atanır; kurye paketi aldığında kayıt “Kuryede”, yola çıktığında “Yolda”, teslim ettiğinde “Teslim edildi” adımına geçer. “Dağıtım Takibi” ekranı hangi kuryenin elinde hangi gönderilerin olduğunu gösterir.",
+      "Kuryelerinizi ekip üyesi olarak panele ekler, her gönderiye birini atarsınız. Çanta, kask ve yağmurluk gibi ekipmanlar Ekipman Stoku’nda izlenir. Ekip yönetiminin ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Bugünkü Teslimatlar listesi",
+      "Gönderi başına kurye ataması",
+      "Dağıtım Takibi ekranı",
+      "Kuryeler ekip üyesi olarak eklenir",
+      "Ekipman Stoku"
+     ]
+    },
+    {
+     "h2": "Teslim imzası ve kanıt",
+     "p": [
+      "Evrak işlerinde müşterinin ilk sorusu “imzayla teslim edildi mi?” olur. Gönderinin son adımı “İmzalandı”dır; teslim alan kişinin adı kayda yazılır. Kontrol listesinde fotoğraf alındı, mevcut hasar işaretlendi ve teslim imzası alındı maddeleri vardır; kurye paketi teslim ederken fotoğrafını kendi telefonuyla çeker, operasyoncu maddeleri işaretler.",
+      "Kayıttan yazdırılabilir bir teslim belgesi çıkar: adresler, kalemler, tutar ve imza kutuları üzerindedir. Kurumsal müşteriler ay sonunda hangi evrakın kime, hangi gün teslim edildiğini sorduğunda kayıtlar hazırdır."
+     ],
+     "liste": [
+      "İmzalandı adımı",
+      "Teslim alan kişinin adı",
+      "Fotoğraf ve hasar kontrol maddeleri",
+      "İmza kutulu yazdırılabilir belge",
+      "Adım geçmişi: kim, ne zaman"
+     ]
+    },
+    {
+     "h2": "Müşteriye mesaj ve site talepleri",
+     "p": [
+      "Gönderi yola çıktığında ya da teslim edildiğinde gönderene hazır şablonla mesaj gidebilir; metinleri firmanıza göre düzenler, kendi SMS sağlayıcınız, WhatsApp ya da e-posta bağlantınızla gönderirsiniz.",
+      "Sitenizdeki kurye çağırma formundan gelen talepler İletişim Mesajları bölümüne düşer; operasyoncu okuyup gönderi kaydını açar ve kuryeye atar. Gönderi listesinde kuryenin adıyla arayarak onun teslimatlarını görürsünüz; müşteri yolculuğu raporu müşterilerin hangi kanaldan geldiğini gösterir. Sitenin tarafı [kurye web sitesi](/kurye-web-sitesi.html) sayfasında."
+     ],
+     "liste": [
+      "Yolda ve teslim mesajı",
+      "Düzenlenebilir mesaj metinleri",
+      "Site talepleri İletişim Mesajları’nda",
+      "Kurye adıyla gönderi arama"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kurye yazılımı teslimat ücretini hesaplar mı?",
+     "Çıkış ücreti, mesafe ve kilometre ücreti girildiğinde toplam kayıtta hesaplanır; ek masraflar ayrı satırda eklenir. Birim fiyatları siz belirlersiniz."
+    ],
+    [
+     "Kuryenin konumunu haritada gösterir mi?",
+     "Hayır, panel canlı konum izlemez. Gönderinin hangi adımda olduğu ve hangi kuryede bulunduğu listede görünür."
+    ],
+    [
+     "Teslim alan kişinin adını nereye yazarım?",
+     "Gönderi kaydının notuna. Son adım İmzalandı olarak işaretlenir; yazdırılan teslim belgesinde imza kutusu bulunur."
+    ],
+    [
+     "Toplu dağıtımda her paket ayrı kayıt mı olur?",
+     "Her teslim adresi için ayrı kayıt açmanız önerilir; böylece her paketin adımı ve imzası ayrı izlenir. Çağrı notuna hangi toplu dağıtımın parçası olduğunu yazarsınız."
+    ],
+    [
+     "Kurumsal müşterinin gönderilerini ayrı görebilir miyim?",
+     "Evet. Bütün gönderiler müşterinin kayıtlarında toplanır; ay sonunda o firmaya yapılan teslimatları ve ödemeleri tek ekranda görürsünüz."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "kurye web sitesi",
+   "title": "Kurye Web Sitesi: Kurye Çağırma Formlu Kurye Firması Sitesi",
+   "description": "Kurye web sitesi: aynı gün ve kurumsal kurye hizmetleri, kurye çağırma formu, hizmet bölgeleri, ücret hesaplayıcı, mobil arama düğmesi. İlk 6 ay ücretsiz.",
+   "h1": "Kurye ve Teslimat Firması Web Sitesi",
+   "lead": "Hizmetleriniz, dağıtım bölgeleriniz ve kurye çağırma formu hazır gelen kurye sitesi. Gönderi talepleri doğrudan firmanızın paneline düşer.",
+   "giris_h2": "Kurye arayan kişi sitede ne arar?",
+   "giris": [
+    "Kurye arayan kişinin işi aceledir: bir evrakın bir saat içinde karşı yakaya geçmesi, bir paketin akşama kadar müşteriye ulaşması gerekir. Sitenize geldiğinde hızla şunları öğrenmek ister: bu firma benim semtime geliyor mu, aynı gün teslim var mı, yaklaşık ne kadar tutar, en hızlı nasıl kurye çağırırım. Kurumsal müşteri ise anlaşmalı çalışma koşullarını arar. OnlineKaydet’in kurye web sitesi bu sorulara göre dizilir; kurye çağırma formu ve arama düğmesi her sayfada elinizin altındadır.",
+    "Site firmanızın paneline bağlıdır. Formdan gelen gönderi talebi [kurye yazılımındaki](/kurye-musteri-takip-programi.html) İletişim Mesajları bölümüne düşer; operasyoncu adresleri kontrol eder, gönderi kaydını açar ve bir kuryeye atar. Telefonda adres yazdırmakla geçen dakikalar azalır, yanlış yazılan kapı numarası daha az olur. Mesai dışında bırakılan talepler de sabah ilk iş olarak önünüzde durur; aranmayı bekleyen müşteri unutulmaz. Müşteri yolculuğu raporu sitenin kaç talep getirdiğini ve bunların hangi iş türlerinde yoğunlaştığını gösterir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Hizmetler ve dağıtım bölgeleri",
+     "p": [
+      "Aynı gün teslimat, acil moto kurye, evrak teslimi, kurumsal kurye ve toplu dağıtım hizmetlerini ayrı kartlarda anlatırsınız. Her kartın metnini, görselini ve sırasını panelden değiştirir, vermediğiniz hizmeti kaldırırsınız.",
+      "Hizmet bölgeleri bölümünde dağıtım yaptığınız ilçeleri ve semtleri listelersiniz; ziyaretçi kendi bölgesini arar, arama motorları da bu listeyi okur. Birden fazla çıkış noktanız varsa şubeler bölümünde ayrı adreslerle gösterilir."
+     ],
+     "liste": [
+      "Aynı gün, acil, evrak, kurumsal, toplu",
+      "Hizmet bölgeleri listesi",
+      "Şubeler bölümü",
+      "Kartlar panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Kurye çağırma formu ve tahmini ücret",
+     "p": [
+      "Formda gönderenin adı ve telefonu, alım adresi, teslim adresi, gönderinin türü ve istenen saat sorulur; formdaki alanları panelden değiştirirsiniz. Mobil görünümde alt çubukta arama düğmesi ve kurye çağır düğmesi sabit durur; WhatsApp düğmesi de eklenebilir.",
+      "İsterseniz fiyat hesaplayıcı bölümünü açarsınız: bölge ya da mesafe seçeneklerine sizin belirlediğiniz katsayılarla tahmini bir tutar gösterilir. Kesin ücreti operasyoncu kaydı açarken verir."
+     ],
+     "liste": [
+      "Alım ve teslim adresi soran form",
+      "Mobil alt çubukta arama ve kurye çağır",
+      "WhatsApp düğmesi",
+      "Katsayıları sizin belirlediğiniz ücret hesaplayıcı"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteri için güven",
+     "p": [
+      "Şirketler kurye firması seçerken düzen arar: teslimatın imzayla yapılması, ay sonunda dökümün verilmesi, faturanın düzenli kesilmesi. Bu çalışma şeklini süreç adımları bölümünde anlatırsınız. Referans müşteriler bölümüne izin aldığınız firmaların logolarını koyabilirsiniz.",
+      "Hakkımızda bölümünde kurye kadronuzu ve çalışma saatlerinizi anlatır, galeride gerçek kurye ve araç fotoğraflarınızı kullanırsınız. Google yorumları bölümü isteğe bağlıdır."
+     ],
+     "liste": [
+      "Süreç adımları bölümü",
+      "Referans müşteriler bölümü",
+      "Kurye ve araç fotoğrafları",
+      "Çalışma saatleri"
+     ]
+    },
+    {
+     "h2": "Alan adı, yasal metinler ve fiyat",
+     "p": [
+      "Kendi alan adınızı panelden bağlar, sayfa başlıklarını şehir ve semt adlarıyla doldurursunuz. KVKK aydınlatma metni, çerez bildirimi ve yasal metinler hazır gelir; formdan gelen adresler yalnızca panelinizde durur.",
+      "Her bölümün yazısı, yazı tipi ve görseli panelden değişir; menü, alt bilgi ve mobil menü de dahil. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir. Sektörün tüm sayfaları için [kurye ve teslimat](/sektor-kurye.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Kendi alan adınızla yayın",
+      "Şehir ve semt odaklı başlıklar",
+      "KVKK, çerez ve yasal metinler",
+      "Menü ve alt bilgi düzenleme"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kurye web sitesinden gelen talep nereye düşer?",
+     "Firmanızın paneline, İletişim Mesajları bölümüne. Talep alım ve teslim adresiyle gelir; operasyoncu okuyup gönderi kaydını açar ve kuryeye atar."
+    ],
+    [
+     "Müşteri gönderisinin nerede olduğunu siteden sorgulayabilir mi?",
+     "Sitede gönderi sorgulama sayfası yoktur. Gönderi yola çıktığında ya da teslim edildiğinde müşteriye mesaj gönderebilirsiniz."
+    ],
+    [
+     "Fiyat listesi yayınlamalı mıyım?",
+     "Zorunlu değildir. Sabit bölge fiyatlarınız varsa hizmet kartlarına yazabilir ya da hesaplayıcıyla tahmini tutar gösterebilirsiniz."
+    ],
+    [
+     "Dağıtım bölgelerimi nasıl gösteririm?",
+     "Hizmet bölgeleri bölümüne ilçe ve semtleri yazarsınız; liste sitede görünür ve arama motorları tarafından okunur."
+    ],
+    [
+     "Site telefondan kullanışlı mı?",
+     "Evet. Alt çubukta arama ve kurye çağır düğmeleri sabit durur; form telefonda kısa sürede doldurulur."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "kurye muhasebe programı",
+   "title": "Kurye Muhasebe Programı: Teslimat Ücreti ve Kurye Primi",
+   "description": "Kurye muhasebe programı: teslimat ücreti, kurumsal müşterinin ödemesi kalan işleri, kurye primi ve paket başı ödeme, yakıt ve motor giderleri, kâr zarar.",
+   "h1": "Kurye Muhasebe ve Kasa Programı",
+   "lead": "Teslimat ücretleri, kurumsal müşterilerin bekleyen ödemeleri, kurye primleri, yakıt ve motor bakım giderleri tek kasada. Ay sonunda hangi müşterinin ne kadar borcu olduğu hazır.",
+   "giris_h2": "Kurye firmasında para nereden girer, nereye çıkar?",
+   "giris": [
+    "Kurye işinde tek tek gönderiler küçük tutarlıdır ama günde onlarca olur. Bireysel müşteri teslimatı kapıda ya da havaleyle öder; kurumsal müşteri ise ay boyunca gönderir, ay sonunda döküm ister ve toplu öder. Gider tarafında kuryelere paket başı ya da kilometre başı ödenen paylar, motor ve araçların yakıtı, bakımı, lastiği, sigortası, köprü ve otopark ücretleri ile çanta, kask ve yağmurluk gibi ekipmanlar vardır. Hepsi küçük tutar olduğu için kayıt tutulmayınca kâr kolayca kaybolur.",
+    "OnlineKaydet’te her gönderinin tutarı çıkış ücreti, mesafe ile kilometre ücreti ve ek masraflardan oluşur; ödeme nakit, kart ya da havale olarak kayda bağlanır ve ödemesi girilmeden kayıt kapanmaz. Kurumsal müşterinin ödenmeyen gönderileri ödemesi kalan filtresinde durur. Gönderi ve kurye takibi [kurye yazılımı](/kurye-musteri-takip-programi.html) sayfasında; bu sayfa paranın tarafını anlatır. Amaç, ay sonunda hangi müşteriden ne alacağınızı, hangi kuryeye ne ödeyeceğinizi ve motorların size kaça mal olduğunu tek ekranda görmektir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Teslimat ücreti ve kapanış",
+     "p": [
+      "Her gönderide çıkış ücreti, kilometre ücreti ve ek masraflar ayrı satırlarda durur; toplam kendiliğinden hesaplanır. Köprü, otopark ya da uzun bekleme gibi kalemler müşteriye yansıtılacaksa ek masraf satırına yazılır.",
+      "Ödemesi girilmeden gönderi kapanmaz; ödemesi eksik gönderiler ayrı filtrede listelenir. Gün sonunda kasaya giren nakit, kart ve havale toplamları ödeme şekline göre ayrı görünür."
+     ],
+     "liste": [
+      "Çıkış, kilometre ve ek masraf satırları",
+      "Ödemesi girilmeden kayıt kapanmaz",
+      "Ödemesi eksik gönderiler filtresi",
+      "Ödeme şekline göre kasa toplamı"
+     ]
+    },
+    {
+     "h2": "Kurumsal müşteride ödemesi kalan işler",
+     "p": [
+      "Anlaşmalı firmaların gönderileri ayrı kayıtlar olarak durur; ay sonunda hangi gönderinin ödendiği, hangisinin beklediği ödemesi kalan filtresinde görünür ve bekleyen tahsilat toplamı ekranın başındadır.",
+      "Ödemesi kalan kayıtlar ayrı bir filtreyle listelenir; ödeme geldiğinde tutarı ilgili kayıtlara işlersiniz. Çekle ödeyen müşterilerin çekleri çek-senet portföyünde izlenir."
+     ],
+     "liste": [
+      "Ödemesi kalan kayıtlar filtresi",
+      "Çek-senet portföyü",
+      "Bekleyen tahsilat toplamı"
+     ]
+    },
+    {
+     "h2": "Kurye primi, yakıt ve araç giderleri",
+     "p": [
+      "Her gönderi kaydında kurye primi için bir oran durur; oranı gönderiye göre değiştirebilirsiniz ve prim tutarı kaydın toplamı üzerinden kayıtta hesaplanır. Ay sonunda gönderi listesinde kuryenin adıyla arayıp teslimatlarını ve primlerini toplarsınız. Sabit maaşlı kuryeler için maaş sabit gider olarak girilir.",
+      "Firmaya ait motor ve araçların yakıtı, bakımı, lastiği, sigortası ve vergisi gider olarak kaydedilir; gider kaydına plakayı yazarak aracın masrafını izlersiniz. Kask, çanta ve yağmurluk alımları Ekipman Stoku ile birlikte gider olarak girilir."
+     ],
+     "liste": [
+      "Gönderi kaydında prim oranı ve tutarı",
+      "Sabit maaş tanımı",
+      "Yakıt, bakım, lastik, sigorta",
+      "Ekipman alımları"
+     ]
+    },
+    {
+     "h2": "Kasa, rapor ve mali müşavir",
+     "p": [
+      "Nakit kasa, banka ve kart tahsilatı ayrı hesaplarda durur; virman ve gün sonu kasa sayımı yapılır, banka ekstresi CSV olarak içe aktarılır. Kâr zarar, nakit akışı ve bütçe raporları ay sonunda hazırdır.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketi gönderir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz. Kurumsal müşterilere kesilen fatura panelde hazırlanır ve anlaştığınız entegratöre aktarılır; ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Kasa, banka ve POS hesapları",
+      "Kâr zarar, nakit akışı ve bütçe",
+      "KDV raporu ve aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kurye muhasebe programı kurye primini nasıl hesaplar?",
+     "Her gönderi kaydında prim oranı durur ve prim tutarı gönderinin toplamı üzerinden hesaplanır. Ay sonunda listede kuryenin adıyla arayıp kişi başına toplarsınız."
+    ],
+    [
+     "Kurumsal müşteriye ay sonu dökümü nasıl veririm?",
+     "Müşterinin adıyla arayınca o ayın gönderileri ve ödemeleri listelenir."
+    ],
+    [
+     "Kapıda alınan nakit nasıl izlenir?",
+     "Kurye ödemeyi aldığında gönderi kaydına nakit olarak işlenir. Gün sonunda kasa sayımı ile karşılaştırıp farkı görürsünüz."
+    ],
+    [
+     "Yakıt giderini kuryeye göre ayırabilir miyim?",
+     "Gider kaydına aracın plakasını ya da kuryenin adını yazarak ayırırsınız; dönem raporunda bu açıklamalarla filtrelersiniz."
+    ],
+    [
+     "Resmi muhasebe bu programda mı tutulur?",
+     "Hayır. Panel günlük kasa, alacak ve gider takibi içindir. Resmi defter mali müşavirinizde kalır."
+    ]
+   ]
+  }
+ }
+}

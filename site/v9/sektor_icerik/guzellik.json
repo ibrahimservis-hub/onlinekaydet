@@ -1,0 +1,299 @@
+{
+ "k": "guzellik",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "güzellik salonu randevu programı": 70,
+   "güzellik salonu randevu sistemi": 50,
+   "güzellik salonu programı": 50,
+   "güzellik salonu yazılımı": 50,
+   "güzellik merkezi programı": 40,
+   "güzellik merkezi randevu programı": 40
+  },
+  "web": {
+   "güzellik salonu web sitesi": 20,
+   "güzellik merkezi web sitesi": 20,
+   "güzellik salonu sitesi": 10
+  },
+  "muh": {
+   "güzellik merkezi muhasebe programı": 10,
+   "güzellik salonu muhasebe programı": 0,
+   "güzellik salonu kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "güzellik salonu randevu programı",
+   "title": "Güzellik Salonu Randevu Programı ve Seans Takibi",
+   "description": "Güzellik salonu randevu programı: kabin ve uzman takvimi, cilt tipi ve alerji notu, paket seansları, hatırlatma mesajı ve prim tek panelde. İlk 6 ay ücretsiz.",
+   "h1": "Güzellik Salonu Randevu Programı",
+   "lead": "Cilt bakımı, lazer, manikür ve kaş kirpik seanslarını kabin ve uzman bazında planlayın. Müşteri kartı, hatırlatma mesajı ve gün sonu kasası aynı ekranda.",
+   "giris_h2": "Güzellik salonunda randevu neden karışır?",
+   "giris": [
+    "Güzellik salonunun günü tek tip işten oluşmaz. Sabah kırk beş dakikalık cilt bakımı, ardından yirmi dakikalık kaş tasarımı, öğleden sonra bacak lazer seansı ve araya sıkışan bir manikür. Her işin süresi, kabini ve onu yapabilen uzmanı farklıdır. Ajandaya ya da telefondaki nota yazılan randevuda bunların hepsi görünmez; aynı kabine iki seans düşer, lazer eğitimi olmayan uzmana lazer randevusu yazılır, kirpik dolgusuna gelen müşteri yarım saat bekler.",
+    "OnlineKaydet’in güzellik salonu randevu programı her seansı müşteri, uzman, tarih ve saat, süre ve kabinle birlikte Seans Defteri’ne kaydeder. Günün Seansları ekranı uzmanların gününü yan yana gösterir, Kabin Takibi hangi odanın ne zaman boş olduğunu söyler. Seans “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarıyla ilerler ve ödeme girilmeden kapanmaz. Böylece resepsiyondaki kişi de uzman da aynı tabloya bakar; kimin hangi saatte boş olduğunu sormak için kabin kapısı çalınmaz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kabin, uzman ve süreyle planlanan seanslar",
+     "p": [
+      "Cilt bakımı odası, lazer kabini ve manikür masası aynı saatte farklı müşterilere hizmet verir. Kabin Takibi her alanın doluluğunu ayrı gösterdiği için lazer kabini doluyken yeni lazer randevusu yazmadan önce bunu görürsünüz. Seansın süresi dakika olarak girildiğinden bir saatlik bakımın arkasına yarım saatlik kirpik işlemi rahatça yerleştirilir.",
+      "Her seansta müşterinin salonu nereden bulduğu da işaretlenir: Instagram, tavsiye, web sitesi ya da yoldan geçerken. Ay sonunda hangi kanalın gerçekten randevuya döndüğünü raporda görürsünüz ve reklam bütçesini buna göre ayarlarsınız."
+     ],
+     "liste": [
+      "Uzman bazında günlük ve haftalık seans takvimi",
+      "Kabin ve oda doluluğu ayrı ekranda",
+      "Dakika cinsinden seans süresi",
+      "Müşteri kaynağı alanı ve kanal raporu",
+      "Gelmedi ve İptal durumları ayrı listede"
+     ]
+    },
+    {
+     "h2": "Müşteri kartında cilt notu ve alerji sorusu",
+     "p": [
+      "Cilt bakımında kullanılan ürün, lazer seansında ayarlanan atış bilgisi ya da kirpikte tercih edilen kıvrım bir sonraki seansta lazım olur. Bu notlar her randevuda müşterinin kartına yazılır ve birikir. Kart üzerindeki kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu, önceki işlem notuna bakıldığı işaretlenir; isterseniz işlem fotoğrafı eklenir.",
+      "Müşteri bir gün cilt uzmanına, başka gün manikür uzmanına gelse de geçmişi tek kartta durur. Hangi tarihte hangi uygulama yapıldı, hangi ürün satıldı, ne ödendi, hepsi birlikte açılır. Kişisel veriler için KVKK aydınlatma metni salonunuzun sitesinde hazır gelir."
+     ],
+     "liste": [
+      "Alerji ve hassasiyet sorusu işaretlenir",
+      "Önceki işlem notu kontrol edilir",
+      "İsteğe bağlı önce ve sonra fotoğrafı",
+      "Tüm seanslar ve ödemeler tek kartta"
+     ]
+    },
+    {
+     "h2": "Paket seanslar ve tekrar gelmesi gereken müşteri",
+     "p": [
+      "Lazer epilasyon ve bölgesel bakım genelde paket olarak satılır; müşteri birkaç hafta arayla tekrar gelir. Her seans ayrı randevu olarak deftere girdiği için müşterinin kartında kaç seansa geldiği ve bir sonraki seansın tarihi görünür. Paketin ödemesi peşin ya da parça parça alınabilir; kalan tutar kartta durur.",
+      "Panel randevudan bir gün önce hatırlatma mesajı gönderebilir, uzun süredir gelmeyen müşteriye de mesaj atabilirsiniz. Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantısıyla gider; ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Her seans ayrı randevu olarak izlenir",
+      "Paket ödemesinde kalan tutar görünür",
+      "Randevudan bir gün önce hatırlatma",
+      "Uzun süredir gelmeyen müşteriye mesaj",
+      "Gelmeyen müşteriye not şablonu"
+     ]
+    },
+    {
+     "h2": "Uzman primi ve satılan bakım ürünleri",
+     "p": [
+      "Salonlarda uzmanlar çoğu zaman yaptıkları seanstan ve sattıkları bakım ürününden prim alır. Prim oranını bir kez belirlersiniz; tamamlanan seanslardan uzman bazında hesaplanır. Seansa hizmetin yanında kullanılan ya da satılan ürün de eklenir ve Ürün ve Sarf Stoku’ndan düşer.",
+      "Paranın ayrıntısı [güzellik salonu muhasebe ve kasa](/guzellik-muhasebe-programi.html) sayfasında. Ziyaretçinin sitenizden bıraktığı randevu talebi de bu takvime düşer; site tarafı [güzellik salonu web sitesi](/guzellik-web-sitesi.html) sayfasında anlatılıyor."
+     ],
+     "liste": [
+      "Uzman bazında prim ve hakediş",
+      "Hizmet ve ürün aynı seansta",
+      "Azalan sarf için uyarı",
+      "Gün, hafta ve ay seans raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Lazer kabini ile cilt bakım odasını ayrı takip edebilir miyim?",
+     "Evet. Her seans bir kabin ya da odayla kaydedilir; Kabin Takibi ekranında her alanın hangi saatte dolu olduğu ayrı görünür."
+    ],
+    [
+     "Paket alan müşterinin kaç seansa geldiğini nasıl görürüm?",
+     "Her seans müşterinin kartına ayrı randevu olarak işlenir. Kartı açtığınızda geçmiş seansları, tarihlerini ve paketin ödenen ve kalan tutarını görürsünüz."
+    ],
+    [
+     "Müşteri sitemden randevu alabilir mi?",
+     "Sitenizdeki randevu formundan uygulamayı, günü ve saati seçerek talep bırakır. Talep panele düşer; siz kabin ve uzmanı ayarlayıp Seans Defteri’ne işlersiniz."
+    ],
+    [
+     "Alerji bilgisini her seansta sormayı unutmamak için ne yapabilirim?",
+     "Müşteri kartındaki kontrol listesinde alerji ve hassasiyet sorusu ayrı bir madde olarak durur. İşaretlenmemiş madde kayıtta açıkça görünür."
+    ],
+    [
+     "Randevu hatırlatma mesajı için ek ücret ödüyor muyum?",
+     "Mesajlar sizin bağladığınız SMS, WhatsApp ya da e-posta hesabından gider; gönderim ücreti o sağlayıcının tarifesine göre size aittir."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "güzellik salonu web sitesi",
+   "title": "Güzellik Salonu Web Sitesi: Randevu Formlu Hazır Site",
+   "description": "Güzellik salonu web sitesi: uygulama ve fiyat listesi, öncesi sonrası galerisi, uzman tanıtımı, mobil randevu düğmesi. Talepler panelinize düşer.",
+   "h1": "Güzellik Salonu Web Sitesi",
+   "lead": "Cilt bakımı, lazer, manikür ve kaş kirpik hizmetlerinizi fiyatıyla gösteren, telefondan kolay randevu alınan bir salon sitesi. Her bölümü panelden siz değiştirirsiniz.",
+   "giris_h2": "Güzellik salonu sitesine giren kişi ne arar?",
+   "giris": [
+    "Lazer epilasyon ya da cilt bakımı arayan biri genellikle birkaç salonun sitesini art arda açar. Baktığı şeyler bellidir: hangi uygulamalar var, seans ne kadar sürüyor ve yaklaşık fiyat ne, salon temiz ve güven veren bir yer mi, randevu almak kaç dokunuş sürüyor. Instagram profili güzel görünür ama fiyat listesi, çalışma saatleri ve randevu yolu orada dağınık kalır. Ziyaretçi bu sorulara cevap bulamazsa sekmeyi kapatıp sıradaki salona geçer.",
+    "OnlineKaydet’in güzellik salonu web sitesi bu soruları ilk ekranlarda cevaplayacak şekilde kurulur: üstte öne çıkan uygulamalar, ardından fiyat kartları, galeri, ekip ve iletişim. Site salonunuzun paneline bağlıdır; ziyaretçinin bıraktığı randevu talebi e-postada kaybolmaz, [güzellik salonu randevu programındaki](/guzellik-randevu-programi.html) talepler listesine düşer. Siz uygun kabini ve uzmanı seçip talebi Seans Defteri’ne işlersiniz. Temanın renkleri, yazı tipleri ve görselleri salonunuzun tarzına göre değişir; sitenin her bölümünü panelden kendiniz düzenlersiniz, küçük bir fiyat güncellemesi için kimseyi beklemezsiniz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Uygulama kartları: süre, fiyat ve kısa açıklama",
+     "p": [
+      "Cilt bakımı, lazer epilasyon, manikür ve pedikür, kaş tasarımı, kirpik lifting, masaj ve makyaj gibi hizmetleri ayrı kartlarda gösterirsiniz. Her kartta süre, başlangıç fiyatı ve kısa bir açıklama yer alır. Lazerde bölge bölge fiyat vermek isterseniz listeyi o şekilde düzenlersiniz.",
+      "Fiyat değiştiğinde kimseye haber vermeden panelden yazar, kaydedersiniz. Kampanya dönemlerinde bir uygulamayı öne çıkarmak ya da paket fiyatı göstermek de aynı ekrandan yapılır."
+     ],
+     "liste": [
+      "Süre ve başlangıç fiyatıyla hizmet kartları",
+      "Bölgesel lazer fiyat listesi",
+      "Paket fiyatları ayrı kartta",
+      "Her yazı, yazı tipi ve görsel panelden değişir"
+     ]
+    },
+    {
+     "h2": "Öncesi sonrası galerisi ve uzman tanıtımı",
+     "p": [
+      "Güzellik salonunda en çok güven veren şey gerçek işlerdir. Galeriye kendi çektiğiniz kaş, kirpik ve tırnak fotoğraflarını yüklersiniz; temadaki örnek görseller sizin fotoğraflarınızla değişir. Ekip bölümünde her uzmanın fotoğrafı ve çalıştığı alan yazılır.",
+      "Kabinlerinizin ve bekleme alanınızın fotoğrafları da hijyen konusunda kararsız ziyaretçiye fikir verir. İstemediğiniz bölümü panelden kapatırsınız; menü, alt bilgi ve mobil menü de aynı yerden düzenlenir."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "Uzman fotoğrafı ve çalıştığı alan",
+      "Salon ve kabin görselleri",
+      "Instagram ve sosyal medya bağlantıları"
+     ]
+    },
+    {
+     "h2": "Telefonda iki dokunuşla randevu talebi",
+     "p": [
+      "Ziyaretçilerin çoğu telefondan gelir. Mobil görünümde ekranın altında sabit bir çubuk durur: arama düğmesi ve randevu düğmesi. Randevu penceresinde kişi uygulamayı, günü ve saati seçer, adını ve telefonunu yazar.",
+      "Talep panelde uygulama ve saat bilgisiyle görünür; siz onaylayınca isterseniz müşteriye onay mesajı gider. Sitede canlı destek sohbeti de açılabilir; fiyat soran ziyaretçiye anında cevap verirsiniz."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Uygulama, gün ve saat seçimi",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti",
+      "Onay mesajı (sağlayıcı bağlanınca)"
+     ]
+    },
+    {
+     "h2": "Bakım ürünü satışı, alan adı ve yasal metinler",
+     "p": [
+      "Salonda kullandığınız serum, krem ya da kirpik bakım ürünlerini sitede satmak isterseniz mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım gelir, kupon ve sepet indirimi tanımlanır. Ayrıntı [kampanya ve kupon](/kampanya-ve-kupon.html) sayfasında.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK, çerez ve gizlilik metinleri hazır gelir. Sayfa başlıklarını ve açıklamalarını aramalara göre kendiniz düzenlersiniz. Sektörün diğer özellikleri [güzellik salonu](/sektor-guzellik.html) sayfasında."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet ve Hesabım",
+      "Kupon ve sepet indirimi",
+      "Kendi alan adınızla yayın",
+      "KVKK, çerez ve gizlilik metinleri",
+      "Sayfa başlığı ve açıklama alanları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Güzellik salonu web sitesine kendi fotoğraflarımı koyabilir miyim?",
+     "Evet. Galeri, ekip ve salon bölümlerindeki görselleri panelden yüklersiniz; temadaki örnek fotoğraflar sizinkilerle değişir."
+    ],
+    [
+     "Lazer epilasyon fiyatlarını bölge bölge yazabilir miyim?",
+     "Hizmet listesini istediğiniz gibi bölersiniz: tüm vücut, bacak, koltuk altı gibi her bölge ayrı kart ya da ayrı satır olarak görünür."
+    ],
+    [
+     "Siteden gelen randevu talebi kendiliğinden onaylanır mı?",
+     "Hayır. Talep panele düşer, siz kabini ve uzmanı ayarlayıp onaylarsınız. Böylece aynı saate iki seans yazılmaz."
+    ],
+    [
+     "Sitede salonun telefonu görünüyor mu?",
+     "Arama düğmesi numaranızı taşır; ziyaretçi tek dokunuşla sizi arar. Adres, harita ve çalışma saatleri iletişim bölümünde yer alır."
+    ],
+    [
+     "Site aramalarda nasıl görünür?",
+     "Her sayfanın başlığını ve açıklamasını panelden yazarsınız. Hizmet adlarını ve ilçenizi bu alanlara yazmak, arayan kişinin sizi bulmasını kolaylaştırır."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "güzellik merkezi muhasebe programı",
+   "title": "Güzellik Merkezi Muhasebe Programı: Kasa, Paket ve Prim",
+   "description": "Güzellik merkezi muhasebe programı: seans ve paket tahsilatı, uzman primi, sarf ve ürün gideri, kira ve fatura, kâr zarar raporu. İlk 6 ay ücretsiz.",
+   "h1": "Güzellik Salonu Muhasebe ve Kasa Programı",
+   "lead": "Paket satışı, tek seans ödemesi, ürün satışı ve salon giderleri tek kasada. Ay sonunda hangi uygulamanın kazandırdığını ve ne kadar prim ödeyeceğinizi görürsünüz.",
+   "giris_h2": "Güzellik merkezinde para hangi yollardan girer?",
+   "giris": [
+    "Bir güzellik merkezinin geliri birkaç farklı biçimde gelir. Tek seanslık cilt bakımı o gün ödenir, lazer paketi peşin ya da parça parça alınır, kirpik dolgusu üç haftada bir tekrarlanır, kasada serum ve krem satılır. Gider tarafında kira, lazer bakımı, jel ve wax gibi sarflar, uzman maaşı ve primi vardır. Bunlar ayrı defterde, ayrı Excel dosyasında durunca ay sonunda gerçekten ne kazandığınızı bulmak saatler alır.",
+    "OnlineKaydet’te ödeme seansın içinde alınır: seans Ödeme adımına geldiğinde tutar ve ödeme şekli girilir, kasa kendiliğinden güncellenir. Paket satışı, ürün satışı ve gider kayıtları aynı kasada toplandığı için gün sonunda elinizde tek bir tablo olur. Seansların planlanması [güzellik salonu randevu programı](/guzellik-randevu-programi.html) sayfasında anlatılıyor; bu sayfa yalnız paranın tarafını, yani tahsilatı, primi, gideri ve raporları konu alır. Resmi muhasebe mali müşavirinizde kalır; panel ona düzenli ve okunur bir özet verir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Paket satışında peşin, taksit ve kalan tutar",
+     "p": [
+      "Lazer ya da bölgesel bakım paketi satıldığında tutarın bir kısmı peşin alınır, kalanı sonraki seanslarda ödenir. Her ödeme nakit, kart ya da havale olarak girilir ve müşterinin kartında ödenen ile kalan tutar ayrı görünür. Ödemesi eksik müşteriler borçlu listesinde toplanır.",
+      "Seans ödeme alınmadan Tamamlandı olmaz; uzman işini bitirse bile kasa tarafı kapanmadan kayıt açık kalır. “Parasını sonra alırız” denilen seanslar böylece unutulmaz ve gün sonunda açık kalan kayıtlar listede kendini gösterir."
+     ],
+     "liste": [
+      "Nakit, kart ve havale ayrımı",
+      "Paket için kalan tutar takibi",
+      "Ödemesi kalan kayıtlar listesi",
+      "Ödeme alınmadan seans kapanmaz"
+     ]
+    },
+    {
+     "h2": "Uzman primi: seans ve ürün satışı ayrı",
+     "p": [
+      "Uzmanlar çoğu salonda yaptıkları seanstan ve sattıkları üründen farklı oranlarda prim alır. Prim oranını panelden belirlersiniz; ödemesi alınıp tamamlanan seanslardan uzman bazında hesaplanır. Ay sonunda kimin ne kadar ciro yaptığı ve ne kadar hak ettiği ekip ekranında hazırdır.",
+      "Sabit maaşlar gider olarak girilir, prim ayrıca listelenir. Ekip yetkileri ve iş dağılımı için [personel takip programı](/personel-takip-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Uzman bazında ciro raporu",
+      "Prim oranı panelden ayarlanır",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak kaydedilir"
+     ]
+    },
+    {
+     "h2": "Sarf malzemesi, kira ve sabit giderler",
+     "p": [
+      "Wax, jel, kirpik yapıştırıcısı, maske ve tek kullanımlık malzemeler Ürün ve Sarf Stoku’nda tutulur. Seansa eklenen ürün stoktan düşer, azalan malzeme için uyarı alırsınız. Toptancıdan yapılan alım gider olarak kaydedilir.",
+      "Kira, elektrik, internet, lazer bakım sözleşmesi gibi her ay tekrar eden giderleri bir kez tanımlarsınız. Kasa, banka ve POS hesaplarını ayrı tutar, aralarında virman yaparsınız; gün sonunda kasa sayımı girilir."
+     ],
+     "liste": [
+      "Ürün ve sarf stoku, azalan uyarısı",
+      "Sabit gider tanımı",
+      "Kasa, banka ve POS hesapları",
+      "Gün sonu kasa sayımı",
+      "Banka ekstresini CSV ile içe aktarma"
+     ]
+    },
+    {
+     "h2": "Kâr zarar, KDV özeti ve mali müşavir",
+     "p": [
+      "Raporlarda gelir ve gider karşılaştırması, nakit akışı, kâr zarar özeti ve KDV raporu yer alır. Hangi uygulamanın ve hangi uzmanın daha çok kazandırdığını ay ay karşılaştırırsınız; aylık bütçe ve hedef girip gerçekleşeni izlersiniz.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz; ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Kâr zarar ve nakit akışı",
+      "KDV raporu",
+      "Bütçe ve hedef takibi",
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Güzellik merkezi muhasebe programı resmi muhasebenin yerine geçer mi?",
+     "Hayır. Günlük kasa, paket tahsilatı, prim ve gider takibi içindir. Resmi defter ve beyanname mali müşavirinizde kalır; ay sonu özetini ona Excel olarak verirsiniz."
+    ],
+    [
+     "Taksitle satılan lazer paketinin kalan borcunu nerede görürüm?",
+     "Kaydın içinde ve ödemesi kalan kayıtlar listesinde. Her ödeme girildikçe kalan tutar güncellenir."
+    ],
+    [
+     "Kartla alınan ödemeleri banka hesabıyla eşleştirebilir miyim?",
+     "POS hesabını ayrı tanımlarsınız; banka ekstresini CSV olarak içe aktarıp hareketleri kasadaki kayıtlarla karşılaştırırsınız."
+    ],
+    [
+     "Uzmana ürün satışından farklı prim verebilir miyim?",
+     "Prim oranını panelden belirlersiniz; tamamlanan seanslardaki hizmet ve ürün kalemlerinden uzman bazında hesaplanır ve ekip ekranında listelenir."
+    ],
+    [
+     "E-fatura kesmem gerekiyorsa ne yapmalıyım?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+    ]
+   ]
+  }
+ }
+}

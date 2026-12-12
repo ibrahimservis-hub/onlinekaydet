@@ -1,0 +1,295 @@
+{
+ "k": "jenerator",
+ "tip": "servis",
+ "kelimeler": {
+  "prog": {
+   "jeneratör servis takip programı": 0,
+   "jeneratör servis programı": 0,
+   "jeneratör bakım takip programı": 0,
+   "jeneratör programı": 0,
+   "jeneratör bakım programı": 0,
+   "ups servis takip programı": 0
+  },
+  "web": {
+   "jeneratör web sitesi": 0,
+   "jeneratör sitesi": 0,
+   "jeneratör servisi web sitesi": 0
+  },
+  "muh": {
+   "jeneratör muhasebe programı": 0,
+   "jeneratör firması muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "jeneratör servis takip programı",
+   "title": "Jeneratör Servis Takip Programı: Bakım, Arıza ve UPS",
+   "description": "Jeneratör servis takip programı: periyodik bakım, kVA ve çalışma saati notu, acil arıza, UPS akü değişimi, öncesi ve sonrası fotoğraf, ekip primi.",
+   "h1": "Jeneratör Servis Takip Programı",
+   "lead": "Sözleşmeli periyodik bakımlar, elektrik kesintisinde gelen acil arızalar, kurulumlar ve UPS işleri tek iş haritasında. Her jeneratörün gücü, bakım geçmişi ve parçaları kayıtta.",
+   "giris_h2": "Jeneratör servisinde neden her şey aynı anda olur?",
+   "giris": [
+    "Jeneratör servisinin işi sakin günlerde planlıdır: sitelerin, fabrikaların, otellerin ve hastanelerin jeneratörlerine sırayla bakım yapılır; yağ, yağ filtresi, yakıt ve hava filtresi değişir, akü ve antifriz kontrol edilir, yük altında deneme yapılır. Ama bölgede uzun bir elektrik kesintisi olduğunda bütün müşteriler aynı anda arar: “jeneratör devreye girmedi”, “çalışıp durdu”. O an hangi müşterinin hangi güçte makinesi olduğu, en son ne zaman bakım yapıldığı ve hangi aküyü kullandığı bilinmiyorsa ekip yanlış parçayla yola çıkar.",
+    "OnlineKaydet’in jeneratör servis takip programında her ziyaret bir servistir: müşteri, ekip, planlanan zaman, adres, hizmet kapsamı, adet ve güç (kVA) birlikte durur. Servis “Talep alındı, Planlandı, Yolda, İşlemde, Tamamlandı” adımlarıyla ilerler ve ödeme alınmadan kapanmaz. Bakım, arıza ve kurulum aynı iş haritasında görünür. Paranın tarafı [jeneratör muhasebe sayfasında](/jenerator-muhasebe-programi.html). Bir kurumun birden çok makinesi varsa her biri kayıtta ayrı yazılır, kurumun adıyla arayınca bütün servis geçmişi listelenir. Ekip sahada servisi telefonundan açar, fotoğraf ekler, tamamlama listesini işaretler ve formu yetkiliye imzalatır."
+   ],
+   "bolumler": [
+    {
+     "h2": "Her jeneratörün gücü ve geçmişi",
+     "p": [
+      "Her makine kayıtta ayrı yazılır: marka, model, seri numarası ve güç (kVA). Bir sitede iki jeneratör ve bir UPS varsa üçü de ayrı kayıtlı kalır, “Alan / adet” alanı kaç makineye bakıldığını gösterir. Her bakımda okunan çalışma saatini servis notuna yazmak, bir sonraki bakımın zamanını belirlemenizi kolaylaştırır.",
+      "Hangi tarihte hangi filtrenin, aküsün ya da kayışın değiştiği servis geçmişinde birikir. Acil arıza geldiğinde ekip makinenin geçmişini telefonundan açar, doğru yedek parçayla çıkar."
+     ],
+     "liste": [
+      "Makine başına marka, model, seri no",
+      "Güç (kVA) alanı",
+      "Çalışma saati için servis notu",
+      "Parça değişim geçmişi",
+      "Bir müşteride birden çok makine"
+     ]
+    },
+    {
+     "h2": "Periyodik bakım ve sözleşmeler",
+     "p": [
+      "Bakım anlaşmalarını paket olarak tanımlarsınız: yıllık fiyat, süre ve ziyaret sayısı. Süresi dolan paket için yenileme hatırlatması gelir. Son bakımın üzerinden belirlediğiniz ay sayısı geçen makineler hatırlatma listesinde görünür; müşteriye mesaj gönderir ya da doğrudan iş haritasına eklersiniz.",
+      "Bakım ziyaretinde tamamlama listesi kayıtla gelir: öncesi ve sonrası fotoğraf, müşteri onayı alındı, garanti ya da bakım periyodu bildirildi. Yağ seviyesi, filtreler ve kontrol paneli fotoğrafı kayıtta kalır; kurum yönetimine yapılan işi gösterirsiniz."
+     ],
+     "liste": [
+      "Bakım anlaşması paketi",
+      "Paket yenileme hatırlatması",
+      "Bakım zamanı gelen makineler",
+      "Öncesi ve sonrası fotoğraf",
+      "Bakım periyodu bildirildi maddesi"
+     ]
+    },
+    {
+     "h2": "Kesinti günü: acil arıza ve iş haritası",
+     "p": [
+      "“Günün İş Haritası” ekranında her ekibin işleri görünür. Uzun bir kesintide acil çağrıları servis olarak açar, en yakın ekibe atarsınız; hastane ve soğuk hava deposu gibi kritik müşterileri öne alırsınız. Ekip kendi servislerini telefonundan görür, adımları oradan işaretler, servis formunu yetkiliye imzalatır.",
+      "Yolda ve tamamlandı adımlarında müşteriye SMS, WhatsApp ya da e-posta gidebilir; kendi sağlayıcınızın bağlı olması gerekir. Saha ekranı [usta uygulaması](/usta-uygulamasi.html) sayfasında anlatılır."
+     ],
+     "liste": [
+      "Ekip bazında iş haritası",
+      "Acil servis açma ve atama",
+      "İmzalı servis formu",
+      "Yolda ve tamamlandı mesajları"
+     ]
+    },
+    {
+     "h2": "Yedek parça, UPS ve ekip primi",
+     "p": [
+      "Filtre, akü, kayış, termostat ve UPS aküsü “Yedek Parça” stokunda tutulur. Servise eklenen parça stoktan düşer, azalan parça için uyarı alırsınız. Bakım sezonundan önce hangi filtreden kaç adet gerektiğini geçmiş servislerden çıkarırsınız.",
+      "Jeneratörün kapağına cihaz QR etiketi yapıştırabilirsiniz; etiketi okutan kurum yetkilisi makinenin bakım geçmişini görür, formdan servis talebi bırakır. Ekip primi için oranı belirlersiniz, tamamlanan servislerden hesaplanır. Özet [jeneratör sektör sayfasında](/sektor-jenerator.html)."
+     ],
+     "liste": [
+      "Yedek parça stoku ve uyarı",
+      "Servisten stok düşümü",
+      "Cihaz QR etiketinden servis talebi",
+      "Ekip bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Jeneratör servis takip programında makinenin gücünü nereye yazarım?",
+     "Servis kaydındaki “Güç (kVA)” alanına. Makine kayıtta marka, model ve seri numarasıyla ayrı yazılır."
+    ],
+    [
+     "Bakım sözleşmelerini takip edebilir miyim?",
+     "Evet. Sözleşmeyi paket olarak fiyat, süre ve ziyaret sayısıyla tanımlarsınız; süresi dolan paket için yenileme hatırlatması gelir."
+    ],
+    [
+     "Çalışma saatini kaydedebilir miyim?",
+     "Her bakımda okunan çalışma saatini servis notuna yazarsınız; geçmiş servislerde birikir ve bir sonraki bakımı planlamanıza yardım eder."
+    ],
+    [
+     "Uzun kesintide gelen çağrıları nasıl dağıtırım?",
+     "Her çağrıyı servis olarak açar, günün iş haritasında en uygun ekibe atarsınız. Ekip işi telefonundan görür ve adımları günceller."
+    ],
+    [
+     "UPS işleri de aynı panelde mi?",
+     "Evet. UPS bakım ve akü değişimi ayrı hizmet olarak açılır; UPS aküleri yedek parça stokunda tutulur."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "jeneratör web sitesi",
+   "title": "Jeneratör Web Sitesi: Bakım, Kurulum ve Acil Servis Talebi",
+   "description": "Jeneratör web sitesi: periyodik bakım, arıza ve onarım, kurulum ve yedek parça bölümleri, kurumsal teklif formu, mobilde acil arama düğmesi.",
+   "h1": "Jeneratör Web Sitesi",
+   "lead": "Periyodik bakım, arıza ve onarım, kurulum ve yedek parça hizmetleriniz hazır bölümlerle gelir. Kurumlar teklif ister, elektriği kesilen müşteri tek dokunuşla arar.",
+   "giris_h2": "Jeneratör sitesinin ziyaretçisi kimdir?",
+   "giris": [
+    "Jeneratör firmasının sitesine gelenlerin çoğu kurumdur: site yönetimi, fabrika, otel, hastane, tarım işletmesi. Bakım anlaşması yapacak firmayı araştırır, hangi güçteki makinelere baktığınızı, acil durumda ne kadar sürede geldiğinizi ve hangi bölgede hizmet verdiğinizi öğrenmek ister. Bir de kesinti anında gelen ziyaretçi vardır: jeneratörü çalışmayan bir işletme sahibi, aramak için düğme arar. Bu iki ziyaretçiye aynı sitede ayrı yollar açmak gerekir: kuruma ayrıntılı hizmet bilgisi ve teklif formu, acil durumdaki kişiye ise ilk bakışta görünen bir arama düğmesi.",
+    "OnlineKaydet’in jeneratör teması dört hizmet grubunu ayrı bölümlerde gösterir: periyodik bakım, arıza ve onarım, kurulum, yedek parça. Teklif ve servis formundan gelen talepler [jeneratör servis takip programındaki](/jenerator-servis-takip-programi.html) talepler listesine düşer; siz kontrol edip servise ya da teklife çevirirsiniz. Gelen her talep panelde kimden geldiğiyle birlikte durur, hiçbiri gözden kaçmaz. Her bölümün yazısı, yazı tipi ve görseli panelden değişir; ayrı bir tasarımcıya ihtiyacınız olmaz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Bakım, onarım, kurulum, parça",
+     "p": [
+      "Periyodik bakım bölümünde bir bakım ziyaretinde neler yapıldığını sade bir listeyle anlatırsınız: yağ ve filtreler, akü, soğutma suyu, yük testi. Arıza bölümünde acil servis koşullarınızı, kurulum bölümünde keşiften devreye almaya kadar süreci yazarsınız.",
+      "Hangi marka ve güç aralığındaki makinelere baktığınızı ayrı bölümde gösterirsiniz. UPS hizmeti veriyorsanız ayrı kart açarsınız. Her kartın başlığı, açıklaması ve görseli panelden değişir."
+     ],
+     "liste": [
+      "Bakım ziyareti kapsamı",
+      "Acil arıza koşulları",
+      "Kurulum süreci",
+      "Marka ve güç aralığı",
+      "UPS kartı"
+     ]
+    },
+    {
+     "h2": "Kurumsal teklif ve acil arama",
+     "p": [
+      "Teklif formunda firma adı, yetkili, telefon, adres, makine sayısı ve güç (kVA) sorulur. Talep panelinize düşer; teklifi panelde hazırlarsınız, onaylandığında servise çevrilir.",
+      "Mobil görünümde altta sabit çubukta arama ve talep düğmesi bulunur; numaranız düğmenin içindedir. Kesinti anında gelen ziyaretçi formla uğraşmadan arar. Canlı destek sohbeti kısa soruları yanıtlamanız için sitede durur."
+     ],
+     "liste": [
+      "Makine sayısı ve kVA soran form",
+      "Mobil alt çubukta arama düğmesi",
+      "Canlı destek sohbeti",
+      "Talepler panelde servise çevrilir"
+     ]
+    },
+    {
+     "h2": "Referanslar ve hizmet bölgesi",
+     "p": [
+      "Hakkımızda bölümünde ekibinizi, servis araçlarınızı ve hizmet verdiğiniz il ve ilçeleri anlatırsınız. Galeriye kurduğunuz ve bakımını yaptığınız makinelerin gerçek fotoğraflarını yüklersiniz; kurum adlarını yazmadan önce izin almanız önerilir.",
+      "İletişim bölümünde adres, harita ve çalışma saatleri yer alır. Sayfa başlıklarını ve açıklamalarını SEO alanlarından düzenlersiniz; KVKK ve çerez metinleri hazır gelir."
+     ],
+     "liste": [
+      "Hizmet bölgesi ve harita",
+      "Kurulum fotoğraflarıyla galeri",
+      "SEO alanları",
+      "KVKK ve çerez metinleri"
+     ]
+    },
+    {
+     "h2": "Yedek parça satışı",
+     "p": [
+      "Filtre, akü ve sarf malzemesi satıyorsanız mağaza bölümünü açarsınız: ürün sayfası, sepet, Hesabım, sipariş ve kargo takibi gelir. Ürün açıklamasına uyumlu motor modellerini yazmak, ziyaretçinin doğru parçayı bulmasını sağlar; stok azaldığında uyarı alırsınız.",
+      "Menü, mobil menü, alt bilgi ve mobil alt çubuk dahil her bölüm panelden düzenlenir; kendi alan adınızı bağlarsınız. Paketler [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında."
+     ],
+     "liste": [
+      "Ürün sayfası, sepet, Hesabım",
+      "Uyumlu motor bilgisi",
+      "Stok ve kargo takibi",
+      "Kendi alan adınızla yayın"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Jeneratör web sitesinde bakım anlaşmamı anlatabilir miyim?",
+     "Evet. Periyodik bakım bölümünde ziyaret kapsamını ve sıklığını yazarsınız; metin ve görsel panelden düzenlenir."
+    ],
+    [
+     "Kurumlar teklif isteyebilir mi?",
+     "Teklif formunda makine sayısı ve güç sorulur. Talep panelinize düşer, teklifi panelde hazırlarsınız."
+    ],
+    [
+     "Acil durumda ziyaretçi beni nasıl arar?",
+     "Mobil alt çubuktaki arama düğmesi her sayfada görünür; ziyaretçi tek dokunuşla arar."
+    ],
+    [
+     "Sitede filtre ve akü satabilir miyim?",
+     "Mağaza bölümünü açtığınızda ürün sayfası, sepet ve sipariş takibi gelir; stok panelden izlenir."
+    ],
+    [
+     "Siteyi kendim güncelleyebilir miyim?",
+     "Her bölümün yazısı, yazı tipi ve görseli panelden değişir; menü, alt bilgi ve mobil menü dahil."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "jeneratör muhasebe programı",
+   "title": "Jeneratör Muhasebe Programı: Bakım Sözleşmesi, Parça, Kasa",
+   "description": "Jeneratör muhasebe programı: bakım sözleşmesi geliri, arıza ve parça tahsilatı, kurulum avansı, kurumlardan bekleyen ödemeler, ekip primi, döviz kuru ve müşavir özeti.",
+   "h1": "Jeneratör Muhasebe ve Kasa Programı",
+   "lead": "Bakım sözleşmeleri, acil arıza tahsilatı, kurulum avansları ve parça alımları tek kasada. Hangi kurumun ödemesinin kaç gündür beklediği ve ekip primi aynı raporda.",
+   "giris_h2": "Jeneratör firmasının parası nasıl döner?",
+   "giris": [
+    "Jeneratör firmasının geliri üç kaynaktan gelir. Sözleşmeli bakım düzenli ama çoğu zaman vadeli ödenir; acil arıza ve parça değişimi düzensiz ama tutarlıdır; kurulum ve makine satışı ise avanslı büyük işlerdir. Gider tarafında filtre, akü ve yedek parçalar dövize bağlı fiyatla ve vadeli alınır, ekip primleri ve araç giderleri her ay ödenir. Kurumların ödemesi geciktiğinde kasa sıkışır; bunu önceden görmek gerekir.",
+    "OnlineKaydet’te tahsilat servisin içinde yapılır: yapılan işler, malzeme ve iş kalemleri yazılır, ödeme alınmadan servis kapanmaz. Servise eklenen parça stoktan düşer. Kurumların vadeli ödemeleri gelene kadar kayıtlar ödemesi kalan filtresinde durur. Saha akışı [jeneratör servis takip programı](/jenerator-servis-takip-programi.html) sayfasındadır; bu sayfa paranın tarafını, primleri, tedarikçi borcunu ve müşavirle çalışmayı anlatır. Ay sonunda kasa, banka ve POS hareketleri, bekleyen alacaklar ve tedarikçi borçları tek raporda toplanır; ayın kâr-zarar durumunu görürsünüz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Bakım sözleşmesi ve kurumlardan bekleyen ödemeler",
+     "p": [
+      "Bakım sözleşmelerini paket olarak tanımlarsınız: fiyat, süre ve ziyaret sayısı. Satılan ve süresi dolan paketler listelenir, yenileme hatırlatması gelir. Sözleşme dışında yapılan arıza ve parça işleri ayrı kayıt olarak açılır.",
+      "Ödemesi alınmamış kayıtlar ödemesi kalan filtresinde listelenir ve bekleyen tahsilat toplamı ekranın başında görünür."
+     ],
+     "liste": [
+      "Sözleşme paketi ve yenileme",
+      "Ödemesi kalan kayıtlar filtresi",
+      "Sözleşme dışı işlerin ayrı kalemi"
+     ]
+    },
+    {
+     "h2": "Arıza, parça ve kurulum tahsilatı",
+     "p": [
+      "Her serviste yapılan işler, malzeme ve iş ayrı yazılır. Akü ve filtre malzemeye, ekip emeği işe girer; raporda iki kalemin payı ayrı görünür. Müşteri nakit, kart ya da havale ile öder; eksik ödemede kalan tutar serviste durur.",
+      "Kurulum ve makine satışında alınan avans aynı servise ödeme olarak girer, kalan tutar kayıtta görünür. Tahsilat belgesi için [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Yapılan işler, malzeme ve iş",
+      "Nakit, kart ve havale",
+      "Kurulum avansı ve kalan tutar",
+      "Ödemesi kalan kayıtlar listesi"
+     ]
+    },
+    {
+     "h2": "Ekip primi, tedarikçi ve kur",
+     "p": [
+      "Prim oranını belirlersiniz; ödemesi alınıp tamamlanan servislerden ekip bazında prim hesaplanır. Maaşlar, araç ve yakıt giderleri sabit gider olarak tanımlanır.",
+      "Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz. Dövizle fiyatlanan parçada panelin gösterdiği güncel TCMB kuruyla lira karşılığını hesaplarsınız; verdiğiniz çek ve senetler portföyde vadesiyle durur. Kâr-zarar ve nakit akışı raporu aylık görünür, bütçe ekranında hedef koyarsınız."
+     ],
+     "liste": [
+      "Ekip bazında prim",
+      "Tedarikçi ödemeleri gider olarak",
+      "TCMB döviz kuru",
+      "Çek ve senet portföyü",
+      "Kâr-zarar, nakit akışı, bütçe"
+     ]
+    },
+    {
+     "h2": "Kurumsal fatura ve müşavir",
+     "p": [
+      "Kurumlar fatura ister. Fatura servisten hazırlanır ve anlaştığınız özel entegratöre aktarılır. Kasa, banka ve POS hesapları arasında virman yapar, banka ekstresini CSV olarak içe aktararak gelen havaleleri eşleştirirsiniz.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak verir ya da müşavirinize salt okunur erişim bağlantısı açarsınız; kapanan ay dönem kilidiyle korunur. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Faturanın entegratöre aktarılması",
+      "Banka ekstresi içe aktarma",
+      "Aylık Excel paketi ve müşavir erişimi",
+      "KDV raporu ve dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Jeneratör muhasebe programında bakım sözleşmesi gelirini nasıl izlerim?",
+     "Sözleşmeyi paket olarak tanımlarsınız; satılan ve süresi dolan paketler listelenir, yenileme hatırlatması gelir. Sözleşme dışı arıza ve parça işleri ayrı kayıt olarak açılır ve kendi tutarıyla tahsil edilir."
+    ],
+    [
+     "Kurumların geciken ödemelerini görebilir miyim?",
+     "Evet. Ödemesi kalan filtresi parası alınmamış kayıtları kalan tutarlarıyla listeler; kurumun adıyla arayınca yalnız onun bekleyen işlerini görürsünüz."
+    ],
+    [
+     "Kurulum avansı nereye girer?",
+     "Kurulumun servis kaydına ödeme olarak. Kalan tutar kayıtta durur; ödeme tamamlanmadan servis kapanmaz."
+    ],
+    [
+     "Dövizle aldığım parçanın lira karşılığını görebilir miyim?",
+     "Panel güncel TCMB kurunu gösterir ve döviz tutarını liraya çevirir. Tedarikçi alımlarını gider olarak, vadeli ödemeleri çek-senet portföyünde izlersiniz."
+    ],
+    [
+     "Ekip primi hesaplanır mı?",
+     "Evet. Prim oranını belirlersiniz; ödemesi alınıp tamamlanan servislerden ekip bazında hesaplanır."
+    ]
+   ]
+  }
+ }
+}

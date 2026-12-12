@@ -1,0 +1,290 @@
+{
+ "k": "yuzme_kursu",
+ "tip": "kurs",
+ "kelimeler": {
+  "prog": {
+   "yüzme kursu kayıt programı": 0,
+   "yüzme kursu programı": 0,
+   "yüzme kursu takip programı": 0,
+   "yüzme okulu programı": 0,
+   "yüzme kursu yazılımı": 0,
+   "yüzme kulübü programı": 0
+  },
+  "web": {
+   "yüzme kursu web sitesi": 0,
+   "yüzme okulu web sitesi": 0
+  },
+  "muh": {
+   "yüzme kursu muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "yüzme kursu kayıt programı",
+   "title": "Yüzme Kursu Kayıt Programı: Grup, Kulvar ve Yoklama",
+   "description": "Yüzme kursu kayıt programı: çocuk ve yetişkin grupları, özel ders, havuz ve kulvar takvimi, antrenör ataması, yoklama ve taksit takibi tek panelde.",
+   "h1": "Yüzme Kursu Kayıt ve Ders Takip Programı",
+   "lead": "Çocuk grupları, yetişkin dersleri, özel ders ve deneme dersi; havuz ve kulvar takvimi, yoklama, taksit ve antrenör primi aynı panelde. Yüzme okulları için hazır kurulur.",
+   "giris_h2": "Yüzme okulunda bir sezon nasıl yönetilir?",
+   "giris": [
+    "Yüzme kursunda takvimi havuz belirler. Hafta içi akşamüstü kulvarlar çocuk gruplarıyla dolar, sabah erken saatte yetişkinler gelir, hafta sonu özel dersler ve deneme dersleri yapılır. Haziranda okullar kapanınca yaz dönemi başlar, kayıt telefonları susmaz. Bir veli çocuğunun hangi seviyede olduğunu sorar, bir başkası ders kaçırdığı için telafi ister, bir antrenör hastalanır ve grubu başkasına devredilir. Kulvar planı, grup listeleri ve ödemeler ayrı yerlerde tutulunca aynı kulvara iki grup yazılır.",
+    "OnlineKaydet’in yüzme kursu kayıt programında her ders bir kayıt olarak açılır ve Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı adımlarından geçer; gelmeyen “Gelmedi”, vazgeçen “İptal” olarak ayrılır. Kayıtta öğrenci, antrenör (panelde Uzman), tarih ve saat, süre, havuz ya da kulvar ve öğrencinin bizi nereden duyduğu yazılır. Ayrıca kursiyer listesinde her öğrencinin programı, taksitleri ve yoklaması tutulur. İki tarafın birlikte çalışmasıyla hem günün dersleri hem de sezon boyunca öğrencinin durumu izlenir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Havuz ve kulvar takvimi",
+     "p": [
+      "“Günün Dersleri” ekranında hangi antrenörün hangi saatte hangi grupla suda olduğu görünür; “Havuz Takibi” kulvarların ve öğretim havuzunun saat saat doluluğunu verir. Ders süresi dakika olarak girildiği için kırk beş dakikalık bir grubun arkasına sığmayacak ders baştan fark edilir.",
+      "Çocuk grupları, yetişkin dersleri, özel ders ve deneme dersi aynı takvimde durur. Ders saatini bir gün önce veliye hatırlatmak için hazır mesaj şablonu vardır; ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Antrenör bazında günlük ders listesi",
+      "Kulvar ve havuz doluluğu",
+      "Dakika olarak ders süresi",
+      "Ders hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Seviye grupları ve sağlık bilgisi",
+     "p": [
+      "Başlangıç, su alışkanlığı, serbest stil, sırtüstü ya da performans grubu gibi programları panelde tanımlarsınız; her öğrenci bir programa bağlanır. Seviye atlayan çocuğun programını değiştirirsiniz, geçmişi kartında kalır.",
+      "Her derste müşteri kartı kontrol listesi bulunur: alerji ya da hassasiyet sorusu soruldu, önceki ders notu kontrol edildi, isteğe bağlı fotoğraf. Klor hassasiyeti, kulak rahatsızlığı ya da astım gibi bilgiler not alanında durur; antrenör değişse de yeni antrenör bilir."
+     ],
+     "liste": [
+      "Seviye bazında programlar",
+      "Alerji ve hassasiyet işareti",
+      "Önceki ders notu kontrolü",
+      "Sağlık notu öğrencinin kartında"
+     ]
+    },
+    {
+     "h2": "Yoklama, telafi ve devamsızlık",
+     "p": [
+      "Kursiyer listesinde her öğrencinin yoklama satırları tutulur: tarih, Geldi, Gelmedi ya da İzinli ve kısa not. Hasta olduğu için gelmeyen çocuk İzinli işaretlenir, telafi dersi not alanına yazılır. Liste ekranı devamsızlık gün sayısını gösterir.",
+      "“3+ devamsızlık” filtresi gruptan kopmaya başlayan öğrencileri gösterir. Kışın ara veren öğrencinin durumu Donduruldu yapılır; yaz dönemi açıldığında aynı kartla devam eder."
+     ],
+     "liste": [
+      "Geldi, Gelmedi, İzinli yoklama",
+      "Telafi notu",
+      "3+ devamsızlık filtresi",
+      "Donduruldu ile sezon arası"
+     ]
+    },
+    {
+     "h2": "Taksit, antrenör primi ve sitedeki programlar",
+     "p": [
+      "Dönem ücreti taksit satırlarıyla girilir: vade, tutar, ödendi; liste ekranı kalan borcu ve geciken taksiti gösterir. Antrenörlere ders başına prim veriyorsanız oranı panelde belirlersiniz, tamamlanan derslerden hesaplanır. Paranın tarafı [yüzme kursu muhasebe programı](/yuzme-kursu-muhasebe-programi.html) sayfasında.",
+      "Tanımladığınız programlar ücret, süre ve gün-saat bilgisiyle sitenizdeki “Programlarımız” sayfasında yayınlanır. Kursunuzun diğer sayfaları [yüzme kursu sektör sayfasında](/sektor-yuzme-kursu.html)."
+     ],
+     "liste": [
+      "Dönem ücreti taksit planı",
+      "Antrenör bazında prim",
+      "Programlar sitede yayında ya da taslak",
+      "Ders ödeme alınmadan kapanmaz"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yüzme kursu kayıt programında aynı kulvara iki grup yazılmasını nasıl önlerim?",
+     "Dersler havuz ya da kulvar ve süreyle kaydedilir. Havuz Takibi ekranı kulvarın hangi saatlerde dolu olduğunu gösterir."
+    ],
+    [
+     "Gelmeyen öğrenciyi nasıl işaretlerim?",
+     "Ders kaydında Gelmedi durumunu seçersiniz; kursiyer listesinin yoklamasında da Gelmedi ya da İzinli olarak işlenir."
+    ],
+    [
+     "Sağlık raporunu takip edebilir miyim?",
+     "Raporun alındığını kontrol listesinde ve not alanında işaretlersiniz. Panel resmi sağlık sistemleriyle bağlantılı değildir."
+    ],
+    [
+     "Antrenör primi otomatik hesaplanır mı?",
+     "Prim oranını bir kez belirlersiniz; ödemesi alınıp tamamlanan derslerden antrenör bazında hesaplanır."
+    ],
+    [
+     "Deneme dersine gelen kişiyi ayrı izleyebilir miyim?",
+     "Evet. Deneme dersini ayrı hizmet olarak kaydedersiniz; kayıt olmayan adaylar listede ayrı görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "yüzme kursu web sitesi",
+   "title": "Yüzme Kursu Web Sitesi: Gruplar, Özel Ders ve Deneme Dersi",
+   "description": "Yüzme kursu web sitesi: çocuk yüzme grupları, yetişkin dersleri, özel ders, deneme dersi formu, havuz fotoğrafları ve dönem tarihleri. Talepler panele düşer.",
+   "h1": "Yüzme Kursu ve Yüzme Okulu Web Sitesi",
+   "lead": "Çocuk grupları, yetişkin yüzme, özel ders ve deneme dersi bölümleri hazır gelen yüzme okulu sitesi. Deneme dersi ve kayıt talepleri panelinize düşer.",
+   "giris_h2": "Veli yüzme kursu seçerken neyi merak eder?",
+   "giris": [
+    "Çocuğunu yüzme kursuna yazdırmak isteyen veli önce havuzun kendisini merak eder: kapalı mı açık mı, suyun sıcaklığı ve temizliği nasıl, çocuklar için sığ bir öğretim havuzu var mı. Ardından grupların kaç kişilik olduğunu, antrenörlerin kim olduğunu, derslerin hangi gün ve saatlerde yapıldığını, kaç yaşında başlanabileceğini ve ücreti sorar. Yetişkin öğrenci ise korkusunu yenip yenemeyeceğini, özel ders seçeneği olup olmadığını öğrenmek ister. Sitede bu cevaplar olmazsa telefon trafiği artar.",
+    "OnlineKaydet’in yüzme kursu web sitesi çocuk yüzme grupları, yetişkin yüzme, özel ders ve deneme dersi bölümleriyle gelir. Site panelinize bağlıdır; velinin bıraktığı deneme dersi talebi [yüzme kursu kayıt programındaki](/yuzme-kursu-kayit-takip-programi.html) talepler listesine düşer. Siz veliyi arar, kulvar ve antrenör uygunluğuna göre saat belirlersiniz. Talep kendiliğinden derse dönüşmez; hangi gruba uygun olduğuna deneme dersinden sonra birlikte karar verirsiniz. Talepte çocuğun yaşı ve daha önce yüzüp yüzmediği yazılı olduğu için deneme dersini doğru antrenörle planlarsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Çocuk grupları ve yetişkin dersleri",
+     "p": [
+      "Çocuk gruplarını yaşa ve seviyeye göre ayrı kartlarda gösterirsiniz: su alışkanlığı, başlangıç, stil geliştirme, performans. Her kartta haftalık gün ve saat, ders süresi, grup mevcudu ve ücret yer alır. Kartlar paneldeki programlardan gelir.",
+      "Yetişkin yüzme bölümünde sabah ve akşam gruplarını, su korkusu olanlar için başlangıç derslerini anlatırsınız. Ücret alanını boş bırakırsanız kartta “Fiyat için arayın” yazar."
+     ],
+     "liste": [
+      "Yaş ve seviye bazında grup kartları",
+      "Gün, saat, süre ve ücret",
+      "Yetişkin sabah ve akşam grupları",
+      "Taslak program sitede görünmez"
+     ]
+    },
+    {
+     "h2": "Özel ders ve deneme dersi",
+     "p": [
+      "Özel ders bölümünde birebir ya da iki kişilik dersleri, hangi saatlerde verildiğini ve kimler için uygun olduğunu anlatırsınız. Deneme dersi bölümü velinin en çok baktığı yerdir: dersin nasıl geçtiğini, ne getirmesi gerektiğini ve sonrasında grup önerisinin nasıl yapıldığını yazarsınız.",
+      "Deneme dersi formunda veli çocuğun yaşını, yüzme deneyimini ve uygun gün-saati yazar. Mobil görünümde ekranın altında sabit arama ve talep düğmeleri bulunur."
+     ],
+     "liste": [
+      "Özel ders bölümü",
+      "Deneme dersi açıklaması",
+      "Yaş ve deneyim soran form",
+      "Mobilde arama ve talep düğmesi"
+     ]
+    },
+    {
+     "h2": "Havuz, antrenörler ve dönem duyuruları",
+     "p": [
+      "Galeriye havuzun, öğretim havuzunun, soyunma odalarının ve seyir alanının kendi çektiğiniz fotoğraflarını yüklersiniz. Antrenör bölümünde her antrenörün fotoğrafı, belgesi ve uzmanlık alanı yer alır.",
+      "Yaz dönemi başlangıcı, kış grupları ya da bayram tatili gibi duyuruları ana sayfadaki duyuru alanında yayınlarsınız. Her bölümün metnini, yazı tipini ve görselini panelden değiştirirsiniz."
+     ],
+     "liste": [
+      "Havuz ve tesis galerisi",
+      "Antrenör tanıtım kartları",
+      "Dönem başlangıcı duyuruları",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Bone ve gözlük satışı, alan adı, fiyat",
+     "p": [
+      "Bone, gözlük, mayo ya da kolluk satıyorsanız sitede mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım bölümü gelir, siparişler panele düşer.",
+      "Kendi alan adınızı panelden bağlarsınız; KVKK ve çerez metinleri hazır gelir. Hazır temalar [yüzme kursu sektör sayfasında](/sektor-yuzme-kursu.html), paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "İsteğe bağlı ürün sayfası ve sepet",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri",
+      "Sayfa başlığı ve açıklama alanları"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yüzme kursu web sitesinde grupların doluluğu görünür mü?",
+     "Sitede program kartları görünür; kontenjanı dolan grubu taslağa alarak listeden kaldırırsınız."
+    ],
+    [
+     "Deneme dersi talebi otomatik randevu olur mu?",
+     "Hayır. Talep panele düşer, siz kulvar ve antrenör uygunluğuna bakıp veliye dönersiniz."
+    ],
+    [
+     "Havuz kurallarını sitede yayınlayabilir miyim?",
+     "Evet. Bir bölümde ya da sık sorulan sorularda bone zorunluluğu, duş ve seyir alanı kurallarını anlatırsınız."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü, alt bilgi ve altta sabit arama ile talep düğmeleri vardır."
+    ],
+    [
+     "Çocukların yüzme fotoğraflarını paylaşabilir miyim?",
+     "Galeriye istediğiniz fotoğrafı yüklersiniz; çocuk fotoğrafları için velinin açık rızasını önceden almanız gerekir."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "yüzme kursu muhasebe programı",
+   "title": "Yüzme Kursu Muhasebe Programı: Dönem Ücreti, Prim ve Gider",
+   "description": "Yüzme kursu muhasebe programı: dönem ve paket ücretleri, geciken taksitler, antrenör primi, havuz kirası ve bakım giderleri, kâr zarar raporu tek panelde.",
+   "h1": "Yüzme Kursu Muhasebe Programı",
+   "lead": "Dönem ücretleri, özel ders paketleri, ekipman satışı, antrenör primi ve havuz giderleri tek kasada. Yaz sezonunun ne bıraktığını dönem sonunda görürsünüz.",
+   "giris_h2": "Yüzme okulunda gelir neden sezona bağlıdır?",
+   "giris": [
+    "Yüzme kursunun geliri mevsimle dalgalanır. Haziranda yaz dönemi açıldığında kayıtlar patlar, peşinatlar ve ilk taksitler gelir; ekimden sonra kış grupları daha küçüktür. Gider tarafı ise yıl boyunca sürer: havuzu kiralıyorsanız saatlik ya da aylık kira, kendi havuzunuzsa ısıtma, kimyasal, filtre bakımı ve cankurtaran ücreti, antrenör maaşları ve primleri. Kış aylarında kasanın nasıl dayanacağını görmek için yaz gelirini ve yıl boyu giderleri aynı yerde izlemek gerekir.",
+    "OnlineKaydet’te ödeme ders kaydının içinde alınır ve kasaya, bankaya ya da POS hesabına kendiliğinden işlenir. Ders ödeme alınmadan kapanmaz; dönem ücreti taksitle ödeniyorsa kursiyer listesinde kalan borç ve geciken taksit görünür. Antrenör primi tamamlanan derslerden hesaplanır. Ders, kulvar ve yoklama tarafı [yüzme kursu kayıt programında](/yuzme-kursu-kayit-takip-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Yaz dönemi kapandığında tahsil edilmemiş taksitleri tek listede görür, kış gruplarına geçmeden önce kapatırsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Dönem ücreti, paket ve özel ders",
+     "p": [
+      "Grup dersinde dönem ücreti öğrencinin kaydına taksit satırlarıyla girilir: vade, tutar, ödendi. Özel ders ve deneme dersi ise her ders kaydında hizmet kalemi olarak yazılır, ödeme o derste alınır.",
+      "Liste ekranı kalan borcu ve geciken taksiti gösterir; “Gecikmiş ödemesi olanlar” filtresiyle veliyi arar, hazır ödeme hatırlatma mesajını kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz. Aynı ailenin iki çocuğu farklı gruplardaysa her birinin ödemesi kendi kaydında izlenir."
+     ],
+     "liste": [
+      "Dönem ücreti taksit planı",
+      "Özel ders hizmet kalemi",
+      "Gecikmiş ödemesi olanlar filtresi",
+      "Ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "Antrenör primi ve hakediş",
+     "p": [
+      "Antrenörlere ders başına ya da yüzde prim veriyorsanız oranı panelde belirlersiniz. Ödemesi alınıp tamamlanan derslerden antrenör bazında hesaplanır ve ekip ekranında görünür; ay sonunda kimin kaç ders verdiği ve ne kadar hak ettiği hazırdır.",
+      "Sabit maaşlar sabit gider olarak girilir. Ekip yönetiminin ayrıntısı [personel takip programı](/personel-takip-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Antrenör bazında ders ve ciro",
+      "Prim oranı panelden",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak"
+     ]
+    },
+    {
+     "h2": "Havuz kirası, bakım ve ekipman",
+     "p": [
+      "Havuz kirası, ısıtma, kimyasal, filtre bakımı ve cankurtaran ücretini gider olarak girer, her ay tekrar edenleri sabit gider olarak tanımlarsınız. Kickboard, pull buoy ve palet gibi ders ekipmanı “Ekipman Stoku” bölümünde izlenir. Havuzu birkaç kurumla paylaşıyorsanız kira bedelini saat bazında açıklamasıyla girersiniz.",
+      "Bone ve gözlük gibi satılan ürünler ders kaydına ürün kalemi olarak eklenir, stoktan düşer. Kâr-zarar, nakit akışı ve bütçe-hedef ekranları sezonun sonucunu gösterir; banka ekstresini CSV olarak içe aktarırsınız."
+     ],
+     "liste": [
+      "Havuz kirası ve bakım giderleri",
+      "Ekipman stoku",
+      "Ürün satışı ders kaydında",
+      "Kâr-zarar ve nakit akışı"
+     ]
+    },
+    {
+     "h2": "Fatura ve mali müşavir",
+     "p": [
+      "Veliye fatura düzenlediğinizde fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında.",
+      "Resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda Excel paketini indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz; KDV raporu ve dönem kilidi hazırdır."
+     ],
+     "liste": [
+      "Fatura entegratörünüze aktarılır",
+      "KDV raporu",
+      "Aylık Excel paketi",
+      "Dönem kilidi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yüzme kursu muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Tahsilat, prim ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Antrenör primi nasıl hesaplanır?",
+     "Prim oranını panelde belirlersiniz; ödemesi alınıp tamamlanan derslerden antrenör bazında hesaplanır."
+    ],
+    [
+     "Kış aylarında kasayı nasıl planlarım?",
+     "Nakit akışı raporu ve bütçe-hedef ekranı gelecek aylardaki gelir ve gideri karşılaştırır; sabit giderler önceden görünür."
+    ],
+    [
+     "Bone ve gözlük satışı ayrı raporlanır mı?",
+     "Ürünler ders kaydına ürün kalemi olarak eklenir; hizmet ve ürün geliri raporda ayrı görünür."
+    ],
+    [
+     "Kartla alınan ödemeleri ayrı görebilir miyim?",
+     "Evet. Ödemede nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrıdır."
+    ]
+   ]
+  }
+ }
+}

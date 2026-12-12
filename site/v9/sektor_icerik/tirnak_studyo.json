@@ -1,0 +1,292 @@
+{
+ "k": "tirnak_studyo",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "tırnak salonu randevu programı": 0,
+   "nail art randevu programı": 0,
+   "kaş kirpik randevu programı": 0,
+   "tırnak salonu programı": 0,
+   "manikür randevu programı": 0
+  },
+  "web": {
+   "tırnak salonu web sitesi": 0,
+   "nail art web sitesi": 0,
+   "kaş kirpik web sitesi": 0
+  },
+  "muh": {
+   "tırnak salonu muhasebe programı": 0,
+   "nail art muhasebe programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "tırnak salonu randevu programı",
+   "title": "Tırnak Salonu Randevu Programı: Nail Art ve Kaş Kirpik",
+   "description": "Tırnak salonu randevu programı: masa ve uzman takvimi, model ve renk notu, dolgu tarihi, kaş kirpik seansları, hatırlatma mesajı ve prim. İlk 6 ay ücretsiz.",
+   "h1": "Tırnak Salonu Randevu Programı",
+   "lead": "Manikür, kalıcı oje, protez tırnak, kaş ve kirpik randevularını masa ve uzman bazında planlayın. Müşterinin seçtiği model ve renk bir sonraki dolguda hazır olsun.",
+   "giris_h2": "Tırnak ve kaş kirpik stüdyosunda gün nasıl geçer?",
+   "giris": [
+    "Tırnak stüdyosunda randevular kısa ama sıkdır. Kalıcı oje kırk beş dakika sürer, protez tırnak iki saati bulur, kirpik lifting ile kaş laminasyonu araya girer, özel gün öncesi aynı müşteri hem tırnak hem kirpik ister. Müşterilerin çoğu üç dört haftada bir dolguya gelir ve geçen sefer hangi rengi, hangi modeli seçtiğini sizin hatırlamanızı bekler. Instagram mesajlarından, WhatsApp’tan ve telefondan gelen randevular tek deftere yazılmayınca aynı masaya iki müşteri çağrılır.",
+    "OnlineKaydet’in tırnak salonu randevu programı her randevuyu müşteri, uzman, tarih ve saat, süre ve masa bilgisiyle kaydeder; kayıt ekranında “Model / renk seçimi” diye ayrı bir alan vardır. Günün Randevuları ekranında her uzmanın günü, Masa Takibi’nde masaların doluluğu görünür. Randevu “Randevu alındı, Geldi, İşlemde, Ödeme, Tamamlandı” adımlarıyla ilerler ve ödeme alınmadan kapanmaz. Gün sonunda kimin kaç müşteri aldığı ve kasaya ne girdiği ayrıca hesaplanmaz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Masa ve uzman bazında randevu",
+     "p": [
+      "Manikür masası, pedikür koltuğu ve kirpik yatağı aynı saatte farklı işlere ayrılır. Masa Takibi hangi alanın ne zaman boş olduğunu gösterir; iki saatlik protez tırnak randevusunun arkasına kısa bir kaş alımını sığdırıp sığdıramayacağınızı yazmadan önce görürsünüz.",
+      "Uzmanlar farklı işlerde iyidir: biri nail art’ta, öteki kirpikte. Randevuyu doğru uzmana yazmak için her kayıtta uzman seçilir; müşteri bir uzmana bağlıysa geçmiş randevularından bunu görürsünüz. Müşterinin stüdyoyu nereden bulduğu da işaretlenir."
+     ],
+     "liste": [
+      "Uzman bazında günlük takvim",
+      "Masa ve koltuk doluluğu",
+      "Dakika cinsinden işlem süresi",
+      "Müşteri kaynağı alanı",
+      "Gelmedi ve İptal durumları"
+     ]
+    },
+    {
+     "h2": "Model ve renk notu, alerji sorusu",
+     "p": [
+      "Kayıttaki “Model / renk seçimi” alanına kullanılan oje kodunu, French ya da ombre tercihini, kirpikte kıvrım ve uzunluğu yazarsınız. Not müşterinin kartında birikir; üç hafta sonra dolguya geldiğinde başka uzman çalışsa bile aynı sonucu verebilir. İsterseniz bitmiş işin fotoğrafını da karta eklersiniz.",
+      "Kirpik yapıştırıcısına ya da jel ürünlere hassasiyeti olan müşteriler vardır. Müşteri kartındaki kontrol listesinde alerji ve hassasiyet sorusunun sorulduğu ve önceki işlem notuna bakıldığı ayrıca işaretlenir."
+     ],
+     "liste": [
+      "Model / renk seçimi alanı",
+      "Kartta biriken işlem notları",
+      "İsteğe bağlı iş fotoğrafı",
+      "Alerji ve hassasiyet sorusu"
+     ]
+    },
+    {
+     "h2": "Dolgu zamanı gelen müşteriye mesaj",
+     "p": [
+      "Kalıcı oje ve protez tırnakta müşterinin düzenli gelmesi stüdyonun gelirini belirler. Panel randevudan bir gün önce hatırlatma mesajı gönderebilir; belirlediğiniz süredir gelmeyen müşteriye de mesaj atılabilir. Özel gün paketleri için kampanya duyurusunu elle gönderirsiniz.",
+      "Mesajlar kendi SMS firmanız, WhatsApp ya da e-posta bağlantınızla gider; Türkçe karakterli SMS’in kaç parçaya bölüneceği yazarken görünür. Ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında."
+     ],
+     "liste": [
+      "Randevu hatırlatma mesajı",
+      "Uzun süredir gelmeyen müşteriye mesaj",
+      "Kampanya duyurusu",
+      "Düzenlenebilir mesaj şablonları"
+     ]
+    },
+    {
+     "h2": "Uzman primi ve sarf malzemesi",
+     "p": [
+      "Tırnak uzmanları çoğunlukla yaptıkları işten prim alır. Prim oranını bir kez belirlersiniz; tamamlanan randevulardan uzman bazında hesaplanır. Oje, jel, tips ve kirpik gibi sarflar Ürün ve Sarf Stoku’nda tutulur, randevuya eklenen ürün stoktan düşer.",
+      "Paranın ayrıntısı [tırnak salonu muhasebe programı](/tirnak-studyo-muhasebe-programi.html) sayfasında, sitenizden gelen randevu talepleri ise [tırnak salonu web sitesi](/tirnak-studyo-web-sitesi.html) sayfasında anlatılıyor."
+     ],
+     "liste": [
+      "Uzman bazında prim",
+      "Ürün ve sarf stoku",
+      "Azalan ürün uyarısı",
+      "Gün sonu ciro raporu"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tırnak salonu randevu programında müşterinin seçtiği rengi nereye yazarım?",
+     "Her randevuda “Model / renk seçimi” alanı vardır. Yazdığınız not müşterinin kartında kalır ve bir sonraki gelişinde görünür."
+    ],
+    [
+     "Kaş kirpik ve tırnak işlerini aynı takvimde tutabilir miyim?",
+     "Evet. Her iş süresi, uzmanı ve masası ile kaydedilir. Aynı müşteri için art arda iki randevu oluşturup farklı uzmanlara yazabilirsiniz."
+    ],
+    [
+     "Dolgusu gecikmiş müşterileri nasıl bulurum?",
+     "Belirlediğiniz süredir gelmeyen müşteriye mesaj gönderen bir şablon vardır. Müşteri kartından son randevu tarihini de görürsünüz."
+    ],
+    [
+     "Gelmeyen müşteri için ne yapabilirim?",
+     "Randevuyu Gelmedi olarak işaretlersiniz. Sık randevu kaçıran müşterileri listeden görür, kapora isteyip istemeyeceğinize kendiniz karar verirsiniz."
+    ],
+    [
+     "Stüdyoda tek başıma çalışıyorum, program bana uygun mu?",
+     "Evet. Tek uzmanla da kullanılır; ekip büyüdüğünde yeni uzman ekler, yetki verir ve iş atarsınız."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "tırnak salonu web sitesi",
+   "title": "Tırnak Salonu Web Sitesi: Nail Art Galerili Hazır Site",
+   "description": "Tırnak salonu web sitesi: nail art galerisi, manikür ve kirpik fiyat listesi, özel gün paketleri, mobil randevu düğmesi. Talepler panelinize düşer.",
+   "h1": "Tırnak Salonu Web Sitesi",
+   "lead": "Yaptığınız tırnak ve kirpik işlerini galeride gösteren, fiyatları açıkça yazan ve telefondan kolay randevu alınan bir stüdyo sitesi.",
+   "giris_h2": "Tırnak stüdyosu için site mi, Instagram mı?",
+   "giris": [
+    "Tırnak ve kirpik stüdyoları müşterilerinin çoğunu Instagram’dan bulur; fotoğraflar orada iyi görünür. Ama fiyat sorusu her gün onlarca kez mesajla gelir, çalışma saatleri ve adres profilde kaybolur, randevu için yazışma uzar. Aramada “ilçe adı ile tırnak salonu” yazan biri de Instagram profilinize değil bir web sitesine düşer. Kendi siteniz bu kişiye işlerinizi, fiyatlarınızı ve randevu yolunu tek sayfada gösterir. Adres, harita ve çalışma saatleri de ilk bakışta bulunur.",
+    "OnlineKaydet’in tırnak salonu web sitesi manikür ve pedikür, kalıcı oje ve protez tırnak, kaş ve kirpik, özel gün paketleri için hazır bölümlerle gelir. Her bölümün yazısını, yazı tipini ve görselini panelden değiştirirsiniz. Ziyaretçinin bıraktığı randevu talebi [tırnak salonu randevu programındaki](/tirnak-studyo-randevu-programi.html) listeye düşer; siz masayı ve uzmanı seçip onaylarsınız. Instagram hesabınız sitede bağlantı olarak durur, ikisi birbirini tamamlar. Sektörün diğer özellikleri [tırnak ve kaş kirpik stüdyosu](/sektor-tirnak-studyo.html) sayfasında."
+   ],
+   "bolumler": [
+    {
+     "h2": "Nail art galerisi: sizin işleriniz",
+     "p": [
+      "Galeri bölümüne kendi çektiğiniz tırnak ve kirpik fotoğraflarını yüklersiniz; temadaki örnek görseller sizinkilerle değişir. Fotoğrafları French, ombre, taşlı, minimal gibi başlıklarla gruplamak ziyaretçinin aradığını bulmasını kolaylaştırır.",
+      "Ziyaretçi kararını çoğu zaman galeriye bakarak verir. Randevu günü seçilen model kayıttaki “Model / renk seçimi” alanına yazılır; bir sonraki dolguda uzman aynı modeli kayıttan açar. Galeride gösterdiğiniz işler ile stüdyoda yapılan işler böylece birbirine bağlanır."
+     ],
+     "liste": [
+      "Kendi fotoğraflarınızla galeri",
+      "Model gruplarına göre düzen",
+      "Instagram bağlantısı",
+      "Görseller panelden değişir"
+     ]
+    },
+    {
+     "h2": "Açık fiyat listesi ve özel gün paketleri",
+     "p": [
+      "Manikür, pedikür, kalıcı oje, protez tırnak, dolgu, kaş alımı, kaş laminasyonu ve kirpik lifting gibi hizmetleri süresi ve fiyatıyla listelersiniz. Fiyat soran mesaj sayısı azalır, ziyaretçi kararını sitede verir.",
+      "Düğün, nişan ya da mezuniyet öncesi için hazırladığınız özel gün paketlerini ayrı bölümde anlatırsınız. Paket içeriğini ve fiyatını istediğiniz zaman panelden güncellersiniz. Kampanya dönemlerinde bir paketi öne çıkarmak için bölümün sırasını değiştirmeniz yeterlidir."
+     ],
+     "liste": [
+      "Süre ve fiyatla hizmet listesi",
+      "Dolgu fiyatı ayrı satırda",
+      "Özel gün paketleri bölümü",
+      "Fiyatlar panelden güncellenir"
+     ]
+    },
+    {
+     "h2": "Telefondan randevu: alt çubuk ve form",
+     "p": [
+      "Ziyaretçilerin neredeyse tamamı telefondan gelir. Mobil görünümde ekranın altında arama ve randevu düğmeleri sabit durur. Randevu penceresinde kişi hizmeti, günü ve saati seçer, adını ve telefonunu yazar.",
+      "Talep panelde görünür, siz onaylayınca müşteriye onay mesajı gidebilir. Sitede canlı destek sohbetini açarsanız “bu modeli yapıyor musunuz?” sorusuna anında cevap verirsiniz. Akşam saatlerinde gelen talepleri ertesi sabah tek listeden topluca onaylarsınız."
+     ],
+     "liste": [
+      "Mobil alt çubukta arama ve randevu",
+      "Hizmet, gün ve saat seçimi",
+      "Canlı destek sohbeti",
+      "Onay mesajı (sağlayıcı bağlanınca)"
+     ]
+    },
+    {
+     "h2": "Ürün satışı, alan adı ve yasal metinler",
+     "p": [
+      "Tırnak bakım yağı, kirpik serumu ya da ev tipi bakım setleri satmak isterseniz mağaza bölümünü açarsınız: ürün sayfası, sepet ve Hesabım gelir, kupon tanımlarsınız.",
+      "Kendi alan adınızı panelden bağlar, KVKK, çerez ve gizlilik metinlerini hazır kullanırsınız. Fiyat seçenekleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasında; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Ürün sayfası ve sepet",
+      "Kupon ve sepet indirimi",
+      "Kendi alan adınız",
+      "KVKK, çerez ve gizlilik metinleri"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tırnak salonu web sitesi Instagram’ın yerine mi geçer?",
+     "Hayır, ikisi birlikte çalışır. Instagram’da işlerinizi paylaşırsınız; sitede fiyat, adres, çalışma saatleri ve randevu formu durur. Profilinize site bağlantısını koyarsınız."
+    ],
+    [
+     "Galeriye kaç fotoğraf ekleyebilirim?",
+     "Galeriye kendi fotoğraflarınızı panelden yüklersiniz ve istediğiniz zaman değiştirirsiniz. Sayfanın hızlı açılması için az ama seçilmiş fotoğraf koymanızı öneririz."
+    ],
+    [
+     "Müşterinin beğendiği model randevuda nasıl not edilir?",
+     "Uzman randevu günü kayıttaki “Model / renk seçimi” alanına modeli ve renk kodunu yazar. Not müşterinin kartında kalır ve bir sonraki gelişinde görünür."
+    ],
+    [
+     "Fiyatları göstermek istemezsem ne olur?",
+     "Fiyat satırlarını boş bırakabilir ya da “stüdyoda bilgi verilir” yazabilirsiniz. Her bölüm panelden düzenlenir."
+    ],
+    [
+     "Site ne kadar sürede hazır olur?",
+     "Temayı seçip stüdyo adı, adres, hizmetler ve fotoğrafları girdiğinizde site yayına hazırdır. Alan adı bağlamayı panelden yaparsınız."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "tırnak salonu muhasebe programı",
+   "title": "Tırnak Salonu Muhasebe Programı: Kasa, Prim ve Sarf",
+   "description": "Tırnak salonu muhasebe programı: manikür ve kirpik tahsilatı, kart ve nakit ayrımı, uzman primi, jel ve oje sarf gideri, kira ve gün sonu kasası.",
+   "h1": "Tırnak Salonu Muhasebe ve Kasa Programı",
+   "lead": "Küçük ama sık ödemelerin, uzman primlerinin ve sarf malzemesi giderlerinin tek kasada toplandığı bir tırnak stüdyosu kasası.",
+   "giris_h2": "Tırnak stüdyosunda kasa neden şaşar?",
+   "giris": [
+    "Tırnak stüdyosunda gelir küçük tutarlı ama sık ödemelerden oluşur. Gün içinde on beş yirmi müşteri gelir, kimisi nakit, kimisi kartla, kimisi IBAN’a gönderir. Kirpik dolgusu yaptıran müşteri bir de bakım serumu alır, özel gün paketinin kaporası haftalar önce ödenir. Gider tarafında jel, oje, tips, kirpik ve tek kullanımlık malzeme sürekli yenilenir; kira, elektrik ve uzman primleri her ay gelir. Bunlar defterde tutulunca gün sonunda kasa ile hesap birbirini tutmaz.",
+    "OnlineKaydet’te ödeme randevunun içinde alınır. Randevu Ödeme adımına geldiğinde tutar ve ödeme şekli girilir; ödeme alınmadan randevu Tamamlandı olmaz. Kasa, kart ve havale ayrı toplanır, gün sonunda kasa sayımı girilir. Randevuların planlanması [tırnak salonu randevu programı](/tirnak-studyo-randevu-programi.html) sayfasında anlatılıyor; bu sayfa yalnız paranın tarafını ele alır. Resmi muhasebe ve beyanname yine mali müşavirinizde kalır, panel ona ay sonunda okunur ve düzenli bir özet verir."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kart, nakit ve havale ayrı ayrı",
+     "p": [
+      "Her ödemede nakit, kart ya da havale seçilir. Kasa, banka ve POS hesaplarını panelde ayrı tanımlarsınız; gün sonunda nakit kasayı sayıp girersiniz, fark varsa hemen görünür. Hesaplar arasında para taşıdığınızda virman kaydı yaparsınız.",
+      "Banka ekstresini CSV olarak içe aktarıp hareketleri kasadaki kayıtlarla karşılaştırabilirsiniz. IBAN’a gönderilen ödemenin hangi randevuya ait olduğu böylece kaybolmaz."
+     ],
+     "liste": [
+      "Nakit, kart ve havale ayrımı",
+      "Kasa, banka ve POS hesapları",
+      "Gün sonu kasa sayımı",
+      "Banka ekstresini CSV ile içe aktarma"
+     ]
+    },
+    {
+     "h2": "Kapora, kalan tutar ve bekleyen tahsilat",
+     "p": [
+      "Özel gün paketlerinde kapora alınır, kalan tutar işlem günü ödenir. Kapora randevuya girilir, kalan tutar kayıtta durur. Sonra ödeyeceğini söyleyen müşteri ödemesi kalan listesinde görünür ve müşteri kartında da yazar.",
+      "Tahsilattan sonra müşteriye belge vermek isterseniz [tahsilat makbuzu](/tahsilat-makbuzu.html) sayfasındaki şablonu kullanabilirsiniz."
+     ],
+     "liste": [
+      "Kapora randevuya işlenir",
+      "Kalan tutar kayıtta görünür",
+      "Ödemesi kalan kayıtlar listesi",
+      "Ödeme alınmadan randevu kapanmaz"
+     ]
+    },
+    {
+     "h2": "Uzman primi ve hakediş",
+     "p": [
+      "Tırnak ve kirpik uzmanlarına genellikle yaptıkları işten yüzde prim verilir. Oranı panelden belirlersiniz; ödemesi alınıp tamamlanan randevulardan uzman bazında hesaplanır. Ay sonunda kimin kaç randevu aldığı, ne kadar ciro yaptığı ve ne kadar hak ettiği ekip ekranında hazırdır.",
+      "Sabit maaşı olan uzmanların maaşı gider olarak girilir. Ekip yönetimi için [personel takip programı](/personel-takip-programi.html) sayfasına bakabilirsiniz."
+     ],
+     "liste": [
+      "Uzman bazında ciro",
+      "Prim oranı panelden",
+      "Aylık hakediş listesi",
+      "Maaş sabit gider olarak"
+     ]
+    },
+    {
+     "h2": "Sarf gideri ve aylık rapor",
+     "p": [
+      "Jel, oje, tips, kirpik ve yapıştırıcı gibi malzemeler Ürün ve Sarf Stoku’nda tutulur; alım gider olarak girilir, azalan ürün için uyarı alırsınız. Kira, elektrik ve internet gibi sabit giderleri bir kez tanımlarsınız.",
+      "Raporlarda kâr zarar, nakit akışı ve KDV özeti görünür. Ay sonunda Excel paketini mali müşavirinize gönderir ya da ona salt okunur erişim bağlantısı verirsiniz. Hangi hizmetin daha çok kazandırdığını, örneğin protez tırnak ile kalıcı ojenin ay ay nasıl değiştiğini, hizmet kalemleri ayrı yazıldığı için raporlarda karşılaştırırsınız; aylık bütçe ve hedef girip gerçekleşeni izlersiniz."
+     ],
+     "liste": [
+      "Sarf stoku ve alım gideri",
+      "Sabit gider tanımı",
+      "Kâr zarar ve nakit akışı",
+      "Müşavire Excel paketi"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tırnak salonu muhasebe programı vergi beyannamesi hazırlar mı?",
+     "Hayır. Günlük kasa, prim ve gider takibi içindir. Beyanname ve resmi defter mali müşavirinizde kalır; ona aylık Excel paketi ya da salt okunur erişim verirsiniz."
+    ],
+    [
+     "IBAN’a gelen ödemeyi nasıl kaydederim?",
+     "Randevunun ödeme adımında havale seçilir. Banka ekstresini CSV olarak içe aktarıp kasadaki kayıtlarla karşılaştırırsınız."
+    ],
+    [
+     "Özel gün kaporasını nereye girerim?",
+     "Kapora randevunun ödeme kısmına girilir; kalan tutar kayıtta görünür ve işlem günü tahsil edilir."
+    ],
+    [
+     "Hangi uzmanın ne kadar ciro yaptığını görebilir miyim?",
+     "Evet. Raporlarda uzman bazında randevu sayısı, ciro ve prim ayrı listelenir."
+    ],
+    [
+     "E-arşiv fatura kesebilir miyim?",
+     "Fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [e-fatura ve e-arşiv entegrasyonu](/e-fatura-e-arsiv-entegrasyonu.html) sayfasında."
+    ]
+   ]
+  }
+ }
+}

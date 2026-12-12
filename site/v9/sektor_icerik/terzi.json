@@ -1,0 +1,292 @@
+{
+ "k": "terzi",
+ "tip": "randevu",
+ "kelimeler": {
+  "prog": {
+   "terzi programı": 10,
+   "terzi takip programı": 0,
+   "terzi sipariş takip programı": 0,
+   "terzi randevu programı": 0,
+   "terzi yazılımı": 0,
+   "terzi müşteri takip programı": 0,
+   "terzi ölçü programı": 0
+  },
+  "web": {
+   "terzi sitesi": 10,
+   "terzi web sitesi": 0
+  },
+  "muh": {
+   "terzi muhasebe programı": 0,
+   "terzi kasa programı": 0
+  }
+ },
+ "sayfalar": {
+  "prog": {
+   "karar": "zengin",
+   "hedef": "terzi programı",
+   "title": "Terzi Programı: Sipariş, Prova ve Teslim Takibi",
+   "description": "Terzi programı: tadilat ve dikim siparişi, ölçü notu, prova günü, tahmini teslim, hazır olunca müşteriye mesaj, usta primi ve kasa tek panelde.",
+   "h1": "Terzi ve Tadilat Atölyesi Programı",
+   "lead": "Paça kısaltmadan gelinlik düzenlemeye her sipariş: ölçü notu, prova günü, tahmini teslim, teslim fişi ve ödeme aynı kayıtta. Terzi ve tadilat atölyeleri için hazır kurulur.",
+   "giris_h2": "Terzi atölyesinde askıdaki her parçanın bir hikâyesi var",
+   "giris": [
+    "Bir terzi atölyesinin askısında aynı anda onlarca parça durur: kısaltılacak pantolonlar, daraltılacak bir ceket, fermuarı değişecek bir mont, iki hafta sonraki düğün için provası süren bir abiye, ölçüye göre dikilen bir takım elbise. Müşteri parçayı bırakırken ne istediğini anlatır, terzi iğneyle işaretler ve bir kâğıda not alır. Teslim günü yaklaşınca hangi parçanın hazır olduğu, hangisinin provası kaldığı ve kimin ne kadar ödeyeceği o kâğıtlardan bulunmaya çalışılır. Bayram öncesi ve düğün sezonunda kâğıt yetmez.",
+    "OnlineKaydet’in terzi programında her parça ya da sipariş bir kayıt olarak açılır: Teslim alındı, İnceleme, Müşteri onayı, Çalışılıyor, Hazır / teslim edildi. Kayıtta müşteri, işi yapacak usta, teslim alma tarihi, tahmini teslim günü, kıyafet, sipariş numarası, yapılacak işlem ve ölçü notu yazılır. Vazgeçilen sipariş “İptal” olarak ayrılır. Askıdaki parçanın etiketine sipariş numarasını yazdığınızda müşteri geldiğinde numara ya da telefonla saniyeler içinde bulunur."
+   ],
+   "bolumler": [
+    {
+     "h2": "Teslim alma: fotoğraf, ölçü ve fiyat",
+     "p": [
+      "Parçayı teslim alırken kontrol listesi doldurulur: teslim alırken fotoğraf çekildi, fiyat müşteriye bildirildi, teslimden önce kontrol edildi. Lekeli, sökülmüş ya da düğmesi eksik bir parçanın fotoğrafı kayıtta durur; teslimde “bu böyle değildi” tartışması yaşanmaz.",
+      "Ölçü / not alanına bel, boy, kol uzunluğu, kumaş ve renk bilgisini yazarsınız. Aynı müşteri bir yıl sonra yeni takım için geldiğinde eski ölçüleri önceki kayıtlarında bulursunuz. Müşteriye bir teslim fişi verilir; fişteki numara askıdaki etiketle aynıdır."
+     ],
+     "liste": [
+      "Teslim alırken fotoğraf",
+      "Fiyat bildirildi işareti",
+      "Ölçü, kumaş ve renk notu",
+      "Sipariş numaralı teslim fişi"
+     ]
+    },
+    {
+     "h2": "Bugünkü provalar ve tahmini teslim",
+     "p": [
+      "“Bugünkü Provalar” ekranı o gün provaya gelecek müşterileri ve hazır olması gereken parçaları gösterir. “Prova Takibi” bir dikim siparişinin kaçıncı provada olduğunu ve bir sonraki prova gününü izler. Tahmini teslim günü geçen parçalar listede öne çıkar.",
+      "Atölyede birden fazla usta çalışıyorsa her iş bir ustaya atanır; kimin elinde kaç parça olduğu ekip ekranında görünür. Gelinlik ve abiye gibi uzun işler ayrı ustaya verilir, kısa tadilatlar diğerlerinde döner."
+     ],
+     "liste": [
+      "Günlük prova ve teslim listesi",
+      "Prova sayısı ve sonraki prova",
+      "Tahmini teslim günü takibi",
+      "Ustaya iş atama"
+     ]
+    },
+    {
+     "h2": "Dikim teklifi ve müşteri onayı",
+     "p": [
+      "Ölçüye dikim ya da gelinlik düzenleme gibi büyük işlerde önce fiyat konuşulur. “Dikim Teklifleri” bölümünde işçilik ve kumaş kalemleriyle teklif hazırlar, müşteriye gönderirsiniz. Müşteri onay verince kayıt “Müşteri onayı” adımından “Çalışılıyor” adımına geçer.",
+      "Teklif hazırlamanın ayrıntısı [teklif hazırlama programı](/teklif-hazirlama-programi.html) sayfasında. Kapora alınan işlerde kalan tutar kayıtta görünür."
+     ],
+     "liste": [
+      "İşçilik ve kumaş kalemli teklif",
+      "Müşteri onayı adımı",
+      "Kapora ve kalan tutar",
+      "Onaylanmayan teklif İptal"
+     ]
+    },
+    {
+     "h2": "Hazır mesajı ve teslim",
+     "p": [
+      "Parça hazır olduğunda müşteriye “siparişiniz hazır” mesajı gönderirsiniz; metin terziye göre hazırdır ve düzenlenebilir. Mesaj kendi SMS sağlayıcınız ya da WhatsApp bağlantınızla gider; ayrıntı [SMS, WhatsApp ve e-posta entegrasyonu](/sms-whatsapp-eposta-entegrasyonu.html) sayfasında.",
+      "Teslimde ödeme alınır; ödeme girilmeden kayıt kapanmaz. Usta primi tamamlanan işlerden hesaplanır. Paranın tarafı [terzi muhasebe programı](/terzi-muhasebe-programi.html) sayfasında."
+     ],
+     "liste": [
+      "Düzenlenebilir hazır mesajı",
+      "Kendi SMS ve WhatsApp bağlantınız",
+      "Ödeme alınmadan kayıt kapanmaz",
+      "Usta bazında prim"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Terzi programında müşterinin ölçülerini saklayabilir miyim?",
+     "Evet. Her siparişin ölçü / not alanına yazdığınız ölçüler müşterinin önceki kayıtlarında birikir; yeni siparişte eski ölçülere bakarsınız."
+    ],
+    [
+     "Askıdaki parçayı nasıl bulurum?",
+     "Her siparişin bir numarası vardır. Etikete ve teslim fişine aynı numarayı yazar, müşteri geldiğinde numara ya da telefonla ararsınız."
+    ],
+    [
+     "Müşteri randevu alarak provaya gelebilir mi?",
+     "Sitenizdeki formdan prova ya da ölçü için talep bırakır; talep panele düşer, siz saatini belirlersiniz."
+    ],
+    [
+     "Hazır olan parçayı müşteriye nasıl haber veririm?",
+     "Kayıttan hazır mesajını gönderirsiniz. SMS ya da WhatsApp için kendi sağlayıcınızı panele bağlamanız gerekir."
+    ],
+    [
+     "Birden fazla usta ile çalışıyorum, işleri ayırabilir miyim?",
+     "Evet. Her sipariş bir ustaya atanır; usta bazında iş sayısı ve prim ekip ekranında görünür."
+    ]
+   ]
+  },
+  "web": {
+   "karar": "zengin",
+   "hedef": "terzi sitesi",
+   "title": "Terzi Sitesi: Tadilat Fiyatları, Dikim ve Prova Randevusu",
+   "description": "Terzi web sitesi: paça ve boy kısaltma, elbise ve takım dikimi, onarım ve gelinlik düzenleme bölümleri, prova randevusu formu. Terzi sitesi talepleri panelde.",
+   "h1": "Terzi Web Sitesi",
+   "lead": "Tadilat hizmetleri, ölçüye dikim, onarım ve gelinlik düzenleme bölümleri, prova ve ölçü randevusu formu hazır gelen terzi sitesi. Talepler atölyenizin paneline düşer.",
+   "giris_h2": "Terzi arayan kişi internette neye bakar?",
+   "giris": [
+    "Yeni aldığı pantolonun paçasını kısaltmak isteyen biri “yakınımdaki terzi” diye arar ve karşısına çıkan ilk birkaç atölyeye bakar. Merak ettiği şeyler bellidir: atölye nerede, ne zaman açık, paça kısaltma kaç günde hazır olur, yaklaşık ne kadar tutar. Düğün için abiye diktirmek ya da gelinliğini düzelttirmek isteyen ise önceki işlerin fotoğraflarını görmek ve prova için randevu almak ister. Bu bilgiler bir haritadaki kısa kayıttan öğrenilemez; kendi terzi siteniz bunları anlatır.",
+    "OnlineKaydet’in terzi web sitesi paça ve boy kısaltma, elbise ve takım dikimi, onarım ve gelinlik düzenleme bölümleriyle gelir. Site atölyenizin paneline bağlıdır; ziyaretçinin bıraktığı prova ya da ölçü talebi [terzi programındaki](/terzi-randevu-programi.html) talepler listesine düşer. Siz müşteriyi arar, uygun saati belirler ve parça atölyeye geldiğinde kaydı açarsınız. Talep kendiliğinden siparişe dönüşmez; fiyat parçayı gördükten sonra netleşir. Talepte işin türü ve parçanın ne olduğu yazılı olduğu için ilk aramada ne kadar süreceğini söyleyebilirsiniz. Düğün sezonunda gelinlik provası isteyenleri de bu listeden sırayla ararsınız."
+   ],
+   "bolumler": [
+    {
+     "h2": "Tadilat hizmetleri ve başlangıç fiyatları",
+     "p": [
+      "Paça kısaltma, bel daraltma, kol kısaltma, fermuar değişimi, astar yenileme, yama ve söküm gibi işleri ayrı ayrı listelersiniz. Her hizmetin yanına “başlayan fiyat” ve yaklaşık hazır olma süresini yazabilirsiniz; ziyaretçi gelmeden önce kabaca ne ödeyeceğini bilir.",
+      "Fiyatları panelden değiştirirsiniz; kaydettiğinizde sitede görünür. Kesin fiyatın parça görüldükten sonra yazılı olarak verildiğini aynı bölümde belirtirsiniz."
+     ],
+     "liste": [
+      "Hizmet başına başlangıç fiyatı",
+      "Yaklaşık hazır olma süresi",
+      "Fiyat panelden güncellenir",
+      "Kesin fiyat parça görülünce"
+     ]
+    },
+    {
+     "h2": "Ölçüye dikim ve gelinlik düzenleme",
+     "p": [
+      "Elbise ve takım dikimi bölümünde ölçü alma, kumaş seçimi, prova sayısı ve teslim süresini anlatırsınız. Gelinlik düzenleme bölümü düğün sezonunda en çok bakılan yerdir: kaç prova yapılır, düğünden ne kadar önce gelinmeli, hangi düzeltmeler yapılır.",
+      "Galeriye kendi diktiğiniz ve düzelttiğiniz kıyafetlerin fotoğraflarını yüklersiniz. Her bölümün metnini, yazı tipini ve görselini panelden değiştirir, istemediğiniz bölümü kapatırsınız."
+     ],
+     "liste": [
+      "Dikim süreci anlatımı",
+      "Gelinlik ve abiye bölümü",
+      "Kendi işlerinizle galeri",
+      "Her bölüm panelden düzenlenir"
+     ]
+    },
+    {
+     "h2": "Prova randevusu ve mobil alt çubuk",
+     "p": [
+      "Randevu formunda ziyaretçi yaptırmak istediği işi, parçanın türünü ve uygun gün-saati yazar. Mobil görünümde ekranın altında sabit arama ve randevu düğmeleri bulunur; terzi arayanların çoğu telefondan geldiği için bu çubuk en çok kullanılan yerdir.",
+      "Gelen talepler panelde listelenir; ziyaretçinin hangi kanaldan geldiği raporlarda görünür. Canlı destek sohbeti açıksa ziyaretçi “yarına yetişir mi?” sorusunu yazarak sorar."
+     ],
+     "liste": [
+      "İş ve parça türü seçilen form",
+      "Mobilde arama ve randevu düğmesi",
+      "Talepler panelde tek listede",
+      "Canlı destek sohbeti"
+     ]
+    },
+    {
+     "h2": "Adres, harita, alan adı",
+     "p": [
+      "İletişim bölümünde atölyenin adresi, haritası ve çalışma saatleri yer alır. Kendi alan adınızı panelden bağlar, sayfa başlıklarını ve açıklamalarını kendiniz yazarsınız; KVKK ve çerez metinleri hazır gelir. Bayram öncesi gibi yoğun dönemlerde değişen çalışma saatlerini duyuru alanında belirtirsiniz.",
+      "Hazır terzi temalarını [terzi sektör sayfasında](/sektor-terzi.html) görebilirsiniz. Paket ücretleri [web sitesi fiyatları](/web-sitesi-fiyatlari.html) sayfasındadır; yeni hesaplar ilk 6 ay ücretsizdir."
+     ],
+     "liste": [
+      "Adres, harita, çalışma saatleri",
+      "Kendi alan adınızla yayın",
+      "KVKK ve çerez metinleri",
+      "Terziye hazır temalar"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Terzi sitesinde fiyat yazmak zorunda mıyım?",
+     "Hayır. İsterseniz başlangıç fiyatı yazarsınız, istemezseniz yalnız hizmeti ve süresini anlatırsınız."
+    ],
+    [
+     "Prova talebi otomatik randevu olur mu?",
+     "Hayır. Talep panele düşer, siz müşteriyi arayıp saati belirlersiniz."
+    ],
+    [
+     "Gelinlik çalışmalarımın fotoğraflarını koyabilir miyim?",
+     "Evet. Galeriye kendi fotoğraflarınızı yüklersiniz; müşterinin yüzü görünen fotoğraflar için izin almanız gerekir."
+    ],
+    [
+     "Site telefonda nasıl görünür?",
+     "Mobil menü, alt bilgi ve altta sabit arama ile randevu düğmeleri vardır."
+    ],
+    [
+     "Hazır giyim ya da aksesuar satabilir miyim?",
+     "İsterseniz mağaza bölümünü açarsınız; ürün sayfası, sepet ve Hesabım bölümü gelir, siparişler panele düşer."
+    ]
+   ]
+  },
+  "muh": {
+   "karar": "zengin",
+   "hedef": "terzi muhasebe programı",
+   "title": "Terzi Muhasebe Programı: Kasa, Kapora ve Usta Primi",
+   "description": "Terzi muhasebe programı: tadilat ve dikim ödemeleri, kapora ve kalan tutar, kumaş ve malzeme giderleri, usta primi, gün sonu kasası. İlk 6 ay ücretsiz.",
+   "h1": "Terzi ve Tadilat Atölyesi Muhasebe Programı",
+   "lead": "Küçük tadilatların günlük kasası, dikim kaporaları, kumaş ve malzeme alımları, usta primi tek ekranda. Gün sonunda ne kazandığınızı hesap makinesi açmadan görürsünüz.",
+   "giris_h2": "Terzide para küçük ama sık girer",
+   "giris": [
+    "Terzi atölyesinin kasası gün boyunca küçük tutarlarla dolar: bir paça kısaltma, bir fermuar değişimi, bir bel daraltma. Bunların yanında birkaç büyük iş vardır: ölçüye takım elbise, abiye, gelinlik düzenleme. Büyük işlerde kapora alınır, kalanı teslimde ödenir; bazı müşteriler parçasını alıp “sonra öderim” der. Gider tarafında iplik, fermuar, düğme, astar ve kumaş alımları, makine bakımı, kira ve usta ücreti vardır. Küçük tutarlar deftere yazılmayınca ay sonunda kasa açığını bulmak imkânsızlaşır.",
+    "OnlineKaydet’te ödeme siparişin içinde alınır: yapılan işlemler, kullanılan malzeme ve işçilik kalem kalem yazılır, müşteri ödediğinde nakit, kart ya da havale seçilir. Kayıt ödeme girilmeden kapanmaz; böylece teslim edilip parası alınmamış parça kalmaz. Sipariş ve prova tarafı [terzi programında](/terzi-randevu-programi.html) anlatılır; bu sayfa paranın tarafını anlatır. Teslim edilen ama ödemesi eksik kalan parçalar ödemesi kalan kayıtlar listesinde toplanır. Gün sonunda kasadaki para ile panelin hesapladığı tutar yan yana durur; fark varsa hangi işte olduğunu aynı gün bulursunuz."
+   ],
+   "bolumler": [
+    {
+     "h2": "Kapora, kalan tutar ve veresiye",
+     "p": [
+      "Dikim ve gelinlik işlerinde alınan kapora siparişe ödeme olarak girer; kalan tutar kayıtta görünür ve teslimde kapanır. Parçasını alıp sonra ödeyecek müşterinin borcu kayıtta ve ödemesi kalan kayıtlar listesinde durur.",
+      "Borcunu hatırlatmak için hazır ödeme mesajını kendi SMS ya da WhatsApp sağlayıcınızla gönderirsiniz. Müşteriye ödeme belgesi vermek isterseniz [ücretsiz tahsilat makbuzu oluşturucu](/tahsilat-makbuzu.html) işinizi görür."
+     ],
+     "liste": [
+      "Kapora siparişte ödeme olarak",
+      "Kalan tutar kayıtta görünür",
+      "Ödemesi kalan kayıtlar listesi",
+      "Ödeme hatırlatma mesajı"
+     ]
+    },
+    {
+     "h2": "İşçilik, malzeme ve kumaş stoku",
+     "p": [
+      "Her siparişte yapılan işlem, kullanılan malzeme (fermuar, astar, düğme) ve işçilik ayrı satırdır. Böylece gelirin ne kadarının emekten, ne kadarının malzemeden geldiğini ayrı görürsünüz.",
+      "Kumaş, iplik, fermuar ve düğmeler “Kumaş ve Malzeme Stoku” bölümünde adet ve alış fiyatıyla tutulur; azalan ürün için uyarı alırsınız. Toptancıdan yapılan alımlar gider olarak girilir, böylece malzemeye ayda ne harcadığınız görünür."
+     ],
+     "liste": [
+      "İşlem, malzeme ve işçilik satırları",
+      "Kumaş ve malzeme stoku",
+      "Azalan malzeme uyarısı",
+      "Toptancı alımları gider olarak"
+     ]
+    },
+    {
+     "h2": "Usta primi ve atölye giderleri",
+     "p": [
+      "Atölyede yüzdeyle çalışan usta varsa prim oranını panelde belirlersiniz; ödemesi alınıp tamamlanan işlerden usta bazında hesaplanır. Ay sonunda kimin kaç parça teslim ettiği ve ne kadar hak ettiği ekip ekranında hazırdır.",
+      "Kira, elektrik, makine bakımı ve sabit maaşları sabit gider olarak bir kez tanımlarsınız. Kâr-zarar ve nakit akışı raporu ayın sonucunu, bütçe-hedef ekranı bayram ve düğün sezonu beklentinizi gösterir."
+     ],
+     "liste": [
+      "Usta bazında prim ve hakediş",
+      "Sabit gider tanımı",
+      "Kâr-zarar ve nakit akışı",
+      "Gün sonu kasa sayımı"
+     ]
+    },
+    {
+     "h2": "Mali müşavir ve fatura",
+     "p": [
+      "Panel atölyenizin günlük kasa ve borç takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır. Ay sonunda gelir, gider ve KDV özetini Excel paketi olarak indirir ya da müşavirinize salt okunur erişim bağlantısı verirsiniz.",
+      "Fatura düzenliyorsanız fatura panelde hazırlanır ve anlaştığınız özel entegratöre aktarılır. Ayrıntı [mali müşavir paneli](/mali-musavir-paneli.html) sayfasında."
+     ],
+     "liste": [
+      "Aylık Excel paketi",
+      "Müşavire salt okunur erişim",
+      "KDV raporu ve dönem kilidi",
+      "Fatura entegratörünüze aktarılır"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Terzi muhasebe programı resmi muhasebe yapar mı?",
+     "Hayır. Günlük kasa, kapora, borç ve gider takibi içindir; resmi defter ve beyanname mali müşavirinizde kalır."
+    ],
+    [
+     "Kaporayı nasıl kaydederim?",
+     "Siparişe ödeme olarak girersiniz; kalan tutar kayıtta görünür ve teslimde kalan ödeme alınınca kayıt kapanır."
+    ],
+    [
+     "Günde çok sayıda küçük iş yapıyorum, girişi uzun sürer mi?",
+     "Hayır. Sık yaptığınız işleri bir kez tanımlarsınız; paça kısaltma gibi bir işi listeden seçip tutarı girmeniz yeter."
+    ],
+    [
+     "Usta primini otomatik hesaplar mı?",
+     "Prim oranını bir kez belirlersiniz; ödemesi alınıp tamamlanan işlerden usta bazında hesaplanır."
+    ],
+    [
+     "Kartla alınan ödemeler ayrı görünür mü?",
+     "Evet. Ödemede nakit, kart ya da havale seçilir; kasa raporunda ödeme şekline göre toplamlar ayrıdır."
+    ]
+   ]
+  }
+ }
+}
