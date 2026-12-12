@@ -34,6 +34,13 @@ def isle(f):
         s = FORM_B.sub(r'\1Bize yazın\2', s)
         s = s.replace('>Teklif isteyin</button>', '>Gönderin</button>')
         s = s.replace('<div class="cta"></div>', '')
+    # 0544 biçimli eski düğmeler (tüm sayfalar, destek hariç)
+    if ad not in ATLA and not re.match(r'^(yon\d|ana-sayfa-|yeni-ana-sayfa|tasarim-kuafor5)', ad):
+        s = s.replace('<a class="big" href="tel:05444444004">Hemen arayın</a>', '')
+        s = s.replace('<a class="bt l" href="tel:05444444004">Hemen arayın</a>', '<a class="bt l" href="/fiyatlar.html">Paketleri görün</a>')
+        s = s.replace('<a class="bt l" href="tel:05444444004">Başvuru için arayın</a>', '<a class="bt l" href="/iletisim.html">Bize yazın</a>')
+        s = s.replace(' ya da <a href="tel:05444444004">bizi arayın</a>', '')
+        s = s.replace('<a class="bt" href="#">Beni arayın</a><small>', '<a class="bt" href="#">Gönderin</a><small>')
     if ad == 'fiyatlar.html':
         s = s.replace('<a class="z-alt" href="tel:+905444444004">Hemen arayın</a>', '')
         s = s.replace('<a class="z-btn" href="tel:+905444444004">Teklif alın</a>', '<a class="z-btn" href="/iletisim.html">Bize yazın</a>')
