@@ -121,6 +121,7 @@ def labels(key):
         "Ustaların Borç Durumu": ks + " Hesapları", "Geciken Usta Borçları": "Geciken " + ks + " Hesapları",
     }
     t.update(FAM_TERMS.get(FAMILY.get(key, ""), {}))
+    t.update(SEKTOR_TERMS.get(key, {}))
     return t
 
 
@@ -178,6 +179,19 @@ for _k in ("oto_cekici", "nakliye", "kurye", "transfer", "arac_kiralama", "tur_o
     FAMILY[_k] = "yol"
 for _k in ("avukat", "mimar", "muhasebe", "tadilat", "peyzaj", "cam_dograma", "gunes_enerjisi", "fotografci", "dugun_salonu", "tercume", "emlakci", "dj_muzik"):
     FAMILY[_k] = "proje"
+
+# sektöre özel hesap terimleri (aile terimlerinin üzerine biner): parça yerine o işin kalemleri
+def _ht(ucret, ek, ek_l, ek_k):
+    return {"İşçilik Ücreti (₺)": ucret + " (₺)", "Parça Toplam:": ek + " Toplam:", "Henüz parça eklenmemiş": "Henüz " + ek_k + " eklenmemiş",
+            "Kullanılan Yedek Parçalar": ek_l, "Parça cirosu": ek_k[0].upper() + ek_k[1:] + " cirosu"}
+
+
+SEKTOR_TERMS = {
+    "hali_yikama": dict(_ht("Yıkama Ücreti", "Ek İşlem", "Ek İşlemler (leke, koku, ambalaj)", "ek işlem"), **{"En çok kullanılan parçalar": "En çok yapılan ek işlemler"}),
+    "kuru_temizleme": dict(_ht("Temizleme Ücreti", "Ek İşlem", "Ek İşlemler (leke, ütü, tadilat)", "ek işlem"), **{"En çok kullanılan parçalar": "En çok yapılan ek işlemler"}),
+    "ayakkabi_tamir": dict(_ht("İşçilik Ücreti", "Malzeme", "Kullanılan Malzeme", "malzeme"), **{"En çok kullanılan parçalar": "En çok kullanılan malzemeler"}),
+}
+
 
 # özgün (eski) durum/alan etiketi -> aileye uygun etiket
 FAM_TERMS = {

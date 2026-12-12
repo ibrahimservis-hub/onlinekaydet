@@ -39,7 +39,9 @@ def kartlar(tip, ad, v):
                 ('Müşteri sormadan bilsin', 'Durum değiştikçe müşteriye bilgi mesajı gönderilir (SMS bağlantısı kurulduktan sonra).'),
                 ('Tekrar eden sorunu yakalayın', 'Aynı müşterinin ya da aynı cihazın geçmiş kayıtları birlikte görünür; ikinci kez gelen sorun hemen fark edilir.'),
                 ('%s işi dengeli dağıtın' % buyuk(staff), 'İşi kişiye atar, kimin ne kadar işi olduğunu %s ekranından görürsünüz.' % lo(gun)),
-                ('Parça ve işçilik kasada', 'Kullanılan parça ve işçilik kayda yazılır, tahsilat ve kalan borç kasada toplanır.'),
+                (('Parça ve işçilik kasada', 'Kullanılan parça ve işçilik kayda yazılır, tahsilat ve kalan borç kasada toplanır.')
+                 if any('parça' in lo(x) for x in (v.get('hesap') or ['parça'])) else
+                 ('Ücret kalemleri kasada', '%s kayda ayrı kalem olarak yazılır, tahsilat ve kalan borç kasada toplanır.' % buyuk(' ve '.join(lo(x) for x in v['hesap'])))),
                 ('Sitenizden iş gelsin', 'Sitenizdeki talep formu panele düşer; müşteri aradığında kaydını açık bulursunuz.')]
     if tip == 'kurs':
         return [('Kayıt tek dosyada', 'Kursiyerin bilgisi, evrakı, programı ve ödemesi aynı kayıttadır; eksik evrak işaretli listede görünür.'),

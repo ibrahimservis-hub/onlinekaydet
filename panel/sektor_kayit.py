@@ -148,8 +148,17 @@ SX = {
     "oto_yikama": dict(title="Yıkama kaydı", steps=S(("alindi", "Araç alındı"), ("yikama", "Yıkamada"), ("detay", "Detay işlem"), ("hazir", "Hazır"), ("teslim", "Teslim edildi"))),
     "lastikci": dict(title="Lastik kaydı", extra=[F("size", "Lastik ölçüsü")]),
     "telefon_tamir": dict(title="Cihaz kaydı", extra=[F("imei", "IMEI / seri no"), F("pass", "Cihaz kilidi var mı?", "select", opts=[("hayir", "Yok"), ("evet", "Var (müşteri bildirdi)")])]),
-    "kuru_temizleme": dict(title="Teslim fişi", steps=S(("alindi", "Teslim alındı"), ("yikamada", "İşlemde"), ("hazir", "Hazır"), ("teslim", "Teslim edildi"), ("odendi", "Ödendi"))),
-    "hali_yikama": dict(title="Halı kaydı", steps=S(("alindi", "Teslim alındı"), ("yikamada", "Yıkamada"), ("kurutma", "Kurutma"), ("hazir", "Hazır"), ("teslim", "Teslim edildi"))),
+    "kuru_temizleme": dict(title="Teslim fişi",
+                           items=[dict(k="isler", l="Temizlenen ürünler", name="Ürün (ceket, gömlek, perde…)", qty_l="Adet"),
+                                  dict(k="parcalar", l="Ek işlemler (leke, ütü, tadilat)", name="Ek işlem")],
+                           hesap=[("isler", "Temizleme ücreti"), ("parcalar", "Ek işlemler")], steps=S(("alindi", "Teslim alındı"), ("yikamada", "İşlemde"), ("hazir", "Hazır"), ("teslim", "Teslim edildi"), ("odendi", "Ödendi"))),
+    "ayakkabi_tamir": dict(items=[dict(k="isler", l="Yapılan işlemler", name="İşlem (taban, boya, fermuar…)"),
+                                  dict(k="parcalar", l="Kullanılan malzeme", name="Malzeme", sug="brands")],
+                           hesap=[("isler", "İşçilik"), ("parcalar", "Malzeme")]),
+    "hali_yikama": dict(title="Halı kaydı",
+                        items=[dict(k="isler", l="Halı ve ürünler", name="Halı / ürün", qty_l="m² / adet", price_l="Birim fiyat (₺)"),
+                               dict(k="parcalar", l="Ek işlemler (leke, koku, ambalaj)", name="Ek işlem")],
+                        hesap=[("isler", "Metrekare / adet ücreti"), ("parcalar", "Ek işlemler")], steps=S(("alindi", "Teslim alındı"), ("yikamada", "Yıkamada"), ("kurutma", "Kurutma"), ("hazir", "Hazır"), ("teslim", "Teslim edildi"))),
     "cilingir": dict(title="Çilingir çağrısı", extra=[F("lock", "Kilit türü")]),
     "bocek_ilaclama": dict(title="İlaçlama", extra=[F("pest", "Zararlı türü"), F("m2", "Alan (m²)", "num")], next_l="Tekrar ilaçlama tarihi"),
     "asansor": dict(title="Asansör bakımı", extra=[F("building", "Bina / asansör no")], next_l="Sonraki bakım tarihi"),
@@ -189,6 +198,8 @@ def template(key):
         t["check"] = sx["check"]
     if sx.get("items"):
         t["items"] = sx["items"]
+    if sx.get("hesap"):
+        t["hesap"] = sx["hesap"]
     if sx.get("next_l") is not None:
         t["next_l"] = sx["next_l"]
     secs = [(a, list(b)) for a, b in t["sections"]]
@@ -317,8 +328,8 @@ def belge_html(t, r, sm, g):
     for it in t["items"]:
         rows = r.get(it["k"]) or []
         if rows:
-            out.append("<h2>%s</h2><table class=ln><tr><th>%s</th><th class=n>Adet</th><th class=n>Birim</th><th class=n>Tutar</th></tr>%s</table>" % (
-                e(it["l"]), e(it["name"]), "".join("<tr><td>%s</td><td class=n>%s</td><td class=n>%s</td><td class=n>%s</td></tr>" % (
+            out.append("<h2>%s</h2><table class=ln><tr><th>%s</th><th class=n>%s</th><th class=n>Birim</th><th class=n>Tutar</th></tr>%s</table>" % (
+                e(it["l"]), e(it["name"]), e(it.get("qty_l") or "Adet"), "".join("<tr><td>%s</td><td class=n>%s</td><td class=n>%s</td><td class=n>%s</td></tr>" % (
                     e(x.get("name")), e(("%g" % x.get("qty", 1))), para(x.get("price")), para(x.get("qty", 1) * x.get("price", 0))) for x in rows)))
     ozet = "".join("<tr><th>%s</th><td class=n>%s</td></tr>" % (e(l["l"]), para(l["v"])) for l in sm["lines"] if l["v"])
     if sm["discount"]:
