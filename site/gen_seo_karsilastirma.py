@@ -98,7 +98,7 @@ def rakip(slug, r):
             + sec('%s mı, OnlineKaydet mi?' % r['ad'], '<p>%s</p>' % r['uygun'])
             + faq('Sık sorulan sorular', soru) + cta())
     page(fn, '%s alternatifi: OnlineKaydet ile karşılaştırma' % r['ad'],
-         '%s (%s) ile OnlineKaydet\'i karşılaştırın: ürünün kendi sayfasında yazanlar, OnlineKaydet\'te olanlar ve hangi durumda hangisi uygun. Fiyat 990 ₺ + KDV\'den, 7 gün ücretsiz.' % (r['ad'], r['ne']),
+         '%s ile OnlineKaydet\'i karşılaştırın: ürünün kendi sayfasında yazanlar, OnlineKaydet\'te olanlar ve hangi durumda hangisi uygun.' % r['ad'],
          '<a href="servis-takip-programi-karsilastirma.html">Servis takip programı karşılaştırma</a> / %s' % r['ad'],
          '%s alternatifi: OnlineKaydet ile karşılaştırma' % r['ad'],
          '%s ile OnlineKaydet\'in neyi nasıl yaptığını, ürünlerin kendi anlattıklarına göre yan yana koyduk.' % r['ad'],

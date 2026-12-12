@@ -69,8 +69,10 @@ a.ek-lg:focus-visible { outline: 3px solid var(--p-7d4a78,#7d4a78); outline-offs
 .ek-kure::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(closest-side at 50% 50%, rgba(0,0,0,.8) 0, rgba(0,0,0,.5) 48%, rgba(0,0,0,0) 78%); }
 .ek-kure-m { position: relative; z-index: 1; max-width: 640px; display: grid; justify-items: center; gap: 18px; }
 .ek-kure-u { margin: 0; font-size: 14px; font-weight: 600; color: var(--p-e7c9e4,#e7c9e4); padding: 6px 14px; border: 1px solid rgb(var(--r-e7c9e4,231 201 228) / .35); border-radius: 999px; background: rgb(var(--r-7d4a78,125 74 120) / .18); }
-.ek-kure h2 { margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -.02em; color: #fff; font-weight: 800; }
-.ek-kure h2 span { color: var(--p-e7c9e4,#e7c9e4); }
+.ek-kure h2 ,
+.ek-kure h1 { margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -.02em; color: #fff; font-weight: 800; }
+.ek-kure h2 span ,
+.ek-kure h1 span { color: var(--p-e7c9e4,#e7c9e4); }
 .ek-kure-l { margin: 0; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.78); max-width: 520px; }
 .ek-kure-r { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
 .ek-kure .ek-kure-i { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }

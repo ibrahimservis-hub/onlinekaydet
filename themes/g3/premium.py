@@ -68,7 +68,8 @@ HBASE = """.hrp{position:relative;overflow:hidden}.hrp .cta{display:flex;flex-wr
 
 
 def _mq(X):
-    w = [X.c['label'].upper(), 'RANDEVU İLE HİZMET', 'ŞEFFAF FİYAT', 'YAZILI GARANTİ', 'ÜCRETSİZ KEŞİF', X.city.upper() + ' VE ÇEVRESİ']
+    tr_up = lambda t: t.replace('i', 'İ').replace('ı', 'I').upper()
+    w = [tr_up(X.c['label']), 'RANDEVU İLE HİZMET', 'ŞEFFAF FİYAT', 'YAZILI GARANTİ', 'ÜCRETSİZ KEŞİF', tr_up(X.city) + ' VE ÇEVRESİ']
     s = ''.join(f'<span>{t}</span><span>✦</span>' for t in w)
     return f'<div class="mqb" aria-hidden="true"><div class="mqt">{s}{s}</div></div>'
 

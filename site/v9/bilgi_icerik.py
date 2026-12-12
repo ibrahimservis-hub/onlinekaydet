@@ -18,7 +18,7 @@ def TIP(x): return '<div class="ipuc"><b>İpucu:</b> %s</div>'%x
 A=[]
 def add(slug,kat,ad,ozet,body): A.append(dict(slug=slug,kat=kat,ad=ad,ozet=ozet,body=body))
 
-add('urun-ekleme','Mağaza','Ürün nasıl eklenir?','Ürün kartını doldurun, kâr oranını görün, yayınlayın.',
+add('urun-ekleme','Mağaza','Ürün nasıl eklenir?','Panelden ürün ekleme: ürün kartını doldurun, kâr oranını görün ve yayınlayın. Varyantlı ve benzer ürünleri hızlıca eklemenin yolu da bu rehberde.',
  '<p>Ürünler, mağazanızın temelidir. Bir ürünü bir kez girersiniz; sitenizde ve bağladığınız pazaryerlerinde aynı kayıttan kullanılır.</p>'
  '<h2>Tek ürün ekleme</h2>'+S(
   ('Ürünler sayfasını açın','Panelde ürün listesine girin. Liste boşsa “Ürün ekle” ile başlayabilirsiniz.',('u_liste','Ürünler listesi; sağ üstte “Ürün ekle” düğmesi')),
@@ -70,7 +70,7 @@ add('siparis-ve-kargo','Mağaza','Sipariş ve kargo takibi','Site, pazaryeri ve 
   ('Toplu işlem ve yazdırma','Birden çok siparişi seçip aynı anda ilerletebilir ya da yazdırabilirsiniz.'))+
  '<h2>İade ve iptal</h2><p>İptal ve iade onayladığınızda stok kendiliğinden geri eklenir. İade süreçleri ayrı bir ekranda izlenir.</p>')
 
-add('randevu-ve-takvim','İş takibi','Randevu nasıl verilir ve yönetilir?','Takvimden yeni randevu açın, onaylayın, işlem sonunda ödemeyi alın.',
+add('randevu-ve-takvim','İş takibi','Randevu nasıl verilir ve yönetilir?','Takvimden yeni randevu açın, gelen talepleri onaylayın, randevu günü işlemi tamamlayıp ödemeyi alın. Adım adım rehber, sık hatalar ve sorular.',
  '<p>Randevular <b>Takvim</b> ekranında günlük olarak görünür. Müşteri sitenizden randevu talebi gönderdiğinde talep burada “talep” olarak belirir.</p>'
  '<h2>Randevu açma</h2>'+S(
   ('Takvim ekranını açın','Gün gün gezmek için ‹ Bugün › düğmelerini ya da tarih seçiciyi kullanın.',('panel-k-takvim','Takvim ekranı')),
@@ -102,7 +102,7 @@ add('kasa-ve-muhasebe','İş takibi','Kasa ve muhasebe','Randevudan alınan her 
   ('Randevu dışı satış için “Mağaza müşterisi”ni kullanın','Satış yapılır ve ödemesi kasaya yazılır.'))+
  '<h2>Raporlar</h2><p>Raporlar ekranı ciroyu, giderleri ve net sonucu döneme göre gösterir; yeni ve geri gelen müşteri sayısını da içerir. Sipariş tarafında ciro, net kâr ve sepet ortalaması Siparişler listesinin üstündedir.</p>')
 
-add('personel-ve-prim','İş takibi','Ekip, maaş ve prim','Kişi ekleyin; prim tamamlanan randevulardan kendiliğinden hesaplanır.',
+add('personel-ve-prim','İş takibi','Ekip, maaş ve prim','Panelde ekip yönetimi: çalışan ekleyin, maaş ve ödemeleri takip edin; prim tamamlanan randevulardan kendiliğinden hesaplanır. Sık hatalar ve sorular.',
  '<p><b>Ekip</b> ekranı çalışanlarınızı, yaptıkları işi ve hak edişlerini gösterir. Prim, tamamlanan randevulardan kendiliğinden hesaplanır.</p>'
  '<h2>Çalışan ekleme ve ödeme</h2>'+S(
   ('Ekip ekranını açın','Dönemi “Bu ay” ya da “Geçen ay” olarak seçin.',('panel-d-ekip','Ekip ekranı: prim ve maaş tablosu')),
@@ -110,7 +110,7 @@ add('personel-ve-prim','İş takibi','Ekip, maaş ve prim','Kişi ekleyin; prim 
   ('Tablodan hak edişi izleyin','Her kişi için bugünkü iş, tamamlanan iş, ciro, prim, maaş, ödenen ve ödenecek tutar yazar. Ödenecek = maaş + prim − dönemde yapılan ödemeler (avans, maaş, prim).'),
   ('“Öde” deyin','Yaptığınız ödeme kasadan gider olarak düşer.')))
 
-add('ilan-ekleme','Web sitesi','Panelden ilan nasıl eklenir?','Emlak, araç kiralama, transfer ve tur gibi işler için ilan vitrini.',
+add('ilan-ekleme','Web sitesi','Panelden ilan nasıl eklenir?','Panelden ilan ekleme adım adım: emlak, araç kiralama, transfer ve tur gibi işler için ilan vitrini. Başlamadan önce hazırlık, sık hatalar ve sorular.',
  '<p>İlan bölümü; emlakçı, araç kiralama, transfer ve tur organizasyonu gibi ilan vitrini olan sektörlerde açılır. Eklediğiniz ilanlar sitenizde <b>İlanlar</b> sayfasında listelenir, her ilanın kendi sayfası olur ve arama motorları bu sayfaları görür.</p>'
  '<h2>İlan ekleme</h2>'+S(
   ('Panelde ilan modülünü açın','Mevcut ilanlarınız durumlarıyla birlikte listelenir.'),
@@ -121,7 +121,7 @@ add('ilan-ekleme','Web sitesi','Panelden ilan nasıl eklenir?','Emlak, araç kir
   ('Resim yükleyin','Bir ilana en fazla 8 resim eklenir; her biri yaklaşık 600 KB’ı geçmemelidir. Büyük resimleri küçültüp yükleyin.'),
   ('Durumu seçin','“Yayında” ilan sitede görünür; “Taslak” saklanır ama görünmez; “Satıldı” ilan satıldı olarak işaretlenir. “Öne çıkan” işaretiyle ilanı öne alabilirsiniz.')))
 
-add('web-sitesi-duzenleme','Web sitesi','Web sitenizi düzenleme','Metin, yazı tipi, resim ve menü panelden değişir; kodlama gerekmez.',
+add('web-sitesi-duzenleme','Web sitesi','Web sitenizi düzenleme','Web sitenizi panelden düzenleyin: metin, yazı tipi, resim ve menü kodlama gerekmeden değişir. Düzenleme adımları, SEO ayarları ve sık yapılan hatalar.',
  '<p>Seçtiğiniz temanın her bölümü panelden düzenlenir. Hazır tema ilk günden yayına uygun gelir; siz yazıları ve resimleri kendinize göre değiştirirsiniz.</p>'
  '<h2>Düzenleme adımları</h2>'+S(
   ('Panelde Web Sitem bölümünü açın','Sitenizin sayfaları ve bölümleri listelenir.',('w_site','Web Sitem: sayfa ve bölüm düzenleme')),
@@ -131,7 +131,7 @@ add('web-sitesi-duzenleme','Web sitesi','Web sitenizi düzenleme','Metin, yazı 
   ('Kaydedin ve yayınlayın','Değişiklik sitenizde görünür. Alan adı bağlama ve SSL paketin içindedir.'))+
  '<h2>SEO</h2><p>Sayfa başlığı ve açıklamasını her sayfa için düzenleyebilirsiniz. Ürün ve ilan sayfaları için bu alanlar kendi kartlarında bulunur.</p>')
 
-add('baslangic','Başlangıç','İlk gün: hesabı açıp yayına almak','Demo, tema seçimi, bilgilerin girilmesi ve yayın adımları.',
+add('baslangic','Başlangıç','İlk gün: hesabı açıp yayına almak','OnlineKaydet’te ilk gün: demo, tema seçimi, işletme bilgilerinin girilmesi ve yayına alma adımları. Başlamadan önce hazırlık ve sık yapılan hatalar.',
  '<p>OnlineKaydet’te kurulum üç adımdır: deneyin, temanızı seçin, bilgilerinizi girip yayına alın.</p>'+S(
   ('Demo hesabı açın','<a href="/demo.html">Demo sayfasında</a> ad, telefon ve firma adınızı yazın. Hesabınız ilk 6 ay ücretsiz açık kalır; kart bilgisi istenmez.'),
   ('Temanızı seçin','<a href="/temalar.html">Temalar</a> sayfasından işinize uygun temayı bulun.'),

@@ -80,7 +80,7 @@ def kartlar(tip, ad, v):
 
 def tablo(tip, ad, v):
     nl = lo(v['noun']); kisi = lo(v['kisi_l']); staff = lo(v['staff']); gun = lo(v['gun'])
-    R = [('%s kaydı' % v['noun'], 'Defter, Excel ve mesajlara dağılır', 'Her %s tek kayıtta, adım adım ilerler' % nl),
+    R = [(v['noun'] if v['noun'].lower().endswith('kaydı') else '%s kaydı' % v['noun'], 'Defter, Excel ve mesajlara dağılır', 'Her %s tek kayıtta, adım adım ilerler' % nl),
          ('%s geçmişi' % buyuk(kisi), 'Aramak zaman alır', 'İsim ya da telefonla anında açılır'),
          (buyuk(lo(v['chk_t'])), 'Akılda ya da kağıtta', 'Her kayıtta işaretli madde listesi'),
          ('Hatırlatma', 'Elle aranır', 'Panelden mesaj gönderilir'),

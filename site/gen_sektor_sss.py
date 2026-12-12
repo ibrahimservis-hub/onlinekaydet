@@ -11,21 +11,47 @@ e = lambda t: html.escape(t, quote=False)
 def liste(x, n=8):
     x = [str(i) for i in x][:n]
     return x[0] if len(x) == 1 else ', '.join(x[:-1]) + ' ve ' + x[-1]
-def sorular(v):
+ARIZA = set(sektor.TEKNIK) | {'telefon_tamir', 'oto_servis', 'oto_cekici'}
+TESLIM = {'telefon_tamir', 'ayakkabi_tamir', 'terzi', 'kuru_temizleme', 'hali_yikama', 'kuyumcu_saat', 'optik',
+          'yazici_servis', 'bilgisayar', 'elektronik', 'oto_servis', 'oto_kaplama', 'oto_yikama', 'lastikci'}
+YERINDE = (set(sektor.TEKNIK) - TESLIM) | {'oto_cekici', 'asansor', 'jenerator', 'su_aritma', 'gunes_enerjisi',
+          'cam_dograma', 'tadilat', 'mobilya', 'nakliye', 'temizlik', 'bocek_ilaclama', 'havuz_bakim', 'peyzaj', 'cilingir'}
+# panel menüsündeki iç adların sektörden bağımsız, okura anlaşılır karşılığı
+TERIM_AD = {'Servis Kayıtları': 'iş kayıtları', 'Randevular': 'randevular', 'Garanti Talepleri': 'müşteri talepleri',
+            'Teknisyenler': 'çalışanlar', 'Ustalar': 'çalışanlar', 'Yedek Parça': 'stok', 'Atölye (Cihaz Teslim)': 'teslim alınanlar',
+            'Günün İş Haritası': 'günlük iş planı', 'Fiyat Teklifleri': 'teklifler'}
+ESKI_SORU = re.compile(r'(için kayıt açarken hangi |işinde teslim alırken hangi kontroller|işinde hangi kontrol listesi|sektörünün kendi terimleri|için yazdırılan belge nasıl adlandırılır)')
+def sorular(v, key=''):
     ad = v['name']; q = []
     if v.get('faults'):
-        q.append(('%s için kayıt açarken hangi arızalar hazır geliyor?' % ad, 'Panelde şu arıza seçenekleri hazır gelir: %s.' % liste(v['faults'])))
+        if key in ARIZA:
+            a, b = 'arızalar', 'arıza seçenekleri'
+        elif v.get('type') == 'ürün':
+            a = b = 'talep türleri'
+        elif v.get('type') == 'taşıma':
+            a = b = 'taşıma türleri'
+        else:
+            a = b = 'hizmet türleri'
+        q.append(('%s için kayıt açarken hangi %s hazır geliyor?' % (ad, a), 'Panelde şu %s hazır gelir: %s.' % (b, liste(v['faults']))))
     if v.get('checklist'):
-        q.append(('%s işinde teslim alırken hangi kontroller listelenir?' % ad, 'Kontrol listesinde şunlar yer alır: %s.' % liste([c[0] if isinstance(c, (list, tuple)) else c for c in v['checklist']])))
+        q.append(('%s işinde hangi kontrol listesi kullanılır?' % ad, 'Kayıtta işaretlenen kontrol listesinde şunlar yer alır: %s.' % liste([c[0] if isinstance(c, (list, tuple)) else c for c in v['checklist']])))
     t = v.get('terms')
     if t:
-        ornek = ['%s ekranı “%s”' % (a, b) for a, b in list(t.items())[:3] if a != b]
-        if ornek: q.append(('Panelde %s sektörünün kendi terimleri kullanılır mı?' % ad, 'Evet. Örneğin %s adıyla görünür.' % liste(ornek)))
+        ornek, gor = [], set()
+        for a, b in t.items():
+            g = TERIM_AD.get(a)
+            if not g or a == b or g in gor:
+                continue
+            gor.add(g); ornek.append('%s “%s”' % (g, b))
+            if len(ornek) == 3:
+                break
+        if ornek: q.append(('Panelde %s sektörünün kendi terimleri kullanılır mı?' % ad, 'Evet. Menüde %s adıyla görünür.' % liste(ornek)))
     if v.get('pdf_title'):
         s = v.get('servis') or {}
         foto = {'zorunlu': 'zorunludur', 'istege_bagli': 'isteğe bağlıdır'}.get(s.get('foto_once'))
         cevap = 'Yazdırılan belgenin başlığı sektöre göre “%s” olarak basılır.' % v['pdf_title']
-        if foto: cevap += ' Teslim alırken fotoğraf çekmek bu sektörde %s.' % foto
+        if foto and key in TESLIM: cevap += ' Teslim alırken fotoğraf çekmek bu sektörde %s.' % foto
+        elif foto and key in YERINDE: cevap += ' İşe başlamadan önce fotoğraf çekmek bu sektörde %s.' % foto
         q.append(('%s için yazdırılan belge nasıl adlandırılır?' % ad, cevap))
     return q
 def isle(fn):
@@ -35,7 +61,7 @@ def isle(fn):
     s = open(fn, encoding='utf-8').read()
     s = re.sub(r'<!--SSSEK-->.*?<!--/SSSEK-->', '', s, flags=re.S)
     s = re.sub(r'<script type="application/ld\+json" data-sssek>.*?</script>', '', s, flags=re.S)
-    q = sorular(v)
+    q = sorular(v, key)
     if not q or 'id="sss"' not in s: return 0
     i = s.index('id="sss"'); end = s.index('</section>', i)
     if '</details>' not in s[i:end]: return 0
@@ -48,7 +74,7 @@ def isle(fn):
         g = d['@graph'] if isinstance(d, dict) and '@graph' in d else [d] if isinstance(d, dict) else d
         for x in g:
             if x.get('@type') == 'FAQPage':
-                ana = [m_ for m_ in x['mainEntity'] if not m_.get('_ek')]
+                ana = [m_ for m_ in x['mainEntity'] if not m_.get('_ek') and not ESKI_SORU.search(m_.get('name', ''))]
                 x['mainEntity'] = ana + [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': b}, '_ek': 1} for a, b in q]
         return m.group(0).split('>')[0] + '>' + json.dumps(d, ensure_ascii=False) + '</script>'
     s = re.sub(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', lambda m: ld(m) if 'FAQPage' in m.group(1) else m.group(0), s, flags=re.S)

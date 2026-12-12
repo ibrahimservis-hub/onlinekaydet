@@ -31,6 +31,11 @@ def lo(x):
     return x.replace('I', 'ı').replace('İ', 'i').lower()
 
 
+def kayit(n, ek):
+    """'servis kaydı' + 'na' -> 'servis kaydına'; 'iş emri' + 'na' -> 'iş emri kaydına'."""
+    return n + ek if n.endswith('kaydı') else n + ' kaydı' + ek
+
+
 def virgul(l, son='ve'):
     l = [x for x in l if x]
     if len(l) <= 1:
@@ -131,9 +136,9 @@ def muh_blok(k, d):
         gel = virgul([lo(x) for x in d['isler'][:5]])
         c = pick(k, 2)
         if c == 0:
-            g1 = '%s işinde panelde açılan iş türleri şunlardır: %s. Ödeme, işin açıldığı %s kaydına girilir; tahsilat kasaya o kayıttan geçer.' % (ad, gel, nl)
+            g1 = '%s işinde panelde açılan iş türleri şunlardır: %s. Ödeme, işin açıldığı %s girilir; tahsilat kasaya o kayıttan geçer.' % (ad, gel, kayit(nl, 'na'))
         else:
-            g1 = '%s için kasa, kayıtlara bağlı çalışır. %s gibi işlerin her biri kendi %s kaydında tutulur; alınan ödeme ve kalan borç aynı kayıtta görünür.' % (ad, buyuk(gel), nl)
+            g1 = '%s için kasa, kayıtlara bağlı çalışır. %s gibi işlerin her biri kendi %s tutulur; alınan ödeme ve kalan borç aynı kayıtta görünür.' % (ad, buyuk(gel), kayit(nl, 'nda'))
         G.append('<p>%s</p>' % E(g1))
     if len(hesap) > 1:
         g2 = 'Bir kaydın tutarı şu kalemlerden oluşur: %s.' % virgul([lo(x) for x in hesap])
@@ -168,7 +173,7 @@ def web_blok(k, d):
         G.append('<p>%s</p>' % E('Çalıştığınız markaları (%s) sitede ayrı bölümde gösterebilirsiniz; ziyaretçi kendi cihazının markasını görünce ulaşmak için daha rahat karar verir.' % virgul(d['markalar'][:6])))
     alanlar = [lo(x) for x in v['fields'][:6]]
     if alanlar:
-        G.append('<p>%s</p>' % E('Sitedeki iletişim formundan gelen talepte şu bilgiler bulunur: %s. Talep panele düşer, tek dokunuşla %s kaydına dönüşür.' % (virgul(alanlar), lo(v['noun']))))
+        G.append('<p>%s</p>' % E('Sitedeki iletişim formundan gelen talepte şu bilgiler bulunur: %s. Talep panele düşer, tek dokunuşla %s dönüşür.' % (virgul(alanlar), kayit(lo(v['noun']), 'na'))))
     liste = kart('Sitede göstereceğiniz hizmetler', d['isler'][:8]) if d['isler'] else ''
     form = kart('Formdan gelen bilgiler', v['fields'][:7])
     sayfa = kart('Panelden değiştirdikleriniz', ['Hizmet adı, açıklaması ve görseli', 'Telefon, adres ve iletişim bilgisi', 'Metin ve yazı tipi', 'Bölüm ekleme ve kaldırma'])
@@ -188,7 +193,7 @@ def sss_ek(k, d, kind):
         if kind == 'prog':
             q.append(('%s için “%s” işi nasıl kaydedilir?' % (ad, a), 'Yeni %s açıp işi listeden seçersiniz; müşteri, tarih ve notları girince kayıt %s adımında başlar. “%s” gibi diğer işler de aynı listededir.' % (nl, lo(v['steps'][0]), b)))
         elif kind == 'muh':
-            q.append(('“%s” işinin ödemesi kasaya nasıl işlenir?' % a, '“%s” için açılan %s kaydına ödeme girilir; tahsilat o kayıttan kasaya geçer, kalan tutar kayıtta görünür.' % (a, nl)))
+            q.append(('“%s” işinin ödemesi kasaya nasıl işlenir?' % a, '“%s” için açılan %s ödeme girilir; tahsilat o kayıttan kasaya geçer, kalan tutar kayıtta görünür.' % (a, kayit(nl, 'na'))))
         else:
             q.append(('%s sitesinde “%s” hizmetini nasıl gösteririm?' % (ad, a), 'Hizmetler bölümüne yeni bir kart eklersiniz; adı, kısa açıklaması ve görseli panelden girilir, yayın anında güncellenir.'))
     if d['zor'] and kind == 'prog':
