@@ -6,8 +6,8 @@
 @media(max-width:1100px){.uw-in{gap:0}}
 @media(max-width:720px){.uw-logo img{height:31px}}
 
-.ft{--ft-murekkep:#04295f;--ft-turuncu:#fd7005;--ft-kagit:#fbfaf6;--ft-cizgi:#e6e1d4;--ft-metin:#3a4356;--ft-sonuk:#6b7180;position:relative;background:var(--ft-kagit);color:var(--ft-metin);font-family:var(--fb);padding:72px 0 0;margin-top:12px}
-.ft::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:linear-gradient(135deg,transparent 50%,var(--ft-kagit) 50%) 0 0/14px 12px repeat-x,linear-gradient(225deg,transparent 50%,var(--ft-kagit) 50%) 0 0/14px 12px repeat-x}
+.ft{--ft-murekkep:#04295f;--ft-turuncu:#fd7005;--ft-kagit:#fbfaf6;--ft-cizgi:#e6e1d4;--ft-metin:#3a4356;--ft-sonuk:#6b7180;position:relative;background:var(--ft-kagit);color:var(--ft-metin);font-family:var(--fb);padding:72px 0 0;margin-top:0;z-index:2}
+.ft::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;z-index:2;background:linear-gradient(135deg,transparent 50%,var(--ft-kagit) 50%) 0 0/14px 12px repeat-x,linear-gradient(225deg,transparent 50%,var(--ft-kagit) 50%) 0 0/14px 12px repeat-x}
 .ft-w{max-width:1200px;margin:0 auto;padding:0 24px}
 .ft-ust{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:72px;padding-bottom:56px}
 .ft-logo img{height:38px;width:auto;display:block}
