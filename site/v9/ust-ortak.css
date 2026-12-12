@@ -1,4 +1,4 @@
-/* Ana sayfa: biraz daha büyük logo ve sade alt bilgi alanı. */
+/* Tüm tanıtım sayfalarında ortak üst kısım: ana sayfadaki büyük logo ve menü aralığı. */
 .uw-logo img{height:38px}
 .uw-in{gap:18px}
 .uw-l,.uw-top{padding:0 9px}
