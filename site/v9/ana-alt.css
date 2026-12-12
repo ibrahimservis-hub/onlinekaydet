@@ -13,10 +13,10 @@
 .ft-marka p{margin:18px 0 22px;max-width:30em;font-size:15.5px;line-height:1.6;color:#5c5765}
 .ft-btn{display:flex;flex-wrap:wrap;gap:10px}
 .ft-btn a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px var(--fb);text-decoration:none}
-.ft-b1{background:#1a1320;color:#fff}
-.ft-b1:hover{background:#000}
-.ft-b2{border:1px solid #d6d2dc;color:#1a1320;background:#fff}
-.ft-b2:hover{border-color:#1a1320}
+footer.ft .ft-btn a.ft-b1{background:#1a1320;color:#fff}
+footer.ft .ft-btn a.ft-b1:hover{background:#000;color:#fff}
+footer.ft .ft-btn a.ft-b2{border:1px solid #d6d2dc;color:#1a1320;background:#fff}
+footer.ft .ft-btn a.ft-b2:hover{border-color:#1a1320}
 .ft-kol{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .ft-kol h3{margin:0 0 14px;font:600 13px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:#8a8492}
 .ft-kol a{display:block;padding:6px 0;font-size:15px;color:#2a2530;text-decoration:none}
