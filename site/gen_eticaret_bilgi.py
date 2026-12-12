@@ -22,7 +22,7 @@ def art(slug, title, h1, desc, lead, img, alt, secs, faqs, kisa, kapak):
 # ---------------------------------------------------------------- 1
 art('e-ticaret-nasil-yapilir', 'E-ticaret nasıl yapılır? Başlangıçtan satışa 9 adım | OnlineKaydet',
  'E-ticaret nasıl yapılır? Başlangıçtan ilk satışa 9 adım',
- 'E-ticaret nasıl yapılır: ürün seçimi, işletme türü, site ya da pazaryeri, ödeme, kargo, yasal sayfalar ve ilk satış için sıralı 9 adım. Küçük işletmeler için rehber.',
+ 'E-ticaret nasıl yapılır: ürün seçimi, işletme türü, site ya da pazaryeri, ödeme, kargo, yasal sayfalar ve ilk satış için sıralı 9 adım.',
  'İnternetten satışa başlamak için büyük bir sermayeye değil, doğru sıraya ihtiyaç var. Aşağıdaki dokuz adım, işe sıfırdan başlayan bir esnafın ilk siparişine kadar karşılaşacağı işleri sıraya koyuyor.',
  'ofis-gece', 'Akşam saatlerinde ofiste panel ekranları üzerinde çalışan ekip',
  [('Önce ne satacağınıza karar verin', '<p>Satacağınız ürünü ya da hizmeti üç soruyla sınayın: kimin için, hangi sorunu çözüyor, aynı şeyi satanlardan neden sizden alsınlar? Mevcut bir dükkânınız varsa en kolay başlangıç, zaten sattığınız ve müşterinizin sık sorduğu ürünlerdir. Elinizde stok olmayan bir ürüne sıfırdan girecekseniz küçük bir ürün grubuyla başlayıp satışa bakarak genişletin.</p>'),
@@ -60,7 +60,7 @@ art('e-ticaret-sitesi-kurmak', 'E-ticaret sitesi kurmak: seçenekler, adımlar v
 # ---------------------------------------------------------------- 3
 art('internetten-satis-nasil-yapilir', 'İnternetten satış nasıl yapılır? Kanallar, fiyat ve kargo | OnlineKaydet',
  'İnternetten satış nasıl yapılır? Kanallar, fiyatlama ve teslimat',
- 'İnternetten satış yapmanın yolları: kendi site, pazaryeri ve sosyal medya. Fiyatı komisyon, kargo ve KDV ile hesaplama, stok takibi ve ilk siparişlerde dikkat edilecekler.',
+ 'İnternetten satış: kendi site, pazaryeri ve sosyal medya. Fiyatı komisyon, kargo ve KDV ile hesaplama, stok ve ilk siparişlerde dikkat edilecekler.',
  'İnternetten satış, ürünü doğru kanalda göstermek ve her satışın sonunda para kalacak şekilde fiyatlamaktır. Aşağıda üç kanalı ve fiyat hesabını sade bir dille anlatıyoruz.',
  'analiz-cam', 'Satış ve sipariş verilerinin cam bir yüzeyde analiz ekranı olarak görünümü',
  [('Üç satış kanalı', '<h3>Kendi web siteniz</h3><p>Marka, fiyat ve müşteri bilgisi sizde kalır. Komisyon yoktur, ama ziyaretçiyi siz getirirsiniz. Sürekli müşteriniz varsa ya da markanızı kurmak istiyorsanız vazgeçilmezdir.</p><h3>Pazaryerleri</h3><p>Trendyol, Hepsiburada ve N11 gibi platformlar hazır ziyaretçi sunar. Karşılığında kategoriye göre komisyon alır, kargo ve iade kurallarını belirler. Hızlı başlangıç için uygundur. Ayrıntı için '+L('/trendyolda-satis-yapmak.html','Trendyol\'da satış yapmak')+' rehberine bakın.</p><h3>Sosyal medya</h3><p>Instagram, Pinterest ve YouTube ürünü gösterir, müşteriyi siteye ya da mağazaya yönlendirir. Doğrudan satış her ürün için uygun değildir; ürünün görsel çekiciliği belirler. '+L('/pinterest-nedir.html','Pinterest nedir')+' yazısına göz atabilirsiniz.</p>'),
@@ -132,7 +132,7 @@ art('online-is-fikirleri', 'Online iş fikirleri: evden başlanabilecek 10 fikir
 # ---------------------------------------------------------------- 7
 art('youtube-para-kazanma', 'YouTube\'da para kazanma: şartlar, yollar ve işletmeler için kullanım | OnlineKaydet',
  'YouTube\'da para kazanma: şartlar, kazanç yolları ve işletmeler için kullanım',
- 'YouTube\'da para kazanmanın şartları (abone ve izlenme saati), YouTube İş Ortağı Programı, reklam dışındaki kazanç yolları ve işletmenin YouTube\'dan siteye müşteri çekmesi.',
+ 'YouTube’da para kazanmanın şartları, YouTube İş Ortağı Programı, reklam dışındaki kazanç yolları ve işletmenin YouTube’dan müşteri çekmesi.',
  'YouTube\'da para kazanmak için önce YouTube İş Ortağı Programı\'na kabul edilmeniz gerekir. Aşağıdaki şartlar YouTube\'un yardım sayfasından alınmıştır; Google şartları güncelleyebildiği için başvurmadan önce YouTube Studio\'daki güncel metni okuyun.',
  'cihaz-mock', 'Telefon ekranında bir içerik kanalının yönetim görünümü',
  [('Hangi şartlar aranıyor?', '<p>YouTube\'un yardım sayfasına göre reklam geliri için şunlar aranıyor: 1.000 abone ve ikisinden biri (son 365 günde uzun videolarda 4.000 geçerli izlenme saati ya da son 90 günde 10 milyon geçerli Shorts görüntülemesi). Kanal üyelikleri gibi bazı özellikler için daha düşük bir eşik var: 500 abone, son 90 günde 3 herkese açık yükleme ve ikisinden biri (365 günde 3.000 izlenme saati ya da 90 günde 3 milyon Shorts görüntülemesi).</p><p>Ayrıca 18 yaşında olmanız ya da ödemeleri yönetecek 18 yaşından büyük bir yasal vasiniz bulunması, program\'ın bulunduğu bir ülkede yaşamanız ve reklamverenlere uygun içerik kuralına uymanız gerekir.</p><p class="not">Google, YouTube İş Ortağı Programı şartlarında 1 Şubat 2027 tarihinden itibaren güncellemeler yapacağını duyurdu. Güncel eşikler için YouTube Studio\'daki metni kontrol edin.</p>'),
@@ -162,7 +162,7 @@ def build_hub():
     cards = ''.join('<a href="/%s.html"><img src="%s" alt="%s" width="800" height="450" loading="lazy"><div><h3>%s</h3><p>%s</p></div></a>' % (s, IMG(A[s]['kapak']), e(A[s]['alt']), e(A[s]['h1']), e(A[s]['kisa'])) for s in ORDER)
     body = STIL + '<section class="rh"><div class="rhub">%s</div></section>' % cards + sec('Blog ve servis rehberleri', '<p>Servis işletmeleri için yazılarımız <a href="/blog.html">blogda</a>. Pazaryeri komisyonu ve kargo maliyeti için <a href="/komisyon-hesaplama.html">komisyon hesaplama</a> ve <a href="/desi-hesaplama.html">desi hesaplama</a> araçlarını kullanabilirsiniz.</p>', tint=True) + cta('Satışa başlamak için panelinizi açalım', 'Siteniz, mağazanız, siparişleriniz ve kasanız tek panelde. 7 gün ücretsiz deneyin.')
     page('e-ticaret-bilgi-bankasi.html', 'E-ticaret bilgi bankası: e-ticaret nasıl yapılır, site kurmak, Trendyol, Pinterest | OnlineKaydet',
-         'E-ticaret bilgi bankası: e-ticaret nasıl yapılır, e-ticaret sitesi kurmak, internetten satış, Trendyol\'da satış, Pinterest, online iş fikirleri ve YouTube\'da para kazanma rehberleri.',
+         'E-ticaret bilgi bankası: e-ticaret nasıl yapılır, site kurmak, internetten satış, Trendyol’da satış, online iş fikirleri ve YouTube rehberleri.',
          'E-ticaret bilgi bankası', 'E-ticaret bilgi bankası', 'İnternetten satışa başlayanlar ve satışını büyütenler için yedi rehber. Her yazı sade anlatılır, bağlantıları sitemizdeki araçlara gider.', body)
 if __name__ == '__main__':
     build_hub()

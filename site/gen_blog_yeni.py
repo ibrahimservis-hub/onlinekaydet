@@ -30,7 +30,7 @@ def yaz(fn, title, desc, crumb, h1, lead, bolumler, kontrol_baslik, kontrol, sor
 # 1 ---------------------------------------------------------------
 yaz('blog-servis-kaydi-nasil-tutulur.html',
  'Servis kaydı nasıl tutulur? Kâğıt, Excel ve program karşılaştırması',
- 'Servis kaydı kâğıt defterle, Excel ile ya da programla nasıl tutulur? Üç yöntemin güçlü ve zayıf yanları, hangi durumda hangisi uygun, geçiş için kontrol listesi.',
+ 'Servis kaydı defterle, Excel ile ya da programla nasıl tutulur? Üç yöntemin güçlü ve zayıf yanları, hangisi ne zaman uygun ve geçiş listesi.',
  'Servis kaydı nasıl tutulur', 'Servis kaydı nasıl tutulur: kâğıt, Excel ve program karşılaştırması',
  'Üç yöntemin de işe yaradığı bir nokta var. Sorun, iş büyüdüğünde hangisinin sizi yavaşlatmaya başladığını görmekte.',
  [('Önce kayıt neden tutulur?', P('Servis kaydı, bir işin başladığı andan müşteriye teslim edilene kadar ne olduğunun yazılı izidir. Tutulmadığında üç şey kaybolur: müşteriye ne söz verildiği, hangi parçanın takıldığı ve paranın ne kadarının alındığı. Aynı müşteri bir ay sonra tekrar aradığında “geçen sefer ne yapmıştık?” sorusunun cevabı kayıttadır.',

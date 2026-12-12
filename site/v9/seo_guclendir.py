@@ -34,7 +34,7 @@ def bolum(h2, p, kartlar=(), img=None, linkler=(), ek=''):
 SAYFA = {
     'randevu-programi.html': dict(
         title='Randevu Sistemi ve Online Randevu Programı | OnlineKaydet',
-        desc='Randevu sistemi: müşteri sitenizden boş saati seçer, randevu ekip takvimine düşer, hatırlatma mesajı gider. Kuaför, klinik, güzellik ve danışmanlık için hazır. İlk 6 ay ücretsiz.',
+        desc='Randevu sistemi: müşteri sitenizden boş saati seçer, randevu ekip takvimine düşer, hatırlatma mesajı gider.',
         h1='Randevu sistemi ve randevu programı',
         govde=bolum('Online randevu sistemi nasıl çalışır?',
                     'Müşteri web sitenizdeki randevu bölümünden hizmeti ve boş saati seçer. Randevu, işi yapacak kişinin takvimine düşer; aynı saate ikinci randevu verilmez. '
@@ -53,7 +53,7 @@ SAYFA = {
              ('Müşteriye randevu hatırlatması gider mi?', 'Evet. SMS ya da WhatsApp sağlayıcınızı bağladığınızda randevudan önce hazır metinle hatırlatma gönderilir; metni değiştirebilirsiniz.')]),
     'stok-siparis-programi.html': dict(
         title='Stok Takip Programı: Stok, Sipariş, Depo ve Barkod | OnlineKaydet',
-        desc='Stok takip programı: barkodlu satış, çoklu depo, lot ve son kullanma tarihi, sayım, düşük stok uyarısı, tedarikçi XML aktarımı ve pazaryeri stok eşitleme. İlk 6 ay ücretsiz.',
+        desc='Stok takip programı: barkodlu satış, çoklu depo, lot ve son kullanma tarihi, sayım, düşük stok uyarısı, tedarikçi XML aktarımı ve pazaryeri stok eşitleme.',
         h1='Stok takip programı',
         govde=bolum('Stok takip programında neler var?',
                     'Ürünü bir kez girersiniz; satış, sipariş ve iade olunca stok kendiliğinden değişir. Pazaryerlerinde satıyorsanız stok ve fiyat oralara da gider, '
@@ -74,7 +74,7 @@ SAYFA = {
              ('Excel’deki ürünlerimi aktarabilir miyim?', 'Evet. Ürünleri Excel ya da tedarikçi XML’i ile toplu aktarabilirsiniz.')]),
     'musteri-takip-programi.html': dict(
         title='Müşteri Takip Programı (CRM): Müşteri Kartı, Geçmiş ve Hatırlatma | OnlineKaydet',
-        desc='Müşteri takip programı ve CRM: müşteri kartı, iş ve ödeme geçmişi, müşterinin nereden geldiği, hatırlatma, kampanya ve sadakat puanı tek panelde. İlk 6 ay ücretsiz.',
+        desc='Müşteri takip programı ve CRM: müşteri kartı, iş ve ödeme geçmişi, müşterinin nereden geldiği, hatırlatma, kampanya ve sadakat puanı tek panelde.',
         h1='Müşteri takip programı (CRM)',
         govde=bolum('CRM programında neler var?',
                     'Her müşterinin tek bir kartı var: telefon, notlar, yapılan işler, ödemeler ve borç. Müşterinin sizi nereden bulduğu (Google, reklam, tavsiye) da kayda geçer; '
@@ -149,7 +149,7 @@ SAYFA = {
              ('Başka bir altyapıdan geçebilir miyim?', 'Evet. Ürünlerinizi XML ya da Excel ile aktarabilirsiniz; geçiş adımları için E-ticaret altyapı geçişi sayfasına bakın.')]),
     'lokanta-siparis-rezervasyon-programi.html': dict(
         title='Restoran Programı: Sipariş, Rezervasyon ve QR Menü | Lokanta | OnlineKaydet',
-        desc='Restoran ve lokanta programı: masa rezervasyonu, sipariş, QR menü ve masa kartı, Trendyol Yemek fiyat güncellemesi, kasa ve web sitesi tek panelde. İlk 6 ay ücretsiz.',
+        desc='Restoran ve lokanta programı: masa rezervasyonu, sipariş, QR menü ve masa kartı, Trendyol Yemek fiyat güncellemesi, kasa ve web sitesi tek panelde.',
         h1='Restoran ve lokanta programı: sipariş ve rezervasyon',
         govde=bolum('QR menü ve masa kartı',
                     'Panelde QR menü sabit bir bağlantıya bağlıdır: fiyatı panelden değiştirdiğinizde masadaki kart aynı kalır. Masa sayısı kadar numaralı kart A4’e dörder dörder basılır; '

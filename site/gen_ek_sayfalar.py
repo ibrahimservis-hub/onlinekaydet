@@ -75,7 +75,7 @@ def grup_sayfa(k, g):
             + faq('Sık sorulan sorular', SSS) 
             + sec('Diğer entegrasyon grupları', '<p style="line-height:2.2">%s</p>' % ' · '.join(['<a href="%s">%s</a>' % (v['fn'], v['ad']) for kk, v in GRUP.items() if kk != k]))
             + cta())
-    desc = '%s: %s bağlanabilir. Panelden nasıl bağlandığını, hazırlık listesini ve sık yapılan hataları anlatıyoruz.' % (g['ad'], ', '.join(um(a) for a, b in items[:3]))
+    desc = '%s: %s bağlanabilir. Kurulum adımları ve sık yapılan hatalar.' % (g['ad'], ', '.join(um(a) for a, b in items[:3]))
     return page(g['fn'], '%s | OnlineKaydet' % g['ad'], desc[:300], '<a href="entegrasyonlar.html">Entegrasyonlar</a> / ' + g['ad'], g['ad'], '%d servisle bağlanır. Panelden nasıl bağlandığını ve nelere dikkat edeceğinizi anlatıyoruz.' % len(items), body, ld=faq_ld(SSS))
 
 # ---------- 2. Sözlük ----------

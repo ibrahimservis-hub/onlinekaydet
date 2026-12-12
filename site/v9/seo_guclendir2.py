@@ -34,7 +34,7 @@ SAYFA = {
     # ---------------------------------------------------------------- servis
     'servis-takip-programi.html': dict(
         title='Servis Takip Programı: Teknik Servis Kaydı, Servis Formu ve Garanti | OnlineKaydet',
-        desc='Servis takip programı: cihaz ve arıza kaydı, imzalı servis formu, atölye teslim fişi, seri no ve garanti, yedek parça, bakım hatırlatma, usta ekranı ve kasa tek panelde. İlk 6 ay ücretsiz.',
+        desc='Servis takip programı: cihaz ve arıza kaydı, imzalı servis formu, teslim fişi, garanti, yedek parça, bakım hatırlatma, usta ekranı ve kasa.',
         h1='Servis takip programı: teknik servis kaydından tahsilata',
         govde=bolum('Teknik servis kaydı panelde nasıl ilerler?',
                     'Müşteri arar ya da sitenizden talep bırakır; kayıt açılır ve usta atanır. Usta işi telefonundaki ekranda görür, yola çıkınca müşteriye “usta yolda” bilgisi gider. '
@@ -72,7 +72,7 @@ SAYFA = {
     # ---------------------------------------------------------------- barkod / hızlı satış
     'barkodlu-hizli-satis-programi.html': dict(
         title='Barkodlu Satış Programı ve Barkod Programı: Hızlı Satış Ekranı | OnlineKaydet',
-        desc='Barkodlu satış programı: barkodu okutun, nakit, kart ya da havale seçin; stok düşer, satış kasaya yazılır. Market, mağaza ve tezgâh için hızlı satış. İlk 6 ay ücretsiz.',
+        desc='Barkodlu satış programı: barkodu okutun, nakit, kart ya da havale seçin; stok düşer, satış kasaya yazılır. Market, mağaza ve tezgâh için hızlı satış.',
         h1='Barkodlu satış programı: hızlı satış ekranı',
         govde=bolum('Market ve mağaza için barkod programında neler var?',
                     'Hızlı satış ekranı kasa başında kullanılır. Ürün, barkodu okutularak ya da stok kodu ve adıyla bulunur; satış tamamlanınca stok düşer ve tutar kasaya '
@@ -95,7 +95,7 @@ SAYFA = {
     # ---------------------------------------------------------------- muhasebe
     'muhasebe-ve-stok.html': dict(
         title='Muhasebe Programı ve Ön Muhasebe: Kasa, Cari, Çek-Senet, Stok | OnlineKaydet',
-        desc='Muhasebe programı: ön muhasebe, gelir-gider, kasa ve banka, cari ve veresiye, çek-senet, stok ve mali müşavir erişimi. Online çalışır, kurulum gerekmez. İlk 6 ay ücretsiz.',
+        desc='Muhasebe programı: ön muhasebe, gelir-gider, kasa ve banka, cari ve veresiye, çek-senet, stok ve mali müşavir erişimi. Online çalışır, kurulum gerekmez.',
         h1=None,
         govde=bolum('Online muhasebe programı ile gelir gider takibi',
                     'Panel tarayıcıda çalışır; bilgisayara kurulum gerekmez, telefondan ve tabletten de açılır. Gelir ve giderler kategoriyle girilir, kira ve abonelik gibi sabit giderler '
@@ -112,7 +112,7 @@ SAYFA = {
     # ---------------------------------------------------------------- cari / veresiye
     'cari-hesap-takip-programi.html': dict(
         title='Cari Hesap Takip Programı ve Veresiye Defteri: Alacak, Çek-Senet | OnlineKaydet',
-        desc='Cari hesap takip programı ve dijital veresiye defteri: müşteri borcu, parça parça tahsilat, ekstre, açılış bakiyesi, alacak yaşlandırma, çek-senet ve ödeme hatırlatma. İlk 6 ay ücretsiz.',
+        desc='Cari hesap takip programı ve dijital veresiye defteri: müşteri borcu, parça parça tahsilat, ekstre, alacak yaşlandırma ve ödeme hatırlatma.',
         h1='Cari hesap takip programı ve veresiye defteri',
         govde=bolum('Kâğıt veresiye defteri yerine dijital cari',
                     'Defterde borç sayfalara dağılır, kimin ne zaman ne ödediği silinip yeniden yazılır. Panelde her borç bir işe bağlıdır, her tahsilat tarihiyle ayrı satır olarak kalır; '
@@ -130,7 +130,7 @@ SAYFA = {
     # ---------------------------------------------------------------- web sitesi
     'web-sitesi.html': dict(
         title='Web Sitesi Kurma: Hazır Temayla İnternet Sitesi Kurmak | OnlineKaydet',
-        desc='Web sitesi kurma: sektörünüze hazır temayı seçin, yazı ve resimleri panelden değiştirin, alan adınızı bağlayın; barındırma ve SSL dahil, kod gerekmez. İlk 6 ay ücretsiz.',
+        desc='Web sitesi kurma: sektörünüze hazır temayı seçin, yazı ve resimleri panelden değiştirin, alan adınızı bağlayın; barındırma ve SSL dahil, kod gerekmez.',
         h1='Web sitesi kurma: hazır temayla kendiniz düzenleyin',
         govde=bolum('İnternet sitesi kurmak için ne gerekir?',
                     'Bir işletme sitesi için üç şey gerekir: alan adı (firmaniz.com), sitenin yayında durduğu sunucu ve sayfaların kendisi. Panelde sunucu, SSL ve sayfalar hazırdır; '
@@ -196,25 +196,25 @@ SAYFA = {
     # ---------------------------------------------------------------- sektör sayfaları
     'sektor-diyetisyen.html': dict(
         title='Diyetisyen Programı: Danışan Takibi, Randevu ve Web Sitesi | OnlineKaydet',
-        desc='Diyetisyen programı: danışan kartı ve notlar, kontrol randevusu hatırlatma, online randevu, paket seans takibi, kasa ve hazır web sitesi tek panelde. İlk 6 ay ücretsiz.',
+        desc='Diyetisyen programı: danışan kartı ve notlar, kontrol randevusu hatırlatma, online randevu, paket seans takibi, kasa ve hazır web sitesi tek panelde.',
         h1='Diyetisyen programı: danışan, randevu ve web sitesi', govde='',
         sss=[('Diyetisyen programında danışan ölçüleri tutulur mu?', 'Danışanın ölçülerini ve planını kartındaki notlara yazarsınız; geçmiş randevularla birlikte görünür. Ayrı bir kilo grafiği ya da diyet listesi hazırlama ekranı yoktur.'),
              ('Kontrol randevusu danışana hatırlatılır mı?', 'Evet. SMS ya da WhatsApp sağlayıcınız bağlıysa randevudan önce danışana hatırlatma mesajı gider.')]),
     'sektor-market.html': dict(
         title='Market Programı: Online Sipariş, Barkodlu Satış ve Stok | OnlineKaydet',
-        desc='Market programı: siteden ve telefondan gelen sipariş, barkodlu hızlı satış, stok, kasa ve hazır web sitesi tek panelde. Bakkal ve market için. İlk 6 ay ücretsiz.',
+        desc='Market programı: siteden ve telefondan gelen sipariş, barkodlu hızlı satış, stok, kasa ve hazır web sitesi tek panelde. Bakkal ve market için.',
         h1='Market programı: online sipariş, barkodlu satış ve stok', govde='',
         sss=[('Market programında barkodlu satış var mı?', 'Evet. Hızlı satış ekranında barkodu okutup nakit, kart ya da havaleyle satışı kapatırsınız; stok düşer, tutar kasaya yazılır.'),
              ('Yazarkasaya bağlanır mı?', 'Hayır. Yazarkasa (ÖKC) bağlantısı yoktur; yasal fişi mevcut yazarkasanızdan kesmeye devam edersiniz.')]),
     'sektor-hali-yikama.html': dict(
         title='Halı Yıkama Programı: Teslim Alma, Yıkama Takibi ve Kasa | OnlineKaydet',
-        desc='Halı yıkama programı: teslim alınan halının kaydı, yıkamada, kurutma ve hazır adımları, teslim günü, müşteriye mesaj, kasa ve hazır web sitesi. İlk 6 ay ücretsiz.',
+        desc='Halı yıkama programı: teslim alınan halının kaydı, yıkamada, kurutma ve hazır adımları, teslim günü, müşteriye mesaj, kasa ve hazır web sitesi.',
         h1='Halı yıkama programı: teslim almadan teslim etmeye', govde='',
         sss=[('Halı yıkama programında hangi halının nerede olduğu görünür mü?', 'Evet. Her kayıt teslim alındı, yıkamada, kurutma, hazır ve teslim edildi adımlarıyla ilerler; listede hangi adımda olduğu görünür.'),
              ('Halı hazır olunca müşteriye haber verilir mi?', 'Evet. SMS ya da WhatsApp sağlayıcınız bağlıysa panelden hazır metinle mesaj gönderirsiniz.')]),
     'sektor-emlakci.html': dict(
         title='Emlak Programı ve Emlak Sitesi: İlan, Müşteri ve Portföy Takibi | OnlineKaydet',
-        desc='Emlak programı ve emlak sitesi: ilanlarınız sitenizde, müşteri talebi ve portföy kayıtları, yer gösterme takvimi, sözleşme adımları ve kasa tek panelde. İlk 6 ay ücretsiz.',
+        desc='Emlak programı ve emlak sitesi: ilanlarınız sitenizde, müşteri talebi ve portföy kayıtları, yer gösterme takvimi, sözleşme adımları ve kasa tek panelde.',
         h1='Emlak programı ve emlak sitesi', govde='',
         sss=[('Emlak sitesinde ilanlarımı kendim ekleyebilir miyim?', 'Evet. İlanları panelden fotoğraf ve bilgileriyle eklersiniz; sitenizde yayınlanır.'),
              ('Müşteri talebini portföyle eşleştirebilir miyim?', 'Müşterinin bütçe ve isteği dosyasında, portföy kayıtları panelde durur; yer gösterme günleri takvime yazılır.')]),

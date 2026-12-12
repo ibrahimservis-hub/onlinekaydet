@@ -1,8 +1,8 @@
 {
 "sayfalar": {
 "acik-api-ve-entegrasyon.html": {
-"d": "2026-12-08",
-"h": "33753932947a"
+"d": "2026-12-12",
+"h": "b89f7dac9438"
 },
 "aile-danisman-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -17,8 +17,8 @@
 "h": "c05a885e83af"
 },
 "akakce-cimri-entegrasyonu.html": {
-"d": "2026-12-07",
-"h": "000508b510f5"
+"d": "2026-12-12",
+"h": "45ef56379f82"
 },
 "altyapi-ve-teknoloji.html": {
 "d": "2026-12-01",
@@ -85,24 +85,24 @@
 "h": "c1f56d67a4d5"
 },
 "b2b-bayi-siparis-sistemi.html": {
-"d": "2026-12-01",
-"h": "913ca9785ac3"
+"d": "2026-12-12",
+"h": "163a8312e453"
 },
 "barkod-olusturucu.html": {
-"d": "2026-12-01",
-"h": "7550a787f3cd"
+"d": "2026-12-12",
+"h": "23d71c323c72"
 },
 "barkodlu-hizli-satis-programi.html": {
-"d": "2026-12-11",
-"h": "f43620f83df3"
+"d": "2026-12-12",
+"h": "fbf2b2b7b4a9"
 },
 "bayilik.html": {
 "d": "2026-12-01",
 "h": "44d50f6ad613"
 },
 "benzer-urun-onerileri.html": {
-"d": "2026-12-07",
-"h": "a55a1494eb7d"
+"d": "2026-12-12",
+"h": "d5be1027ac5f"
 },
 "beyaz-esya-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -293,8 +293,8 @@
 "h": "d04c4bc0df7b"
 },
 "blog-servis-kaydi-nasil-tutulur.html": {
-"d": "2026-12-01",
-"h": "54173cb4ee37"
+"d": "2026-12-12",
+"h": "b56b8d57ae3a"
 },
 "blog-servis-takip-programi-nedir.html": {
 "d": "2026-12-01",
@@ -337,8 +337,8 @@
 "h": "f20dc37ba3c9"
 },
 "buybox-otomatik-fiyat.html": {
-"d": "2026-12-07",
-"h": "d4c11e494902"
+"d": "2026-12-12",
+"h": "5344e47e450b"
 },
 "cam-dograma-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -353,12 +353,12 @@
 "h": "801b2b14191f"
 },
 "cari-hesap-takip-programi.html": {
-"d": "2026-12-11",
-"h": "b9b0e91d4e02"
+"d": "2026-12-12",
+"h": "631cefaf4b12"
 },
 "carkifelek-kupon.html": {
-"d": "2026-12-07",
-"h": "4439d0122766"
+"d": "2026-12-12",
+"h": "757b1a20af57"
 },
 "catering-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -426,7 +426,7 @@
 },
 "diger-entegrasyonlar.html": {
 "d": "2026-12-12",
-"h": "a1b3c80fb213"
+"h": "deee9c547944"
 },
 "dil-okulu-kayit-takip-programi.html": {
 "d": "2026-12-12",
@@ -502,31 +502,31 @@
 },
 "e-fatura-e-arsiv-entegrasyonu.html": {
 "d": "2026-12-12",
-"h": "4155a6eaad33"
+"h": "f58257baa197"
 },
 "e-ihracat-proforma.html": {
 "d": "2026-12-01",
 "h": "6be9bee24fa9"
 },
 "e-ticaret-altyapi-gecisi.html": {
-"d": "2026-12-01",
-"h": "21081c4cc1e2"
+"d": "2026-12-12",
+"h": "9cdaea0cd390"
 },
 "e-ticaret-bilgi-bankasi.html": {
-"d": "2026-12-01",
-"h": "e27f8f99455b"
+"d": "2026-12-12",
+"h": "ff6815375091"
 },
 "e-ticaret-nasil-yapilir.html": {
-"d": "2026-12-01",
-"h": "17da76a9caf1"
+"d": "2026-12-12",
+"h": "369dc1b43975"
 },
 "e-ticaret-pazarlama-araclari.html": {
-"d": "2026-12-01",
-"h": "9a28d037ccd3"
+"d": "2026-12-12",
+"h": "fc27fac7d111"
 },
 "e-ticaret-seo.html": {
-"d": "2026-12-01",
-"h": "80093e61b524"
+"d": "2026-12-12",
+"h": "15aeef7dd535"
 },
 "e-ticaret-sitesi-kurmak.html": {
 "d": "2026-12-01",
@@ -630,11 +630,11 @@
 },
 "evo-bulut-alternatifi.html": {
 "d": "2026-12-12",
-"h": "29f13c349f21"
+"h": "346d90162f00"
 },
 "fiyat-teklifi-sablonu.html": {
-"d": "2026-12-01",
-"h": "6a2d682f631e"
+"d": "2026-12-12",
+"h": "38273a5d4352"
 },
 "fiyatlar.html": {
 "d": "2026-12-01",
@@ -665,8 +665,8 @@
 "h": "752ac13e7973"
 },
 "garanti-belgesi-sablonu.html": {
-"d": "2026-12-01",
-"h": "959d667b6fcd"
+"d": "2026-12-12",
+"h": "0257bfbfd781"
 },
 "gizlilik.html": {
 "d": "2026-12-12",
@@ -757,16 +757,16 @@
 "h": "737c145c781a"
 },
 "index.html": {
-"d": "2026-12-10",
-"h": "06f04e91695d"
+"d": "2026-12-12",
+"h": "5409fb670aa0"
 },
 "internetten-satis-nasil-yapilir.html": {
-"d": "2026-12-01",
-"h": "8cdde5570e58"
+"d": "2026-12-12",
+"h": "a5358a4d727a"
 },
 "is-takibi.html": {
-"d": "2026-12-01",
-"h": "c092eefb4791"
+"d": "2026-12-12",
+"h": "0e5ba6221dc6"
 },
 "is-takip-programi.html": {
 "d": "2026-12-01",
@@ -778,7 +778,7 @@
 },
 "jenerator-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "24e0efcb8cd8"
+"h": "65b47ad2f86f"
 },
 "jenerator-servis-takip-programi.html": {
 "d": "2026-12-12",
@@ -789,24 +789,24 @@
 "h": "a2cd580dd9e0"
 },
 "kampanya-ve-kupon.html": {
-"d": "2026-12-01",
-"h": "48848cf1d9ef"
+"d": "2026-12-12",
+"h": "59bcc993d4f4"
 },
 "kar-marji-hesaplama.html": {
-"d": "2026-12-01",
-"h": "f50541cf8c99"
+"d": "2026-12-12",
+"h": "ab5c34e58608"
 },
 "kargo-entegrasyonu.html": {
 "d": "2026-12-12",
-"h": "6808fd7eb5be"
+"h": "f1e6c34b84fd"
 },
 "kariyer.html": {
 "d": "2026-11-24",
 "h": "b2f568e3062b"
 },
 "kayit-takip-programi.html": {
-"d": "2026-12-01",
-"h": "6a54978bfa93"
+"d": "2026-12-12",
+"h": "bd40412c1ecb"
 },
 "kdv-hesaplama.html": {
 "d": "2026-12-01",
@@ -826,7 +826,7 @@
 },
 "kombi-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "004016a1b57b"
+"h": "e6c82ebb12b3"
 },
 "kombi-servis-takip-programi.html": {
 "d": "2026-12-12",
@@ -858,7 +858,7 @@
 },
 "kuru-temizleme-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "3e8d73876f96"
+"h": "0c4036d65067"
 },
 "kuru-temizleme-randevu-programi.html": {
 "d": "2026-12-12",
@@ -882,11 +882,11 @@
 },
 "kuyumcu-saat-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "76aa3d0ede35"
+"h": "74128c160e62"
 },
 "kuyumcu-saat-randevu-programi.html": {
 "d": "2026-12-12",
-"h": "5593ddf22445"
+"h": "ab9be8458d23"
 },
 "kuyumcu-saat-web-sitesi.html": {
 "d": "2026-12-12",
@@ -898,23 +898,23 @@
 },
 "lastikci-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "23d1a9f4698f"
+"h": "5c9c735c1fb6"
 },
 "lastikci-randevu-programi.html": {
 "d": "2026-12-12",
-"h": "90d04b9cff7e"
+"h": "b69958d3e1c9"
 },
 "lastikci-web-sitesi.html": {
 "d": "2026-12-12",
-"h": "e8cee14de460"
+"h": "d4c8764ed13a"
 },
 "lokanta-muhasebe-programi.html": {
 "d": "2026-12-12",
 "h": "40c40be20e95"
 },
 "lokanta-siparis-rezervasyon-programi.html": {
-"d": "2026-12-01",
-"h": "5e338e7e8936"
+"d": "2026-12-12",
+"h": "3d3f57ac58b3"
 },
 "lokanta-web-sitesi.html": {
 "d": "2026-12-12",
@@ -954,7 +954,7 @@
 },
 "mikro-alternatifi.html": {
 "d": "2026-12-12",
-"h": "39d9d5d8751b"
+"h": "e8076132b474"
 },
 "mimar-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -982,7 +982,7 @@
 },
 "muhasebe-erp-entegrasyonu.html": {
 "d": "2026-12-12",
-"h": "8ee199a813a2"
+"h": "a4c5a7d09eaf"
 },
 "muhasebe-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -993,8 +993,8 @@
 "h": "a4da8c75da9c"
 },
 "muhasebe-ve-stok.html": {
-"d": "2026-12-11",
-"h": "c03b5cdd91db"
+"d": "2026-12-12",
+"h": "11b3be27bdc7"
 },
 "muhasebe-web-sitesi.html": {
 "d": "2026-12-12",
@@ -1005,8 +1005,8 @@
 "h": "47052cc8291a"
 },
 "musteri-takip-programi.html": {
-"d": "2026-12-01",
-"h": "65e34f316548"
+"d": "2026-12-12",
+"h": "cdfced467fb6"
 },
 "muzik-kursu-kayit-takip-programi.html": {
 "d": "2026-12-12",
@@ -1042,19 +1042,19 @@
 },
 "olcum-reklam-entegrasyonu.html": {
 "d": "2026-12-12",
-"h": "053c42591d88"
+"h": "c0a22d1e7dfd"
 },
 "online-is-fikirleri.html": {
 "d": "2026-12-01",
 "h": "7e81b8c8cdd9"
 },
 "opencart-tan-gecis.html": {
-"d": "2026-12-07",
-"h": "ba7ed2ad7d55"
+"d": "2026-12-12",
+"h": "0e3b6a2d08b7"
 },
 "optik-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "e53a5f5e8055"
+"h": "edc22e5936b0"
 },
 "optik-randevu-programi.html": {
 "d": "2026-12-12",
@@ -1066,7 +1066,7 @@
 },
 "opwire-alternatifi.html": {
 "d": "2026-12-12",
-"h": "a1a953068e9a"
+"h": "bb0a83839001"
 },
 "oto-cekici-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -1082,15 +1082,15 @@
 },
 "oto-kaplama-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "f04d193f070a"
+"h": "c901ebec5727"
 },
 "oto-kaplama-randevu-programi.html": {
 "d": "2026-12-12",
-"h": "e47fa437f89f"
+"h": "056708e7865f"
 },
 "oto-kaplama-web-sitesi.html": {
 "d": "2026-12-12",
-"h": "609e88da2222"
+"h": "e2b102d2f516"
 },
 "oto-servis-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -1129,8 +1129,8 @@
 "h": "f9aeb86efe6c"
 },
 "ozel-projeler-ve-otomasyon.html": {
-"d": "2026-12-08",
-"h": "7012a8028b8e"
+"d": "2026-12-12",
+"h": "68b84f2ebd43"
 },
 "ozel-tasarim.html": {
 "d": "2026-12-01",
@@ -1158,19 +1158,19 @@
 },
 "pazarus-alternatifi.html": {
 "d": "2026-12-12",
-"h": "69463c6aed4c"
+"h": "3839f8da0743"
 },
 "pazaryeri-entegrasyonu.html": {
 "d": "2026-12-12",
-"h": "5b6b9f9ba10e"
+"h": "3af92a1e6680"
 },
 "pazaryeri-komisyon-oranlari.html": {
 "d": "2026-12-08",
 "h": "27bb292baec7"
 },
 "personel-takip-programi.html": {
-"d": "2026-12-01",
-"h": "ffbf3d4a47c2"
+"d": "2026-12-12",
+"h": "8d655f98837e"
 },
 "peyzaj-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -1189,16 +1189,16 @@
 "h": "1582501e2db0"
 },
 "popup-ve-duyuru.html": {
-"d": "2026-12-07",
-"h": "49f2762d8d24"
+"d": "2026-12-12",
+"h": "57eb76a3ea8b"
 },
 "prestashop-tan-gecis.html": {
-"d": "2026-12-07",
-"h": "3aa0a2619427"
+"d": "2026-12-12",
+"h": "e78b732e59c1"
 },
 "proforma-fatura.html": {
-"d": "2026-12-01",
-"h": "404afc7d615f"
+"d": "2026-12-12",
+"h": "e594f8ded316"
 },
 "psikolog-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -1213,20 +1213,20 @@
 "h": "70075bde9e1a"
 },
 "qr-kod-olusturucu.html": {
-"d": "2026-12-01",
-"h": "8f231d19dd3b"
+"d": "2026-12-12",
+"h": "f88c728bf5f0"
 },
 "qr-menu-olusturucu.html": {
-"d": "2026-12-01",
-"h": "f12ca2c62be2"
+"d": "2026-12-12",
+"h": "0f57ec3e2998"
 },
 "randevu-programi.html": {
-"d": "2026-12-01",
-"h": "cda5912dfaf3"
+"d": "2026-12-12",
+"h": "c13ae0df716e"
 },
 "rezervasyon-programi.html": {
-"d": "2026-12-01",
-"h": "2bf3e2534e2a"
+"d": "2026-12-12",
+"h": "5e182aec31e2"
 },
 "sablonlar.html": {
 "d": "2026-12-01",
@@ -1234,7 +1234,7 @@
 },
 "sanal-pos-entegrasyonu.html": {
 "d": "2026-12-12",
-"h": "9e1f69e6385d"
+"h": "57384579fc0e"
 },
 "sektor-aile-danisman.html": {
 "d": "2026-12-12",
@@ -1302,7 +1302,7 @@
 },
 "sektor-diyetisyen.html": {
 "d": "2026-12-12",
-"h": "be6419d8db63"
+"h": "1119298bd1e4"
 },
 "sektor-dj-muzik.html": {
 "d": "2026-12-12",
@@ -1326,7 +1326,7 @@
 },
 "sektor-emlakci.html": {
 "d": "2026-12-12",
-"h": "a35b377f99f4"
+"h": "d80e0e102112"
 },
 "sektor-estetik-merkezi.html": {
 "d": "2026-12-12",
@@ -1366,7 +1366,7 @@
 },
 "sektor-hali-yikama.html": {
 "d": "2026-12-12",
-"h": "6eb9d4395edf"
+"h": "c04a4684fc03"
 },
 "sektor-havuz-bakim.html": {
 "d": "2026-12-12",
@@ -1410,7 +1410,7 @@
 },
 "sektor-market.html": {
 "d": "2026-12-12",
-"h": "ef6da64e7930"
+"h": "0cbf279d180a"
 },
 "sektor-matbaa.html": {
 "d": "2026-12-12",
@@ -1553,40 +1553,40 @@
 "h": "4202d8ca6afe"
 },
 "servis-formu-sablonu.html": {
-"d": "2026-12-01",
-"h": "0d0c9f68e614"
+"d": "2026-12-12",
+"h": "055f9febc0b5"
 },
 "servis-takip-programi-fiyatlari.html": {
-"d": "2026-12-01",
-"h": "1a53a728c55c"
+"d": "2026-12-12",
+"h": "d565113db5e2"
 },
 "servis-takip-programi-karsilastirma.html": {
 "d": "2026-12-01",
 "h": "67b7fbe99fd4"
 },
 "servis-takip-programi.html": {
-"d": "2026-12-11",
-"h": "63270c296110"
+"d": "2026-12-12",
+"h": "5c079313d9e4"
 },
 "shopify-dan-gecis.html": {
-"d": "2026-12-07",
-"h": "519df5841ea0"
+"d": "2026-12-12",
+"h": "454cec70583d"
 },
 "sikayet-ve-oneri.html": {
 "d": "2026-12-10",
 "h": "52e93ae835ab"
 },
 "siparis-rezervasyon-programi.html": {
-"d": "2026-12-01",
-"h": "b2e122d020f5"
+"d": "2026-12-12",
+"h": "455af920ea9b"
 },
 "siparis-risk-puani.html": {
-"d": "2026-12-07",
-"h": "cb960fcc1f64"
+"d": "2026-12-12",
+"h": "c0725947aeea"
 },
 "siparis-yonetimi.html": {
-"d": "2026-12-11",
-"h": "019b2dd4bedc"
+"d": "2026-12-12",
+"h": "a2e290f54d3e"
 },
 "site-haritasi.html": {
 "d": "2026-12-11",
@@ -1598,7 +1598,7 @@
 },
 "sms-whatsapp-eposta-entegrasyonu.html": {
 "d": "2026-12-12",
-"h": "1bae0d515c18"
+"h": "b3dbe9c41447"
 },
 "sozluk.html": {
 "d": "2026-12-01",
@@ -1634,7 +1634,7 @@
 },
 "src-kursu-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "ea7d06042b5f"
+"h": "3ced56c612df"
 },
 "src-kursu-web-sitesi.html": {
 "d": "2026-12-12",
@@ -1653,12 +1653,12 @@
 "h": "c53823268099"
 },
 "stok-siparis-programi.html": {
-"d": "2026-12-01",
-"h": "cee1768a4f83"
+"d": "2026-12-12",
+"h": "fbfb1ea3d6c7"
 },
 "stok-takip-araci.html": {
-"d": "2026-12-01",
-"h": "36bdd00ec8ec"
+"d": "2026-12-12",
+"h": "38eb334b75e1"
 },
 "su-aritma-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -1697,16 +1697,16 @@
 "h": "30cbdf0be14b"
 },
 "tahsilat-makbuzu.html": {
-"d": "2026-12-01",
-"h": "da172b9e45e1"
+"d": "2026-12-12",
+"h": "37946a48ff00"
 },
 "takip-online-alternatifi.html": {
 "d": "2026-12-12",
-"h": "a9a1d2137c75"
+"h": "042be243ac13"
 },
 "teklif-hazirlama-programi.html": {
-"d": "2026-12-01",
-"h": "250d0c53eac4"
+"d": "2026-12-12",
+"h": "02f2c375b009"
 },
 "tekstil-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -1737,16 +1737,16 @@
 "h": "f0879457a655"
 },
 "tema-atlas-butik.html": {
-"d": "2026-12-01",
-"h": "0a42a4656f9b"
+"d": "2026-12-12",
+"h": "f39841f98c4b"
 },
 "tema-bahar-cicek.html": {
 "d": "2026-12-01",
 "h": "2e2526ea587c"
 },
 "tema-beyaz-servis.html": {
-"d": "2026-12-01",
-"h": "bc18446567e4"
+"d": "2026-12-12",
+"h": "9c8f64bd5582"
 },
 "tema-denge-diyet.html": {
 "d": "2026-12-01",
@@ -1761,24 +1761,24 @@
 "h": "24702d22e4ba"
 },
 "tema-form-studyo.html": {
-"d": "2026-12-01",
-"h": "7ac54d869e2c"
+"d": "2026-12-12",
+"h": "ec414b972f39"
 },
 "tema-gulus-dis.html": {
 "d": "2026-12-01",
 "h": "215f2d2f4b05"
 },
 "tema-ic-ses.html": {
-"d": "2026-12-01",
-"h": "2b398caa5d40"
+"d": "2026-12-12",
+"h": "02e4920aaa4e"
 },
 "tema-isi-usta.html": {
-"d": "2026-12-01",
-"h": "45395c8c9cfb"
+"d": "2026-12-12",
+"h": "b34b67b31dd6"
 },
 "tema-lumi-estetik.html": {
-"d": "2026-12-01",
-"h": "08358dd2f493"
+"d": "2026-12-12",
+"h": "2531dfec47a1"
 },
 "tema-makas.html": {
 "d": "2026-12-01",
@@ -1793,24 +1793,24 @@
 "h": "708960d82512"
 },
 "tema-piril-temizlik.html": {
-"d": "2026-12-01",
-"h": "ccd2314267e9"
+"d": "2026-12-12",
+"h": "dbefa92dd271"
 },
 "tema-sofra.html": {
 "d": "2026-12-01",
 "h": "d21ba259ab5d"
 },
 "tema-teknofix.html": {
-"d": "2026-12-01",
-"h": "ec2c9e445e23"
+"d": "2026-12-12",
+"h": "b6fd14fa7486"
 },
 "tema-volt-su.html": {
-"d": "2026-12-01",
-"h": "c9c45195b46f"
+"d": "2026-12-12",
+"h": "8a88a780d0c3"
 },
 "tema-yuk-nakliyat.html": {
-"d": "2026-12-01",
-"h": "19262dee600e"
+"d": "2026-12-12",
+"h": "d7ec4329510f"
 },
 "temalar.html": {
 "d": "2026-12-10",
@@ -1841,8 +1841,8 @@
 "h": "80d105b9ecc3"
 },
 "terk-edilen-sepet-hatirlatma.html": {
-"d": "2026-12-07",
-"h": "f30ace868d85"
+"d": "2026-12-12",
+"h": "00bd44932147"
 },
 "terzi-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -1869,8 +1869,8 @@
 "h": "857b5d5a21b6"
 },
 "teslim-tutanagi.html": {
-"d": "2026-12-01",
-"h": "e2b05f955eb6"
+"d": "2026-12-12",
+"h": "f45fbd13ce9d"
 },
 "tirnak-studyo-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -1910,55 +1910,55 @@
 },
 "tur-organizasyon-muhasebe-programi.html": {
 "d": "2026-12-12",
-"h": "4765f37f78e7"
+"h": "da2cb929a1f2"
 },
 "tur-organizasyon-musteri-takip-programi.html": {
 "d": "2026-12-12",
-"h": "3e969dc72bae"
+"h": "e87338bb2eec"
 },
 "tur-organizasyon-web-sitesi.html": {
 "d": "2026-12-12",
-"h": "3f707d280920"
+"h": "9c2bf5ed9028"
 },
 "turk-e-ticaret-altyapilarindan-gecis.html": {
-"d": "2026-12-07",
-"h": "13c28e9db0cb"
+"d": "2026-12-12",
+"h": "7a022ad44b88"
 },
 "ucretsiz-araclar.html": {
-"d": "2026-12-07",
-"h": "ea9a92eb8e46"
+"d": "2026-12-12",
+"h": "13acdf482160"
 },
 "ucretsiz-e-ticaret-sitesi.html": {
-"d": "2026-12-01",
-"h": "307c906f6a50"
+"d": "2026-12-12",
+"h": "14c5678a72d8"
 },
 "ucretsiz-muhasebe-programi.html": {
-"d": "2026-12-11",
-"h": "9f4d009f97e5"
+"d": "2026-12-12",
+"h": "bf08b8970882"
 },
 "ucretsiz-oto-servis-programi.html": {
 "d": "2026-12-01",
 "h": "2b796db73b61"
 },
 "ucretsiz-randevu-programi.html": {
-"d": "2026-12-11",
-"h": "3cc1300cc08d"
+"d": "2026-12-12",
+"h": "1261c0686a1a"
 },
 "ucretsiz-stok-takip-programi.html": {
 "d": "2026-12-11",
 "h": "b96f8ff459e2"
 },
 "ucretsiz-web-sitesi.html": {
-"d": "2026-12-11",
-"h": "31212dd7d783"
+"d": "2026-12-12",
+"h": "abbccafd7b80"
 },
 "urun-aciklamasi-nasil-yazilir.html": {
-"d": "2026-12-01",
-"h": "029e9857df79"
+"d": "2026-12-12",
+"h": "f8015a1e6ee9"
 },
 "urun-yonetimi.html": {
-"d": "2026-12-01",
-"h": "da78166198bd"
+"d": "2026-12-12",
+"h": "7e560d1ea21d"
 },
 "usta-uygulamasi.html": {
 "d": "2026-12-03",
@@ -1977,28 +1977,28 @@
 "h": "7c823c8dd0d5"
 },
 "web-sitesi-fiyatlari.html": {
-"d": "2026-12-11",
-"h": "aabd265ed9dd"
+"d": "2026-12-12",
+"h": "521c9c0548bf"
 },
 "web-sitesi.html": {
-"d": "2026-12-11",
-"h": "22aae70da4e7"
+"d": "2026-12-12",
+"h": "fdf1379c74d6"
 },
 "whatsapp-link-olusturma.html": {
-"d": "2026-12-01",
-"h": "6d7526eceaff"
+"d": "2026-12-12",
+"h": "e2ac21cfbe09"
 },
 "wolvox-alternatifi.html": {
 "d": "2026-12-12",
-"h": "31f85fbf9e3c"
+"h": "07b2c4c61797"
 },
 "woocommerce-ten-gecis.html": {
-"d": "2026-12-07",
-"h": "8fdbe230bce9"
+"d": "2026-12-12",
+"h": "94e988ada3bf"
 },
 "yasal-metin-olusturucu.html": {
-"d": "2026-12-10",
-"h": "62527da5840e"
+"d": "2026-12-12",
+"h": "e00c38418c82"
 },
 "yazici-servis-muhasebe-programi.html": {
 "d": "2026-12-12",
@@ -2033,12 +2033,12 @@
 "h": "70c6ba79cab4"
 },
 "youtube-para-kazanma.html": {
-"d": "2026-12-01",
-"h": "1716763605ca"
+"d": "2026-12-12",
+"h": "6faa5784d75d"
 },
 "yuzde-hesaplama.html": {
-"d": "2026-12-01",
-"h": "fdfdb2fdc843"
+"d": "2026-12-12",
+"h": "8abd3f636cea"
 },
 "yuzme-kursu-kayit-takip-programi.html": {
 "d": "2026-12-12",

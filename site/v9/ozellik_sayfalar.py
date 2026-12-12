@@ -112,7 +112,7 @@ def uret(page, B, SON, CTA):
 
     # ---------------------------------------------------------------- açık API
     ozellik('acik-api-ve-entegrasyon.html', 'Açık API ve MCP: Ürün, Sipariş ve Rapor Verisi | OnlineKaydet',
-            'Kendi yazılımınızı ya da Claude gibi MCP destekli bir asistanı panele bağlayın: API anahtarıyla ürün, sipariş ve raporları okuyun, ürün ve sipariş kaydedin. Silme yok, hız sınırı var.',
+            'Kendi yazılımınızı ya da Claude gibi MCP destekli bir asistanı panele bağlayın: API anahtarıyla ürün, sipariş ve raporları okuyun, ürün ve sipariş kaydedin.',
             'Açık API ve MCP', 'Açık API ve MCP', 'ERP, muhasebe ya da kendi yazdığınız araçla ürün, sipariş ve rapor verisini alın; ürün ve sipariş kaydedin. MCP destekli bir yapay zekâ asistanı da aynı anahtarla çalışır.',
             [('Anahtar bazlı erişim', 'Her yazılım için ayrı anahtar üretirsiniz. Anahtar yalnız oluşturulurken görünür; en fazla 10 etkin anahtar tutulur.'),
              ('Okuma ve yazma yetkisi', 'Varsayılan anahtar yalnız okur. Yazma yetkisi bilerek açılır; ürün ve sipariş kaydeder, sipariş durumunu değiştirir.'),

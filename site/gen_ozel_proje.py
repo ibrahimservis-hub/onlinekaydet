@@ -252,7 +252,7 @@ GORSEL = ('<h2>Özel iş, panelinizin yanında çalışır</h2><p>Ayrı bir sist
 
 SAY = dict(dosya="ozel-projeler-ve-otomasyon.html", kisa="Özel projeler ve otomasyon",
  title="Özel Yazılım ve Otomasyon Projeleri: %d+ İş, %d Sektör | OnlineKaydet" % (SAYIM // 10 * 10, len(SEKTOR)),
- desc="E-ticaret, servis, restoran, klinik, emlak, inşaat, toptan, lojistik ve daha fazlası için entegrasyon, otomasyon, bot, portal ve rapor projeleri. İşinizi yazın, kapsamı birlikte çıkaralım.",
+ desc="E-ticaret, servis, restoran, klinik, emlak, inşaat, toptan, lojistik ve daha fazlası için entegrasyon, otomasyon, bot, portal ve rapor projeleri.",
  h1="Özel projeler ve otomasyonlar",
  giris="Hazır panelin karşılamadığı işiniz mi var? %d iş örneği, %d sektör ve her sektörde ortak işler aşağıda. Listede olmayanı da yazın; kapsamı, süreyi ve fiyatı yazılı çıkarıp panelinizin yanında çalışacak şekilde kurarız." % (SAYIM, len(SEKTOR)),
  ust=("Çözümler", "/cozumler.html"), act=("#kayit", "İhtiyacınızı yazın", "#sektorler", "Neler yapabiliriz?"),

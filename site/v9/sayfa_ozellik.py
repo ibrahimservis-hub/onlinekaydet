@@ -19,7 +19,7 @@ SAYFALAR = [
     dict(
         slug='personel-takip-programi.html', ad='Personel takip programı',
         title='Personel Takip Programı: Maaş, Avans, Prim ve Saha Ekibi | OnlineKaydet',
-        desc='Personel takip programı: çalışan kartı, maaş, avans ve prim ödemeleri, iş atama, usta uygulaması, canlı konum ve performans puanı tek panelde. 6 ay ücretsiz başlayın.',
+        desc='Personel takip programı: çalışan kartı, maaş, avans ve prim ödemeleri, iş atama, usta uygulaması, canlı konum ve performans puanı tek panelde.',
         h1='Personel takip programı',
         lead='Kimin hangi işi yaptığını, bu ay kime ne ödediğinizi ve sahadaki ekibin nerede olduğunu tek panelden görün. Maaş, avans ve prim kasadan düşer; iş ustanın telefonuna gider.',
         img=('/v9/img/panel-d-ekip.webp', 'OnlineKaydet panelinde Ekip ekranı: kişi bazında tamamlanan iş, ciro, prim, maaş ve ödenecek tutar', 1400, 875),
@@ -124,7 +124,7 @@ SAYFALAR = [
     dict(
         slug='teklif-hazirlama-programi.html', ad='Teklif hazırlama programı',
         title='Teklif Hazırlama Programı: Online Onaylı Fiyat Teklifi | OnlineKaydet',
-        desc='Teklif hazırlama programı: numaralı fiyat teklifi hazırlayın, PDF ya da bağlantıyla gönderin, müşteri telefondan onaylasın; onaylanan teklif tek tıkla iş emrine dönsün.',
+        desc='Teklif hazırlama programı: numaralı fiyat teklifi hazırlayın, PDF ya da bağlantıyla gönderin; müşteri onaylasın, teklif tek tıkla iş emri olsun.',
         h1='Teklif hazırlama programı',
         lead='Teklifi sahada ya da ofiste hazırlayın, müşteriye bağlantıyla gönderin. Müşteri telefonundan onaylar ya da reddeder; onaylanan teklif tek tıkla servis kaydına döner.',
         img=None,

@@ -91,7 +91,7 @@ def calistir():
     yeni = acilis + HERO + ref + KAMP + et + videolar() + sektor + adim + usta + paket + gecis + sss
     # baş: başlık, açıklama, stil, betik, SSS verisi
     bas = re.sub(r'<title>[^<]*</title>', '<title>Ücretsiz İnternet Sitesi ve E-Ticaret Sitesi | OnlineKaydet · İlk 6 Ay Ücretsiz</title>', bas, count=1)
-    ac = 'Ücretsiz internet sitesi ve e-ticaret sitesi: ilk 6 ay ücretsiz, kurulum ücreti yok, kart bilgisi istenmez. Trendyol, Hepsiburada ve N11 siparişleri, stok, kasa ve servis takibi tek panelde.'
+    ac = 'Ücretsiz internet sitesi ve e-ticaret sitesi: ilk 6 ay ücretsiz, kurulum ücreti yok. Pazaryeri siparişleri, stok, kasa ve servis takibi tek panelde.'
     bas = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % ac, bas, count=1)
     bas = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % ac, bas, count=1)
     mm = re.search(r'<script type="application/ld\+json">(\{[^<]*"FAQPage"[^<]*\})</script>', bas)
