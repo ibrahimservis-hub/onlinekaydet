@@ -413,3 +413,8 @@ html body .ckb .ckb-b{display:grid!important;grid-template-columns:1fr 1fr;gap:6
 html body .ckb .ckb-b button{min-height:38px!important;font-size:13px}
 html body .ckb .ckb-b button.ckb-s{grid-column:1/-1}
 }
+
+/* sakin iletişim bloğu (cta_sade.py) */
+.son .son-not{max-width:46ch;margin:14px 0 0;line-height:1.6}
+.son .son-not a{color:#fff!important;text-decoration:underline;text-underline-offset:3px}
+.uw-fab{display:none!important}
