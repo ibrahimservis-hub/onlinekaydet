@@ -1,0 +1,11 @@
+/* İç sayfa fotoğrafları (foto_ekle.py) */
+.ft-band{padding:12px 0 28px}
+.ftb{margin:0}
+.ftb img,.ftc img{display:block;width:100%;height:auto;object-fit:cover;background:#eef1f5;border-radius:14px}
+.ftb img{aspect-ratio:16/7}
+.ftb figcaption{margin:12px 0 0;max-width:62ch;font-size:15px;line-height:1.55;color:#4b5263}
+.ft-ikili{padding:20px 0 36px}
+.ftc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ftc figure{margin:0}
+.ftc img{aspect-ratio:4/3}
+@media(max-width:700px){.ftb img{aspect-ratio:4/3;border-radius:10px}.ftc{gap:8px}.ftc img{border-radius:10px}.ft-band{padding:8px 0 20px}}
