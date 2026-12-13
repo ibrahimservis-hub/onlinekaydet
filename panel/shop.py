@@ -701,6 +701,12 @@ def register(api_router, db, deps):
                 await stock_changed(db, [it["product_id"] for it in o["items"]])
             upd["status"] = st
             upd["history"] = (o.get("history") or []) + [{"status": st, "at": _now()}]
+            if st != o["status"]:
+                try:                                                  # tahsilat kasaya / iptalde geri; aynı sipariş bir kez
+                    import dis_siparis
+                    await dis_siparis.eticaret_kasa(db, o, st)
+                except Exception:                                  # noqa: BLE001
+                    pass
         for k, n in (("admin_note", 1000), ("tracking_no", 80), ("carrier", 60)):
             if k in payload:
                 upd[k] = str(payload[k]).strip()[:n]

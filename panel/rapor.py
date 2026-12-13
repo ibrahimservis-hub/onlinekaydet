@@ -21,6 +21,8 @@ CANCEL = ("iptal",)
 CH = {"google_ads": "Google Ads (Reklam)", "meta_ads": "Meta Reklam", "diger_reklam": "Diğer Reklam", "organik": "Organik Arama", "sosyal": "Sosyal Medya",
       "referans": "Referans Site", "direkt": "Direkt Giriş", "telefon": "Telefon (Çağrı)", "whatsapp": "WhatsApp", "tavsiye": "Tavsiye",
       "tekrar_musteri": "Tekrar Müşteri", "bayi": "Bayi / İş Ortağı", "diger": "Diğer", "": "Belirtilmemiş", "belirtilmemis": "Belirtilmemiş", "bilinmiyor": "Belirtilmemiş"}
+import tenant
+
 _C = {}
 
 
@@ -96,6 +98,7 @@ def register(api_router, db, deps):
         return (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
 
     async def _cached(key, ttl, fn):
+        key = (tenant.current(),) + tuple(key)  # firma başına ayrı önbellek
         hit = _C.get(key)
         if hit and time.monotonic() - hit[0] < ttl:
             return hit[1]

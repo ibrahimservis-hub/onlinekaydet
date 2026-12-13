@@ -70,6 +70,11 @@ def register(api_router, db, deps):
                                   {"id": doc["id"], "name": name, "phone": phone, "form": doc["form"], "sector": doc["sector"]})
         except Exception:                                      # noqa: BLE001
             pass
+        try:                                                   # Telegram/webhook kurulu olmasa da panel bildirimi ve sahip uyarısı gitsin
+            import notify
+            await notify.push_admins_t(main(), "Yeni talep: " + name, "%s · %s" % (phone, doc["form"] or "form"), "/yonetim#talepler")
+        except Exception:                                      # noqa: BLE001
+            pass
         return {"ok": True, "id": doc["id"]}
 
     @api_router.get("/admin/leads")

@@ -428,12 +428,16 @@ def register(api_router, db, deps):
             fy, m = o["fiyat"], o["musteri"]
             sistem = {"email": "satin-alma", "name": "Satın alma", "id": "sistem", "role": "admin"}
             sifre = ""
-            if o.get("firm_id") and await M().firms.find_one({"id": o["firm_id"]}):
+            if o.get("islem_firm_id") and await M().firms.find_one({"id": o["islem_firm_id"]}):
+                # yeniden işleme: firma bu sipariş için zaten açıldı/uzatıldı; ikinci kez açılmaz, süre ikinci kez eklenmez
+                firm_id, tur = o["islem_firm_id"], o.get("islem_tur") or "yenileme"
+                await olay(sid, "Firma adımı daha önce tamamlanmıştı, tekrarlanmadı")
+            elif o.get("firm_id") and await M().firms.find_one({"id": o["firm_id"]}):
                 f = await M().firms.find_one({"id": o["firm_id"]}, {"_id": 0})
                 bugun = datetime.now(timezone.utc)
                 cur = f.get("expires_at") or ""
                 base = datetime.fromisoformat(cur) if cur and cur > bugun.isoformat() else bugun
-                kalan = max(0, (base - bugun).days + (1 if base > bugun else 0))
+                kalan = max(0, -int(-(base - bugun).total_seconds() // 86400))      # kalan gün, yukarı yuvarlanır
                 if f.get("demo"):                                  # demo hesabı satın alındı: kayıtlar korunur
                     if not f.get("kamp_ay"):                       # kısa deneme süresi sayılmaz; kampanyalı ücretsiz dönem ise korunur
                         kalan = 0
@@ -446,15 +450,18 @@ def register(api_router, db, deps):
                         pass
                 await firms.API["update"](f["id"], FirmUp(package=fy["paket"], usage_days=kalan + fy["gun"], status="aktif"), sistem)
                 firm_id, tur = f["id"], "yenileme"
+                await M().satis_siparis.update_one({"id": sid}, {"$set": {"islem_firm_id": firm_id, "islem_tur": tur}})
             else:
                 sifre = secrets.token_urlsafe(9)
                 yeni = await firms.API["create"](FirmIn(name=m["firma"], email=m["email"], password=sifre, contact_name=m["ad"], phone=m["telefon"],
                                                         address=("%s %s" % (m["adres"], m["il"]))[:240], tax_no=m["vergi_no"], tax_office=m["vd"],
                                                         package=fy["paket"], sector=o.get("sektor") or "", usage_days=fy["gun"] + _kamp_gun(fy)), sistem)
                 firm_id, tur = yeni["id"], "yeni"
+                await M().satis_siparis.update_one({"id": sid}, {"$set": {"islem_firm_id": firm_id, "islem_tur": tur}})
             bitis = ((await M().firms.find_one({"id": firm_id}, {"_id": 0, "expires_at": 1})) or {}).get("expires_at", "")
-            await M().firm_payments.insert_one({"id": uuid.uuid4().hex[:12], "firm_id": firm_id, "amount": fy["toplam"], "method": odeme.get("yontem", "kart"),
-                                                "note": "Sipariş %s" % o["no"], "extend_days": 0, "at": datetime.now(timezone.utc).isoformat()})
+            if not await M().firm_payments.find_one({"siparis_id": sid}, {"_id": 1}):
+                await M().firm_payments.insert_one({"id": uuid.uuid4().hex[:12], "firm_id": firm_id, "amount": fy["toplam"], "method": odeme.get("yontem", "kart"),
+                                                    "note": "Sipariş %s" % o["no"], "extend_days": 0, "siparis_id": sid, "at": datetime.now(timezone.utc).isoformat()})
             fa = await fatura_olustur(o)
             await M().satis_siparis.update_one({"id": sid}, {"$set": {"durum": "tamamlandi", "firm_id": firm_id, "tur": tur, "bitis": bitis,
                                                                       "fatura": {"no": fa["no"], "at": fa["tarih"]}, "earsiv": {"durum": "bekliyor", "no": ""}}})

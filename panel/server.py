@@ -2273,11 +2273,22 @@ def _shrink_image(data: bytes, ctype: str, ext: str):
     except Exception:
         return data, ctype, ext
 
+_UPLOAD_BAD_EXT = {"html", "htm", "xhtml", "svg", "svgz", "js", "mjs", "exe", "bat", "cmd", "com", "msi", "scr", "ps1", "sh", "php", "phtml", "jsp", "asp", "aspx", "hta", "vbs"}
+
+
 @api_router.post("/upload")
 async def upload_file(file: UploadFile = File(...), user: dict = Depends(get_current_user)):
     ext = file.filename.split(".")[-1].lower() if "." in file.filename else "bin"
+    if not re.fullmatch(r"[a-z0-9]{1,8}", ext):
+        ext = "bin"
+    if ext in _UPLOAD_BAD_EXT:
+        raise HTTPException(status_code=422, detail="Bu dosya türü yüklenemez")
     data = await file.read()
-    ctype = file.content_type or "application/octet-stream"
+    if len(data) > 25 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Dosya 25 MB'tan büyük olamaz")
+    ctype = (file.content_type or "application/octet-stream").split(";")[0].strip().lower()
+    if ctype in ("text/html", "application/xhtml+xml", "image/svg+xml", "text/javascript", "application/javascript", "application/x-msdownload"):
+        ctype = "application/octet-stream"                     # tarayıcıda sayfa/betik olarak çalışmasın
     data, ctype, ext = await asyncio.to_thread(_shrink_image, data, ctype, ext)
     path = f"{APP_NAME}/uploads/{user['id']}/{uuid.uuid4()}.{ext}"
     result = await asyncio.to_thread(put_object, path, data, ctype)
@@ -2285,7 +2296,7 @@ async def upload_file(file: UploadFile = File(...), user: dict = Depends(get_cur
         "id": str(uuid.uuid4()),
         "storage_path": result["path"],
         "original_filename": file.filename,
-        "content_type": file.content_type,
+        "content_type": ctype,
         "size": result["size"],
         "uploaded_by": user["id"],
         "is_deleted": False,
@@ -2312,7 +2323,11 @@ async def serve_file(path: str, auth: Optional[str] = Query(None), authorization
     if not rec:
         raise HTTPException(status_code=404, detail="Dosya bulunamadı")
     data, ct = await asyncio.to_thread(get_object, path)          # disk/uzak depo okuması olay döngüsünü kilitlemesin
-    return FastAPIResponse(content=data, media_type=rec.get("content_type", ct), headers={"Cache-Control": "private, max-age=86400"})
+    mt = (rec.get("content_type") or ct or "application/octet-stream").split(";")[0].strip().lower()
+    if mt in ("text/html", "application/xhtml+xml", "image/svg+xml", "text/javascript", "application/javascript"):
+        mt = "application/octet-stream"
+    return FastAPIResponse(content=data, media_type=mt, headers={"Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff",
+                                                                  "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox"})
 
 def _safe_public_url(u: str) -> bool:
     """SSRF korumasi: yalnizca http(s) ve genel (ozel/loopback/link-local olmayan) adresler."""
@@ -3025,6 +3040,8 @@ icerik.register(api_router, db, {"require_admin": require_admin})
 
 import destek
 destek.register(api_router, db, {"require_admin": require_admin})
+import formlar
+formlar.register(api_router, db)
 
 import isakis
 isakis.register(api_router, db, {"require_admin": require_admin})

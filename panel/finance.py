@@ -30,7 +30,14 @@ def _now():
 
 
 def _day(s):
-    return (s or "")[:10]
+    """Tarih anahtarı (YYYY-AA-GG), Türkiye saatine göre. Saat dilimi taşıyan UTC kayıtlar gece yarısı kaymasın diye çevrilir."""
+    s = s or ""
+    if len(s) > 10 and ("+" in s[10:] or s.endswith("Z")):
+        try:
+            return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(TR).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    return s[:10]
 
 
 def deltas(tx, dflt):

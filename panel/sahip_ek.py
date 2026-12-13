@@ -70,6 +70,11 @@ def register(api_router, db, deps):
         if q:
             rx = {"$regex": re.escape(q), "$options": "i"}
             flt["$or"] = [{"name": rx}, {"phone": rx}, {"firm": rx}, {"note": rx}]
+            dg = re.sub(r"\D", "", q)
+            if len(dg) >= 4:                                   # 0532… / +90 532… / 532… aynı numarayı bulsun
+                dg = dg[2:] if dg.startswith("90") and len(dg) > 10 else dg
+                dg = dg.lstrip("0")
+                flt["$or"].append({"phone": {"$regex": re.escape(dg)}})
         rows = await M().leads.find(flt, {"_id": 0}).sort("created_at", -1).to_list(2000)
         bp, bn = await firm_map()
         rows = [baglan(l, bp, bn) for l in rows]
@@ -233,6 +238,13 @@ def register(api_router, db, deps):
         return PlainTextResponse("﻿" + o.getvalue(), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": 'attachment; filename="talepler.csv"'})
 
     # ------------------------------------------------------------------ platform muhasebesi
+    def _trgun(v):
+        v = str(v or "")
+        try:
+            return datetime.fromisoformat(v.replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=3))).strftime("%Y-%m-%d") if len(v) > 10 and ("+" in v[10:] or v.endswith("Z")) else v[:10]
+        except ValueError:
+            return v[:10]
+
     def ay_ok(a):
         return a if re.fullmatch(r"\d{4}-\d{2}", a or "") else ""
 
@@ -242,9 +254,9 @@ def register(api_router, db, deps):
         ay = ay_ok(ay) or datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=3))).strftime("%Y-%m")
         firmalar = {f["id"]: f["name"] for f in await M().firms.find({}, {"_id": 0, "id": 1, "name": 1}).to_list(20000)}
         kayit = []
-        for p in await M().firm_payments.find({}, {"_id": 0}).to_list(50000):
+        for p in await M().firm_payments.find({"iptal": {"$ne": True}}, {"_id": 0}).to_list(50000):
             kayit.append({"id": p["id"], "kaynak": "odeme", "tur": "gelir", "tutar": p["amount"], "kategori": "Firma aboneliği", "aciklama": "%s · %s%s" % (firmalar.get(p["firm_id"], "silinmiş firma"), p.get("method", ""), (" · " + p["note"]) if p.get("note") else ""),
-                          "tarih": p["at"][:10], "firma": firmalar.get(p["firm_id"], "")})
+                          "tarih": _trgun(p["at"]), "firma": firmalar.get(p["firm_id"], "")})
         for e in await M().platform_ledger.find({}, {"_id": 0}).to_list(50000):
             kayit.append({**e, "kaynak": "manuel"})
         aylar = {}

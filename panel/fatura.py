@@ -57,8 +57,18 @@ def register(api_router, db, deps):
     from fastapi import Depends
 
     async def sonraki_no():
+        # Sayaç atomik artar; aynı anda iki fatura aynı numarayı alamaz. Sayaç geride kalırsa (eski kayıtlar) mevcut adede yetiştirilir.
+        from pymongo import ReturnDocument
         y = datetime.now(TR).year
-        n = await db.yp_invoices.count_documents({"series_year": y}) + 1
+        key = "fatura_sayac_%d" % y
+        var = await db.yp_invoices.count_documents({"series_year": y})
+        await db.app_settings.update_one({"_id": key, "n": {"$lt": var}}, {"$set": {"n": var}})
+        try:
+            await db.app_settings.insert_one({"_id": key, "n": var})
+        except Exception:                                          # noqa: BLE001  zaten var
+            pass
+        d = await db.app_settings.find_one_and_update({"_id": key}, {"$inc": {"n": 1}}, return_document=ReturnDocument.AFTER)
+        n = int((d or {}).get("n") or var + 1)
         return y, "FTR%d%09d" % (y, n)
 
     @api_router.post("/yp/orders/fatura")

@@ -15,6 +15,15 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, HTTPException
 
+
+def _yp_total(x):
+    """Panelden açılan randevuda toplam alanı yok; kalemlerden hesaplanır."""
+    try:
+        import yp
+        return yp.view(dict(x, id=x.get("id", ""))).get("total") or 0
+    except Exception:
+        return 0
+
 try:
     from zoneinfo import ZoneInfo
     TR = ZoneInfo("Europe/Istanbul")
@@ -363,7 +372,7 @@ def register(api_router, db, deps):
                     if x.get("stage") == "gelmedi":
                         d["gelmedi"] += 1
                     else:
-                        d["ciro"] = round(d["ciro"] + _n(x.get("total") or x.get("price")), 2)
+                        d["ciro"] = round(d["ciro"] + _n(x.get("total") or _yp_total(x) or x.get("price")), 2)
                 rows = sorted(g.values(), key=lambda r: -r["ciro"])
                 for r in rows:
                     r["ort"] = round(r["ciro"] / r["n"], 2) if r["n"] else 0.0
@@ -453,7 +462,7 @@ def register(api_router, db, deps):
                 k = str(x.get("at"))[:10]
                 d = g.setdefault(k, {"day": k, "gelir": 0.0, "gider": 0.0})
                 t = _n(x.get("amount") or x.get("total"))
-                if x.get("kind") == "gider" or t < 0:
+                if x.get("type") == "out" or x.get("kind") == "gider" or t < 0:
                     d["gider"] = round(d["gider"] + abs(t), 2)
                 else:
                     d["gelir"] = round(d["gelir"] + t, 2)

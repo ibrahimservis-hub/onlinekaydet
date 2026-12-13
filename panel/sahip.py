@@ -125,6 +125,28 @@ def register(app, api_router, db, deps):
         doc.pop("_id", None)
         return doc
 
+    @api_router.post("/admin/firms/{fid}/payments/{pid}/iptal")
+    async def pay_cancel(fid: str, pid: str, body: dict = None, me: dict = Depends(require_admin)):
+        """Yanlış girilen ödemeyi iptal eder: kayıt silinmez, iptal olarak işaretlenir ve muhasebeden düşer; eklenen gün geri alınır."""
+        main_only()
+        f = await get_firm(fid)
+        p = await db.main().firm_payments.find_one_and_update({"id": pid, "firm_id": fid, "iptal": {"$ne": True}},
+                                                              {"$set": {"iptal": True, "iptal_at": _now(), "iptal_by": me.get("email", ""),
+                                                                        "iptal_not": str((body or {}).get("note") or "")[:200]}})
+        if not p:
+            raise HTTPException(status_code=404, detail="Ödeme bulunamadı ya da zaten iptal edildi")
+        days = int(p.get("extend_days") or 0)
+        if days > 0 and f.get("expires_at"):
+            try:
+                new = (datetime.fromisoformat(f["expires_at"]) - timedelta(days=days)).isoformat()
+                await db.main().firms.update_one({"id": fid}, {"$set": {"expires_at": new}})
+                import firms
+                firms._ACC.clear()
+            except Exception:                                    # noqa: BLE001
+                pass
+        await audit(me, "FİRMA ÖDEME İPTAL", f"{f['name']}: {p.get('amount')} TL, -{days} gün")
+        return {"ok": True}
+
     @api_router.get("/admin/firms/{fid}/payments")
     async def pay_list(fid: str, me: dict = Depends(require_admin)):
         main_only()
@@ -263,7 +285,7 @@ def register(app, api_router, db, deps):
             pk[f.get("package") or "-"] = pk.get(f.get("package") or "-", 0) + 1
             sec[f.get("sector") or "-"] = sec.get(f.get("sector") or "-", 0) + 1
         since = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
-        rev = await db.main().firm_payments.find({"at": {"$gte": since}}, {"_id": 0, "amount": 1}).to_list(100000)
+        rev = await db.main().firm_payments.find({"at": {"$gte": since}, "iptal": {"$ne": True}}, {"_id": 0, "amount": 1}).to_list(100000)
         jobs30 = 0
         for f in firms:
             jobs30 += await db.firm(f["db"]).service_jobs.count_documents({"created_at": {"$gte": since}})

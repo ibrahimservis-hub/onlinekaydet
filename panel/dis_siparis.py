@@ -30,6 +30,8 @@ async def yaz(db, mk, n, mapped, comm=None):
         if cur.get("status") != st:
             await db.yp_orders.update_one({"id": cur["id"]}, {"$set": {"status": st}, "$push": {"timeline": {"at": _now(), "by": mk, "state": st, "note": "platformdan güncellendi"}}})
             await kasaya_isle(db, cur["id"])
+            if st == "iptal":
+                await kasadan_geri(db, cur["id"], "platformda iptal/iade")
         return False
     items = []
     for ln in n["lines"]:
@@ -95,3 +97,65 @@ async def kasaya_isle(db, oid):
     for r in rows:
         await db.yp_cash.insert_one({"id": uuid.uuid4().hex[:12], "at": at, "kind": "siparis", "ref": oid, "ref_no": no, "staff_id": "", "by": "sistem", **r})
     return True
+
+
+async def kasadan_geri(db, ref, sebep="iptal", kind="siparis", tutar=None, method=None, anahtar=""):
+    """Kasaya işlenmiş bir satış iptal ya da iade edildiğinde ters kayıt (çıkış) yazar. Aynı satış için bir kez.
+
+    tutar verilmezse o satıştan kasaya giren net tutar (giriş - çıkış) geri alınır; kısmi iadede tutar verilir.
+    """
+    rows = await db.yp_cash.find({"ref": ref, "kind": kind}, {"_id": 0}).to_list(50)
+    if not rows:
+        return False
+    iade_kind = kind + "_iade"
+    if tutar is None and await db.yp_cash.find_one({"ref": ref, "kind": iade_kind}, {"_id": 1}):
+        return False
+    if anahtar and await db.yp_cash.find_one({"iade_key": anahtar}, {"_id": 1}):
+        return False
+    net = 0.0
+    for r in rows:
+        try:
+            a = float(r.get("amount") or 0)
+        except (TypeError, ValueError):
+            a = 0
+        net += -a if r.get("type") == "out" else a
+    try:
+        amt = round(float(tutar), 2) if tutar is not None else round(net, 2)
+    except (TypeError, ValueError):
+        amt = 0
+    if amt <= 0:
+        return False
+    ilk = next((r for r in rows if r.get("type") != "out"), rows[0])
+    no = ilk.get("ref_no", "")
+    await db.yp_cash.insert_one({"id": uuid.uuid4().hex[:12], "at": _now()[:16], "kind": iade_kind, "ref": ref, "ref_no": no, "staff_id": "",
+                                 "by": "sistem", "type": "out", "amount": amt, "method": method or ilk.get("method") or "Havale",
+                                 "desc": "%s %s (%s)" % ("Satış" if kind != "siparis" else "Sipariş", no, sebep), "iade_key": anahtar})
+    return True
+
+
+async def eticaret_kasa(db, o, yeni):
+    """Site mağazası (shop_orders) siparişi teslim edilince tahsilatı kasaya işler; iptal edilirse geri alır."""
+    oid = o.get("id")
+    if not oid:
+        return False
+    if yeni == "teslim_edildi":
+        if await db.yp_cash.find_one({"ref": oid, "kind": "eticaret"}, {"_id": 1}):
+            return False
+        try:
+            tot = round(float(o.get("total") or 0), 2)
+        except (TypeError, ValueError):
+            tot = 0
+        if tot <= 0:
+            return False
+        pm = (o.get("payment") or {})
+        if pm.get("method") == "cari":                                 # cari hesaba yazılan satış kasaya girmez
+            return False
+        met = {"kapida_nakit": "Nakit", "nakit": "Nakit", "kapida_kart": "Kart", "kart": "Kart", "kredi_karti": "Kart", "iyzico": "Kart",
+               "paytr": "Kart", "stripe": "Kart"}.get(pm.get("method"), "Havale")
+        no = o.get("order_no") or o.get("no") or oid[:8]
+        await db.yp_cash.insert_one({"id": uuid.uuid4().hex[:12], "at": _now()[:16], "kind": "eticaret", "ref": oid, "ref_no": str(no), "staff_id": "",
+                                     "by": "sistem", "type": "in", "amount": tot, "method": met, "desc": "Site siparişi %s tahsilat" % no})
+        return True
+    if yeni == "iptal":
+        return await kasadan_geri(db, oid, "iptal", kind="eticaret")
+    return False

@@ -126,6 +126,26 @@ def _tema_renkleri(raw):
     return out
 
 
+
+
+def _son6(d):
+    """Tema başına düzenlemelerden en yeni 6 tema tutulur (yeni seçilen tema sona eklenir).
+    Eskiden ilk 6 tutuluyordu; 7. temaya geçen firmanın düzenlemeleri sessizce kayboluyordu."""
+    return list(d.items())[-6:] if isinstance(d, dict) else []
+
+def _profil_gorselleri(prof):
+    """Site profilinin (slayt, galeri, ek sayfa, masaüstü/mobil görsel düzenleri) kullandığı görsel anahtarları."""
+    prof = prof or {}
+    out = [x.get("k") for x in (prof.get("slides") or []) + (prof.get("gallery") or []) if isinstance(x, dict)]
+    out += [e.get("img") for e in (prof.get("extra_pages") or []) if isinstance(e, dict)]
+    for kaynak in (prof.get("imgedits") or {}, ((prof.get("phone") or {}).get("imgedits") or {})):
+        for blks in kaynak.values() if isinstance(kaynak, dict) else []:
+            for tx in (blks or {}).values() if isinstance(blks, dict) else []:
+                out += list(tx.values()) if isinstance(tx, dict) else []
+    for mp in (prof.get("imgmap") or {}).values():
+        out += list(mp.values()) if isinstance(mp, dict) else []
+    return [k for k in out if isinstance(k, str) and k]
+
 def register(api_router, db, deps):
     require_admin = deps["require_admin"]
     THEMES = deps.get("themes") or []
@@ -412,13 +432,13 @@ def register(api_router, db, deps):
         lay = x.get("layout") or {}
         out["layout"] = {"order": [_t(n, 60) for n in (lay.get("order") or [])[:40] if _t(n, 60)], "hidden": [_t(n, 60) for n in (lay.get("hidden") or [])[:40] if _t(n, 60)]}
         ed = {}
-        for th_, blks in (x.get("edits") or {}).items():
+        for th_, blks in _son6((x.get("edits") or {})):
             if not isinstance(blks, dict) or len(ed) > 5:
                 continue
             ed[_t(th_, 60)] = {_t(bn, 60): {str(int(i)): str(v)[:600] for i, v in list(tx.items())[:80] if str(i).isdigit()} for bn, tx in list(blks.items())[:40] if isinstance(tx, dict)}
         out["edits"] = ed
         ie = {}
-        for th_, blks in (x.get("imgedits") or {}).items():
+        for th_, blks in _son6((x.get("imgedits") or {})):
             if not isinstance(blks, dict) or len(ie) > 5:
                 continue
             ie[_t(th_, 60)] = {_t(bn, 60): {str(int(i)): str(v) for i, v in list(tx.items())[:80] if str(i).isdigit() and re.fullmatch(r"[a-f0-9]{16}", str(v))} for bn, tx in list(blks.items())[:40] if isinstance(tx, dict)}
@@ -431,14 +451,14 @@ def register(api_router, db, deps):
                 ph_out["layout"] = {"order": [_t(n, 60) for n in (pl.get("order") or [])[:40] if _t(n, 60)],
                                     "hidden": [_t(n, 60) for n in (pl.get("hidden") or [])[:40] if _t(n, 60)]}
             pe = {}
-            for th_, blks in (pz.get("edits") or {}).items():
+            for th_, blks in _son6((pz.get("edits") or {})):
                 if not isinstance(blks, dict) or len(pe) > 5:
                     continue
                 pe[_t(th_, 60)] = {_t(bn, 60): {str(int(i)): str(v)[:600] for i, v in list(tx.items())[:80] if str(i).isdigit()} for bn, tx in list(blks.items())[:40] if isinstance(tx, dict)}
             if pe:
                 ph_out["edits"] = pe
             pi = {}
-            for th_, blks in (pz.get("imgedits") or {}).items():
+            for th_, blks in _son6((pz.get("imgedits") or {})):
                 if not isinstance(blks, dict) or len(pi) > 5:
                     continue
                 pi[_t(th_, 60)] = {_t(bn, 60): {str(int(i)): str(v) for i, v in list(tx.items())[:80] if str(i).isdigit() and re.fullmatch(r"[a-f0-9]{16}", str(v))} for bn, tx in list(blks.items())[:40] if isinstance(tx, dict)}
@@ -451,7 +471,7 @@ def register(api_router, db, deps):
         else:
             out["phone"] = {}
         im = {}
-        for th_, mp in (x.get("imgmap") or {}).items():
+        for th_, mp in _son6((x.get("imgmap") or {})):
             if isinstance(mp, dict) and len(im) <= 5:
                 im[_t(th_, 60)] = {str(p): str(v) for p, v in list(mp.items())[:200] if str(p).isdigit() and re.fullmatch(r"[a-f0-9]{16}", str(v))}
         out["imgmap"] = im
@@ -558,9 +578,13 @@ def register(api_router, db, deps):
             old_ = (await db.app_settings.find_one({"_id": "site_profile"}, {"_id": 0})) or {}
             payload = dict(payload, imgedits=payload.get("imgedits", old_.get("imgedits") or {}), imgmap=payload.get("imgmap", old_.get("imgmap") or {}), menu=payload.get("menu", old_.get("menu") or {}), blockstyle=payload.get("blockstyle", old_.get("blockstyle") or {}), promo=payload.get("promo", old_.get("promo") or {}), booktext=payload.get("booktext", old_.get("booktext") or {}), coupon_off=payload.get("coupon_off", old_.get("coupon_off") or False), phone=payload.get("phone", old_.get("phone") or {}))
         prof = await san_profile(payload)
+        eski = (await db.app_settings.find_one({"_id": "site_profile"}, {"_id": 0})) or {}
         await db.app_settings.update_one({"_id": "site_profile"}, {"$set": prof}, upsert=True)
-        keep = [x["k"] for x in prof["slides"] + prof["gallery"]] + [e["img"] for e in prof["extra_pages"] if e["img"]] + [v for blks in prof["imgedits"].values() for tx in blks.values() for v in tx.values()] + [v for mp in prof["imgmap"].values() for v in mp.values()]
-        await db.site_images.delete_many({"_id": {"$nin": keep}})
+        # Yalnız profilden kaldırılan görseller silinir. Blok, ürün ve kategori görselleri profilde
+        # tutulmadığı için eskiden her kayıtta siliniyordu (veri kaybı); artık onlara dokunulmaz.
+        bos = set(_profil_gorselleri(eski)) - set(_profil_gorselleri(prof))
+        if bos:
+            await db.site_images.delete_many({"_id": {"$in": list(bos)}})
         return {"ok": True}
 
     @api_router.get("/site/nav-design")

@@ -725,6 +725,12 @@ def register(api_router, db, deps):
             st["refund"] = _num(payload.get("refund"), r.get("refund"))
         await db.yp_returns.update_one({"id": r["id"]}, {"$set": st, "$push": {"timeline": {
             "at": _now(), "by": "panel", "state": new, "note": _t(payload.get("note"), 200) or RSTATES[new]}}})
+        if new == "tamam" and cur != "tamam" and st.get("refund"):
+            try:                                                  # ödenen iade kasadan çıkış olarak düşülür (bir kez)
+                import dis_siparis
+                await dis_siparis.kasadan_geri(db, r.get("order"), "iade " + str(r.get("no") or r["id"][:6]), tutar=st["refund"], anahtar="iade:" + r["id"])
+            except Exception:                                  # noqa: BLE001
+                pass
         try:
             import musteri_mail, notify
             ev = {"onay": "iade_onaylandi", "tamam": "iade_odendi"}.get(new) if new != cur else None

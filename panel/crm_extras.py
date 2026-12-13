@@ -433,7 +433,7 @@ def register(api_router, db, deps: dict):
         await db.contact_messages.insert_one(doc)
         await mark_converted(payload.sid, "form")
         import notify as _n
-        await _n.push_admins_t(db, "Yeni online mağaza siparişi" if doc["type"] == "siparis" else "Yeni iletişim mesajı", f"{doc.get('name', '')} · {doc.get('phone', '')}", "/admin/messages")
+        await _n.push_admins_t(db, "Yeni online mağaza siparişi" if doc["type"] == "siparis" else "Yeni iletişim mesajı", f"{doc.get('name', '')} · {doc.get('phone', '')}", "/salon#gelen")
         return {"ok": True, "id": doc["id"]}
 
     @api_router.post("/public/dealer-application")

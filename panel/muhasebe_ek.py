@@ -288,8 +288,22 @@ def register(api_router, db, deps):
 
     async def ay_hareket(ay):
         if not re.match(r"^\d{4}-\d{2}$", ay or ""):
-            ay = datetime.now(timezone.utc).strftime("%Y-%m")
+            ay = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m")
         rows = await db.cash_transactions.find({"date": {"$regex": "^" + ay}, "type": {"$in": ["gelir", "gider"]}}, {"_id": 0}).sort("date", 1).to_list(20000)
+        # Müşteri panelindeki kasa (randevu, satış, sipariş tahsilatları ve giderler) da müşavir görünümüne girer.
+        _kat = {"siparis": "Sipariş", "siparis_iade": "Sipariş iadesi", "eticaret": "Site siparişi", "eticaret_iade": "Site siparişi iadesi",
+                "gider": "Gider", "satis": "Satış"}
+        for c in await db.yp_cash.find({"at": {"$regex": "^" + ay}}, {"_id": 0}).to_list(20000):
+            try:
+                a = abs(float(c.get("amount") or 0))
+            except (TypeError, ValueError):
+                continue
+            if not a:
+                continue
+            cik = c.get("type") == "out" or c.get("kind") == "gider"
+            rows.append({"date": str(c.get("at") or ""), "type": "gider" if cik else "gelir", "amount": round(a, 2),
+                         "category": c.get("category") or _kat.get(c.get("kind"), "Kasa"), "description": c.get("desc") or ""})
+        rows.sort(key=lambda r: str(r.get("date") or ""))
         return ay, rows
 
     @api_router.get("/public/musavir/{tok}/ozet")
@@ -331,4 +345,4 @@ def register(api_router, db, deps):
             "<form><input name=ay value='%s' pattern='\\d{4}-\\d{2}'> <button>Ay değiştir</button> <a href='%s/csv?ay=%s'>CSV indir</a></form>"
             "<table border=1 cellpadding=6 style='border-collapse:collapse;width:100%%;margin-top:12px'><tr><th>Tür</th><th>Kategori</th><th>Tutar ₺</th></tr>%s</table>"
             "<p style='color:#667;font-size:13px'>Bu sayfa salt okunurdur.</p>" % (
-                o["ay"], o["gelir"], o["gider"], o["net"], o["adet"], o["ay"], "/api/public/musavir/" + tok, o["ay"], satir))
+                o["ay"], o["gelir"], o["gider"], o["net"], o["adet"], o["ay"], "/api/public/musavir/" + tenant.public_token(tok), o["ay"], satir))
