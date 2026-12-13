@@ -1208,23 +1208,26 @@ async function genelAna(){var r=await Promise.all([api('/yp/lisans').catch(funct
  var top=$('#main .top');
   if(c&&c.rows){var seri=gunSeri(14,function(m){c.rows.forEach(function(x){var d=String(x.at||'').slice(0,10);if(d in m&&x.type==='in')m[d]+=Number(x.amount||0)})}),tot=seri.reduce(function(a,x){return a+x.v},0);
   $('#main').insertAdjacentHTML('beforeend','<div class="card" style="margin-top:14px"><div class="hd"><h2>Son 14 gün ciro</h2><div class="sp"></div><span class="note">Toplam '+tl(tot)+(c.out?' · gider '+tl(c.out):'')+'</span></div><div class="pad">'+(tot?barSvg(seri,'Son 14 günün günlük cirosu'):'<div class="empty">Son 14 günde kasaya giren ödeme yok. Ödeme alındıkça grafik dolar.</div>')+'</div></div>')}}
+function stokAd(){var f=B&&B.family;return f==='siparis'?(B.eticaret?'Ürün':'Malzeme'):(f==='randevu'?'Malzeme':'Parça')}
+function servisVar(){return !(B&&(B.family==='randevu'||B.family==='siparis'))||((B.modules||[]).indexOf('servis')>-1)}
 async function stokKart(){
  if(CUR.rol==='cashier')return;
  var r=await Promise.all([api('/yp/stok').catch(function(){return null}),(!CUR.rol||CUR.rol==='manager'?api('/yp/talep-anahtar').catch(function(){return null}):Promise.resolve(null))]),s=r[0],t=r[1];
  if(ROUTE!=='bugun')return;
  if(!s&&!t)return;
- var low=(s&&s.low)||[],all=(s&&s.items)||[],h='';
- h+='<div class="pad"><div class="hd" style="padding:0 0 8px;border:0"><b>Az stok'+(low.length?' ('+low.length+')':'')+'</b><div class="sp"></div><button class="btn s" data-a="st-form">Parça ekle</button></div>';
- if(low.length){h+='<div class="tw"><table><tr><th>Parça</th><th class="r">Stok</th><th class="r">Min.</th></tr>'+low.slice(0,8).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td class="r">'+esc(x.qty)+'</td><td class="r">'+esc(x.min_qty)+'</td></tr>'}).join('')+'</table></div>'}
- else h+='<div class="note">'+(all.length?'Stokta uyarı yok.':'Henüz parça eklenmedi. Parça eklediğinizde minimum stok altına düşünce burada görünür.')+'</div>';
+ var low=(s&&s.low)||[],all=(s&&s.items)||[],h='',PW=stokAd(),pw=PW.toLocaleLowerCase('tr');
+ if(t&&!servisVar())t=null;
+ h+='<div class="pad"><div class="hd" style="padding:0 0 8px;border:0"><b>Az stok'+(low.length?' ('+low.length+')':'')+'</b><div class="sp"></div><button class="btn s" data-a="st-form">'+PW+' ekle</button></div>';
+ if(low.length){h+='<div class="tw"><table><tr><th>'+PW+'</th><th class="r">Stok</th><th class="r">Min.</th></tr>'+low.slice(0,8).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td class="r">'+esc(x.qty)+'</td><td class="r">'+esc(x.min_qty)+'</td></tr>'}).join('')+'</table></div>'}
+ else h+='<div class="note">'+(all.length?'Stokta uyarı yok.':'Henüz '+pw+' eklenmedi. Eklediğiniz '+pw+' minimum stok altına düşünce burada görünür.')+'</div>';
  h+='</div>';
  if(t&&t.path){h+='<div class="pad" style="border-top:1px solid var(--line)"><b>Dış talep adresi</b><div class="note">Armut ve benzeri kanallardan gelen talepleri bu adrese POST edin (ad, telefon, cihaz, şikâyet). Gelen talep Servis listesinde açılır.</div><code style="word-break:break-all">'+esc(location.origin+t.path)+'</code></div>'}
- $('#main').insertAdjacentHTML('beforeend','<div class="card" style="margin-top:14px"><div class="hd"><h2>Stok ve dış talepler</h2></div>'+h+'</div>');
+ $('#main').insertAdjacentHTML('beforeend','<div class="card" style="margin-top:14px"><div class="hd"><h2>'+(t?'Stok ve dış talepler':'Stok')+'</h2></div>'+h+'</div>');
 }
-function stokForm(){modal('Parça ekle','<div class="fm"><label>Parça adı<input id="stn" maxlength="120"></label><label>Stok adedi<input id="stq" type="number" min="0" value="0"></label><label>Minimum stok (uyarı eşiği)<input id="stm" type="number" min="0" value="0"></label><label>Birim fiyat ₺<input id="stp" type="number" min="0" value="0"></label></div><div class="mf"><button class="btn" data-a="close">Vazgeç</button><button class="btn p" data-a="st-kaydet">Kaydet</button></div>')}
+function stokForm(){modal(stokAd()+' ekle','<div class="fm"><label>'+stokAd()+' adı<input id="stn" maxlength="120"></label><label>Stok adedi<input id="stq" type="number" min="0" value="0"></label><label>Minimum stok (uyarı eşiği)<input id="stm" type="number" min="0" value="0"></label><label>Birim fiyat ₺<input id="stp" type="number" min="0" value="0"></label></div><div class="mf"><button class="btn" data-a="close">Vazgeç</button><button class="btn p" data-a="st-kaydet">Kaydet</button></div>')}
 document.addEventListener('click',async function(ev){var b=ev.target.closest&&ev.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
  if(a==='st-form'){stokForm();return}
- if(a==='st-kaydet'){try{var ad=($('#stn')||{}).value||'';if(!ad.trim())throw new Error('Parça adı gerekli');await api('/yp/stok',{method:'POST',body:{name:ad,qty:+$('#stq').value||0,min_qty:+$('#stm').value||0,unit_price:+$('#stp').value||0}});closeM();toast('Parça eklendi');route()}catch(e){fail(e)}}
+ if(a==='st-kaydet'){try{var ad=($('#stn')||{}).value||'';if(!ad.trim())throw new Error(stokAd()+' adı gerekli');await api('/yp/stok',{method:'POST',body:{name:ad,qty:+$('#stq').value||0,min_qty:+$('#stm').value||0,unit_price:+$('#stp').value||0}});closeM();toast(stokAd()+' eklendi');route()}catch(e){fail(e)}}
 });
 (function(){var _o=V.bugun;V.bugun=async function(){if(B&&B.eski_panel){return servisAna()}var rt=ROUTE;await _o();if(ROUTE!==rt)return;await genelAna();if(ROUTE!==rt)return;await stokKart()}})();
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-a=x-ana-yenile]');if(b)route()});
