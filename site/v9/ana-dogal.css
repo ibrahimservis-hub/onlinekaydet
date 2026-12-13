@@ -114,3 +114,27 @@
  .an-adim,.an-fiyat{grid-template-columns:1fr}
  .an-adim{gap:24px}
 }
+/* Ana sayfa tema vitrini (build_anasayfa_temalar.py) */
+.tv-sekme{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--an-cizgi);margin-bottom:22px}
+.tv-sekme button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 14px;font:600 15px/1.2 inherit;font-family:inherit;color:var(--an-gri);cursor:pointer}
+.tv-sekme button:hover{color:var(--an-lac)}
+.tv-sekme button[aria-selected=true]{color:var(--an-lac);border-bottom-color:var(--an-tur)}
+.tv-sekme button:focus-visible{outline:2px solid var(--an-lac);outline-offset:2px;border-radius:4px}
+.tv-not{font-size:15px;line-height:1.55;color:var(--an-gri);margin-bottom:22px!important;max-width:720px}
+.tv-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tv-k a{display:block;position:relative;text-decoration:none;color:inherit}
+.tv-ekran{display:block;border:1px solid var(--an-cizgi);border-radius:8px;overflow:hidden;background:#fff;transition:border-color .15s,transform .2s}
+.tv-bar{display:flex;gap:5px;padding:7px 9px;border-bottom:1px solid var(--an-cizgi);background:#fafbfc}
+.tv-bar i{width:7px;height:7px;border-radius:50%;background:#d5d9e0}
+.tv-ekran img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:top}
+.tv-tel{position:absolute;right:-6px;bottom:44px;width:27%;border:3px solid #1d2433;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 24px -12px rgba(0,38,91,.45)}
+.tv-tel img{display:block;width:100%;height:auto;aspect-ratio:9/17;object-fit:cover;object-position:top}
+.tv-alt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:12px 2px 0}
+.tv-alt b{font-size:16px;color:var(--an-lac)}
+.tv-alt small{font-size:13px;color:var(--an-gri)}
+.tv-alt em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:var(--an-lac);text-decoration:underline;text-underline-offset:3px}
+.tv-k a:hover .tv-ekran{border-color:var(--an-lac);transform:translateY(-2px)}
+.tv-k a:hover .tv-alt em{color:var(--an-tur)}
+@media(max-width:1000px){.tv-l{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tv-sekme{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tv-sekme button{white-space:nowrap}.tv-l{grid-template-columns:1fr 1fr;gap:16px}.tv-tel{display:none}.tv-alt small{display:none}}
+@media(prefers-reduced-motion:reduce){.tv-ekran{transition:none}.tv-k a:hover .tv-ekran{transform:none}}
