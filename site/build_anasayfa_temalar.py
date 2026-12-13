@@ -29,7 +29,8 @@ def kart(s, ilk):
             f'<span class="tv-alt"><b>{ad}</b><small>{H.escape(sk)}</small><em>Önizle</em></span></a></li>')
 
 
-sekme = ''.join(f'<button type="button" role="tab" id="tv-s-{k}" aria-controls="tv-p-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=\"-1\""}>{H.escape(ad)}</button>' for i, (k, ad, _, _) in enumerate(GRUP))
+TABX = ' tabindex="-1"'
+sekme = ''.join(f'<button type="button" role="tab" id="tv-s-{k}" aria-controls="tv-p-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else TABX}>{H.escape(ad)}</button>' for i, (k, ad, _, _) in enumerate(GRUP))
 pano = ''.join(f'<div class="tv-p" role="tabpanel" id="tv-p-{k}" aria-labelledby="tv-s-{k}"{"" if i == 0 else " hidden"}><p class="tv-not">{H.escape(nt)}</p><ul class="tv-l">{"".join(kart(s, i == 0) for s in L)}</ul></div>'
                for i, (k, _, nt, L) in enumerate(GRUP))
 n = len(T)
