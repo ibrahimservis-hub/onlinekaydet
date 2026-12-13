@@ -194,14 +194,11 @@ def register(app, api_router, db, deps):
     @api_router.post("/admin/themes/generate")
     async def themes_generate(me: dict = Depends(require_admin)):
         main_only()
-        import subprocess, sys as _sys
-        here = os.path.dirname(os.path.abspath(__file__))
-        gdir = os.path.join(here, "..", "themes")
-        if not os.path.isfile(os.path.join(gdir, "gen4.py")):
-            raise HTTPException(404, "Tema üreticisi sunucuda yok")
-        r = await asyncio.get_event_loop().run_in_executor(None, lambda: subprocess.run(
-            [_sys.executable, "gen4.py"], cwd=gdir, env={**os.environ, "OK_APP_DIR": here, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600))
-        return {"ok": r.returncode == 0, "out": (r.stdout or "")[-400:], "err": (r.stderr or "")[-800:], "note": "themes.json değişti: uygulamayı yeniden başlatın"}
+        import tema_uret
+        r = await asyncio.get_event_loop().run_in_executor(None, lambda: tema_uret.uret(zorla=True))
+        if not r.get("ok") and r.get("err") == "Tema üreticisi sunucuda yok":
+            raise HTTPException(404, r["err"])
+        return {**r, "note": "Temalar yeniden üretildi; önizlemeler hemen yeni hâliyle açılır."}
 
     # ------------------------------------------------------------------ dağıtım: GitHub'daki paketi sunucuya uygular
     @api_router.post("/admin/deploy")

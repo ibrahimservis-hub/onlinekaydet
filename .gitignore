@@ -34,3 +34,5 @@ panel/kariyer_cv/
 
 # sunucuda üretilen firma yedekleri
 panel/backups/firmalar/
+themes/html/.gen4-kaynak
+themes/html/.gen4-kilit

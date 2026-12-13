@@ -84,6 +84,7 @@ NAMES = {
 }
 SHOP_ON = set(content_ek.SHOP_SECTORS)
 NAMES.update(_M['names']); DIRS.update(_M['dirs']); TOOLS_BY.update(_M['tools_by'])
+RETAIL = {'eticaret', 'market', 'cicekci', 'evcil_hayvan', 'pastane', 'mobilya', 'optik'}   # mağaza önce: ürün araması girişte, vitrin hemen altında
 PLAIN = {'eticaret', 'tekstil', 'kuafor', 'guzellik'} | set(_M['shop_on'])   # parça mağazası dili yok
 
 # Genel bileşenlerdeki teknik servis dilini sektöre çevirir (sırayla uygulanır)
@@ -131,12 +132,14 @@ def recipes():
             order = [t for t in order if t not in ('ba', 'brands', 'areas', 'price') or t == 'areas']
             if sec not in SHOP_ON:
                 order = [t for t in order if t != 'shop']
-            if 'tool1' not in order and 'tool0' in order:
+            if sec in RETAIL:
+                order = ['shop'] + [t for t in order if t not in ('shop', 'pmq', 'pstat', 'tool1') and not (t == 'book' and sec in ('eticaret', 'market'))]
+            elif 'tool1' not in order and 'tool0' in order:
                 order.insert(order.index('tool0') + 2 if len(order) > order.index('tool0') + 2 else len(order), 'tool1')
             slug = f'n{n * 6 + i + 1:02d}-{dr}-{sec.replace("_", "-")}'
             out.append(mk(slug=slug, sector=sec, nm=NAMES[sec][i], city=recipes_p.CITIES[(n * 2 + i * 3) % 10], pal=pal, fd=fd, fb=fb, r=d['r'], btn=d['btn'], card=d['card'], field=d['field'],
                           logo=['sq', 'ci', 'ol', 'bar', 'tx'][(k + i) % 5] if dr != 'lux' else 'tx', em=(fd in ('playfair', 'newsreader') and dr in ('edit', 'lux')),
-                          nav='premium', dir=dr, hero='p_' + dr, mbar=recipes_p.MBAR[(i + n) % 8], ft=recipes_p.FT[(k + i) % 4], hidx=(i + n) % 3, tools=tl, tv0='abcd'[(i + n) % 4], tv1='abcd'[(i + 1) % 4],
+                          nav='premium', dir=dr, hero='magaza' if sec in RETAIL else 'p_' + dr, mbar=recipes_p.MBAR[(i + n) % 8], ft=recipes_p.FT[(k + i) % 4], hidx=(i + n) % 3, tools=tl, tv0='abcd'[(i + n) % 4], tv1='abcd'[(i + 1) % 4],
                           svc=recipes_p.SVC[dr][k % 3], proc=['line', 'cards', 'big', 'vert'][(i + k) % 4], proof=['cards', 'quote', 'wall'][(i + 2 * k) % 3], br=['wall', 'pills', 'ticker'][i % 3],
                           faq=['side', 'stack'][i % 2], book=['split', 'card', 'wizard', 'strip'][(i + k) % 4], order=order, hw=d['hw'], ht=d['ht'], dark=d['dark'], premium=True,
                           cta='Teklif alın', imv=['im', 'im2', 'im3'][(i + n) % 3], shopplain=sec in PLAIN, shopt='Ürünler',

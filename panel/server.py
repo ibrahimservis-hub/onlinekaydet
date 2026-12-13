@@ -3734,6 +3734,18 @@ if _FE:
         return _index_resp(request)
 
 @app.on_event("startup")
+async def _tema_uret_otomatik():
+    """Tema üreticisinin kodu değiştiyse (yeni dağıtım) n* temaları arka planda yeniden üretilir."""
+    try:
+        if os.environ.get('BACKGROUND_JOBS', '1') != '0' and os.environ.get('TEMA_URET_OTO', '1') != '0':
+            import tema_uret
+            if not tema_uret.guncel_mi():
+                asyncio.get_event_loop().run_in_executor(None, tema_uret.uret)
+    except Exception:                                    # noqa: BLE001
+        pass
+
+
+@app.on_event("startup")
 async def _demo_adlari():
     await demo.rename_old_demos(db)
 

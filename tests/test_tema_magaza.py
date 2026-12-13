@@ -45,5 +45,11 @@ with TestClient(s.app) as c:
     assert "Örgü hırka" in names, names[:8]
     assert all(len(x) == 11 and x[8] for x in D), D[:2]
     assert "window.__OKLIVE=1;" in h
+    assert 'class="hr hrm"' in h and 'id="hsq"' in h   # mağaza girişi: arama en üstte
+    ok += 1
+    # mağaza kapalıyken girişteki arama kutusu kalkar
+    c.put("/api/site/features", headers=H, json={"shop_enabled": False})
+    h = c.get("/api/site/preview", headers=H).text
+    assert 'id="hsq"' not in h, "arama kutusu kalmadı olmalı"
     ok += 1
 print("OK %d FAIL 0" % ok)

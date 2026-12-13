@@ -600,6 +600,7 @@ def strip_shop(b, ctx):
     h = b[1]
     h = STORY_SHOP.sub("", h)
     h = SHOP_LINK.sub("", h)
+    h = re.sub(r'<form id="hsq"[^>]*>.*?</form>', "", h, flags=re.S)   # mağaza girişindeki ürün araması (mağaza kapalıyken boşa gider)
     h = re.sub(r'<div class="pr"><div><small>Güncel</small>.*?</div></div>', "", h, flags=re.S) if 'class="mega"' in h else h
     b[1] = h
 

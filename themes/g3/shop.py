@@ -256,3 +256,37 @@ def hero_shop(X):
             f'<form id="hsq"><input type="search" placeholder="Parça kodu veya model yazın (örn. {rows[0][0]})" aria-label="Ürün ara"><button class="btn" type="submit">Ürün ara</button></form><div class="cc">{ch}</div>'
             f'<div class="tr"><div>{ic("ok", 18)}Uyumlu marka ve model bilgisi her üründe</div><div>{ic("bx", 18)}Stoktaki ürün aynı gün kargoda</div><div>{ic("wr", 18)}İsterseniz usta takar, garanti verir</div></div></div>'
             f'<div class="rv rv2 im">{X.ph("im2", "center")}<div class="tag"><div>Parçayı bulamadınız mı?<small>Fotoğrafını WhatsApp’tan gönderin</small></div><a class="btn" href="https://wa.me/{TELRAW}">{ic("wa", 18)} Yazın</a></div></div></div></section>')
+
+
+# Perakende mağaza girişi (e-ticaret, market, çiçekçi…): yedek parça dili yok, ürün araması ve kategoriler en üstte
+MAGAZA_DIL = {
+ 'eticaret': ('Online mağaza', 'Aradığınız ürünü yazın, sepete ekleyin, kapınıza gelsin. Stoktaki siparişler aynı gün kargoda.', 'Ürün adı yazın (örn. {p})', ('Güvenli ödeme', 'Aynı gün kargo', '14 gün kolay iade')),
+ 'market': ('Online market', 'Taze ürünleri sepete ekleyin, mahallenize aynı gün getirelim. Kapıda nakit ya da kartla ödeme.', 'Ne almak istersiniz? (örn. {p})', ('Aynı gün teslimat', 'Kapıda ödeme', 'Taze ürün garantisi')),
+ 'cicekci': ('Online çiçek', 'Buketi seçin, kartınıza notunuzu yazın, saatinde teslim edelim. Şehir içi aynı gün gönderim.', 'Çiçek ya da aranjman arayın (örn. {p})', ('Aynı gün teslim', 'Kart notu ücretsiz', 'Taze çiçek')),
+ 'evcil_hayvan': ('Pet shop', 'Mama, kum ve aksesuarları sepete ekleyin, kapınıza getirelim. Düzenli siparişlerde stok ayırıyoruz.', 'Mama ya da ürün arayın (örn. {p})', ('Hızlı teslimat', 'Orijinal ürün', 'Kolay iade')),
+ 'pastane': ('Online pastane', 'Pasta ve tatlıları sepete ekleyin, teslim saatini seçin. Doğum günü pastalarına yazı ücretsiz.', 'Pasta ya da tatlı arayın (örn. {p})', ('Günlük üretim', 'Saatinde teslim', 'Pastaya yazı ücretsiz')),
+ 'mobilya': ('Mobilya mağazası', 'Ürünü seçin, ölçüleri inceleyin, sepete ekleyin. Teslimat ve montaj ekibimiz kurulumu yapar.', 'Ürün arayın (örn. {p})', ('Ücretsiz montaj', 'Taksitli ödeme', 'Yazılı garanti')),
+ 'optik': ('Optik mağaza', 'Gözlük çerçevesi, güneş gözlüğü ve lensleri inceleyin, sepete ekleyin. Reçeteli camlar mağazada ölçülür.', 'Marka ya da model arayın (örn. {p})', ('Orijinal ürün', 'Ücretsiz göz ölçümü', 'Kolay değişim')),
+}
+
+
+def hero_magaza(X):
+    sec = X.r['sector']
+    rows = PRODUCTS.get(sec) or PRODUCTS['eticaret']
+    lbl, lead, ph, tr = MAGAZA_DIL.get(sec, MAGAZA_DIL['eticaret'])
+    cats = []
+    for r in rows:
+        if r[3] not in cats:
+            cats.append(r[3])
+    X.css('hero.magaza', """.hrm{padding:clamp(28px,4vw,56px) 0 clamp(20px,3vw,36px)}.hrm .g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,4vw,52px);align-items:center}.hrm h1{margin:12px 0 12px}.hrm .lead{max-width:540px;color:var(--mut)}
+.hrm form{display:flex;gap:8px;margin:22px 0 14px;max-width:580px}.hrm form input{flex:1;min-height:56px;padding:0 18px;background:var(--fbg);border:1px solid var(--ln);border-radius:var(--r);font:500 1rem var(--fb);color:var(--ink);min-width:0}
+.hrm .cc{display:flex;gap:8px;flex-wrap:wrap}.hrm .cc a{padding:8px 14px;border:1px solid var(--ln);border-radius:99px;font:600 .84rem var(--fb);background:var(--fbg)}.hrm .cc a:hover{border-color:var(--ac);color:var(--ac)}
+.hrm .tr{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;list-style:none;font:600 .86rem/1.3 var(--fb)}.hrm .tr li{display:flex;gap:7px;align-items:center}.hrm .tr svg{color:var(--ac)}
+.hrm .im{position:relative;aspect-ratio:4/3;border-radius:calc(var(--r)*1.6);overflow:hidden}.hrm .im .ph{position:absolute;inset:0}.hrm .im .tag{position:absolute;left:14px;top:14px;background:var(--ac);color:var(--on-ac);border-radius:99px;padding:7px 14px;font:700 .82rem var(--fb)}
+@media(max-width:900px){.hrm .g{grid-template-columns:1fr}.hrm .im{aspect-ratio:16/9}.hrm form{flex-direction:column}}""")
+    ch = ''.join(f'<a href="#urunler" onclick="var b=document.querySelector(\'.cat [data-c=&quot;{c}&quot;]\');if(b)b.click()">{c}</a>' for c in cats[:7])
+    tl = ''.join(f'<li>{ic("ok", 17)}{t}</li>' for t in tr)
+    return (f'<section class="hr hrm" id="top2"><div class="w g"><div class="rv"><span class="eyebrow">{lbl} · {X.city}</span><h1>{X.h[0]}</h1><p class="lead">{lead}</p>'
+            f'<form id="hsq" action="/magaza" method="get"><input type="search" name="q" placeholder="{ph.format(p=rows[0][1])}" aria-label="Ürün ara"><button class="btn" type="submit">{ic("se", 18)} Ara</button></form>'
+            f'<div class="cc">{ch}</div><ul class="tr">{tl}</ul></div>'
+            f'<div class="rv rv2 im">{X.ph("im2", "center")}<span class="tag">Yeni sezon ürünleri</span></div></div></section>')

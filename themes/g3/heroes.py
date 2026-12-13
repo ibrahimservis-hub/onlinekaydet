@@ -195,4 +195,4 @@ def hero_marquee(X):
             f'<div class="sp rv rv3">{X.ph("im", "30% center")}{X.ph("im2", "center")}{X.ph("im3", "70% center")}</div></div></section>')
 
 
-from .shop import hero_shop  # noqa: E402,F401
+from .shop import hero_shop, hero_magaza  # noqa: E402,F401

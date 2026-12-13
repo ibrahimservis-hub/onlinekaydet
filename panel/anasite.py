@@ -213,4 +213,8 @@ def register(api_router, db, deps):
     async def temalar(_: dict = Depends(require_admin)):
         import json
         T = json.load(open(os.path.join(HERE, "themes.json"), encoding="utf-8"))
-        return {"themes": [{"slug": t["slug"], "name": t.get("name") or t["slug"], "sector": t.get("sector") or "", "dark": bool(t.get("dark")), "premium": bool(t.get("premium"))} for t in T]}
+        magaza = {"eticaret", "giyim", "tekstil", "market", "cicekci", "evcil_hayvan", "pastane", "mobilya", "optik", "kuafor", "guzellik", "lastikci",
+                  "matbaa", "su_aritma", "telefon_tamir", "veteriner", "yazici_servis"}
+        once = {"eticaret", "market", "cicekci", "evcil_hayvan", "pastane", "mobilya", "optik"}     # vitrin girişte (mağaza önce)
+        return {"themes": [{"slug": t["slug"], "name": t.get("name") or t["slug"], "sector": t.get("sector") or "", "dark": bool(t.get("dark")), "premium": bool(t.get("premium")),
+                            "shop": (t.get("sector") or "") in magaza, "store_first": (t.get("sector") or "") in once and t["slug"][:1] == "n"} for t in T]}
