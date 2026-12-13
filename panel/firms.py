@@ -637,12 +637,18 @@ def register(api_router, db, deps):
     async def firm_job_delete(fid: str, jid: str, me: dict = Depends(require_admin)):
         need_main()
         f = await get_firm(fid)
-        j = await db.firm(f["db"]).service_jobs.find_one({"id": jid}, {"_id": 0, "job_number": 1, "customer_name": 1})
+        fdb = db.firm(f["db"])
+        j = await fdb.service_jobs.find_one({"id": jid}, {"_id": 0, "job_number": 1, "customer_name": 1, "status": 1, "parts_used": 1})
         if not j:
             raise HTTPException(status_code=404, detail="İş bulunamadı")
-        await db.firm(f["db"]).service_jobs.delete_one({"id": jid})
-        await audit(me, "FİRMA İŞİ SİLDİ", "%s: %s %s" % (f["name"], j.get("job_number", ""), j.get("customer_name", "")))
-        return {"ok": True}
+        if j.get("status") in ("tamamlandi", "faturalandi"):      # firmanın kendi silmesindeki gibi: düşülen parçalar stoğa döner
+            for pr in j.get("parts_used") or []:
+                if isinstance(pr, dict) and pr.get("part_id"):
+                    await fdb.spare_parts.update_one({"id": pr["part_id"]}, {"$inc": {"stock_qty": float(pr.get("qty", 0) or 0)}})
+        tx = await fdb.cash_transactions.delete_many({"job_id": jid})   # işe bağlı kasa kayıtları da silinir (kasada artık iş kalmaz)
+        await fdb.service_jobs.delete_one({"id": jid})
+        await audit(me, "FİRMA İŞİ SİLDİ", "%s: %s %s · %d kasa kaydı silindi" % (f["name"], j.get("job_number", ""), j.get("customer_name", ""), tx.deleted_count))
+        return {"ok": True, "reverted_cash_transactions": tx.deleted_count}
 
     @api_router.get("/admin/firms/{fid}/jobs/{jid}")
     async def firm_job(fid: str, jid: str, me: dict = Depends(require_admin)):
