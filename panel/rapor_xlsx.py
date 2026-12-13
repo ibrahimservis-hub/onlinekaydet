@@ -8,7 +8,17 @@ Sektör dili: sütun başlıklarındaki "Müşteri" ve "Ürün" sözleri işletm
 """
 import io
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+try:
+    from zoneinfo import ZoneInfo
+    _TR = ZoneInfo("Europe/Istanbul")
+except Exception:                                          # noqa: BLE001
+    _TR = timezone(timedelta(hours=3))
+
+
+def _simdi():
+    """Türkiye saatiyle şimdi (sunucu başka saat diliminde olsa da rapor tarihi doğru çıkar)."""
+    return datetime.now(_TR)
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -129,7 +139,7 @@ def kitap(sayfalar, terms=None, yemek=False, baslik="", firma="", aralik=""):
     ws["A1"] = baslik or "Rapor"
     ws["A1"].font = Font(bold=True, size=15, color="1F3A5F")
     satir = [("İşletme", firma or "-"), ("Dönem", aralik or "-"),
-             ("Hazırlanma", datetime.now().strftime("%d.%m.%Y %H:%M")),
+             ("Hazırlanma", _simdi().strftime("%d.%m.%Y %H:%M")),
              ("Sayfalar", ", ".join(s[0] for s in sayfalar))]
     for i, (k, v) in enumerate(satir, 3):
         ws.cell(row=i, column=1, value=k).font = Font(bold=True)
@@ -166,5 +176,5 @@ async def liste_xlsx(db, baslik, cols, rows):
     import base64
     terms, yemek, firma = await baglam(db)
     veri = kitap([(baslik, cols, rows, "")], terms, yemek, baslik=baslik, firma=firma,
-                 aralik=datetime.now().strftime("%d.%m.%Y"))
+                 aralik=_simdi().strftime("%d.%m.%Y"))
     return base64.b64encode(veri).decode("ascii")

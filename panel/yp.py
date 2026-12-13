@@ -500,6 +500,8 @@ def register(api_router, db, deps):
             raise HTTPException(404, "Randevu bulunamadı")
         await need_open(_now().date().isoformat())
         v = view(old)
+        if v["stage"] in ("iptal", "gelmedi"):
+            raise HTTPException(422, "İptal edilen ya da gelinmeyen randevuya ödeme alınmaz. Önce randevuyu yeniden açın.")
         amt = _num(payload.get("amount"))
         if amt <= 0:
             raise HTTPException(422, "Tutar yazın")

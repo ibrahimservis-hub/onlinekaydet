@@ -97,6 +97,14 @@ def link(t):
 
 
 # ---------------------------------------------------------------- ortak parçalar
+def _izinli_fontlar():
+    try:
+        import sitegen as _sgf
+        return set(_sgf.FONTS)
+    except Exception:                                          # noqa: BLE001
+        return set()
+
+
 def _style(b, dev):
     """Bölümün kendi rengi, boşluğu, köşesi ve yazı tipi."""
     st = []
@@ -108,9 +116,9 @@ def _style(b, dev):
     st.append("--bk-pad:%dpx" % max(0, min(_n(v(b, "pad", dev, 56), 56), 160)))
     st.append("--bk-r:%dpx" % max(0, min(_n(v(b, "radius", dev, 12), 12), 40)))
     for k, var in (("font_h", "--bk-fh"), ("font_b", "--bk-fb")):
-        f = v(b, k, dev)
-        if f:
-            st.append("%s:'%s'" % (var, E(str(f).replace("'", ""))))
+        f = str(v(b, k, dev) or "").strip()
+        if f and f in _izinli_fontlar():                     # yalnız listedeki yazı tipleri; başka değer stile sızmaz
+            st.append("%s:'%s'" % (var, E(f)))
     return ";".join(st)
 
 

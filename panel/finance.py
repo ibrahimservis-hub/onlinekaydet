@@ -322,11 +322,14 @@ def register(api_router, db, deps):
         for r in await db.recurring_expenses.find({"is_active": True}, {"_id": 0}).to_list(500):
             if r.get("last_run") == month or r["day_of_month"] > now.day:
                 continue
+            # iki kez basılan "çalıştır" aynı ayın giderini iki kez yazmasın: önce ayı atomik olarak al
+            cl = await db.recurring_expenses.update_one({"id": r["id"], "last_run": {"$ne": month}}, {"$set": {"last_run": month}})
+            if not cl.modified_count:
+                continue
             await db.cash_transactions.insert_one({
                 "id": _id(), "type": "gider", "amount": r["amount"], "category": r["category"], "account_id": r.get("account_id") or await default_account_id(),
                 "payment_method": r.get("payment_method", ""), "description": f"{r['title']} (sabit gider {month})", "recurring_id": r["id"],
                 "date": f"{month}-{r['day_of_month']:02d}T09:00:00+03:00", "created_by": user["id"]})
-            await db.recurring_expenses.update_one({"id": r["id"]}, {"$set": {"last_run": month}})
             n += 1
         return {"ok": True, "created": n}
 

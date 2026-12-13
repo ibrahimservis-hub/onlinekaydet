@@ -78,6 +78,10 @@ async def kasaya_isle(db, oid):
         tot = 0
     if tot <= 0:
         return False
+    # aynı anda gelen iki "teslim" isteği kasaya iki kez yazmasın: siparişi atomik olarak işaretle
+    cl = await db.yp_orders.update_one({"id": oid, "kasa_islendi": {"$ne": True}}, {"$set": {"kasa_islendi": True}})
+    if not cl.modified_count:
+        return False
     at = _now()[:16]
     mt = KASA_YONT.get(o.get("payment"), "Havale")
     no = o.get("no", "")

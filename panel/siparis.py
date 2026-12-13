@@ -752,7 +752,10 @@ def register(api_router, db, deps):
                 f["at"]["$lte"] = _t(to, 10) + "T23:59:59"
         rows = await db.yp_orders.find(f, {"_id": 0}).to_list(8000)
         live = [o for o in rows if o.get("status") != "iptal"]
-        rets = await db.yp_returns.find({"state": {"$in": ["onay", "tamam"]}}, {"_id": 0}).to_list(4000)
+        rf = {"state": {"$in": ["onay", "tamam"]}}
+        if f.get("at"):
+            rf["at"] = f["at"]                                     # iade de seçilen tarih aralığına göre sayılır
+        rets = await db.yp_returns.find(rf, {"_id": 0}).to_list(4000)
         ch, days = {}, {}
         for o in live:
             k = o.get("channel", "site")
