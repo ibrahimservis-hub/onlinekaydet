@@ -45,7 +45,7 @@
 .sa-liste li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.55;margin:7px 0}
 .sa-liste li:before{content:"";position:absolute;left:1px;top:3px;width:13px;height:13px;border:1.5px solid var(--an-lac);border-radius:3px;background:#fff}
 .an .sa-liste p{font-size:13.5px;color:var(--an-gri);margin-top:10px}
-.sa-kur{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.sa-kur{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:32px}
 .sa-kur b{font-size:16px;color:var(--an-lac)}
 .an .sa-cip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .sa-cip span{font-size:14px;padding:6px 11px;border:1px solid var(--an-cizgi);border-radius:999px;background:#fff;color:var(--an-yazi)}

@@ -95,7 +95,7 @@ def oku(dosya):
     d['nd_bas'] = temiz(bul(r'<h2>(.*?)</h2>', nd))
     d['nd_lead'] = temiz(bul(r'<p class="lead">(.*?)</p>', nd))
     d['tablo'] = [(temiz(a), temiz(b), temiz(c)) for a, b, c in
-                  re.findall(r'<tr><th>(.*?)</th><td>(.*?)</td><td>(.*?)</td></tr>', nd)]
+                  re.findall(r'<tr><th>((?:(?!</tr>).)*?)</th><td>(.*?)</td><td>(.*?)</td></tr>', nd)]
     # nasıl geliştirir
     ig = bolum(m, 'id="isinizi-gelistirin"')
     d['ig_bas'] = temiz(bul(r'<h2>(.*?)</h2>', ig))
@@ -247,10 +247,11 @@ def kur(d, fotolar, son, adlar):
         if d['kart']:
             ek += (f'<div class="sa-liste"><b>{e(d["kart_ad"])}</b><ul>' + ''.join(f'<li>{e(x)}</li>' for x in d['kart']) +
                    '</ul><p>Maddeleri ayarlardan değiştirebilirsiniz.</p></div>')
-        if d['kur']:
+        kurlar = [(b, xs) for b, xs in d['kur'] if not (d['kart'] and 'kontrol' in b.lower())]
+        if kurlar:
             ek += '<div class="sa-kur">' + ''.join(
                 f'<div><b>{e(b)}</b><p class="sa-cip">' + ''.join(f'<span>{e(x)}</span>' for x in xs) + '</p></div>'
-                for b, xs in d['kur']) + '</div>'
+                for b, xs in kurlar) + '</div>'
         lead = f'<p>{e(d["ka_lead"])}</p>' if d['ka_lead'] else ''
         p.append(f'<section class="an-bol"><div class="an-w"><div class="an-bas"><h2>{e(bas)}</h2>{lead}</div>{akis}{ek}</div></section>')
     # fotoğraf çifti
