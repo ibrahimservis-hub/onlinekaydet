@@ -473,7 +473,7 @@ def register(api_router, db, deps):
         im = {}
         for th_, mp in _son6((x.get("imgmap") or {})):
             if isinstance(mp, dict) and len(im) <= 5:
-                im[_t(th_, 60)] = {str(p): str(v) for p, v in list(mp.items())[:200] if str(p).isdigit() and re.fullmatch(r"[a-f0-9]{16}", str(v))}
+                im[_t(th_, 60)] = {str(p): str(v) for p, v in list(mp.items())[:200] if (str(p).isdigit() or re.fullmatch(r"im\d?", str(p))) and re.fullmatch(r"[a-f0-9]{16}", str(v))}
         out["imgmap"] = im
         out["hidden_pages"] = [_t(v, 60) for v in (x.get("hidden_pages") or [])[:60]]
         mn = x.get("menu") or {}
@@ -761,7 +761,8 @@ def register(api_router, db, deps):
         if not ctx:
             raise HTTPException(400, "Önce bir tema seçin")
         cur = (ctx["p"].get("imgmap") or {}).get(ctx["th"]["slug"], {}) or {}
-        return {"images": [{"pid": p, "thumb": "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=400" % (p, p), "k": cur.get(p, "")} for p in sitegen.theme_image_ids(raw_theme(ctx["th"]["slug"]))]}
+        raw = raw_theme(ctx["th"]["slug"])
+        return {"images": [{"pid": p, "thumb": sitegen.img_thumb(p, raw), "k": cur.get(p, "")} for p in sitegen.theme_image_ids(raw)]}
 
     @api_router.get("/site/block-images")
     async def block_images(name: str, _: dict = Depends(require_admin)):
@@ -774,7 +775,8 @@ def register(api_router, db, deps):
         if name not in org:
             raise HTTPException(404, "Bölüm yok")
         cur = ((ctx["p"].get("imgedits") or {}).get(ctx["th"]["slug"], {}) or {}).get(name, {})
-        return {"images": [dict(x, thumb="https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=400" % (x["pid"], x["pid"]), k=cur.get(str(x["i"]), "")) for x in sitegen.block_images(org[name])],
+        _raw = raw_theme(ctx["th"]["slug"])
+        return {"images": [dict(x, thumb=sitegen.img_thumb(x["pid"], _raw), k=cur.get(str(x["i"]), "")) for x in sitegen.block_images(org[name])],
                 "adds": [{"i": int(i), "k": v} for i, v in sorted(cur.items(), key=lambda z: int(z[0])) if str(i).isdigit() and int(i) >= sitegen.ADD_BASE], "base": sitegen.ADD_BASE}
 
     @api_router.get("/site/preview")

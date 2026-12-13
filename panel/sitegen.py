@@ -535,6 +535,9 @@ def apply_profile(raw, th, ctx):
         out = out.replace("</head>", '<style id="okek-css">%s</style></head>' % ctx.get("tema_ek_css", ""), 1)
     imap = (ctx["p"].get("imgmap") or {}).get(ctx["th"]["slug"], {}) if ctx.get("th") else {}
     if imap:
+        _iv = imvar_css(imap, ctx["img"])
+        if _iv:
+            out = out.replace("</head>", _iv + "</head>", 1) if "</head>" in out else _iv + out
         reg_ = ctx.setdefault("_oki", {})
         for pid, k in imap.items():
             u = ctx["img"](k)
@@ -703,8 +706,12 @@ def apply_layout(blocks, ctx):
     return top + mid + bot
 
 
+_BIVAR = re.compile(r"--bi:\s*var\(--(im\d?)\)")
+
+
 def img_nodes(soup):
-    """Temadaki değiştirilebilir resimler: <img data-i=ID> ve arka planı data-p=ID olan öğeler (belge sırasıyla)."""
+    """Temadaki değiştirilebilir resimler: <img data-i=ID> ve arka planı data-p=ID olan öğeler (belge sırasıyla);
+    ardından tema resmini değişkenle kullanan öğeler (style="--bi:var(--im2)"). Bunlar sona eklenir ki eski kayıtların sırası kaymasın."""
     out = []
     for el in soup.find_all(True):
         if el.name == "img" and str(el.get("data-i") or "").isdigit():
@@ -713,13 +720,56 @@ def img_nodes(soup):
             if any(c.name == "img" and c.get("data-i") == el.get("data-p") for c in el.find_all("img")):
                 continue                            # <a data-p=X><img data-i=X>: tek resim sayılır (görünen <img>)
             out.append(el)
+    out += [el for el in soup.find_all(style=_BIVAR) if not str(el.get("data-p") or "").isdigit()]
+    # elle yapılmış temalarda işaretsiz stok fotoğraflar: <img src=".../photos/ID/..."> ve satır içi arka plan resmi
+    _var = {id(e) for e in out}
+    out += [el for el in soup.find_all(True) if id(el) not in _var and not el.get("data-i") and not el.get("data-p") and _pxid(el)]
     return out
+
+
+_PXURL = re.compile(r"images\.pexels\.com/photos/(\d{4,10})/")
+
+
+def _pxid(el):
+    if el.name == "img":
+        m = _PXURL.search(str(el.get("src") or ""))
+    else:
+        st = str(el.get("style") or "")
+        m = _PXURL.search(st) if "url(" in st else None
+    return m.group(1) if m else ""
+
+
+def _pid(el):
+    v = el.get("data-i") or el.get("data-p")
+    if v:
+        return str(v)
+    m = _BIVAR.search(str(el.get("style") or ""))
+    return m.group(1) if m else _pxid(el)
 
 
 def block_images(html):
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
-    return [{"i": i, "pid": str(el.get("data-i") or el.get("data-p")), "tag": el.name} for i, el in enumerate(img_nodes(soup))]
+    return [{"i": i, "pid": _pid(el), "tag": el.name} for i, el in enumerate(img_nodes(soup))]
+
+
+def img_thumb(pid, raw=""):
+    """Düzenleyicide gösterilecek küçük resim: stok fotoğraf kimliği ya da temanın kendi resim değişkeni (--im, --im2, --im3)."""
+    if str(pid).isdigit():
+        return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=400" % (pid, pid)
+    m = re.search(r"--%s:url\(([^)]*)\)" % re.escape(str(pid)), raw or "")
+    return m.group(1).strip("'\"") if m else ""
+
+
+def imvar_css(imap, url_of):
+    """Tema resim değişkenlerinin (--im…) firmanın yüklediği resimle değiştirilmesi."""
+    d = []
+    for pid, k in (imap or {}).items():
+        if re.fullmatch(r"im\d?", str(pid)):
+            u = url_of(k)
+            if u:
+                d.append('--%s:url("%s")!important' % (pid, u.replace('"', "%22")))
+    return ('<style id="ok-imvar">:root{%s}</style>' % ";".join(d)) if d else ""
 
 
 ADD_BASE = 1000
@@ -746,7 +796,12 @@ def edit_imgs(html, ed, url_of, reg=None):
         if not url:
             continue
         uid = "u" + str(v)
-        if el.name == "img" and el.get("data-i"):
+        if el.name == "img" and not el.get("data-i"):          # işaretsiz stok fotoğraf
+            el["src"] = url
+            el["data-i"] = uid
+            if el.get("srcset"):
+                del el["srcset"]
+        elif el.name == "img" and el.get("data-i"):
             old_id = el.get("data-i")
             el["src"] = url
             el["data-i"] = uid
@@ -756,6 +811,9 @@ def edit_imgs(html, ed, url_of, reg=None):
                     par["data-p"] = uid
                     break
                 par = par.parent
+        elif _BIVAR.search(str(el.get("style") or "")):            # tema resim değişkeni: yalnız bu öğede değişir
+            el["style"] = _BIVAR.sub('--bi:url("%s")' % url.replace('"', "%22"), str(el["style"]))
+            el["data-p"] = uid
         else:
             st = str(el.get("style") or "").strip().rstrip(";")
             el["style"] = (st + ";" if st else "") + 'background-image:url("%s")' % url.replace('"', "%22")
@@ -776,7 +834,7 @@ def edit_imgs(html, ed, url_of, reg=None):
     return str(soup) if done else html
 
 
-_PXID = re.compile(r"""data-[ip]="(\d{5,10})"|\[(\d{5,10}),\s*'|PX\((\d{5,10})""")
+_PXID = re.compile(r"""data-[ip]="(\d{5,10})"|\[(\d{5,10}),\s*'|PX\((\d{5,10})|--(im\d?):url\(data:""")
 
 
 def theme_image_ids(raw):
