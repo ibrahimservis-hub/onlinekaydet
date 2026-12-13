@@ -40,11 +40,14 @@ def run(d, meta):
     n = 0
     for f in sorted(os.listdir(d)):
         slug = f[:-5]
-        if not f.endswith('.html') or re.match(r'n\d\d-', f) or slug not in meta:
+        if not f.endswith('.html') or re.match(r'n\d+-', f) or slug not in meta:
             continue
         p = os.path.join(d, f)
         h = open(p, encoding='utf-8').read()
-        new, ok = patch(h, meta[slug])
+        try:
+            new, ok = patch(h, meta[slug])
+        except ValueError:                       # beklenen işaret yoksa (farklı üreticinin teması) dokunma
+            continue
         if ok:
             open(p, 'w', encoding='utf-8').write(new); n += 1
     return n

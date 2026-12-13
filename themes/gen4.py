@@ -161,8 +161,12 @@ def main():
     for p in (os.path.join(APP, 'themes.json'), os.path.join(HERE, '..', 'site', 'themes.json')):
         if not os.path.isfile(p):
             continue
-        cur = [t for t in json.load(open(p, encoding='utf-8')) if t['sector'] not in NEW]
-        json.dump(cur + themes, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+        # yalnız bu üreticinin yazdığı temalar (nNN-...) yenilenir; aynı sektördeki el yapımı c/k temaları korunur, sıra bozulmaz
+        yeni = {t['slug']: t for t in themes}
+        cur = [t for t in json.load(open(p, encoding='utf-8')) if not (re.match(r'n\d+-', t['slug']) and t['slug'] not in yeni)]
+        var = {t['slug'] for t in cur}
+        cur = [yeni.get(t['slug'], t) for t in cur] + [t for t in themes if t['slug'] not in var]
+        json.dump(cur, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
     try:
         import patch_old
         meta = {t['slug']: t['sector'] for t in json.load(open(os.path.join(APP, 'themes.json'), encoding='utf-8'))}
