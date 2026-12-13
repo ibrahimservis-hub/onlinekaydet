@@ -11,10 +11,12 @@
 .an-adim .sa-cozum:before{content:"Panelde: ";color:var(--an-tur);font-weight:700}
 
 .sa-tablo{overflow-x:auto;background:#fff;border:1px solid var(--an-cizgi);border-radius:10px}
-.sa-tablo table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:620px}
-.sa-tablo th,.sa-tablo td{text-align:left;padding:15px 20px;border-top:1px solid var(--an-cizgi);vertical-align:top;line-height:1.5}
-.sa-tablo thead th{border-top:0;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--an-gri);background:#fbfbfc}
+.sa-tablo table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:620px;margin:0;border:0;border-radius:0;table-layout:auto;background:#fff}
+.sa-tablo thead th{position:static!important;letter-spacing:0;line-height:1.4;text-align:left;text-transform:none;border-bottom:0;width:auto}
+.sa-tablo th,.sa-tablo td{text-align:left;border-left:0;padding:15px 20px;border-top:1px solid var(--an-cizgi);vertical-align:top;line-height:1.5}
+.sa-tablo thead th{border-top:0;padding:13px 20px!important;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--an-gri);background:#fbfbfc}
 .sa-tablo thead th:last-child{color:var(--an-lac)}
+.sa-tablo thead th:first-child{width:24%}
 .sa-tablo tbody th{font-weight:600;color:var(--an-lac);width:24%}
 .sa-tablo tbody td{color:var(--an-gri);width:38%}
 .sa-tablo tbody td:last-child{color:var(--an-yazi)}
@@ -73,10 +75,10 @@
  .sa-ikili{padding-bottom:56px}
  .sa-ikili .an-w>div{gap:10px}
  .sa-tablo table{font-size:14.5px;min-width:0}
- .sa-tablo thead{display:none}
+ .sa-tablo thead{display:none!important}
  .sa-tablo tr{display:block;padding:14px 16px;border-top:1px solid var(--an-cizgi)}
  .sa-tablo tbody tr:first-child{border-top:0}
- .sa-tablo th,.sa-tablo td{display:block;border:0;padding:3px 0;width:auto!important}
+ .sa-tablo tbody th,.sa-tablo tbody td{display:block;border:0;padding:3px 0!important;width:auto!important}
  .sa-tablo td:before{display:block;font-size:12px;font-weight:700;color:var(--an-gri);margin-top:6px}
  .sa-tablo td:nth-of-type(1):before{content:"Şimdi"}
  .sa-tablo td:nth-of-type(2):before{content:"OnlineKaydet ile";color:var(--an-lac)}

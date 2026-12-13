@@ -19,6 +19,10 @@ SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 ISARET = '<!--sektor-ana-->'
 SATIS = {'eticaret', 'market', 'tekstil'}
 YEMEK = {'lokanta', 'pastane', 'catering'}
+SON = '''<section class="an-son"><div class="an-w">
+<div><h2>Önce kendiniz bakın.</h2><p>Örnek hesapta bütün ekranlar dolu gelir; bir şey kurmanız gerekmez. Sorunuz olursa bize yazmanız yeterli.</p></div>
+<div class="an-btns"><a class="an-btn dolu" href="/demo.html">Örnek hesabı açın</a><a class="an-btn bos" href="/iletisim.html">Bize yazın</a></div>
+</div></section>'''
 YEDEK = ['eticaret', 'market', 'tekstil', 'kuyumcu-saat', 'cicekci', 'kuafor', 'oto-servis', 'dis-klinigi', 'klima', 'lokanta', 'nakliye', 'dil-okulu']
 
 
@@ -313,10 +317,7 @@ def main():
         adlar[d['slug']] = d['ad']
         if d['foto']:
             fotolar[d['slug']] = (d['foto'], d['foto_alt'])
-    kua = open(os.path.join(SITE, 'sektor-kuafor.html'), encoding='utf-8').read()
-    son = bul(r'(<section class="son" id="teklif">.*?</section>)', kua)
-    if not son:
-        sys.exit('son bölümü bulunamadı (sektor-kuafor işlenmiş olabilir); önce git checkout ile geri alın')
+    son = SON
     sayi = 0
     for f in dosyalar:
         if f not in veri:
