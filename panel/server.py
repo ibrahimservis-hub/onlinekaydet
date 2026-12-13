@@ -3073,6 +3073,17 @@ async def yp_firma_logo(slug: str):
         return _R(status_code=404)
     return FileResponse(f, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
 
+@app.get("/salon/font/{ad}.woff2", include_in_schema=False)
+async def yp_font(ad: str):
+    """Panellerin kendi sunucumuzdan gelen yazı tipi (IBM Plex). Yalnız panel/fonts içindeki adlar."""
+    from fastapi.responses import FileResponse, Response as _R
+    if not re.fullmatch(r"plex-(sans|mono)-latin(-ext)?-[4-7]00", ad):
+        return _R(status_code=404)
+    f = Path(__file__).resolve().parent / "fonts" / (ad + ".woff2")
+    if not f.is_file():
+        return _R(status_code=404)
+    return FileResponse(f, media_type="font/woff2", headers={"Cache-Control": "public, max-age=31536000, immutable", "Access-Control-Allow-Origin": "*"})
+
 @app.get("/salon/logo/{rest:path}", include_in_schema=False)
 async def yp_firma_logo_yok(rest: str):
     """Geçersiz logo adresi (alt klasör, kaçış karakteri vb.): 404; genel yönlendirmeye düşmez."""
