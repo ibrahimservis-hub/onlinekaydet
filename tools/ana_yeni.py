@@ -108,14 +108,40 @@ def sahne_html():
     return "\n".join(t)
 
 
+TR = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+
+
+def sektorler():
+    """site/sektor-*.html dosyalarından (slug, ad) listesi; ad sayfa başlığından alınır."""
+    out = []
+    for f in sorted((KOK / "site").glob("sektor-*.html")):
+        bas = re.search(r"<title>(.*?)</title>", f.read_text(encoding="utf-8")[:20000], re.S)
+        if not bas:
+            continue
+        ad = bas.group(1).split("|")[0].strip()
+        kes = [ad.find(a) for a in (" İçin ", " Web Sitesi", " Takip", " Randevu", " Rezervasyon", " Sipariş", " Programı", ":") if a in ad]
+        if kes:
+            ad = ad[:min(kes)].strip()
+        out.append((f.stem[7:], ad))
+    out.sort(key=lambda x: x[1].replace("&amp;", "&").translate(TR).lower())
+    return out
+
+
+def secim_html():
+    sec = "".join('<option value="%s">%s</option>' % (s, a) for s, a in sektorler())
+    return ('<form class="ay-sec" action="/tum-sektorler.html" data-ay-sec>'
+            '<label for="ay-sec-s">Hangi işi yapıyorsunuz?</label>'
+            '<div class="ay-sec-s"><select id="ay-sec-s" name="s" required>'
+            '<option value="">Sektörünüzü seçin</option>' + sec + '</select>'
+            '<button class="ay-btn dolu" type="submit">Size göre hazırlanan sayfa</button></div>'
+            '<small>Kayıt formları, ekranlar ve site teması seçtiğiniz işe göre gelir. Bilgi istemiyoruz.</small>'
+            '</form>')
+
+
 def arka_html():
-    t = ['<div class="ay-arka">']
-    for n, (k, ad, fid, falt, *_r) in enumerate(SAHNE):
-        ilk = n == 0
-        t.append('<img data-k="%s" src="%s" width="1600" height="1067" alt="%s" %s decoding="async"%s>'
-                 % (k, px(fid, 1600), falt, 'fetchpriority="high"' if ilk else 'loading="lazy"', "" if ilk else " hidden"))
-    t.append('</div>')
-    return "\n".join(t)
+    k = SAHNE[0]
+    return ('<div class="ay-arka"><img src="%s" width="1600" height="1067" alt="%s" fetchpriority="high" decoding="async"></div>'
+            % (px(k[2], 1600), k[3]))
 
 
 def gun_html():
@@ -169,15 +195,22 @@ def giris_html():
             '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
             '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
             '<p class="ay-acik">Müşteri kaydından tahsilata kadar her işi aynı yerden yürütün. Sitenizden gelen randevu ve siparişler de bu panele düşer.</p>\n'
-            '<div class="ay-btns"><a class="ay-btn dolu" href="/demo.html">Örnek hesabı açın</a><a class="ay-btn bos" href="/fiyatlar.html">Paketleri inceleyin</a></div>\n'
-            '<p class="ay-not"><span>İlk 6 ay ücretsiz</span><span>Kurulum ücreti yok</span><span>Kart bilgisi istenmez</span></p>\n'
-            '</div>\n' + sahne_html() + '\n</div>\n'
+            '<ul class="ay-tik"><li>İlk 6 ay ücretsiz</li><li>Kurulum ücreti yok</li><li>Kart bilgisi istenmez</li></ul>\n'
+            + secim_html() + '\n'
+            '<p class="ay-ikinci"><a href="/demo.html">Örnek hesabı açın</a><a href="/fiyatlar.html">Paketleri inceleyin</a></p>\n'
+            '</div>\n'
+            '<div class="ay-rozet" aria-hidden="true"><span>İlk</span><b>6 ay</b><span>ücretsiz</span></div>\n'
+            '</div>\n'
             '<div class="ay-w"><div class="ay-olgu"><ul>'
             '<li><b>78</b><span>sektör için ayrı terimler ve ekranlar</span></li>'
             '<li><b>550</b><span>web siteniz için hazır tema</span></li>'
             '<li><b>17</b><span>hazır rapor, Excel çıktısıyla</span></li>'
             '<li><b>3</b><span>pazaryeri bağlı: Trendyol, Hepsiburada, N11</span></li>'
-            '</ul></div></div>\n</section>')
+            '</ul></div></div>\n</section>\n'
+            '<section class="ay-bol ay-ornek" aria-labelledby="ay-ornek-b"><div class="ay-w ay-ornek-g">\n'
+            '<div class="ay-bas"><div><span class="ay-et">Sektöre göre</span><h2 id="ay-ornek-b" style="margin-top:14px">Panel ve siteniz, işinize göre.</h2>'
+            '<p>Bir sektör seçin: solda panelden bir ekran, sağda o işe hazırlanmış sitenin telefondaki hali.</p></div></div>\n'
+            + sahne_html() + '\n</div></section>')
 
 
 ADIM_FIYAT_SSS_SON = '''<section class="ay-bol ay-fotobant" aria-labelledby="ay-adim-b">
@@ -223,11 +256,12 @@ def betik():
             'var s=document.querySelector("[data-ay-sahne]");if(s){var bs=s.querySelectorAll("[role=tab]"),alt=s.querySelector(".ay-sh-alt");'
             'function sec(b,f){bs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;'
             'var p=document.getElementById(x.getAttribute("aria-controls"));if(on){p.hidden=false;p.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})}else{p.hidden=true}});'
-            'var k=b.id.slice(6);document.querySelectorAll(".ay-arka img").forEach(function(i){var on=i.dataset.k==k;if(on){i.loading="eager";i.hidden=false}else i.hidden=true});alt.innerHTML=A[k];if(f)b.focus()}'
+            'alt.innerHTML=A[b.id.slice(6)];if(f)b.focus()}'
             'bs.forEach(function(b,i){b.addEventListener("click",function(){sec(b)});b.addEventListener("keydown",function(e){var j=e.key=="ArrowRight"?i+1:e.key=="ArrowLeft"?i-1:-1;if(j<0&&e.key!="ArrowLeft")return;e.preventDefault();sec(bs[(j+bs.length)%bs.length],1)})})}'
             'var g=document.querySelector("[data-ay-gun]");if(g){g.querySelectorAll("li").forEach(function(l){l.querySelector("button").addEventListener("click",function(){'
             'g.querySelectorAll("li").forEach(function(x){var on=x===l;if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");'
             'var f=document.getElementById("ay-"+x.dataset.g);if(f)f.hidden=!on})})})}'
+            'var sf=document.querySelector("[data-ay-sec]");if(sf)sf.addEventListener("submit",function(e){var v=sf.querySelector("select").value;if(v){e.preventDefault();location.href="/sektor-"+v+".html"}});'
             '})();</script>')
 
 
