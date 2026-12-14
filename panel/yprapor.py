@@ -194,9 +194,36 @@ def register(api_router, db, deps):
                            for g, n in GROUPS if any(r["group"] == g for r in rs)]}
 
     # ---------------------------------------------------------- hesaplar
+    SITE_DURUM = {"onaylandi": "onaylandi", "hazirlaniyor": "hazirlaniyor", "kargoda": "kargoda", "teslim_edildi": "teslim"}
+
+    async def site_siparisleri(a, b):
+        """Sitenin mağazasından (/magaza) gelen siparişler: rapor biçimine çevrilir. Ödemesi beklenen ve iptal
+        edilenler satış sayılmaz; pazaryeri siparişleri zaten panel siparişlerinde olduğu için alınmaz."""
+        rows = await db.shop_orders.find({"created_at": {"$gte": a, "$lte": b + "T99"}, "status": {"$in": list(SITE_DURUM)},
+                                          "external": {"$ne": True}, "source": {"$in": [None, "", "site"]}}, {"_id": 0}).to_list(20000)
+        if not rows:
+            return []
+        pids = list({i.get("product_id") for o in rows for i in (o.get("items") or []) if i.get("product_id")})
+        pm = {p["id"]: p async for p in db.shop_products.find({"id": {"$in": pids}}, {"_id": 0, "id": 1, "cost": 1, "kdv": 1})}
+        out = []
+        for o in rows:
+            its = []
+            for i in o.get("items") or []:
+                p = pm.get(i.get("product_id")) or {}
+                its.append({"name": i.get("name", ""), "qty": int(i.get("qty") or 1), "price": _n(i.get("price")),
+                            "cost": _n(p.get("cost")), "vat": _n(p.get("kdv"), 20.0), "pid": i.get("product_id", "")})
+            out.append({"no": o.get("order_no", ""), "at": str(o.get("created_at") or "")[:19], "channel": "site", "comm": 0.0,
+                        "status": SITE_DURUM.get(o.get("status"), "onaylandi"), "customer": o.get("customer") or {},
+                        "items": its, "total": _n(o.get("total")), "ship_cost": 0.0, "kaynak": "site"})
+        return out
+
     async def siparisler(a, b):
         rows = await db.yp_orders.find({"at": {"$gte": a, "$lte": b + "T99"}}, {"_id": 0}).to_list(20000)
-        return [o for o in rows if o.get("status") != "iptal"]
+        try:
+            site = await site_siparisleri(a, b)
+        except Exception:                                          # noqa: BLE001
+            site = []
+        return [o for o in rows if o.get("status") != "iptal"] + site
 
     async def hesap(rid, a, b, lim=None):
         import siparis as S
@@ -331,6 +358,9 @@ def register(api_router, db, deps):
             tum = await db.bookings.find({}, {"_id": 0, "phone": 1, "date": 1, "stage": 1}).to_list(50000)
             tum += [{"phone": (o.get("customer") or {}).get("phone"), "date": str(o.get("at"))[:10], "stage": "tamamlandi"}
                     for o in await db.yp_orders.find({}, {"_id": 0, "customer": 1, "at": 1}).to_list(20000)]
+            tum += [{"phone": (o.get("customer") or {}).get("phone"), "date": str(o.get("created_at"))[:10], "stage": "tamamlandi"}
+                    for o in await db.shop_orders.find({"status": {"$in": list(SITE_DURUM)}, "external": {"$ne": True}},
+                                                       {"_id": 0, "customer": 1, "created_at": 1}).to_list(20000)]
             for x in sorted(tum, key=lambda r: r.get("date") or ""):
                 if x.get("phone") and x.get("stage") not in ("iptal", "talep"):
                     ilk.setdefault(x["phone"], x.get("date") or "")

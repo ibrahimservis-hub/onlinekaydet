@@ -519,6 +519,13 @@ def register(api_router, db, deps):
         return view({**old, **st, "payments": (old.get("payments") or []) + [pay]})
 
     # ------------------------------------------------------------------ kasa
+    SISTEM_MESAJ = ("Bu kayıt siparişten kendiliğinden yazıldı; tutarı siparişle bağlı. Düzeltmek için siparişi iptal edin "
+                    "ya da iade açın, kasaya ters kayıt kendiliğinden yazılır. Yalnız ödeme şeklini değiştirebilirsiniz.")
+
+    def _sistem_kaydi(c):
+        k = str(c.get("kind") or "")
+        return k in ("siparis", "eticaret") or k.endswith("_iade")
+
     @api_router.get("/yp/cash")
     async def cash(a: str, b: str = "", _: dict = Depends(adm)):
         a = _day(a)
@@ -586,6 +593,12 @@ def register(api_router, db, deps):
             raise HTTPException(404, "Kayıt bulunamadı")
         await need_open(c["at"][:10])
         m = payload.get("method") if payload.get("method") in METHODS else c["method"]
+        if _sistem_kaydi(c):                                                    # sipariş/iade kaydı: tutar siparişten gelir, yalnız ödeme şekli düzeltilir
+            if ("amount" in payload and abs(_num(payload.get("amount")) - float(c.get("amount") or 0)) > 0.001) or \
+                    ("type" in payload and (payload.get("type") == "out") != (c.get("type") == "out")):
+                raise HTTPException(422, SISTEM_MESAJ)
+            await db.yp_cash.update_one({"id": cid}, {"$set": {"method": m}})
+            return {"ok": True}
         if c.get("kind") == "randevu":                                           # randevu ödemesi: tutar kalan borç sınırı içinde değişir, randevu da güncellenir
             b = await db.bookings.find_one({"id": c.get("ref")}, {"_id": 0})
             amt = _num(payload.get("amount")) if "amount" in payload else c["amount"]
@@ -646,6 +659,8 @@ def register(api_router, db, deps):
         if not c:
             raise HTTPException(404, "Kayıt bulunamadı")
         await need_open(c["at"][:10])
+        if _sistem_kaydi(c):
+            raise HTTPException(409, SISTEM_MESAJ)
         if c.get("kind") == "randevu":                                           # ödeme randevudan da düşer
             b = await db.bookings.find_one({"id": c.get("ref")}, {"_id": 0})
             if b:
