@@ -11,8 +11,10 @@ import sys
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "1"
+CSS_V = "2"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -140,8 +142,8 @@ def secim_html():
 
 def arka_html():
     k = SAHNE[0]
-    return ('<div class="ay-arka"><img src="%s" width="1600" height="1067" alt="%s" fetchpriority="high" decoding="async"></div>'
-            % (px(k[2], 1600), k[3]))
+    return ('<div class="ay-arka"><img src="%s" width="1600" height="1067" alt="%s" fetchpriority="high" decoding="async">%s</div>'
+            % (px(k[2], 1600), k[3], C.video_html()))
 
 
 def gun_html():
@@ -168,8 +170,10 @@ def sektor_html():
     li = []
     for n, (slug, fid, alt, ad, acik) in enumerate(SEKTOR):
         w = 1000 if n == 0 else 600
-        li.append('<li><a href="/sektor-%s.html"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><b>%s</b><span>%s</span></a></li>'
-                  % (slug, px(fid, w), w, w * 2 // 3, alt, ad, acik))
+        vid = C.MOZAIK_VIDEO.get(slug)
+        vh = ('<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="%s"></video>' % vid) if vid else ""
+        li.append('<li><a href="/sektor-%s.html"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">%s<b>%s</b><span>%s</span></a></li>'
+                  % (slug, px(fid, w), w, w * 2 // 3, alt, vh, ad, acik))
     return ('<section class="ay-bol" aria-labelledby="ay-sek-b"><div class="ay-w">\n'
             '<div class="ay-bas"><div><span class="ay-et">Sektörler</span><h2 id="ay-sek-b" style="margin-top:14px">Hangi işi yapıyorsunuz?</h2>'
             '<p>Panel, işinizin kendi diliyle açılır. Kuaförde uzman ve hizmet, serviste cihaz ve usta, lokantada masa ve menü görürsünüz.</p></div>'
@@ -180,7 +184,7 @@ def sektor_html():
 def modul_html():
     li = []
     for n, (href, ad, acik) in enumerate(MODUL, 1):
-        li.append('<li><a href="%s"><i>%02d</i><b>%s</b>%s<span>%s</span></a></li>' % (href, n, ad, OK, acik))
+        li.append('<li><a href="%s"><i>%s</i><b>%s</b>%s<span>%s</span></a></li>' % (href, C.ikon(C.MODUL_IKON[n - 1]), ad, OK, acik))
     return ('<section class="ay-bol" aria-labelledby="ay-mod-b"><div class="ay-w">\n'
             '<div class="ay-bas"><div><span class="ay-et">Panelde neler var</span><h2 id="ay-mod-b" style="margin-top:14px">Bir hesap, on bölüm.</h2>'
             '<p>Hepsi aynı müşteri kaydını kullanır. Bir yerde girdiğiniz bilgi öbür bölümlerde de hazırdır.</p></div>'
@@ -199,14 +203,14 @@ def giris_html():
             + secim_html() + '\n'
             '<p class="ay-ikinci"><a href="/demo.html">Örnek hesabı açın</a><a href="/fiyatlar.html">Paketleri inceleyin</a></p>\n'
             '</div>\n'
-            '<div class="ay-rozet" aria-hidden="true"><span>İlk</span><b>6 ay</b><span>ücretsiz</span></div>\n'
+            '<div class="ay-giris-s">' + C.rozet_html() + C.canli_html() + '</div>\n'
             '</div>\n'
             '<div class="ay-w"><div class="ay-olgu"><ul>'
-            '<li><b>78</b><span>sektör için ayrı terimler ve ekranlar</span></li>'
-            '<li><b>550</b><span>web siteniz için hazır tema</span></li>'
-            '<li><b>17</b><span>hazır rapor, Excel çıktısıyla</span></li>'
-            '<li><b>3</b><span>pazaryeri bağlı: Trendyol, Hepsiburada, N11</span></li>'
-            '</ul></div></div>\n</section>\n'
+            '<li><b data-n="78">78</b><span>sektör için ayrı terimler ve ekranlar</span></li>'
+            '<li><b data-n="550">550</b><span>web siteniz için hazır tema</span></li>'
+            '<li><b data-n="17">17</b><span>hazır rapor, Excel çıktısıyla</span></li>'
+            '<li><b data-n="3">3</b><span>pazaryeri bağlı: Trendyol, Hepsiburada, N11</span></li>'
+            '</ul></div></div>\n</section>\n' + C.serit_html([a for _s, a in sektorler()]) + '\n'
             '<section class="ay-bol ay-ornek" aria-labelledby="ay-ornek-b"><div class="ay-w ay-ornek-g">\n'
             '<div class="ay-bas"><div><span class="ay-et">Sektöre göre</span><h2 id="ay-ornek-b" style="margin-top:14px">Panel ve siteniz, işinize göre.</h2>'
             '<p>Bir sektör seçin: solda panelden bir ekran, sağda o işe hazırlanmış sitenin telefondaki hali.</p></div></div>\n'
@@ -262,7 +266,7 @@ def betik():
             'g.querySelectorAll("li").forEach(function(x){var on=x===l;if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");'
             'var f=document.getElementById("ay-"+x.dataset.g);if(f)f.hidden=!on})})})}'
             'var sf=document.querySelector("[data-ay-sec]");if(sf)sf.addEventListener("submit",function(e){var v=sf.querySelector("select").value;if(v){e.preventDefault();location.href="/sektor-"+v+".html"}});'
-            '})();</script>')
+            '})();' + C.BETIK + '</script>')
 
 
 def kur(s):
@@ -278,12 +282,14 @@ def kur(s):
             + betik() + '\n')
     s = s[:i] + main + s[j:]
     # baş kısmı
+    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/ana-canli\.css[^"]*">', '', s)
     s = re.sub(r'<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/inter-latin-wght\.woff2" crossorigin>\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/v9/yazi\.css[^"]*">\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/v9/ana-(dogal|yeni)\.css[^"]*">',
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n'
-               '<link rel="stylesheet" href="/v9/ana-yeni.css?v=' + CSS_V + '">', s, count=1)
+               '<link rel="stylesheet" href="/v9/ana-yeni.css?v=' + CSS_V + '">\n'
+               '<link rel="stylesheet" href="/v9/ana-canli.css?v=' + CSS_V + '">', s, count=1)
     s = re.sub(r'(<link rel="preload" as="font"[^>]+archivo[^>]+>\n<link rel="preload" as="font"[^>]+plex-latin[^>]+>\n)+',
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
