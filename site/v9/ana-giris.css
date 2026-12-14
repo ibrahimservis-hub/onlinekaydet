@@ -59,9 +59,9 @@ html body main.ay .ay-kamp .ay-rozet>span{font:600 12px/1 var(--ay-m)!important;
 .ay-kk b{display:block;font:700 15px/1.25 var(--ay-d)!important;font-stretch:92%}
 .ay-kk span{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--ay-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ay-kk time{align-self:start;font:500 11px/1.4 var(--ay-m)!important;color:var(--ay-mut)}
-.ay-kk.k1{left:-34px;top:340px;animation:ay-cik .8s .9s both,ay-suz 6s 1.7s ease-in-out infinite}
+.ay-kk.k1{left:-34px;top:96px;animation:ay-cik .8s .9s both,ay-suz 6s 1.7s ease-in-out infinite}
 .ay-kk.k2{display:none}
-.ay-kk.k3{right:-24px;top:560px;animation:ay-cik .8s 1.3s both,ay-suz 6.5s 2.1s ease-in-out infinite}
+.ay-kk.k3{left:-24px;right:auto;top:650px;animation:ay-cik .8s 1.3s both,ay-suz 6.5s 2.1s ease-in-out infinite}
 .ay-kk.k2>svg{background:var(--ay-sari);color:var(--ay-ink)}
 
 /* alt: tikler ve koyu form kartı */
@@ -95,7 +95,7 @@ html body main.ay .ay-kamp .ay-olgu li:first-child{padding-left:0}
 @media (max-width:1180px){
  .ay-kamp-izgara{column-gap:28px}
  .ay-kk{width:280px}
- .ay-kk.k1{left:-16px}.ay-kk.k3{right:-8px}
+ .ay-kk.k1{left:-16px}.ay-kk.k3{left:-8px}
 }
 @media (max-width:1000px){
  html body main.ay section.ay-kamp.ay-kamp.ay-kamp{text-align:center}
@@ -115,7 +115,7 @@ html body main.ay .ay-kamp .ay-olgu li:first-child{padding-left:0}
  html body main.ay .ay-kamp .ay-olgu{padding:0 20px}
  html body main.ay .ay-kamp .ay-olgu li{padding:20px 16px 22px}
  html body main.ay .ay-kamp .ay-olgu li:nth-child(odd){padding-left:0;border-left:0}
- .ay-kk.k1{left:0;top:120px}.ay-kk.k3{right:0;top:330px}
+ .ay-kk.k1{left:0;top:400px}.ay-kk.k3{left:auto;right:0;top:150px}
  .ay-kz .h1{right:50%;margin-right:-300px;top:320px}
  .ay-kz .h2{right:50%;margin-right:-400px;top:230px}
 }
@@ -138,8 +138,8 @@ html body main.ay .ay-kamp .ay-olgu li:first-child{padding-left:0}
  .ay-kk span{font-size:12px}
  .ay-kk{width:214px;grid-template-columns:34px minmax(0,1fr)}
  .ay-kk time{display:none}
- .ay-kk.k1{left:0;top:196px}
- .ay-kk.k3{right:0;top:296px}
+ .ay-kk.k1{left:0;top:40px}
+ .ay-kk.k3{left:auto;right:0;top:256px}
  .ay-kz .h1{width:400px;height:400px;margin-right:-200px;top:330px}
  .ay-kz .h2{width:540px;height:540px;margin-right:-270px;top:260px}
  .ay-kz .h3{width:70px;height:70px;left:-14px;top:40px}
