@@ -24,9 +24,14 @@ assert mg and sf and len(mg) < len(L)
 ok += 1
 for t in sf[:12]:
     h = open(os.path.join(ROOT, "themes", "html", t["slug"] + ".html"), encoding="utf-8").read()
-    assert 'class="hr hrm"' in h and "yedek parça" not in h, t["slug"]
-    a, b = h.find('id="top2"'), h.find('id="urunler"')
-    assert 0 < a < b and not re.search(r'<section[^>]+class="sec', h[a:b]), t["slug"] + ": vitrin girişin hemen altında olmalı"
+    assert ('class="hr hrm"' in h or 'class="hr hr-' in h) and "yedek parça" not in h, t["slug"]
+    if 'class="hr hr-' in h:   # e-ticaret motoru: girişle vitrin arasında yalnız mağaza bölümleri (kategoriler) olabilir
+        a, b = h.find('class="hr hr-'), h.find('id="urunler"')
+        ara = re.findall(r'<section[^>]+class="sec[^>]*>', h[a:b])
+        assert 0 < a < b and all('data-shop' in x for x in ara), t["slug"] + ": vitrin girişin hemen altında olmalı"
+    else:
+        a, b = h.find('id="top2"'), h.find('id="urunler"')
+        assert 0 < a < b and not re.search(r'<section[^>]+class="sec', h[a:b]), t["slug"] + ": vitrin girişin hemen altında olmalı"
 ok += 1
 p = c.get("/tema-onizleme/%s.html" % sf[0]["slug"])
 assert p.status_code == 200 and 'id="hsq"' in p.text

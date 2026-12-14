@@ -6,6 +6,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gen3
 import mobil_katman
+import eshop
 from g3 import content, content_ek, tools, tools_ek, tools_cok, shop, recipes_p
 from g3.recipes import mk
 
@@ -78,7 +79,7 @@ NAMES = {
  'kuafor': ['Makas Kuaför', 'Ayna Kuaför', 'Tarak Berber', 'Lale Kuaför', 'Zarif Saç Tasarım', 'Usta Berber'],
  'nakliye': ['Güvenli Nakliyat', 'Anadolu Evden Eve', 'Hızlı Taşıma', 'Koli Nakliyat', 'Yuva Taşıma', 'Kolay Nakliyat'],
  'tekstil': ['İplik Tekstil', 'Dokuma Atölyesi', 'Mavi Konfeksiyon', 'Kumaş Dünyası', 'Ege Tekstil', 'Terzi Fabrika'],
- 'eticaret': ['Sepet Mağaza', 'Nokta Butik', 'Dükkan Online', 'Bahar Butik', 'Köşe Mağaza', 'Pazar Yeri Butik'],
+ 'eticaret': [t['name'] for t in eshop.T],
  'temizlik': ['Pırıl Temizlik', 'Berrak Temizlik', 'Tertemiz Hizmet', 'Işıltı Temizlik', 'Düzen Temizlik', 'Özen Temizlik'],
  'guzellik': ['Nilüfer Güzellik', 'Işıl Güzellik Salonu', 'Rüya Bakım Merkezi', 'Ten Estetik Salonu', 'Çiçek Güzellik', 'Sevgi Bakım'],
 }
@@ -151,7 +152,14 @@ def recipes():
 def main():
     os.makedirs(gen3.OUT, exist_ok=True)
     R = recipes(); themes = []
+    esi = 0
     for r in R:
+        if r['sector'] == 'eticaret' and esi < len(eshop.T):     # e-ticaret paketi: kendi mağaza iskeletiyle (ürün listesi, detay, sepet, ödeme)
+            html, m = eshop.build(esi); esi += 1
+            open(os.path.join(gen3.OUT, r['slug'] + '.html'), 'w', encoding='utf-8').write(html)
+            themes.append(dict(slug=r['slug'], sector=r['sector'], dark=m['dark'], accent=m['accent'], soft=m['soft'], radius=m['radius'], name=m['name'], premium=True))
+            print(f"{r['slug']:28s} {len(html) // 1024:5d} KB  e-ticaret · {m['name']}")
+            continue
         html, x = gen3.build(r)
         _ex = COK_VOCAB + (COK_NOTECH if r['sector'] not in ('telefon_tamir', 'oto_servis', 'oto_cekici') else []) if True else []
         for a, b in VOCAB_ALL + VOCAB.get(r['sector'], []) + _ex:

@@ -26,7 +26,7 @@ GIY = {
         (7, 'Gri kaban', 'dis', 3490, 0, 35114789, 'Yün karışım · S–L', '', '50% 30%', 'Geniş yakalı, uzun kaban; kışlık kombinlerin ana parçası.', 'M'),
         (8, 'Yeşil mini elbise', 'elbise', 1690, 0, 29762904, 'Krep · 34–42', 'Yeni', '50% 30%', 'Katlı etek detaylı, hafif kumaşlı elbise.', 'E'),
         (9, 'Çiçekli yazlık elbise', 'elbise', 1490, 1790, 4589213, 'Viskon · 34–42', 'İndirim', '50% 40%', 'Çiçek desenli, uzun yazlık elbise; hasır çantayla tamamlayın.', 'E'),
-        (10, 'Pembe poplin gömlek', 'elbise', 990, 0, 40226521, 'Pamuk poplin · XS–XL', '', '50% 35%', 'Ütü istemeyen poplin kumaş, geniş omuz kesimi.', 'S'),
+        (10, 'Beyaz poplin gömlek', 'elbise', 990, 0, 40226521, 'Pamuk poplin · XS–XL', '', '50% 35%', 'Ütü istemeyen poplin kumaş, geniş omuz kesimi.', 'S'),
         (11, 'Yeşil el çantası', 'aksesuar', 1890, 0, 22432991, 'Hakiki deri · tek ebat', 'Çok satan', '50% 50%', 'Geniş iç hacimli, iki saplı el çantası.', 'C'),
         (12, 'Deri sneaker', 'aksesuar', 1590, 0, 27516985, 'Hakiki deri · 36–41', '', '50% 60%', 'Hafif taban, kauçuk tutuş; her gün giyilir.', 'A'),
     ],

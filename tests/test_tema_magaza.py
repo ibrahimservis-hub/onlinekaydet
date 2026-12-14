@@ -17,16 +17,22 @@ if not os.path.isfile(TEMA):
 raw = open(TEMA, encoding="utf-8").read()
 
 # 1) saf dönüşüm: her yama tema betiğinde bulunur
-for a, b in T._YAMALAR:
-    assert a in raw, a[:60]
+ESHOP = 'class="hr hr-' in raw          # yeni e-ticaret motoru: canlı mağaza desteği betiğin içinde (window.__OKLIVE)
+if not ESHOP:
+    for a, b in T._YAMALAR:
+        assert a in raw, a[:60]
+else:
+    assert "LIVE=!!W.__OKLIVE" in raw and "okcart-live" in raw and "/magaza#sepet" in raw
 h = T.donustur(raw, [{"id": "p1", "slug": "keten-gomlek", "name": "Keten gömlek", "brand": "Atlas", "category": "Gömlek", "price": 899, "old_price": 1099,
                       "stock": 5, "images": ["/uploads/a.webp"]}], 70)
 m = re.search(r"window\.__SHOP=(\[.*?\]);", h, re.S); D = json.loads(m.group(1))
 assert D[0][1] == "Keten gömlek" and D[0][6] == "/uploads/a.webp" and D[0][7] == "keten-gomlek" and D[0][8] == "p1", D
-assert "ÜR-1001" not in h and "window.__OKLIVE=1;" in h and "okLiveAdd" in h and "/magaza/urun/" in h and "Tüm ürünleri gör (70)" in h
+assert "ÜR-1001" not in h and "window.__OKLIVE=1;" in h and "/magaza/urun/" in h
+if not ESHOP:
+    assert "okLiveAdd" in h and "Tüm ürünleri gör (70)" in h
 assert T.donustur(h, []) == h                      # ikinci kez uygulanmaz
 e = T.donustur(raw, [])
-assert "Ürünlerimiz çok yakında" in e and json.loads(re.search(r"window\.__SHOP=(\[.*?\]);", e, re.S).group(1)) == []
+assert (ESHOP or "Ürünlerimiz çok yakında" in e) and json.loads(re.search(r"window\.__SHOP=(\[.*?\]);", e, re.S).group(1)) == []
 ok += 1
 
 # 2) yayında: mağazası açık firmanın sitesi kendi ürününü gösterir
@@ -45,7 +51,7 @@ with TestClient(s.app) as c:
     assert "Örgü hırka" in names, names[:8]
     assert all(len(x) == 11 and x[8] for x in D), D[:2]
     assert "window.__OKLIVE=1;" in h
-    assert 'class="hr hrm"' in h and 'id="hsq"' in h   # mağaza girişi: arama en üstte
+    assert ('class="hr hrm"' in h or 'class="hr hr-' in h) and 'id="hsq"' in h   # mağaza girişi: arama en üstte
     ok += 1
     # mağaza kapalıyken girişteki arama kutusu kalkar
     c.put("/api/site/features", headers=H, json={"shop_enabled": False})
