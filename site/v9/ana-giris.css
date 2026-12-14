@@ -136,8 +136,10 @@ html body main.ay .ay-kamp .ay-olgu li:first-child{padding-left:0}
  .ay-kk>svg{width:34px;height:34px;padding:8px}
  .ay-kk b{font-size:13.5px!important}
  .ay-kk span{font-size:12px}
- .ay-kk.k1{left:0;top:96px}
- .ay-kk.k3{right:0;top:318px}
+ .ay-kk{width:214px;grid-template-columns:34px minmax(0,1fr)}
+ .ay-kk time{display:none}
+ .ay-kk.k1{left:0;top:196px}
+ .ay-kk.k3{right:0;top:296px}
  .ay-kz .h1{width:400px;height:400px;margin-right:-200px;top:330px}
  .ay-kz .h2{width:540px;height:540px;margin-right:-270px;top:260px}
  .ay-kz .h3{width:70px;height:70px;left:-14px;top:40px}
