@@ -3004,6 +3004,7 @@ import kategori  # kategori ağacı (ağaç, taşıma, silme+aktarma, SEO, pazar
 kategori.register(api_router, db, {"require_admin": require_admin})
 meta_capi.register(api_router, db, {"require_admin": require_admin})
 marka_seo.register(api_router, db, {"require_admin": require_admin})
+marka_seo.register_liste(api_router, db, {"require_admin": require_admin})  # tek marka listesi (ekle, ad değiştir, logo, sil)
 musteri_mail.register(api_router, db, {"require_admin": require_admin})
 import pazaryeri  # pazaryeri eşleştirme ve stok senkronu
 pazaryeri.register(api_router, db, {"require_admin": require_admin, "channel_push": None})
