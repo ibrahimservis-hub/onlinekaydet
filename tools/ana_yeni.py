@@ -219,7 +219,7 @@ def giris_html():
             '<div class="ay-kamp-sahne" aria-hidden="true">'
             '<div class="ay-kamp-disk"></div>'
             '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kadin-k.webp">'
-            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp" width="982" height="943" alt="" fetchpriority="high" decoding="async"></picture>'
+            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp" width="982" height="983" alt="" fetchpriority="high" decoding="async"></picture>'
             + C.rozet_html() + kamp_kart(0, "k1") + kamp_kart(2, "k2") + kamp_kart(1, "k3") +
             '</div>\n'
             '</div>\n'
