@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "4"
+CSS_V = "5"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -323,6 +323,8 @@ def ust_kur(s):
                   '<a class="uw-logo" href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-acik-s.png"', 1)
     s = s.replace('<div class="uw-sh-top"><a href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-renkli-s.png"',
                   '<div class="uw-sh-top"><a href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-acik-s.png"', 1)
+    s = s.replace('<a class="ft-logo" href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-renkli-s.png"',
+                  '<a class="ft-logo" href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-acik-s.png"', 1)
     if '<!--mbn-->' in s:
         s = re.sub(r'<!--mbn-->.*?<!--/mbn-->', lambda m: MBN, s, count=1, flags=re.S)
     else:
