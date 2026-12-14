@@ -2261,7 +2261,8 @@ html body main.ay .ay-kamp h1{color:#fff;font-size:clamp(40px,5.2vw,78px);margin
 @keyframes ay-suz2{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(-14px) rotate(45deg)}}
 
 /* sahne: disk, kişi, rozet, kartlar */
-.ay-kamp-sahne{position:relative;z-index:2;width:min(1080px,100%);height:560px;margin:30px auto 0}
+.ay-kamp-sahne{position:relative;z-index:2;width:min(1080px,100%);height:560px;margin:30px auto 0;clip-path:inset(-300px -300px 0 -300px)}
+.ay-kamp-sahne:after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:1px;background:linear-gradient(90deg,rgba(255,194,26,0),rgba(255,194,26,.7),rgba(255,194,26,0));z-index:4}
 .ay-kamp-disk{position:absolute;left:50%;bottom:-120px;width:560px;height:560px;margin-left:-280px;border-radius:50%;
  background:radial-gradient(circle at 50% 38%,#ffd75a 0%,#ffc21a 46%,#e8a300 100%);box-shadow:0 0 0 18px rgba(255,194,26,.12),0 0 0 44px rgba(255,194,26,.06),0 40px 120px rgba(255,194,26,.25);animation:ay-cik 1s .2s cubic-bezier(.2,.7,.2,1) both}
 .ay-kamp-sahne picture{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:block;height:100%}
@@ -2290,8 +2291,7 @@ html body main.ay .ay-kamp .ay-rozet>span{font:600 12px/1 var(--ay-m)!important;
 .ay-kk.k2>svg{background:var(--ay-sari);color:var(--ay-ink)}
 
 /* alt: tikler ve koyu form kartı */
-.ay-kamp-alt{position:relative;z-index:4;margin-top:-40px}
-.ay-kamp-alt:before{content:"";position:absolute;left:-50vw;right:-50vw;top:-120px;height:160px;background:linear-gradient(180deg,rgba(11,38,50,0) 0%,#0b2632 100%);z-index:-1}
+.ay-kamp-alt{position:relative;z-index:4;margin-top:0;padding-top:30px}
 .ay-kamp .ay-tik{justify-content:center;margin:0 0 22px;gap:10px 14px}
 .ay-kamp .ay-tik li{color:#fff;padding:10px 16px 10px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .ay-kamp .ay-tik li:before{width:20px;height:20px;border-radius:50%;-webkit-mask:none;mask:none;background:var(--ay-sari) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2316161a' stroke-width='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat}
@@ -2338,7 +2338,7 @@ html body main.ay .ay-kamp .ay-sec button.ay-btn{border-radius:10px!important}
  .ay-kz .h3{width:70px;height:70px;left:-14px;top:40px}
  .ay-kz .a1{width:110px;height:110px;right:-30px;top:300px}
  .ay-kz .e1{left:6%;top:430px}.ay-kz .e4{left:12%;top:200px}.ay-kz .n1{left:8%;top:560px}
- .ay-kamp-alt{margin-top:-30px}
+ .ay-kamp-alt{padding-top:22px}
  .ay-kamp .ay-tik{gap:8px}
  .ay-kamp .ay-tik li{font-size:14.5px;padding:8px 13px 8px 9px}
  html body main.ay .ay-kamp .ay-sec{padding:20px 16px 14px;border-radius:16px}
