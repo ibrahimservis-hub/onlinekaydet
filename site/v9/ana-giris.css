@@ -39,7 +39,7 @@ html body main.ay .ay-kamp h1{color:#fff;font-size:clamp(40px,4.7vw,72px);margin
 .ay-kamp-disk{position:absolute;left:50%;top:200px;width:500px;height:500px;margin-left:-250px;border-radius:50%;
  background:radial-gradient(circle at 50% 36%,#ff9a52 0%,#ff6b00 48%,#c95200 100%);box-shadow:0 0 0 16px rgba(255,107,0,.12),0 0 0 40px rgba(255,107,0,.055),0 40px 120px rgba(255,107,0,.28);animation:ay-cik 1s .2s cubic-bezier(.2,.7,.2,1) both}
 .ay-kamp-sahne picture{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:block;height:100%}
-.ay-kamp-kisi{display:block;height:100%!important;width:auto!important;max-width:none;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35));
+.ay-kamp-kisi{display:block;height:100%!important;width:auto!important;max-width:none;filter:drop-shadow(-6px 0 14px rgba(90,25,0,.18));
  -webkit-mask:linear-gradient(180deg,#000 82%,rgba(0,0,0,0) 99%);mask:linear-gradient(180deg,#000 82%,rgba(0,0,0,0) 99%);animation:ay-cik 1s .35s cubic-bezier(.2,.7,.2,1) both}
 
 /* parlak rozet */
