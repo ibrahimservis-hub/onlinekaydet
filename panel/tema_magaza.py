@@ -5,7 +5,8 @@ Temalar örnek ürünlerle üretilir (window.__SHOP). Mağaza açık bir firman�
 ürünleriyle (shop_products) değiştirilir; kartlarda ürünün fotoğrafı görünür, karta tıklayınca gerçek ürün sayfası
 (/magaza/urun/<adres>) açılır, "Sepete ekle" ürünü mağazanın sepetine koyar ve sepet düğmesi mağazanın sepet ve
 ödeme adımlarına gider. Böylece sipariş, stok düşümü, ödeme ve muhasebe tek yerden yürür.
-Tema dosyaları değişmez; dönüşüm yayın anında yapılır ve tekrar uygulanmaz."""
+Tema dosyaları değişmez; dönüşüm yayın anında yapılır ve tekrar uygulanmaz.
+Firmanın henüz ürünü yoksa temanın örnek ürünleri kalır (ornekle)."""
 import json
 import re
 
@@ -101,6 +102,30 @@ def donustur(h, urunler, toplam=None):
     return h.replace("</body>", _KOPRU + "</body>", 1)
 
 
+# Firma henüz ürün eklemediyse temanın örnek ürünleri yerinde kalır (vitrin boş görünmez; ürün kartı, büyütme ve sepet
+# çalışır). Ziyaretçi yanılmasın diye ürünlerin örnek olduğu yazılır ve örnek sepetle sipariş tamamlanmaz.
+_ORNEK_ISARET = "window.__OKORNEK=1;"
+_ORNEK = ("<script>window.__OKORNEK=1;(function(){function not(){var g=document.getElementById('pg');if(!g||document.getElementById('okornek'))return;"
+          "var p=document.createElement('p');p.id='okornek';p.setAttribute('role','note');"
+          "p.textContent='Bu bölümdeki ürünler örnektir. Mağazamızın ürünleri yakında burada olacak.';"
+          "p.style.cssText='margin:0 0 14px;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.05);font:600 .9rem system-ui,sans-serif;text-align:center';"
+          "g.parentNode.insertBefore(p,g)}"
+          "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',not);else not();"
+          "function tst(m){var d=document.createElement('div');d.setAttribute('role','status');d.textContent=m;"
+          "d.style.cssText='position:fixed;left:50%;bottom:88px;transform:translateX(-50%);max-width:92%;background:#111;color:#fff;padding:12px 16px;border-radius:12px;z-index:99999;font:600 .9rem system-ui,sans-serif;box-shadow:0 12px 30px -10px #0008';"
+          "document.body.appendChild(d);setTimeout(function(){d.remove()},4200)}"
+          "document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button,a,input[type=submit]');if(!t)return;"
+          "var x=(t.textContent||t.value||'').trim();if(/^Sipari\u015fi (tamamla|onayla)/.test(x)){e.preventDefault();e.stopImmediatePropagation();"
+          "tst('Bu ürünler örnek olduğu için sipariş alınmıyor. Bilgi almak için bizimle iletişime geçin.')}},true)})();</script>")
+
+
+def ornekle(h):
+    """Gerçek ürün yokken: örnek ürünler kalır, not ve sipariş koruması eklenir."""
+    if not isinstance(h, str) or _ORNEK_ISARET in h or "</body>" not in h:
+        return h
+    return h.replace("</body>", _ORNEK + "</body>", 1)
+
+
 async def uygula(db, h):
     """Yayındaki sayfa: mağaza açıksa çağrılır."""
     if not baglanir(h):
@@ -108,6 +133,8 @@ async def uygula(db, h):
     try:
         flt = {"active": True}
         toplam = await db.shop_products.count_documents(flt)
+        if not toplam:
+            return ornekle(h)
         urunler = await db.shop_products.find(flt, {"_id": 0, "description": 0, "specs": 0}) \
             .sort([("featured", -1), ("sort", 1), ("created_at", -1)]).limit(LIMIT).to_list(LIMIT)
     except Exception:                                              # noqa: BLE001
