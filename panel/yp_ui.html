@@ -2237,7 +2237,15 @@ function urunKar(){var f=$('#uf');if(!f)return;var pr=+f.price.value||0,co=+f.co
 /* ---------------- ÜRÜN DÜZENLEYİCİ (tam sayfa) ---------------- */
 var UE=null,UEDIRTY=false,UET=0;
 var GCATS=['Giyim ve Aksesuar > Giyim','Giyim ve Aksesuar > Ayakkabı','Giyim ve Aksesuar > Çantalar','Sağlık ve Güzellik > Kişisel Bakım > Kozmetik','Ev ve Bahçe > Mutfak ve Yemek','Ev ve Bahçe > Dekorasyon','Ev ve Bahçe > Aydınlatma','Elektronik > Telefon ve Aksesuar','Elektronik > Bilgisayar','Elektronik > Ses ve Görüntü','Ev Aletleri > Isıtma, Soğutma ve Havalandırma','Donanım > Tesisat','Donanım > Elektrik Malzemeleri','Taşıtlar ve Parçalar > Taşıt Parçaları ve Aksesuarları','Bebek ve Çocuk','Oyuncaklar ve Oyunlar','Spor Malzemeleri','Hayvanlar ve Evcil Hayvan Malzemeleri','Gıda, İçecek ve Tütün > Gıda','Ofis Malzemeleri','Kitap, Film ve Müzik > Kitaplar'];
-var UESEC=[['genel','Genel bilgiler'],['gorsel','Görseller ve video'],['fiyat','Fiyat ve kâr'],['kanal','Satış kanalları ve pazaryeri fiyatları'],['yemek','Yemek bilgileri'],['varyant','Seçenekler (renk, beden…)'],['stok','Stok ve kodlar'],['kat','Kategori, marka ve etiket'],['ozellik','Ürün özellikleri'],['kisi','Kişiselleştirme'],['kargo','Kargo ve desi'],['seo','Arama motoru (SEO)'],['ilgili','Birlikte satılacak ürünler']];
+var UESEC=[['genel','Genel bilgiler'],['yemek','Yemek bilgileri'],['fiyat','Fiyat ve kâr'],['stok','Stok ve kodlar'],['gorsel','Görseller ve video'],['varyant','Seçenekler (renk, beden…)'],['kat','Kategori, marka ve etiket'],['ozellik','Ürün özellikleri'],['kanal','Satış kanalları ve pazaryeri fiyatları'],['kargo','Kargo ve desi'],['kisi','Kişiselleştirme'],['seo','Arama motoru (SEO)'],['ilgili','Birlikte satılacak ürünler']];
+function ueAdim(){var f=$('#uef');if(!f)return;var foot=f.querySelector('.uefoot'),ids=[];
+ UESEC.forEach(function(s){var sec=$('#ue-'+s[0]),n=document.querySelector('.uenav [data-v="'+s[0]+'"]');if(!sec||!n||n.style.display==='none')return;if(foot)f.insertBefore(sec,foot);ids.push([s[0],n])});
+ ids.forEach(function(x,i){var n=x[1],t=n.firstChild;if(t&&t.nodeType===3&&!/^\d+\. /.test(t.nodeValue))t.nodeValue=(i+1)+'. '+t.nodeValue;
+  var sec=$('#ue-'+x[0]),pad=sec&&sec.querySelector('.pad');if(!pad||pad.querySelector('.ueadim'))return;var nx=ids[i+1],d=document.createElement('div');d.className='uebar ueadim';d.style.cssText='margin-top:14px;justify-content:flex-end';
+  d.innerHTML=(i>0?'<button type="button" class="btn s" data-a="ue-git" data-v="'+ids[i-1][0]+'">← Önceki adım</button>':'')
+   +(nx?'<button type="button" class="btn s" data-a="ue-git" data-v="'+nx[0]+'">Sonraki adım: '+esc(nx[1].firstChild?nx[1].firstChild.nodeValue.replace(/^\d+\. /,''):'')+' →</button>':'<span class="note">Son adım. Aşağıdan taslak olarak kaydedin ya da yayınlayın.</span>');
+  pad.appendChild(d)})}
+
 
 var UEAL=['gluten','süt','yumurta','fıstık','kuruyemiş','soya','balık','kabuklu deniz','susam','hardal','kereviz','sülfit','acı biber'];
 function ueFoodBody(p){var f=p.food||{},al=f.alerjen||[];
@@ -2410,7 +2418,7 @@ function ueRender(){var p=UE.p,y=function(k,d){return p[k]==null?(d==null?'':d):
  if(yemekFirma()){[['Yeni ürün','Yeni yemek'],['>← Ürünler<','>← Menü<'],['Ürün adı<input','Yemek adı<input'],['Örn. Vaillant ecoTEC Pure 24 kW kombi sirkülasyon pompası','Örn. Adana kebap'],
   ['Ürün açıklaması','Açıklama'],['Tek cümleyle ürünün en önemli faydası','Örn. Közlenmiş biber ve pilav ile servis edilir'],['Ne işe yarar, kimler için, ölçüler, kullanım, kutu içeriği, garanti…','İçindekiler, porsiyon, servis ve saklama bilgisi'],
   ['Ürün kartı','Yemek kartı'],['Yemek menüsü (restoran pazaryerleri)','Yemek bilgileri'],['Ürün bilgilerinden öneri hazırlar','Yemek bilgilerinden öneri hazırlar']].forEach(function(r){h=h.split(r[0]).join(r[1])})}
- $('#main').innerHTML=h;window.scrollTo(0,0);ueRest();ueImgs();ueChips();ueSpecs();uePz();ueRel();ueVar();ueFg();ueCalc();ueGit(UE.tab&&$('#ue-'+UE.tab)?UE.tab:'genel')}
+ $('#main').innerHTML=h;window.scrollTo(0,0);ueRest();ueAdim();ueImgs();ueChips();ueSpecs();uePz();ueRel();ueVar();ueFg();ueCalc();ueGit(UE.tab&&$('#ue-'+UE.tab)?UE.tab:'genel')}
 function ueImgs(){var el=$('#ueimgs');if(!el)return;el.innerHTML=UE.images.map(function(u,i){return '<figure draggable="true" data-ui="'+i+'"><img src="'+esc(u)+'" alt=""><figcaption>'+(i===0?'<span class="tag b">Kapak</span>':'<button type="button" class="btn s" data-a="ue-kapak" data-i="'+i+'">Kapak yap</button>')+'<button type="button" class="btn s" data-a="ue-isol" data-i="'+i+'" aria-label="Sola al"'+(i?'':' disabled')+'>‹</button><button type="button" class="btn s" data-a="ue-isag" data-i="'+i+'" aria-label="Sağa al"'+(i<UE.images.length-1?'':' disabled')+'>›</button><button type="button" class="btn s" data-a="st-ac" data-i="'+i+'" title="Zemini temizle, ortala, gölge ekle">Stüdyo</button><button type="button" class="btn s" data-a="ue-isil" data-i="'+i+'" aria-label="Görseli kaldır">×</button></figcaption></figure>'}).join('')}
 function ueChips(){var a=$('#uecats'),b=$('#uetags');
  if(a)a.innerHTML=UE.cats.map(function(c,i){return '<span class="uechip'+(i?'':' main')+'">'+(i?'':'<small>Ana</small>')+esc(c)+(i?'<button type="button" data-a="ue-catana" data-i="'+i+'" title="Ana kategori yap">★</button>':'')+'<button type="button" data-a="ue-catsil" data-i="'+i+'" aria-label="Kaldır">×</button></span>'}).join('')||'<span class="note">Henüz kategori yok</span>';
@@ -2486,6 +2494,11 @@ async function ueKaydet(st){var f=$('#uef');var body=ueBody(st);
  if(!body.name.trim()){ueGit('genel');f.elements.name.focus();return toast('Ürün adını yazın',true)}
  if(!(body.price>0)){ueGit('fiyat');f.elements.price.focus();return toast('Satış fiyatını yazın',true)}
  if(body.barcode&&!eanOk(body.barcode)){ueGit('stok');f.elements.barcode.focus();return toast('Barkod geçersiz',true)}
+ if(body.sale_price>0&&body.sale_price>=body.price){ueGit('fiyat');f.elements.sale_price.focus();return toast('İndirimli fiyat, satış fiyatından düşük olmalı',true)}
+ if(UE.axes.some(function(a){return a.ad&&a.degerler.length})&&!UE.vars.length){ueGit('varyant');return toast('Seçenek değerlerini yazdınız ama kombinasyonları oluşturmadınız. “Kombinasyonları oluştur”a basın ya da seçenekleri silin.',true)}
+ if(UE.vars.some(function(v){return ueN(v.sale_price)>0&&ueN(v.sale_price)>=(ueN(v.price)||body.price)})){ueGit('varyant');return toast('Bir seçeneğin indirimli fiyatı kendi fiyatından düşük olmalı',true)}
+ if(body.cost>0&&body.cost>(body.sale_price||body.price)&&!(await ask('Alış fiyatı satış fiyatından yüksek; bu ürün zararına satılır. Yine de kaydedilsin mi?','Kaydet'))){ueGit('fiyat');return}
+ if(st==='live'&&!body.images.length&&!(await ask('Ürünün görseli yok; vitrinde boş kutu olarak görünür. Yine de yayınlansın mı?','Yayınla'))){ueGit('gorsel');return}
  var bt=A('[data-a=ue-kaydet]');bt.forEach(function(b){b.disabled=true});
  try{var r=await api('/yp/products'+(UE.id?'/'+UE.id:''),{method:UE.id?'PUT':'POST',body:body});UEDIRTY=false;
   toast(UE.id?'Ürün güncellendi':'Ürün eklendi');var it=r.item||r;CUR.ufil=null;
@@ -2615,7 +2628,8 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
  else if(a==='um-kopya'){api('/yp/products/'+id).then(function(r){return urunEditor(r.item||r,true)}).catch(fail)}
  else if(a==='um-yayin'){var d=b.dataset.d;api('/yp/products/'+id,{method:'PUT',body:{status:d?'live':'draft'}}).then(function(){toast(d?'Ürün yayına alındı':'Ürün yayından kaldırıldı');V.urun.load()}).catch(fail)}});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape')umKapat()});
-document.addEventListener('submit',function(ev){var f=ev.target;if(!f||f.id!=='hdz')return;ev.preventDefault();var btn=f.querySelector('button.p');btn.disabled=true;
+document.addEventListener('submit',function(ev){var f=ev.target;if(!f||f.id!=='hdz')return;ev.preventDefault();var btn=f.querySelector('button.p');
+ if(!(+f.price.value>0))return toast('Satış fiyatını yazın',true);if(+f.sale_price.value>0&&+f.sale_price.value>=+f.price.value)return toast('İndirimli fiyat, satış fiyatından düşük olmalı',true);btn.disabled=true;
  api('/yp/products/'+f.dataset.id,{method:'PUT',body:{price:+f.price.value||0,sale_price:+f.sale_price.value||0,stock:+f.stock.value||0,status:f.status.value}}).then(function(){closeM();toast('Ürün güncellendi');V.urun.load()}).catch(function(e){btn.disabled=false;fail(e)})});
 document.addEventListener('submit',function(ev){var f=ev.target;if(!f||f.id!=='ubm')return;ev.preventDefault();var btn=f.querySelector('button.p');
  var op=f.op?f.op.value:'send',mk=A('input[name=mk]:checked',f).map(function(x){return x.value});
