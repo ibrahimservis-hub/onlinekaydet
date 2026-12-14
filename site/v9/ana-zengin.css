@@ -17,7 +17,7 @@ html body main.ay .ay-bol.ay-ornek{background:#fbf2d5 radial-gradient(rgba(22,22
 .ay-ornek .ay-sek-t button[aria-selected=true]{background:var(--ay-ink);color:#fff;border-color:var(--ay-ink)}
 html body main.ay .ay-sh{background:var(--ay-ink);border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(22,22,26,.75)}
 .ay-sh-f{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;filter:saturate(1.05)}
-.ay-sh:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,rgba(14,14,18,.25) 0%,rgba(14,14,18,.55) 60%,rgba(14,14,18,.75) 100%)}
+.ay-sh:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,rgba(14,14,18,.05) 0%,rgba(14,14,18,.35) 60%,rgba(14,14,18,.6) 100%)}
 html body main.ay .ay-pen,html body main.ay .ay-tel{z-index:2}
 html body main.ay .ay-pen{border:0;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 html body main.ay .ay-tel{box-shadow:0 30px 50px -16px rgba(0,0,0,.8)}
@@ -52,7 +52,7 @@ html body main.ay .ay-mod{grid-template-columns:repeat(5,1fr);gap:14px;border-to
 html body main.ay .ay-mod li{border:0}
 html body main.ay .ay-mod a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:100%;padding:20px 18px 18px;background:#fff;border-radius:14px;box-shadow:0 12px 28px -20px rgba(22,22,26,.45);transition:transform .25s,background .25s,color .25s,box-shadow .25s}
 html body main.ay .ay-mod a>i{margin-bottom:6px}
-html body main.ay .ay-mod a>svg{order:9;margin-top:auto;width:20px;height:20px}
+html body main.ay .ay-mod a>svg{order:9;margin-top:auto;width:20px;height:20px;align-self:flex-start}
 html body main.ay .ay-mod a:hover{transform:translateY(-5px);background:var(--ay-ink);color:#fff;box-shadow:0 26px 40px -22px rgba(22,22,26,.7)}
 html body main.ay .ay-mod a:hover span{color:#cfcec9}
 html body main.ay .ay-mod a:hover b{text-decoration:none}
