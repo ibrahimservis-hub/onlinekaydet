@@ -203,7 +203,7 @@ def page_index(ctx, all_=False):
         while sl in seen:
             sl += "-%d" % (i + 2)
         seen.add(sl)
-        out.append({"slug": sl, "title": "%s %s Servisi" % (r, ctx["p"]["noun"]), "kind": "region", "idx": i, "nav": False})
+        out.append({"slug": sl, "title": ("Teslimat bölgesi: %s" % r) if _satis(ctx) else "%s %s Servisi" % (r, ctx["p"]["noun"]), "kind": "region", "idx": i, "nav": False})
     for i, x in enumerate(p.get("extra_pages") or []):
         if x.get("slug") and x["slug"] not in seen:
             seen.add(x["slug"])
@@ -557,7 +557,10 @@ def apply_profile(raw, th, ctx):
         out = out.replace("</body>", SLIDER_JS + "</body>", 1) if "</body>" in out else out + SLIDER_JS
     desc = seo_desc(ctx)
     out = _set_desc(out, desc)
-    t = ctx["name"] + ((" · " + (ctx["city"] + " " if ctx.get("city") else "") + ctx["p"]["noun"] + " Servisi") if ctx["p"].get("noun") else "")
+    if _satis(ctx):
+        t = ctx["name"] + " · " + ((ctx["city"] + " ") if ctx.get("city") else "") + "Online Mağaza"
+    else:
+        t = ctx["name"] + ((" · " + (ctx["city"] + " " if ctx.get("city") else "") + ctx["p"]["noun"] + " Servisi") if ctx["p"].get("noun") else "")
     t = (ctx["p"].get("seo_title") or "").strip() or t
     out = re.sub(r"<title>.*?</title>", lambda m: "<title>%s</title>" % E(t), out, count=1, flags=re.S)
     return seo_inject(out, seo_block(ctx, "", desc, "", "home"))
@@ -1214,6 +1217,15 @@ def seo_block(ctx, title, desc, slug="", kind="home", extra_ld=None):
             % (url, E(name), E(t), E(desc[:300]), url, ld))
 
 
+def _satis(ctx):
+    """Mağaza/sipariş sektörleri (e-ticaret, market, çiçekçi...): SEO metinlerinde "servis, arayın" yerine alışveriş dili."""
+    try:
+        import sektor_dil as _sd
+        return _sd.FAMILY.get(ctx.get("sector") or "") == "siparis"
+    except Exception:                                                   # noqa: BLE001
+        return False
+
+
 def seo_desc(ctx, title="", extra=""):
     p, name = ctx["p"], ctx["name"]
     city = (ctx.get("city") or p.get("city") or "").strip()
@@ -1223,11 +1235,7 @@ def seo_desc(ctx, title="", extra=""):
     if base:
         return base
     parts = []
-    try:
-        import sektor_dil as _sd
-        satis = _sd.FAMILY.get(ctx.get("sector") or "") == "siparis"     # mağaza/sipariş sektörleri: "servis, arayın" yerine alışveriş dili
-    except Exception:                                                   # noqa: BLE001
-        satis = False
+    satis = _satis(ctx)
     if title:
         parts.append("%s — %s" % (title, name))
     elif satis:
