@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "8"
+CSS_V = "9"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -218,8 +218,8 @@ def giris_html():
             '</div>\n'
             '<div class="ay-kamp-sahne" aria-hidden="true">'
             '<div class="ay-kamp-disk"></div>'
-            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kadin-k.webp">'
-            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp" width="982" height="983" alt="" fetchpriority="high" decoding="async"></picture>'
+            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kadin-k.webp?v=' + CSS_V + '">'
+            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp?v=' + CSS_V + '" width="982" height="983" alt="" fetchpriority="high" decoding="async"></picture>'
             + C.rozet_html() + kamp_kart(0, "k1") + kamp_kart(2, "k2") + kamp_kart(1, "k3") +
             '</div>\n'
             '</div>\n'
@@ -393,7 +393,7 @@ def kur(s):
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
     s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
-               '<link rel="preload" as="image" href="/v9/img/giris-kadin.webp">', s, count=1)
+               '<link rel="preload" as="image" href="/v9/img/giris-kadin.webp?v=' + CSS_V + '">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
     s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#061a3e">', s)
     s = ust_kur(s)
