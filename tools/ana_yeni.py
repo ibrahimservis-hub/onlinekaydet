@@ -100,6 +100,7 @@ def sahne_html():
         ilk = n == 0
         yuk = 'fetchpriority="high"' if ilk else 'loading="lazy"'
         t.append('<div class="ay-sh" role="tabpanel" id="ays-%s" aria-labelledby="ays-t-%s"%s>' % (k, k, "" if ilk else " hidden"))
+        t.append('<img class="ay-sh-f" src="%s" width="1200" height="800" alt="" aria-hidden="true" %s decoding="async">' % (px(fid, 1200), 'loading="lazy"'))
         t.append('<figure class="ay-pen"><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span><span>örnek hesap</span></div>'
                  '<img src="/v9/img/%s.webp" width="1400" height="875" alt="%s" %s decoding="async"></figure>' % (pet, pan, palt, yuk))
         t.append('<figure class="ay-tel"><img src="/v9/img/tema-%s-m.webp" width="390" height="780" alt="%s temasının telefonda görünüşü" %s decoding="async"></figure>' % (tema, tad, yuk))
@@ -174,7 +175,7 @@ def sektor_html():
         vh = ('<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="%s"></video>' % vid) if vid else ""
         li.append('<li><a href="/sektor-%s.html"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">%s<b>%s</b><span>%s</span></a></li>'
                   % (slug, px(fid, w), w, w * 2 // 3, alt, vh, ad, acik))
-    return ('<section class="ay-bol" aria-labelledby="ay-sek-b"><div class="ay-w">\n'
+    return ('<section class="ay-bol ay-mozaik" aria-labelledby="ay-sek-b"><div class="ay-w">\n'
             '<div class="ay-bas"><div><span class="ay-et">Sektörler</span><h2 id="ay-sek-b" style="margin-top:14px">Hangi işi yapıyorsunuz?</h2>'
             '<p>Panel, işinizin kendi diliyle açılır. Kuaförde uzman ve hizmet, serviste cihaz ve usta, lokantada masa ve menü görürsünüz.</p></div>'
             '<a class="ay-bag" href="/tum-sektorler.html">78 sektörün tamamı ' + OK + '</a></div>\n'
@@ -185,7 +186,7 @@ def modul_html():
     li = []
     for n, (href, ad, acik) in enumerate(MODUL, 1):
         li.append('<li><a href="%s"><i>%s</i><b>%s</b>%s<span>%s</span></a></li>' % (href, C.ikon(C.MODUL_IKON[n - 1]), ad, OK, acik))
-    return ('<section class="ay-bol" aria-labelledby="ay-mod-b"><div class="ay-w">\n'
+    return ('<section class="ay-bol ay-modb" aria-labelledby="ay-mod-b"><div class="ay-w">\n'
             '<div class="ay-bas"><div><span class="ay-et">Panelde neler var</span><h2 id="ay-mod-b" style="margin-top:14px">Bir hesap, on bölüm.</h2>'
             '<p>Hepsi aynı müşteri kaydını kullanır. Bir yerde girdiğiniz bilgi öbür bölümlerde de hazırdır.</p></div>'
             '<a class="ay-bag" href="/entegrasyonlar.html">Tüm entegrasyonlar ' + OK + '</a></div>\n'
@@ -213,7 +214,12 @@ def giris_html():
             '</ul></div></div>\n</section>\n' + C.serit_html([a for _s, a in sektorler()]) + '\n'
             '<section class="ay-bol ay-ornek" aria-labelledby="ay-ornek-b"><div class="ay-w ay-ornek-g">\n'
             '<div class="ay-bas"><div><span class="ay-et">Sektöre göre</span><h2 id="ay-ornek-b" style="margin-top:14px">Panel ve siteniz, işinize göre.</h2>'
-            '<p>Bir sektör seçin: solda panelden bir ekran, sağda o işe hazırlanmış sitenin telefondaki hali.</p></div></div>\n'
+            '<p>Bir sektör seçin: solda panelden bir ekran, sağda o işe hazırlanmış sitenin telefondaki hali.</p>'
+            '<ul class="ay-madde">'
+            '<li>' + C.ikon("liste") + '<span><b>Formlar işinizin diliyle</b>Kuaförde uzman ve hizmet, serviste cihaz ve usta.</span></li>'
+            '<li>' + C.ikon("site") + '<span><b>Site teması işe göre</b>Yazı, resim ve renkleri panelden değiştirirsiniz.</span></li>'
+            '<li>' + C.ikon("kisi") + '<span><b>Tek müşteri kaydı</b>Randevu, fiş ve ödeme aynı kişinin altında durur.</span></li>'
+            '</ul></div></div>\n'
             + sahne_html() + '\n</div></section>')
 
 
@@ -227,7 +233,7 @@ ADIM_FIYAT_SSS_SON = '''<section class="ay-bol ay-fotobant" aria-labelledby="ay-
 <li><b>İşinizi panelden yürütün</b><p>Randevu, servis, sipariş ve kasa aynı yerde. Kurulum sırasında yardımcı oluruz.</p></li>
 </ol>
 </div></section>
-<section class="ay-bol tas" aria-labelledby="ay-fiyat-b"><div class="ay-w">
+<section class="ay-bol ay-fiyatb" aria-labelledby="ay-fiyat-b"><div class="ay-w">
 <div class="ay-bas"><div><span class="ay-et">Paketler</span><h2 id="ay-fiyat-b" style="margin-top:14px">İlk 6 ay ücretsiz.</h2><p>Sonra seçtiğiniz paketin fiyatı. Kurulum ücreti yok, fiyatlara KDV dahildir.</p></div></div>
 <div class="ay-fiyat">
 <a href="/fiyatlar.html#baslangic"><b>Başlangıç</b><span>Küçük ekip; servis kaydı ve iş takibi</span><strong>990 ₺ <small>/ ay</small></strong></a>
@@ -237,8 +243,10 @@ ADIM_FIYAT_SSS_SON = '''<section class="ay-bol ay-fotobant" aria-labelledby="ay-
 </div>
 <p class="ay-fiyat-not"><span>Sonraki 6 ay seçtiğiniz paketin bugünkü fiyatıyla devam eder.</span><a class="ay-bag" href="/fiyatlar.html#paketler">Paketleri karşılaştırın ''' + OK + '''</a></p>
 </div></section>
-<section class="ay-bol" aria-labelledby="ay-sss-b"><div class="ay-w ay-sss">
-<div class="ay-bas"><span class="ay-et">Sorular</span><h2 id="ay-sss-b" style="margin-top:14px">Sık sorulanlar</h2><p>Başka bir sorunuz varsa <a href="/sss.html">tüm sorulara</a> bakabilirsiniz.</p></div>
+<section class="ay-bol ay-sssb" aria-labelledby="ay-sss-b"><div class="ay-w ay-sss">
+<div class="ay-bas"><span class="ay-et">Sorular</span><h2 id="ay-sss-b" style="margin-top:14px">Sık sorulanlar</h2><p>Başka bir sorunuz varsa <a href="/sss.html">tüm sorulara</a> bakabilirsiniz.</p>
+<figure class="ay-sss-f"><img src="'''+px(7772022, 900)+'''" width="900" height="600" alt="Dükkânında dizüstü bilgisayarla çalışan esnaf" loading="lazy" decoding="async"><figcaption><b>Kurulumda yanınızdayız.</b> Sorunuz olursa <a href="/iletisim.html">bize yazın</a>.</figcaption></figure>
+</div>
 <div>
 <details><summary>İlk 6 ay gerçekten ücretsiz mi?</summary><p>Evet. Yeni hesaplar ilk 6 ay ücretsizdir; kurulum ücreti alınmaz ve kart bilgisi istenmez.</p></details>
 <details><summary>6 ay bitince ne olur?</summary><p>Bitmeden size hatırlatırız. Paket seçip ödemeyi yaparsanız kesintisiz devam edersiniz. Seçmezseniz hesabınız silinmez, yalnız işlem yapılması durur. Verileriniz size aittir.</p></details>
@@ -282,14 +290,15 @@ def kur(s):
             + betik() + '\n')
     s = s[:i] + main + s[j:]
     # baş kısmı
-    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/ana-canli\.css[^"]*">', '', s)
+    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/ana-(canli|zengin)\.css[^"]*">', '', s)
     s = re.sub(r'<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/inter-latin-wght\.woff2" crossorigin>\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/v9/yazi\.css[^"]*">\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/v9/ana-(dogal|yeni)\.css[^"]*">',
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n'
                '<link rel="stylesheet" href="/v9/ana-yeni.css?v=' + CSS_V + '">\n'
-               '<link rel="stylesheet" href="/v9/ana-canli.css?v=' + CSS_V + '">', s, count=1)
+               '<link rel="stylesheet" href="/v9/ana-canli.css?v=' + CSS_V + '">\n'
+               '<link rel="stylesheet" href="/v9/ana-zengin.css?v=' + CSS_V + '">', s, count=1)
     s = re.sub(r'(<link rel="preload" as="font"[^>]+archivo[^>]+>\n<link rel="preload" as="font"[^>]+plex-latin[^>]+>\n)+',
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
