@@ -76,7 +76,7 @@ def serit_html(adlar):
 
 
 def rozet_html():
-    yazi = "İLK 6 AY ÜCRETSİZ · KURULUM ÜCRETİ YOK · "
+    yazi = "İLK 6 AY ÜCRETSİZ · KART BİLGİSİ İSTENMEZ · "
     return ('<div class="ay-rozet" aria-hidden="true">'
             '<svg class="ay-rozet-h" viewBox="0 0 160 160"><defs><path id="ay-rz" d="M80 80m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs>'
             '<text><textPath href="#ay-rz" textLength="388">' + yazi + '</textPath></text></svg>'

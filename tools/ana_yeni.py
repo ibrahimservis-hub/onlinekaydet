@@ -316,7 +316,8 @@ KMP_JS = ('(function(){var r=document.querySelector(".ay-kmp-r");if(r){var i=r.c
           'function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/d);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}'
           'setTimeout(function(){requestAnimationFrame(f)},300+j*120)})})();'
           '(function(){var v=document.querySelector(".ay-tnt video");if(!v)return;'
-          'if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");return}'
+          'if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.controls=true;return}'
+          'function tg(){v.paused?v.play():v.pause()}v.addEventListener("click",tg);v.addEventListener("keydown",function(e){if(e.key==" "||e.key=="Enter"){e.preventDefault();tg()}});'
           'var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});o.observe(v)})();')
 
 
@@ -330,7 +331,7 @@ def video_html():
             '<li><b>Kasa ve raporlar</b><span>Gün sonu ve Excel çıktısı</span></li></ol>'
             '<a class="ay-tnt-a" href="/demo.html">Örnek hesabı açın</a></div>'
             '<figure class="ay-tnt-f"><div class="ay-tnt-c"><video src="/v9/video/tanitim.mp4" poster="/v9/video/tanitim.jpg" '
-            'width="1280" height="720" muted loop playsinline autoplay preload="metadata" controls '
+            'width="1280" height="720" muted loop playsinline autoplay preload="metadata" tabindex="0" '
             'aria-label="OnlineKaydet panelinden ekranlarla kısa tanıtım"></video></div>'
             '<figcaption>Ses yok, ekranlar alt yazılı.</figcaption></figure></div></section>')
 
