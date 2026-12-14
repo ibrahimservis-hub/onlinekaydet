@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Ana sayfayı (site/index.html) yeni düzende yeniden kurar.
+
+Başlık, meta, SSS ld+json, üst menü, tema vitrini bloğu
+(<!--tema-vitrin--> ... <!--/tema-vitrin-->, build_anasayfa_temalar.py üretir)
+ve </main> sonrasındaki alt bilgi ile mobil alt çubuk olduğu gibi korunur.
+Görünüş: site/v9/ana-yeni.css. Tekrar çalıştırmak güvenlidir.
+"""
+import re
+import sys
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parent.parent
+INDEX = KOK / "site" / "index.html"
+CSS_V = "1"
+
+def px(i, w=1000):
+    return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
+
+OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
+
+SAHNE = [
+    # anahtar, sekme, foto id, foto alt, panel, panel etiketi, panel alt, tema, tema adı, alt yazı
+    ("kuafor", "Kuaför", 5368632, "Kuaförde saç kesimi yapan usta",
+     "panel-k-takvim", "randevu takvimi", "Panelde iki uzmanın günlük randevu takvimi",
+     "n13-lux-kuafor", "Makas Kuaför",
+     "Uzmanların günü yan yana. Sitedeki randevu formu aynı takvime yazar."),
+    ("klima", "Klima servisi", 7347538, "Klima bakımı yapan servis ustası",
+     "panel-k-kasa", "kasa", "Panelde kasa ekranı: giren, çıkan ve elde kalan tutar",
+     "10-klima-buz", "Buz Klima",
+     "Servis fişinden alınan ödeme kasaya ayrı satır olarak yazılır."),
+    ("eticaret", "E-ticaret", 7857532, "Sipariş paketini hazırlayan e-ticaret çalışanı",
+     "panel-d-siparis", "siparişler", "Panelde sipariş listesi",
+     "n31-neon-eticaret", "Sinyal Teknoloji",
+     "Siteden ve pazaryerinden gelen siparişler tek listede."),
+    ("dis", "Diş kliniği", 6627325, "Diş kliniğinde muayene",
+     "panel-k-takvim", "hasta randevuları", "Panelde hekimlerin günlük randevu takvimi",
+     "n79-lux-dis-klinigi", "Beyaz Gülüş Diş",
+     "Hekim takvimi, hasta kaydı ve hatırlatma mesajı aynı yerde."),
+    ("lokanta", "Lokanta", 3769740, "Lokanta mutfağında yemek hazırlayan aşçı",
+     "panel-lokanta-siparis", "masa ve paket siparişi", "Panelde lokanta sipariş ekranı",
+     "n109-cine-lokanta", "Sofra Lokanta",
+     "Masa, paket ve yemek platformu siparişleri aynı ekrana düşer."),
+]
+
+GUN = [
+    ("09:00", "Günün randevularına bakarsınız",
+     "Her uzmanın günü yan yana görünür. Boş saate dokunup randevu açar, müşteriye hatırlatma gönderirsiniz.",
+     "panel-k-takvim", "randevu takvimi", "Panelde iki uzmanın günlük randevu takvimi"),
+    ("11:30", "Siteden gelen sipariş panele düşer",
+     "Sitenizdeki sipariş ve formlar ayrı bir yere değil, doğrudan bu listeye kayıt olarak gelir.",
+     "panel-d-siparis", "siparişler", "Panelde sipariş listesi"),
+    ("13:00", "Pazaryeri siparişlerini aynı listede görürsünüz",
+     "Trendyol, Hepsiburada ve N11 siparişleri buraya gelir. Satış oldukça stok her kanalda düşer.",
+     "panel-d-pazaryeri", "pazaryeri", "Panelde pazaryeri bağlantıları ekranı"),
+    ("15:30", "Sitenizdeki bir yazıyı değiştirirsiniz",
+     "Bölümleri, yazıları ve resimleri panelden düzenler, yayına almadan önce telefonda nasıl göründüğüne bakarsınız.",
+     "panel-d-site", "web sitesi", "Panelde web sitesi düzenleme ekranı ve sitenin önizlemesi"),
+    ("19:00", "Günü kapatırsınız",
+     "Nakit, kart ve havale dağılımı ile elde kalan tutar tek ekranda. İsterseniz Excel olarak alırsınız.",
+     "panel-k-kasa", "kasa", "Panelde kasa ekranı: giren, çıkan ve elde kalan tutar"),
+]
+
+SEKTOR = [
+    ("kuafor", 5368632, "Kuaförde saç kesimi yapan usta", "Kuaför", "Randevu, uzman takvimi ve kasa"),
+    ("klima", 7347538, "Klima bakımı yapan servis ustası", "Klima servisi", "Montaj, bakım ve imzalı servis fişi"),
+    ("oto-servis", 8985971, "Araç bakımı yapan oto servis ustası", "Oto servis", "Araç kaydı, takvim ve kasa"),
+    ("dis-klinigi", 6627325, "Diş kliniğinde muayene", "Diş kliniği", "Randevu kaydı, takvim ve kasa"),
+    ("eticaret", 7857532, "Sipariş paketini hazırlayan e-ticaret çalışanı", "E-ticaret", "Site, pazaryeri siparişi ve stok"),
+    ("lokanta", 3769740, "Lokanta mutfağında yemek hazırlayan aşçı", "Lokanta", "Sipariş, menü ve kasa"),
+    ("dil-okulu", 6502822, "Dil okulunda ders", "Dil okulu", "Kayıt, ders takvimi ve kasa"),
+    ("nakliye", 20706506, "Taşınma için eşya yükleyen nakliye ekibi", "Nakliye", "Çağrı kaydı, takvim ve kasa"),
+]
+
+MODUL = [
+    ("/web-sitesi.html", "Web sitesi", "Hazır temalar, alan adı, formların panele düşmesi"),
+    ("/bilgi-randevu-ve-takvim.html", "Randevu ve takvim", "Uzman takvimi, online randevu, hatırlatma mesajı"),
+    ("/servis-takip-programi.html", "Servis kaydı", "Arıza kaydı, usta ataması, imzalı servis fişi"),
+    ("/is-takibi.html", "İş takibi", "Kimde hangi iş var, hangisi gecikti"),
+    ("/e-ticaret.html", "E-ticaret", "Ürün, sipariş, kargo ve iade"),
+    ("/pazaryeri-entegrasyonu.html", "Pazaryeri bağlantısı", "Trendyol, Hepsiburada ve N11 tek listede"),
+    ("/muhasebe-ve-stok.html", "Kasa, stok ve raporlar", "Gün sonu, cari hesaplar, 17 hazır rapor"),
+    ("/e-fatura-e-arsiv-entegrasyonu.html", "e-Fatura ve e-Arşiv", "Siparişten faturayı panelden kesin"),
+    ("/sms-whatsapp-eposta-entegrasyonu.html", "SMS, WhatsApp ve e-posta", "Hatırlatma ve bilgilendirme mesajları"),
+    ("/bilgi-personel-ve-prim.html", "Personel ve prim", "Yetkiler, çalışma saatleri, prim hesabı"),
+]
+
+
+def sahne_html():
+    t = ['<div class="ay-sahne" data-ay-sahne>',
+         '<div class="ay-sek-t" role="tablist" aria-label="Sektöre göre örnek">']
+    for n, (k, ad, *_r) in enumerate(SAHNE):
+        sec = "true" if n == 0 else "false"
+        t.append('<button type="button" role="tab" id="ays-t-%s" aria-controls="ays-%s" aria-selected="%s"%s>%s</button>'
+                 % (k, k, sec, "" if n == 0 else ' tabindex="-1"', ad))
+    t.append('</div>')
+    for n, (k, ad, fid, falt, pan, pet, palt, tema, tad, alt) in enumerate(SAHNE):
+        ilk = n == 0
+        yuk = 'fetchpriority="high"' if ilk else 'loading="lazy"'
+        t.append('<div class="ay-sh" role="tabpanel" id="ays-%s" aria-labelledby="ays-t-%s"%s>' % (k, k, "" if ilk else " hidden"))
+        t.append('<figure class="ay-sh-foto"><img src="%s" width="1000" height="667" alt="%s" %s decoding="async"></figure>' % (px(fid), falt, yuk))
+        t.append('<figure class="ay-pen"><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span><span>örnek hesap</span></div>'
+                 '<img src="/v9/img/%s.webp" width="1400" height="875" alt="%s" %s decoding="async"></figure>' % (pet, pan, palt, yuk))
+        t.append('<figure class="ay-tel"><img src="/v9/img/tema-%s-m.webp" width="390" height="780" alt="%s temasının telefonda görünüşü" %s decoding="async"></figure>' % (tema, tad, yuk))
+        t.append('</div>')
+    t.append('<p class="ay-sh-alt" aria-live="polite">')
+    k0 = SAHNE[0]
+    t.append('<b>%s</b> · %s Telefondaki site: %s teması.' % (k0[1], k0[9], k0[8]))
+    t.append('</p></div>')
+    return "\n".join(t)
+
+
+def gun_html():
+    li, fig = [], []
+    for n, (saat, bas, acik, img, et, alt) in enumerate(GUN):
+        k = "g%d" % n
+        cur = ' aria-current="true"' if n == 0 else ""
+        li.append('<li%s data-g="%s"><figure class="ay-gun-m"><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span></div>'
+                  '<img src="/v9/img/%s.webp" width="1400" height="875" alt="%s" loading="lazy" decoding="async"></figure>'
+                  '<button type="button"><time>%s</time><b>%s</b><span>%s</span></button></li>'
+                  % (cur, k, et, img, alt, saat, bas, acik))
+        fig.append('<figure id="ay-%s"%s><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span><span>%s</span></div>'
+                   '<img src="/v9/img/%s.webp" width="1400" height="875" alt="%s" loading="lazy" decoding="async"></figure>'
+                   % (k, "" if n == 0 else " hidden", et, saat, img, alt))
+    return ('<section class="ay-bol ay-gun" aria-labelledby="ay-gun-b"><div class="ay-w">\n'
+            '<div class="ay-bas"><div><span class="ay-et">Örnek hesaptan</span><h2 id="ay-gun-b" style="margin-top:14px">Bir iş günü, tek panelde.</h2>'
+            '<p>Aşağıdakiler örnek hesaptaki gerçek ekranlardır. Aynılarını kendiniz açıp deneyebilirsiniz.</p></div>'
+            '<a class="ay-bag" href="/demo.html">Örnek hesabı açın ' + OK + '</a></div>\n'
+            '<div class="ay-gun-g" data-ay-gun><ol>\n' + "\n".join(li) + '\n</ol>\n'
+            '<div class="ay-gun-ek">\n' + "\n".join(fig) + '\n</div></div>\n</div></section>')
+
+
+def sektor_html():
+    li = []
+    for n, (slug, fid, alt, ad, acik) in enumerate(SEKTOR):
+        w = 1000 if n == 0 else 600
+        li.append('<li><a href="/sektor-%s.html"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><b>%s</b><span>%s</span></a></li>'
+                  % (slug, px(fid, w), w, w * 2 // 3, alt, ad, acik))
+    return ('<section class="ay-bol" aria-labelledby="ay-sek-b"><div class="ay-w">\n'
+            '<div class="ay-bas"><div><span class="ay-et">Sektörler</span><h2 id="ay-sek-b" style="margin-top:14px">Hangi işi yapıyorsunuz?</h2>'
+            '<p>Panel, işinizin kendi diliyle açılır. Kuaförde uzman ve hizmet, serviste cihaz ve usta, lokantada masa ve menü görürsünüz.</p></div>'
+            '<a class="ay-bag" href="/tum-sektorler.html">78 sektörün tamamı ' + OK + '</a></div>\n'
+            '<ul class="ay-sek">\n' + "\n".join(li) + '\n</ul>\n</div></section>')
+
+
+def modul_html():
+    li = []
+    for n, (href, ad, acik) in enumerate(MODUL, 1):
+        li.append('<li><a href="%s"><i>%02d</i><b>%s</b>%s<span>%s</span></a></li>' % (href, n, ad, OK, acik))
+    return ('<section class="ay-bol" aria-labelledby="ay-mod-b"><div class="ay-w">\n'
+            '<div class="ay-bas"><div><span class="ay-et">Panelde neler var</span><h2 id="ay-mod-b" style="margin-top:14px">Bir hesap, on bölüm.</h2>'
+            '<p>Hepsi aynı müşteri kaydını kullanır. Bir yerde girdiğiniz bilgi öbür bölümlerde de hazırdır.</p></div>'
+            '<a class="ay-bag" href="/entegrasyonlar.html">Tüm entegrasyonlar ' + OK + '</a></div>\n'
+            '<ul class="ay-mod">\n' + "\n".join(li) + '\n</ul>\n</div></section>')
+
+
+def giris_html():
+    return ('<section class="ay-giris" aria-labelledby="ay-h1"><div class="ay-w">\n'
+            '<div class="ay-giris-y">\n'
+            '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
+            '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
+            '<p class="ay-acik">Müşteri kaydından tahsilata kadar her işi aynı yerden yürütün. Sitenizden gelen randevu ve siparişler de bu panele düşer.</p>\n'
+            '<div class="ay-btns"><a class="ay-btn dolu" href="/demo.html">Örnek hesabı açın</a><a class="ay-btn bos" href="/fiyatlar.html">Paketleri inceleyin</a></div>\n'
+            '<p class="ay-not"><span>İlk 6 ay ücretsiz</span><span>Kurulum ücreti yok</span><span>Kart bilgisi istenmez</span></p>\n'
+            '</div>\n' + sahne_html() + '\n</div>\n'
+            '<div class="ay-w"><div class="ay-olgu"><ul>'
+            '<li><b>78</b><span>sektör için ayrı terimler ve ekranlar</span></li>'
+            '<li><b>550</b><span>web siteniz için hazır tema</span></li>'
+            '<li><b>17</b><span>hazır rapor, Excel çıktısıyla</span></li>'
+            '<li><b>3</b><span>pazaryeri bağlı: Trendyol, Hepsiburada, N11</span></li>'
+            '</ul></div></div>\n</section>')
+
+
+ADIM_FIYAT_SSS_SON = '''<section class="ay-bol" aria-labelledby="ay-adim-b"><div class="ay-w">
+<div class="ay-bas"><div><span class="ay-et">Başlangıç</span><h2 id="ay-adim-b" style="margin-top:14px">Nasıl başlarsınız?</h2></div></div>
+<ol class="ay-adim">
+<li><b>Hesabınızı açın</b><p>Kart bilgisi istenmez. Yeni hesaplar ilk 6 ay ücretsizdir.</p></li>
+<li><b>Sitenizi ve kayıtlarınızı hazırlayın</b><p>Hazır temalardan birini seçin, hizmet ya da ürünlerinizi girin. Başka altyapıdan geliyorsanız verilerinizi birlikte taşırız.</p></li>
+<li><b>İşinizi panelden yürütün</b><p>Randevu, servis, sipariş ve kasa aynı yerde. Kurulum sırasında yardımcı oluruz.</p></li>
+</ol>
+</div></section>
+<section class="ay-bol tas" aria-labelledby="ay-fiyat-b"><div class="ay-w">
+<div class="ay-bas"><div><span class="ay-et">Paketler</span><h2 id="ay-fiyat-b" style="margin-top:14px">İlk 6 ay ücretsiz.</h2><p>Sonra seçtiğiniz paketin fiyatı. Kurulum ücreti yok, fiyatlara KDV dahildir.</p></div></div>
+<div class="ay-fiyat">
+<a href="/fiyatlar.html#baslangic"><b>Başlangıç</b><span>Küçük ekip; servis kaydı ve iş takibi</span><strong>990 ₺ <small>/ ay</small></strong></a>
+<a href="/fiyatlar.html#profesyonel"><b>Profesyonel</b><span>Kasa, rapor ve müşteri mesajı panelden</span><strong>1.990 ₺ <small>/ ay</small></strong></a>
+<a class="one" href="/fiyatlar.html#tam-paket"><i>En çok seçilen</i><b>Tam Paket</b><span>Web sitesi ve online randevu</span><strong>3.490 ₺ <small>/ ay</small></strong></a>
+<a href="/fiyatlar.html#kurumsal"><b>Kurumsal</b><span>Teklif, online tahsilat, bayi ve e-ticaret</span><strong>5.990 ₺ <small>/ ay</small></strong></a>
+</div>
+<p class="ay-fiyat-not"><span>Sonraki 6 ay seçtiğiniz paketin bugünkü fiyatıyla devam eder.</span><a class="ay-bag" href="/fiyatlar.html#paketler">Paketleri karşılaştırın ''' + OK + '''</a></p>
+</div></section>
+<section class="ay-bol" aria-labelledby="ay-sss-b"><div class="ay-w ay-sss">
+<div class="ay-bas"><span class="ay-et">Sorular</span><h2 id="ay-sss-b" style="margin-top:14px">Sık sorulanlar</h2><p>Başka bir sorunuz varsa <a href="/sss.html">tüm sorulara</a> bakabilirsiniz.</p></div>
+<div>
+<details><summary>İlk 6 ay gerçekten ücretsiz mi?</summary><p>Evet. Yeni hesaplar ilk 6 ay ücretsizdir; kurulum ücreti alınmaz ve kart bilgisi istenmez.</p></details>
+<details><summary>6 ay bitince ne olur?</summary><p>Bitmeden size hatırlatırız. Paket seçip ödemeyi yaparsanız kesintisiz devam edersiniz. Seçmezseniz hesabınız silinmez, yalnız işlem yapılması durur. Verileriniz size aittir.</p></details>
+<details><summary>Pazaryeri hesaplarımı kim bağlar?</summary><p>Hesap bilgilerinizi siz girersiniz, kurulum sırasında yardımcı oluruz. Trendyol, Hepsiburada ve N11 bağlantıları hazırdır.</p></details>
+<details><summary>Sektörüm listede yoksa ne olur?</summary><p>Bize yazın. Listede olmayan bir iş kolu için paneldeki terimleri ve ekranları sizinle birlikte uyarlarız.</p></details>
+</div>
+</div></section>
+<section class="ay-son"><div class="ay-w">
+<div><h2>Önce kendiniz bakın.</h2><p>Örnek hesapta bütün ekranlar dolu gelir; bir şey kurmanız gerekmez. Sorunuz olursa bize yazmanız yeterli.</p></div>
+<div class="ay-btns"><a class="ay-btn dolu" href="/demo.html">Örnek hesabı açın</a><a class="ay-btn bos" href="/iletisim.html">Bize yazın</a></div>
+</div></section>'''
+
+
+def betik():
+    alt = {k: '<b>%s</b> · %s Telefondaki site: %s teması.' % (ad, a, tad)
+           for (k, ad, _f, _fa, _p, _pe, _pa, _t, tad, a) in SAHNE}
+    import json
+    return ('<script>(function(){var A=' + json.dumps(alt, ensure_ascii=False) + ';'
+            'var s=document.querySelector("[data-ay-sahne]");if(s){var bs=s.querySelectorAll("[role=tab]"),alt=s.querySelector(".ay-sh-alt");'
+            'function sec(b,f){bs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;'
+            'var p=document.getElementById(x.getAttribute("aria-controls"));if(on){p.hidden=false;p.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})}else{p.hidden=true}});'
+            'alt.innerHTML=A[b.id.slice(6)];if(f)b.focus()}'
+            'bs.forEach(function(b,i){b.addEventListener("click",function(){sec(b)});b.addEventListener("keydown",function(e){var j=e.key=="ArrowRight"?i+1:e.key=="ArrowLeft"?i-1:-1;if(j<0&&e.key!="ArrowLeft")return;e.preventDefault();sec(bs[(j+bs.length)%bs.length],1)})})}'
+            'var g=document.querySelector("[data-ay-gun]");if(g){g.querySelectorAll("li").forEach(function(l){l.querySelector("button").addEventListener("click",function(){'
+            'g.querySelectorAll("li").forEach(function(x){var on=x===l;if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");'
+            'var f=document.getElementById("ay-"+x.dataset.g);if(f)f.hidden=!on})})})}'
+            '})();</script>')
+
+
+def kur(s):
+    i = s.find('<main')
+    j = s.find('</main>')
+    a = s.find('<!--tema-vitrin-->')
+    b = s.find('<!--/tema-vitrin-->')
+    if min(i, j, a, b) < 0:
+        sys.exit("index.html beklenen işaretleri içermiyor")
+    vitrin = s[a:b + len('<!--/tema-vitrin-->')]
+    main = ('<main id="icerik" class="ay">\n' + giris_html() + '\n' + gun_html() + '\n'
+            + vitrin + '\n' + sektor_html() + '\n' + modul_html() + '\n' + ADIM_FIYAT_SSS_SON + '\n'
+            + betik() + '\n')
+    s = s[:i] + main + s[j:]
+    # baş kısmı
+    s = re.sub(r'<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/inter-latin-wght\.woff2" crossorigin>\n?', '', s)
+    s = re.sub(r'<link rel="stylesheet" href="/v9/yazi\.css[^"]*">\n?', '', s)
+    s = re.sub(r'<link rel="stylesheet" href="/v9/ana-(dogal|yeni)\.css[^"]*">',
+               '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
+               '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n'
+               '<link rel="stylesheet" href="/v9/ana-yeni.css?v=' + CSS_V + '">', s, count=1)
+    s = re.sub(r'(<link rel="preload" as="font"[^>]+archivo[^>]+>\n<link rel="preload" as="font"[^>]+plex-latin[^>]+>\n)+',
+               '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
+               '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
+    s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
+               '<link rel="preload" as="image" href="' + px(SAHNE[0][2]) + '">', s, count=1)
+    s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
+    return s
+
+
+if __name__ == "__main__":
+    yol = Path(sys.argv[1]) if len(sys.argv) > 1 else INDEX
+    s = INDEX.read_text(encoding="utf-8")
+    yol.write_text(kur(s), encoding="utf-8")
+    print("yazıldı:", yol)
