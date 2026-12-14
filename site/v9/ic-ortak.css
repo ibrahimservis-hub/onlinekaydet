@@ -133,3 +133,6 @@ html body #icerik.dsk-h .dsk-kr a{color:#fff!important}
 html body #icerik.dsk-h .dsk-pop a{color:#fff!important;background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.22)!important}
 html body main .dsk form.dsk-ara button,html body main .dsk .frm a.bt{background:#ff6b00!important;border-color:#ff6b00!important;color:#fff!important;box-shadow:none!important}
 html body main .dsk form.dsk-ara button:hover,html body main .dsk .frm a.bt:hover{background:#d65a00!important;border-color:#d65a00!important}
+html body main .dsk h2{max-width:none!important}
+.dsk .dsk-ip{list-style:none;padding:0;margin:14px 0 0}.dsk .dsk-ip li{position:relative;padding-left:28px;margin:8px 0}
+.dsk .dsk-ip li:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#ff6b00 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
