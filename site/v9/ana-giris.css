@@ -106,8 +106,9 @@ html body main.ay .ay-kamp .ay-sec button.ay-btn{border-radius:10px!important}
  .ay-kz .h1{width:420px;height:420px;margin-left:-210px;top:300px}
  .ay-kz .h2{width:560px;height:560px;margin-left:-280px;top:230px}
  .ay-kz .h3{width:70px;height:70px;left:-14px;top:40px}
- .ay-kz .a1{width:110px;height:110px;right:-30px;top:300px}
+ .ay-kz .a1{width:110px;height:110px;right:-30px;top:470px}
  .ay-kz .e1{left:6%;top:430px}.ay-kz .e4{left:12%;top:200px}.ay-kz .n1{left:8%;top:560px}
+ .ay-kz .e2,.ay-kz .e4,.ay-kz .n2{display:none}
  .ay-kamp-alt{padding-top:22px}
  .ay-kamp .ay-tik{gap:8px}
  .ay-kamp .ay-tik li{font-size:14.5px;padding:8px 13px 8px 9px}
