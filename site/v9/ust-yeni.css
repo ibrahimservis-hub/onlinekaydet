@@ -41,6 +41,9 @@ html body.ay-sayfa .uw .uw-cta .uw-b-dk:hover{background:var(--uk-s)!important;b
 html body.ay-sayfa .uw .uw-sq{background:rgba(255,255,255,.06)!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}
 html body.ay-sayfa .uw .uw-sq:hover{background:rgba(255,255,255,.14)!important}
 
+html body.ay-sayfa .uw .uw-l,html body.ay-sayfa .uw .uw-top{font-weight:600!important;font-size:15px}
+html body.ay-sayfa .uw .uw-l.on,html body.ay-sayfa .uw .uw-l[aria-current]{box-shadow:inset 0 -2px 0 var(--uk-s)}
+
 /* ---------- Masaüstü açılır menüler ---------- */
 html body.ay-sayfa .uw .uw-mm-mega{background:radial-gradient(700px 260px at 85% 0%,rgba(255,194,26,.1),transparent 70%),linear-gradient(180deg,#0c3240,#09232e)!important;border-top:1px solid rgba(255,255,255,.08)!important;border-bottom:0!important;box-shadow:0 40px 60px -30px rgba(0,0,0,.7)!important}
 html body.ay-sayfa .uw .uw-mm-drop{background:linear-gradient(180deg,#0c3240,#09232e)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:16px!important;box-shadow:0 30px 60px -24px rgba(0,0,0,.75)!important}
@@ -63,6 +66,7 @@ html body.ay-sayfa .uw .uw-cta-k:before{content:"";position:absolute;right:-40px
 html body.ay-sayfa .uw .uw-cta-k .uw-cta-h{color:var(--uk-ink)!important;font-family:var(--ay-d,Archivo,sans-serif);font-size:18px;position:relative}
 html body.ay-sayfa .uw .uw-cta-k p:not(.uw-cta-h){color:rgba(22,22,26,.78)!important;position:relative}
 html body.ay-sayfa .uw .uw-cta-k .uw-b{background:var(--uk-ink)!important;color:#fff!important;border-color:var(--uk-ink)!important;position:relative}
+html body.ay-sayfa .uw .uw-cta-k button,html body.ay-sayfa .uw .uw-cta-k .uw-ann-cb{position:relative;margin-top:12px;padding:0;background:none;border:0;color:var(--uk-ink)!important;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 html body.ay-sayfa .uw .uw-dd.op>.uw-mm-mega .uw-it{animation:ukGir .35s var(--uk-e) both}
 html body.ay-sayfa .uw .uw-dd.op>.uw-mm-mega .uw-it:nth-child(2){animation-delay:.03s}
 html body.ay-sayfa .uw .uw-dd.op>.uw-mm-mega .uw-it:nth-child(3){animation-delay:.06s}
@@ -130,6 +134,7 @@ html body.ay-sayfa .uw-sh-c svg{color:var(--uk-s)}
 }
 
 /* ---------- Mobil alt bar ---------- */
+html body.ay-sayfa:has(.uw-sh:not([hidden])) nav.mbn{display:none!important}
 @media(max-width:900px){
  html body.ay-sayfa nav.mbn.ay-mbn{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:0;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px 6px 7px;border-radius:20px;border:1px solid rgba(255,255,255,.1);
   background:linear-gradient(180deg,rgba(14,58,72,.97),rgba(7,29,39,.97));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -147,5 +152,46 @@ html body.ay-sayfa .uw-sh-c svg{color:var(--uk-s)}
  html body.ay-sayfa:has(nav.mbn) .ckb{bottom:calc(96px + env(safe-area-inset-bottom))!important}
 }
 @media(prefers-reduced-motion:reduce){
- body.ay-sayfa .ay-kmp-m b:after,body.ay-sayfa nav.ay-mbn .ay-mbn-o,body.ay-sayfa .ay-shk,html body.ay-sayfa .uw-sg[open]>div a,html body.ay-sayfa .uw .uw-dd.op>.uw-mm-mega .uw-it{animation:none!important}
+ body.ay-sayfa .ay-kmp-m b:after,body.ay-sayfa nav.ay-mbn .ay-mbn-o,body.ay-sayfa .ay-shk,html body.ay-sayfa .uw-sg[open]>div a,html body.ay-sayfa .uw .uw-cta-k button,html body.ay-sayfa .uw .uw-cta-k .uw-ann-cb{position:relative;margin-top:12px;padding:0;background:none;border:0;color:var(--uk-ink)!important;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+html body.ay-sayfa .uw .uw-dd.op>.uw-mm-mega .uw-it{animation:none!important}
+}
+
+/* ---------- Alt bölümler: aynı petrol-sarı dil ---------- */
+html body.ay-sayfa{--ay-ink:#0b2a36;--ay-ink2:#2a4651;--ay-mut:#5b6b72;--ay-koyu:#0a2a36}
+html body.ay-sayfa main.ay .ay-et{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 11px;border-radius:999px;background:rgba(11,42,54,.06);border:1px solid rgba(11,42,54,.16);color:#0b2a36}
+html body.ay-sayfa main.ay .ay-et:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--uk-s);transform:rotate(45deg);flex:none}
+html body.ay-sayfa main.ay .ay-gun .ay-et,html body.ay-sayfa main.ay .ay-mozaik .ay-et,html body.ay-sayfa main.ay .ay-fiyatb .ay-et,html body.ay-sayfa main.ay .ay-fotobant .ay-et{background:rgba(255,194,26,.1);border-color:rgba(255,194,26,.45);color:var(--uk-s)}
+html body.ay-sayfa main.ay .ay-bol.ay-gun,html body.ay-sayfa main.ay .ay-bol.ay-mozaik,html body.ay-sayfa main.ay .ay-bol.ay-fiyatb{position:relative;isolation:isolate;
+ background:radial-gradient(760px 420px at 92% 0%,rgba(255,194,26,.16),transparent 62%),radial-gradient(620px 420px at 0% 100%,rgba(40,140,160,.22),transparent 62%),linear-gradient(165deg,#0f3d4c 0%,#0a2a36 48%,#071c25 100%)!important}
+html body.ay-sayfa main.ay .ay-gun:before,html body.ay-sayfa main.ay .ay-mozaik:before,html body.ay-sayfa main.ay .ay-fiyatb:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/26px 26px;-webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
+html body.ay-sayfa main.ay .ay-gun-ek figure,html body.ay-sayfa main.ay .ay-gun-m{border-color:rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+html body.ay-sayfa main.ay .ay-gun-ek .ay-pen-bar{background:#082430}
+html body.ay-sayfa main.ay .ay-gun li{border-color:rgba(255,255,255,.12)!important}
+html body.ay-sayfa main.ay .ay-gun li[aria-current] button{position:relative}
+html body.ay-sayfa main.ay .ay-gun li[aria-current] button:before{content:"";position:absolute;left:-18px;top:22px;bottom:22px;width:3px;border-radius:2px;background:var(--uk-s)}
+/* Sektör kartları */
+html body.ay-sayfa main.ay .ay-sek a{border-radius:14px;box-shadow:0 22px 40px -24px rgba(0,0,0,.8);transition:transform .3s var(--uk-e),box-shadow .3s}
+html body.ay-sayfa main.ay .ay-sek a:after{background:linear-gradient(180deg,rgba(7,28,37,0) 35%,rgba(7,28,37,.9) 100%)}
+html body.ay-sayfa main.ay .ay-sek a:hover{transform:translateY(-4px);box-shadow:0 30px 50px -24px rgba(0,0,0,.85),0 0 0 2px var(--uk-s)}
+html body.ay-sayfa main.ay .ay-sek a img{transition:transform .6s var(--uk-e)}
+html body.ay-sayfa main.ay .ay-sek a:hover img{transform:scale(1.05)}
+/* Bölüm kartları */
+html body.ay-sayfa main.ay .ay-mod a{border:1px solid rgba(11,42,54,.08)}
+html body.ay-sayfa main.ay .ay-mod a>i,html body.ay-sayfa main.ay .ay-madde .ik{background:linear-gradient(150deg,#ffd659,#ffc21a)!important;color:#0b2a36!important}
+html body.ay-sayfa main.ay .ay-mod a:hover{background:linear-gradient(160deg,#0f3d4c,#0a2a36)!important;border-color:transparent}
+html body.ay-sayfa main.ay .ay-mod a:hover>svg{color:var(--uk-s)}
+/* Paketler */
+html body.ay-sayfa main.ay .ay-fiyat a{border-color:rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html body.ay-sayfa main.ay .ay-fiyat a strong{font-family:var(--ay-d,Archivo,sans-serif)}
+html body.ay-sayfa main.ay .ay-fiyat a.one{background:radial-gradient(240px 160px at 100% 0%,rgba(255,255,255,.4),transparent 70%),linear-gradient(160deg,#ffd659,#ffc21a 55%,#f2a900)!important;box-shadow:0 30px 60px -26px rgba(255,194,26,.65);transform:translateY(-8px)}
+html body.ay-sayfa main.ay .ay-fiyat a.one:hover{transform:translateY(-12px)}
+/* Seri şerit */
+html body.ay-sayfa .ay-serit{background:linear-gradient(90deg,#ffc21a,#ffd659 50%,#ffc21a);border-bottom:0;box-shadow:inset 0 -1px 0 rgba(11,42,54,.25)}
+/* Sık sorulanlar ve son çağrı */
+html body.ay-sayfa main.ay .ay-sss details,html body.ay-sayfa main.ay .ay-sssb details{border-left:3px solid transparent;transition:border-color .2s}
+html body.ay-sayfa main.ay .ay-sss details[open],html body.ay-sayfa main.ay .ay-sssb details[open]{border-left-color:var(--uk-s)}
+@media(max-width:900px){
+ html body.ay-sayfa main.ay .ay-fiyat a.one{transform:none}
+ html body.ay-sayfa main.ay .ay-gun li[aria-current] button:before{left:-10px}
 }
