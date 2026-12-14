@@ -925,13 +925,16 @@ def register(api_router, db, deps):
         await require_shop()
         per = builtins.min(60, builtins.max(6, per))
         page = builtins.max(1, page)
-        base = await db.shop_products.find({"active": True}, {"_id": 0, "brand": 1, "category": 1}).to_list(60000)
+        base = await db.shop_products.find({"active": True}, {"_id": 0, "brand": 1, "category": 1, "categories": 1}).to_list(60000)
         bmap = {}
         for r in base:
             b = (r.get("brand") or "").strip()
             if b:
                 bmap.setdefault(slugify(b), b)
+        if brand and brand not in bmap and slugify(brand) in bmap:          # /magaza?marka=Marka Adı gibi adla gelen bağlantılar
+            brand = slugify(brand)
         flt = {"active": True}
+        _kat_ad = None
         if brand and brand in bmap:
             flt["brand"] = bmap[brand]
         elif brand:
@@ -939,7 +942,9 @@ def register(api_router, db, deps):
         if category:
             import kategori
             _ad = await kategori.adlar_icin(db, category)
-            flt["category"] = {"$in": _ad} if _ad is not None else category
+            _kat_ad = set(_ad) if _ad is not None else {category}
+            # ürün ana kategorisinde ya da ek kategorilerinden birinde bu kategori (ve alt kategorileri) varsa listelenir
+            flt["$and"] = flt.get("$and", []) + [{"$or": [{"category": {"$in": list(_kat_ad)}}, {"categories": {"$in": list(_kat_ad)}}]}]
         pr_ = {}
         if max and max > 0:
             pr_["$lte"] = max
@@ -966,10 +971,11 @@ def register(api_router, db, deps):
         cc, bc = {}, {}
         for r in base:
             b = (r.get("brand") or "").strip()
-            c = (r.get("category") or "").strip()
-            if (not brand or slugify(b) == brand) and c:
-                cc[c] = cc.get(c, 0) + 1
-            if (not category or c == category) and b:
+            ks = {k.strip() for k in ([r.get("category") or ""] + list(r.get("categories") or [])) if k and k.strip()}
+            if not brand or slugify(b) == brand:
+                for c in ks:
+                    cc[c] = cc.get(c, 0) + 1
+            if (_kat_ad is None or ks & _kat_ad) and b:
                 bc[slugify(b)] = bc.get(slugify(b), 0) + 1
         bd = await b2b.dealer_req(request)
         cand = await db.shop_products.find(fl_base, {"_id": 0, "specs": 1, "variants.opts": 1, "variants.active": 1}).to_list(4000)

@@ -318,9 +318,10 @@ def v_kategori(b, dev, d):
     for k in kts[:n]:
         im = k.get("img") if mod != "renk" else ""
         ic = ('<img src="%s" alt="%s" loading="lazy">' % (E(img_url(im)), E(str(k.get("ad") or "")))) if im else '<span class="bke-bos" aria-hidden="true"></span>'
-        ks.append('<a class="bke-kat" href="/magaza?kat=%s">%s<span class="bke-kat-ad">%s<i>%d ürün</i></span></a>' % (
-            _h.escape(str(k.get("ad") or ""), quote=True).replace(" ", "+"), ic,
-            E(str(k.get("ad") or "")), int(k.get("n") or 0)))
+        hr = ("/magaza/kategori/%s" % _h.escape(str(k["slug"]), quote=True)) if k.get("slug") else (
+            "/magaza?kat=%s" % _h.escape(str(k.get("ad") or ""), quote=True).replace(" ", "+"))
+        ks.append('<a class="bke-kat" href="%s">%s<span class="bke-kat-ad">%s<i>%d ürün</i></span></a>' % (
+            hr, ic, E(str(k.get("ad") or "")), int(k.get("n") or 0)))
     return sec(b, _head(b, dev, True) + _grid(ks, c, cm) + hepsi_btn(b, dev), dev)
 
 
@@ -330,8 +331,18 @@ def v_marka(b, dev, d):
     mk = d.get("markalar") or []
     if not mk:
         return bos(b, dev)
-    ks = "".join('<a class="bke-mk" href="/magaza?marka=%s">%s</a>' % (
-        _h.escape(str(m.get("ad") or ""), quote=True).replace(" ", "+"), E(str(m.get("ad") or ""))) for m in mk[:40])
+    mk = [m for m in mk if not m.get("gizli")]
+    if not mk:
+        return bos(b, dev)
+
+    def _mk(m):
+        ad = str(m.get("ad") or "")
+        hr = ("/magaza/marka/%s" % _h.escape(str(m["slug"]), quote=True)) if m.get("slug") else (
+            "/magaza?marka=%s" % _h.escape(ad, quote=True).replace(" ", "+"))
+        ic = ('<img src="%s" alt="%s" loading="lazy" style="max-height:40px;max-width:120px;object-fit:contain;display:block;margin:0 auto 4px">'
+              % (E(img_url(m["logo"])), E(ad))) if m.get("logo") else ""
+        return '<a class="bke-mk" href="%s">%s%s</a>' % (hr, ic, E(ad))
+    ks = "".join(_mk(m) for m in mk[:40])
     return sec(b, _head(b, dev, True) + '<div class="bke-mkl">%s</div>' % ks, dev)
 
 

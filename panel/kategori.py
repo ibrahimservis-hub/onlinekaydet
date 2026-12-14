@@ -185,6 +185,11 @@ async def coz(db, o, ids=None):
     return o
 
 
+def urun_kat_adlari(p):
+    """Mağaza ürününün bağlı olduğu kategori adları: ana kategori + ek kategoriler (tekrarsız)."""
+    return {k.strip() for k in ([p.get("category") or ""] + list(p.get("categories") or [])) if k and str(k).strip()}
+
+
 def _kok_yolu(by_id, cid):
     yol, seen = [], set()
     while cid and cid in by_id and cid not in seen:
@@ -234,9 +239,8 @@ async def kategori_adresleri(db):
     """Site haritası için: ürünü olan, açık ve noindex olmayan kategorilerin adresleri (alt kategori ürünleri üste sayılır)."""
     rows = await tum(db)
     names = {}
-    async for p in db.shop_products.find({"active": True}, {"_id": 0, "category": 1}):
-        n = (p.get("category") or "").strip()
-        if n:
+    async for p in db.shop_products.find({"active": True}, {"_id": 0, "category": 1, "categories": 1}):
+        for n in urun_kat_adlari(p):
             names[n] = names.get(n, 0) + 1
     ch = _agac([r for r in rows if r.get("active", True)])
     out = []
@@ -496,8 +500,7 @@ def register(api_router, db, deps):
     @api_router.get("/public/shop/category-tree")
     async def pub_tree():
         cc = {}
-        async for p in db.shop_products.find({"active": True}, {"_id": 0, "category": 1}):
-            c = (p.get("category") or "").strip()
-            if c:
+        async for p in db.shop_products.find({"active": True}, {"_id": 0, "category": 1, "categories": 1}):
+            for c in urun_kat_adlari(p):
                 cc[c] = cc.get(c, 0) + 1
         return {"tree": await agac_acik(db, cc)}

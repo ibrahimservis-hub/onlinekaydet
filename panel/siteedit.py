@@ -833,6 +833,39 @@ def register(api_router, db, deps):
                     mk[mm] = mk.get(mm, 0) + 1
             kasa["kategoriler"] = sorted(kt.values(), key=lambda e: -e["n"])
             kasa["markalar"] = [{"ad": a, "n": n} for a, n in sorted(mk.items(), key=lambda e: -e[1])]
+            try:                                                   # vitrin, panelde kurulan kategori ağacının sırasını izler; gizli kategori görünmez
+                import kategori as _kat
+                agac = [r for r in await _kat.tum(db)]
+                if agac:
+                    kapali = {r["name"] for r in agac if r.get("active", True) is False}
+                    sira, ch = [], _kat._agac([r for r in agac if r.get("active", True)])
+
+                    def _gez(pid):
+                        for c in ch.get(pid, []):
+                            sira.append(c)
+                            _gez(c["id"])
+                    _gez("")
+                    yer = {r["name"]: (i, r) for i, r in enumerate(sira)}
+                    ks = [k for k in kasa["kategoriler"] if k["ad"] not in kapali]
+                    for k in ks:
+                        if k["ad"] in yer:
+                            r = yer[k["ad"]][1]
+                            k["slug"] = r.get("slug", "")
+                            if r.get("img"):
+                                k["img"] = r["img"]
+                    kasa["kategoriler"] = sorted(ks, key=lambda k: (yer[k["ad"]][0] if k["ad"] in yer else 10 ** 6, -k["n"]))
+            except Exception:                                      # noqa: BLE001
+                pass
+            try:                                                   # marka vitrini: marka sayfası adresi ve logo (Ürün ve stok › Markalar)
+                import marka_seo as _ms
+                lg = await _ms.liste_logolari(db)
+                pg = {p["slug"]: p async for p in db.shop_brand_pages.find({}, {"_id": 0, "slug": 1, "logo": 1, "hidden": 1})}
+                for m in kasa["markalar"]:
+                    m["slug"] = _ms.slugify(m["ad"])
+                    m["logo"] = (pg.get(m["slug"]) or {}).get("logo") or lg.get(m["ad"].strip().lower(), "")
+                    m["gizli"] = bool((pg.get(m["slug"]) or {}).get("hidden"))
+            except Exception:                                      # noqa: BLE001
+                pass
             try:
                 st_ = await db.app_settings.find_one({"_id": "yp_pack"}, {"_id": 0, "badges": 1}) or {}
                 kasa["rozetler"] = blok_tanim.badge_list(st_.get("badges") or [])
