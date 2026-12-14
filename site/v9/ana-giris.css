@@ -243,3 +243,4 @@ html body main.ay .ay-kamp .ay-rozet{top:20px}
  .ay-kamp-ust{margin-top:-58px}
  .ay-kamp-alt{margin-top:0;padding-top:18px}
 }
+@media(min-width:1001px){.ay-kamp-olgu{margin-top:-96px}}
