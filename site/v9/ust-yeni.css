@@ -340,3 +340,56 @@ body.ay-sayfa .ay-tnt-k:focus-visible .ay-tnt-th{outline:3px solid #fff}
  body.ay-sayfa .ay-tnt-ad b{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){body.ay-sayfa .ay-tnt-p i{animation:none}body.ay-sayfa .ay-tnt-th img,body.ay-sayfa .ay-tnt-th{transition:none}}
+
+/* Dolgun düğmeler: üst menü, şerit, çekmece, alt bar, alt bilgi */
+html body.ay-sayfa .uw .uw-cta{gap:10px}
+html body.ay-sayfa .uw .uw-cta .uw-b{min-height:48px;padding:0 22px;border-radius:12px!important;font-size:15px;font-weight:700}
+html body.ay-sayfa .uw .uw-cta .uw-b-ac{border:1.5px solid rgba(255,255,255,.32)!important}
+html body.ay-sayfa .uw .uw-cta .uw-b-dk{background:linear-gradient(180deg,#ff8a2e,#ff6b00)!important;border:0!important;color:#fff!important;box-shadow:0 10px 24px -10px rgba(255,107,0,.85),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body.ay-sayfa .uw .uw-cta .uw-b-dk:after{content:"";width:16px;height:16px;margin-left:2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s var(--uk-e)}
+html body.ay-sayfa .uw .uw-cta .uw-b-dk:hover{background:linear-gradient(180deg,#ff9a4a,#ff7a14)!important;color:#fff!important}
+html body.ay-sayfa .uw .uw-cta .uw-b-dk:hover:after{transform:translateX(3px)}
+/* şerit: WhatsApp yeşil, Sizi arayalım çerçeveli */
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-r{gap:12px}
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-r a[href*="wa.me"]{min-height:36px;padding:0 15px 0 11px;border-radius:999px;background:#1fae55;color:#fff!important;box-shadow:0 8px 18px -10px rgba(31,174,85,.9)}
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-r a[href*="wa.me"]:hover{background:#25c463;color:#fff!important}
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-r a[href*="wa.me"] svg{width:18px;height:18px}
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-r a[href*="wa.me"] svg path:first-child{fill:#fff}
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-r a[href*="wa.me"] svg path:last-child{fill:#1fae55}
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-cb{min-height:36px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff}
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-cb:hover{border-color:var(--uk-s);color:var(--uk-s)}
+body.ay-sayfa .uw-ann.ay-kmp-z .uw-ann-r a[href*="wa.me"]+.uw-sep{display:none}
+/* çekmece: dolgun düğmeler */
+html body.ay-sayfa .uw-sh .uw-sh-bt .uw-b{min-height:52px!important;border-radius:14px!important;font-size:15.5px;font-weight:700}
+html body.ay-sayfa .uw-sh .uw-sh-bt .uw-b-dk{background:linear-gradient(180deg,#ff8a2e,#ff6b00)!important;color:#fff!important;box-shadow:0 12px 24px -12px rgba(255,107,0,.9)}
+html body.ay-sayfa .uw-sh .uw-sh-bt button,html body.ay-sayfa .uw-sh .uw-sh-bt>:not(.uw-b){grid-column:1/-1;justify-self:center;min-height:36px!important;padding:0 10px!important;background:none!important;border:0!important;color:rgba(255,255,255,.7)!important;font-size:14px;font-weight:600}
+html body.ay-sayfa .uw-sh-c{gap:8px;margin-top:12px}
+html body.ay-sayfa .uw-sh-c a{min-height:52px!important;border-radius:14px!important;font-size:15.5px!important;font-weight:700;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;background:rgba(255,255,255,.05)!important}
+html body.ay-sayfa .uw-sh-c a[href*="wa.me"]{background:#1fae55!important;border-color:#1fae55!important;box-shadow:0 12px 24px -14px rgba(31,174,85,.9)}
+html body.ay-sayfa .uw-sh-c a[href*="wa.me"] svg path:first-child{fill:#fff}
+html body.ay-sayfa .uw-sh-c a[href*="wa.me"] svg path:last-child{fill:#1fae55}
+/* alt bilgi düğmeleri */
+html body.ay-sayfa footer.ft .ft-btn a{height:50px;padding:0 22px;border-radius:12px!important;font-weight:700;font-size:15px}
+html body.ay-sayfa footer.ft .ft-btn a.ft-b2{background:#1fae55;border-color:#1fae55;color:#fff}
+html body.ay-sayfa footer.ft .ft-btn a.ft-b2:hover{background:#25c463;border-color:#25c463;color:#fff}
+@media(max-width:900px){
+ html body.ay-sayfa .uw .uw-cta .uw-b-dk{min-height:42px;padding:0 16px;font-size:14px;border-radius:11px!important}
+ html body.ay-sayfa .uw .uw-cta .uw-b-dk:after{display:none}
+ /* alt bar: orta düğme yuvarlak hap, yazı yan yana */
+ html body.ay-sayfa nav.mbn.ay-mbn{grid-template-columns:1fr 1fr 1.75fr 1fr!important}
+ html body.ay-sayfa nav.ay-mbn .ay-mbn-ana{flex-direction:row!important;gap:7px;align-self:center;min-height:46px!important;margin:0 4px;padding:0 12px!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#ff8a2e,#ff6b00)!important;font-size:14px!important;letter-spacing:-.01em;box-shadow:0 10px 20px -10px rgba(255,107,0,.95),inset 0 1px 0 rgba(255,255,255,.35)}
+ html body.ay-sayfa nav.ay-mbn .ay-mbn-ana svg{width:18px;height:18px;flex:none}
+ html body.ay-sayfa nav.ay-mbn .ay-mbn-ana span{overflow:visible}
+}
+@media(max-width:400px){
+ html body.ay-sayfa nav.ay-mbn .ay-mbn-ana{font-size:13px!important;padding:0 8px!important}
+ html body.ay-sayfa nav.ay-mbn .ay-mbn-ana svg{display:none}
+}
+/* dar telefon: üst düğme logoya sığmıyor; alttaki turuncu düğme aynı işi görüyor */
+@media(max-width:480px){
+ html body.ay-sayfa .uw .uw-cta .uw-b-dk{min-height:40px;padding:0 12px;font-size:13px}
+}
+@media(max-width:430px){
+ html body.ay-sayfa .uw .uw-cta{display:none!important}
+}

@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "7"
+CSS_V = "8"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -80,7 +80,7 @@ MODUL = [
     ("/servis-takip-programi.html", "Servis kaydı", "Arıza kaydı, usta ataması, imzalı servis fişi"),
     ("/is-takibi.html", "İş takibi", "Kimde hangi iş var, hangisi gecikti"),
     ("/e-ticaret.html", "E-ticaret", "Ürün, sipariş, kargo ve iade"),
-    ("/pazaryeri-entegrasyonu.html", "Pazaryeri bağlantısı", "Trendyol, Hepsiburada ve N11 tek listede"),
+    ("/pazaryeri-entegrasyonu.html", "Pazaryeri bağlantısı", "Trendyol, Hepsiburada, N11 ve 26 pazaryeri daha"),
     ("/muhasebe-ve-stok.html", "Kasa, stok ve raporlar", "Gün sonu, cari hesaplar, 17 hazır rapor"),
     ("/e-fatura-e-arsiv-entegrasyonu.html", "e-Fatura ve e-Arşiv", "Siparişten faturayı panelden kesin"),
     ("/sms-whatsapp-eposta-entegrasyonu.html", "SMS, WhatsApp ve e-posta", "Hatırlatma ve bilgilendirme mesajları"),
@@ -205,27 +205,29 @@ def giris_html():
              '<i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i>'
              '<i class="a1"></i><i class="a2"></i><i class="n1"></i><i class="n2"></i></div>')
     return ('<section class="ay-kamp" aria-labelledby="ay-h1">\n' + sekil + '\n'
-            '<div class="ay-w ay-kamp-ust">\n'
+            '<div class="ay-w ay-kamp-izgara">\n'
+            '<div class="ay-kamp-ust">\n'
             '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
             '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
             '<p class="ay-acik">Müşteri kaydından tahsilata kadar her işi aynı yerden yürütün. Sitenizden gelen randevu ve siparişler de bu panele düşer.</p>\n'
             '</div>\n'
-            '<div class="ay-kamp-sahne" aria-hidden="true">'
-            '<div class="ay-kamp-disk"></div>'
-            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kadin-k.webp">'
-            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp" width="575" height="904" alt="" fetchpriority="high" decoding="async"></picture>'
-            + C.rozet_html() + kamp_kart(0, "k1") + kamp_kart(2, "k2") + kamp_kart(1, "k3") +
-            '</div>\n'
-            '<div class="ay-w ay-kamp-alt">\n'
+            '<div class="ay-kamp-alt">\n'
             '<ul class="ay-tik"><li>İlk 6 ay ücretsiz</li><li>Kurulum ücreti yok</li><li>Kart bilgisi istenmez</li></ul>\n'
             + secim_html() + '\n'
             '<p class="ay-ikinci"><a href="/demo.html">Örnek hesabı açın</a><a href="/fiyatlar.html">Paketleri inceleyin</a></p>\n'
             '</div>\n'
-            '<div class="ay-w"><div class="ay-olgu"><ul>'
+            '<div class="ay-kamp-sahne" aria-hidden="true">'
+            '<div class="ay-kamp-disk"></div>'
+            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kadin-k.webp">'
+            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp" width="982" height="983" alt="" fetchpriority="high" decoding="async"></picture>'
+            + C.rozet_html() + kamp_kart(0, "k1") + kamp_kart(2, "k2") + kamp_kart(1, "k3") +
+            '</div>\n'
+            '</div>\n'
+            '<div class="ay-w ay-kamp-olgu"><div class="ay-olgu"><ul>'
             '<li><b data-n="78">78</b><span>sektör için ayrı terimler ve ekranlar</span></li>'
             '<li><b data-n="550">550</b><span>web siteniz için hazır tema</span></li>'
             '<li><b data-n="17">17</b><span>hazır rapor, Excel çıktısıyla</span></li>'
-            '<li><b data-n="3">3</b><span>pazaryeri bağlı: Trendyol, Hepsiburada, N11</span></li>'
+            '<li><b data-n="29">29</b><span>pazaryeri entegrasyonu: 9’u hazır, kalanı hazırlanıyor</span></li>'
             '</ul></div></div>\n</section>\n' + C.serit_html([a for _s, a in sektorler()]) + '\n'
             '<section class="ay-bol ay-ornek" aria-labelledby="ay-ornek-b"><div class="ay-w ay-ornek-g">\n'
             '<div class="ay-bas"><div><span class="ay-et">Sektöre göre</span><h2 id="ay-ornek-b" style="margin-top:14px">Panel ve siteniz, işinize göre.</h2>'
@@ -265,7 +267,7 @@ ADIM_FIYAT_SSS_SON = '''<section class="ay-bol ay-fotobant" aria-labelledby="ay-
 <div>
 <details><summary>İlk 6 ay gerçekten ücretsiz mi?</summary><p>Evet. Yeni hesaplar ilk 6 ay ücretsizdir; kurulum ücreti alınmaz ve kart bilgisi istenmez.</p></details>
 <details><summary>6 ay bitince ne olur?</summary><p>Bitmeden size hatırlatırız. Paket seçip ödemeyi yaparsanız kesintisiz devam edersiniz. Seçmezseniz hesabınız silinmez, yalnız işlem yapılması durur. Verileriniz size aittir.</p></details>
-<details><summary>Pazaryeri hesaplarımı kim bağlar?</summary><p>Hesap bilgilerinizi siz girersiniz, kurulum sırasında yardımcı oluruz. Trendyol, Hepsiburada ve N11 bağlantıları hazırdır.</p></details>
+<details><summary>Pazaryeri hesaplarımı kim bağlar?</summary><p>Hesap bilgilerinizi siz girersiniz, kurulum sırasında yardımcı oluruz. Listede 29 pazaryeri var. Trendyol, Hepsiburada, N11, Çiçeksepeti, PttAVM, Pazarama, Beymen, Etsy ve Ozon bağlantıları hazırdır, diğerleri hazırlanıyor.</p></details>
 <details><summary>Sektörüm listede yoksa ne olur?</summary><p>Bize yazın. Listede olmayan bir iş kolu için paneldeki terimleri ve ekranları sizinle birlikte uyarlarız.</p></details>
 </div>
 </div></section>
