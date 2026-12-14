@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "6"
+CSS_V = "7"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -315,25 +315,28 @@ KMP_JS = ('(function(){var r=document.querySelector(".ay-kmp-r");if(r){var i=r.c
           'bs.forEach(function(b,j){var n=+b.dataset.n,t0=0,d=1100+j*250;b.textContent="0";'
           'function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/d);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}'
           'setTimeout(function(){requestAnimationFrame(f)},300+j*120)})})();'
-          '(function(){var v=document.querySelector(".ay-tnt video");if(!v)return;'
-          'if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.controls=true;return}'
-          'function tg(){v.paused?v.play():v.pause()}v.addEventListener("click",tg);v.addEventListener("keydown",function(e){if(e.key==" "||e.key=="Enter"){e.preventDefault();tg()}});'
-          'var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});o.observe(v)})();')
+          '(function(){var c=document.querySelector(".ay-tnt-c");if(!c)return;var v=c.querySelector("video"),pb=c.querySelector(".ay-tnt-p"),ad=c.querySelector(".ay-tnt-ad b"),ds=c.querySelector(".ay-tnt-ad span"),ks=document.querySelectorAll(".ay-tnt-k");'
+          'function oy(){c.classList.add("oy");v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){c.classList.remove("oy")})}'
+          'pb.addEventListener("click",oy);v.addEventListener("ended",function(){c.classList.remove("oy");v.controls=false;v.currentTime=0});'
+          'ks.forEach(function(k){k.addEventListener("click",function(){ks.forEach(function(x){x.classList.remove("on");x.removeAttribute("aria-current")});'
+          'k.classList.add("on");k.setAttribute("aria-current","true");v.pause();v.poster=k.dataset.p;v.src=k.dataset.v;ad.textContent=k.dataset.t;ds.textContent=k.dataset.d;'
+          'pb.setAttribute("aria-label","Videoyu oynat: "+k.dataset.t);var r=c.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)c.scrollIntoView({behavior:"smooth",block:"center"});oy()})})})();')
 
 
 def video_html():
     return ('<section class="ay-tnt" aria-labelledby="ay-tnt-b"><div class="ay-w ay-tnt-w">'
-            '<div class="ay-tnt-m"><span class="ay-et">Tanıtım videosu</span>'
-            '<h2 id="ay-tnt-b">OnlineKaydet\'i 30 saniyede tanıyın.</h2>'
-            '<p>Videodaki ekranların hepsi örnek hesaptan alındı. Randevu, sipariş, pazaryeri, site ve kasa aynı panelde.</p>'
-            '<ol class="ay-tnt-l"><li><b>Randevu ve servis</b><span>Takvim, hatırlatma, servis fişi</span></li>'
-            '<li><b>Site ve e-ticaret</b><span>Siparişler doğrudan panele düşer</span></li>'
-            '<li><b>Kasa ve raporlar</b><span>Gün sonu ve Excel çıktısı</span></li></ol>'
+            '<div class="ay-tnt-m"><span class="ay-et">Tanıtım videoları</span>'
+            '<h2 id="ay-tnt-b">OnlineKaydet\'i kısa videolarla tanıyın.</h2>'
+            '<p>Her video 30 saniyeden kısa. Ekranların hepsi örnek hesaptan alındı; izledikten sonra aynılarını kendiniz açabilirsiniz.</p>'
             '<a class="ay-tnt-a" href="/demo.html">Örnek hesabı açın</a></div>'
-            '<figure class="ay-tnt-f"><div class="ay-tnt-c"><video src="/v9/video/tanitim.mp4" poster="/v9/video/tanitim.jpg" '
-            'width="1280" height="720" muted loop playsinline autoplay preload="metadata" tabindex="0" '
-            'aria-label="OnlineKaydet panelinden ekranlarla kısa tanıtım"></video></div>'
-            '<figcaption>Ses yok, ekranlar alt yazılı.</figcaption></figure></div></section>')
+            '<figure class="ay-tnt-f"><div class="ay-tnt-c"><video src="/v9/video/ok-tanitim.mp4" poster="/v9/video/ok-tanitim.jpg" '
+            'width="1280" height="720" playsinline preload="none" aria-label="OnlineKaydet tanıtım videosu"></video>'
+            '<button type="button" class="ay-tnt-p" aria-label="Videoyu oynat: Genel tanıtım"><i aria-hidden="true"></i></button>'
+            '<div class="ay-tnt-ad" aria-hidden="true"><b>Genel tanıtım</b><span>0:30</span></div></div>'
+            '<figcaption>Sesli, ekranlar alt yazılı.</figcaption></figure></div>'
+            '<div class="ay-w"><ul class="ay-tnt-g" aria-label="Videolar">'
+            '<li><button type="button" class="ay-tnt-k on" aria-current="true" data-v="/v9/video/ok-tanitim.mp4" data-p="/v9/video/ok-tanitim.jpg" data-t="Genel tanıtım" data-d="0:30"><span class="ay-tnt-th"><img src="/v9/video/ok-tanitim.jpg" width="1280" height="720" loading="lazy" alt=""><i aria-hidden="true"></i><em>0:30</em></span><b>Genel tanıtım</b><small>Panelin tamamı tek videoda</small></button></li><li><button type="button" class="ay-tnt-k" data-v="/v9/video/ok-randevu.mp4" data-p="/v9/video/ok-randevu.jpg" data-t="Randevu ve servis" data-d="0:20"><span class="ay-tnt-th"><img src="/v9/video/ok-randevu.jpg" width="1280" height="720" loading="lazy" alt=""><i aria-hidden="true"></i><em>0:20</em></span><b>Randevu ve servis</b><small>Takvim, ekip, rapor ve kasa</small></button></li><li><button type="button" class="ay-tnt-k" data-v="/v9/video/ok-eticaret.mp4" data-p="/v9/video/ok-eticaret.jpg" data-t="E-ticaret ve pazaryeri" data-d="0:23"><span class="ay-tnt-th"><img src="/v9/video/ok-eticaret.jpg" width="1280" height="720" loading="lazy" alt=""><i aria-hidden="true"></i><em>0:23</em></span><b>E-ticaret ve pazaryeri</b><small>Ürün, sipariş, kampanya, iade</small></button></li><li><button type="button" class="ay-tnt-k" data-v="/v9/video/ok-web-sitesi.mp4" data-p="/v9/video/ok-web-sitesi.jpg" data-t="Web siteniz" data-d="0:20"><span class="ay-tnt-th"><img src="/v9/video/ok-web-sitesi.jpg" width="1280" height="720" loading="lazy" alt=""><i aria-hidden="true"></i><em>0:20</em></span><b>Web siteniz</b><small>Temalar ve site düzenleme</small></button></li>'
+            '</ul></div></section>')
 
 
 def ust_kur(s):
