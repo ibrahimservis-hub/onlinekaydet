@@ -202,3 +202,28 @@ html body main.ay .ay-kamp .ay-rozet{top:70px}
  .ay-kk.k1{top:250px}
  .ay-kk.k3{top:316px}
 }
+/* kadın bir kademe daha yukarıda */
+.ay-kamp-sahne picture{bottom:156px}
+.ay-kamp-disk{top:50px}
+.ay-kamp-sahne::before{top:-130px}
+html body main.ay .ay-kamp .ay-rozet{top:20px}
+.ay-kk.k1{top:270px}
+.ay-kk.k3{top:500px}
+.ay-kamp-olgu{margin-top:-184px}
+@media(max-width:1000px){
+ .ay-kamp-sahne picture{bottom:50px}
+ .ay-kamp-disk{top:58px}
+ .ay-kamp-sahne::before{top:-58px}
+ .ay-kamp-alt{margin-top:-132px}
+ .ay-kk.k1{top:208px}
+ .ay-kk.k3{top:318px}
+ .ay-kamp-olgu{margin-top:10px}
+}
+@media(max-width:640px){
+ .ay-kamp-sahne picture{bottom:62px}
+ .ay-kamp-disk{top:24px}
+ .ay-kamp-sahne::before{top:-68px}
+ .ay-kamp-alt{margin-top:-112px}
+ .ay-kk.k1{top:218px}
+ .ay-kk.k3{top:284px}
+}
