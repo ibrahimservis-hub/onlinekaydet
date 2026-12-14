@@ -2262,18 +2262,18 @@ html body main.ay .ay-kamp h1{color:#fff;font-size:clamp(40px,4.7vw,72px);margin
 /* ızgara: solda yazı ve seçim, sağda fotoğraf */
 .ay-kamp-izgara{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"ust sahne" "alt sahne";column-gap:48px;text-align:left}
 .ay-kamp-ust{grid-area:ust;padding-top:30px}
-.ay-kamp-alt{grid-area:alt;position:relative;z-index:4;padding:30px 0 104px}
+.ay-kamp-alt{grid-area:alt;position:relative;z-index:4;padding:30px 0 96px}
 
 /* sahne: disk, kişi, rozet, kartlar */
-.ay-kamp-sahne{grid-area:sahne;align-self:end;position:relative;z-index:2;height:660px;margin-top:10px}
-.ay-kamp-disk{position:absolute;left:50%;top:150px;width:470px;height:470px;margin-left:-235px;border-radius:50%;
+.ay-kamp-sahne{grid-area:sahne;align-self:end;position:relative;z-index:2;height:780px;margin-top:10px}
+.ay-kamp-disk{position:absolute;left:50%;top:200px;width:500px;height:500px;margin-left:-250px;border-radius:50%;
  background:radial-gradient(circle at 50% 36%,#ff9a52 0%,#ff6b00 48%,#c95200 100%);box-shadow:0 0 0 16px rgba(255,107,0,.12),0 0 0 40px rgba(255,107,0,.055),0 40px 120px rgba(255,107,0,.28);animation:ay-cik 1s .2s cubic-bezier(.2,.7,.2,1) both}
 .ay-kamp-sahne picture{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:block;height:100%}
 .ay-kamp-kisi{display:block;height:100%!important;width:auto!important;max-width:none;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35));
  -webkit-mask:linear-gradient(180deg,#000 82%,rgba(0,0,0,0) 99%);mask:linear-gradient(180deg,#000 82%,rgba(0,0,0,0) 99%);animation:ay-cik 1s .35s cubic-bezier(.2,.7,.2,1) both}
 
 /* parlak rozet */
-html body main.ay .ay-kamp .ay-rozet{position:absolute;right:2%;top:70px;width:140px;height:140px;margin:0;z-index:3;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ay-ink);
+html body main.ay .ay-kamp .ay-rozet{position:absolute;right:0;top:150px;width:140px;height:140px;margin:0;z-index:3;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ay-ink);
  background:radial-gradient(circle at 32% 26%,#ffebdc 0%,#ffb37a 16%,#ff6b00 48%,#c24f00 100%);box-shadow:inset 0 -10px 18px rgba(194,74,0,.35),inset 0 8px 14px rgba(255,255,255,.55),0 20px 40px -12px rgba(0,0,0,.55);animation:ay-cik 1s .7s both}
 html body main.ay .ay-kamp .ay-rozet:after{content:"";position:absolute;left:22%;top:9%;width:46%;height:24%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));pointer-events:none}
 .ay-kamp .ay-rozet>span:first-of-type{display:block}
@@ -2289,9 +2289,9 @@ html body main.ay .ay-kamp .ay-rozet>span{font:600 12px/1 var(--ay-m)!important;
 .ay-kk b{display:block;font:700 15px/1.25 var(--ay-d)!important;font-stretch:92%}
 .ay-kk span{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--ay-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ay-kk time{align-self:start;font:500 11px/1.4 var(--ay-m)!important;color:var(--ay-mut)}
-.ay-kk.k1{left:-34px;top:250px;animation:ay-cik .8s .9s both,ay-suz 6s 1.7s ease-in-out infinite}
+.ay-kk.k1{left:-34px;top:340px;animation:ay-cik .8s .9s both,ay-suz 6s 1.7s ease-in-out infinite}
 .ay-kk.k2{display:none}
-.ay-kk.k3{right:-24px;top:430px;animation:ay-cik .8s 1.3s both,ay-suz 6.5s 2.1s ease-in-out infinite}
+.ay-kk.k3{right:-24px;top:560px;animation:ay-cik .8s 1.3s both,ay-suz 6.5s 2.1s ease-in-out infinite}
 .ay-kk.k2>svg{background:var(--ay-sari);color:var(--ay-ink)}
 
 /* alt: tikler ve koyu form kartı */
@@ -2367,7 +2367,7 @@ html body main.ay .ay-kamp .ay-olgu li:first-child{padding-left:0}
  .ay-kk b{font-size:13.5px!important}
  .ay-kk span{font-size:12px}
  .ay-kk.k1{left:0;top:96px}
- .ay-kk.k3{right:0;top:262px}
+ .ay-kk.k3{right:0;top:318px}
  .ay-kz .h1{width:400px;height:400px;margin-right:-200px;top:330px}
  .ay-kz .h2{width:540px;height:540px;margin-right:-270px;top:260px}
  .ay-kz .h3{width:70px;height:70px;left:-14px;top:40px}
