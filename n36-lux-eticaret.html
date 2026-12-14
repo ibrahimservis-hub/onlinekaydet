@@ -325,6 +325,7 @@ body.mo .pm{pointer-events:auto}body.mo .pm::before{opacity:1}body.mo .pm .pmi{t
 #es-toast{position:fixed;left:50%;bottom:calc(24px + var(--mbh,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:var(--rb);display:flex;gap:16px;align-items:center;font-size:.9rem;z-index:100;transition:opacity .25s,transform .25s;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
 #es-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#es-toast a{color:inherit;font-weight:700}
 body.es-pd #es-toast{bottom:calc(96px + var(--mbh,0px))}
+#es-view h1:focus,#es-view [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .hr{color:var(--dki)}.hr .hrt h1{color:var(--dki)}.hr .hrt h1 em{color:var(--ac)}.hr .hrt>p{color:rgba(244,239,227,.78)}.hr .btn-o{color:var(--dki);border-color:var(--dki)}.hr .btn-o:hover{background:var(--dki);color:var(--dk)}.hr .hrf{color:rgba(244,239,227,.7)}.hr .hrf svg{color:var(--ac)}.hr .hri{aspect-ratio:1/1;min-height:0;max-width:540px;justify-self:end;width:100%}.hr .hri img{border:10px solid rgba(244,239,227,.12)}.cmp{background:var(--ac);color:var(--dk)}.cmp .btn{background:var(--dk);border-color:var(--dk);color:var(--dki)}.sto{background:var(--card)}.kt a{border-radius:50%;aspect-ratio:1/1}.kt span{position:static;background:none;color:var(--ink);justify-content:center;padding:14px 0 0}.kt h3{color:var(--ink)}.kt small{display:none}.kt{gap:clamp(14px,3vw,40px)}.kt>a{overflow:visible;background:none}.kt img{border-radius:50%;aspect-ratio:1/1}@media(max-width:860px){.hr .hri{max-width:none;justify-self:stretch}}</style><style data-spx-auto>
 .spx-off{display:none!important}
@@ -601,5 +602,11 @@ doc.addEventListener('submit',function(e){var f=e.target;
 doc.addEventListener('keydown',function(e){if(e.key==='Escape'){doc.body.classList.remove('mo','fo','so')}});
 var hd=$('.hd');if(hd){var onS=function(){hd.classList.toggle('sc',W.scrollY>8)};W.addEventListener('scroll',onS,{passive:true});onS()}
 W.addEventListener('hashchange',route);W.addEventListener('storage',badge);
-if(!SHOPOK)$$('[data-shop]').forEach(function(e){e.hidden=true});homeGrid();badge();if(location.hash&&location.hash.length>1)route();
+// Yayında kategoriler firmanın kendi ürünlerinden gelir: tema örneğindeki kategori bağlantılarını gerçek kategorilere çevir
+function syncCats(){var C=cats();if(!C.length)return;var have={};C.forEach(function(c){have[c.s]=1});
+ var A=$$('a[href^="#urunler/"]');if(!A.some(function(a){return!have[a.getAttribute('href').slice(9)]}))return;var G=[];
+ A.forEach(function(a){var li=a.closest('li'),box=li?li.parentNode:a.parentNode,g=G.filter(function(x){return x.b===box})[0];if(!g){g={b:box,a:[]};G.push(g)}g.a.push(a)});
+ G.forEach(function(g){g.a.forEach(function(a,i){var c=C[i],it=a.closest('li')||a;if(!c){it.hidden=true;it.style.display='none';return}a.setAttribute('href','#urunler/'+c.s);
+  var h=a.querySelector('h3');if(h){h.textContent=c.l;var sm=a.querySelector('small');if(sm)sm.textContent=c.n+' ürün';var im=a.querySelector('img');if(im)im.src=img(c.p,700)}else a.textContent=c.l})})}
+if(!SHOPOK)$$('[data-shop]').forEach(function(e){e.hidden=true});if(LIVE)syncCats();homeGrid();badge();if(location.hash&&location.hash.length>1)route();
 })();</script></body></html>
