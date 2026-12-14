@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "7"
+CSS_V = "8"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -205,10 +205,16 @@ def giris_html():
              '<i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i>'
              '<i class="a1"></i><i class="a2"></i><i class="n1"></i><i class="n2"></i></div>')
     return ('<section class="ay-kamp" aria-labelledby="ay-h1">\n' + sekil + '\n'
-            '<div class="ay-w ay-kamp-ust">\n'
+            '<div class="ay-w ay-kamp-izgara">\n'
+            '<div class="ay-kamp-ust">\n'
             '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
             '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
             '<p class="ay-acik">Müşteri kaydından tahsilata kadar her işi aynı yerden yürütün. Sitenizden gelen randevu ve siparişler de bu panele düşer.</p>\n'
+            '</div>\n'
+            '<div class="ay-kamp-alt">\n'
+            '<ul class="ay-tik"><li>İlk 6 ay ücretsiz</li><li>Kurulum ücreti yok</li><li>Kart bilgisi istenmez</li></ul>\n'
+            + secim_html() + '\n'
+            '<p class="ay-ikinci"><a href="/demo.html">Örnek hesabı açın</a><a href="/fiyatlar.html">Paketleri inceleyin</a></p>\n'
             '</div>\n'
             '<div class="ay-kamp-sahne" aria-hidden="true">'
             '<div class="ay-kamp-disk"></div>'
@@ -216,12 +222,8 @@ def giris_html():
             '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp" width="575" height="904" alt="" fetchpriority="high" decoding="async"></picture>'
             + C.rozet_html() + kamp_kart(0, "k1") + kamp_kart(2, "k2") + kamp_kart(1, "k3") +
             '</div>\n'
-            '<div class="ay-w ay-kamp-alt">\n'
-            '<ul class="ay-tik"><li>İlk 6 ay ücretsiz</li><li>Kurulum ücreti yok</li><li>Kart bilgisi istenmez</li></ul>\n'
-            + secim_html() + '\n'
-            '<p class="ay-ikinci"><a href="/demo.html">Örnek hesabı açın</a><a href="/fiyatlar.html">Paketleri inceleyin</a></p>\n'
             '</div>\n'
-            '<div class="ay-w"><div class="ay-olgu"><ul>'
+            '<div class="ay-w ay-kamp-olgu"><div class="ay-olgu"><ul>'
             '<li><b data-n="78">78</b><span>sektör için ayrı terimler ve ekranlar</span></li>'
             '<li><b data-n="550">550</b><span>web siteniz için hazır tema</span></li>'
             '<li><b data-n="17">17</b><span>hazır rapor, Excel çıktısıyla</span></li>'
