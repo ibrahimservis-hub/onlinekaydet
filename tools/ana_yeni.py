@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "10"
+CSS_V = "11"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -207,7 +207,6 @@ def giris_html():
     return ('<section class="ay-kamp" aria-labelledby="ay-h1">\n' + sekil + '\n'
             '<div class="ay-w ay-kamp-izgara">\n'
             '<div class="ay-kamp-ust">\n'
-            '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
             '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
             '<p class="ay-acik">Müşteri kaydından tahsilata kadar her işi aynı yerden yürütün. Sitenizden gelen randevu ve siparişler de bu panele düşer.</p>\n'
             '</div>\n'

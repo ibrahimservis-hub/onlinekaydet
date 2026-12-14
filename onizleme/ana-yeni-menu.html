@@ -2458,6 +2458,21 @@ html body main.ay .ay-kamp .ay-rozet{top:20px}
  .ay-kk.k1{top:218px}
  .ay-kk.k3{top:284px}
 }
+/* üst yazı kaldırıldı; telefonda ve tablette resim en üstte */
+.ay-kamp-ust{padding-top:6px}
+@media(max-width:1000px){
+ html body main.ay section.ay-kamp.ay-kamp.ay-kamp{padding-top:10px}
+ .ay-kamp-izgara{grid-template-areas:"sahne" "ust" "alt"}
+ .ay-kamp-sahne{margin-top:0}
+ .ay-kamp-ust{position:relative;z-index:4;margin-top:-70px;padding-top:0}
+ html body main.ay .ay-kamp h1{margin-top:0}
+ .ay-kamp-alt{margin-top:0;padding-top:22px}
+}
+@media(max-width:640px){
+ html body main.ay section.ay-kamp.ay-kamp.ay-kamp{padding-top:6px}
+ .ay-kamp-ust{margin-top:-58px}
+ .ay-kamp-alt{margin-top:0;padding-top:18px}
+}
 </style>
 <style>/*/v9/ust-yeni.css*//* Ana sayfa üst alanı: kampanya şeridi, koyu logo/menü alanı, koyu açılır menüler, mobil çekmece ve mobil alt bar.
    Yalnız body.ay-sayfa içinde geçerli; diğer sayfalar değişmez. */
@@ -2872,7 +2887,6 @@ html body.ay-sayfa footer.ft .ft-btn a.ft-b2:hover{background:#25c463;border-col
 <div class="ay-kz" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="a1"></i><i class="a2"></i><i class="n1"></i><i class="n2"></i></div>
 <div class="ay-w ay-kamp-izgara">
 <div class="ay-kamp-ust">
-<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>
 <h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>
 <p class="ay-acik">Müşteri kaydından tahsilata kadar her işi aynı yerden yürütün. Sitenizden gelen randevu ve siparişler de bu panele düşer.</p>
 </div>

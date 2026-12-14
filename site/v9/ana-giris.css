@@ -228,3 +228,18 @@ html body main.ay .ay-kamp .ay-rozet{top:20px}
  .ay-kk.k1{top:218px}
  .ay-kk.k3{top:284px}
 }
+/* üst yazı kaldırıldı; telefonda ve tablette resim en üstte */
+.ay-kamp-ust{padding-top:6px}
+@media(max-width:1000px){
+ html body main.ay section.ay-kamp.ay-kamp.ay-kamp{padding-top:10px}
+ .ay-kamp-izgara{grid-template-areas:"sahne" "ust" "alt"}
+ .ay-kamp-sahne{margin-top:0}
+ .ay-kamp-ust{position:relative;z-index:4;margin-top:-70px;padding-top:0}
+ html body main.ay .ay-kamp h1{margin-top:0}
+ .ay-kamp-alt{margin-top:0;padding-top:22px}
+}
+@media(max-width:640px){
+ html body main.ay section.ay-kamp.ay-kamp.ay-kamp{padding-top:6px}
+ .ay-kamp-ust{margin-top:-58px}
+ .ay-kamp-alt{margin-top:0;padding-top:18px}
+}
