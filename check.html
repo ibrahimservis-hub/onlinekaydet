@@ -1,0 +1,6 @@
+<!doctype html><html><body><pre id="out">bekle</pre><div id="fr"></div><script>
+var T=['n31-neon-eticaret','n32-edit-eticaret','n33-cine-eticaret','n34-edit-eticaret','n35-neon-eticaret','n36-lux-eticaret'],Ws=[1440,1024,390],res=[],n=0;
+T.forEach(function(t){Ws.forEach(function(w){var f=document.createElement('iframe');f.style.cssText='width:'+w+'px;height:800px;border:0;position:absolute;left:-5000px';f.src=t+'.html';
+f.onload=function(){setTimeout(function(){var d=f.contentDocument,W=d.documentElement.clientWidth,o=[];d.querySelectorAll('body *').forEach(function(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.right>W+1&&r.width>0&&cs.visibility!='hidden'&&!e.closest('[hidden]'))o.push(e.tagName+'.'+(e.className||'').toString().slice(0,25)+' '+Math.round(r.left)+'-'+Math.round(r.right))});
+res.push(t+' @'+w+': SW '+d.documentElement.scrollWidth+' W '+W+(o.length?'\n   '+o.slice(0,6).join('\n   '):''));if(++n==T.length*Ws.length)document.getElementById('out').textContent=res.sort().join('\n')},2000)};document.getElementById('fr').appendChild(f)})});
+</script></body></html>
