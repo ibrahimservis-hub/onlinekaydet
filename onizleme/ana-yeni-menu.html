@@ -2474,6 +2474,9 @@ html body main.ay .ay-kamp .ay-rozet{top:20px}
  .ay-kamp-alt{margin-top:0;padding-top:18px}
 }
 @media(min-width:1001px){.ay-kamp-olgu{margin-top:-96px}}
+/* baş hiçbir genişlikte üst çizgiye değmesin: resim sahneden taşmaz */
+@media(max-width:1000px){.ay-kamp-sahne picture{width:min(460px,100%)}}
+@media(max-width:640px){.ay-kamp-sahne picture{width:min(368px,100%)}}
 </style>
 <style>/*/v9/ust-yeni.css*//* Ana sayfa üst alanı: kampanya şeridi, koyu logo/menü alanı, koyu açılır menüler, mobil çekmece ve mobil alt bar.
    Yalnız body.ay-sayfa içinde geçerli; diğer sayfalar değişmez. */
