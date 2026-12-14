@@ -530,7 +530,7 @@ function cartView(){var c=cart(),t=totals(c),h;
 /* ---- ödeme ---- */
 var CO={st:1,d:{},kg:'std',od:'kapida'};
 function coView(){var c=cart();if(!c.length){location.hash='sepet';return}
- var t=totals(c),kx=CO.kg==='hz'?FAST:0,ox=CO.od==='kapida'?COD:0;t.x=kx+ox;var S=['Teslimat','Kargo','Ödeme','Onay'],d=CO.d;
+ var t=totals(c),kx=CO.kg==='hz'?FAST:0,ox=CO.od==='kapida'&&CO.st>=3?COD:0;t.x=kx+ox;var S=['Teslimat','Kargo','Ödeme','Onay'],d=CO.d;
  var ex=(kx?'<div><span>Hızlı teslimat</span><b>'+tl(kx)+'</b></div>':'')+(ox?'<div><span>Kapıda ödeme hizmeti</span><b>'+tl(ox)+'</b></div>':'');
  function f(n,l,ty,ac,req,full){return'<div class="fl'+(full?' fw':'')+'"><label for="co-'+n+'">'+l+(req?' <i>*</i>':'')+'</label>'+(ty==='ta'?'<textarea id="co-'+n+'" name="'+n+'" rows="3"'+(req?' required':'')+'>'+esc(d[n]||'')+'</textarea>':'<input id="co-'+n+'" name="'+n+'" type="'+ty+'" autocomplete="'+ac+'"'+(req?' required':'')+' value="'+esc(d[n]||'')+'">')+'</div>'}
  var pane=CO.st===1?'<h2>Teslimat bilgileri</h2><div class="fgr">'+f('ad','Ad soyad','text','name',1)+f('tel','Cep telefonu','tel','tel',1)+f('ep','E-posta','email','email',0,1)+f('il','İl','text','address-level1',1)+f('ilce','İlçe','text','address-level2',1)+f('adr','Açık adres','ta','street-address',1,1)+'</div><div class="nv"><a class="lk" href="#sepet">← Sepete dön</a><button class="btn" type="submit">Kargo seçimine geç</button></div>'
@@ -599,6 +599,7 @@ doc.addEventListener('submit',function(e){var f=e.target;
  if(f.matches('[data-cpf]')){e.preventDefault();var v=f.cp.value.trim().toLocaleUpperCase('tr').replace(/İ/g,'I'),m=$('[data-cpm]');if(!v){put(CPK,'');cartView();return}if((X.cp||{})[v]){put(CPK,v);cartView();toast('İndirim kodu uygulandı')}else{m.textContent='Bu kod geçerli değil.';m.className='er'}return}
  if(f.matches('[data-cof]')){e.preventDefault();coSubmit(f)}
 });
+doc.addEventListener('input',function(e){var i=e.target;if(i.classList&&i.classList.contains('er')&&i.value.trim())i.classList.remove('er')});
 doc.addEventListener('keydown',function(e){if(e.key==='Escape'){doc.body.classList.remove('mo','fo','so')}});
 var hd=$('.hd');if(hd){var onS=function(){hd.classList.toggle('sc',W.scrollY>8)};W.addEventListener('scroll',onS,{passive:true});onS()}
 W.addEventListener('hashchange',route);W.addEventListener('storage',badge);
