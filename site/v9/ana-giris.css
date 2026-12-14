@@ -165,3 +165,8 @@ html body main.ay .ay-kamp .ay-olgu li:first-child{padding-left:0}
 .ay-kamp-kisi{filter:drop-shadow(0 0 2px rgba(255,214,180,.55)) drop-shadow(0 0 18px rgba(255,150,80,.30))}
 @media(max-width:1000px){.ay-kamp-sahne::before{width:380px;height:380px;margin-left:-190px;top:-10px}}
 @media(max-width:640px){.ay-kamp-sahne::before{width:300px;height:300px;margin-left:-150px;top:-6px}}
+/* geniş fotoğraf (telefon ve kutu tutan kadın): genişliğe göre ölçekle */
+.ay-kamp-sahne picture{height:auto;width:640px;max-width:none}
+.ay-kamp-sahne .ay-kamp-kisi{width:100%!important;height:auto!important}
+@media(max-width:1000px){.ay-kamp-sahne picture{width:min(540px,100%)}}
+@media(max-width:640px){.ay-kamp-sahne picture{width:100%}}
