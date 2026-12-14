@@ -2258,6 +2258,8 @@ d.querySelectorAll(sec).forEach(function(e){g.observe(e)})}
 d.querySelectorAll(".ay-bas,.ay-sek li,.ay-mod li,.ay-fiyat a,.ay-adim li,.ay-sss details,.ay-son .ay-w>div,.ay-sahne,.ay-gun-g").forEach(function(e){
 var p=e.parentNode,i=Array.prototype.indexOf.call(p.children,e);e.classList.add("ay-r");e.style.setProperty("--g",Math.min(i,8)*70+"ms")});
 io(".ay-r",function(e,v,g){if(v){e.classList.add("gor");g&&g.unobserve(e)}});
+/* sekme ve tur görselleri önceden yüklenir */
+io("[data-ay-sahne],[data-ay-gun]",function(e,v,g){if(!v)return;g&&g.unobserve(e);e.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})},{rootMargin:"600px 0px"});
 /* sayaçlar */
 io(".ay-olgu b[data-n]",function(e,v,g){if(!v)return;g&&g.unobserve(e);var n=+e.dataset.n;if(R){e.textContent=n;return}
 var t0=null;function a(t){t0=t0||t;var k=Math.min(1,(t-t0)/1400);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(a)}
