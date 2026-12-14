@@ -304,11 +304,9 @@ SH_KMP = ('<!--shk--><a class="ay-shk" href="/fiyatlar.html#paketler"><span clas
           '<span><b>İlk 6 ay ücretsiz</b><small>Kart bilgisi istenmez</small></span></a><!--/shk-->')
 
 
-MBN = ('<!--mbn--><nav class="mbn ay-mbn" aria-label="Hızlı gezinme">'
-       '<a href="/temalar.html" data-p="/temalar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Temalar</span></a>'
-       '<a href="/fiyatlar.html" data-p="/fiyatlar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Fiyatlar</span></a>'
-       '<a class="ay-mbn-ana" href="/demo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ücretsiz başla</span></a>'
-       '<button type="button" data-mbn-menu aria-label="Menüyü aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menü</span></button>'
+MBN = ('<!--mbn--><nav class="mbn ay-mbn ay-mbn2" aria-label="Hızlı gezinme">'
+       '<a class="mbn-ara ay-mbn-ara" href="tel:+905444444004" aria-label="Hemen ara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.3 1.6h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.3 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.5 2z"/></svg><span>Hemen ara</span></a>'
+       '<a class="mbn-cta ay-mbn-ana" href="/demo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ücretsiz deneyin</span></a>'
        '</nav><!--/mbn-->')
 
 KMP_JS = ('(function(){var r=document.querySelector(".ay-kmp-r");if(r){var i=r.children,k=0;i[0].className="on";'

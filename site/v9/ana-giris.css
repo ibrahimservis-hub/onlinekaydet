@@ -173,3 +173,32 @@ html body main.ay .ay-kamp .ay-olgu li:first-child{padding-left:0}
 .ay-kamp-sahne .ay-kamp-kisi{width:100%!important;height:auto!important}
 @media(max-width:1000px){.ay-kamp-sahne picture{width:min(540px,100%)}}
 @media(max-width:640px){.ay-kamp-sahne picture{width:100%}}
+/* kadın biraz daha yukarıda: fotoğraf yukarı, kartlar ve rozet ona göre */
+.ay-kamp-sahne picture{bottom:96px}
+.ay-kamp-disk{top:110px}
+.ay-kamp-sahne::before{top:-70px}
+html body main.ay .ay-kamp .ay-rozet{top:70px}
+.ay-kk.k1{top:330px}
+.ay-kk.k3{top:560px}
+.ay-kamp-olgu{margin-top:-150px}
+@media(max-width:1000px){
+ .ay-kamp-sahne{margin-top:4px}
+ .ay-kamp-sahne picture{bottom:34px}
+ .ay-kamp-disk{top:70px}
+ .ay-kamp-sahne::before{top:-44px}
+ .ay-kamp-alt{margin-top:-90px}
+ html body main.ay .ay-kamp .ay-rozet{top:4px}
+ .ay-kk.k1{top:250px}
+ .ay-kk.k3{top:360px}
+ .ay-kamp-olgu{margin-top:10px}
+}
+@media(max-width:640px){
+ .ay-kamp-sahne{margin-top:0}
+ .ay-kamp-sahne picture{bottom:30px}
+ .ay-kamp-disk{top:56px}
+ .ay-kamp-sahne::before{top:-36px}
+ .ay-kamp-alt{margin-top:-80px}
+ html body main.ay .ay-kamp .ay-rozet{top:6px}
+ .ay-kk.k1{top:250px}
+ .ay-kk.k3{top:330px}
+}
