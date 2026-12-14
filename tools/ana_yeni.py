@@ -98,15 +98,23 @@ def sahne_html():
         ilk = n == 0
         yuk = 'fetchpriority="high"' if ilk else 'loading="lazy"'
         t.append('<div class="ay-sh" role="tabpanel" id="ays-%s" aria-labelledby="ays-t-%s"%s>' % (k, k, "" if ilk else " hidden"))
-        t.append('<figure class="ay-sh-foto"><img src="%s" width="1000" height="667" alt="%s" %s decoding="async"></figure>' % (px(fid), falt, yuk))
         t.append('<figure class="ay-pen"><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span><span>örnek hesap</span></div>'
                  '<img src="/v9/img/%s.webp" width="1400" height="875" alt="%s" %s decoding="async"></figure>' % (pet, pan, palt, yuk))
         t.append('<figure class="ay-tel"><img src="/v9/img/tema-%s-m.webp" width="390" height="780" alt="%s temasının telefonda görünüşü" %s decoding="async"></figure>' % (tema, tad, yuk))
         t.append('</div>')
-    t.append('<p class="ay-sh-alt" aria-live="polite">')
     k0 = SAHNE[0]
-    t.append('<b>%s</b> · %s Telefondaki site: %s teması.' % (k0[1], k0[9], k0[8]))
-    t.append('</p></div>')
+    t.append('<p class="ay-sh-alt" aria-live="polite"><b>%s</b> · %s Telefondaki site: %s teması.</p>' % (k0[1], k0[9], k0[8]))
+    t.append('</div>')
+    return "\n".join(t)
+
+
+def arka_html():
+    t = ['<div class="ay-arka">']
+    for n, (k, ad, fid, falt, *_r) in enumerate(SAHNE):
+        ilk = n == 0
+        t.append('<img data-k="%s" src="%s" width="1600" height="1067" alt="%s" %s decoding="async"%s>'
+                 % (k, px(fid, 1600), falt, 'fetchpriority="high"' if ilk else 'loading="lazy"', "" if ilk else " hidden"))
+    t.append('</div>')
     return "\n".join(t)
 
 
@@ -155,7 +163,8 @@ def modul_html():
 
 
 def giris_html():
-    return ('<section class="ay-giris" aria-labelledby="ay-h1"><div class="ay-w ay-giris-g">\n'
+    return ('<section class="ay-giris" aria-labelledby="ay-h1">\n' + arka_html() + '\n'
+            '<div class="ay-w ay-giris-g">\n'
             '<div class="ay-giris-y">\n'
             '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
             '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
@@ -171,8 +180,10 @@ def giris_html():
             '</ul></div></div>\n</section>')
 
 
-ADIM_FIYAT_SSS_SON = '''<section class="ay-bol" aria-labelledby="ay-adim-b"><div class="ay-w">
-<div class="ay-bas"><div><span class="ay-et">Başlangıç</span><h2 id="ay-adim-b" style="margin-top:14px">Nasıl başlarsınız?</h2></div></div>
+ADIM_FIYAT_SSS_SON = '''<section class="ay-bol ay-fotobant" aria-labelledby="ay-adim-b">
+<img class="ay-fotobant-r" src="'''+px(6502822, 1600)+'''" width="1600" height="1067" alt="Beyaz tahta başında iş planı yapan iki kişi" loading="lazy" decoding="async">
+<div class="ay-w">
+<div class="ay-bas"><div><span class="ay-et">Başlangıç</span><h2 id="ay-adim-b" style="margin-top:14px">Üç adımda hazırsınız.</h2><p>Kurulumu sizinle birlikte yaparız. Başka bir programdan geliyorsanız kayıtlarınızı da taşırız.</p></div></div>
 <ol class="ay-adim">
 <li><b>Hesabınızı açın</b><p>Kart bilgisi istenmez. Yeni hesaplar ilk 6 ay ücretsizdir.</p></li>
 <li><b>Sitenizi ve kayıtlarınızı hazırlayın</b><p>Hazır temalardan birini seçin, hizmet ya da ürünlerinizi girin. Başka altyapıdan geliyorsanız verilerinizi birlikte taşırız.</p></li>
@@ -212,7 +223,7 @@ def betik():
             'var s=document.querySelector("[data-ay-sahne]");if(s){var bs=s.querySelectorAll("[role=tab]"),alt=s.querySelector(".ay-sh-alt");'
             'function sec(b,f){bs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;'
             'var p=document.getElementById(x.getAttribute("aria-controls"));if(on){p.hidden=false;p.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})}else{p.hidden=true}});'
-            'alt.innerHTML=A[b.id.slice(6)];if(f)b.focus()}'
+            'var k=b.id.slice(6);document.querySelectorAll(".ay-arka img").forEach(function(i){var on=i.dataset.k==k;if(on){i.loading="eager";i.hidden=false}else i.hidden=true});alt.innerHTML=A[k];if(f)b.focus()}'
             'bs.forEach(function(b,i){b.addEventListener("click",function(){sec(b)});b.addEventListener("keydown",function(e){var j=e.key=="ArrowRight"?i+1:e.key=="ArrowLeft"?i-1:-1;if(j<0&&e.key!="ArrowLeft")return;e.preventDefault();sec(bs[(j+bs.length)%bs.length],1)})})}'
             'var g=document.querySelector("[data-ay-gun]");if(g){g.querySelectorAll("li").forEach(function(l){l.querySelector("button").addEventListener("click",function(){'
             'g.querySelectorAll("li").forEach(function(x){var on=x===l;if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");'
@@ -243,7 +254,7 @@ def kur(s):
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
     s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
-               '<link rel="preload" as="image" href="' + px(SAHNE[0][2]) + '">', s, count=1)
+               '<link rel="preload" as="image" href="' + px(SAHNE[0][2], 1600) + '">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
     s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#16161A">', s)
     return s
