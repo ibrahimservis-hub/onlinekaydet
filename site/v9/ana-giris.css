@@ -173,3 +173,77 @@ html body main.ay .ay-kamp .ay-olgu li:first-child{padding-left:0}
 .ay-kamp-sahne .ay-kamp-kisi{width:100%!important;height:auto!important}
 @media(max-width:1000px){.ay-kamp-sahne picture{width:min(540px,100%)}}
 @media(max-width:640px){.ay-kamp-sahne picture{width:100%}}
+/* kadın biraz daha yukarıda: fotoğraf yukarı, kartlar ve rozet ona göre */
+.ay-kamp-sahne picture{bottom:96px}
+.ay-kamp-disk{top:110px}
+.ay-kamp-sahne::before{top:-70px}
+html body main.ay .ay-kamp .ay-rozet{top:70px}
+.ay-kk.k1{top:330px}
+.ay-kk.k3{top:560px}
+.ay-kamp-olgu{margin-top:-124px}
+@media(max-width:1000px){
+ .ay-kamp-sahne{margin-top:30px}
+ .ay-kamp-sahne picture{bottom:8px}
+ .ay-kamp-disk{top:100px}
+ .ay-kamp-sahne::before{top:-16px}
+ .ay-kamp-alt{margin-top:-90px}
+ html body main.ay .ay-kamp .ay-rozet{top:4px}
+ .ay-kk.k1{top:250px}
+ .ay-kk.k3{top:360px}
+ .ay-kamp-olgu{margin-top:10px}
+}
+@media(max-width:640px){
+ .ay-kamp-sahne{margin-top:0}
+ .ay-kamp-sahne picture{bottom:30px}
+ .ay-kamp-disk{top:56px}
+ .ay-kamp-sahne::before{top:-36px}
+ .ay-kamp-alt{margin-top:-80px}
+ html body main.ay .ay-kamp .ay-rozet{top:6px}
+ .ay-kk.k1{top:250px}
+ .ay-kk.k3{top:316px}
+}
+/* kadın bir kademe daha yukarıda */
+.ay-kamp-sahne picture{bottom:156px}
+.ay-kamp-disk{top:50px}
+.ay-kamp-sahne::before{top:-130px}
+html body main.ay .ay-kamp .ay-rozet{top:20px}
+.ay-kk.k1{top:270px}
+.ay-kk.k3{top:500px}
+.ay-kamp-olgu{margin-top:-184px}
+@media(max-width:1000px){
+ .ay-kamp-sahne{margin-top:72px}
+ .ay-kamp-sahne picture{bottom:50px}
+ .ay-kamp-disk{top:58px}
+ .ay-kamp-sahne::before{top:-58px}
+ .ay-kamp-alt{margin-top:-132px}
+ .ay-kk.k1{top:208px}
+ .ay-kk.k3{top:318px}
+ .ay-kamp-olgu{margin-top:10px}
+}
+@media(max-width:640px){
+ .ay-kamp-sahne picture{bottom:62px}
+ .ay-kamp-disk{top:24px}
+ .ay-kamp-sahne::before{top:-68px}
+ .ay-kamp-alt{margin-top:-112px}
+ .ay-kk.k1{top:218px}
+ .ay-kk.k3{top:284px}
+}
+/* üst yazı kaldırıldı; telefonda ve tablette resim en üstte */
+.ay-kamp-ust{padding-top:6px}
+@media(max-width:1000px){
+ html body main.ay section.ay-kamp.ay-kamp.ay-kamp{padding-top:10px}
+ .ay-kamp-izgara{grid-template-areas:"sahne" "ust" "alt"}
+ .ay-kamp-sahne{margin-top:0}
+ .ay-kamp-ust{position:relative;z-index:4;margin-top:-70px;padding-top:0}
+ html body main.ay .ay-kamp h1{margin-top:0}
+ .ay-kamp-alt{margin-top:0;padding-top:22px}
+}
+@media(max-width:640px){
+ html body main.ay section.ay-kamp.ay-kamp.ay-kamp{padding-top:6px}
+ .ay-kamp-ust{margin-top:-58px}
+ .ay-kamp-alt{margin-top:0;padding-top:18px}
+}
+@media(min-width:1001px){.ay-kamp-olgu{margin-top:-96px}}
+/* baş hiçbir genişlikte üst çizgiye değmesin: resim sahneden taşmaz */
+@media(max-width:1000px){.ay-kamp-sahne picture{width:min(460px,100%)}}
+@media(max-width:640px){.ay-kamp-sahne picture{width:min(368px,100%)}}

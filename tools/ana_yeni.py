@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "8"
+CSS_V = "12"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -207,7 +207,6 @@ def giris_html():
     return ('<section class="ay-kamp" aria-labelledby="ay-h1">\n' + sekil + '\n'
             '<div class="ay-w ay-kamp-izgara">\n'
             '<div class="ay-kamp-ust">\n'
-            '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
             '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
             '<p class="ay-acik">Müşteri kaydından tahsilata kadar her işi aynı yerden yürütün. Sitenizden gelen randevu ve siparişler de bu panele düşer.</p>\n'
             '</div>\n'
@@ -218,8 +217,8 @@ def giris_html():
             '</div>\n'
             '<div class="ay-kamp-sahne" aria-hidden="true">'
             '<div class="ay-kamp-disk"></div>'
-            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kadin-k.webp">'
-            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp" width="982" height="983" alt="" fetchpriority="high" decoding="async"></picture>'
+            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kadin-k.webp?v=' + CSS_V + '">'
+            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp?v=' + CSS_V + '" width="982" height="983" alt="" fetchpriority="high" decoding="async"></picture>'
             + C.rozet_html() + kamp_kart(0, "k1") + kamp_kart(2, "k2") + kamp_kart(1, "k3") +
             '</div>\n'
             '</div>\n'
@@ -304,11 +303,9 @@ SH_KMP = ('<!--shk--><a class="ay-shk" href="/fiyatlar.html#paketler"><span clas
           '<span><b>İlk 6 ay ücretsiz</b><small>Kart bilgisi istenmez</small></span></a><!--/shk-->')
 
 
-MBN = ('<!--mbn--><nav class="mbn ay-mbn" aria-label="Hızlı gezinme">'
-       '<a href="/temalar.html" data-p="/temalar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Temalar</span></a>'
-       '<a href="/fiyatlar.html" data-p="/fiyatlar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Fiyatlar</span></a>'
-       '<a class="ay-mbn-ana" href="/demo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ücretsiz başla</span></a>'
-       '<button type="button" data-mbn-menu aria-label="Menüyü aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menü</span></button>'
+MBN = ('<!--mbn--><nav class="mbn ay-mbn ay-mbn2" aria-label="Hızlı gezinme">'
+       '<a class="mbn-ara ay-mbn-ara" href="tel:+905444444004" aria-label="Hemen ara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.3 1.6h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.3 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.5 2z"/></svg><span>Hemen ara</span></a>'
+       '<a class="mbn-cta ay-mbn-ana" href="/demo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ücretsiz deneyin</span></a>'
        '</nav><!--/mbn-->')
 
 KMP_JS = ('(function(){var r=document.querySelector(".ay-kmp-r");if(r){var i=r.children,k=0;i[0].className="on";'
@@ -367,6 +364,26 @@ def ust_kur(s):
     return s
 
 
+VIDEO_LD = [
+    ("ok-tanitim", "OnlineKaydet genel tanıtım", "Panelin tamamı tek videoda: randevu, servis, e-ticaret, site ve kasa.", "PT30S"),
+    ("ok-randevu", "Randevu ve servis takibi", "Takvim, ekip, rapor ve kasa ekranları örnek hesaptan.", "PT20S"),
+    ("ok-eticaret", "E-ticaret ve pazaryeri yönetimi", "Ürün, sipariş, kampanya ve iade ekranları örnek hesaptan.", "PT23S"),
+    ("ok-web-sitesi", "Web sitesi ve temalar", "Hazır temalar ve site düzenleme ekranı örnek hesaptan.", "PT20S"),
+]
+
+
+def video_ld():
+    import json
+    g = []
+    for ad, baslik, acik, sure in VIDEO_LD:
+        g.append({"@type": "VideoObject", "name": baslik, "description": acik,
+                  "thumbnailUrl": "https://onlinekaydet.com/v9/video/" + ad + ".jpg",
+                  "contentUrl": "https://onlinekaydet.com/v9/video/" + ad + ".mp4",
+                  "uploadDate": "2026-12-14T17:00:00+03:00", "duration": sure, "inLanguage": "tr"})
+    return ('<script type="application/ld+json" id="ay-video-ld">'
+            + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False) + '</script>')
+
+
 def kur(s):
     i = s.find('<main')
     j = s.find('</main>')
@@ -395,9 +412,11 @@ def kur(s):
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
     s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
-               '<link rel="preload" as="image" href="/v9/img/giris-kadin.webp">', s, count=1)
+               '<link rel="preload" as="image" href="/v9/img/giris-kadin.webp?v=' + CSS_V + '">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
     s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#061a3e">', s)
+    s = re.sub(r'<script type="application/ld\+json" id="ay-video-ld">.*?</script>\n?', '', s, flags=re.S)
+    s = s.replace('</head>', video_ld() + '\n</head>', 1)
     s = ust_kur(s)
     return s
 

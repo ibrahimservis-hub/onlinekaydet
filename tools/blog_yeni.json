@@ -1,0 +1,1388 @@
+[
+ {
+  "slug": "blog-e-ticaret-sitesi-acmak-icin-gerekenler",
+  "kategori": "E-ticaret",
+  "baslik": "E-ticaret sitesi açmak için gerekenler ve doğru sıra",
+  "aciklama": "Alan adı, ürün listesi, ödeme, kargo, mesafeli satış ve iade metinleri, vergi kaydı ve ETBİS. E-ticaret sitesi açarken hazırlanacakları sırayla anlattık.",
+  "ozet": "Bir e-ticaret sitesini açmak birkaç günlük iş olabilir ama hazırlığın sırası önemlidir. Aşağıdaki adımları sırayla tamamlarsanız ilk siparişte sürprizle karşılaşmazsınız.",
+  "bolumler": [
+   {
+    "h2": "Alan adı ve site altyapısı",
+    "p": [
+     "İlk iş, müşterinin aklında kalacak bir alan adı almak. Kısa, yazılışı kolay ve dükkanınızın adına yakın olsun. Türkçe karakterli bir isim düşünüyorsanız aynı ismin İngilizce karakterli halini de alın, çünkü insanlar adres çubuğuna çoğu zaman ç ve ş kullanmadan yazar.",
+     "Altyapı tarafında iki yol var: sıfırdan yazılım yaptırmak ya da hazır bir paneli kendi alan adınıza bağlamak. Küçük bir işletme için ikinci yol hem daha hızlı hem de bakımı daha kolay. Tema seçerken ürünlerinize uygun, telefonda rahat okunan bir yapı arayın; <a href=\"/temalar.html\">temalar</a> sayfasında örnekleri görebilirsiniz.",
+     "Site açıldıktan sonra adresin https ile açıldığından, yani SSL sertifikasının çalıştığından emin olun. Ödeme alacağınız bir sitede tarayıcının güvensiz bağlantı uyarısı vermesi, müşteriyi daha ilk sayfada geri çevirir."
+    ]
+   },
+   {
+    "h2": "Ürün listesini satışa hazır hale getirmek",
+    "p": [
+     "Siteyi açmadan önce satacağınız ürünleri bir tabloda toplayın. Her satırda ürün adı, kısa açıklama, fiyat, stok adedi, varsa beden ya da renk seçenekleri ve barkod bulunsun. Bu tablo hem siteye yüklerken hem de ileride pazaryerine açılırken işinizi kolaylaştırır.",
+     "Başlangıçta yüzlerce ürünle açmak zorunda değilsiniz. En iyi bildiğiniz, en çok sorulan ürünlerle açmak daha sağlıklı. Yarım bilgili bir ürün sayfası müşteriye soru sordurur, soru soran müşterinin bir kısmı da cevabı beklemeden vazgeçer.",
+     "Açıklama yazarken ürünün ne işe yaradığını, ölçüsünü, malzemesini ve kutudan ne çıktığını anlatın. Bu konuda <a href=\"/urun-aciklamasi-nasil-yazilir.html\">ürün açıklaması nasıl yazılır</a> yazımızda örnekler var."
+    ],
+    "liste": [
+     "Ürün adı ve kısa açıklama",
+     "Satış fiyatı ve varsa indirimli fiyat",
+     "Stok adedi ve barkod",
+     "Beden, renk gibi seçenekler",
+     "Ürünü farklı açılardan gösteren net fotoğraflar",
+     "Paketli ölçü ve ağırlık"
+    ]
+   },
+   {
+    "h2": "Ödeme yöntemleri",
+    "p": [
+     "Müşteri ödemeyi alışık olduğu yoldan yapmak ister. Kredi kartı ve banka kartıyla ödeme almak için bir sanal POS ya da ödeme kuruluşuyla anlaşmanız gerekir. Başvuruda genellikle şirket bilgileri, vergi levhası ve sitenizin yasal metinleri istenir, bu yüzden metinleri önceden hazırlamak süreci hızlandırır.",
+     "Havale ve EFT seçeneği de açık kalabilir. Burada dikkat edilecek şey gelen ödemeyi siparişle eşleştirmek. Müşteriden açıklamaya sipariş numarasını yazmasını isteyin, aksi halde gün sonunda hangi paranın hangi siparişe ait olduğunu bulmak zaman alır.",
+     "Kapıda ödeme bazı ürün gruplarında müşterinin güvenini artırır ama teslim alınmayan paket riskini de beraberinde getirir. Bu seçeneği kargo firmanızla konuşup ek bedelleri öğrendikten sonra açın. Ödeme kuruluşlarının kesinti oranları ve paranın hesaba geçiş şekli firmadan firmaya değişir; birkaç teklif alıp yazılı olarak karşılaştırın."
+    ]
+   },
+   {
+    "h2": "Kargo ve teslimat düzeni",
+    "p": [
+     "Kargo, müşterinin sitenizle ilgili hatırladığı son deneyimdir. Başlangıçta bir ya da iki kargo firmasıyla çalışmak yeterli. İlk görüşmede tahmini aylık paket sayınızı ve ortalama paket boyutunuzu söyleyin; fiyat bu bilgilere göre konuşulur.",
+     "Kargo ücreti çoğu zaman paketin ağırlığına ve hacmine, yani desisine göre belirlenir. Ürünlerinizin paketli ölçülerini önceden çıkarırsanız kargo ücretini siteye doğru yansıtırsınız. Hesap için <a href=\"/desi-hesaplama.html\">desi hesaplama</a> aracını kullanabilirsiniz.",
+     "Sitede kargo ücretini, siparişi kaç iş gününde kargoya verdiğinizi ve ücretsiz kargo sınırınız varsa bunu açıkça yazın. Ödeme adımında ortaya çıkan beklenmedik bir ücret, müşterinin sepeti bırakıp gitmesine yol açan en yaygın sebeplerden biridir."
+    ]
+   },
+   {
+    "h2": "Mesafeli satış, iade ve gizlilik metinleri",
+    "p": [
+     "İnternetten satış yapan işletmelerin sitesinde bulunması gereken bazı yasal metinler var. Bunların başında mesafeli satış sözleşmesi, ön bilgilendirme formu, iade ve cayma koşulları ile kişisel verilerin işlenmesine dair aydınlatma metni gelir. Çerez kullanıyorsanız bunun için de ayrı bir bilgilendirme gerekir.",
+     "Bu metinleri başka bir siteden kopyalamayın. İçlerinde sizin şirket bilgileriniz, iade adresiniz ve gerçekte uyguladığınız iade süreci yazmalı. Cayma hakkının hangi ürünlerde nasıl uygulanacağı gibi ayrıntılar ürün grubuna göre değişebilir. Taslağı kendinize göre düzenleyip bir hukukçuya ya da mali müşavirinize okutmak en doğru yol.",
+     "İade sürecini de kendi içinizde yazılı hale getirin. Müşteri ürünü nereye gönderecek, kargo ücretini kim ödeyecek, para hangi yolla iade edilecek. Bu sorular netse hem müşteri sakin kalır hem de ekipte herkes aynı cevabı verir."
+    ]
+   },
+   {
+    "h2": "Vergi kaydı, fatura ve ETBİS",
+    "p": [
+     "Satışa başlamadan önce vergi kaydınızın olması gerekir. Şahıs şirketi mi yoksa başka bir şirket türü mü kuracağınız, hangi faaliyet koduyla çalışacağınız ve fatura düzeniniz işinizin yapısına göre değişir. Bu kararları bir mali müşavirle birlikte verin.",
+     "İnternetten satış yapan işletmelerin Ticaret Bakanlığı'nın Elektronik Ticaret Bilgi Sistemi'ne, kısaca ETBİS'e kayıt olması isteniyor. Kimlerin kayıt yaptırması gerektiği ve hangi bilgilerin istendiği zaman içinde güncellenebildiği için başvurudan önce güncel kuralı mali müşavirinize sorun.",
+     "Fatura tarafında e-arşiv ya da e-fatura kullanma zorunluluğu işletmenin durumuna göre belirlenir; güncel sınırları yine mali müşavirinizden öğrenin. Siparişten faturaya giden yolu baştan bağlarsanız her siparişi elle faturalamakla uğraşmazsınız. Bu akışı <a href=\"/e-fatura-e-arsiv-entegrasyonu.html\">e-fatura ve e-arşiv entegrasyonu</a> sayfasında anlattık."
+    ]
+   },
+   {
+    "h2": "Açılıştan önce bir deneme siparişi verin",
+    "p": [
+     "Her şey hazır göründüğünde kendi sitenizden gerçek bir sipariş verin. Ürünü sepete atın, adres girin, ödemeyi yapın ve sipariş onay mesajının gelip gelmediğine bakın. Sonra siparişi panelden hazırlayıp kargo etiketini çıkarın, ardından iade sürecini de deneyin.",
+     "Aynı denemeyi telefondan da yapın. Pek çok müşteri siteye telefondan girer ve masaüstünde düzgün görünen bir ödeme sayfası küçük ekranda takılabilir. Bu deneme, müşterinin göreceği hataları sizin önce görmenizi sağlar.",
+     "OnlineKaydet'te ürün, sipariş, kargo ve fatura aynı panelde durduğu için bu denemeyi tek ekrandan takip edebilirsiniz. Daha ayrıntılı bir liste isterseniz <a href=\"/blog-online-satisa-baslama-kontrol-listesi.html\">online satışa başlama kontrol listesi</a> yazımıza bakın."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Alan adı alındı ve site https ile açılıyor",
+   "İlk ürünler fotoğraf, açıklama, fiyat ve stokla yüklendi",
+   "Sanal POS ya da ödeme kuruluşu başvurusu yapıldı",
+   "Kargo firmasıyla görüşüldü, ürünlerin desisi çıkarıldı",
+   "Mesafeli satış, ön bilgilendirme, iade ve gizlilik metinleri kontrol ettirildi",
+   "Vergi kaydı ve ETBİS kaydı mali müşavirle teyit edildi",
+   "Deneme siparişi verildi ve iadesi yapıldı"
+  ],
+  "sss": [
+   {
+    "s": "E-ticaret sitesi açmak için şirket kurmak şart mı?",
+    "c": "Satış yapacaksanız vergi kaydınızın olması gerekir. Hangi şirket türünün size uygun olduğu işinizin yapısına bağlıdır; bu kararı mali müşavirinizle birlikte verin."
+   },
+   {
+    "s": "ETBİS kaydını kimler yapmalı?",
+    "c": "İnternet üzerinden satış yapan işletmelerin bu sisteme kaydı isteniyor. Kapsam ve istenen bilgiler değişebildiği için güncel kuralı Ticaret Bakanlığı duyurularından ya da mali müşavirinizden kontrol edin."
+   },
+   {
+    "s": "Yasal metinleri başka bir siteden alabilir miyim?",
+    "c": "Önerilmez. Metinlerde sizin şirket bilgileriniz ve gerçek iade süreciniz yazmalı. Taslağı kendinize göre düzenleyip bir hukukçuya ya da mali müşavirinize okutmak daha güvenli olur."
+   }
+  ],
+  "ilgili": [
+   [
+    "/e-ticaret.html",
+    "E-ticaret sitesi kurmak"
+   ],
+   [
+    "/blog-online-satisa-baslama-kontrol-listesi.html",
+    "Online satışa başlama kontrol listesi"
+   ],
+   [
+    "/desi-hesaplama.html",
+    "Desi hesaplama aracı"
+   ],
+   [
+    "/e-fatura-e-arsiv-entegrasyonu.html",
+    "E-fatura ve e-arşiv entegrasyonu"
+   ]
+  ],
+  "anahtar": "e-ticaret sitesi açmak için gerekenler"
+ },
+ {
+  "slug": "blog-pazaryeri-mi-kendi-site-mi",
+  "kategori": "E-ticaret",
+  "baslik": "Pazaryeri mi kendi site mi: hangisiyle başlamalı",
+  "aciklama": "Pazaryerinde satmanın ve kendi sitenizi açmanın artıları, eksileri ve iki kanalı aynı stokla birlikte yürütmenin pratik yolu.",
+  "ozet": "Pazaryeri ile kendi siteniz birbirinin rakibi değil. Hangisinin size ne kazandırdığını bilirseniz ikisini aynı stokla yan yana yürütmek zor değil.",
+  "bolumler": [
+   {
+    "h2": "Pazaryerinin size kazandırdıkları",
+    "p": [
+     "Pazaryerinin en büyük artısı hazır müşteri. İnsanlar oraya zaten alışveriş için giriyor, siz de ürününüzü o kalabalığın önüne koyuyorsunuz. Ödeme altyapısı, alıcının platforma duyduğu güven ve çoğu zaman indirimli kargo anlaşması da hazır geliyor.",
+     "Yeni başlayan biri için bu ciddi bir kolaylık. Ürünü yüklersiniz, aynı hafta sipariş gelebilir. Reklam bütçesi ayırmadan bir ürünün tutup tutmadığını görmek için iyi bir deneme alanıdır.",
+     "Müşteri yorumları ve satış geçmişi de platformda birikir. Mağazanız belli bir puana ulaştığında yeni gelen alıcı size daha kolay güvenir.",
+     "Pazaryeri size talep hakkında da bilgi verir. Hangi ürünün arandığını, rakiplerin hangi fiyattan sattığını ve müşterilerin hangi soruları sorduğunu görürsünüz. Bu bilgiler ileride kendi sitenizde hangi ürünleri öne çıkaracağınıza karar verirken işe yarar."
+    ]
+   },
+   {
+    "h2": "Pazaryerinin bedeli",
+    "p": [
+     "Bu kolaylığın bir karşılığı var. Her satıştan komisyon kesilir, bazı kategorilerde hizmet bedeli gibi ek kalemler de olur. Oranlar kategoriye ve platforma göre değişir; güncel tabloyu her platformun satıcı panelinden kontrol edin ve fiyatınızı buna göre hesaplayın.",
+     "Daha önemlisi müşteri aslında platformun müşterisidir. Alıcının iletişim bilgisini kendi kampanyalarınız için kullanamazsınız. Aynı kişi tekrar alışveriş yapmak istediğinde karşısına sizinle birlikte aynı ürünü satan başka satıcılar da çıkar.",
+     "Fiyat rekabeti de serttir. Aynı ürün yan yana listelendiğinde çoğu zaman en ucuz olan öne geçer. Kurallar da sizin elinizde değildir; platform bir şartı değiştirdiğinde ona uyarsınız.",
+     "Ödeme takvimini de hesaba katın. Pazaryerinde yapılan satışın parası hesabınıza genellikle belli bir süre sonra geçer ve bu süre platforma göre değişir. Nakit akışınızı planlarken satış tarihini değil, paranın hesaba geçeceği tarihi esas alın."
+    ]
+   },
+   {
+    "h2": "Kendi sitenizin artıları",
+    "p": [
+     "Kendi sitenizde müşteri ilişkisi sizde kalır. Siparişi veren kişiye kargodan sonra teşekkür edebilir, izin aldıysanız kampanya haberini gönderebilir, bir sonraki alışveriş için kupon tanımlayabilirsiniz.",
+     "Pazaryeri komisyonu ödemezsiniz, yalnızca ödeme kuruluşunun kesintisi olur. Sayfanın görünüşüne, hangi ürünün öne çıkacağına ve kampanya kurallarına siz karar verirsiniz.",
+     "Markanızı da burada kurarsınız. Pazaryerinden alışveriş yapan biri çoğu zaman platformun adını hatırlar, satıcının adını değil. Kendi sitenizden alan müşteri ise dükkanınızın adını aklında tutar ve bir dahaki sefere doğrudan size gelir."
+    ]
+   },
+   {
+    "h2": "Kendi sitenizin zorlukları",
+    "p": [
+     "Kendi sitenin en zor yanı ziyaretçi getirmek. Site açıldığı gün onu kimse bilmez. Google'da görünür olmak zaman alır, reklam ise bütçe ister. İlk aylarda satışların yavaş gelmesi bu yüzden normaldir.",
+     "Güven de kendiliğinden oluşmaz. Tanımadığı bir siteden alışveriş yapacak müşteri iletişim bilgilerinize, iade koşullarınıza ve yorumlara bakar. Bunları açıkça göstermek ve ilk müşterilerden yorum istemek gerekir.",
+     "Kendi sitenizde müşteri hizmetini de siz verirsiniz. Sorulara hızlı cevap vermek, iade talebini sorunsuz karşılamak ve kargo gecikmesinde müşteriye önceden haber vermek, sitenizin adını duyuran en etkili şeylerdir. Bunun için gün içinde belli saatleri müşteri mesajlarına ayırın.",
+     "Teknik işler de sizin sorumluluğunuzda: ödeme, kargo, yasal metinler, sitenin hızı. Hazır bir panel kullanırsanız bu yükün büyük kısmı üzerinizden kalkar ve siz ürüne ve müşteriye odaklanırsınız."
+    ]
+   },
+   {
+    "h2": "İkisini birlikte yürütmek",
+    "p": [
+     "Çoğu küçük işletme için en sağlam yol iki kanalı birlikte kullanmak. Pazaryeri yeni müşteriyle tanıştığınız vitrin olur, kendi siteniz ise o müşteriyle uzun süreli ilişki kurduğunuz yer. Sosyal medyada ve Google'da kendi sitenizi öne çıkarın.",
+     "Fiyat politikasını baştan belirleyin. Pazaryerindeki komisyonu fiyata yansıtıyorsanız kendi sitenizde biraz daha uygun fiyat ya da ücretsiz kargo sunabilirsiniz. Bunu yapmadan önce platformla imzaladığınız satıcı sözleşmesinde fiyatla ilgili bir şart olup olmadığını kontrol edin.",
+     "İki kanalda aynı ürün bilgisini kullanın ama başlık ve açıklamayı her kanalın kurallarına göre küçük farklarla düzenleyin. Ana bilgi tek yerde durursa bu düzenlemeler kolaylaşır."
+    ]
+   },
+   {
+    "h2": "Stok tek yerde tutulmalı",
+    "p": [
+     "İki kanalda satarken en sık yaşanan sorun aynı ürünün iki yerden satılmasıdır. Son ürünü pazaryerinde biri, sitede başka biri alır ve birine iptal mesajı yazmak zorunda kalırsınız. İptal müşteriyi kızdırır, pazaryerinde mağaza puanınızı da etkileyebilir.",
+     "Bunun çözümü stoğu tek yerde tutmak. Ana stok sizin panelinizde durur, her satıştan sonra bütün kanallarda adet kendiliğinden düşer. Fiyatı ve ürün bilgisini de aynı yerden güncellersiniz, her platforma tek tek girmezsiniz.",
+     "OnlineKaydet'in <a href=\"/pazaryeri-entegrasyonu.html\">pazaryeri entegrasyonu</a> bu mantıkla çalışır: siteniz ve bağlı pazaryerleri aynı stoktan beslenir, siparişler tek listede toplanır. Stok ve muhasebe tarafını <a href=\"/muhasebe-ve-stok.html\">muhasebe ve stok</a> sayfasında anlattık."
+    ]
+   },
+   {
+    "h2": "Hangisiyle başlamalı",
+    "p": [
+     "Ürününüz yeni ve markanızı henüz kimse tanımıyorsa pazaryeriyle başlamak size hızlı geri dönüş sağlar. Hangi ürünün sattığını, hangi fiyatın kabul gördüğünü kısa sürede öğrenirsiniz.",
+     "Dükkanda tanınan bir işletmeyseniz, düzenli gelen bir müşteri kitleniz varsa ya da ürününüz pazaryerinde çok kalabalık bir kategorideyse kendi sitenizi öne almak daha mantıklı olabilir.",
+     "Karar verirken kendi rakamlarınıza bakın. Bir ürünün pazaryerinde komisyon ve kargo düştükten sonra size ne bıraktığını, aynı ürünün kendi sitenizde reklam maliyetiyle birlikte ne bıraktığını yan yana yazın. Cevap çoğu zaman ürün grubuna göre değişir; bazı ürünler pazaryerinde, bazıları kendi sitenizde daha kârlıdır.",
+     "Hangisiyle başlarsanız başlayın, ikinciyi eklemeyi baştan planlayın. Ürün bilgilerinizi ve stoğunuzu tek bir yerde düzenli tutarsanız ikinci kanalı açmak birkaç günlük iş olur."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Pazaryeri komisyonlarını kategori bazında satıcı panelinden kontrol edin",
+   "Her kanal için fiyat politikanızı yazılı olarak belirleyin",
+   "Satıcı sözleşmesindeki fiyat şartlarını okuyun",
+   "Stok adedini tek bir ana panelde tutun",
+   "Ürün bilgilerini tek bir tabloda düzenli saklayın",
+   "Kendi sitenizde iletişim ve iade bilgilerini açıkça gösterin",
+   "İlk müşterilerden yorum isteyin"
+  ],
+  "sss": [
+   {
+    "s": "Pazaryerinde ve kendi sitemde farklı fiyat olabilir mi?",
+    "c": "Olabilir. Pazaryeri komisyonunu fiyata yansıtmak sık kullanılan bir yoldur. Yine de satıcı sözleşmenizde fiyatla ilgili bir şart olup olmadığını kontrol edin."
+   },
+   {
+    "s": "İki kanalda satarken stok nasıl karışmaz?",
+    "c": "Stoğu tek bir panelde tutup kanalları ona bağlayarak. Bir satış olduğunda adet her yerde aynı anda düşer, elle güncelleme yapmanız gerekmez."
+   },
+   {
+    "s": "Kendi sitem pazaryeri kadar satar mı?",
+    "c": "İlk aylarda genellikle daha az satar, çünkü ziyaretçi getirmek zaman alır. Tekrar gelen müşteriler ve Google'dan gelen ziyaretler arttıkça kendi sitenizin payı büyür."
+   }
+  ],
+  "ilgili": [
+   [
+    "/pazaryeri-entegrasyonu.html",
+    "Pazaryeri entegrasyonu"
+   ],
+   [
+    "/e-ticaret.html",
+    "E-ticaret sitesi kurmak"
+   ],
+   [
+    "/muhasebe-ve-stok.html",
+    "Muhasebe ve stok takibi"
+   ],
+   [
+    "/blog-online-satisa-baslama-kontrol-listesi.html",
+    "Online satışa başlama kontrol listesi"
+   ]
+  ],
+  "anahtar": "pazaryeri mi kendi site mi"
+ },
+ {
+  "slug": "blog-google-isletme-profili-yerel-musteri",
+  "kategori": "Pazarlama",
+  "baslik": "Google İşletme Profili ile yerel müşteri kazanmak",
+  "aciklama": "Google İşletme Profili'nde kategori, çalışma saatleri, fotoğraf, yorumlara cevap ve siteye bağlantı. Yakındaki müşterinin sizi bulması için yapılacaklar.",
+  "ozet": "Yakınındaki bir servisi, kuaförü ya da dükkanı arayan kişi önce haritadaki kartlara bakar. O kartın düzgün olması çoğu zaman bir reklamdan daha çok iş getirir.",
+  "bolumler": [
+   {
+    "h2": "Profili doğru açmak ve doğrulamak",
+    "p": [
+     "Google İşletme Profili, haritada ve aramada işletmenizin kartını oluşturan ücretsiz bir hizmettir. Biri yakınındaki klima servisini, kuaförü ya da hırdavatçıyı aradığında karşısına çıkan kutu budur.",
+     "Profili açarken işletmenizin adını tabelada nasıl yazıyorsa öyle yazın. Adın sonuna şehir ya da hizmet adı eklemek Google'ın kurallarına aykırıdır ve profilin kısıtlanmasına yol açabilir.",
+     "Adres ve telefon, sitenizde ve diğer yerlerde yazan bilgiyle birebir aynı olmalı. Doğrulama adımını mutlaka tamamlayın. Doğrulama yöntemi işletmeye göre değişebilir, Google'ın ekranda gösterdiği adımı izleyin.",
+     "Müşteriye giderek hizmet veriyorsanız, örneğin servis ya da tadilat işi yapıyorsanız, açık adresinizi gizleyip hizmet verdiğiniz ilçeleri tanımlayabilirsiniz."
+    ]
+   },
+   {
+    "h2": "Kategori seçimi",
+    "p": [
+     "Kategori, Google'ın sizi hangi aramalarda göstereceğini belirleyen en önemli ayarlardan biridir. Ana kategori işinizi en dar ve en doğru anlatan seçenek olmalı. Kombi servisiyseniz genel bir tamir kategorisi yerine ısıtma ve kombiyle ilgili olanı seçin.",
+     "Ek kategoriler de ekleyebilirsiniz ama yalnızca gerçekten verdiğiniz hizmetleri seçin. Yapmadığınız bir işin kategorisi sizi yanlış müşteriyle buluşturur, bu da boşa giden telefonlar ve memnuniyetsiz yorumlar demektir.",
+     "Hizmetler bölümünü de doldurun. Her hizmete iki üç cümlelik bir açıklama yazın; müşteri ne alacağını ve hangi cihazlara baktığınızı burada görür.",
+     "Kategoriden sonra profilin açıklama alanını doldurun. Burada ne iş yaptığınızı, hangi bölgelere hizmet verdiğinizi ve sizi diğerlerinden ayıran şeyi sade cümlelerle anlatın. Açıklamaya bağlantı, kampanya ya da sürekli tekrar eden kelimeler koymayın."
+    ]
+   },
+   {
+    "h2": "Çalışma saatleri",
+    "p": [
+     "Saatler, en sık eksik bırakılan ama en çok müşteri kaybettiren bilgidir. Kapalı olduğunuz saatte kapınıza gelen biri bir daha gelmeyebilir. Haftanın her günü için saatleri girin, öğle arası veriyorsanız bunu da gösterin.",
+     "Bayramlar, yılbaşı ve diğer tatil günleri için özel saat tanımlayın. Google bazen bu günlerden önce saatlerinizi doğrulamanızı ister; bu uyarıyı atlamayın.",
+     "Saat değişikliğini yalnızca profilde yapmak yetmez. Sitenizde, sosyal medya hesaplarınızda ve dükkan kapısında yazan saatler de aynı olmalı. Müşteri farklı yerlerde farklı saat görürse hangisine güveneceğini bilemez.",
+     "Randevuyla çalışıyorsanız profile bir randevu bağlantısı ekleyebilirsiniz. Müşteri haritadan doğrudan uygun saati seçer, telefon açmasına gerek kalmaz. Bunun için bir <a href=\"/randevu-programi.html\">randevu programı</a> bağlantısı kullanabilirsiniz."
+    ]
+   },
+   {
+    "h2": "Fotoğraflar",
+    "p": [
+     "Gerçek fotoğraf, hazır görsellerden her zaman daha çok güven verir. Dükkanın dışını, tabelasını, içini, ekibinizi ve yaptığınız işlerden örnekleri yükleyin. Dış cephe fotoğrafı özellikle işe yarar; müşteri gelirken binayı tanır.",
+     "Fotoğrafları gün ışığında, yatay olarak çekin. Arada bir yeni fotoğraf eklemek profilin canlı olduğunu gösterir. Teknik servisseniz temiz bitirilmiş bir montajın ya da düzenli bir servis aracının fotoğrafı, uzun bir açıklamadan daha çok şey anlatır.",
+     "Müşterilerin yüklediği fotoğraflar da profilinizde görünür. Uygunsuz ya da başka bir işletmeye ait bir fotoğraf görürseniz Google'a bildirebilirsiniz.",
+     "Fotoğraflarda müşterilerinizin yüzü, evlerinin içi ya da kapı numaraları görünmesin. Bir montajın fotoğrafını paylaşmadan önce müşterinizden izin alın ve kişisel ayrıntıları kadraj dışında bırakın."
+    ]
+   },
+   {
+    "h2": "Yorumlara cevap vermek",
+    "p": [
+     "Yorumlar hem müşterinin kararını hem de haritadaki görünürlüğünüzü etkiler. İyi hizmet verdiğiniz müşteriye işi bitirdikten sonra kısa bir mesajla yorum bağlantınızı gönderin. Bu bağlantıyı profil yönetim ekranından alabilirsiniz.",
+     "Yorum isterken müşteriye ne yazacağını söylemeyin. Kendi cümleleriyle yazılmış bir iki satır, dikte edilmiş uzun bir övgüden daha inandırıcıdır. Yorumların düzenli aralıklarla gelmesi de bir anda gelen çok sayıda yorumdan daha doğal görünür.",
+     "Her yoruma cevap verin, olumlu olanlara da. Kısa ve kişisel yazın: müşterinin adını ve yaptığınız işi anın. Her yoruma aynı teşekkür cümlesini yapıştırmak okuyana samimi gelmez.",
+     "Olumsuz yorumda tartışmaya girmeyin. Sorunu kabul edin, ne yaptığınızı ya da yapacağınızı yazın ve konuşmayı telefona ya da mesaja taşıyın. Yorum karşılığında indirim ya da hediye vermeyin; bu Google'ın kurallarına aykırıdır."
+    ]
+   },
+   {
+    "h2": "Siteye bağlantı vermek",
+    "p": [
+     "Profilde web sitesi alanına kendi sitenizin adresini yazın. Sosyal medya hesabı da yazılabilir ama kendi sitenizde hizmetleriniz, çalıştığınız bölgeler ve iletişim formunuz düzenli durur.",
+     "Sitenizde de profildeki ad, adres ve telefon aynı şekilde yazmalı. Google bu bilgilerin tutarlı olmasına bakar. Sitenizde hizmet verdiğiniz ilçeleri anlatan sayfalar varsa bunlar profildeki hizmet bölgesiyle uyumlu olsun.",
+     "Haritadan sitenize geçen kişi çoğu zaman yoldadır ve telefondan bakıyordur. <a href=\"/web-sitesi.html\">Web sitenizin</a> telefonda hızlı açılması ve ilk ekranda ne iş yaptığınızı göstermesi bu yüzden önemlidir."
+    ]
+   },
+   {
+    "h2": "Profili canlı tutmak",
+    "p": [
+     "Gönderiler bölümünden kampanya, yeni hizmet ya da duyuru paylaşabilirsiniz. Sık paylaşmak gerekmez, düzenli olmak yeterli. Sezon başında bir bakım hatırlatması ya da yeni bir hizmetin duyurusu iyi bir başlangıç.",
+     "Ayda bir profilinize müşteri gözüyle bakın. Saatler doğru mu, telefon numarası çalışıyor mu, yeni yorumlara cevap verilmiş mi. Bu kısa kontrol en çok gözden kaçan sorunları yakalar.",
+     "Profilin performans ekranına da ara ara göz atın. Kaç kişinin profilinizi gördüğünü, kaçının yol tarifi aldığını, kaçının aradığını ya da sitenize geçtiğini burada görürsünüz. Bu rakamlar yaptığınız değişikliklerin işe yarayıp yaramadığını anlamanıza yardım eder.",
+     "Servis ya da randevu kaydını kapattığınızda müşteriye giden teşekkür mesajına yorum bağlantısını eklemek, yorum istemeyi unutulmayan bir alışkanlığa çevirir. OnlineKaydet'te bu mesajlar SMS, WhatsApp ya da e-posta ile gönderilebilir."
+    ]
+   }
+  ],
+  "kontrol": [
+   "İşletme adı tabeladaki gibi yazıldı, sonuna kelime eklenmedi",
+   "Ana kategori işi en dar ve doğru anlatan seçenek",
+   "Haftalık saatler ve tatil günü saatleri girildi",
+   "Dış cephe, iç mekan ve iş örneği fotoğrafları yüklendi",
+   "Son yorumların hepsine cevap verildi",
+   "Web sitesi bağlantısı eklendi, ad, adres ve telefon sitede de aynı",
+   "Profil ayda bir müşteri gözüyle kontrol ediliyor"
+  ],
+  "sss": [
+   {
+    "s": "Google İşletme Profili ücretli mi?",
+    "c": "Profil açmak ve yönetmek ücretsizdir. Google'da reklam vermek ayrı bir hizmettir ve profil için zorunlu değildir."
+   },
+   {
+    "s": "Dükkanım yok, müşteriye giderek çalışıyorum. Profil açabilir miyim?",
+    "c": "Açabilirsiniz. Adresinizi gizleyip hizmet verdiğiniz bölgeleri tanımlayabilirsiniz. Güncel koşulları Google'ın yardım sayfalarından kontrol edin."
+   },
+   {
+    "s": "Kötü bir yorumu silebilir miyim?",
+    "c": "Kendiniz silemezsiniz. Yorum Google'ın kurallarına aykırıysa bildirebilirsiniz; değilse kısa ve sakin bir cevap yazıp çözüm teklif etmek en iyi yoldur."
+   }
+  ],
+  "ilgili": [
+   [
+    "/web-sitesi.html",
+    "İşletmeniz için web sitesi"
+   ],
+   [
+    "/randevu-programi.html",
+    "Online randevu programı"
+   ],
+   [
+    "/sms-whatsapp-eposta-entegrasyonu.html",
+    "SMS, WhatsApp ve e-posta entegrasyonu"
+   ]
+  ],
+  "anahtar": "google işletme profili"
+ },
+ {
+  "slug": "blog-whatsapp-ile-musteri-iletisimi",
+  "kategori": "Pazarlama",
+  "baslik": "WhatsApp ile müşteri iletişimi: düzenli ve saygılı",
+  "aciklama": "WhatsApp ile sipariş ve randevu onayı, hazır cevaplar, mesaj izni ve mesai dışı mesajlar. Müşteriyi yormadan düzenli iletişim kurmanın yolları.",
+  "ozet": "Müşterilerin çoğu telefon açmak yerine mesaj yazmayı tercih ediyor. WhatsApp'ı biraz düzenle kullanırsanız hem müşteri rahat eder hem de siz gün boyu telefona bağlı kalmazsınız.",
+  "bolumler": [
+   {
+    "h2": "İşletme hesabını kişisel hesaptan ayırın",
+    "p": [
+     "Müşteriyle kişisel numaranızdan yazışmak başta pratik gelir, sonra yük olur. Gece gelen mesajlar, aile grubunun arasına karışan siparişler, telefon değişince kaybolan yazışmalar. İşletme için ayrı bir numara ve WhatsApp Business hesabı açmak bu karışıklığı baştan çözer.",
+     "İşletme hesabında profilinize adres, çalışma saatleri, web sitesi ve kısa bir açıklama ekleyebilirsiniz. Müşteri size yazmadan önce bu bilgileri görür ve aynı soruyu sormasına gerek kalmaz.",
+     "Profil fotoğrafı olarak logonuzu ya da dükkanınızın tabelasını kullanın. Müşteri mesaj listesinde sizi kolayca tanır ve kiminle yazıştığından emin olur. Kişisel bir fotoğraf ya da sık değişen bir görsel bu güveni zayıflatır.",
+     "Birden fazla kişi mesajlara bakacaksa kimin hangi saatlerde cevap vereceğini belirleyin. Herkesin aynı anda cevap yazmaya çalıştığı bir hesapta müşteriye iki farklı fiyat söylenebilir."
+    ]
+   },
+   {
+    "h2": "Sipariş ve randevu onayı",
+    "p": [
+     "WhatsApp'ın en işe yarayan kullanımı onay mesajlarıdır. Sipariş alındığında, kargoya verildiğinde ya da randevu oluşturulduğunda müşteriye kısa bir mesaj gitmesi, kontrol için telefon açma ihtiyacını büyük ölçüde ortadan kaldırır.",
+     "Onay mesajı kısa olmalı ama gereken her bilgiyi içermeli: ne alındığı ya da ne zaman gelineceği, adres, sipariş ya da kayıt numarası ve değişiklik için ne yapılacağı. Örnek: Merhaba Ayşe Hanım, 12 Mart Salı saat 14.00 için saç kesimi randevunuz alındı. Değiştirmek isterseniz bu mesaja yazabilirsiniz.",
+     "Randevudan bir gün önce hatırlatma göndermek, gelmeyen müşteri sayısını azaltır. Bu mesajın nasıl yazılacağını <a href=\"/blog-randevu-hatirlatma-mesaji.html\">randevu hatırlatma mesajı</a> yazımızda örneklerle anlattık. OnlineKaydet'te randevu ya da servis kaydı açıldığında bu mesajların otomatik gitmesi ayarlanabilir."
+    ]
+   },
+   {
+    "h2": "Hazır cevaplar",
+    "p": [
+     "Gün içinde aynı soruları defalarca cevaplarsınız: fiyat, açılış saati, adres, kargo süresi. Bunlar için hazır cevaplar yazın. WhatsApp Business'taki hızlı yanıtlar özelliğiyle kısa bir kod yazarak bu metni çağırabilirsiniz.",
+     "Hazır cevabı konuşur gibi yazın. Gönderirken başına müşterinin adını eklemek ve sorusuna göre bir iki kelimeyi değiştirmek yeterli. Müşteri hazır metin aldığını hissetmemeli ama siz de her seferinde baştan yazmak zorunda kalmamalısınız.",
+     "Hazır cevapları ekipteki herkes aynı şekilde kullanmalı. Fiyat ya da koşul değiştiğinde metni hemen güncelleyin. Eski bir fiyatı içeren hazır cevap, müşteriyle tartışmaya girmenin en kısa yoludur."
+    ],
+    "liste": [
+     "Çalışma saatleri ve adres",
+     "Fiyat bilgisi ya da fiyatın neye göre belirlendiği",
+     "Kargo ve teslim süresi",
+     "İade ve değişim koşulları",
+     "Randevu nasıl alınır",
+     "Ödeme seçenekleri"
+    ]
+   },
+   {
+    "h2": "Mesaj göndermek için izin almak",
+    "p": [
+     "Müşterinin size yazması ile sizin ona kampanya göndermeniz aynı şey değildir. Sipariş ya da randevuyla ilgili bilgilendirme mesajları işin parçasıdır. Kampanya, indirim ve duyuru gibi tanıtım mesajları için ise müşterinin önceden izin vermiş olması gerekir.",
+     "İzni kayıt sırasında işaretlenmemiş bir kutucukla alın ve hangi kanaldan ne tür mesaj göndereceğinizi açıkça yazın. Ticari ileti izinlerinin nasıl alınacağı, nerede kaydedileceği ve kimlerin İleti Yönetim Sistemi'ne kayıt olması gerektiği konusundaki kurallar güncellenebilir; güncel durumu bir hukukçu ya da mali müşavirinizle kontrol edin.",
+     "Mesaj almak istemediğini söyleyen müşteriyi hemen listeden çıkarın ve bunu kaydedin. WhatsApp'ın kendi işletme kuralları da istenmeyen toplu mesajları sınırlar; şikayet alan hesaplar kısıtlanabilir.",
+     "İzin bilgisini müşteri kaydında tutun. Kimin hangi tarihte, hangi kanal için izin verdiği bilinirse kampanya listesi hazırlarken tahmin yürütmezsiniz."
+    ]
+   },
+   {
+    "h2": "Mesai dışında gelen mesajlar",
+    "p": [
+     "Müşteri gece on birde yazabilir. Bu, ona gece on birde cevap vermeniz gerektiği anlamına gelmez. WhatsApp Business'ta bir uzakta mesajı tanımlayın. Mesajınızı aldık, sabah dokuzda dönüş yapacağız gibi kısa bir metin müşteriyi sakinleştirir.",
+     "Sabah ilk iş gece gelen mesajlara dönün. Önce acil olanları ayırın: teknik serviste çalışmayan bir cihaz, kuaförde aynı günün randevusu, e-ticarette yanlış giden bir sipariş. Saatlerinizi zaten bildirdiğiniz için özür dileyerek başlamanıza gerek yok, doğrudan konuya girin.",
+     "Siz de mesai dışında müşteriye mesaj atmayın. Hatırlatma ve kampanya mesajlarını gündüz, makul saatlerde gönderin."
+    ]
+   },
+   {
+    "h2": "Yazışmayı kayda bağlamak",
+    "p": [
+     "WhatsApp'ta konuşulan bilgi telefonda kalırsa kaybolur. Müşteri adresini mesajla gönderdi, fiyatı mesajla onayladı, randevu saatini mesajla değiştirdi. Bu bilgiler sipariş ya da servis kaydına işlenmezse ekipteki başka biri bilemez.",
+     "Müşteri WhatsApp'tan fotoğraf, fatura ya da cihaz etiketi gönderdiyse bunu da ilgili kayda ekleyin. Teknik serviste arızalı cihazın fotoğrafı, ustanın sahaya doğru parçayla gitmesini sağlar. Kuaförde müşterinin gönderdiği örnek saç modeli, randevu günü telefonda aranmadan bulunur.",
+     "Kural basit olmalı: WhatsApp'ta kararlaştırılan her şey kayda geçer. Fiyat onayı, adres değişikliği, saat değişikliği. Böylece sonradan çıkacak bir anlaşmazlıkta elinizde net bir kayıt olur. Mesajların kayıtlarla nasıl bağlanabileceğini <a href=\"/sms-whatsapp-eposta-entegrasyonu.html\">SMS, WhatsApp ve e-posta entegrasyonu</a> sayfasında anlattık."
+    ]
+   },
+   {
+    "h2": "Ton ve dil",
+    "p": [
+     "Kısa cümleler kurun, gereksiz resmiyetten kaçının ama laubali de olmayın. Hanım ve Bey hitabı çoğu müşteriye uygun düşer. İlk mesajda kendinizi ve işletmenizi tanıtın, müşteri kiminle konuştuğunu bilsin.",
+     "Sesli mesaj yerine yazılı cevap verin; müşteri toplantıda ya da yolda olabilir. Fiyat, tarih ve adres gibi bilgileri mutlaka yazıyla gönderin. Sesli mesajda geçen bir rakam sonradan tartışma konusu olabilir.",
+     "Müşteri sinirli yazdığında aynı tonla cevap vermeyin. Önce sorunu anladığınızı gösteren kısa bir cümle yazın, sonra ne yapacağınızı söyleyin. Konu uzayacaksa telefonla aramayı teklif edin; yazıyla uzayan bir tartışma çoğu zaman büyür."
+    ]
+   }
+  ],
+  "kontrol": [
+   "İşletme için ayrı numara ve WhatsApp Business hesabı açıldı",
+   "Profilde adres, saat ve web sitesi bilgisi var",
+   "Sık sorulan sorular için hızlı yanıtlar hazırlandı",
+   "Mesai dışı için uzakta mesajı tanımlandı",
+   "Kampanya mesajları için müşteri izni alınıyor ve kaydediliyor",
+   "WhatsApp'ta kararlaştırılan bilgiler sipariş ya da servis kaydına işleniyor"
+  ],
+  "sss": [
+   {
+    "s": "Kişisel WhatsApp hesabımla işletmeyi yönetebilir miyim?",
+    "c": "Yönetebilirsiniz ama ayrı bir numara ve WhatsApp Business hesabı hem düzen hem de profil bilgileri açısından daha uygundur."
+   },
+   {
+    "s": "Kampanya mesajı göndermek için izin şart mı?",
+    "c": "Tanıtım amaçlı mesajlar için müşterinin önceden izin vermiş olması gerekir. Güncel kuralları ve kayıt yükümlülüğünü bir hukukçu ya da mali müşavirinizle kontrol edin."
+   },
+   {
+    "s": "Gece gelen mesaja hemen cevap vermeli miyim?",
+    "c": "Gerekmez. Uzakta mesajıyla ne zaman döneceğinizi bildirin ve sabah ilk iş olarak cevaplayın."
+   }
+  ],
+  "ilgili": [
+   [
+    "/sms-whatsapp-eposta-entegrasyonu.html",
+    "SMS, WhatsApp ve e-posta entegrasyonu"
+   ],
+   [
+    "/blog-randevu-hatirlatma-mesaji.html",
+    "Randevu hatırlatma mesajı örnekleri"
+   ],
+   [
+    "/randevu-programi.html",
+    "Online randevu programı"
+   ],
+   [
+    "/servis-takip-programi.html",
+    "Servis takip programı"
+   ]
+  ],
+  "anahtar": "whatsapp ile müşteri iletişimi"
+ },
+ {
+  "slug": "blog-kargo-anlasmasi-ve-desi",
+  "kategori": "E-ticaret",
+  "baslik": "Kargo anlaşması ve desi: görüşmeye nasıl hazırlanılır",
+  "aciklama": "Desinin mantığı, desiyi düşüren paketleme, kargo firmasıyla anlaşma görüşmesinde sorulacaklar ve faturadaki ölçüm farklarını takip etmek.",
+  "ozet": "Kargo faturası çoğu zaman beklenenden yüksek gelir, çünkü ücret yalnızca ağırlığa göre değil paketin kapladığı yere göre de hesaplanır. Görüşmeye bunu bilerek gitmek pazarlıkta elinizi güçlendirir.",
+  "bolumler": [
+   {
+    "h2": "Desi neyi ölçer",
+    "p": [
+     "Kargo firmaları paketi yalnızca ağırlığına göre değil, araçta kapladığı yere göre de ücretlendirir. Desi, paketin hacmini ağırlık gibi ifade etmenin yoludur. Hafif ama büyük bir koli, ağır ama küçük bir koliden daha çok yer kaplar ve buna göre fiyatlanır.",
+     "Hesap genellikle paketin eni, boyu ve yüksekliği santimetre olarak çarpılıp sabit bir sayıya bölünerek yapılır. Kullanılan bölen ve yuvarlama kuralı firmaya göre farklı olabilir. Bu yüzden anlaşma yaptığınız firmanın kuralını yazılı olarak isteyin.",
+     "Çoğu firmada ücret, paketin gerçek ağırlığı ile desisinden hangisi büyükse ona göre belirlenir. Kendi ürünlerinizin desisini <a href=\"/desi-hesaplama.html\">desi hesaplama</a> aracıyla hızlıca çıkarabilirsiniz."
+    ]
+   },
+   {
+    "h2": "Ürünlerinizin desisini önceden çıkarın",
+    "p": [
+     "Anlaşma görüşmesine gitmeden önce en çok sattığınız ürünlerin paketlenmiş ölçülerini çıkarın. Ürünün kendi ölçüsü değil, kutusu ve dolgusuyla birlikte kargoya verilecek hali önemlidir.",
+     "Ölçüleri alırken bir şerit metre ve hassas bir terazi kullanın. Gözle tahmin edilen ölçüler küçük farklarla bir üst desi aralığına geçebilir. Ölçtüğünüz değerleri tabloya yazın ve ürünün ambalajı değiştiğinde tabloyu güncelleyin.",
+     "Bir tablo hazırlayın: ürün adı, paket ölçüsü, ağırlık ve desi. Hangi ürünlerin hangi desi aralığına düştüğünü bu tabloda görürsünüz. Görüşmede ortalama paketinizi ve aylık tahmini gönderi sayınızı bilmek size pazarlık gücü verir.",
+     "Bu bilgiyi ürün kartlarına da girin. Sitede kargo ücreti sepette hesaplanacaksa doğru ölçü ve ağırlık bilgisi olmadan müşteriye doğru ücret gösteremezsiniz."
+    ]
+   },
+   {
+    "h2": "Paketleme ile desiyi düşürmek",
+    "p": [
+     "Desiyi düşürmenin en kolay yolu ürüne uygun boyutta koli kullanmaktır. Elde hangi koli varsa ona koymak ve boşluğu dolguyla doldurmak, her pakette fazladan desi ödemeniz demektir.",
+     "En çok sattığınız ürünler için iki üç standart koli ölçüsü belirleyin ve kolileri tedarikçiden bu ölçülerde alın. Paketleme hızlanır, her paketin desisi de önceden belli olur.",
+     "Tekstil gibi yumuşak ürünlerde koli yerine kargo poşeti kullanmak çoğu zaman desiyi belirgin şekilde düşürür. Kırılacak ürünlerde ise korumadan ödün vermeyin. Hasarlı gelen bir ürünün iadesi, iki desilik farktan çok daha pahalıya gelir."
+    ],
+    "liste": [
+     "Ürüne uygun ölçüde koli",
+     "Gereksiz boşluk bırakmayan, hafif dolgu",
+     "Yumuşak ürünlerde kargo poşeti",
+     "Kırılacak üründe köşe koruması ve kırılacak etiketi",
+     "Koliyi şişirmeden, düz kapatan bantlama"
+    ]
+   },
+   {
+    "h2": "Anlaşma görüşmesinde sorulacaklar",
+    "p": [
+     "Kargo firmasıyla ilk görüşmede yalnızca desi fiyatını sormak yetmez. Faturanıza yansıyacak her kalemi baştan öğrenin ve cevapları yazılı alın. Sözlü konuşulan bir fiyat ilk faturada farklı çıkabilir.",
+     "Teklifleri karşılaştırırken yalnızca en düşük birim fiyata bakmayın. Paketlerin hangi saatte alındığı, şubenin size uzaklığı, hasarlı paketlerde ne kadar hızlı dönüş yapıldığı ve takip ekranının ne kadar düzgün çalıştığı da toplam maliyetinizi etkiler."
+    ],
+    "liste": [
+     "Desi aralıklarına göre fiyat listesi ve bu listenin ne zaman güncelleneceği",
+     "Desi hesabında kullanılan bölen ve yuvarlama kuralı",
+     "Paketlerin adresinizden mi alınacağı, şubeye mi teslim edeceğiniz",
+     "Kapıda ödeme hizmetinin ek bedeli ve tahsil edilen paranın hesabınıza geçiş şekli",
+     "Teslim edilemeyip geri dönen paketin ücreti",
+     "Hasar ve kayıp durumunda başvuru yolu ve sorumluluk sınırı",
+     "Etiket ve takip numarasının sisteminize otomatik aktarılıp aktarılamayacağı"
+    ]
+   },
+   {
+    "h2": "Ölçüm farklarını takip etmek",
+    "p": [
+     "Kargo firması paketi şubede ya da aktarma merkezinde yeniden ölçebilir ve sizin beyan ettiğinizden farklı bir desi çıkabilir. Tek tek küçük görünen bu farklar ay sonunda birikir.",
+     "Faturayı her ay sipariş listenizle karşılaştırın ve beklediğinizden yüksek çıkan paketleri işaretleyin. Sık fark çıkıyorsa önce kendi koli ölçülerinizi kontrol edin. Şişkin kapanmış ya da bantla şekli bozulmuş bir koli ölçüyü büyütebilir.",
+     "Haklı olduğunuz durumlarda temsilcinizle konuşun. Paketlerin kargoya verilmeden önceki fotoğrafları ve ölçü kayıtları bu konuşmada işinizi kolaylaştırır.",
+     "Hasarlı ya da kaybolan paketleri de ayrı bir listede tutun. Hangi firmada, hangi ürün grubunda daha çok sorun çıktığını görmek, bir sonraki görüşmede somut bir konu açmanızı sağlar."
+    ]
+   },
+   {
+    "h2": "Siteye doğru kargo ücreti yansıtmak",
+    "p": [
+     "Müşteriden aldığınız kargo ücreti ile kargo firmasına ödediğiniz ücret arasındaki fark doğrudan kârınızdan gider. Bütün siparişlere sabit bir ücret yazmak yerine kargo ücretini desiye ya da sepet tutarına göre hesaplatmak daha adil olur.",
+     "Ücretsiz kargo sınırı koyacaksanız bunu ortalama sipariş tutarınıza ve ortalama kargo maliyetinize bakarak belirleyin. Sınır çok düşükse kargo masrafını sürekli siz karşılarsınız.",
+     "Kargo ücretini müşteriye ürün sayfasında da gösterin. Ödeme adımına gelene kadar kargo ücretini bilmeyen müşteri, son anda gördüğü tutar yüzünden sepeti bırakabilir. Kısa ve net bir kargo bilgi sayfası bu soruları baştan cevaplar.",
+     "OnlineKaydet'te ürün ölçülerini bir kez girmeniz, hem sepetteki kargo hesabını hem de etiket çıktısını aynı veriden yapmanızı sağlar. Etiket ve takip numarası tarafını <a href=\"/kargo-entegrasyonu.html\">kargo entegrasyonu</a> sayfasında anlattık."
+    ]
+   },
+   {
+    "h2": "Gönderi arttıkça yeniden görüşün",
+    "p": [
+     "Kargo anlaşması bir kez yapılıp unutulacak bir şey değildir. Gönderi sayınız arttığında, yeni bir ürün grubu eklediğinizde ya da faturalar beklentinizin üzerine çıktığında yeniden görüşün.",
+     "Görüşmeye son birkaç ayın paket sayısını, ortalama desisini ve geri dönen paket sayısını götürün. Elinizde kendi rakamlarınız olunca konuşma tahmine değil, veriye dayanır.",
+     "Birden fazla firmadan teklif almak da pazarlığı kolaylaştırır. Bazı işletmeler küçük paketleri bir firmayla, büyük paketleri başka bir firmayla gönderir; bu düzeni kurmadan önce iki firmanın etiket ve takip işini panelinizden yönetip yönetemeyeceğinizi kontrol edin."
+    ]
+   }
+  ],
+  "kontrol": [
+   "En çok satan ürünlerin paketli ölçü ve ağırlığı çıkarıldı",
+   "İki üç standart koli ölçüsü belirlendi",
+   "Kargo firmasının desi hesap kuralı yazılı alındı",
+   "Geri dönen paket, kapıda ödeme ve hasar koşulları soruldu",
+   "Aylık fatura sipariş listesiyle karşılaştırılıyor",
+   "Sitede kargo ücreti desiye ya da sepet tutarına göre hesaplanıyor"
+  ],
+  "sss": [
+   {
+    "s": "Desi ile kilo arasındaki fark nedir?",
+    "c": "Kilo paketin ağırlığını, desi ise kapladığı hacmi gösterir. Çoğu firma ikisinden hangisi büyükse ona göre ücret alır."
+   },
+   {
+    "s": "Desi hesabı her kargo firmasında aynı mı?",
+    "c": "Temel mantık benzer olsa da bölen sayısı ve yuvarlama kuralı farklı olabilir. Anlaşma yaptığınız firmanın kuralını yazılı olarak isteyin."
+   },
+   {
+    "s": "Kargo firmasının ölçtüğü desi benimkinden farklıysa ne yapmalıyım?",
+    "c": "Önce koli ölçülerinizi ve paketleme şeklinizi kontrol edin. Fark devam ediyorsa paket fotoğrafları ve ölçü kayıtlarıyla temsilcinize başvurun."
+   }
+  ],
+  "ilgili": [
+   [
+    "/desi-hesaplama.html",
+    "Desi hesaplama aracı"
+   ],
+   [
+    "/kargo-entegrasyonu.html",
+    "Kargo entegrasyonu"
+   ],
+   [
+    "/e-ticaret.html",
+    "E-ticaret sitesi kurmak"
+   ],
+   [
+    "/blog-online-satisa-baslama-kontrol-listesi.html",
+    "Online satışa başlama kontrol listesi"
+   ]
+  ],
+  "anahtar": "kargo anlaşması desi"
+ },
+ {
+  "slug": "blog-stok-sayimi-nasil-yapilir",
+  "kategori": "Esnaf ve kasa",
+  "baslik": "Stok sayımı nasıl yapılır: dönem sonu ve parça sayım",
+  "aciklama": "Dönem sonu sayımı ve parça sayımın farkı, sayıma hazırlık, barkodla saymak ve çıkan farkların nedenini bulmak için adım adım bir yöntem.",
+  "ozet": "Paneldeki stok rakamı ancak her giriş ve çıkış doğru kaydedildiyse doğrudur. Düzenli sayım, rafla sistem arasındaki farkı büyümeden yakalamanın yoludur.",
+  "bolumler": [
+   {
+    "h2": "Sayım neyi ortaya çıkarır",
+    "p": [
+     "Gerçek hayatta fire olur, satışta yanlış ürün okutulur, iade rafa konur ama sisteme girilmez. Bunların her biri paneldeki stok ile raftaki stok arasında küçük bir fark yaratır. Sayım bu farkları görmenin tek yoludur.",
+     "Sayım yapılmayan işletmede iki sorun büyür. Biri, sistemde var görünen ama rafta olmayan ürünün satılması ve siparişin iptal edilmesi. Diğeri, rafta duran ama sistemde yok görünen ürünün hiç satışa çıkmaması. İkisi de para kaybıdır.",
+     "Sayım yalnızca büyük depoların işi değildir. Bir kırtasiye, bir yedek parça dükkanı ya da evden satış yapan küçük bir e-ticaret işletmesi için de aynı mantık geçerlidir. Stok küçükse sayım kısa sürer, ama yapılmazsa farklar aynı şekilde birikir."
+    ]
+   },
+   {
+    "h2": "Dönem sonu sayımı",
+    "p": [
+     "Dönem sonu sayımı, bütün stoğun bir kerede sayılmasıdır ve genellikle yıl sonunda ya da muhasebe döneminin kapanışında yapılır. Mali kayıtlar açısından da önem taşıdığı için tarihini ve yöntemini mali müşavirinizle birlikte belirleyin.",
+     "Bu sayım için satışın en sakin olduğu günü seçin ya da dükkanı birkaç saatliğine kapatın. Sayım sürerken mal girişi ve çıkışı durmalı, yoksa saydığınız rakam siz bitirmeden değişir. Online satış yapıyorsanız o saatlerde kargoya paket hazırlamayın.",
+     "Depoyu bölgelere ayırın ve her bölgeye bir kişi verin. Bir raf sayıldığında üzerine sayıldığını gösteren bir işaret koyun. Böylece aynı rafın iki kez sayılması ya da hiç sayılmaması önlenir. Mümkünse şüpheli rafları ikinci bir kişiye tekrar saydırın.",
+     "Sayımı iki kişilik ekiplerle yapmak hatayı azaltır. Biri sayar, diğeri yazar ya da okutur. Sayılan rakam yüksek sesle söylendiğinde yanlış duyulan ya da yanlış yazılan adet hemen fark edilir."
+    ]
+   },
+   {
+    "h2": "Parça sayım",
+    "p": [
+     "Parça sayım, stoğun tamamı yerine her seferinde bir bölümünü saymaktır. Bu hafta bir rafı, gelecek hafta başka bir ürün grubunu sayarsınız. Dükkanı kapatmanız gerekmez, sayım günlük işin bir parçası olur.",
+     "Hangi ürünün ne sıklıkla sayılacağını değerine ve hareketine göre belirleyin. Pahalı, küçük ve çok satan ürünler daha sık, yavaş satan ve ucuz ürünler daha seyrek sayılır. Teknik serviste yedek parçalar, kozmetikte küçük ve pahalı ürünler genellikle sık sayılacaklar listesine girer.",
+     "Parça sayımın asıl faydası farkı oluştuğu haftaya yakın yakalamaktır. Yıl sonunda bulunan bir farkın nedenini hatırlamak zordur, geçen hafta oluşan bir farkın nedeni ise çoğu zaman hala bellidir."
+    ]
+   },
+   {
+    "h2": "Sayıma hazırlık",
+    "p": [
+     "Sayıma başlamadan önce bekleyen işleri kapatın. Gelmiş ama sisteme girilmemiş mal, gönderilmiş ama çıkışı yapılmamış sipariş, rafa konmamış iadeler açık kalırsa sayım farkı gerçekte olmayan bir sorun gibi görünür.",
+     "Sayım günü için yeterli etiket, kalem, okuyucu ve şarj edilmiş telefon hazırlayın. Sayımın ortasında biten bir pil ya da kaybolan bir liste, saatlerce süren işi baştan başlatmanıza neden olabilir."
+    ],
+    "liste": [
+     "Bekleyen mal girişlerini sisteme işleyin",
+     "Gönderilen siparişlerin çıkışını kontrol edin",
+     "İade ve hasarlı ürünleri ayrı bir yere alın",
+     "Aynı ürünü raflarda tek bir yerde toplayın",
+     "Sayım listesini bölge ve raf sırasına göre hazırlayın",
+     "Sayımı kimin, hangi bölgede yapacağını önceden belirleyin"
+    ]
+   },
+   {
+    "h2": "Barkodla saymak",
+    "p": [
+     "Elle sayıp kağıda yazmak küçük bir stokta işler. Ürün sayısı arttıkça hem süre uzar hem de yazım hatası artar. Barkod okuyucuyla ya da telefon kamerasıyla okutarak saymak bu hataları büyük ölçüde ortadan kaldırır.",
+     "Barkodu olmayan ürünlere kendi barkodunuzu verin ve etiketleyin. Aynı ürünün her renk ve bedeninin ayrı barkodu olmalı. Aksi halde mavi ürün kırmızı diye sayılır ve stokta birbirini götürmeyen iki ayrı hata oluşur.",
+     "Aynı üründen çok sayıda varsa her birini tek tek okutmak yerine birini okutup adedi elle girebilirsiniz. Kapalı kolilerdeki ürünleri ise koliyi açıp sayın. Kolinin üzerinde yazan adede güvenmeyin, çünkü içinden ürün alınmış olabilir.",
+     "Panelde sayım yaparken okuttuğunuz adet ile sistemdeki adeti yan yana görmek, farkı daha sayım bitmeden gösterir. Lot ve son kullanma tarihi takip eden işletmeler için ayrıntıları <a href=\"/stok-sayim-lot-skt-takibi.html\">stok sayım, lot ve SKT takibi</a> sayfasında bulabilirsiniz."
+    ]
+   },
+   {
+    "h2": "Fark analizi",
+    "p": [
+     "Sayım bittiğinde her ürün için iki rakamınız olur: sistemdeki adet ve saydığınız adet. Fark çıkan ürünleri bir listeye alın. Farkı hemen düzeltmeden önce nedenini arayın; nedeni bulunmadan düzeltilen fark bir sonraki sayımda yeniden çıkar."
+    ],
+    "liste": [
+     "Mal girişi eksik ya da yanlış adetle yapılmış",
+     "Satışta yanlış ürün ya da yanlış beden okutulmuş",
+     "İade rafa konmuş ama sisteme girilmemiş",
+     "Hasar ve fire kaydedilmemiş",
+     "Aynı ürün iki farklı kartla açılmış"
+    ]
+   },
+   {
+    "h2": "Sayımdan sonra",
+    "p": [
+     "Nedeni bulunan farkı açıklamasıyla birlikte düzeltin. Nedeni bulunamayanları da not alın. Aynı üründe her sayımda fark çıkıyorsa o ürünün giriş ve çıkış sürecine yakından bakmanın zamanı gelmiştir.",
+     "Fark analizinden sonra küçük süreç değişiklikleri yapın. Mal girişini tek bir kişinin onaylaması, iadelerin rafa konmadan önce sisteme girilmesi ya da hasarlı ürünlerin ayrı bir rafta toplanması gibi basit kurallar, bir sonraki sayımda çıkan farkı belirgin şekilde küçültür.",
+     "Fark kayıtlarını silmeyin. Zaman içinde hangi ürün grubunda, hangi dönemde fark çıktığını görmek kayıpların nereden geldiğini anlamanın en iyi yoludur. Dönem sonu sayımının sonucunu ve stok değerini mali müşavirinize iletin. OnlineKaydet'te stok raporlarının nasıl tutulduğunu <a href=\"/muhasebe-ve-stok.html\">muhasebe ve stok</a> sayfasında görebilirsiniz.",
+     "Bir sonraki sayımın tarihini şimdiden takvime yazın. Sayım alışkanlık haline geldikçe hem süresi kısalır hem de çıkan farklar küçülür."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Dönem sonu sayımının tarihi mali müşavirle belirlendi",
+   "Bekleyen girişler, çıkışlar ve iadeler sayımdan önce kapatıldı",
+   "Depo bölgelere ayrıldı, her bölgenin sorumlusu belli",
+   "Değerli ve çok satan ürünler için parça sayım takvimi var",
+   "Her renk ve beden için ayrı barkod kullanılıyor",
+   "Fark çıkan ürünlerin nedeni araştırılıp not alındı"
+  ],
+  "sss": [
+   {
+    "s": "Stok sayımı ne sıklıkla yapılmalı?",
+    "c": "Bütün stok için en az dönem sonunda bir sayım yapılır. Değerli ve çok satan ürünleri parça sayımla daha sık saymak farkları erken yakalar. Dönem sonu sayımının tarihini mali müşavirinizle belirleyin."
+   },
+   {
+    "s": "Sayım sırasında satış yapabilir miyim?",
+    "c": "Dönem sonu sayımında mal hareketinin durması önerilir. Parça sayımda ise yalnızca sayılan rafın hareketini kısa süreliğine durdurmak yeterli olur."
+   },
+   {
+    "s": "Barkodu olmayan ürünleri nasıl sayarım?",
+    "c": "Kendi barkodunuzu oluşturup etiketleyin. Her renk ve beden için ayrı barkod kullanmak sayım hatalarını azaltır."
+   }
+  ],
+  "ilgili": [
+   [
+    "/stok-sayim-lot-skt-takibi.html",
+    "Stok sayım, lot ve SKT takibi"
+   ],
+   [
+    "/muhasebe-ve-stok.html",
+    "Muhasebe ve stok takibi"
+   ],
+   [
+    "/e-ticaret.html",
+    "E-ticaret sitesi kurmak"
+   ]
+  ],
+  "anahtar": "stok sayımı nasıl yapılır"
+ },
+ {
+  "slug": "blog-kupon-ve-indirim-stratejisi",
+  "kategori": "Pazarlama",
+  "baslik": "Kupon ve indirim stratejisi: marjı korurken satmak",
+  "aciklama": "İlk sipariş kuponu, sepet tutarına bağlı indirim, terk edilen sepet kuponu ve marjı korumanın yolları. Kuponu zarar ettirmeden kullanmak için öneriler.",
+  "ozet": "Kupon doğru kurulduğunda yeni müşteri getirir, sepeti büyütür ve kararsız alıcıyı geri çağırır. Yanlış kurulduğunda ise zaten gelecek siparişe indirim vermiş olursunuz.",
+  "bolumler": [
+   {
+    "h2": "İndirimden önce marjınızı bilin",
+    "p": [
+     "Kupon tanımlamadan önce her ürünün size maliyetini ve satıştan kalan payınızı bilin. Alış fiyatı, kargo, ödeme kesintisi, paketleme ve varsa pazaryeri komisyonu düşüldükten sonra elinizde kalan tutar, verebileceğiniz indirimin üst sınırıdır.",
+     "Bu hesabı ürün grubu bazında yapın. Bazı gruplarda indirim payı geniştir, bazılarında küçük bir indirim bile kârı sıfırlar. Hangi grubun hangi tarafta olduğunu bilmeden tanımlanan genel bir kupon, en çok zarar ettiren ürünlerde kullanılabilir.",
+     "İndirimi oran olarak mı yoksa sabit tutar olarak mı vereceğinizi de buna göre seçin. Sabit tutarlı indirim ucuz ürünlerde marjı hızla eritir, oransal indirim ise pahalı ürünlerde beklediğinizden büyük bir rakama dönüşür. Kupona alt sepet tutarı ya da üst indirim sınırı koymak bu riski azaltır.",
+     "Hesabı bir kez yapıp bırakmayın. Alış fiyatı, kargo ücreti ya da komisyon değiştiğinde ürünün size bıraktığı pay da değişir. Kampanya dönemlerinden önce bu hesabı güncellemek, geçen yılın rakamlarıyla kupon tanımlamanızı önler."
+    ]
+   },
+   {
+    "h2": "İlk sipariş kuponu",
+    "p": [
+     "İlk sipariş kuponu, sitenizi ilk kez ziyaret eden ve size henüz güvenmeyen kişiye bir sebep verir. Bunu e-posta ya da telefonla iletişim izni karşılığında vermek, o kişiyle ileride yeniden iletişim kurmanızı sağlar.",
+     "Kupon tek kullanımlık olsun ve yalnızca ilk siparişte geçsin. Aksi halde aynı kişi farklı hesaplarla tekrar tekrar kullanır. Kısa bir geçerlilik süresi de kararsız müşterinin kararını kolaylaştırır.",
+     "İlk sipariş indirimini zaten indirimde olan ürünlerde geçerli kılmayın. İki indirim üst üste bindiğinde marjınız iki kez düşer.",
+     "İlk sipariş kuponunu her sayfada açılan pencerelerle göstermek müşteriyi yorar. Kuponu ana sayfada sade bir alanda ya da e-posta kayıt kutusunun yanında göstermek yeterlidir. Sayfaya girer girmez açılan pencere çoğu zaman okunmadan kapatılır."
+    ]
+   },
+   {
+    "h2": "Sepet tutarına bağlı kuponlar",
+    "p": [
+     "Belli bir tutarın üzerindeki sepetlere indirim ya da ücretsiz kargo vermek, ortalama sepet tutarını yükseltmenin bilinen yoludur. Müşteri sınıra yaklaşınca küçük bir ürün daha ekler.",
+     "Sınırı belirlerken kendi ortalama sepet tutarınıza bakın. Sınır ortalamanın biraz üzerinde olmalı. Çok yüksek olursa kimse ulaşmaya uğraşmaz, çok düşük olursa zaten verilecek siparişlere indirim vermiş olursunuz.",
+     "Sepette sınıra ne kadar kaldığını gösteren bir mesaj ekleyin. Müşteri hesap yapmak zorunda kalmamalı. Sınıra yaklaşan sepet için küçük ve tamamlayıcı ürün önerileri de işe yarar.",
+     "Ücretsiz kargo sınırını ürün sayfasında da gösterin. Müşteri daha ürünü incelerken sınırı görürse sepetini ona göre planlar. Sınırı sık sık değiştirmeyin; dün ücretsiz kargo alan müşterinin bugün ücret ödemesi güveni sarsar."
+    ]
+   },
+   {
+    "h2": "Terk edilen sepet için kupon",
+    "p": [
+     "Sepete ürün ekleyip ödemeden çıkan müşteri ilgisini zaten göstermiştir. Ona birkaç saat içinde kısa bir hatırlatma göndermek çoğu zaman yeterlidir. Her terk edilen sepete hemen kupon vermek gerekmez.",
+     "Kuponu ikinci hatırlatmaya saklayın. İlk mesaj yalnızca sepeti hatırlatsın, cevap gelmezse ikinci mesajda küçük bir indirim sunun. Böylece zaten dönecek müşteriye boşuna indirim vermezsiniz. Her seferinde hemen kupon gönderirseniz müşteriler bunu öğrenir ve kupon beklemek için sepeti bilerek bırakır.",
+     "Hatırlatma mesajında sepetteki ürünün adını ve fotoğrafını gösterin. Müşteri neyi bıraktığını hatırlamazsa mesajın etkisi azalır. Mesajdaki bağlantı doğrudan dolu sepeti açmalı, müşteri ürünü yeniden aramak zorunda kalmamalı.",
+     "Bu akışın nasıl kurulacağını <a href=\"/terk-edilen-sepet-hatirlatma.html\">terk edilen sepet hatırlatma</a> sayfasında anlattık. Mesaj göndermeden önce müşterinin iletişim izni olduğundan emin olun."
+    ]
+   },
+   {
+    "h2": "Marjı korumanın yolları",
+    "p": [
+     "Sürekli indirim yapan bir işletmenin müşterisi bir süre sonra indirimsiz fiyattan almamaya başlar. Kampanyaları yıl boyunca rastgele değil, belirli dönemlere bağlayın ve takvimde gösterin.",
+     "İndirim yerine hediye vermek de bir seçenek. Stoğunuzda fazla duran küçük bir ürünü belli tutarın üzerindeki siparişlere eklemek, fiyatınızı düşürmeden müşteriyi memnun eder ve stoğu eritir.",
+     "Sadık müşteriye ayrı davranmak da marjı korur. Herkese açık büyük bir indirim yerine, daha önce birkaç kez alışveriş yapmış müşterilere özel ve küçük bir kupon göndermek hem daha az maliyetlidir hem de müşteriye değer verdiğinizi gösterir."
+    ],
+    "liste": [
+     "Her kuponun bir bitiş tarihi olsun",
+     "Kişi başı kullanım sınırı koyun",
+     "İndirimli ürünlerde ek kupon geçmesin",
+     "Oransal indirimlere üst tutar sınırı koyun",
+     "Düşük marjlı ürün gruplarını kupon dışında bırakın"
+    ]
+   },
+   {
+    "h2": "Sonucu ölçmek",
+    "p": [
+     "Her kuponun kaç kez kullanıldığını, getirdiği ciroyu ve verdiğiniz toplam indirimi takip edin. Kodları kanala göre ayırırsanız hangisinin işe yaradığını görürsünüz: Instagram için bir kod, e-posta listesi için başka bir kod gibi.",
+     "Kampanya bittikten sonra kuponu kullanan müşterilerin tekrar alışveriş yapıp yapmadığına bakın. Bir kez gelip bir daha gelmeyen müşteri için verilen indirim pahalıya gelir; ikinci, üçüncü siparişi veren müşteri ise o indirimi fazlasıyla geri öder.",
+     "Özel kodlarınızın kupon paylaşım sitelerinde dolaşıp dolaşmadığını da takip edin. Belirli bir kitleye verdiğiniz kod herkesin eline geçerse beklediğinizden çok daha fazla kullanılır. Bu yüzden özel kodları kişiye ya da sınırlı kullanım sayısına bağlayın.",
+     "OnlineKaydet panelinde kuponları kanal ve tarih bazında ayrı tanımlamak bu takibi kolaylaştırır. Kupon türlerinin ayrıntıları <a href=\"/kampanya-ve-kupon.html\">kampanya ve kupon</a> sayfasında.",
+     "Sonuçları bir sonraki kampanyanın planına yazın. Hangi kupon türü hangi ürün grubunda işe yaradı, hangisi beklenenden fazla indirim harcadı. Bu notlar birikince kupon tanımlamak tahmin olmaktan çıkar."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Ürün grubu bazında satıştan kalan pay hesaplandı",
+   "İlk sipariş kuponu tek kullanımlık ve süreli",
+   "Sepet tutarı sınırı ortalama sepetin biraz üzerinde",
+   "Terk edilen sepette ilk mesaj kuponsuz gidiyor",
+   "Kuponların bitiş tarihi ve kullanım sınırı var",
+   "Kupon kodları kanala göre ayrıldı ve raporlanıyor"
+  ],
+  "sss": [
+   {
+    "s": "İlk sipariş kuponu ne kadar olmalı?",
+    "c": "Herkese uyan bir oran yok. Ürün grubunuzdaki satış payını hesaplayın ve kuponun bu payın küçük bir kısmını geçmemesine dikkat edin. Üst indirim sınırı koymak riski azaltır."
+   },
+   {
+    "s": "Her terk edilen sepete kupon göndermeli miyim?",
+    "c": "Gerekmez. İlk hatırlatmayı kuponsuz gönderin, kupon ancak cevap gelmezse ikinci mesajda olsun."
+   },
+   {
+    "s": "Kupon mu daha iyi, ücretsiz kargo mu?",
+    "c": "İkisi farklı işe yarar. Ücretsiz kargo sınırı sepet tutarını yükseltir, kupon ise ilk siparişi ya da geri dönüşü teşvik eder. Kendi verilerinizle ikisini farklı dönemlerde deneyin."
+   }
+  ],
+  "ilgili": [
+   [
+    "/kampanya-ve-kupon.html",
+    "Kampanya ve kupon"
+   ],
+   [
+    "/terk-edilen-sepet-hatirlatma.html",
+    "Terk edilen sepet hatırlatma"
+   ],
+   [
+    "/e-ticaret.html",
+    "E-ticaret sitesi kurmak"
+   ],
+   [
+    "/sms-whatsapp-eposta-entegrasyonu.html",
+    "SMS, WhatsApp ve e-posta entegrasyonu"
+   ]
+  ],
+  "anahtar": "kupon ve indirim stratejisi"
+ },
+ {
+  "slug": "blog-telefonla-urun-fotografi",
+  "kategori": "E-ticaret",
+  "baslik": "Telefonla ürün fotoğrafı: ışık, arka plan ve açı",
+  "aciklama": "Telefonla satışa hazır ürün fotoğrafı çekmek için ışık, arka plan, açı, dosya boyutu ve bütün ürünlerde aynı görünümü yakalamanın pratik yolları.",
+  "ozet": "Satan bir ürün fotoğrafı için pahalı bir kamera gerekmez. İyi bir pencere, sade bir arka plan ve her seferinde aynı düzen çoğu işletme için yeterlidir.",
+  "bolumler": [
+   {
+    "h2": "Telefonu hazırlayın",
+    "p": [
+     "Fotoğraf çekmeden önce lensi yumuşak bir bezle silin. Cepte taşınan telefonun lensi parmak izi ve tozla kaplanır, fotoğraf da sisli çıkar. Bulanık ürün fotoğraflarının sık görülen nedeni budur.",
+     "Kamerayı en yüksek çözünürlükte kullanın ve dijital yakınlaştırma yapmayın. Yaklaşmak gerekiyorsa telefonu ürüne yaklaştırın. Arka planı bulanıklaştıran portre modu ürünün kenarlarını bozabilir, bu yüzden düz fotoğraf modunu tercih edin.",
+     "Telefonu sabitlemek için küçük bir tripod kullanın ya da sağlam bir yere yaslayın. Zamanlayıcıyla çekmek, deklanşöre basarken oluşan titremeyi önler.",
+     "Kamera ayarlarından ızgara çizgilerini açın. Bu çizgiler ürünü kadrajda düz tutmanıza ve her fotoğrafta aynı yere yerleştirmenize yardım eder. Eğik çekilmiş bir fotoğraf, ürün düzgün olsa bile özensiz görünür."
+    ]
+   },
+   {
+    "h2": "Işık",
+    "p": [
+     "Ürün fotoğrafındaki en büyük fark ışıktan gelir. En iyi ışık, doğrudan güneş almayan büyük bir pencerenin önünde, gündüz olur. Ürünü pencerenin yanına koyun, ışık yandan gelsin.",
+     "Işığın gelmediği taraf karanlık kalırsa karşısına beyaz bir karton ya da köpük levha koyun. Bu basit yansıtıcı gölgeleri yumuşatır. Telefonun flaşını kullanmayın; parlak yüzeylerde beyaz lekeler bırakır ve renkleri soldurur.",
+     "Akşam çekmek zorundaysanız aynı renk sıcaklığında iki lamba kullanın. Farklı renkte ışıkların karışması ürünün rengini fotoğrafta olduğundan farklı gösterir. Müşteri için renk önemlidir ve fotoğraftakinden farklı renkte gelen ürün iade sebebidir.",
+     "Işığı telefonun ekranında da ayarlayabilirsiniz. Çekmeden önce ürüne dokunarak odağı sabitleyin, sonra parlaklığı biraz artırıp azaltarak beyaz zeminin gri görünmesini önleyin. Ekrandaki görüntü gerçeğe ne kadar yakınsa düzenlemede o kadar az uğraşırsınız."
+    ]
+   },
+   {
+    "h2": "Arka plan",
+    "p": [
+     "Ana ürün fotoğrafı için düz ve açık renkli bir arka plan kullanın. Beyaz ya da açık gri bir kartonu duvara dayayıp masaya doğru kıvırın. Duvarla masa arasındaki köşe kaybolur ve ürün temiz bir zeminde duruyormuş gibi görünür.",
+     "Pazaryerleri ana görsel için çoğunlukla sade ya da beyaz arka plan ister. Kurallar platformdan platforma değiştiği için güncel görsel şartlarını satıcı panelinden kontrol edin.",
+     "Kullanım fotoğrafları için gerçek bir ortam seçin: mutfak ürününü tezgahta, tekstili bir koltukta, aksesuarı elde. Arka plandaki eşyalar sade olsun ve ürünün önüne geçmesin.",
+     "Arka plan kartonunu temiz tutun. Üzerindeki leke, toz ya da kırışık fotoğrafta ürünün kendisinden daha çok göze batabilir. Kartonu kirlendiğinde değiştirin; ucuz bir malzemedir ve fotoğrafın genel görünümünü belirgin şekilde etkiler."
+    ]
+   },
+   {
+    "h2": "Açı ve kadraj",
+    "p": [
+     "Her ürün için aynı sırayla çekim yapın. Müşteri mağazada ürünü eline alıp çevirerek bakar; fotoğraflar bu deneyimin yerini tutmalı.",
+     "Ürünü kadrajın ortasına koyun ve etrafında biraz boşluk bırakın, kırparken bu boşluk işinize yarar. Telefonu ürünün yüksekliğinde tutun. Çok yukarıdan çekilen fotoğraf ürünün şeklini ve oranlarını bozar.",
+     "Giyim ürünlerini masaya yatırarak ya da bir askıda çekebilirsiniz. Hangisini seçerseniz seçin bütün ürünlerde aynı yöntemi kullanın. Kırışık bir ürün fotoğrafta kalitesiz görünür, bu yüzden çekimden önce ütüleyin ya da buharla düzeltin."
+    ],
+    "liste": [
+     "Önden tam görünüm",
+     "Yan ve arka görünüm",
+     "Kumaş, dikiş, etiket ya da bağlantı yeri gibi yakın detay",
+     "Ölçüyü anlatan, elde tutulmuş ya da bilinen bir eşyanın yanında çekilmiş hali",
+     "Kullanım ortamında bir fotoğraf"
+    ]
+   },
+   {
+    "h2": "Boyut ve dosya",
+    "p": [
+     "Fotoğrafları kare kırpmak çoğu sitede ve pazaryerinde düzenli bir görünüm sağlar. Kullandığınız platformun hangi ölçüyü istediğini kontrol edin ve bütün ürünlerde aynı ölçüyü kullanın.",
+     "Dosya boyutu sayfanın açılma hızını etkiler. Çok büyük fotoğrafları yüklemeden önce sıkıştırın; doğru ayarla görüntü kalitesi gözle fark edilmeyecek kadar korunurken dosya küçülür. Telefonda yavaş yüklenen bir ürün sayfası müşteriyi bekletir.",
+     "Dosyalara anlamlı isimler verin. Telefonun verdiği rastgele numara yerine ürünün adını ve rengini içeren bir isim hem sizin işinizi kolaylaştırır hem de arama motorlarına ürün hakkında bilgi verir.",
+     "Her ürünün fotoğraflarını ayrı bir klasörde, düzenlenmemiş halleriyle birlikte saklayın. İleride farklı bir ölçüye ihtiyaç duyduğunuzda ya da sitenizin görünümünü değiştirdiğinizde ürünü yeniden çekmek zorunda kalmazsınız."
+    ]
+   },
+   {
+    "h2": "Bütün ürünlerde aynı görünüm",
+    "p": [
+     "Kategori sayfasında yan yana duran ürünlerin fotoğrafları aynı ışıkta, aynı arka planda ve aynı açıdan çekilmiş olmalı. Biri sarımsı, biri mavimsi, biri gri zeminli olunca sayfa dağınık görünür ve müşteri ürünleri karşılaştıramaz.",
+     "Bunun için sabit bir çekim düzeni kurun. Masanın yerini, kartonun konumunu, telefonun yüksekliğini ve ürüne olan mesafesini bantla işaretleyin. Yeni ürün geldiğinde aynı düzene koyup çekersiniz.",
+     "Düzenlemede de aynı ayarları kullanın. Parlaklık ve beyaz dengesi için bir ayar belirleyip her fotoğrafa uygulayın. Filtre kullanmayın; müşteri ürünü gerçekte nasılsa öyle görmeli. Sitenin genel görünümü için <a href=\"/temalar.html\">temalar</a> sayfasına da göz atabilirsiniz."
+    ]
+   },
+   {
+    "h2": "Siteye yüklerken",
+    "p": [
+     "Ana fotoğraf olarak en net ve en sade olanı seçin, diğerleri ürün sayfasında sıralanır. Ölçüleri açıklamaya mutlaka yazın; fotoğraf tek başına ölçüyü anlatamaz.",
+     "Ürün sayfasında fotoğrafların sırası da önemlidir. Müşterinin ilk soracağı soruyu cevaplayan fotoğrafı ikinci sıraya koyun. Bir çantada iç bölmeler, bir ayakkabıda taban, bir mutfak ürününde ölçü genellikle bu ikinci fotoğrafın konusudur.",
+     "Fotoğraf ve açıklama birlikte çalışır. Açıklamanın nasıl yazılacağını <a href=\"/urun-aciklamasi-nasil-yazilir.html\">ürün açıklaması nasıl yazılır</a> yazımızda anlattık. OnlineKaydet'te ürün bilgisi tek panelden yönetildiği için fotoğrafı bir kez yüklemek siteniz ve bağlı pazaryerleri için yeterli olur."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Lens temizlendi, en yüksek çözünürlük seçildi",
+   "Ürün pencere ışığında, flaşsız çekildi",
+   "Ana fotoğraf düz ve açık renkli zeminde",
+   "Önden, yandan, arkadan, detay ve kullanım fotoğrafı var",
+   "Bütün fotoğraflar aynı ölçüde kırpıldı ve sıkıştırıldı",
+   "Çekim düzeni işaretlendi, aynı ayarlar her üründe kullanılıyor"
+  ],
+  "sss": [
+   {
+    "s": "Ürün fotoğrafı için profesyonel kamera gerekir mi?",
+    "c": "Gerekmez. Yeni bir telefon, iyi bir pencere ışığı ve sade bir arka planla satışa yetecek fotoğraflar çekilebilir."
+   },
+   {
+    "s": "Beyaz arka plan şart mı?",
+    "c": "Kendi sitenizde zorunlu değildir ama ana görselde sade bir zemin ürünü öne çıkarır. Pazaryerleri için güncel görsel kurallarını satıcı panelinden kontrol edin."
+   },
+   {
+    "s": "Bir ürün için kaç fotoğraf yeterli?",
+    "c": "Ürünü önden, yandan, arkadan, yakın detayda ve kullanım halinde gösteren birkaç fotoğraf çoğu ürün için yeterlidir. Müşterinin sorabileceği soruları fotoğrafla cevaplamaya çalışın."
+   }
+  ],
+  "ilgili": [
+   [
+    "/urun-aciklamasi-nasil-yazilir.html",
+    "Ürün açıklaması nasıl yazılır"
+   ],
+   [
+    "/e-ticaret.html",
+    "E-ticaret sitesi kurmak"
+   ],
+   [
+    "/temalar.html",
+    "Site temaları"
+   ],
+   [
+    "/pazaryeri-entegrasyonu.html",
+    "Pazaryeri entegrasyonu"
+   ]
+  ],
+  "anahtar": "telefonla ürün fotoğrafı"
+ },
+ {
+  "slug": "blog-musteri-yorumu-toplama",
+  "kategori": "Pazarlama",
+  "baslik": "Müşteri yorumu nasıl toplanır, olumsuz yoruma cevap",
+  "aciklama": "Müşteriden yorumu ne zaman istemeli, mesajı nasıl kısa tutmalı, nelerden kaçınmalı ve olumsuz bir yoruma nasıl cevap vermeli. Örnek mesajlarla.",
+  "ozet": "Memnun müşteri çoğu zaman kendiliğinden yorum yazmaz, sadece unutur. Doğru anda ve kısa bir mesajla istemek, yorum sayınızı büyük ölçüde değiştirir.",
+  "bolumler": [
+   {
+    "h2": "Yorumun işletmeye kattıkları",
+    "p": [
+     "Sizi tanımayan biri, tanıyan başka müşterilerin ne dediğine bakar. Yorum, sizin kendi ağzınızla söyleyemeyeceğiniz şeyi başkasının ağzından söyler: zamanında geldiler, temiz çalıştılar, ürün anlatıldığı gibi çıktı.",
+     "Yorumlar size de ayna tutar. Neyin iyi gittiğini ve neyin aksadığını gösterir. Aynı şikayet üç farklı müşteriden geliyorsa o artık tek bir müşterinin sorunu değildir, işin içindeki bir aksaklıktır.",
+     "Yorumlar sizi tanımayan birinin aklındaki soruları da cevaplar. Ustanın gelmeden önce haber verip vermediği, fiyatın baştan söylenip söylenmediği, ürünün ölçüsünün tutup tutmadığı gibi bilgiler, sizin anlatacağınızdan çok yorumlardan okunur."
+    ]
+   },
+   {
+    "h2": "Yorum ne zaman istenir",
+    "p": [
+     "Yorumu müşterinin memnuniyeti en taze olduğu anda isteyin. Teknik serviste iş bittikten ve cihaz çalıştıktan hemen sonra, kuaförde müşteri aynaya bakıp memnun kaldığında, e-ticarette ürün teslim edildikten bir iki gün sonra.",
+     "E-ticarette sipariş verildiği gün yorum istemeyin; müşteri ürünü henüz görmedi. Teslimatın hemen ardından da istemeyin, kutuyu açıp ürünü denemesi için zaman tanıyın.",
+     "Sorunlu geçen bir işte önce sorunu çözün. Şikayeti henüz çözülmemiş bir müşteriye yorum bağlantısı göndermek, olumsuz bir yoruma kapı açmak demektir.",
+     "Kuaför ya da güzellik salonu gibi düzenli gelinen işlerde her ziyarette yorum istemeyin. İlk ziyaretten sonra bir kez istemek yeterlidir. Her seferinde gelen bir yorum ricası, düzenli müşteriyi zamanla rahatsız eder."
+    ]
+   },
+   {
+    "h2": "Mesajı kısa tutmak",
+    "p": [
+     "Yorum istemek bir ricadır, müşteriye iş yüklemek değil. Mesajınız kısa olsun, tek bir bağlantı içersin ve bu bağlantı doğrudan yorum yazma ekranını açsın.",
+     "Örnek bir mesaj: Merhaba Ahmet Bey, kombinizin bakımını bugün tamamladık. Memnun kaldıysanız bir iki cümleyle yorum bırakmanız bizim için çok değerli. Bağlantı aşağıda. Teşekkürler, Usta Mehmet.",
+     "Müşteriden uzun bir değerlendirme beklemeyin. Yıldız puanı ve bir cümle yeterlidir. Uzun formlar, çok sayıda soru ve zorunlu alanlar müşteriyi yarı yolda bırakır.",
+     "Yorum istemeyi ustaya ya da kasadaki çalışana bırakıyorsanız onlara ne söyleyeceklerini öğretin. Kısa bir cümle yeterli: Memnun kaldıysanız akşam gelecek mesajdaki bağlantıdan bir yorum bırakırsanız çok seviniriz. Yüz yüze söylenen bu cümle, ardından gelen mesajın açılma ihtimalini artırır."
+    ],
+    "liste": [
+     "Müşterinin adını kullanın",
+     "Yapılan işi bir cümleyle anın",
+     "Tek bir bağlantı verin",
+     "En fazla bir kez hatırlatın"
+    ]
+   },
+   {
+    "h2": "Yorumu nereye istemeli",
+    "p": [
+     "Yerel hizmet veriyorsanız önceliğiniz Google İşletme Profili olmalı; müşteri sizi haritada ararken bu yorumları görür. E-ticaret sitesinde ise ürün sayfasındaki yorumlar satın alma kararını doğrudan etkiler.",
+     "Müşteriye aynı anda birden fazla yer göstermeyin. İki üç farklı bağlantı alan kişi hangisine tıklayacağına karar veremez ve çoğu zaman hiçbirine tıklamaz. Her müşteri için işinize en çok yarayacak tek yeri seçin.",
+     "E-ticaret sitenizde olumsuz yorumları gizlemeyin. Yalnızca beş yıldızlı yorumların olduğu bir sayfa okuyana inandırıcı gelmez. Olumsuz bir yoruma verdiğiniz sakin cevap, yeni müşteriye bazen olumlu bir yorumdan daha çok güven verir."
+    ]
+   },
+   {
+    "h2": "Yapılmaması gerekenler",
+    "p": [
+     "Bazı yöntemler kısa vadede yorum sayısını artırır ama uzun vadede başınızı ağrıtır. Bunlar platform kurallarına aykırıdır ve yorumların kaldırılmasına, hatta profilin kısıtlanmasına yol açabilir. Tüketicinin yanıltılmasına dair yasal düzenlemeler de bulunur; emin olmadığınız bir durumda güncel kuralı bir hukukçuya danışın.",
+     "Yorum isteme mesajını göndermeden önce müşterinin size iletişim izni verip vermediğine de bakın. Hizmetle ilgili bilgilendirme ile tanıtım mesajı arasındaki çizgi ince olabilir."
+    ],
+    "liste": [
+     "Yorum karşılığında indirim, hediye ya da para vermeyin",
+     "Yalnızca olumlu yazacağını düşündüğünüz müşterileri seçip diğerlerini dışarıda bırakmayın",
+     "Çalışanlarınıza ya da tanıdıklarınıza yorum yazdırmayın",
+     "Aynı müşteriye defalarca hatırlatma göndermeyin"
+    ]
+   },
+   {
+    "h2": "Olumsuz yoruma cevap vermek",
+    "p": [
+     "Olumsuz yorum geldiğinde ilk tepki savunmaya geçmektir. Cevabı hemen yazmayın. Birkaç saat bekleyin, kayıtlara bakın, ne olduğunu anlayın.",
+     "Cevabınız kısa ve sakin olsun. Müşterinin yaşadığı sorunu kabul edin, olayın sizin tarafınızdan nasıl göründüğünü suçlamadan anlatın ve çözüm için bir iletişim yolu verin. Örnek: Merhaba Selin Hanım, yaşadığınız gecikme için üzgünüz. Parça tedarikinde aksama oldu ve size zamanında haber veremedik. Konuyu çözmek için sizi aramak isteriz.",
+     "Cevabı yorumu yazan kişiden çok, yorumu okuyacak diğer insanlar için yazdığınızı düşünün. Onlar kimin haklı olduğundan çok sizin sorun karşısında nasıl davrandığınıza bakar.",
+     "Olumsuz yorumda haklı bir nokta varsa bunu işinizde düzeltin ve mümkünse cevabınızda belirtin. Bu konuda yeni bir düzen kurduk gibi kısa bir cümle, aynı sorunu yaşamaktan çekinen yeni müşteriye güven verir.",
+     "Yorum gerçekten haksızsa ya da size ait değilse platformun bildirme yolunu kullanın. Cevapta müşterinin kişisel bilgilerini paylaşmayın ve sert bir dil kullanmayın."
+    ]
+   },
+   {
+    "h2": "Yorum istemeyi düzenli hale getirmek",
+    "p": [
+     "Yorum istemek aklınıza geldiğinde yaptığınız bir iş olursa ayda bir iki yorum toplarsınız. İş akışının bir adımı olursa her memnun müşteriye ulaşırsınız.",
+     "En kolay yol, servis kaydını ya da randevuyu kapattığınız an müşteriye bir teşekkür mesajı göndermek ve yorum bağlantısını bu mesaja eklemektir. OnlineKaydet'te bu mesaj SMS, WhatsApp ya da e-posta ile gidebilir; ayrıntılar <a href=\"/sms-whatsapp-eposta-entegrasyonu.html\">SMS, WhatsApp ve e-posta entegrasyonu</a> sayfasında.",
+     "Ayda bir yeni gelen yorumları toplu okuyun. Tekrar eden övgüleri tanıtımda öne çıkarın, tekrar eden şikayetleri ise ekip toplantısında konuşun.",
+     "Yorum sayısı arttıkça eski yorumlara cevap vermeyi ihmal etmeyin. Bir yorumun cevapsız kalması, okuyana yorumların takip edilmediği izlenimini verir. Haftada bir kısa bir zaman ayırmak bu işi düzenli tutar."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Yorum, iş tamamlandıktan ya da ürün teslim edildikten sonra isteniyor",
+   "Mesaj kısa ve tek bağlantılı",
+   "Çözülmemiş şikayeti olan müşteriye yorum bağlantısı gitmiyor",
+   "Yorum karşılığında indirim ya da hediye verilmiyor",
+   "Olumsuz yorumlara sakin ve kısa cevap yazılıyor",
+   "Yorumlar ayda bir toplu okunup ekiple konuşuluyor"
+  ],
+  "sss": [
+   {
+    "s": "Yorum karşılığında indirim verebilir miyim?",
+    "c": "Önerilmez. Google gibi platformlar yorum karşılığında teşvik verilmesini kurallarıyla yasaklar ve bu şekilde toplanan yorumlar kaldırılabilir."
+   },
+   {
+    "s": "Olumsuz bir yorumu silebilir miyim?",
+    "c": "Çoğu platformda kendiniz silemezsiniz. Kurallara aykırı yorumları bildirebilirsiniz; diğerlerine sakin bir cevap yazıp çözüm teklif etmek en iyi yoldur."
+   },
+   {
+    "s": "Müşteriye kaç kez hatırlatma göndermeliyim?",
+    "c": "Bir kez hatırlatmak yeterli. Cevap gelmezse ısrar etmeyin, ısrar memnun bir müşteriyi bile rahatsız edebilir."
+   }
+  ],
+  "ilgili": [
+   [
+    "/sms-whatsapp-eposta-entegrasyonu.html",
+    "SMS, WhatsApp ve e-posta entegrasyonu"
+   ],
+   [
+    "/servis-takip-programi.html",
+    "Servis takip programı"
+   ],
+   [
+    "/randevu-programi.html",
+    "Online randevu programı"
+   ],
+   [
+    "/web-sitesi.html",
+    "İşletmeniz için web sitesi"
+   ]
+  ],
+  "anahtar": "müşteri yorumu toplama"
+ },
+ {
+  "slug": "blog-gun-sonu-kasa-kapanisi",
+  "kategori": "Esnaf ve kasa",
+  "baslik": "Gün sonu kasa kapanışı: nakit, kart ve havale ayrımı",
+  "aciklama": "Gün sonu kasa kapanışında nakit, kart ve havaleyi ayrı kontrol etmek, fark çıktığında kayıt tutmak ve günlük raporu hazırlamak için sade bir yöntem.",
+  "ozet": "Kasayı her akşam kapatmak, farkın hangi gün ve hangi işlemde oluştuğunu bilmenizi sağlar. Düzenli bir sırayla yapıldığında kısa süren bir iştir.",
+  "bolumler": [
+   {
+    "h2": "Kasayı her gün kapatmak",
+    "p": [
+     "Kasa kapanışı, gün içinde yapılan satışlarla elinizdeki paranın karşılaştırılmasıdır. Bunu her gün yapmak, bir fark çıktığında onun hangi gün oluştuğunu bilmenizi sağlar. Haftada bir yapılan kapanışta çıkan farkın hangi gün, hangi işlemde oluştuğunu bulmak çok zordur.",
+     "Düzenli bir yöntemle kapanış kısa sürer. Her akşam uzun sürüyorsa sorun genellikle kapanışta değil, gün içinde kayıt tutma şeklindedir.",
+     "Küçük işletmelerde kapanış genellikle sahibin işidir, ama çalışan sayısı arttıkça bir düzene bağlanmalıdır. Kim kapattıysa raporu o imzalar, ertesi sabah kasayı açan kişi de devir tutarını sayıp teslim alır. Böylece kasa hiçbir saatte sahipsiz kalmaz."
+    ]
+   },
+   {
+    "h2": "Ödemeleri türüne göre ayırın",
+    "p": [
+     "Gün sonunda tek bir toplam rakama bakmak yetmez. Ödemeleri geldiği yola göre ayırın, çünkü her birinin kontrol yöntemi farklıdır.",
+     "Gün içinde her satışı alırken ödeme türünü doğru seçmek akşamki kontrolün yarısıdır. Kartla ödenmiş bir satış nakit diye girilirse akşam kasada para eksik, POS raporunda ise fazla görünür. İki ayrı fark gibi görünen şey aslında tek bir yanlış seçimdir."
+    ],
+    "liste": [
+     "Nakit: kasadaki para sayılır",
+     "Kredi ve banka kartı: POS cihazının gün sonu raporu alınır",
+     "Havale ve EFT: banka hesabındaki girişler kontrol edilir",
+     "Yemek kartı, çek ve diğerleri: kendi raporlarıyla karşılaştırılır",
+     "Veresiye ve açık hesap: müşteri bazında borç kaydı güncellenir"
+    ]
+   },
+   {
+    "h2": "Nakit sayımı",
+    "p": [
+     "Güne başlarken kasada bıraktığınız bozuk para ve küçük banknotları, yani devir tutarını, her sabah aynı tutarda tutun. Akşam saydığınız nakitten bu tutarı düştüğünüzde o günün nakit hareketi kalır.",
+     "Parayı banknot ve madeni para cinsine göre ayırarak sayın ve her cinsin adedini yazın. Bu yöntem hatayı azaltır, fark çıktığında da tekrar saymayı kolaylaştırır.",
+     "Gün içinde kasadan çıkan parayı da kaydedin: tedarikçiye ödenen nakit, alınan küçük malzeme, çalışana verilen avans. Kaydı tutulmayan her çıkış akşam kasa açığı olarak görünür.",
+     "Kasada biriken fazla nakdi gün içinde ayrı bir zarfa ya da çelik kasaya alın ve bunu da kayda geçirin. Kasada gereğinden fazla para bulunması hem güvenlik riski yaratır hem de akşam sayımını uzatır."
+    ]
+   },
+   {
+    "h2": "Kart ve havale kontrolü",
+    "p": [
+     "POS cihazından gün sonu raporunu alın ve sistemdeki kartlı satış toplamıyla karşılaştırın. Birden fazla POS kullanıyorsanız her birini ayrı kontrol edin.",
+     "Havale ve EFT'lerde banka hesabını açıp gün içindeki girişleri sipariş ya da faturayla eşleştirin. Açıklaması boş gelen ödemeleri aynı gün müşteriye sorun; bir hafta sonra kimin gönderdiğini hatırlamak zorlaşır.",
+     "Veresiye satışları gün sonunda ayrıca kontrol edin. Hangi müşteriye ne kadar borç yazıldığı ve gün içinde kimin borcunun ne kadar kapandığı netleşmeli. Defterde tutulan veresiye kayıtları kaybolabilir, müşteri bazında tutulan kayıt ise kimin ne kadar borcu olduğunu her an gösterir.",
+     "Kartla yapılan satışın hesabınıza geçmesi bankaya göre zaman alabilir. Kapanışta POS raporunu esas alın, hesaba geçişleri ayrıca takip edin. Yazar kasa ya da ÖKC kullanıyorsanız gün sonu raporunun nasıl alınıp saklanacağını mali müşavirinize danışın."
+    ]
+   },
+   {
+    "h2": "Fark çıkarsa",
+    "p": [
+     "Fark çıkması olağandır, önemli olan onu kayıt altına almaktır. Fazla ya da eksik ne çıktıysa tutarını, tarihini ve olası nedenini not alın. Farkı gizlemek için kasaya para koymak ya da çıkarmak sorunu görünmez yapar ama çözmez.",
+     "Önce sık yapılan hatalara bakın: yanlış ödeme türü, iki kez girilmiş satış, iptal edilip sistemden düşülmemiş işlem, para üstü hatası. Farkların çoğu bu kontrollerde bulunur.",
+     "Fark çıktığında aynı gün birlikte çalıştığınız kişilerle kısa bir konuşma yapın. Gün tazeyken akla gelen bir ayrıntı ertesi hafta hatırlanmaz. Para üstü verilen bir müşteri, iptal edilen bir satış ya da kasadan alınan küçük bir harcama çoğu zaman bu konuşmada ortaya çıkar.",
+     "Aynı kişinin vardiyasında düzenli fark çıkıyorsa bunu önce bir eğitim ihtiyacı olarak ele alın. Kasayı kimin açıp kimin kapattığını kayıt altına almak, herkesi haksız bir şüpheden korur."
+    ]
+   },
+   {
+    "h2": "Günlük rapor",
+    "p": [
+     "Kapanışın sonunda bir günlük rapor çıkarın. Bu raporda toplam satış, ödeme türlerine göre dağılım, gün içi kasa çıkışları, sayılan nakit, fark ve ertesi güne devreden tutar bulunsun.",
+     "Raporu imzalayıp saklayın ya da panelde kaydedin. Ay sonunda mali müşavirinize gidecek bilgilerin önemli bir kısmı bu raporlarda hazır olur. Hangi belgelerin ne kadar süre saklanması gerektiği konusunda güncel kuralı mali müşavirinize sorun.",
+     "Satışlar gün içinde ödeme türüyle birlikte girildiğinde gün sonu raporu kendiliğinden oluşur. OnlineKaydet'te kasa ve stok aynı yerde tutulduğu için satılan ürün stoktan da düşer; ayrıntılar <a href=\"/muhasebe-ve-stok.html\">muhasebe ve stok</a> sayfasında.",
+     "Raporda bir de açıklama alanı olsun. O gün yaşanan olağandışı bir durum, örneğin POS cihazının bir süre çalışmaması ya da büyük bir iade, bu alana yazılırsa aylar sonra rapora bakan kişi rakamları doğru yorumlar."
+    ]
+   },
+   {
+    "h2": "Kapanışı alışkanlık haline getirmek",
+    "p": [
+     "Kapanışı her gün aynı saatte ve aynı sırayla yapın: önce POS raporu, sonra havale kontrolü, sonra nakit sayımı, en son rapor. Sıra değişmezse hiçbir adım atlanmaz.",
+     "Kapanışı kimin yapacağını belirleyin, o kişi yokken kimin yapacağını da. Kasa herkesin ve hiç kimsenin sorumluluğunda olunca çıkan fark da sahipsiz kalır.",
+     "Ay sonunda günlük raporları yan yana koyup bakın. Belli günlerde ya da belli ödeme türlerinde tekrar eden farklar, düzeltilmesi gereken bir alışkanlığı gösterir."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Her sabah kasada aynı devir tutarı bırakılıyor",
+   "Satışlar gün içinde doğru ödeme türüyle giriliyor",
+   "Kasadan yapılan nakit çıkışları kaydediliyor",
+   "POS gün sonu raporu sistemle karşılaştırılıyor",
+   "Havaleler sipariş ya da faturayla eşleştiriliyor",
+   "Farklar tutar, tarih ve nedeniyle kayda geçiyor",
+   "Günlük rapor saklanıyor ve ay sonunda gözden geçiriliyor"
+  ],
+  "sss": [
+   {
+    "s": "Kasa farkı çıkınca ne yapmalıyım?",
+    "c": "Farkı tutarı ve tarihiyle kaydedin, sonra yanlış ödeme türü, iki kez girilen satış ve iptal edilen işlemler gibi sık hatalara bakın. Farkı kasaya para ekleyip çıkararak kapatmayın."
+   },
+   {
+    "s": "Kart satışları hesaba geçmeden kapanış yapılır mı?",
+    "c": "Yapılır. Kapanışta POS cihazının gün sonu raporunu esas alın, hesaba geçişleri ayrıca takip edin."
+   },
+   {
+    "s": "Gün sonu raporlarını ne kadar saklamalıyım?",
+    "c": "Saklama süresi ve şekli konusunda güncel kuralı mali müşavirinize sorun. Raporları panelde tutmak kaybolma riskini azaltır."
+   }
+  ],
+  "ilgili": [
+   [
+    "/muhasebe-ve-stok.html",
+    "Muhasebe ve stok takibi"
+   ],
+   [
+    "/e-fatura-e-arsiv-entegrasyonu.html",
+    "E-fatura ve e-arşiv entegrasyonu"
+   ],
+   [
+    "/demo.html",
+    "Paneli deneyin"
+   ]
+  ],
+  "anahtar": "gün sonu kasa kapanışı"
+ },
+ {
+  "slug": "blog-teknik-serviste-yedek-parca-stogu",
+  "kategori": "Teknik servis",
+  "baslik": "Teknik serviste yedek parça stoğu nasıl yönetilir",
+  "aciklama": "Kritik parça listesi, minimum stok seviyesi, araç stoğu ve parçayı servis kaydına bağlamak. Teknik serviste ikinci gidişleri azaltan parça düzeni.",
+  "ozet": "Parça olmadığı için müşteriye ikinci kez gitmek hem zaman hem para kaybıdır. Rafı doldurmak yerine doğru parçayı doğru yerde tutmak bu gidişleri azaltır.",
+  "bolumler": [
+   {
+    "h2": "Parça yüzünden ikinci gidiş",
+    "p": [
+     "Teknik serviste en pahalı şeylerden biri, parça olmadığı için müşteriye ikinci kez gitmektir. Yol, yakıt ve ustanın zamanı iki kez harcanır, müşteri bir gün daha bekler. Doğru kurulmuş bir parça stoğu bu ikinci gidişleri azaltır.",
+     "Öte yandan rafta aylarca bekleyen parça da paradır. Amaç her parçadan bol tutmak değil, sık lazım olanı her zaman elde bulundurmak ve nadir lazım olanı hızlı tedarik edebilmektir.",
+     "Parça düzeni ustanın işini de kolaylaştırır. Gün içindeki işler için gereken parçaların araçta olduğunu bilen usta, müşteriye daha net bir saat verir ve işi tek seferde bitirir. İşi tek seferde biten müşteri, bir sonraki arızada da sizi arar."
+    ]
+   },
+   {
+    "h2": "Kritik parça listesi",
+    "p": [
+     "Önce geçmiş servis kayıtlarınızı açın ve son dönemde en sık değiştirdiğiniz parçaları sıralayın. Kombi servisinde ateşleme elektrodu, sensörler, pompa ve üç yollu vana; klima servisinde kapasitör, fan motoru ve kart gibi parçalar bu listenin başında çıkabilir. Sizin listeniz baktığınız marka ve modellere göre değişir.",
+     "Listeyi üç gruba ayırın. Bu ayrım hangi parçanın nerede duracağını ve ne zaman sipariş verileceğini belirler.",
+     "Her parçanın kartına hangi marka ve modellere uyduğunu yazın. Birbirine benzeyen ama farklı modellere uyan parçalar karıştırıldığında yanlış parça ancak müşterinin kapısında fark edilir."
+    ],
+    "liste": [
+     "Araçta: sık değişen, küçük ve görece ucuz parçalar",
+     "Depoda: ayda birkaç kez kullanılan parçalar",
+     "Sipariş üzerine: pahalı ve nadir kullanılan parçalar"
+    ]
+   },
+   {
+    "h2": "Minimum stok seviyesi",
+    "p": [
+     "Her kritik parça için bir minimum adet belirleyin. Stok bu adede indiğinde sipariş verilir. Minimum adet, parçanın ne sıklıkla kullanıldığına ve tedarikçiden ne kadar sürede geldiğine göre hesaplanır.",
+     "Basit bir yol şudur: tedarik süresi boyunca ortalama kaç adet kullandığınızı bulun ve üzerine küçük bir güvenlik payı ekleyin. Örneğin tedarikçi parçayı iki günde getiriyorsa ve iki günde ortalama bir adet kullanıyorsanız, minimumu iki ya da üç tutmak çoğu zaman yeterli olur.",
+     "Minimum adedin yanında sipariş adedini de belirleyin. Her seferinde tek parça sipariş etmek kargo ve zaman kaybıdır, çok fazla sipariş etmek ise parayı rafa bağlar. Tedarikçinin koli adedi ve toplu alımda verdiği fiyat da bu kararı etkiler.",
+     "Minimumu sezona göre değiştirin. Kış öncesinde kombi parçalarında, yaz öncesinde klima parçalarında kullanım artar. Minimum adetleri sezondan birkaç hafta önce yükseltin, sezon bitince geri çekin."
+    ]
+   },
+   {
+    "h2": "Araç stoğu ayrı takip edilmeli",
+    "p": [
+     "Ustanın aracı da bir depodur ve ayrı takip edilmelidir. Hangi araçta hangi parçadan kaç adet olduğu bilinmezse merkez depoda parça var görünür ama usta sahada bulamaz.",
+     "Her aracın standart bir parça listesi olsun. Belirlediğiniz bir günde, örneğin hafta sonunda ya da her sabah, araç stoğu bu listeye göre tamamlanır. Usta kullandığı parçayı servis kaydına girdiğinde parça araç stoğundan düşer.",
+     "Araçlar arasında parça alışverişi de olur. Bir usta diğerinin aracından parça aldıysa bunu kayda geçirmek, ay sonunda kimsenin aracında beklenmedik bir eksik çıkmasını önler.",
+     "Aracın içindeki düzen de önemlidir. Parçaları etiketli kutularda ve her araçta aynı yerde tutmak, ustanın aradığı parçayı müşterinin kapısında hızlıca bulmasını sağlar. Dağınık bir araçta parça olduğu halde bulunamaz ve gereksiz yere yeniden sipariş edilir."
+    ]
+   },
+   {
+    "h2": "Parçayı servis kaydına bağlamak",
+    "p": [
+     "Yedek parça stoğunu servis kaydından ayrı tutmak en sık yapılan hatadır. Usta işi kapatır, parçayı kayda yazmaz, stok yanlış kalır. Ay sonunda parça eksik çıkar ama hangi işe gittiği bilinmez.",
+     "Kural şu olmalı: kullanılan her parça, kullanıldığı servis kaydına işlenir. Böylece stok kendiliğinden düşer, müşterinin faturasına parça doğru yansır ve aynı cihazda daha önce hangi parçanın değiştiğini görürsünüz. Garanti kapsamındaki geri dönüşlerde bu bilgi çok işe yarar.",
+     "Servis formunda parça alanının boş geçilmesine izin vermeyin. İş parçasız bitmişse bile bunun işaretlenmesi, ay sonunda raporları okurken parça kullanılmayan işlerle kaydı eksik girilen işleri ayırmanızı sağlar.",
+     "OnlineKaydet'in <a href=\"/servis-takip-programi.html\">servis takip programında</a> parça servis kaydına eklendiği anda stoktan düşer. Kaydın kendisinin nasıl tutulacağını <a href=\"/blog-servis-kaydi-nasil-tutulur.html\">servis kaydı nasıl tutulur</a> yazısında anlattık."
+    ]
+   },
+   {
+    "h2": "Arızalı, iade ve kullanılmayan parçalar",
+    "p": [
+     "Değiştirilen arızalı parçaları, garantiye gönderilecekse servis numarasıyla etiketleyip ayrı bir kutuda tutun. Garanti süreci bitene kadar kaybolmamaları gerekir.",
+     "Müşteriden geri dönen ya da kullanılmadan araçta kalan parçaları da stoğa geri girin. Araçta unutulan bir parça sistemde eksik görünür ve gereksiz yere yeniden sipariş edilir.",
+     "Uzun süredir hiç kullanılmayan parçaları yılda bir gözden geçirin. Artık servis vermediğiniz bir modelin parçası raf işgal ediyorsa tedarikçiye iade etmeyi ya da başka bir servise satmayı düşünün."
+    ]
+   },
+   {
+    "h2": "Sayım ve tedarikçi düzeni",
+    "p": [
+     "Kritik parçaları ayda bir, geri kalanını dönem sonunda sayın ve araç stoklarını da sayıma dahil edin. Barkodlu parçalar okutularak çok daha hızlı sayılır. Ayrıntılar için <a href=\"/stok-sayim-lot-skt-takibi.html\">stok sayım</a> sayfasına bakabilirsiniz.",
+     "Her kritik parça için en az iki tedarikçi bilin; biri stoksuz kaldığında işiniz durmasın. Tedarikçilerin teslim sürelerini ve son fiyatlarını parça kartına not edin, sipariş verirken karşılaştırmak kolaylaşır.",
+     "Tedarikçiden gelen parçayı teslim alırken kontrol edin. Sipariş ettiğiniz model ile gelen modelin aynı olduğundan emin olmadan parçayı rafa ya da araca koymayın. Yanlış gelen parça en kötü ihtimalle müşterinin kapısında fark edilir."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Son dönemde en sık değişen parçaların listesi çıkarıldı",
+   "Parçalar araç, depo ve sipariş üzerine diye ayrıldı",
+   "Her kritik parçanın minimum adedi belirlendi",
+   "Her aracın standart parça listesi var",
+   "Kullanılan her parça servis kaydına işleniyor",
+   "Kritik parçalar ayda bir sayılıyor",
+   "Her kritik parça için en az iki tedarikçi biliniyor"
+  ],
+  "sss": [
+   {
+    "s": "Hangi parçaları stokta tutmalıyım?",
+    "c": "Geçmiş servis kayıtlarınızda en sık değişen parçalardan başlayın. Baktığınız marka ve modellere göre bir liste çıkarın ve bunları minimum adetle takip edin."
+   },
+   {
+    "s": "Araçtaki parçalar ayrı mı takip edilmeli?",
+    "c": "Evet. Her araç ayrı bir depo gibi tutulursa usta sahada hangi parçanın olduğunu bilir, merkezde de stok doğru görünür."
+   },
+   {
+    "s": "Minimum stok nasıl belirlenir?",
+    "c": "Tedarik süresi boyunca ortalama kaç adet kullandığınızı bulun ve küçük bir güvenlik payı ekleyin. Sezon öncesinde bu adedi yükseltin."
+   }
+  ],
+  "ilgili": [
+   [
+    "/servis-takip-programi.html",
+    "Servis takip programı"
+   ],
+   [
+    "/blog-servis-kaydi-nasil-tutulur.html",
+    "Servis kaydı nasıl tutulur"
+   ],
+   [
+    "/stok-sayim-lot-skt-takibi.html",
+    "Stok sayım, lot ve SKT takibi"
+   ],
+   [
+    "/sektor-kombi.html",
+    "Kombi servisleri için"
+   ]
+  ],
+  "anahtar": "teknik serviste yedek parça stoğu"
+ },
+ {
+  "slug": "blog-sezon-oncesi-bakim-kampanyasi",
+  "kategori": "Teknik servis",
+  "baslik": "Sezon öncesi bakım kampanyası: klima ve kombi servisi",
+  "aciklama": "Klima ve kombi servisleri için sezon öncesi bakım kampanyası: eski müşteri listesi, hatırlatma mesajı, randevuları semtlere dağıtmak ve sonucu ölçmek.",
+  "ozet": "İlk soğuklar ya da ilk sıcaklarla telefon susmaz ve gelen işlerin çoğu arızadır. Bakımı sezondan önceye çekmek hem ekibin yükünü dengeler hem de müşteriyi sezonda zor durumda bırakmaz.",
+  "bolumler": [
+   {
+    "h2": "Sezonu beklemeden çalışmak",
+    "p": [
+     "Kombi servisleri için ilk soğuklar, klima servisleri için ilk sıcaklar en yoğun günlerdir. Bu dönemde gelen işlerin çoğu arızadır ve hepsi aynı anda gelir. Ekip yetişemez, müşteri bekler, yetişilemeyen iş başka bir servise gider.",
+     "Sezon öncesi bakım kampanyası bu yükü öne çeker. Kombi bakımlarını sonbaharın başına, klima bakımlarını ilkbaharın sonuna yayarsınız. Ekip dengeli çalışır, bakımı yapılmış cihazda da sezon ortasında sürpriz arıza ihtimali düşer.",
+     "Bakım kampanyası yeni müşteriden çok mevcut müşteriyle yapılan bir iştir. Size daha önce güvenmiş birini yeniden çağırmak, tanımadığınız birini ikna etmekten çok daha kolaydır. Bu yüzden kampanyanın merkezinde reklam değil, kendi müşteri listeniz durur."
+    ]
+   },
+   {
+    "h2": "Eski müşteri listesini çıkarmak",
+    "p": [
+     "Kampanyanın en değerli kaynağı geçmiş servis kayıtlarınızdır. Son bir iki yılda kombi ya da klima için size gelmiş müşterileri listeleyin. Cihazın markası ve modeli, son bakım tarihi ve adres bilgisi bu listede olsun.",
+     "Listeyi gruplara ayırın: geçen yıl bakım yaptırmış olanlar, yalnızca arıza için gelmiş olanlar ve uzun süredir hiç gelmemiş olanlar. Her gruba kendi durumuna uygun bir mesaj yazmak daha çok cevap getirir.",
+     "Listeyi çıkarırken yanlış ya da eksik telefon numaralarını ayıklayın, taşındığını bildiğiniz müşterileri çıkarın, aynı adreste birden fazla kayıt varsa birleştirin. Temiz bir listeye gönderilen mesaj, aynı kişiye iki kez giden ya da hiç ulaşmayan mesajdan daha iyi sonuç verir.",
+     "Servis kayıtları düzenli tutulmadıysa bu listeyi çıkarmak zordur. Gelecek sezona hazırlık için <a href=\"/blog-servis-kaydi-nasil-tutulur.html\">servis kaydı nasıl tutulur</a> yazımıza göz atabilirsiniz."
+    ]
+   },
+   {
+    "h2": "Hatırlatma mesajını hazırlamak",
+    "p": [
+     "Hatırlatma mesajı kısa olmalı ve müşteriye kendi cihazını hatırlatmalı. Örnek: Merhaba Hasan Bey, geçen yıl Ekim ayında kombinizin bakımını yapmıştık. Kış gelmeden bakım için randevu almak isterseniz bu mesaja cevap verebilir ya da bağlantıdan size uygun saati seçebilirsiniz.",
+     "Mesajı her gruba kendi durumuna göre yazın. Geçen yıl bakım yaptıranlara geçen yılki bakımı hatırlatın. Yalnızca arıza için gelmiş olanlara düzenli bakımın sezon içinde sürpriz arıza ihtimalini düşürdüğünü anlatın. Uzun süredir gelmeyenlere ise kısa bir hal hatır mesajı daha uygun düşer.",
+     "Mesajda bir fiyat ya da kampanya varsa açıkça yazın ve hangi tarihe kadar geçerli olduğunu belirtin. Belirsiz bir indirim vaadi, müşteriyi ayrıntıyı sormak için telefona yönlendirir ve sizin yükünüzü artırır.",
+     "Mesaj göndermeden önce müşterinin iletişim izni olduğundan emin olun. Kampanya içeren mesajlar tanıtım mesajı sayılır ve izin gerektirir. Güncel kuralları bir hukukçu ya da mali müşavirinizle kontrol edin."
+    ]
+   },
+   {
+    "h2": "Randevuları dağıtmak",
+    "p": [
+     "Bütün müşterilere aynı gün mesaj gönderirseniz cevaplar da aynı güne yığılır. Listeyi semtlere ve haftalara bölün, her hafta yalnızca bir iki bölgeye mesaj gönderin.",
+     "Semt bazında gruplamak ustaların yolunu da kısaltır. Aynı gün aynı mahallede birkaç bakım yapmak, şehrin iki ucu arasında gidip gelmekten çok daha verimlidir.",
+     "Müşteriye kendi saatini seçebileceği bir randevu bağlantısı vermek telefon trafiğini azaltır. Takvim ustaların günlük kapasitesine göre boş saat gösterirse aynı saate iki iş düşmez. Bu yapıyı <a href=\"/randevu-programi.html\">randevu programı</a> sayfasında görebilirsiniz.",
+     "Randevu verirken müşteriden cihazın markasını ve yaklaşık yaşını teyit edin. Usta hangi cihaza gideceğini önceden bilirse doğru malzemeyle çıkar. Kayıtta eksik olan bilgiler de bu sırada tamamlanır ve bir sonraki sezonun listesi daha düzgün olur."
+    ],
+    "liste": [
+     "Müşteri listesini semtlere ayırın",
+     "Her hafta belirli semtlere mesaj gönderin",
+     "Günlük bakım kapasitesini usta sayısına göre belirleyin",
+     "Acil arızalar için takvimde her gün boşluk bırakın"
+    ]
+   },
+   {
+    "h2": "Parça ve ekip hazırlığı",
+    "p": [
+     "Kampanya başlamadan önce bakımda sık kullanılan sarf malzemelerini ve parçaları stoklayın. Contalar, filtreler ve temizlik malzemeleri gibi kalemler kampanya süresince beklenenden hızlı tükenebilir.",
+     "Ekibe her bakımda yapılacak kontrollerin bir listesini verin. Her bakımda aynı adımlar uygulanırsa kalite ustadan ustaya değişmez, müşteriye de ne yapıldığını net olarak anlatırsınız.",
+     "Bakım sırasında fark edilen ama o gün yapılmayan işler için ayrı bir not alın. Müşteriye fiyat teklifi gönderin ve onay gelirse ikinci bir randevu açın. Bakım kampanyasının önemli bir kazancı da bu ek işlerdir.",
+     "Kampanya boyunca her ustanın günde kaç bakım yaptığını takip edin. Bir usta sürekli geride kalıyorsa ona verilen bölgeyi ya da günlük iş sayısını yeniden düzenleyin. Dengeli dağıtılmayan iş, kampanyanın son haftalarında yığılma yaratır."
+    ]
+   },
+   {
+    "h2": "Hatırlatma ve takip",
+    "p": [
+     "Randevudan bir gün önce hatırlatma gönderin. Sezon öncesi bakım acil bir iş olmadığı için müşteri kolayca unutur. Hatırlatma örnekleri için <a href=\"/blog-randevu-hatirlatma-mesaji.html\">randevu hatırlatma mesajı</a> yazımıza bakabilirsiniz.",
+     "İlk mesaja cevap vermeyen müşteriye bir hafta sonra tek bir hatırlatma yeter. Ardından ısrar etmeyin, bir sonraki sezon yeniden deneyin.",
+     "Bakım tamamlandığında tarihini servis kaydına işleyin. OnlineKaydet'te randevu ve servis kaydı aynı yerde tutulduğu için bakım tarihi müşteri kartında kalır ve bir sonraki sezonun listesi bu tarihlerden kolayca çıkarılır."
+    ]
+   },
+   {
+    "h2": "Sonucu değerlendirmek",
+    "p": [
+     "Sezon bitince kaç müşteriye mesaj gönderildiğine, kaçının randevu aldığına ve bakım sırasında kaç ek iş çıktığına bakın. Hangi müşteri grubunun ve hangi semtin daha çok cevap verdiğini not alın.",
+     "Bir sonraki yıl mesajı ve zamanlamayı bu sonuçlara göre ayarlayın. Kampanyanın asıl kazancı tek sezonun cirosu değil, her yıl bakımını size yaptıran müşteri listesidir."
+    ]
+   }
+  ],
+  "kontrol": [
+   "Son bir iki yılın kombi ve klima müşterileri listelendi",
+   "Liste bakım geçmişine göre gruplara ayrıldı",
+   "Mesaj göndermeden önce iletişim izni kontrol edildi",
+   "Mesajlar semt ve hafta bazında parça parça gönderiliyor",
+   "Bakım sarf malzemeleri ve parçalar stoklandı",
+   "Randevudan bir gün önce hatırlatma gidiyor",
+   "Bakım tarihleri servis kaydına işleniyor"
+  ],
+  "sss": [
+   {
+    "s": "Kombi bakım kampanyasına ne zaman başlamalı?",
+    "c": "İlk soğuklardan önce, sonbaharın başında başlamak ekibin işi yaymasını sağlar. Zamanlamayı bölgenizin iklimine göre ayarlayın."
+   },
+   {
+    "s": "Eski müşterilere kampanya mesajı göndermek için izin gerekir mi?",
+    "c": "Kampanya içeren mesajlar için müşterinin önceden izin vermiş olması gerekir. Güncel kuralları bir hukukçu ya da mali müşavirinizle kontrol edin."
+   },
+   {
+    "s": "Randevuların aynı günlere yığılmasını nasıl önlerim?",
+    "c": "Listeyi semtlere ve haftalara bölüp mesajları parça parça gönderin. Müşteriye ustaların kapasitesine göre boş saatleri gösteren bir randevu bağlantısı verin."
+   }
+  ],
+  "ilgili": [
+   [
+    "/sektor-kombi.html",
+    "Kombi servisleri için"
+   ],
+   [
+    "/sektor-klima.html",
+    "Klima servisleri için"
+   ],
+   [
+    "/randevu-programi.html",
+    "Online randevu programı"
+   ],
+   [
+    "/blog-randevu-hatirlatma-mesaji.html",
+    "Randevu hatırlatma mesajı örnekleri"
+   ]
+  ],
+  "anahtar": "sezon öncesi bakım kampanyası"
+ }
+]
