@@ -148,7 +148,8 @@ html body.ay-sayfa:has(.uw-sh:not([hidden])) nav.mbn{display:none!important}
   box-shadow:0 0 0 5px #0b2f3c,0 12px 22px -8px rgba(255,194,26,.8);animation:ukNabiz 2.8s infinite}
  html body.ay-sayfa nav.ay-mbn .ay-mbn-o svg{width:24px;height:24px;stroke-width:2.6}
  html body.ay-sayfa nav.ay-mbn a:focus-visible,html body.ay-sayfa nav.ay-mbn button:focus-visible{outline:2px solid var(--uk-s);outline-offset:2px}
- html body.ay-sayfa:has(nav.mbn){padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+ html body.ay-sayfa:has(nav.mbn){padding-bottom:0!important}
+ html body.ay-sayfa:has(nav.mbn) footer.ft{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  html body.ay-sayfa:has(nav.mbn) .ckb{bottom:calc(96px + env(safe-area-inset-bottom))!important}
 }
 @media(prefers-reduced-motion:reduce){
