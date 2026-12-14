@@ -128,7 +128,7 @@ html body main.ay .ay-mod i{grid-row:span 2;align-self:start;width:52px;height:5
 
 /* ---- dar ekran ---- */
 @media(max-width:980px){
- .ay-giris-s{align-items:stretch;gap:0}
+ .ay-giris-s{align-items:stretch;gap:0;position:relative;margin-top:40px}
  html body main.ay .ay-rozet{position:absolute;top:-58px;right:-4px;width:98px;height:98px;z-index:3}
  .ay-rozet-h text{font-size:12.5px}
  html body main.ay .ay-rozet b{font-size:25px!important}
