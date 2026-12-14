@@ -1223,13 +1223,21 @@ def seo_desc(ctx, title="", extra=""):
     if base:
         return base
     parts = []
+    try:
+        import sektor_dil as _sd
+        satis = _sd.FAMILY.get(ctx.get("sector") or "") == "siparis"     # mağaza/sipariş sektörleri: "servis, arayın" yerine alışveriş dili
+    except Exception:                                                   # noqa: BLE001
+        satis = False
     if title:
         parts.append("%s — %s" % (title, name))
+    elif satis:
+        parts.append("%s — %sçevrimiçi mağaza. Ürünleri inceleyin, sepete ekleyin; siparişiniz özenle paketlenip kapınıza gelsin." % (name, city + " " if city else ""))
     else:
         parts.append("%s — %s%s servisi." % (name, city + " " if city else "", noun.lower()))
     if extra:
         parts.append(extra)
-    parts.append("Randevu ve bilgi için arayın" + (": " + phone_fmt(d) if d else "") + ".")
+    if not satis:
+        parts.append("Randevu ve bilgi için arayın" + (": " + phone_fmt(d) if d else "") + ".")
     return " ".join(parts)
 
 
@@ -1331,7 +1339,7 @@ def preview_html(raw, th, slug, page=""):
     h = re.sub(r'href="/#([^"]*)"', lambda m: 'href="%s.html#%s"' % (base, m.group(1)), h)
     h = h.replace('href="/"', 'href="%s.html"' % base)
     h = re.sub(r'href="/([a-z0-9-]+)"', lambda m: 'href="%s/%s.html"' % (base, m.group(1)), h)
-    return h
+    return seo_finish(h, "")                              # önizlemede alan adı yok: {{H}} etiketleri atılır
 
 
 def credit(h: str) -> str:
