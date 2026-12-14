@@ -149,10 +149,10 @@ def gun_html():
     for n, (saat, bas, acik, img, et, alt) in enumerate(GUN):
         k = "g%d" % n
         cur = ' aria-current="true"' if n == 0 else ""
-        li.append('<li%s data-g="%s"><figure class="ay-gun-m"><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span></div>'
-                  '<img src="/v9/img/%s.webp" width="1400" height="875" alt="%s" loading="lazy" decoding="async"></figure>'
-                  '<button type="button"><time>%s</time><b>%s</b><span>%s</span></button></li>'
-                  % (cur, k, et, img, alt, saat, bas, acik))
+        li.append('<li%s data-g="%s"><button type="button"><time>%s</time><b>%s</b><span>%s</span></button>'
+                  '<figure class="ay-gun-m"><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span></div>'
+                  '<img src="/v9/img/%s.webp" width="1400" height="875" alt="%s" loading="lazy" decoding="async"></figure></li>'
+                  % (cur, k, saat, bas, acik, et, img, alt))
         fig.append('<figure id="ay-%s"%s><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span><span>%s</span></div>'
                    '<img src="/v9/img/%s.webp" width="1400" height="875" alt="%s" loading="lazy" decoding="async"></figure>'
                    % (k, "" if n == 0 else " hidden", et, saat, img, alt))
