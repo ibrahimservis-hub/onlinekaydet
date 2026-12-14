@@ -212,7 +212,7 @@ body.mo .pm{pointer-events:auto}body.mo .pm::before{opacity:1}body.mo .pm .pmi{t
  .fgo{display:flex;margin-top:16px;width:100%}.ib{border:0;background:none;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}}
 /* ürün detayı */
 .pd{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
-.gal{display:grid;grid-template-columns:84px 1fr;gap:14px;position:sticky;top:96px}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:14px;position:sticky;top:96px}.gal.g1{grid-template-columns:1fr}.gal.g1 .gm{grid-column:1}
 .gm{position:relative;grid-column:2;grid-row:1;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:var(--pib,var(--sf))}
 .gm img{width:100%;height:100%;object-fit:var(--pfit,cover);transition:transform .35s}
 .gt{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:10px}
@@ -484,10 +484,10 @@ function ship(){var d=new Date(),h=d.getHours(),add=h<16?1:2,a=[],M=['Ocak','Şu
 function revs(p){var R=X.rv||[],n=+p.id||p.n.length,o=[];for(var i=0;i<Math.min(3,R.length);i++)o.push(R[(n*3+i*5)%R.length]);return o}
 function detail(p){var x=p.x,d=disc(p),O=x.o||[],sh=ship(),G=x.g&&x.g.length?x.g:[p.im],pos=[x.pos||'50% 50%','30% 35%','70% 65%'],zm=[1,1.35,1.6],th=[];
  var rc=get(RK,[]).filter(function(i){return i!==p.id});rc.unshift(p.id);put(RK,rc.slice(0,12));
- if(G.length>1)G.forEach(function(u,i){th.push({u:u,p:i?'50% 50%':pos[0],z:1})});else for(var i=0;i<3;i++)th.push({u:p.im,p:pos[i],z:zm[i]});
+ if(G.length>1)G.forEach(function(u,i){th.push({u:u,p:i?'50% 50%':pos[0],z:1})});else th.push({u:p.im,p:pos[0],z:1});
  var sp=(x.sp||[]).concat(p.k?[['Ürün kodu',p.k]]:[]),R=revs(p);
- var h=crumb([[p.c,'#urunler/'+p.cs],[p.n]])+'<section class="w pd" data-pid="'+p.id+'"><div class="gal"><div class="gm"><img id="es-gm" src="'+esc(img(p,1100))+'" alt="'+esc(p.n)+'" style="object-position:'+th[0].p+'">'+(d?'<b class="bd bd-s">%'+d+' indirim</b>':'')+'</div>'
- +'<div class="gt" role="list">'+th.map(function(t,i){var u=t.u.indexOf('images.pexels.com')>-1?t.u.replace(/([?&])w=\d+/,'$1w=300'):t.u;return'<button type="button" role="listitem" class="'+(i?'':'on')+'" data-gi="'+i+'" data-gu="'+esc(t.u)+'" data-gp="'+t.p+'" data-gz="'+t.z+'" aria-label="'+(i+1)+'. görsel"><img src="'+esc(u)+'" alt="" loading="lazy" style="object-position:'+t.p+';transform:scale('+t.z+')"></button>'}).join('')+'</div></div>'
+ var h=crumb([[p.c,'#urunler/'+p.cs],[p.n]])+'<section class="w pd" data-pid="'+p.id+'"><div class="gal'+(th.length>1?'':' g1')+'"><div class="gm"><img id="es-gm" src="'+esc(img(p,1100))+'" alt="'+esc(p.n)+'" style="object-position:'+th[0].p+'">'+(d?'<b class="bd bd-s">%'+d+' indirim</b>':'')+'</div>'
+ +(th.length<2?'</div>':'<div class="gt" role="list">'+th.map(function(t,i){var u=t.u.indexOf('images.pexels.com')>-1?t.u.replace(/([?&])w=\d+/,'$1w=300'):t.u;return'<button type="button" role="listitem" class="'+(i?'':'on')+'" data-gi="'+i+'" data-gu="'+esc(t.u)+'" data-gp="'+t.p+'" data-gz="'+t.z+'" aria-label="'+(i+1)+'. görsel"><img src="'+esc(u)+'" alt="" loading="lazy" style="object-position:'+t.p+';transform:scale('+t.z+')"></button>'}).join('')+'</div></div>')
  +'<div class="inf"><small class="pk">'+esc(p.b||p.c)+'</small><h1>'+esc(p.n)+'</h1>'+(x.r?'<a class="prt" href="#es-rv" data-tabgo="rv">'+stars(x.r)+'<span>'+String(x.r).replace('.',',')+'</span><small>'+x.rc+' değerlendirme</small></a>':'')
  +'<div class="pp pp-l"><b>'+tl(p.f)+'</b>'+(p.old>p.f?'<s>'+tl(p.old)+'</s><em>'+tl(p.old-p.f)+' kazancınız</em>':'')+'</div>'+(x.s?'<p class="ps">'+esc(x.s)+'</p>':'')
  +O.map(function(o,oi){var sw=o.v.length&&typeof o.v[0]==='object';return'<div class="op" data-op="'+oi+'"><div class="ol"><b>'+esc(o.n)+':</b> <span data-ov>Seçin</span>'+(/beden|numara/i.test(o.n)&&X.size?'<a href="#" class="sg" data-size>Beden tablosu</a>':'')+'</div><div class="ov'+(sw?' sw':'')+'" role="radiogroup" aria-label="'+esc(o.n)+'">'
