@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "2"
+CSS_V = "3"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -193,18 +193,33 @@ def modul_html():
             '<ul class="ay-mod">\n' + "\n".join(li) + '\n</ul>\n</div></section>')
 
 
+def kamp_kart(n, cls):
+    ik, bas, alt, zaman = C.BILDIRIM[n]
+    return ('<div class="ay-kk %s">%s<div><b>%s</b><span>%s</span></div><time>%s</time></div>'
+            % (cls, C.ikon(ik), bas, alt, zaman))
+
+
 def giris_html():
-    return ('<section class="ay-giris" aria-labelledby="ay-h1">\n' + arka_html() + '\n'
-            '<div class="ay-w ay-giris-g">\n'
-            '<div class="ay-giris-y">\n'
+    sekil = ('<div class="ay-kz" aria-hidden="true">'
+             '<i class="h1"></i><i class="h2"></i><i class="h3"></i>'
+             '<i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i>'
+             '<i class="a1"></i><i class="a2"></i><i class="n1"></i><i class="n2"></i></div>')
+    return ('<section class="ay-kamp" aria-labelledby="ay-h1">\n' + sekil + '\n'
+            '<div class="ay-w ay-kamp-ust">\n'
             '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
             '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
             '<p class="ay-acik">Müşteri kaydından tahsilata kadar her işi aynı yerden yürütün. Sitenizden gelen randevu ve siparişler de bu panele düşer.</p>\n'
+            '</div>\n'
+            '<div class="ay-kamp-sahne" aria-hidden="true">'
+            '<div class="ay-kamp-disk"></div>'
+            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kisi-k.webp">'
+            '<img class="ay-kamp-kisi" src="/v9/img/giris-kisi.webp" width="692" height="901" alt="" fetchpriority="high" decoding="async"></picture>'
+            + C.rozet_html() + kamp_kart(0, "k1") + kamp_kart(2, "k2") + kamp_kart(1, "k3") +
+            '</div>\n'
+            '<div class="ay-w ay-kamp-alt">\n'
             '<ul class="ay-tik"><li>İlk 6 ay ücretsiz</li><li>Kurulum ücreti yok</li><li>Kart bilgisi istenmez</li></ul>\n'
             + secim_html() + '\n'
             '<p class="ay-ikinci"><a href="/demo.html">Örnek hesabı açın</a><a href="/fiyatlar.html">Paketleri inceleyin</a></p>\n'
-            '</div>\n'
-            '<div class="ay-giris-s">' + C.rozet_html() + C.canli_html() + '</div>\n'
             '</div>\n'
             '<div class="ay-w"><div class="ay-olgu"><ul>'
             '<li><b data-n="78">78</b><span>sektör için ayrı terimler ve ekranlar</span></li>'
@@ -290,7 +305,7 @@ def kur(s):
             + betik() + '\n')
     s = s[:i] + main + s[j:]
     # baş kısmı
-    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/ana-(canli|zengin)\.css[^"]*">', '', s)
+    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/ana-(canli|zengin|giris)\.css[^"]*">', '', s)
     s = re.sub(r'<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/inter-latin-wght\.woff2" crossorigin>\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/v9/yazi\.css[^"]*">\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/v9/ana-(dogal|yeni)\.css[^"]*">',
@@ -298,12 +313,13 @@ def kur(s):
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n'
                '<link rel="stylesheet" href="/v9/ana-yeni.css?v=' + CSS_V + '">\n'
                '<link rel="stylesheet" href="/v9/ana-canli.css?v=' + CSS_V + '">\n'
-               '<link rel="stylesheet" href="/v9/ana-zengin.css?v=' + CSS_V + '">', s, count=1)
+               '<link rel="stylesheet" href="/v9/ana-zengin.css?v=' + CSS_V + '">\n'
+               '<link rel="stylesheet" href="/v9/ana-giris.css?v=' + CSS_V + '">', s, count=1)
     s = re.sub(r'(<link rel="preload" as="font"[^>]+archivo[^>]+>\n<link rel="preload" as="font"[^>]+plex-latin[^>]+>\n)+',
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
     s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
-               '<link rel="preload" as="image" href="' + px(SAHNE[0][2], 1600) + '">', s, count=1)
+               '<link rel="preload" as="image" href="/v9/img/giris-kisi.webp">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
     s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#16161A">', s)
     return s
