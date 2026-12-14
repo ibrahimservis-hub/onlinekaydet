@@ -271,6 +271,13 @@ def yayin_uygula(a, sha, plan):
         yazilan.append(gp)
         if gp.startswith("panel/") and (gp.endswith(".py") or gp == "panel/themes.json"):
             yeniden = True
+    if any(g.startswith("themes/") and g.endswith((".py", ".json")) for g in yazilan):
+        try:                                        # tema üreticisi değişti: n* temalar arka planda yeniden üretilir
+            import threading
+            import tema_uret
+            threading.Thread(target=tema_uret.uret, daemon=True).start()
+        except Exception as ex:                     # noqa: BLE001
+            log.warning("tema yeniden uretim: %s", ex)
     if yeniden:
         os.makedirs(os.path.join(HERE, "tmp"), exist_ok=True)
         with open(os.path.join(HERE, "tmp", "restart.txt"), "w") as fh:
