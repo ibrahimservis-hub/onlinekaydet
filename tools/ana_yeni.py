@@ -155,7 +155,7 @@ def modul_html():
 
 
 def giris_html():
-    return ('<section class="ay-giris" aria-labelledby="ay-h1"><div class="ay-w">\n'
+    return ('<section class="ay-giris" aria-labelledby="ay-h1"><div class="ay-w ay-giris-g">\n'
             '<div class="ay-giris-y">\n'
             '<span class="ay-et">Servis, randevu, web sitesi ve e-ticaret yazılımı</span>\n'
             '<h1 id="ay-h1">İşinizin kayıtları, siteniz ve kasanız <span class="isa">tek ekranda.</span></h1>\n'
@@ -245,6 +245,7 @@ def kur(s):
     s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
                '<link rel="preload" as="image" href="' + px(SAHNE[0][2]) + '">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
+    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#16161A">', s)
     return s
 
 
