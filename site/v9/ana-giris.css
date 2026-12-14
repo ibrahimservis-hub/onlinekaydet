@@ -1,5 +1,5 @@
 /* Ana sayfa girişi: ortalanmış kampanya düzeni (derin zemin, kesilmiş gerçek fotoğraf, çizgi şekiller, parlak rozet, koyu form kartı). ana-zengin.css'ten sonra yüklenir. tools/ana_yeni.py üretir. */
-html body main.ay section.ay-kamp{position:relative;isolation:isolate;overflow:hidden;padding:64px 0 0;color:#fff;text-align:center;
+html body main.ay section.ay-kamp.ay-kamp.ay-kamp{position:relative;isolation:isolate;overflow:hidden;padding:64px 0 0;color:#fff;text-align:center;
  background:radial-gradient(60% 46% at 50% 52%,rgba(46,124,140,.55) 0%,rgba(46,124,140,0) 70%),linear-gradient(165deg,#0a2a36 0%,#0e3a48 42%,#0b2632 78%,#081d27 100%)!important}
 .ay-kamp:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px) 0 0/26px 26px;-webkit-mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.2) 70%,transparent 100%);mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.2) 70%,transparent 100%)}
 
@@ -48,7 +48,7 @@ html body main.ay .ay-kamp .ay-rozet>span{font:600 12px/1 var(--ay-m)!important;
 .ay-kamp .ay-rozet-h text{fill:#fff;font-size:10.5px}
 
 /* yüzen kartlar */
-.ay-kk{position:absolute;z-index:3;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;width:290px;padding:12px 14px;border-radius:14px;text-align:left;
+.ay-kk{position:absolute;z-index:3;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;width:316px;padding:12px 14px;border-radius:14px;text-align:left;
  background:rgba(255,255,255,.96);color:var(--ay-ink);box-shadow:0 24px 50px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.4)}
 .ay-kk>svg{width:42px;height:42px;padding:10px;border-radius:11px;background:var(--ay-ink);color:var(--ay-sari);box-sizing:border-box}
 .ay-kk b{display:block;font:700 15px/1.25 var(--ay-d)!important;font-stretch:92%}
@@ -86,7 +86,7 @@ html body main.ay .ay-kamp .ay-sec button.ay-btn{border-radius:10px!important}
 }
 /* telefon */
 @media (max-width:640px){
- html body main.ay section.ay-kamp{padding-top:38px}
+ html body main.ay section.ay-kamp.ay-kamp.ay-kamp{padding-top:38px}
  .ay-kamp .ay-et{font-size:11px!important;padding:7px 11px;line-height:1.3!important}
  html body main.ay .ay-kamp h1{font-size:38px;margin:18px auto 14px}
  .ay-kamp .ay-acik{font-size:16.5px}
