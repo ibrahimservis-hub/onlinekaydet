@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "3"
+CSS_V = "4"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -292,6 +292,49 @@ def betik():
             '})();' + C.BETIK + '</script>')
 
 
+KMP = ('<!--kmp--><div class="ay-kmp"><p class="ay-kmp-m"><b>İlk 6 ay ücretsiz</b>'
+       '<span>Kurulum ücreti yok, kart bilgisi istenmez.</span></p>'
+       '<ul class="ay-kmp-s" aria-label="Kampanya özeti">'
+       '<li><b>6</b><span>ay ücretsiz</span></li><li><b>0 ₺</b><span>kurulum</span></li>'
+       '<li><b>78</b><span>sektör</span></li><li><b>550</b><span>tema</span></li></ul>'
+       '<a class="ay-kmp-a" href="/fiyatlar.html#paketler">Paketleri görün</a></div><!--/kmp-->')
+SH_KMP = ('<!--shk--><a class="ay-shk" href="/fiyatlar.html#paketler"><span class="ay-shk-r">6 ay</span>'
+          '<span><b>İlk 6 ay ücretsiz</b><small>Kurulum ücreti yok, kart bilgisi istenmez</small></span></a><!--/shk-->')
+
+
+MBN = ('<!--mbn--><nav class="mbn ay-mbn" aria-label="Hızlı gezinme">'
+       '<a href="/temalar.html" data-p="/temalar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Temalar</span></a>'
+       '<a href="/fiyatlar.html" data-p="/fiyatlar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Fiyatlar</span></a>'
+       '<a class="ay-mbn-ana" href="/demo.html"><span class="ay-mbn-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Ücretsiz başla</span></a>'
+       '<a href="https://wa.me/905444444004?text=Merhaba%2C%20OnlineKaydet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.8-1.8l.8-1-1-2Z"/></svg><span>WhatsApp</span></a>'
+       '<button type="button" data-mbn-menu aria-label="Menüyü aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menü</span></button>'
+       '</nav><!--/mbn-->')
+
+
+def ust_kur(s):
+    """Üst şerit, koyu logo alanı ve mobil çekmece için işaretli parçalar (tekrar çalışınca aynı sonuç)."""
+    if '<!--kmp-->' in s:
+        s = re.sub(r'<!--kmp-->.*?<!--/kmp-->', lambda m: KMP, s, count=1, flags=re.S)
+    else:
+        s = re.sub(r'<p class="uw-ann-m">.*?</p>', lambda m: KMP, s, count=1, flags=re.S)
+    s = s.replace('<div class="uw-ann" role="region"', '<div class="uw-ann ay-kmp-z" role="region"', 1) \
+        if 'uw-ann ay-kmp-z' not in s else s
+    s = s.replace('<a class="uw-logo" href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-renkli-s.png"',
+                  '<a class="uw-logo" href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-acik-s.png"', 1)
+    s = s.replace('<div class="uw-sh-top"><a href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-renkli-s.png"',
+                  '<div class="uw-sh-top"><a href="/" aria-label="OnlineKaydet ana sayfa"><img src="/logo-acik-s.png"', 1)
+    if '<!--mbn-->' in s:
+        s = re.sub(r'<!--mbn-->.*?<!--/mbn-->', lambda m: MBN, s, count=1, flags=re.S)
+    else:
+        s = re.sub(r'<nav class="mbn" aria-label="Hızlı gezinme">.*?</nav>', lambda m: MBN, s, count=1, flags=re.S)
+    s = re.sub(r'<!--shk-->.*?<!--/shk-->', '', s, flags=re.S)
+    i = s.find('<div class="uw-sh-top">')
+    if i >= 0:
+        j = s.find('</div>', i) + len('</div>')
+        s = s[:j] + SH_KMP + s[j:]
+    return s
+
+
 def kur(s):
     i = s.find('<main')
     j = s.find('</main>')
@@ -305,7 +348,7 @@ def kur(s):
             + betik() + '\n')
     s = s[:i] + main + s[j:]
     # baş kısmı
-    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/ana-(canli|zengin|giris)\.css[^"]*">', '', s)
+    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/(?:ana-(?:canli|zengin|giris)|ust-yeni)\.css[^"]*">', '', s)
     s = re.sub(r'<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/inter-latin-wght\.woff2" crossorigin>\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/v9/yazi\.css[^"]*">\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/v9/ana-(dogal|yeni)\.css[^"]*">',
@@ -314,14 +357,16 @@ def kur(s):
                '<link rel="stylesheet" href="/v9/ana-yeni.css?v=' + CSS_V + '">\n'
                '<link rel="stylesheet" href="/v9/ana-canli.css?v=' + CSS_V + '">\n'
                '<link rel="stylesheet" href="/v9/ana-zengin.css?v=' + CSS_V + '">\n'
-               '<link rel="stylesheet" href="/v9/ana-giris.css?v=' + CSS_V + '">', s, count=1)
+               '<link rel="stylesheet" href="/v9/ana-giris.css?v=' + CSS_V + '">\n'
+               '<link rel="stylesheet" href="/v9/ust-yeni.css?v=' + CSS_V + '">', s, count=1)
     s = re.sub(r'(<link rel="preload" as="font"[^>]+archivo[^>]+>\n<link rel="preload" as="font"[^>]+plex-latin[^>]+>\n)+',
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
     s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
                '<link rel="preload" as="image" href="/v9/img/giris-kisi.webp">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
-    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#16161A">', s)
+    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#0a2a36">', s)
+    s = ust_kur(s)
     return s
 
 
