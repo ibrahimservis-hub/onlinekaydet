@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "5"
+CSS_V = "6"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -212,8 +212,8 @@ def giris_html():
             '</div>\n'
             '<div class="ay-kamp-sahne" aria-hidden="true">'
             '<div class="ay-kamp-disk"></div>'
-            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kisi-k.webp">'
-            '<img class="ay-kamp-kisi" src="/v9/img/giris-kisi.webp" width="692" height="901" alt="" fetchpriority="high" decoding="async"></picture>'
+            '<picture><source media="(max-width:640px)" srcset="/v9/img/giris-kadin-k.webp">'
+            '<img class="ay-kamp-kisi" src="/v9/img/giris-kadin.webp" width="575" height="904" alt="" fetchpriority="high" decoding="async"></picture>'
             + C.rozet_html() + kamp_kart(0, "k1") + kamp_kart(2, "k2") + kamp_kart(1, "k3") +
             '</div>\n'
             '<div class="ay-w ay-kamp-alt">\n'
@@ -289,26 +289,50 @@ def betik():
             'g.querySelectorAll("li").forEach(function(x){var on=x===l;if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");'
             'var f=document.getElementById("ay-"+x.dataset.g);if(f)f.hidden=!on})})})}'
             'var sf=document.querySelector("[data-ay-sec]");if(sf)sf.addEventListener("submit",function(e){var v=sf.querySelector("select").value;if(v){e.preventDefault();location.href="/sektor-"+v+".html"}});'
-            '})();' + C.BETIK + '</script>')
+            '})();' + KMP_JS + C.BETIK + '</script>')
 
 
 KMP = ('<!--kmp--><div class="ay-kmp"><p class="ay-kmp-m"><b>İlk 6 ay ücretsiz</b>'
-       '<span>Kurulum ücreti yok, kart bilgisi istenmez.</span></p>'
+       '<span class="ay-kmp-r" aria-live="off"><i>Kart bilgisi istenmez.</i><i>78 sektöre göre hazır panel.</i><i>550 hazır site teması.</i></span></p>'
        '<ul class="ay-kmp-s" aria-label="Kampanya özeti">'
-       '<li><b>6</b><span>ay ücretsiz</span></li><li><b>0 ₺</b><span>kurulum</span></li>'
-       '<li><b>78</b><span>sektör</span></li><li><b>550</b><span>tema</span></li></ul>'
+       '<li class="ay-kmp-1"><b data-n="6">6</b><span>ay ücretsiz</span></li>'
+       '<li><b data-n="78">78</b><span>sektör</span></li><li><b data-n="550">550</b><span>tema</span></li></ul>'
        '<a class="ay-kmp-a" href="/fiyatlar.html#paketler">Paketleri görün</a></div><!--/kmp-->')
 SH_KMP = ('<!--shk--><a class="ay-shk" href="/fiyatlar.html#paketler"><span class="ay-shk-r">6 ay</span>'
-          '<span><b>İlk 6 ay ücretsiz</b><small>Kurulum ücreti yok, kart bilgisi istenmez</small></span></a><!--/shk-->')
+          '<span><b>İlk 6 ay ücretsiz</b><small>Kart bilgisi istenmez</small></span></a><!--/shk-->')
 
 
 MBN = ('<!--mbn--><nav class="mbn ay-mbn" aria-label="Hızlı gezinme">'
        '<a href="/temalar.html" data-p="/temalar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Temalar</span></a>'
        '<a href="/fiyatlar.html" data-p="/fiyatlar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Fiyatlar</span></a>'
-       '<a class="ay-mbn-ana" href="/demo.html"><span class="ay-mbn-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Ücretsiz başla</span></a>'
-       '<a href="https://wa.me/905444444004?text=Merhaba%2C%20OnlineKaydet%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.8-1.8l.8-1-1-2Z"/></svg><span>WhatsApp</span></a>'
+       '<a class="ay-mbn-ana" href="/demo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ücretsiz başla</span></a>'
        '<button type="button" data-mbn-menu aria-label="Menüyü aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menü</span></button>'
        '</nav><!--/mbn-->')
+
+KMP_JS = ('(function(){var r=document.querySelector(".ay-kmp-r");if(r){var i=r.children,k=0;i[0].className="on";'
+          'if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(function(){i[k].className="";k=(k+1)%i.length;i[k].className="on"},2800)}'
+          'var bs=document.querySelectorAll(".ay-kmp-s b[data-n]");if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+          'bs.forEach(function(b,j){var n=+b.dataset.n,t0=0,d=1100+j*250;b.textContent="0";'
+          'function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/d);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}'
+          'setTimeout(function(){requestAnimationFrame(f)},300+j*120)})})();'
+          '(function(){var v=document.querySelector(".ay-tnt video");if(!v)return;'
+          'if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");return}'
+          'var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});o.observe(v)})();')
+
+
+def video_html():
+    return ('<section class="ay-tnt" aria-labelledby="ay-tnt-b"><div class="ay-w ay-tnt-w">'
+            '<div class="ay-tnt-m"><span class="ay-et">Tanıtım videosu</span>'
+            '<h2 id="ay-tnt-b">OnlineKaydet\'i 30 saniyede tanıyın.</h2>'
+            '<p>Videodaki ekranların hepsi örnek hesaptan alındı. Randevu, sipariş, pazaryeri, site ve kasa aynı panelde.</p>'
+            '<ol class="ay-tnt-l"><li><b>Randevu ve servis</b><span>Takvim, hatırlatma, servis fişi</span></li>'
+            '<li><b>Site ve e-ticaret</b><span>Siparişler doğrudan panele düşer</span></li>'
+            '<li><b>Kasa ve raporlar</b><span>Gün sonu ve Excel çıktısı</span></li></ol>'
+            '<a class="ay-tnt-a" href="/demo.html">Örnek hesabı açın</a></div>'
+            '<figure class="ay-tnt-f"><div class="ay-tnt-c"><video src="/v9/video/tanitim.mp4" poster="/v9/video/tanitim.jpg" '
+            'width="1280" height="720" muted loop playsinline autoplay preload="metadata" controls '
+            'aria-label="OnlineKaydet panelinden ekranlarla kısa tanıtım"></video></div>'
+            '<figcaption>Ses yok, ekranlar alt yazılı.</figcaption></figure></div></section>')
 
 
 def ust_kur(s):
@@ -345,7 +369,7 @@ def kur(s):
     if min(i, j, a, b) < 0:
         sys.exit("index.html beklenen işaretleri içermiyor")
     vitrin = s[a:b + len('<!--/tema-vitrin-->')]
-    main = ('<main id="icerik" class="ay">\n' + giris_html() + '\n' + gun_html() + '\n'
+    main = ('<main id="icerik" class="ay">\n' + giris_html() + '\n' + video_html() + '\n' + gun_html() + '\n'
             + vitrin + '\n' + sektor_html() + '\n' + modul_html() + '\n' + ADIM_FIYAT_SSS_SON + '\n'
             + betik() + '\n')
     s = s[:i] + main + s[j:]
@@ -365,9 +389,9 @@ def kur(s):
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
     s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
-               '<link rel="preload" as="image" href="/v9/img/giris-kisi.webp">', s, count=1)
+               '<link rel="preload" as="image" href="/v9/img/giris-kadin.webp">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
-    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#0a2a36">', s)
+    s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#061a3e">', s)
     s = ust_kur(s)
     return s
 

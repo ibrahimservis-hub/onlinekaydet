@@ -4,14 +4,14 @@
 
 body.ay-sayfa{
  --ay-ink:#16161a;--ay-ink2:#38383f;--ay-mut:#66656c;--ay-line:#e2e0da;--ay-line2:#cfccc4;
- --ay-tas:#f3f2ee;--ay-sari:#ffc21a;--ay-sari2:#f0b400;--ay-sari-acik:#fff3cf;--ay-koyu:#1c1c21;
+ --ay-tas:#f3f2ee;--ay-sari:#ff6b00;--ay-sari2:#d65a00;--ay-sari-acik:#ffe3cf;--ay-koyu:#1c1c21;
  --ay-b:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
  --ay-d:"Archivo","IBM Plex Sans",system-ui,sans-serif;
  --ay-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
  --fb:var(--ay-b);--fd:var(--ay-d);
  /* üst alan ve menü renkleri */
  --uw-f:var(--ay-b);--uw-ink:#16161a;--uw-ink2:#38383f;--uw-mut:#66656c;--uw-line:#e9e7e1;--uw-line2:#d6d3cb;
- --uw-soft:#f6f5f1;--uw-soft2:#efede8;--uw-ac:#16161a;--uw-ac2:#16161a;--uw-acbg:#fff3cf;--uw-dk:#16161a;--uw-or:#ffc21a;--uw-r:8px;--uw-r2:10px;
+ --uw-soft:#f6f5f1;--uw-soft2:#efede8;--uw-ac:#16161a;--uw-ac2:#16161a;--uw-acbg:#ffe3cf;--uw-dk:#16161a;--uw-or:#ff6b00;--uw-r:8px;--uw-r2:10px;
  background:#fff;color:var(--ay-ink);font-family:var(--ay-b)
 }
 html body.ay-sayfa{background:#fff!important}
@@ -25,7 +25,7 @@ body.ay-sayfa .uw-b-dk{background:var(--ay-sari);color:var(--ay-ink)!important;b
 body.ay-sayfa .uw-b-dk:hover{background:var(--ay-sari2);box-shadow:none}
 body.ay-sayfa .uw-b-ln{border-radius:6px}
 body.ay-sayfa .uw-it:hover .uw-ic{background:var(--ay-ink);color:var(--ay-sari)}
-body.ay-sayfa .ft{--ft-lacivert:#16161a;--ft-turuncu:#ffc21a;--ft-metin:#55545a}
+body.ay-sayfa .ft{--ft-lacivert:#16161a;--ft-turuncu:#ff6b00;--ft-metin:#55545a}
 body.ay-sayfa .ft .ft-btn a.ft-b1{background:var(--ay-sari);color:var(--ay-ink);border-radius:6px}
 body.ay-sayfa .ft .ft-btn a.ft-b1:hover{background:var(--ay-sari2);color:var(--ay-ink)}
 body.ay-sayfa .ft .ft-btn a.ft-b2{border-radius:6px}

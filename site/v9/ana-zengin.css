@@ -4,7 +4,7 @@ html body main.ay .ay-bas{margin-bottom:36px}
 .ay-noktali{background-image:radial-gradient(rgba(22,22,26,.11) 1.1px,transparent 1.5px);background-size:22px 22px}
 
 /* sektöre göre: krem, noktalı zemin; sahne gerçek fotoğrafın üstünde */
-html body main.ay .ay-bol.ay-ornek{background:#fbf2d5 radial-gradient(rgba(22,22,26,.1) 1.1px,transparent 1.5px) 0 0/22px 22px}
+html body main.ay .ay-bol.ay-ornek{background:#fbe5d5 radial-gradient(rgba(22,22,26,.1) 1.1px,transparent 1.5px) 0 0/22px 22px}
 .ay-ornek .ay-ornek-g{align-items:stretch}
 .ay-ornek .ay-bas>div{display:flex;flex-direction:column;height:100%}
 .ay-madde{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
@@ -24,7 +24,7 @@ html body main.ay .ay-tel{box-shadow:0 30px 50px -16px rgba(0,0,0,.8)}
 html body main.ay .ay-sh-alt{color:var(--ay-ink2)}
 
 /* bir iş günü: koyu zemine sarı ışık */
-html body main.ay .ay-bol.ay-gun{background:radial-gradient(900px 500px at 88% 10%,rgba(255,194,26,.16),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(255,194,26,.08),transparent 60%),var(--ay-koyu)}
+html body main.ay .ay-bol.ay-gun{background:radial-gradient(900px 500px at 88% 10%,rgba(255,107,0,.16),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(255,107,0,.08),transparent 60%),var(--ay-koyu)}
 .ay-gun .ay-gun-g figure{box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
 
 /* tema vitrini: taş, çizgili zemin, kartlar */
@@ -38,7 +38,7 @@ html body main.ay .tv-ekran{border:0;border-radius:8px}
 html body main.ay .tv-alt{padding:0 4px}
 
 /* sektör mozaiği: koyu zemin */
-html body main.ay .ay-bol.ay-mozaik{background:radial-gradient(800px 420px at 10% 0%,rgba(255,194,26,.14),transparent 60%),var(--ay-ink);color:#fff}
+html body main.ay .ay-bol.ay-mozaik{background:radial-gradient(800px 420px at 10% 0%,rgba(255,107,0,.14),transparent 60%),var(--ay-ink);color:#fff}
 .ay-mozaik h2{color:#fff!important}
 .ay-mozaik .ay-et{color:var(--ay-sari)}
 .ay-mozaik .ay-bas p{color:#d6d5d0}
@@ -59,7 +59,7 @@ html body main.ay .ay-mod a:hover b{text-decoration:none}
 html body main.ay .ay-mod a:hover i{background:var(--ay-sari)}
 
 /* paketler: koyu */
-html body main.ay .ay-bol.ay-fiyatb{background:radial-gradient(800px 460px at 85% 0%,rgba(255,194,26,.18),transparent 60%),var(--ay-koyu);color:#fff}
+html body main.ay .ay-bol.ay-fiyatb{background:radial-gradient(800px 460px at 85% 0%,rgba(255,107,0,.18),transparent 60%),var(--ay-koyu);color:#fff}
 .ay-fiyatb h2{color:#fff!important}
 .ay-fiyatb .ay-et{color:var(--ay-sari)}
 .ay-fiyatb .ay-bas p,.ay-fiyatb .ay-fiyat-not{color:#d6d5d0}
@@ -74,7 +74,7 @@ html body main.ay .ay-fiyat a.one i{background:var(--ay-ink);color:var(--ay-sari
 html body main.ay .ay-fiyat a.one:hover{background:var(--ay-sari2)}
 
 /* sss: krem zemin, fotoğraflı sol sütun */
-html body main.ay .ay-bol.ay-sssb{background:#fbf2d5}
+html body main.ay .ay-bol.ay-sssb{background:#fbe5d5}
 html body main.ay .ay-sss details{background:#fff;border:0;border-radius:12px;padding:0 22px;margin-bottom:10px;box-shadow:0 10px 24px -18px rgba(22,22,26,.4)}
 html body main.ay .ay-sss details:first-child{border-top:0}
 html body main.ay .ay-sss summary{padding:20px 0}
