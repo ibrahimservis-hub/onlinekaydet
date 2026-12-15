@@ -252,7 +252,7 @@ CATALOG = [
     P("tiktok_pixel", "olcum", "TikTok Pixel", [F("id", "Piksel kimliği")], "TikTok reklam ölçümü", test=False),
     P("google_merchant", "olcum", "Google Merchant", [F("id", "Satıcı kimliği"),
                                                       F("api_key", "API anahtarı", True, zorunlu=False)],
-      "Ürünlerin Google Alışveriş'te görünmesi"),
+      "Ürünlerin Google Alışveriş'te görünmesi. Merchant Center > Ürünler > Akışlar bölümüne sitenizin alan adıyla /api/public/feed/google.xml adresini zamanlanmış akış olarak girin. Ürün, varyant, indirimli fiyat ve stok otomatik güncellenir."),
     # --- diğer
     P("google_isletme", "diger", "Google İşletme Profili", [F("place_id", "İşletme kimliği"),
                                                             F("api_key", "API anahtarı", True)],

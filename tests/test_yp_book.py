@@ -31,7 +31,7 @@ with TestClient(s.app) as c:
     t("ekip ve hizmetler panelden gelir", info)
     N = [0]
     def hh():
-        N[0] += 1; return dict(H, **{"x-forwarded-for": "10.0.%d.%d" % (N[0] // 250, N[0] % 250)})
+        N[0] += 1; return dict(H, **{"x-forwarded-for": "31.0.%d.%d" % (N[0] // 250, N[0] % 250)})
     def book(sid, tm, sv=0, **k):
         return c.post("/api/public/yp/book", headers=hh(), json=dict({"name": "Zeynep Demir", "phone": "0532 111 22 33", "date": D, "time": tm, "staff_id": sid, "services": [S["sv"][sv]["id"]]}, **k))
     def slot(tm):

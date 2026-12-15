@@ -304,7 +304,7 @@ def register(api_router, db, deps):
         except Exception:                                          # noqa: BLE001
             akis = 0
         return {"firm": g.get("company_name") or "", "sector": key, "pack": pk.get("sector") or key,
-                "terms": terms(pk.get("sector") or key), "sv": __import__("servis_dili").build(PACKMAP.get(pk.get("sector") or key, pk.get("sector") or key)), "modules": list(mods), "eticaret": bool(eshop), "work_flows": akis,
+                "terms": terms(key if key in __import__("sektor_dil").ROWS else (pk.get("sector") or key)), "sv": __import__("servis_dili").build(PACKMAP.get(pk.get("sector") or key, pk.get("sector") or key)), "modules": list(mods), "eticaret": bool(eshop), "work_flows": akis,
                 "family": __import__("sektor_dil").family_of(key, pk.get("sector") or ""), "eski_panel": __import__("sektor_dil").family_of(key, pk.get("sector") or "") not in ("randevu", "siparis"),   # randevu ve sipariş işlerinde eski panel kapalı
                 "user": user.get("name") or user.get("email") or "", "staff": st, "services": sv,
                 "hours": {"start": B.get("start") or "09:00", "end": B.get("end") or "19:00", "closed": B.get("closed_weekdays") or [], "online": bool(B.get("enabled")),
@@ -434,6 +434,16 @@ def register(api_router, db, deps):
         rows = await db.bookings.find({"status": "bekliyor", "date": {"$gte": _now().date().isoformat()}}, {"_id": 0}).sort([("date", 1), ("time", 1)]).to_list(200)
         return {"rows": [view(r) for r in rows]}
 
+    async def musteri_sms(eid, b):
+        """Bildirimler ekranında açık olan randevu mesajını müşteriye gönder (kapalıysa bir şey yapmaz)."""
+        try:
+            import bildirim
+            import notify
+            await notify._t(bildirim.olay(db, eid, b.get("phone"), {"ad": (b.get("name") or "").split(" ")[0], "tarih": bildirim.tarih_tr(b.get("date")),
+                                                                     "saat": b.get("time") or ""}, ref=b.get("id") or ""))
+        except Exception:                                          # noqa: BLE001
+            pass
+
     @api_router.post("/yp/appts")
     async def appt_add(payload: dict, user: dict = Depends(adm)):
         o = await clean_appt(payload)
@@ -444,6 +454,7 @@ def register(api_router, db, deps):
                   "created_at": _now().isoformat(timespec="seconds"), "created_by": user.get("name", "")})
         await db.bookings.insert_one(dict(o))
         await remember(o)
+        await musteri_sms("randevu_olustu", o)
         try:
             import eticaret_plus
             await eticaret_plus.webhook_gonder(db, "randevu.olustu", {"no": o.get("no"), "musteri": o.get("name"), "telefon": o.get("phone"), "tarih": o.get("date"), "saat": o.get("time")})
@@ -463,12 +474,15 @@ def register(api_router, db, deps):
         c = await clash(o, aid)
         if c and not payload.get("force"):
             raise HTTPException(409, "Bu saatte başka randevu var (%s %s)" % (c.get("time"), c.get("name")))
-        if old.get("status") == "bekliyor" or not old.get("stage"):            # siteden gelen talep onaylanıyor
+        onay = old.get("status") == "bekliyor" or not old.get("stage")
+        if onay:                                                   # siteden gelen talep onaylanıyor
             o.update({"status": "onaylandi", "stage": "bekliyor", "yp": True})
             if not old.get("no"):
                 o["no"] = await next_no()
         await db.bookings.update_one({"id": aid}, {"$set": o})
         await remember(o)
+        if onay and old.get("status") == "bekliyor":
+            await musteri_sms("randevu_onay", {**old, **o})
         return view({**old, **o})
 
     @api_router.post("/yp/appts/{aid}/stage")
@@ -486,6 +500,8 @@ def register(api_router, db, deps):
             raise HTTPException(422, "Önce randevuyu açıp kimin yapacağını ve hizmeti seçin")
         st = "onaylandi" if to in OPEN else ("tamamlandi" if to == "tamamlandi" else "iptal")
         await db.bookings.update_one({"id": aid}, {"$set": {"stage": to, "status": st, "yp": True}})
+        if to in ("iptal", "gelmedi") and old.get("stage") != to:
+            await musteri_sms("randevu_iptal" if to == "iptal" else "gelmedi_takip", old)
         if to == "tamamlandi" and old.get("stage") != "tamamlandi" and getattr(api_router, "uye_puan_kazan", None):
             try:
                 await api_router.uye_puan_kazan(old.get("phone"), v["total"], "randevu:" + aid, "Randevu")
@@ -524,7 +540,7 @@ def register(api_router, db, deps):
 
     def _sistem_kaydi(c):
         k = str(c.get("kind") or "")
-        return k in ("siparis", "eticaret") or k.endswith("_iade")
+        return k in ("siparis", "eticaret", "hizli") or k.endswith("_iade")
 
     @api_router.get("/yp/cash")
     async def cash(a: str, b: str = "", _: dict = Depends(adm)):
@@ -988,15 +1004,32 @@ def register(api_router, db, deps):
         if not slot or not slot["available"]:
             raise HTTPException(409, "Bu saat dolu, lütfen başka bir saat seçin")
         sid = want or (slot["free"][0] if slot["free"] else "")
+        tw = terms(await sector())
+        code = re.sub(r"[^A-Za-z0-9_-]", "", str(payload.get("coupon") or payload.get("code") or ""))[:40]
+        discount, used = 0.0, []
+        if code and items:
+            import kampanya
+            camps = await db.yp_camps.find({"on": True, "type": "kupon"}, {"_id": 0}).to_list(200)
+            calc = kampanya.apply_campaigns({"items": [{"product": "", "price": i["price"], "qty": 1} for i in items], "ship": 0}, camps,
+                                            {"code": code, "orders": await db.bookings.count_documents({"phone": phone}),
+                                             "day": day})
+            discount, used = calc["discount"], [x for x in calc["lines"] if x.get("type") == "kupon"]
+            if not used:
+                raise HTTPException(422, "Kupon kodu geçerli değil. Kodu kontrol edin ya da silip devam edin.")
         if not dry:
             doc = {"id": uuid.uuid4().hex, "name": name, "phone": phone, "date": day, "time": tm, "status": "bekliyor", "staff_id": sid, "items": items,
-                   "dur": dur, "discount": 0.0, "note": _t(payload.get("note"), 600), "device_type": ", ".join(i["name"] for i in items)[:120], "source": "site",
-                   "coupon": "", "job_id": "", "created_at": _now().isoformat(timespec="seconds")}
+                   "dur": dur, "discount": discount, "note": _t(payload.get("note"), 600), "device_type": ", ".join(i["name"] for i in items)[:120], "source": "site",
+                   "coupon": code.upper() if used else "", "job_id": "", "created_at": _now().isoformat(timespec="seconds")}
             await db.bookings.insert_one(dict(doc))
+            for c in used:
+                if c.get("id"):
+                    await db.yp_camps.update_one({"id": c["id"]}, {"$inc": {"limit.used": 1}})
+            await musteri_sms("randevu_olustu", doc)
             try:
                 import notify
-                await notify.notify_owner_t(db, "Yeni online randevu: %s %s — %s %s" % (name, phone, day, tm), kind="booking")
+                await notify.notify_owner_t(db, "Yeni online %s: %s %s — %s %s" % (tw["is"].lower(), name, phone, day, tm), kind="booking")
             except Exception:                                      # noqa: BLE001
                 pass
-        return {"ok": True, "dry": dry, "message": "Randevunuz iletildi. Salon onayladığında size dönüş yapılacak.", "staff_id": sid}
+        return {"ok": True, "dry": dry, "discount": discount,
+                "message": "%s talebiniz iletildi. Onaylandığında size dönüş yapılacak." % tw["is"], "staff_id": sid}
 

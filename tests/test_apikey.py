@@ -11,7 +11,7 @@ def t(n, f):
         import traceback; bad.append((n, traceback.format_exc()[-900:]))
 
 def firma(c, ad, tel):
-    j = c.post("/api/public/demo", json={"name": ad, "phone": tel, "sector": "Kuaför"}, headers={"X-Forwarded-For": "10.1.%d.%d" % (int(tel[-2:]), 7)}).json()
+    j = c.post("/api/public/demo", json={"name": ad, "phone": tel, "sector": "Kuaför"}, headers={"X-Forwarded-For": "31.1.%d.%d" % (int(tel[-2:]), 7)}).json()
     c.cookies.clear()
     H = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": j["email"], "password": j["password"]}).json()["token"]}
     c.cookies.clear()

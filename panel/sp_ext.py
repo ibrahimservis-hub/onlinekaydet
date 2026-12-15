@@ -32,6 +32,21 @@ PUBLIC_SITE = os.environ.get("PUBLIC_SITE_URL", "https://servisplus.net.tr")
 PANEL_URL = os.environ.get("PANEL_PUBLIC_URL", "https://bayi.servisplus.net.tr")
 
 
+async def _firma_site(_db, host: str = "") -> str:
+    """Firmanın yayındaki alan adı (varsa), yoksa isteğin geldiği adres; platformda PUBLIC_SITE."""
+    try:
+        import tenant
+        if tenant.current():
+            fd = await _db.main().firms.find_one({"db": tenant.current()}, {"_id": 0, "id": 1})
+            if fd:
+                d = await _db.main().firm_domains.find_one({"firm_id": fd["id"], "status": {"$in": ["yayinda", "dns_ok"]}}, {"_id": 0, "domain": 1})
+                if d and d.get("domain"):
+                    return "https://" + d["domain"]
+    except Exception:                                  # noqa: BLE001
+        pass
+    return ("https://" + host) if host and "localhost" not in host else PUBLIC_SITE
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -314,35 +329,26 @@ def register(api_router, db, deps):
 
     # ------------------------------------------------------------ Google Merchant ürün akışı
     @api_router.get("/public/feeds/merchant.xml")
-    async def merchant_feed():
+    async def merchant_feed(request: Request):
+        """Eski adres: artık isteğin geldiği alan adıyla (işletmenin kendi sitesi) üretilir."""
         d = await modules_doc()
-        if not d["flags"]["merchant"]:
+        acik = d["flags"]["merchant"] or bool(await db.yp_integrations.find_one({"id": "google_merchant", "on": True}, {"_id": 1}))
+        if not acik:
             raise HTTPException(status_code=404, detail="Kapalı")
-        brand = (d["config"].get("merchant") or {}).get("brand") or "ServisPlus"
-        prods = await db.shop_products.find({"active": True}, {"_id": 0}).to_list(2000)
-        esc = lambda x: (str(x or "")).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        items = []
+        import meta_capi
         import kategori as _kt
-        akis = await _kt.akis_haritasi(db)
-        for p in prods:
-            _k = akis.get((p.get("category") or "").strip()) or {}
-            _kx = (f"<g:product_type>{esc(_k.get('yol') or p.get('category'))}</g:product_type>" if (_k.get("yol") or p.get("category")) else "") + \
-                  (f"<g:google_product_category>{esc(_k['google'])}</g:google_product_category>" if _k.get("google") else "")
-            img = (p.get("images") or [""])[0]
-            if img.startswith("/"):
-                img = PANEL_URL + img
-            av = "in stock" if (not p.get("track_stock", True) or int(p.get("stock", 0)) > 0) else "out of stock"
-            items.append(f"<item><g:id>{esc(p['id'])}</g:id><title>{esc(p['name'])}</title><description>{esc(p.get('description') or p.get('short') or p['name'])}</description>"
-                         f"<link>{PUBLIC_SITE}/magaza/?urun={esc(p.get('slug', p['id']))}</link>" + (f"<g:image_link>{esc(img)}</g:image_link>" if img else "") +
-                         f"<g:availability>{av}</g:availability><g:price>{float(p.get('price', 0)):.2f} TRY</g:price><g:brand>{esc(p.get('brand') or brand)}</g:brand>"
-                         f"<g:condition>new</g:condition>" + _kx + (f"<g:mpn>{esc(p['sku'])}</g:mpn>" if p.get("sku") else "<g:identifier_exists>no</g:identifier_exists>") + "</item>")
-        xml = ('<?xml version="1.0" encoding="UTF-8"?><rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel><title>ServisPlus Mağaza</title>'
-               f"<link>{PUBLIC_SITE}</link><description>ServisPlus ürünleri</description>{''.join(items)}</channel></rss>")
-        return Response(xml, media_type="application/xml")
+        host = request.headers.get("x-forwarded-host") or request.headers.get("host") or ""
+        base = ("https://" + host) if host else PUBLIC_SITE
+        g = await db.app_settings.find_one({"_id": "global"}, {"_id": 0, "company_name": 1}) or {}
+        brand = (d["config"].get("merchant") or {}).get("brand") or g.get("company_name") or "Mağaza"
+        prods = await db.shop_products.find({"active": True}, {"_id": 0}).to_list(5000)
+        return Response(meta_capi.feed_xml(prods, base, brand, await _kt.akis_haritasi(db)), media_type="application/xml; charset=utf-8")
 
     @api_router.post("/admin/merchant-api/push")
-    async def merchant_api_push(_: dict = adm):
+    async def merchant_api_push(request: Request, _: dict = adm):
         d = await modules_doc()
+        _h = request.headers.get("x-forwarded-host") or request.headers.get("host") or ""
+        _site = await _firma_site(db, _h)
         c = d["config"].get("merchant_api", {})
         if not (d["flags"]["merchant_api"] and c.get("merchant_id") and c.get("access_token")):
             raise HTTPException(status_code=400, detail="Merchant API kapalı ya da kimlik bilgisi eksik")
@@ -350,12 +356,12 @@ def register(api_router, db, deps):
         ok, errs = 0, []
         for p in prods:
             img = (p.get("images") or [""])[0]
-            img = PANEL_URL + img if img.startswith("/") else img
+            img = _site + img if img.startswith("/") else img
             body = {"offerId": p["id"], "contentLanguage": "tr", "feedLabel": "TR",
-                    "productAttributes": {"title": p["name"], "description": p.get("description") or p["name"], "link": f"{PUBLIC_SITE}/magaza/?urun={p.get('slug', p['id'])}",
+                    "productAttributes": {"title": p["name"], "description": p.get("description") or p["name"], "link": f"{_site}/magaza/urun/{p.get('slug', p['id'])}",
                                           "imageLink": img, "availability": "IN_STOCK" if (not p.get("track_stock", True) or int(p.get("stock", 0)) > 0) else "OUT_OF_STOCK",
                                           "price": {"amountMicros": str(int(float(p.get("price", 0)) * 1_000_000)), "currencyCode": "TRY"}, "condition": "NEW",
-                                          "brand": p.get("brand") or "ServisPlus"}}
+                                          "brand": p.get("brand") or (await db.app_settings.find_one({"_id": "global"}, {"_id": 0, "company_name": 1}) or {}).get("company_name") or "Mağaza"}}
             try:
                 r = await asyncio.to_thread(lambda: requests.post(f"https://merchantapi.googleapis.com/products/v1/accounts/{c['merchant_id']}/productInputs:insert",
                                   headers={"Authorization": "Bearer " + c["access_token"], "Content-Type": "application/json"}, data=json.dumps(body), timeout=20))
@@ -600,9 +606,12 @@ def register(api_router, db, deps):
         cu = o["customer"]
         fullname = cu["name"].split()
         ip = (__import__("security").client_ip(request) or "85.34.78.112")
-        basket = [{"id": ln["product_id"], "name": ln["name"][:60], "category1": "Mağaza", "itemType": "PHYSICAL", "price": f"{ln['line_total']:.2f}"} for ln in o["items"]]
+        basket = [{"id": ln["product_id"], "name": ln["name"][:60], "category1": "Mağaza", "itemType": "PHYSICAL", "price": f"{ln['line_total']:.2f}"}
+                  for ln in o["items"] if float(ln.get("line_total") or 0) > 0]      # tamamen indirimli satır iyzico'ya gönderilmez
         if o.get("shipping"):
             basket.append({"id": "kargo", "name": "Kargo", "category1": "Kargo", "itemType": "PHYSICAL", "price": f"{o['shipping']:.2f}"})
+        if o.get("gift_fee"):
+            basket.append({"id": "hediye", "name": "Hediye paketi", "category1": "Hizmet", "itemType": "PHYSICAL", "price": f"{float(o['gift_fee']):.2f}"})
         if abs(sum(float(b["price"]) for b in basket) - float(o["total"])) > 0.01:
             raise HTTPException(status_code=409, detail="Sipariş tutarı doğrulanamadı; lütfen yeni sipariş verin")
         total = f"{o['total']:.2f}"

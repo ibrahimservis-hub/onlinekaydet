@@ -197,6 +197,17 @@ def register(api_router, db, deps):
         import kategori
         return Response(feed_xml(rows, "https://" + host, await firma_adi(), await kategori.akis_haritasi(db)), media_type="application/xml; charset=utf-8")
 
+    @api_router.get("/public/feed/google.xml")
+    async def feed_google(request: Request):
+        """Google Merchant Center ürün akışı: işletmenin kendi alan adıyla, varyant, indirim ve stokla."""
+        r = await db.yp_integrations.find_one({"id": "google_merchant", "on": True}, {"_id": 0, "brand": 1})
+        if not r:
+            raise HTTPException(404, "Bu besleme kapalı")
+        rows = await db.shop_products.find({"active": True}, {"_id": 0}).to_list(5000)
+        host = request.headers.get("x-forwarded-host") or request.headers.get("host") or ""
+        import kategori
+        return Response(feed_xml(rows, "https://" + host, (r or {}).get("brand") or await firma_adi(), await kategori.akis_haritasi(db)), media_type="application/xml; charset=utf-8")
+
     @api_router.get("/yp/meta")
     async def meta_durum(request: Request, _: dict = Depends(adm)):
         """Panelde gösterilecek akış adresi ve sunucu taraflı gönderim durumu."""

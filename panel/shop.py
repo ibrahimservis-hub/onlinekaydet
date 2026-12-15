@@ -1106,6 +1106,63 @@ def register(api_router, db, deps):
             if not await db.shop_orders.find_one({"order_no": no}, {"_id": 1}):
                 return no
 
+    PM_KAMP = {"kart": "kredi", "havale": "havale", "kapida_nakit": "kapida", "kapida_kart": "kapida"}
+
+    async def kampanya_uygula(items, shipping, pm_id, code, acc, dealer):
+        """Panelde tanımlı kampanya ve kuponları mağaza sepetine uygula (bayi fiyatına uygulanmaz)."""
+        import kampanya
+        bos = {"discount": 0.0, "ship": shipping, "free_ship": False, "lines": [], "gifts": [], "code_ok": None}
+        if dealer or not items:
+            return bos
+        camps = await db.yp_camps.find({"on": True}, {"_id": 0}).to_list(400)
+        if not camps:
+            return bos
+        cats = {}
+        for p in await db.shop_products.find({"id": {"$in": [i["product_id"] for i in items]}},
+                                             {"_id": 0, "id": 1, "category": 1, "categories": 1}).to_list(60):
+            cats[p["id"]] = p.get("category") or ((p.get("categories") or [""])[0])
+        cart = {"items": [{"product": i["product_id"], "cat": cats.get(i["product_id"], ""), "brand": i.get("brand", ""),
+                           "price": i["price"], "qty": i["qty"]} for i in items], "ship": shipping}
+        past = await db.shop_orders.count_documents({"account_id": acc["id"]}) if acc else 0
+        code = re.sub(r"[^A-Za-z0-9_-]", "", str(code or ""))[:40]
+        calc = kampanya.apply_campaigns(cart, camps, {"payment": PM_KAMP.get(pm_id, ""), "code": code, "orders": past,
+                                                      "day": datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")})
+        for it, c in zip(items, calc["items"]):
+            it["discount"] = c["discount"]
+            it["line_total"] = c["line_total"]
+        code_ok = None
+        if code:
+            code_ok = any((x.get("type") == "kupon") for x in calc["lines"])
+        return {"discount": calc["discount"], "ship": calc["ship"], "free_ship": calc["free_ship"], "gifts": calc["gifts"],
+                "lines": [{"id": x["id"], "name": x["name"], "discount": x["discount"], "free_ship": x["free_ship"]} for x in calc["lines"]],
+                "code_ok": code_ok}
+
+    @api_router.post("/public/shop/quote")
+    async def pub_quote(payload: dict, request: Request):
+        """Sepet özeti: kampanya ve kupon indirimini sipariş öncesi gösterir (stok/sipariş oluşturmaz)."""
+        await require_shop()
+        guard(request, "shop_quote", 60, 300)
+        acc = await current_customer(request, required=False)
+        dealer = await b2b.dealer_of(db, acc) if acc else None
+        cfg = await shop_cfg()
+        items, sub = [], 0.0
+        for it in (payload.get("items") or [])[:30]:
+            if not isinstance(it, dict):
+                continue
+            p = await db.shop_products.find_one({"id": it.get("product_id"), "active": True}, {"_id": 0})
+            if not p:
+                continue
+            qty = max(1, min(int(_f(it.get("qty"), 1)), 20))
+            v = shop_var.sec(p, str(it.get("variant_id") or ""))
+            unit = await b2b.fiyat(db, dealer, p, v, (v or p)["price"])
+            unit = round(unit + urun_kisisel.uygula(p, it.get("custom"))[1], 2)
+            sub += unit * qty
+            items.append({"product_id": p["id"], "brand": p.get("brand", ""), "price": unit, "qty": qty, "line_total": round(unit * qty, 2)})
+        shipping = 0.0 if (cfg["free_shipping_over"] and sub >= cfg["free_shipping_over"]) else float(cfg["shipping_fee"] or 0)
+        k = await kampanya_uygula(items, shipping, str(payload.get("payment_method") or ""), payload.get("code"), acc, dealer)
+        return {"subtotal": round(sub, 2), "discount": k["discount"], "shipping": k["ship"], "free_ship": k["free_ship"],
+                "lines": k["lines"], "gifts": k["gifts"], "code_ok": k["code_ok"]}
+
     @api_router.post("/public/shop/orders")
     async def pub_create_order(payload: dict, request: Request):
         await require_shop()
@@ -1183,7 +1240,11 @@ def register(api_router, db, deps):
         if cfg["gift"]["enabled"] and gp.get("wrap"):
             gift_fee = float(cfg["gift"]["fee"] or 0)
             gift = {"wrap": True, "fee": gift_fee, "note": str(gp.get("note") or "").strip()[:int(cfg["gift"]["note_max"])]}
-        total = round(subtotal + shipping + cod_fee + gift_fee, 2)
+        kamp = await kampanya_uygula(items, shipping, pm_id, payload.get("code") or payload.get("coupon"), acc0, dealer)
+        if kamp["code_ok"] is False:
+            raise HTTPException(422, "Kupon kodu bu sepette geçerli değil. Kodu kontrol edin ya da silip devam edin.")
+        discount, shipping = kamp["discount"], kamp["ship"]
+        total = round(max(subtotal - discount, 0.0) + shipping + cod_fee + gift_fee, 2)
         await b2b.kontrol(db, dealer, subtotal, total, pm_id)
         if pm_id in COD_METHODS and cfg["cod_max_total"] and total > cfg["cod_max_total"]:
             raise HTTPException(422, "Kapıda ödeme en fazla %.2f TL'lik siparişlerde kullanılabilir. Lütfen kart veya havale seçin." % cfg["cod_max_total"])
@@ -1201,7 +1262,9 @@ def register(api_router, db, deps):
             "id": _id(), "order_no": await next_order_no(cfg["order_prefix"] or "SP"), "status": "onaylandi" if (pm_id in COD_METHODS or pm_id == "cari") else "odeme_bekliyor",
             "customer": {"name": name, "phone": phone, "email": email, "city": str(cu.get("city", "")).strip()[:60],
                          "district": str(cu.get("district", "")).strip()[:60], "address": address},
-            "note": str(payload.get("note", "")).strip()[:500], "items": items, "subtotal": round(subtotal, 2), "shipping": shipping, "cod_fee": cod_fee, "total": total,
+            "note": str(payload.get("note", "")).strip()[:500], "items": items, "subtotal": round(subtotal, 2), "discount": discount, "camps": kamp["lines"], "camp_gifts": kamp["gifts"],
+            "coupon": re.sub(r"[^A-Za-z0-9_-]", "", str(payload.get("code") or payload.get("coupon") or ""))[:40].upper() if kamp["code_ok"] else "",
+            "shipping": shipping, "cod_fee": cod_fee, "total": total,
             "delivery": delivery, "gift": gift, "gift_fee": gift_fee,
             "account_id": acc["id"] if acc else "", "phone_key": phone_key(phone), "admin_note": "", "tracking_no": "", "carrier": "",
             "payment": {"method": pm_id, "label": avail[pm_id]["label"], "status": "kapida_tahsil" if pm_id in COD_METHODS else ("cari" if pm_id == "cari" else "bekliyor"), "amount": total},
@@ -1215,6 +1278,9 @@ def register(api_router, db, deps):
         except Exception:      # noqa: BLE001
             order["risk"] = None
         await db.shop_orders.insert_one(dict(order))
+        for c in kamp["lines"]:
+            if c.get("id"):
+                await db.yp_camps.update_one({"id": c["id"]}, {"$inc": {"limit.used": 1}})
         await b2b.kaydet(db, dealer, order)
         await ortak.kaydet(db, order, payload.get("ref"), dealer)
         try:
@@ -1231,6 +1297,10 @@ def register(api_router, db, deps):
         try:
             import musteri_mail
             await notify._t(musteri_mail.shop_olay(db, "siparis_alindi", order))
+            if pm_id == "havale":
+                import bildirim
+                await notify._t(bildirim.olay(db, "odeme_bekliyor", phone, {"ad": name.split(" ")[0], "siparis_no": order["order_no"],
+                                                                         "tutar": musteri_mail.tl(total).replace(" TL", "")}, ref=order["id"]))
             if order["status"] == "onaylandi":
                 await notify._t(musteri_mail.shop_olay(db, "siparis_onaylandi", order))
         except Exception:      # noqa: BLE001

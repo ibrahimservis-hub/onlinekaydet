@@ -332,6 +332,14 @@ def register(api_router, db, deps):
         doc = {"id": _id(), "fis": fis, "at": _now(), "items": satir, "ara_toplam": round(toplam, 2), "indirim": indirim, "toplam": net, "odeme": odeme,
                "account_id": acc, "by": user.get("id"), "musteri": str(payload.get("musteri") or "")[:80]}
         await db.hizli_satis.insert_one(dict(doc))
+        try:                                                       # /salon kasasında da görünsün (sistem kaydı: satıştan bağlı)
+            if net > 0:
+                await db.yp_cash.insert_one({"id": _id()[:12], "type": "in", "amount": net, "method": {"nakit": "Nakit", "kart": "Kart"}.get(odeme, "Havale"),
+                                             "at": datetime.now(timezone(timedelta(hours=3))).replace(tzinfo=None).isoformat(timespec="minutes"),
+                                             "desc": "Hızlı satış %s" % fis, "kind": "hizli", "ref": doc["id"], "ref_no": fis, "staff_id": "",
+                                             "by": user.get("name", "") or "sistem"})
+        except Exception:                                          # noqa: BLE001
+            pass
         doc.pop("_id", None)
         return doc
 

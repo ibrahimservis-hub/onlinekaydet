@@ -425,6 +425,12 @@ def register(api_router, db, deps):
         days = (datetime.strptime(c["end"], "%Y-%m-%d") - datetime.strptime(c["start"], "%Y-%m-%d")).days + 1
         c.update({"total": (r.get("price") or 0) * days, "id": str(uuid.uuid4()), "created_at": time.time(), "updated_at": time.time(), "source": "site"})
         await db.bookings.insert_one(dict(c))
+        try:
+            import notify
+            await notify.notify_owner_t(db, "Yeni online rezervasyon: %s %s — %s / %s (%s)" % (c.get("name", ""), c.get("phone", ""), c["start"], c["end"], r.get("name", "")),
+                                        kind="booking")
+        except Exception:                                              # noqa: BLE001
+            pass
         return {"ok": True}
 
     async def pub_items(coll):

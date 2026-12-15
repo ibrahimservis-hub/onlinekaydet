@@ -1289,7 +1289,7 @@ def register(api_router, db, deps):
             h = sitegen.account_icons(h)
             import tema_magaza                   # temadaki örnek ürünler yerine firmanın gerçek ürünleri, gerçek sepet
             h = await tema_magaza.uygula(db, h)
-        h = sitegen.credit(sitegen.seo_finish(h, host))
+        h = sitegen.credit(sitegen.form_kopru(sitegen.canli_yollar(sitegen.seo_finish(h, host))))
         h = cerez_mod.ekle(h, ctx.get("cerez") if ctx else None, ((ctx or {}).get("th") or {}).get("accent") or "#1155cc")
         if inline:
             h = await inline_imgs(h)

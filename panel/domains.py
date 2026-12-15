@@ -312,7 +312,7 @@ def register(api_router, db, deps):
             html = html.replace("905320000000", "90" + dd).replace("0532 000 00 00", "0%s %s %s %s" % (dd[:3], dd[3:6], dd[6:8], dd[8:]))
         try:
             import sitegen as _sg
-            html = _sg.credit(html)
+            html = _sg.credit(_sg.form_kopru(_sg.canli_yollar(html)))
         except Exception:          # noqa: BLE001
             pass
         return HTMLResponse(html, headers={"Cache-Control": "no-cache"})

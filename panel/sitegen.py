@@ -1028,7 +1028,7 @@ _YP_PATCH = [
      "pick('o-s',s);if(!$('#o-s .on')){var f0=$('#o-s button');if(f0)f0.classList.add('on')}"),
     ("fetch('/api/public/booking',{method", "fetch('/api/public/yp/book',{method"),
     ("device_type:s?s.textContent:'',fault:note,coupon:cp?cp.value:''", "services:s&&s.dataset.id?[s.dataset.id]:[],staff_id:(ex&&ex.dataset.id)||'',note:note,coupon:cp?cp.value:''"),
-    ("fin(n,s,d,t,x.j.message)", "L.at=0;load(true);fin(n,s,d,t,n.split(' ')[0]+', '+(s?s.textContent:'')+' için '+d.dataset.l+' ('+d.dataset.v+') saat '+t.dataset.v+' randevunuz iletildi. Salon onayladığında size mesaj gelecek.')"),
+    ("fin(n,s,d,t,x.j.message)", "L.at=0;load(true);fin(n,s,d,t,n.split(' ')[0]+', '+(s?s.textContent:'')+' için '+d.dataset.l+' ('+d.dataset.v+') saat '+t.dataset.v+' talebiniz iletildi. Onaylandığında size dönüş yapılacak.')"),
     ("<h3>Randevunuz alındı</h3>", "<h3>Randevunuz iletildi</h3>"),
 ]
 
@@ -1348,6 +1348,47 @@ def preview_html(raw, th, slug, page=""):
     h = h.replace('href="/"', 'href="%s.html"' % base)
     h = re.sub(r'href="/([a-z0-9-]+)"', lambda m: 'href="%s/%s.html"' % (base, m.group(1)), h)
     return seo_finish(h, "")                              # önizlemede alan adı yok: {{H}} etiketleri atılır
+
+
+_ONIZ_SAYFA = re.compile(r'(href|action)="/tema-onizleme/[a-z0-9-]{3,60}/([a-z0-9-]{2,60})\.html(#[^"]*)?"')
+_ONIZ_ANA = re.compile(r'(href|action)="/tema-onizleme/[a-z0-9-]{3,60}\.html(#[^"]*)?"')
+
+
+def canli_yollar(h: str) -> str:
+    """Bazı temalarda (k7–k10, r01–r03) iç bağlantılar satış sitesindeki önizleme adresine (/tema-onizleme/...) gidiyor;
+    firmanın kendi sitesinde bunlar firmanın sayfalarına çevrilir (ziyaretçi örnek verili önizlemeye düşmez)."""
+    if not h or "/tema-onizleme/" not in h:
+        return h
+    h = _ONIZ_SAYFA.sub(lambda m: '%s="/%s%s"' % (m.group(1), "" if m.group(2) == "index" else m.group(2), m.group(3) or ""), h)
+    return _ONIZ_ANA.sub(lambda m: '%s="/%s"' % (m.group(1), m.group(2) or ""), h)
+
+
+_SAHTE_FORM = re.compile(r"\$\('#(\w+)'\)\.onsubmit=function\(e\)\{e\.preventDefault\(\);(.{0,400}?)\};", re.S)
+_KOPRU_JS = r"""<script id="okform">(function(){var IDS=__IDS__;
+function L(el){var l=el.id&&document.querySelector('label[for="'+el.id+'"]');l=l||el.closest('label');var t=(l&&l.textContent)||el.getAttribute('aria-label')||el.placeholder||el.name||el.id||'';return t.replace(/\s+/g,' ').trim().slice(0,40)}
+document.addEventListener('submit',function(e){var f=e.target;if(!f||IDS.indexOf(f.id)<0||f.dataset.oksent==='1')return;
+var tel=f.querySelector('input[type=tel],input[autocomplete=tel]'),em=f.querySelector('input[type=email]'),ad=f.querySelector('input[autocomplete=name],#fn,#wn');if(!tel&&!em)return;
+e.preventDefault();e.stopImmediatePropagation();
+var d={ad:ad?ad.value:'',tel:tel?tel.value:'',eposta:em?em.value:'',website:''},msg=[],tarih='';
+[].forEach.call(f.querySelectorAll('input,select,textarea'),function(x){if(x===tel||x===em||x===ad||x.type==='hidden'||x.type==='submit'||x.type==='button')return;if((x.type==='checkbox'||x.type==='radio')&&!x.checked)return;var v=(x.value||'').trim();if(!v)return;if(x.type==='date'){tarih=v;d.tarih=v;return}if(x.type==='time'){d.saat=v;return}if(x.tagName==='TEXTAREA'){d.mesaj=v;return}msg.push(L(x)+': '+v)});
+if(msg.length)d.mesaj=((d.mesaj?d.mesaj+'\n':'')+msg.join('\n')).slice(0,1900);
+var k=tarih?'randevu':(!tel&&em?'bulten':'iletisim'),b=f.querySelector('[type=submit],button:not([type])');if(b)b.disabled=true;
+fetch('/api/public/yp/'+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.detail||'Gönderilemedi');return j})})
+.then(function(){f.dataset.oksent='1';if(b)b.disabled=false;if(typeof f.onsubmit==='function'){try{f.onsubmit.call(f,{preventDefault:function(){},target:f})}catch(x){}}f.dataset.oksent='';})
+.catch(function(er){if(b)b.disabled=false;var o=f.querySelector('.okferr')||document.createElement('div');o.className='okferr';o.setAttribute('role','alert');o.style.cssText='color:#b42318;font-size:.9rem;margin-top:8px';o.textContent=er.message||'Gönderilemedi, lütfen tekrar deneyin.';f.appendChild(o)})},true)})();</script>"""
+
+
+def form_kopru(h: str) -> str:
+    """Bazı temalarda (c ailesi) form yalnız ekranda 'teşekkürler' yazıyor, talep hiçbir yere gitmiyordu.
+    Firmanın kendi sitesinde bu formlar Gelen talepler'e (tarihliyse onay bekleyen randevulara) gönderilir;
+    gönderim başarılıysa temanın kendi teşekkür yazısı gösterilir."""
+    if not h or "okform" in h or "</body>" not in h:
+        return h
+    ids = sorted({m.group(1) for m in _SAHTE_FORM.finditer(h) if "fetch(" not in m.group(2) and "/api/" not in m.group(2)})
+    if not ids:
+        return h
+    import json as _j
+    return h.replace("</body>", _KOPRU_JS.replace("__IDS__", _j.dumps(ids)) + "</body>", 1)
 
 
 def credit(h: str) -> str:

@@ -700,3 +700,76 @@ async def otomatik_tara(db, gonder=None, simdi=None, en_fazla=100):
         if ok:
             sonuc[eid] += 1
     return sonuc
+
+
+# ------------------------------------------------------------------ olay anında giden mesajlar
+async def _akis(db):
+    try:
+        d = await db.app_settings.find_one({"_id": "yp_pack"}, {"_id": 0}) or {}
+        import blocks
+        return (blocks.pack(d.get("sector") or "") or {}).get("flow") or "randevu"
+    except Exception:                                              # noqa: BLE001
+        return "randevu"
+
+
+async def _site_link(db):
+    try:
+        import tenant
+        if tenant.current():
+            fd = await db.main().firm_domains.find_one({"db": tenant.current(), "status": "yayinda"}, {"_id": 0, "domain": 1})
+            return ("https://" + fd["domain"]) if fd and fd.get("domain") else ""
+    except Exception:                                              # noqa: BLE001
+        pass
+    return ""
+
+
+async def olay(db, eid, phone, data=None, ref="", gonder=None):
+    """Bir olay olduğunda (randevu alındı/onaylandı/iptal, sipariş alındı/kargoda/iptal, ödeme ...) müşteriye
+    Bildirimler ekranındaki metinle SMS gönderir. Firma o olayı kapattıysa ya da SMS kanalını seçmediyse
+    hiçbir şey yapmaz; aynı olay aynı kayıt için bir kez gider. Asla istisna fırlatmaz."""
+    try:
+        e = BY_ID.get(eid)
+        tel = _tel(phone)
+        if not e or not tel:
+            return None
+        if gonder is None:
+            import notify
+            if (await notify.get_settings(db)).get("provider", "none") == "none":
+                return None                                        # SMS sağlayıcısı bağlı değil
+        row = await db.yp_notify.find_one({"id": eid}, {"_id": 0}) or {}
+        kanal = row.get("channels") if row.get("channels") is not None else e["channels"]
+        if not row.get("on", bool(kanal)) or "sms" not in (kanal or []):
+            return None
+        ref = "%s:%s" % (eid, ref or tel)
+        if await db.yp_notify_log.find_one({"ref": ref, "state": "gonderildi"}, {"_id": 1}):
+            return None
+        g = await db.app_settings.find_one({"_id": "global"}, {"_id": 0}) or {}
+        d = dict(data or {})
+        d.setdefault("firma", g.get("company_name") or "İşletme")
+        d.setdefault("link", await _site_link(db))
+        metin = row.get("text") or default_text(e, await _akis(db))
+        if not d.get("link"):
+            metin = re.sub(r"\s*(?:Yeni randevu icin|Randevu|Detay ve randevu|Detay|Hemen bak)?[ :]*\{link\}", "", metin).strip()
+        for k in [m.group(1) for m in VAR_RE.finditer(metin)]:
+            if d.get(k) in (None, ""):                              # karşılığı olmayan değişkenli cümleyi düşür
+                metin = " ".join(c for c in re.split(r"(?<=[.!?])\s+", metin) if "{%s}" % k not in c).strip() or metin
+        t = render(metin, d)
+        if gonder is None:
+            import notify
+            r = await notify.send(db, "sms", "0" + tel, t, kind="olay_" + eid, ref=ref)
+            ok = (r or {}).get("status") == "sent"
+        else:
+            ok = bool(await gonder("0" + tel, t, eid, ref))
+        await db.yp_notify_log.insert_one({"id": uuid.uuid4().hex[:12], "event": eid, "phone": tel, "text": t,
+                                           "channel": "sms", "ref": ref, "state": "gonderildi" if ok else "hata", "at": _now()})
+        return ok
+    except Exception:                                              # noqa: BLE001
+        return None
+
+
+def tarih_tr(day):
+    try:
+        y, m, g = str(day)[:10].split("-")
+        return "%s.%s.%s" % (g, m, y)
+    except ValueError:
+        return str(day or "")

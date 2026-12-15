@@ -120,11 +120,31 @@ async def firma_adi(db):
     return (await marka_seo.firma_adi(db)) or "Mağazamız"
 
 
+SMS_OLAY = {"siparis_alindi": "siparis_alindi", "kargoya_verildi": "siparis_kargoda", "teslim_edildi": "siparis_teslim",
+            "iptal": "siparis_iptal", "iade_onaylandi": "iade_onay"}
+
+
+async def _sms(db, olay, phone, v, ref):
+    """Aynı olayın SMS'i: Bildirimler ekranında açıksa gider (bildirim.olay)."""
+    eid = SMS_OLAY.get(olay)
+    if not eid or not phone:
+        return
+    try:
+        import bildirim
+        await bildirim.olay(db, eid, phone, {"ad": v.get("ad"), "siparis_no": v.get("siparis_no"), "tutar": v.get("tutar", "").replace(" TL", ""),
+                                             "kargo": v.get("kargo_firmasi") if v.get("kargo_firmasi") != "—" else "",
+                                             "takip": v.get("takip_no") if v.get("takip_no") != "—" else "", "firma": v.get("firma")}, ref=ref)
+    except Exception:                                                      # noqa: BLE001
+        pass
+
+
 async def shop_olay(db, olay, o):
     """shop_orders belgesi için (web sitesi siparişleri). Dış kaynaklı siparişe gönderilmez."""
     if not o or o.get("external") or o.get("market_status"):
         return False
-    return await gonder(db, olay, (o.get("customer") or {}).get("email"), vars_shop(o, await firma_adi(db)), "shop:" + str(o.get("id") or o.get("order_no")))
+    v, ref = vars_shop(o, await firma_adi(db)), "shop:" + str(o.get("id") or o.get("order_no"))
+    await _sms(db, olay, (o.get("customer") or {}).get("phone"), v, ref)
+    return await gonder(db, olay, (o.get("customer") or {}).get("email"), v, ref)
 
 
 def shop_durum_olayi(durum):
@@ -147,7 +167,10 @@ async def yp_olay(db, olay, o, ret=None):
     v = {"ad": (c.get("name") or "").split(" ")[0] or "Müşterimiz", "siparis_no": o.get("no", ""), "tutar": tl(o.get("total")),
          "urunler": urun_satirlari((ret or o).get("items")), "kargo_firmasi": CARGOS.get(cg.get("firm"), cg.get("firm")) or "—",
          "takip_no": cg.get("code") or cg.get("barcode") or "—", "iade_tutari": tl((ret or {}).get("refund") or o.get("total")), "firma": firma}
-    return await gonder(db, olay, c.get("email"), v, "yp:" + str(o.get("id")) + (":" + ret["id"] if ret else ""), o.get("channel"))
+    ref = "yp:" + str(o.get("id")) + (":" + ret["id"] if ret else "")
+    if not (o.get("channel") and str(o.get("channel")).lower() in YABANCI_KANAL):
+        await _sms(db, olay, c.get("phone"), v, ref)
+    return await gonder(db, olay, c.get("email"), v, ref, o.get("channel"))
 
 
 YP_DURUM = {"onaylandi": "siparis_onaylandi", "kargoda": "kargoya_verildi", "teslim": "teslim_edildi", "iptal": "iptal"}
