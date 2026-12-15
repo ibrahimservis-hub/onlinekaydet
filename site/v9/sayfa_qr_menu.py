@@ -59,7 +59,7 @@ def govde():
             '<div class="r"><b>Yemek platformları</b><span>Yok</span><span>Trendyol Yemek’e fiyat ve satış durumu; Yemeksepeti, Getir ve Migros için menü dosyası</span></div>'
             '<div class="r"><b>Ücret</b><span>Ücretsiz</span><span>Web sitesi olan paketlerde; ilk 6 ay ücretsiz deneme</span></div></div>'
             '<p class="mini">Panel ekranında masa kartı tasarımı:</p>'
-            '<figure class="qmf"><img src="/v9/img/panel-lokanta-etiket.webp" alt="OnlineKaydet panelinde restoran QR masa kartı tasarım ekranı, logolu iki kart önizlemesi" width="1200" height="791" loading="lazy"></figure></div></section>')
+            '<figure class="qmf"><img src="/v9/img/panel-lokanta-etiket.webp" alt="OnlineKaydet panelinde restoran QR masa kartı tasarım ekranı, logolu iki kart önizlemesi" width="1400" height="875" loading="lazy"></figure></div></section>')
     yasal = ('<section class="kk"><div class="w"><h2>QR menü ve fiyat listesi kuralları</h2>'
              '<p>11 Ekim 2025’te değişen Fiyat Etiketi Yönetmeliği ile lokanta, kafe ve pastaneler fiyat listesini karekodla da sunabiliyor. '
              'Ancak tüketici isterse fiyat listesinin fiziksel olarak gösterilmesi gerekiyor. Bu araçtaki “A4 fiyat listesi yazdır” düğmesi bu yüzden var.</p>'
