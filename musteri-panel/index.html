@@ -422,7 +422,7 @@ function go(){var h=(location.hash||'#pano').slice(1);if(['pano','urunler','ekle
  var s=h==='kopya'?'urunler':h;document.querySelectorAll('.scr').forEach(function(e){e.classList.toggle('on',e.id==='s-'+s)});
  document.getElementById('kov').classList.toggle('on',h==='kopya');
  document.querySelectorAll('[data-s]').forEach(function(a){a.classList.toggle('on',a.dataset.s.split(',').indexOf(h)>=0)});
- document.querySelectorAll('.inf.op').forEach(function(e){if(e.id!=='fiyatinf')e.classList.remove('op')});scrollTo(0,0)}
+ document.querySelectorAll('.inf.op').forEach(function(e){if(e.id!=='fiyatinf'||innerWidth<=760)e.classList.remove('op')});scrollTo(0,0)}
 addEventListener('hashchange',go);go();
 document.addEventListener('click',function(e){var b=e.target.closest('.inf>button');document.querySelectorAll('.inf.op').forEach(function(x){if(!b||x!==b.parentNode)x.classList.remove('op')});if(b){b.parentNode.classList.toggle('op');e.preventDefault()}
  var c=e.target.closest('.chk label');if(c)setTimeout(function(){c.classList.toggle('on',c.querySelector('input').checked)},0)});
