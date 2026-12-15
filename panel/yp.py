@@ -825,6 +825,11 @@ def register(api_router, db, deps):
         d = {"note": "\n".join(_t(l, 300) for l in str(payload.get("note") or "").split("\n"))[:2000]}
         if _t(payload.get("name"), 80):
             d["name"] = _t(payload.get("name"), 80)
+        if "birth" in payload:
+            import bildirim
+            d["birth"] = bildirim.dogum_temiz(payload.get("birth"))
+        if "sms_ok" in payload:
+            d["sms_ok"] = bool(payload.get("sms_ok"))
         await db.yp_customers.update_one({"phone": ph}, {"$set": d, "$setOnInsert": {"created_at": time.time()}}, upsert=True)
         return {"ok": True}
 

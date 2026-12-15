@@ -261,11 +261,19 @@ class CustomerCreate(BaseModel):
     district: Optional[str] = ""
     notes: Optional[str] = ""
     source_channel: Optional[str] = ""
+    birth: Optional[str] = ""
+    sms_ok: Optional[bool] = None
 
     @field_validator("phone", mode="before")
     @classmethod
     def _ph(cls, v):
         return v if v is None else tr_phone(v, True)
+
+    @field_validator("birth", mode="before")
+    @classmethod
+    def _bd(cls, v):
+        import bildirim
+        return v if v is None else bildirim.dogum_temiz(v)
 
 class CustomerUpdate(BaseModel):
     name: Optional[str] = None
@@ -276,11 +284,19 @@ class CustomerUpdate(BaseModel):
     district: Optional[str] = None
     notes: Optional[str] = None
     source_channel: Optional[str] = None
+    birth: Optional[str] = None
+    sms_ok: Optional[bool] = None
 
     @field_validator("phone", mode="before")
     @classmethod
     def _ph(cls, v):
         return v if v is None else tr_phone(v, False)
+
+    @field_validator("birth", mode="before")
+    @classmethod
+    def _bd(cls, v):
+        import bildirim
+        return v if v is None else bildirim.dogum_temiz(v)
 
 class DeviceCreate(BaseModel):
     customer_id: str

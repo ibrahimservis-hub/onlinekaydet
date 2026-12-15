@@ -407,7 +407,16 @@ def view(p):
                 low=bool(p.get("track_stock", True) and 0 < _int(p.get("stock")) <= _int(p.get("low_at"), 5)),
                 out=bool(p.get("track_stock", True) and _int(p.get("stock")) <= 0),
                 channels_on=[k for k, v in (p.get("channels") or {}).items() if v],
-                variant_count=len(p.get("variants") or []))
+                variant_count=len(p.get("variants") or []),
+                etiket_goster=_etiket_goster(p))
+
+
+def _etiket_goster(p):
+    try:
+        import urun_etiket
+        return urun_etiket.hesap(p)
+    except Exception:
+        return []
 
 
 async def _rozet(db, rows):
@@ -556,6 +565,98 @@ def register(api_router, db, deps):
         await db.yp_products.update_one({"id": pid}, {"$set": o})
         await _ayna(db, pid)
         return view(dict(p, **o))
+
+    @api_router.post("/yp/products/{pid}/kopya")
+    async def kopya(pid: str, payload: dict, user: dict = Depends(adm)):
+        """Ürünü çoğaltır (en çok 10).
+        mod=ayri: her renk için ayrı taslak ürün; renk yoksa `adet` kadar düz kopya.
+        mod=secenek: renkler kaynak ürüne "Renk" seçeneği olarak eklenir (yeni seçeneklerin stoğu 0).
+        al: {gorsel, stok, aciklama, kanal} -> kopyaya nelerin geçeceği. Stok kodu ve barkod her kopyada yenilenir."""
+        p = await one(pid)
+        renkler = []
+        for r in payload.get("renkler") or []:
+            r = _t(r, 30)
+            if r and r.lower() not in [x.lower() for x in renkler]:
+                renkler.append(r)
+        renkler = renkler[:10]
+        al = payload.get("al") or {}
+        kod = lambda r: slug(r, 12).upper().replace("-", "")[:6] or uuid.uuid4().hex[:4].upper()
+        if payload.get("mod") == "secenek":
+            if not renkler:
+                raise HTTPException(422, "En az bir renk yazın")
+            axes = [dict(a) for a in (p.get("var_axes") or [])]
+            vars_ = [dict(v, opts=dict(v.get("opts") or {})) for v in (p.get("variants") or [])]
+            ra = next((a for a in axes if str(a.get("ad", "")).lower() == "renk"), None)
+            if not ra:
+                if len(axes) >= 3:
+                    raise HTTPException(422, "Bu üründe zaten üç seçenek türü var")
+                mevcut = _t(payload.get("mevcut"), 30) or "Standart"
+                ra = {"ad": "Renk", "degerler": [mevcut]}
+                axes.append(ra)
+                if vars_:
+                    for v in vars_:
+                        v["opts"]["Renk"] = mevcut
+                else:
+                    vars_ = [{"opts": {"Renk": mevcut}, "sku": p.get("sku") or "", "barcode": p.get("barcode") or "",
+                              "stock": _int(p.get("stock")), "price": 0, "sale_price": 0, "image": "", "active": True}]
+            combos = []
+            for v in vars_:
+                c = {k: x for k, x in v["opts"].items() if k != ra["ad"]}
+                if c not in combos:
+                    combos.append(c)
+            skus = {v.get("sku") for v in vars_ if v.get("sku")}
+            yeni = 0
+            for r in renkler:
+                if r.lower() in [str(x).lower() for x in ra["degerler"]]:
+                    continue
+                ra["degerler"].append(r)
+                for c in combos:
+                    sku = ""
+                    if p.get("sku"):
+                        sku = "-".join([p["sku"], kod(r)] + [kod(x) for x in c.values()])[:60]
+                        while sku in skus:
+                            sku = sku[:54] + "-" + uuid.uuid4().hex[:4].upper()
+                        skus.add(sku)
+                    vars_.append({"opts": dict(c, **{ra["ad"]: r}), "sku": sku, "barcode": "", "stock": 0,
+                                  "price": 0, "sale_price": 0, "image": "", "active": True})
+                    yeni += 1
+            o = clean(dict(p, var_axes=axes, variants=vars_), p)
+            o["updated_at"] = _now()
+            await db.yp_products.update_one({"id": pid}, {"$set": o})
+            await _ayna(db, pid)
+            return {"ok": True, "mod": "secenek", "eklenen": yeni, "item": view(dict(p, **o))}
+        hedef = renkler or [""] * max(1, min(_int(payload.get("adet"), 1), 10))
+        out = []
+        for r in hedef:
+            d = {k: v for k, v in p.items() if k not in ("_id", "id", "created_at", "updated_at", "slug", "sold")}
+            d["name"] = ((_t(payload.get("ad"), 200) or p.get("name", "")) + (" " + r if r else " (kopya)"))[:200]
+            d["status"] = "draft"
+            d["barcode"] = ""
+            if not al.get("gorsel", True):
+                d["images"] = []
+            if not al.get("stok"):
+                d["stock"] = 0
+                d["variants"] = [dict(v, stock=0) for v in (p.get("variants") or [])]
+            if not al.get("aciklama", True):
+                d["desc"] = ""
+                d["short"] = ""
+            if not al.get("kanal"):
+                d["channels"] = {"site": True}
+            d["variants"] = [dict(v, id="", barcode="", sku="") for v in (d.get("variants") or [])]
+            sku = ""
+            if p.get("sku"):
+                sku = (p["sku"] + "-" + (kod(r) if r else uuid.uuid4().hex[:4].upper()))[:60]
+                while await db.yp_products.find_one({"sku": sku}, {"_id": 1}):
+                    sku = sku[:54] + "-" + uuid.uuid4().hex[:4].upper()
+            d["sku"] = sku
+            o = clean(d)
+            await kategori.coz(db, o, p.get("cat_ids"))
+            o.update({"id": uuid.uuid4().hex[:12], "low_at": _int(p.get("low_at"), 5),
+                      "created_at": _now(), "updated_at": _now(), "by": user.get("name", "")})
+            await db.yp_products.insert_one(dict(o))
+            await _ayna(db, o["id"])
+            out.append(view(o))
+        return {"ok": True, "mod": "ayri", "items": out}
 
     @api_router.delete("/yp/products/{pid}")
     async def delete(pid: str, _: dict = Depends(adm)):

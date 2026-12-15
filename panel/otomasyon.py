@@ -713,6 +713,11 @@ async def firma_taramalari(db, router):
             if fn:
                 await fn()
             await _yorum_iste(db)
+            try:
+                import bildirim as _bl
+                await _bl.otomatik_tara(db)
+            except Exception as e:                  # noqa: BLE001
+                log.warning("otomatik mesaj %s: %s", f.get("db"), e)
             n += 1
         except Exception as e:                      # noqa: BLE001
             log.warning("firma taraması %s: %s", f.get("db"), e)

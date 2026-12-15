@@ -460,7 +460,8 @@ def register(api_router, db, deps):
     def acc_public(a: dict) -> dict:
         return {"id": a["id"], "name": a.get("name", ""), "phone": a.get("phone", ""), "email": a.get("email", ""),
                 "address": a.get("address", ""), "city": a.get("city", ""), "district": a.get("district", ""), "created_at": a.get("created_at", ""),
-                "avatar": a.get("avatar", ""), "avatar_status": a.get("avatar_status", "pending" if a.get("avatar") else "")}
+                "avatar": a.get("avatar", ""), "avatar_status": a.get("avatar_status", "pending" if a.get("avatar") else ""),
+                "birth": a.get("birth", ""), "sms_ok": bool(a.get("sms_ok"))}
 
     async def linked_customer_ids(phone: str):
         key = phone_key(phone)
@@ -1367,6 +1368,12 @@ def register(api_router, db, deps):
         for k, n in (("name", 120), ("email", 120), ("address", 300), ("city", 60), ("district", 60)):
             if k in payload:
                 upd[k] = str(payload[k]).strip()[:n]
+        if "birth" in payload:
+            import bildirim
+            upd["birth"] = bildirim.dogum_temiz(payload.get("birth"))
+        if "sms_ok" in payload:                                    # ticari ileti izni müşterinin kendi onayıdır
+            upd["sms_ok"] = bool(payload.get("sms_ok"))
+            upd["sms_ok_at"] = _now()
         if payload.get("new_password"):
             if not verify_password(str(payload.get("old_password", "")), acc["password_hash"]):
                 raise HTTPException(400, "Mevcut şifre hatalı")

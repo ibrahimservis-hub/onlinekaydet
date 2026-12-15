@@ -161,7 +161,8 @@ def register(api_router, db, deps):
 
     def pub(a):
         return {"id": a["id"], "ad": a.get("name", ""), "telefon": a.get("phone", ""), "eposta": a.get("email", ""), "grup": a.get("grup") or "Üye",
-                "puan": int(a.get("puan") or 0), "cuzdan": round(float(a.get("cuzdan") or 0), 2), "not": a.get("uye_notu", ""), "kayit": a.get("created_at", ""), "son": a.get("last_login", "")}
+                "puan": int(a.get("puan") or 0), "cuzdan": round(float(a.get("cuzdan") or 0), 2), "not": a.get("uye_notu", ""), "kayit": a.get("created_at", ""), "son": a.get("last_login", ""),
+                "dogum": a.get("birth", ""), "sms_ok": a.get("sms_ok")}
 
     @api_router.get("/yp/uyelik/uyeler")
     async def uyeler(q: str = "", _: dict = Depends(adm)):
@@ -181,6 +182,11 @@ def register(api_router, db, deps):
             s["grup"] = payload["grup"]
         if "not" in payload:
             s["uye_notu"] = str(payload["not"])[:500]
+        if "dogum" in payload:
+            import bildirim
+            s["birth"] = bildirim.dogum_temiz(payload.get("dogum"))
+        if "sms_ok" in payload:
+            s["sms_ok"] = bool(payload.get("sms_ok"))
         if s:
             await db.customer_accounts.update_one({"id": aid}, {"$set": s})
         if payload.get("puan_ekle"):

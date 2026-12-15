@@ -106,10 +106,11 @@ EVENTS = [
     E("dogrulama", "uyelik", "Doğrulama kodu", "Giriş ve ödeme doğrulamasında", ["sms"], "uyelik",
       {"eticaret": "{firma} dogrulama kodunuz: {kod}. Kimseyle paylasmayin."}),
     E("dogum_gunu", "pazarlama", "Doğum günü", "Müşterinin doğum gününde", [], "pazarlama",
-      {"randevu": "{firma}: Dogum gununuz kutlu olsun! Bu ay size ozel indirimimiz var.",
+      {"randevu": "{firma}: Dogum gununuz kutlu olsun! Bir sonraki ziyaretinizde gecerli indirim kodunuz: {kod}",
        "eticaret": "{firma}: Dogum gununuz kutlu olsun! Size ozel kod: {kod}"}),
     E("tekrar_cagri", "pazarlama", "Uzun süredir gelmeyen", "Belirlediğiniz süredir gelmeyen müşteriye", [], "pazarlama",
-      {"randevu": "{firma}: Sizi ozledik. Bu ay randevularda size ozel indirim var: {link}"}),
+      {"randevu": "{firma}: Sizi ozledik. Bir sonraki ziyaretinize ozel indirim kodunuz: {kod}. Randevu: {link}",
+       "eticaret": "{firma}: Sizi ozledik! Size ozel indirim kodunuz: {kod}"}),
     E("kampanya", "pazarlama", "Kampanya duyurusu", "Elle gönderilir", ["sms"], "pazarlama",
       {"randevu": "{firma}: {kampanya}. Detay ve randevu: {link}",
        "eticaret": "{firma}: {kampanya}. Son gun {son_gun}. {link}"}),
@@ -199,6 +200,22 @@ def ornek(eid, firma="Güzellik Salonu"):
     return d
 
 
+# Kendiliğinden giden pazarlama mesajlarının ayarları: kaç gün gelmeyince, kodun indirim oranı.
+OTO_DEF = {"dogum_gunu": {"gun": 0, "yuzde": 10, "kod_gun": 15},
+           "tekrar_cagri": {"gun": 90, "yuzde": 10, "kod_gun": 15}}
+
+
+def oto_ayar(eid, row):
+    d = dict(OTO_DEF.get(eid) or {})
+    for k in d:
+        try:
+            if row and row.get(k) is not None:
+                d[k] = int(row[k])
+        except (TypeError, ValueError):
+            pass
+    return d
+
+
 def view(e, row, akis, modules):
     row = row or {}
     metin = row.get("text") or default_text(e, akis)
@@ -208,7 +225,8 @@ def view(e, row, akis, modules):
                 custom=bool(row.get("text")), default=default_text(e, akis),
                 vars=[{"key": k, "label": l} for k, l in known_vars(e["id"])],
                 sms=sms_info(metin), available=(not e["module"] or e["module"] in modules),
-                module=e["module"], ticari=e["id"] in TICARI)
+                module=e["module"], ticari=e["id"] in TICARI,
+                oto=(oto_ayar(e["id"], row) if e["id"] in OTO_DEF else None))
 
 
 # Akış adı ile metin anahtarı birebir aynı değil: "siparis" akışı e-ticaret metnini,
@@ -293,6 +311,20 @@ def register(api_router, db, deps):
             st["channels"] = [k for k in (payload.get("channels") or []) if k in ks]
         if "on" in payload:
             st["on"] = bool(payload["on"])
+        if e["id"] in OTO_DEF:
+            sinir = {"gun": (30, 730), "yuzde": (0, 90), "kod_gun": (1, 90)}
+            for k in OTO_DEF[e["id"]]:
+                if k == "gun" and e["id"] != "tekrar_cagri":
+                    continue
+                if k in payload:
+                    try:
+                        v = int(float(payload[k]))
+                    except (TypeError, ValueError):
+                        raise HTTPException(422, "Sayı girin")
+                    lo, hi = sinir[k]
+                    if not lo <= v <= hi:
+                        raise HTTPException(422, "Değer %d ile %d arasında olmalı" % (lo, hi))
+                    st[k] = v
         await db.yp_notify.update_one({"id": e["id"]}, {"$set": st}, upsert=True)
         row = await db.yp_notify.find_one({"id": e["id"]}, {"_id": 0})
         return {"ok": True, "item": view(e, row, akis, mods)}
@@ -485,3 +517,186 @@ async def run_watch(db, deps=None):
         await db.yp_watch.update_one({"key": w["key"]}, {"$set": {"sent": True, "sent_at": _now()}})
         n += 1
     return n
+
+
+# ------------------------------------------------------------------ doğum günü ve uzun süredir gelmeyen müşteri
+def _tel(p):
+    d = re.sub(r"\D", "", str(p or ""))
+    return d[-10:] if len(d) >= 10 else ""
+
+
+def _gun(v):
+    """Doğum tarihini AA-GG olarak döndür. 1990-05-14, 14.05.1990 ve 05-14 kabul edilir."""
+    v = str(v or "").strip()
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", v) or re.fullmatch(r"()(\d{1,2})-(\d{1,2})", v)
+    if m:
+        ay, gun = int(m.group(2)), int(m.group(3))
+    else:
+        m = re.fullmatch(r"(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?", v)
+        if not m:
+            return ""
+        gun, ay = int(m.group(1)), int(m.group(2))
+    if not (1 <= ay <= 12 and 1 <= gun <= 31):
+        return ""
+    return "%02d-%02d" % (ay, gun)
+
+
+def dogum_temiz(v):
+    """Panelden gelen doğum tarihini sakla: YYYY-AA-GG ya da AA-GG; boş bırakılabilir."""
+    v = str(v or "").strip()
+    if not v:
+        return ""
+    g = _gun(v)
+    if not g:
+        raise HTTPException(422, "Doğum tarihi geçersiz (örnek 14.05.1990)")
+    m = re.search(r"(\d{4})", v)
+    return ("%s-%s" % (m.group(1), g)) if m else g
+
+
+async def _musteriler(db):
+    """Telefon başına ad, doğum günü ve ticari ileti izni. Kaynaklar: randevu müşterileri, müşteri kartları, üyeler.
+
+    Bir kaynakta izin kapalıysa (False) müşteriye pazarlama mesajı gitmez; en az bir kaynakta açıkça
+    izin verilmiş olmalı.
+    """
+    out = {}
+    for kol, ad_k in (("yp_customers", "name"), ("customers", "name"), ("customer_accounts", "name")):
+        try:
+            rows = await db[kol].find({}, {"_id": 0, "phone": 1, ad_k: 1, "birth": 1, "sms_ok": 1}).to_list(50000)
+        except Exception:                                          # noqa: BLE001
+            continue
+        for r in rows:
+            t = _tel(r.get("phone"))
+            if not t:
+                continue
+            m = out.setdefault(t, {"phone": t, "name": "", "birth": "", "izin": None})
+            m["name"] = m["name"] or str(r.get(ad_k) or "")
+            m["birth"] = m["birth"] or _gun(r.get("birth"))
+            if r.get("sms_ok") is False:
+                m["izin"] = False
+            elif r.get("sms_ok") is True and m["izin"] is not False:
+                m["izin"] = True
+    return out
+
+
+async def _son_gelis(db):
+    """Telefon başına son alışveriş / son tamamlanan iş tarihi (YYYY-AA-GG)."""
+    son = {}
+
+    def yaz(t, d):
+        t, d = _tel(t), str(d or "")[:10]
+        if t and re.fullmatch(r"\d{4}-\d\d-\d\d", d) and d > son.get(t, ""):
+            son[t] = d
+    try:
+        for b in await db.bookings.find({"status": {"$nin": ["iptal", "talep", "gelmedi"]}},
+                                        {"_id": 0, "phone": 1, "date": 1}).to_list(100000):
+            yaz(b.get("phone"), b.get("date"))
+    except Exception:                                              # noqa: BLE001
+        pass
+    for kol in ("yp_orders", "shop_orders"):
+        try:
+            for o in await db[kol].find({"status": {"$nin": ["iptal", "odeme_bekliyor"]}},
+                                        {"_id": 0, "customer": 1, "created_at": 1}).to_list(100000):
+                yaz((o.get("customer") or {}).get("phone"), o.get("created_at"))
+        except Exception:                                          # noqa: BLE001
+            pass
+    try:
+        for j in await db.service_jobs.find({"status": {"$in": ["tamamlandi", "faturalandi"]}},
+                                            {"_id": 0, "customer_phone": 1, "completed_at": 1}).to_list(100000):
+            yaz(j.get("customer_phone"), j.get("completed_at"))
+    except Exception:                                              # noqa: BLE001
+        pass
+    return son
+
+
+async def _kod_ac(db, ad, yuzde, gun):
+    """Tek kullanımlık indirim kodu: kampanyalara kupon olarak eklenir."""
+    if not yuzde:
+        return ""
+    import secrets
+    import kampanya
+    kod = "%s-%s" % ("DG" if ad == "dogum_gunu" else "GERI", secrets.token_hex(3).upper())
+    bitis = (datetime.now(TR) + timedelta(days=int(gun or 15))).date().isoformat()
+    etiket = "Doğum günü" if ad == "dogum_gunu" else "Sizi özledik"
+    camp = kampanya.clean({"name": etiket + " " + kod, "type": "kupon", "on": True, "end": bitis, "label": etiket,
+                           "cond": {"code": kod, "max_use": 1}, "gain": {"percent": yuzde}, "limit": {"total": 1}})
+    await db.yp_camps.insert_one(dict(camp))
+    return kod
+
+
+async def otomatik_tara(db, gonder=None, simdi=None, en_fazla=100):
+    """Doğum günü ve uzun süredir gelmeyen müşteri mesajlarını gönder.
+
+    Yalnız firma bu mesajı açmış ve SMS kanalını seçmişse çalışır; yalnız ticari ileti izni olan
+    müşterilere, gündüz saatlerinde (10:00-21:00) gider. Aynı müşteriye doğum günü mesajı yılda bir,
+    geri çağırma mesajı her gelmeme döneminde bir kez gider. Gönderim sonucu kayda yazılır.
+    """
+    simdi = simdi or datetime.now(TR)
+    if not 10 <= simdi.hour < 21:
+        return {"dogum_gunu": 0, "tekrar_cagri": 0}
+    satir = {r["id"]: r for r in await db.yp_notify.find({"id": {"$in": list(OTO_DEF)}}, {"_id": 0}).to_list(10)}
+    acik = {k: r for k, r in satir.items() if r.get("on") and "sms" in (r.get("channels") or [])}
+    sonuc = {"dogum_gunu": 0, "tekrar_cagri": 0}
+    if not acik:
+        return sonuc
+    if gonder is None:
+        import notify
+
+        async def gonder(tel, metin, tur, ref):
+            r = await notify.send(db, "sms", tel, metin, kind=tur, ref=ref)
+            return (r or {}).get("status") == "sent"
+    g = await db.app_settings.find_one({"_id": "global"}, {"_id": 0}) or {}
+    firma = g.get("company_name") or "İşletme"
+    try:
+        d = await db.app_settings.find_one({"_id": "yp_pack"}, {"_id": 0}) or {}
+        import blocks
+        akis = (blocks.pack(d.get("sector") or "") or {}).get("flow") or "randevu"
+    except Exception:                                              # noqa: BLE001
+        akis = "randevu"
+    link = ""
+    try:
+        import tenant
+        if tenant.current():
+            fd = await db.main().firm_domains.find_one({"db": tenant.current(), "status": "yayinda"}, {"_id": 0, "domain": 1})
+            link = ("https://" + fd["domain"]) if fd and fd.get("domain") else ""
+    except Exception:                                              # noqa: BLE001
+        link = ""
+    musteri = await _musteriler(db)
+    bugun = simdi.date()
+    ayg = bugun.strftime("%m-%d")
+    hedef_gun = {ayg}
+    if ayg == "02-28" and not (bugun.year % 4 == 0 and (bugun.year % 100 or bugun.year % 400 == 0)):
+        hedef_gun.add("02-29")                                     # artık yıl dışında 29 Şubat doğanlar 28'inde
+    isler = []
+    if "dogum_gunu" in acik:
+        for m in musteri.values():
+            if m["birth"] in hedef_gun and m["izin"]:
+                isler.append(("dogum_gunu", m, "dogum:%s:%d" % (m["phone"], bugun.year)))
+    if "tekrar_cagri" in acik:
+        ay = oto_ayar("tekrar_cagri", acik["tekrar_cagri"])
+        sinir = (bugun - timedelta(days=ay["gun"])).isoformat()
+        for t, son in (await _son_gelis(db)).items():
+            m = musteri.get(t)
+            if m and m["izin"] and son < sinir:
+                isler.append(("tekrar_cagri", m, "geri:%s:%s" % (t, son)))
+    for eid, m, ref in isler:
+        if sum(sonuc.values()) >= en_fazla:
+            break
+        if await db.yp_notify_log.find_one({"ref": ref, "state": "gonderildi"}, {"_id": 1}):
+            continue
+        row, ay = acik[eid], oto_ayar(eid, acik[eid])
+        metin = row.get("text") or default_text(BY_ID[eid], akis)
+        if not link:
+            metin = re.sub(r"\s*(?:Randevu|Detay ve randevu|Detay)?[ :]*\{link\}", "", metin).strip()
+        kod = await _kod_ac(db, eid, ay["yuzde"], ay["kod_gun"]) if "{kod}" in metin else ""
+        if "{kod}" in metin and not kod:                           # kod kapalıysa koddan söz eden cümle düşer
+            metin = " ".join(c for c in re.split(r"(?<=[.!?])\s+", metin) if "{kod}" not in c).strip() or metin.replace("{kod}", "")
+        ad = (m["name"] or "").split(" ")[0] or "Değerli müşterimiz"
+        t = render(metin, {"ad": ad, "firma": firma, "telefon": m["phone"], "link": link, "kod": kod})
+        ok = await gonder("0" + m["phone"], t, eid, ref)
+        await db.yp_notify_log.insert_one({"id": uuid.uuid4().hex[:12], "event": eid, "phone": m["phone"],
+                                           "text": t, "channel": "sms", "ref": ref, "kod": kod,
+                                           "state": "gonderildi" if ok else "hata", "at": _now()})
+        if ok:
+            sonuc[eid] += 1
+    return sonuc
