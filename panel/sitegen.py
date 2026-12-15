@@ -260,12 +260,12 @@ CSS = """<style data-spx-auto>
 .spx-ph{background:var(--sf);border-bottom:1px solid var(--ln);padding:clamp(44px,7vw,92px) 0 clamp(28px,4vw,52px)}
 .spx-ph h1{margin:10px 0 0;font-family:var(--fd);font-weight:var(--hw);letter-spacing:var(--ht);font-size:clamp(30px,5vw,54px);line-height:1.1;color:var(--hc,var(--ink))}
 .spx-ph p{margin:14px 0 0;max-width:660px;color:var(--mut);font-size:1.05rem}
-.spx-ph .w.hi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.spx-ph .w.spx-phi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
 .spx-hi{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sf)}.spx-hi img{width:100%;height:100%;object-fit:cover;display:block}
-.spx-ab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,56px);align-items:start}.spx-ab figure{margin:0;display:grid;gap:14px}.spx-ab img{width:100%;border-radius:var(--r);display:block;aspect-ratio:4/3;object-fit:cover}
+.spx-hk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,56px);align-items:start}.spx-hk figure{margin:0;display:grid;gap:14px;aspect-ratio:auto;overflow:visible;border-radius:0}.spx-hk img{width:100%;border-radius:var(--r);display:block;aspect-ratio:4/3;object-fit:cover}
 .spx-ki{padding:0;overflow:hidden}.spx-ki img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.spx-ki b,.spx-ki span{padding-left:22px;padding-right:22px}.spx-ki b{margin-top:18px}.spx-ki span{padding-bottom:22px}
 .spx-sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(22px,4vw,56px);align-items:start}.spx-sv img{width:100%;border-radius:var(--r);display:block;aspect-ratio:4/3;object-fit:cover;position:sticky;top:96px}
-@media(max-width:800px){.spx-ph .w.hi,.spx-ab,.spx-sv{grid-template-columns:1fr}.spx-hi{order:-1;aspect-ratio:16/10}.spx-sv img{position:static}}
+@media(max-width:800px){.spx-ph .w.spx-phi,.spx-hk,.spx-sv{grid-template-columns:1fr}.spx-hi{order:-1;aspect-ratio:16/10}.spx-sv img{position:static}}
 .spx-c{max-width:960px}.spx-c.wide{max-width:1180px}
 .spx-c p{margin:0 0 16px;line-height:1.75;font-size:1.05rem}
 .spx-c h2{font-family:var(--fd);font-weight:var(--hw);letter-spacing:var(--ht);font-size:clamp(22px,3vw,30px);margin:34px 0 12px}
@@ -1392,6 +1392,12 @@ def _cta(ctx):
     d = phone10(ctx["tel"])
     w = phone10(ctx["p"].get("whatsapp")) or d
     btn = []
+    if _satis(ctx):                                 # mağaza sitesi: telefon numarası yerine alışveriş yolu
+        btn.append('<a class="btn" href="/#urunler">Ürünlere göz atın</a>')
+        if w and not ctx.get("demo"):
+            btn.append('<a class="btn o" href="https://wa.me/90%s" target="_blank" rel="noopener">WhatsApp</a>' % w)
+        btn.append('<a class="btn o" href="/sss">Sık sorulanlar</a>')
+        return '<div class="spx-cta"><b>Siparişinizi bugün verin</b><div class="row">%s</div></div>' % "".join(btn)
     if d:
         btn.append('<a class="btn" href="tel:+90%s">Hemen arayın · %s</a>' % (d, phone_fmt(d)))
     if w:
@@ -1414,11 +1420,14 @@ def _page_body(ctx, pg, idx):
     k = pg["kind"]
     sv_links = {x["idx"]: x for x in idx if x["kind"] == "service"}
     if k == "about":
+        if not p.get("about") and _satis(ctx):
+            p = dict(p, about="%s, %s olarak siparişleri kendi ekibiyle hazırlar ve özenle paketler. Ürünleri tek tek seçer, siparişinizi söz verdiğimiz saatte teslim ederiz.\n\n"
+                     "Siparişiniz yola çıktığında size haber veririz. Bir ürün beklediğiniz gibi gelmezse değiştirir ya da ücretini iade ederiz." % (name, noun.lower() + (" (" + city + ")" if city else "")))
         txt = p.get("about") or ("%s, %s alanında hizmet veren bir servis firmasıdır. Arızayı önce yerinde tespit eder, yapılacak işlemi ve ücreti size anlatır, onayınızla başlarız.\n\n"
                                  "Aradığınızda bilgi verir, uygun saati birlikte belirleriz. Yaptığımız işlerin kaydı tutulur; sorunuz olursa bize her zaman ulaşabilirsiniz." % (name, noun.lower() + (" (" + city + ")" if city else "")))
         im = _imgs(ctx)
         if im:
-            return "", '<div class="spx-ab"><div>%s</div><figure><img src="%s" alt="%s" loading="lazy"><img src="%s" alt="%s" loading="lazy"></figure></div>' % (paras(txt), E(im[1]), E(name), E(im[2]), E(name))
+            return "", '<div class="spx-hk"><div>%s</div><figure><img src="%s" alt="%s" loading="lazy"><img src="%s" alt="%s" loading="lazy"></figure></div>' % (paras(txt), E(im[1]), E(name), E(im[2]), E(name))
         return "", paras(txt)
     if k == "services":
         im = _imgs(ctx)
@@ -1430,6 +1439,10 @@ def _page_body(ctx, pg, idx):
         x = (p.get("extra_pages") or [])[pg["idx"]]
         im = ('<img src="%s" alt="%s" style="width:100%%;border-radius:var(--r);margin:0 0 20px;display:block">' % (E(ctx["img"](x["img"])), E(x.get("title") or "")) if x.get("img") else "")
         return "", im + paras(x.get("body") or "")
+    if k == "process" and _satis(ctx):
+        steps = [("Ürünü seçin", "Kategorilere göz atın, ürünü sepete ekleyin."), ("Siparişi verin", "Teslimat adresini ve ödeme yolunu seçin; kapıda ödeme de var."),
+                 ("Hazırlıyoruz", "Siparişinizi ekibimiz hazırlar, özenle paketler."), ("Teslim ediyoruz", "Yola çıktığında haber veririz, söz verdiğimiz saatte kapınızdayız.")]
+        return "", '<div class="spx-g">%s</div>' % "".join('<div class="spx-k"><b>%d. %s</b><span>%s</span></div>' % (i + 1, E(a), E(b)) for i, (a, b) in enumerate(steps))
     if k == "process":
         steps = [("Bizi arayın", "Telefon veya WhatsApp'tan sorununuzu anlatın."), ("Randevu verelim", "Size uygun günü ve saati birlikte belirleriz."),
                  ("Tespit ve fiyat", "Sorunu yerinde bulur, yapılacak işi ve ücreti onayınıza sunarız."), ("İşlem ve teslim", "Onayınızla işi yapar, çalıştığını birlikte kontrol ederiz.")]
@@ -1442,7 +1455,11 @@ def _page_body(ctx, pg, idx):
     if k == "contact":
         d = phone10(ctx["tel"])
         w = phone10(p.get("whatsapp"))
+        if ctx.get("demo"):                          # tema önizlemesi: örnek telefon numarası gösterilmez
+            d = w = ""
         rows = ""
+        if _satis(ctx):
+            rows += '<dt>Sipariş</dt><dd><a href="/#urunler">Sitemizden, günün her saati</a></dd>'
         if d:
             rows += '<dt>Telefon</dt><dd><a href="tel:+90%s">%s</a></dd>' % (d, phone_fmt(d))
         if w:
@@ -1462,7 +1479,10 @@ def _page_body(ctx, pg, idx):
         s = p["services"][pg["idx"]]
         others = "".join('<a href="/%s">%s</a>' % (x["slug"], E(x["title"])) for x in idx if x["kind"] == "service" and x["idx"] != pg["idx"])
         body = paras(s.get("d") or "") or ""
-        body += paras("%s olarak %s için arayabilir veya WhatsApp'tan yazabilirsiniz. Önce sorunu dinler, gerekiyorsa yerinde inceler, yapılacak işlemi ve ücreti onayınızla başlamadan söyleriz." % (name, s["t"].lower()))
+        if _satis(ctx):
+            body += paras("%s olarak %s siparişlerini sitemizden verebilirsiniz. Siparişinizi hazırlar, paketler ve söz verdiğimiz saatte teslim ederiz." % (name, s["t"].lower()))
+        else:
+            body += paras("%s olarak %s için arayabilir veya WhatsApp'tan yazabilirsiniz. Önce sorunu dinler, gerekiyorsa yerinde inceler, yapılacak işlemi ve ücreti onayınızla başlamadan söyleriz." % (name, s["t"].lower()))
         if city:
             body += paras("%s ve çevresinde hizmet veriyoruz." % city)
         im = _imgs(ctx)
@@ -1498,7 +1518,7 @@ def assemble(home_html, ctx, title, content, kind="page", slug="", extra=""):
     hi = im[sum(map(ord, slug or title)) % 3] if im and kind in ("about", "services", "process", "faq", "regions", "region", "service", "contact", "gallery") else ""
     main = ('<div class="ed" data-nm="İçerik"><section class="spx-ph"><div class="w%s"><div><span class="eyebrow">%s</span><h1>%s</h1></div>%s</div></section>'
             '<section class="sec"><div class="w spx-c%s">%s%s</div></section></div>'
-            % (" hi" if hi else "", E(ctx["name"]), E(title), ('<figure class="spx-hi"><img src="%s" alt="%s" loading="eager"></figure>' % (E(hi), E(title))) if hi else "",
+            % (" spx-phi" if hi else "", E(ctx["name"]), E(title), ('<figure class="spx-hi"><img src="%s" alt="%s" loading="eager"></figure>' % (E(hi), E(title))) if hi else "",
                " wide" if kind in ("about", "services", "service") else "", content, _cta(ctx)))
     return assemble_mid(home_html, ctx, title, [["İçerik", main]], kind, slug, extra)
 
