@@ -40,6 +40,8 @@ IC = {
     'lock': '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
     'cash': '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>',
     'gift': '<svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 13h16M12 9v11M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0"/></svg>',
+    'clock': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    'ok': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>',
     'leaf': '<svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/></svg>',
     'shield': '<svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
     'tool': '<svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3z"/></svg>',
@@ -248,9 +250,29 @@ def jslug(x):
     return re.sub(r'[^a-z0-9]+', '-', x).strip('-')
 
 
+# Yerel teslimat yapan perakende sektörleri (market, çiçekçi, pastane): kargo yerine kurye/teslimat saati dili.
+LOCAL_JSW = [
+    ("'Stokta, hemen kargoya hazır'", "(X.L.ready||'Bugün hazırlanır')"),
+    ("(sh.today?'Bugün 16.00’ya kadar verilen siparişler aynı gün kargoda. ':'')+'Tahmini teslim: <b>'+sh.s+'</b>", "X.L.eta+'"),
+    ("Bu ürünle kargo <b>ücretsiz</b>", "Bu ürünle teslimat <b>ücretsiz</b>"),
+    (" ve üzeri siparişlerde kargo ücretsiz", " ve üzeri siparişlerde teslimat ücretsiz"),
+    (">Kargo ve iade<", ">Teslimat ve değişim<"),
+    ("'<div><span>Kargo</span>", "'<div><span>Teslimat</span>"),
+    (" daha ekleyin, kargonuz ücretsiz olsun.", " daha ekleyin, teslimat ücretsiz olsun."),
+    ("Kargonuz <b>ücretsiz</b>.", "Teslimat <b>ücretsiz</b>."),
+    ("['Teslimat','Kargo','Ödeme','Onay']", "['Adres','Teslimat saati','Ödeme','Onay']"),
+    ("<h2>Kargo seçimi</h2>", "<h2>Teslimat saati</h2>"),
+    ("'Standart teslimat','1–3 iş gününde kapınızda'", "X.L.std[0],X.L.std[1]"),
+    ("'Hızlı teslimat','Ertesi iş günü teslim (büyük şehirler)'", "X.L.fast[0],X.L.fast[1]"),
+    ("'<div><span>Hızlı teslimat</span>", "'<div><span>'+X.L.fast[0]+'</span>"),
+    ("<b>Kargoya verildi</b><small>Takip kodu SMS ile gelir</small>", "<b>Yola çıktı</b><small>Kurye yola çıkınca SMS gelir</small>"),
+    ("Kargo seçimine geç", "Teslimat saatine geç"),
+]
+
+
 def build(i):
-    """i: 0–5 (n31–n36). Döner: (html, tema bilgisi)."""
-    t = T[i]
+    """i: 0–5 (n31–n36) ya da tema sözlüğü (PERAKENDE). Döner: (html, tema bilgisi)."""
+    t = T[i] if isinstance(i, int) else i
     d, c = t['data'], dict(t['css'])
     rows, det = _rows(t)
     nm = t['name']
@@ -285,10 +307,10 @@ def build(i):
              f'<a class="hi" href="#sepet" data-cart aria-label="Sepetim">{IC["bag"]}<i data-cc>0</i></a></div></div></header></div>')
     H.append(f'<div class="ed" data-nm="Mobil menü"><div class="pm" id="mm" aria-hidden="true"><div class="pmi"><div class="pmh">{logo}<button type="button" class="hi" data-mx aria-label="Menüyü kapat">{IC["x"]}</button></div>'
              f'<div class="dl"><a href="#urunler">Tüm ürünler</a>' + ''.join(f'<a href="#urunler/{s}">{E(l)}</a>' for s, l, _ in cats) + '<a href="#favoriler">Favorilerim</a><a href="#sss">Sık sorulanlar</a></div>'
-             f'<div class="pmf"><span>{E(t["ann"][0])}</span><span>Hafta içi 08:30–19:00</span></div></div></div></div>')
+             f'<div class="pmf"><span>{E(t["ann"][0])}</span><span>{E(t.get("hours", "Hafta içi 08:30–19:00"))}</span></div></div></div></div>')
     # ana görsel
     h1 = t['h1']
-    hrf = f'<ul class="hrf"><li>{IC["truck"]}<span>{E(free_txt)}</span></li><li>{IC["ret"]}<span>14 gün iade</span></li><li>{IC["cash"]}<span>Kapıda ödeme</span></li></ul>'
+    hrf = '<ul class="hrf">' + ''.join(f'<li>{IC[ic]}<span>{E(tx.format(free_txt=free_txt))}</span></li>' for ic, tx in t.get('hrf', [('truck', '{free_txt}'), ('ret', '14 gün iade'), ('cash', 'Kapıda ödeme')])) + '</ul>'
     fig = f'<figure class="hri"><img src="{img(t["hero_img"], 1400)}" alt="{E(nm)}" fetchpriority="high">'
     if t['hero'] == 'collage' and t.get('hero_img2'):
         fig += f'<div class="hri2"><img src="{img(t["hero_img2"], 700)}" alt="" loading="lazy"></div>'
@@ -320,13 +342,13 @@ def build(i):
              f'<div class="rsum"><b>{avg:.1f}</b>{star(5)}<span>Doğrulanmış alışverişlerden</span></div></div><div class="g">'.replace(f'{avg:.1f}', f'{avg:.1f}'.replace('.', ','))
              + ''.join(f'<article>{star(r[2])}<blockquote><p>{E(r[3])}</p></blockquote><div class="rf"><b>{E(r[0])}</b><span>{E(r[1])}</span></div></article>' for r in t['rv'][:3])
              + '</div></div></section></div>')
-    H.append('<div class="ed" data-nm="Sık sorulanlar"><section class="sec faq" id="sss" style="padding-top:0"><div class="w"><div class="sh" style="display:block"><h2>Sık sorulanlar</h2><p>Kargo, iade ve ödeme hakkında merak edilenler.</p></div><div>'
+    H.append(f'<div class="ed" data-nm="Sık sorulanlar"><section class="sec faq" id="sss" style="padding-top:0"><div class="w"><div class="sh" style="display:block"><h2>Sık sorulanlar</h2><p>{E(t.get("faq_sub", "Kargo, iade ve ödeme hakkında merak edilenler."))}</p></div><div>'
              + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in t['faq']) + '</div></div></section></div>')
     H.append(f'<div class="ed" data-nm="Alt bilgi"><footer class="ft"><div class="w"><div class="ftg"><div>{logo}<p>{E(t["sub"])}</p>'
              f'<div class="pay"><span>Kapıda ödeme</span><span>Havale / EFT</span><span>Kredi kartı</span></div></div>'
              '<div><h4>Alışveriş</h4><ul><li><a href="#urunler">Tüm ürünler</a></li>' + ''.join(f'<li><a href="#urunler/{s}">{E(l)}</a></li>' for s, l, _ in cats) + '</ul></div>'
              '<div><h4>Yardım</h4><ul><li><a href="#sss">Sık sorulanlar</a></li><li><a href="#sepet">Sepetim</a></li><li><a href="#favoriler">Favorilerim</a></li></ul></div>'
-             f'<div><h4>Mağaza</h4><ul><li>Atatürk Cad. No:12, Kadıköy</li><li>Hafta içi 08:30–19:00</li><li>{E(free_txt)}</li><li>14 gün içinde kolay iade</li></ul></div></div>'
+             f'<div><h4>Mağaza</h4><ul><li>Atatürk Cad. No:12, Kadıköy</li><li>{E(t.get("hours", "Hafta içi 08:30–19:00"))}</li><li>{E(free_txt)}</li><li>{E(t.get("ft_ret", "14 gün içinde kolay iade"))}</li></ul></div></div>'
              f'<div class="fb2"><span>© 2026 {E(nm)} · Bu site OnlineKaydet ile yayınlanır</span><span>Fiyatlara KDV dahildir.</span></div></div></footer></div>')
     H.append(f'<div class="ed" data-nm="Mobil bar"><nav class="mb mb2" id="mb2-bar" aria-label="Alt menü"><a href="#top">{IC["home"]}<span>Ana sayfa</span></a><a href="#urunler">{IC["grid"]}<span>Ürünler</span></a>'
              f'<button type="button" data-search>{IC["search"]}<span>Ara</span></button><a href="#favoriler">{IC["heart"]}<span>Favoriler</span></a><a href="#sepet" data-cart>{IC["bag"]}<span>Sepet</span><i data-cc>0</i></a></nav></div>')
@@ -335,7 +357,15 @@ def build(i):
            'ret': '14 gün içinde iade, kargo kodu bizden',
            'shipText': f'Hafta içi saat 16.00’ya kadar verilen siparişler aynı gün kargoya verilir; teslimat 1–3 iş günü sürer. {free_txt}.',
            'retText': 'Ürünü teslim aldıktan sonraki 14 gün içinde iade edebilirsiniz. İade kargo kodunu e-postayla göndeririz; ücret ödemezsiniz. Ödemeniz ürün bize ulaştıktan sonra 3 iş günü içinde iade edilir.'}
-    H.append(f'<script>window.__SHOP={_js(rows)};\nwindow.__ESX={_js(esx)};</script><script>{JS}</script></body></html>')
+    if t.get('loc'):
+        esx.update({k: t['loc'][k] for k in ('ret', 'retShort', 'shipText', 'retText') if k in t['loc']})
+        esx['L'] = {k: t['loc'][k] for k in ('ready', 'eta', 'std', 'fast')}
+    js = JS
+    if t.get('loc'):
+        for a, b in LOCAL_JSW:
+            assert a in js, a
+            js = js.replace(a, b)
+    H.append(f'<script>window.__SHOP={_js(rows)};\nwindow.__ESX={_js(esx)};</script><script>{js}</script></body></html>')
     html = ''.join(H)
     meta = dict(name=nm, dark=c['dk'], accent=c['ac'], soft=c['sf'], radius=int(c['r'].rstrip('px') or 0))
     return html, meta

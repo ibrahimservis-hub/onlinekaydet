@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gen3
 import mobil_katman
 import eshop
+import eshop_perakende
 from g3 import content, content_ek, tools, tools_ek, tools_cok, shop, recipes_p
 from g3.recipes import mk
 
@@ -169,6 +170,11 @@ def main():
         open(os.path.join(gen3.OUT, r['slug'] + '.html'), 'w', encoding='utf-8').write(html)
         themes.append(dict(slug=r['slug'], sector=r['sector'], dark=r['pal'][3], accent=r['pal'][4], soft=r['pal'][2], radius=r['r'], name=r['nm'], premium=True))
         print(f"{r['slug']:28s} {len(html) // 1024:5d} KB  {r['style']}")
+    for t in eshop_perakende.PERAKENDE:                          # perakende mağaza temaları (market, çiçekçi, pastane): e-ticaret iskeleti, yerel teslimat dili
+        html, m = eshop.build(t)
+        open(os.path.join(gen3.OUT, t['slug'] + '.html'), 'w', encoding='utf-8').write(html)
+        themes.append(dict(slug=t['slug'], sector=t['sector'], dark=m['dark'], accent=m['accent'], soft=m['soft'], radius=m['radius'], name=m['name'], premium=True))
+        print(f"{t['slug']:28s} {len(html) // 1024:5d} KB  perakende · {m['name']}")
     for p in (os.path.join(APP, 'themes.json'), os.path.join(HERE, '..', 'site', 'themes.json')):
         if not os.path.isfile(p):
             continue

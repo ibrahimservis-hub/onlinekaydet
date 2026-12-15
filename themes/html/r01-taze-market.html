@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Taze Market · Online mağaza</title><meta name="description" content="Meyve, sebze, kahvaltılık ve fırın ürünlerini kendi kuryemizle 2 saat içinde getiriyoruz. Ürünleri sizin için tek tek seçiyoruz."><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@400;500;600;700&display=swap"><link rel="preconnect" href="https://images.pexels.com"><style>:root{--bg:#ffffff;--sf:#f2f0e9;--card:#ffffff;--ink:#18201b;--mut:#5d655f;--ln:#e3e1d8;--ac:#d23a26;--aci:#ffffff;--dk:#173b26;--dki:#f3f1ea;--hw:800;--ht:-.025em;--r:12px;--rb:8px;--pa:1/1;--sale:#d23a26;--hrbg:#f2f0e9;--rh:12px;--kta:1/1;--ey:#173b26;--star:#e0a100;--fd:'Bricolage Grotesque',sans-serif;--fb:'Manrope',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.12;margin:0;color:var(--hc,var(--ink));text-transform:var(--hu,none)}
+p{margin:0}
+.w{width:min(1280px,100% - 40px);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn,.btn-o{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:var(--rb);font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:1.5px solid var(--ac);transition:background .2s,color .2s,border-color .2s;letter-spacing:var(--bt,0);text-transform:var(--bu,none)}
+.btn{background:var(--ac);color:var(--aci)}.btn:hover{background:var(--ach,var(--ink));border-color:var(--ach,var(--ink));color:var(--achi,var(--bg))}
+.btn-o{background:transparent;color:var(--ink);border-color:var(--ink)}.btn-o:hover{background:var(--ink);color:var(--bg)}
+.lk{background:none;border:0;padding:0;cursor:pointer;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:.9rem;display:inline-flex;align-items:center;gap:6px}
+.lk svg{width:16px;height:16px}.lk:hover{color:var(--ink)}
+.ey{display:inline-block;font:600 .74rem/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--ey,var(--ac))}
+/* duyuru */
+.ann{background:var(--dk);color:var(--dki);font-size:.8rem;overflow:hidden}
+.ann .w{display:flex;justify-content:center;gap:34px;min-height:38px;align-items:center}
+.ann p{white-space:nowrap}.ann p+p::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5;margin:0 34px 2px 0;vertical-align:middle}
+@media(max-width:860px){.ann p:not(:first-child){display:none}}
+/* başlık */
+.hd{position:sticky;top:0;z-index:40;background:var(--hbg,var(--bg));border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.hd.sc{border-bottom-color:var(--ln);box-shadow:0 6px 24px -18px rgba(0,0,0,.35)}
+.hd .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;min-height:74px}
+.lg{display:inline-flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--ink)}
+.lm{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--rl,9px);background:var(--ac);color:var(--aci);font:700 1rem/1 var(--fd)}
+.ln{font:var(--lw,700) 1.28rem/1 var(--fd);letter-spacing:var(--ht);text-transform:var(--hu,none);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:0;align-items:center;font-size:.93rem;font-weight:500;min-width:0;height:34px;overflow:hidden}
+.cn a{text-decoration:none;padding:6px 0;line-height:22px;position:relative;white-space:nowrap}
+.cn a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.cn a:hover::after{transform:scaleX(1)}
+.ha{display:flex;align-items:center;gap:4px}
+.hsq{display:flex;align-items:center;gap:6px;height:42px;padding:0 6px 0 14px;border:1px solid var(--ln);border-radius:var(--rf,999px);background:var(--card);width:230px}
+.hsq input{border:0;background:none;outline:0;flex:1;min-width:0;font-size:.9rem}
+.hsq button{border:0;background:none;cursor:pointer;padding:6px;display:grid}
+.hi{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;text-decoration:none;color:var(--ink);background:none;border:0;cursor:pointer}
+.hi:hover{background:var(--sf)}
+.hi svg{width:22px;height:22px}
+[data-cc]{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ac);color:var(--aci);font:700 .68rem/18px var(--fb);font-style:normal;text-align:center;transform:scale(0);transition:transform .2s}
+[data-cc].on{transform:scale(1)}
+.mnb{display:none}
+@media(max-width:1100px){.cn{display:none}.mnb{display:grid}.hd .w{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.hd .lg{justify-self:start}}
+@media(max-width:760px){.hsq{position:absolute;left:12px;right:12px;top:100%;width:auto;margin-top:8px;display:none;background:var(--bg);box-shadow:0 12px 30px -14px rgba(0,0,0,.4);height:48px}
+ body.so .hsq{display:flex}.hd .w{min-height:62px}.ln{font-size:1.08rem}.hi-a{display:none}}
+@media(min-width:761px){.hi-s{display:none}}
+@media(max-width:420px){.ln{font-size:.98rem}.lm{width:32px;height:32px}.lg{gap:8px}.ha{gap:0}.hi{width:42px}}
+.hd-c .w{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.hd-c .lg{grid-column:2;grid-row:1}.hd-c .cn{grid-column:1;grid-row:1}.hd-c .ha{grid-column:3;justify-content:flex-end}
+@media(max-width:1100px){.hd-c .w{grid-template-columns:auto minmax(0,1fr) auto}.hd-c .lg{grid-column:2;justify-self:center}.hd-c .ha{grid-column:3}.hd-c .mnb{grid-column:1;grid-row:1}}
+/* mobil menü */
+.pm{position:fixed;inset:0;z-index:80;pointer-events:none}
+.pm::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .25s}
+.pm .pmi{position:absolute;top:0;bottom:0;left:0;width:min(360px,88vw);background:var(--bg);transform:translateX(-102%);transition:transform .3s ease;display:flex;flex-direction:column;overflow:auto}
+body.mo .pm{pointer-events:auto}body.mo .pm::before{opacity:1}body.mo .pm .pmi{transform:none}
+.pmh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--ln)}
+.pm .dl{display:flex;flex-direction:column;padding:8px 18px}
+.pm .dl a{padding:15px 0;border-bottom:1px solid var(--ln);text-decoration:none;font-size:1.05rem;font-weight:500;display:flex;justify-content:space-between}
+.pmf{margin-top:auto;padding:18px;font-size:.88rem;color:var(--mut);display:grid;gap:6px}
+/* ana görsel */
+.hr{position:relative;overflow:hidden;background:var(--hrbg,var(--sf))}
+.hrg{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;min-height:min(78vh,700px);padding-block:clamp(28px,5vw,64px)}
+.hrt h1{font-size:clamp(2.4rem,5.6vw,4.9rem);margin:16px 0 0}
+.hrt>p{margin-top:18px;font-size:clamp(1rem,1.4vw,1.15rem);color:var(--mut);max-width:520px}
+.hra{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hrf{list-style:none;padding:0;margin:34px 0 0;display:flex;gap:26px;flex-wrap:wrap;font-size:.86rem;color:var(--mut)}
+.hrf li{display:flex;align-items:center;gap:8px}.hrf svg{width:18px;height:18px;color:var(--ink)}
+.hri{margin:0;position:relative;height:100%;min-height:420px}
+.hri img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--rh,var(--r))}
+.hri2{position:absolute;width:42%;aspect-ratio:4/5;right:-4%;bottom:-6%;border:8px solid var(--bg);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.hri2 img{position:static;width:100%;height:100%;object-fit:cover;border-radius:0}
+.hrtag{position:absolute;left:18px;bottom:18px;background:var(--bg);color:var(--ink);padding:12px 16px;border-radius:var(--r);font-size:.85rem;display:grid;gap:2px;box-shadow:0 12px 30px -16px rgba(0,0,0,.5)}
+.hrtag b{font-family:var(--fd);font-size:1.15rem}
+@media(max-width:860px){.hrg{grid-template-columns:1fr;min-height:0}.hri{min-height:0;aspect-ratio:4/4.2;order:-1}.hri2{display:none}.hrf{gap:14px 20px}}
+/* kategoriler */
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:clamp(22px,3vw,36px);flex-wrap:wrap}
+.sh h2{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+.sh p{color:var(--mut);margin-top:8px;max-width:540px}
+.sh .lk{font-weight:600;color:var(--ink)}
+.kt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.kt a{position:relative;display:block;text-decoration:none;border-radius:var(--r);overflow:hidden;background:var(--sf);aspect-ratio:var(--kta,3/4)}
+.kt img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.kt a:hover img{transform:scale(1.04)}
+.kt span{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));color:#fff;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.kt h3{color:#fff;font-size:clamp(1.05rem,1.8vw,1.35rem)}
+.kt small{font-size:.8rem;opacity:.85;white-space:nowrap}
+@media(max-width:760px){.kt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ürün kartı */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--ln);background:none;border-radius:var(--rf,999px);padding:9px 16px;font-size:.88rem;font-weight:500;cursor:pointer}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px) clamp(10px,1.6vw,22px)}
+.pg-l{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.pg{grid-template-columns:repeat(3,1fr)}.pg-l{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.pg,.pg-l{grid-template-columns:1fr 1fr}}
+.pc{position:relative;display:flex;flex-direction:column;background:var(--pcb,transparent);border-radius:var(--r);border:var(--pcl,0)}
+.pi{position:relative;display:block;aspect-ratio:var(--pa,4/5);overflow:hidden;border-radius:var(--r);background:var(--pib,var(--sf))}
+.pi img{width:100%;height:100%;object-fit:var(--pfit,cover);transition:transform .6s ease}
+.pc:hover .pi img{transform:scale(1.04)}
+.pc.so .pi img{opacity:.55}
+.bd{position:absolute;left:10px;top:10px;background:var(--bg);color:var(--ink);font:600 .72rem/1 var(--fb);padding:6px 9px;border-radius:var(--rbd,4px);letter-spacing:.02em}
+.bd-s{background:var(--sale,var(--ac));color:#fff}.bd-o{background:var(--ink);color:var(--bg)}
+.fv{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:0 4px 14px -8px rgba(0,0,0,.45);z-index:2}
+.fv svg{width:18px;height:18px}.fv.on svg{fill:var(--sale,var(--ac));stroke:var(--sale,var(--ac))}
+.pb{padding:var(--pbp,12px 2px 0);display:flex;flex-direction:column;gap:4px;flex:1}
+.pk{font-size:.74rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.pb h3{font:500 .98rem/1.35 var(--fb);letter-spacing:0;text-transform:none;color:var(--ink)}
+.pb h3 a{text-decoration:none}.pb h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.prt{display:flex;align-items:center;gap:6px;text-decoration:none;font-size:.8rem;color:var(--mut)}
+.sr{display:inline-flex;gap:2px}.sr i{width:12px;height:12px;background:var(--ln);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.sr i.on{background:var(--star,#e0a526)}.sr i.hf{background:linear-gradient(90deg,var(--star,#e0a526) 50%,var(--ln) 50%)}
+.pp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.pp b{font-size:1.02rem;font-weight:700}.pp s{color:var(--mut);font-size:.86rem}
+.qa{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid var(--ink);background:none;border-radius:var(--rb);font-weight:600;font-size:.86rem;cursor:pointer;margin-top:10px;transition:background .2s,color .2s}
+.qa:hover{background:var(--ink);color:var(--bg)}.qa svg{width:17px;height:17px}
+.qa-o{border-color:var(--ln);color:var(--mut);cursor:default}.qa-o:hover{background:none;color:var(--mut)}
+.em{grid-column:1/-1;padding:46px 20px;text-align:center;color:var(--mut);display:grid;gap:10px;justify-items:center}
+.em b{color:var(--ink);font-size:1.1rem}
+.okall .btn.o{background:none;color:var(--ink);border-color:var(--ink)}
+/* kampanya */
+.cmp{background:var(--cmb,var(--dk));color:var(--cmi,var(--dki))}
+.cmp .w{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding-block:clamp(40px,6vw,72px)}
+.cmp h2{color:inherit;font-size:clamp(1.7rem,3.6vw,3rem);max-width:700px}
+.cmp p{margin-top:12px;opacity:.85;max-width:560px}
+.cpn{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cpn code{font:700 1.1rem/1 var(--fb);letter-spacing:.12em;border:1.5px dashed currentColor;padding:14px 18px;border-radius:var(--rb)}
+.cmp .btn{background:var(--cmbt,var(--ac));border-color:var(--cmbt,var(--ac));color:var(--cmbti,var(--aci))}
+@media(max-width:760px){.cmp .w{grid-template-columns:1fr}}
+/* hikâye */
+.sto .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}
+.sto figure{margin:0;aspect-ratio:4/4.4;overflow:hidden;border-radius:var(--r)}
+.sto figure img{width:100%;height:100%;object-fit:cover}
+.sto h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-top:14px}
+.sto p{margin-top:16px;color:var(--mut);font-size:1.04rem;max-width:520px}
+.sto blockquote{margin:24px 0 0;padding-left:16px;border-left:2px solid var(--ac);font-family:var(--fd);font-size:1.15rem}
+@media(max-width:860px){.sto .w{grid-template-columns:1fr}}
+/* avantajlar */
+.prk{border-block:1px solid var(--ln)}
+.prk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.prk li{display:flex;gap:14px;padding:28px 22px;align-items:flex-start}
+.prk li+li{border-left:1px solid var(--ln)}
+.prk svg{width:26px;height:26px;color:var(--ac);margin-top:2px}
+.prk h3{font:600 .98rem/1.3 var(--fb);letter-spacing:0;text-transform:none}
+.prk p{font-size:.86rem;color:var(--mut);margin-top:4px}
+@media(max-width:900px){.prk ul{grid-template-columns:1fr 1fr}.prk li:nth-child(3){border-left:0}.prk li:nth-child(n+3){border-top:1px solid var(--ln)}}
+@media(max-width:520px){.prk li{padding:20px 12px;flex-direction:column;gap:8px}}
+/* yorumlar */
+.rvw .g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rvw article{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
+.rvw blockquote{margin:0;font-size:1rem}
+.rvw .rf{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--mut);margin-top:auto;gap:10px}
+.rvw .rf b{color:var(--ink)}
+.rsum{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--mut)}.rsum b{font:700 1.6rem/1 var(--fd);color:var(--ink)}
+@media(max-width:900px){.rvw .g{grid-template-columns:1fr;}.rvw article:nth-child(n+3){display:none}}
+/* sss */
+.faq .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 34px 20px 0;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 20px;color:var(--mut)}
+@media(max-width:860px){.faq .w{grid-template-columns:1fr}}
+/* alt bilgi */
+.ft{background:var(--fbg,var(--dk));color:var(--fi,var(--dki));padding:clamp(48px,6vw,80px) 0 0;font-size:.92rem}
+.ft a{text-decoration:none;opacity:.82}.ft a:hover{opacity:1;text-decoration:underline}
+.ftg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px}
+.ft h4{font:600 .78rem/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;color:inherit;opacity:.7}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ft li:empty{display:none}
+.ft .lg{color:inherit}.ft .lg .ln{font-size:1.4rem}
+.ft p{opacity:.8;margin-top:14px;max-width:320px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pay span{border:1px solid currentColor;opacity:.6;border-radius:6px;padding:5px 9px;font-size:.74rem;font-weight:600}
+.fb2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(127,127,127,.3);margin-top:44px;padding:20px 0 calc(20px + var(--mbh,0px));font-size:.82rem;opacity:.75}
+.ft .spx-fl{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 0;font-size:.85rem}
+@media(max-width:860px){.ftg{grid-template-columns:1fr 1fr}.ftg>div:first-child{grid-column:1/-1}}
+/* mobil alt çubuk */
+.mb{display:none}
+@media(max-width:760px){:root{--mbh:64px}
+ .mb{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);height:calc(64px + env(safe-area-inset-bottom))}
+ .mb a,.mb button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.68rem;font-weight:500;text-decoration:none;background:none;border:0;color:var(--ink);cursor:pointer;padding:0}
+ .mb svg{width:22px;height:22px}.mb [data-cc]{top:5px;right:calc(50% - 22px)}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.spx-fab{display:none!important}}
+/* görünümler */
+.es-hid{display:none!important}
+.es-view{min-height:60vh;padding-bottom:clamp(40px,6vw,90px)}
+.cr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.83rem;color:var(--mut);padding:20px 0}
+.cr a{text-decoration:none}.cr a:hover{color:var(--ink)}.cr b{color:var(--ink);font-weight:500}
+.lv{display:grid;grid-template-columns:250px 1fr;gap:clamp(24px,3vw,44px);align-items:start}
+.lv1 .lt,.lt{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.lt h1{font-size:clamp(1.7rem,3vw,2.5rem)}.lt small{color:var(--mut)}
+.lc{display:flex;gap:10px;align-items:center}
+.lc label.so{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--mut)}
+.lc select{height:42px;border:1px solid var(--ln);border-radius:var(--rb);padding:0 12px;background:var(--card);color:var(--ink)}
+.fbtn{display:none;min-height:42px;padding:0 16px;position:relative}.fbtn[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:10px;background:var(--ac);color:var(--aci);font-size:.7rem;display:grid;place-items:center}
+.flt{position:sticky;top:96px;display:grid;gap:4px}
+.fh{display:none}
+.fg{border-bottom:1px solid var(--ln);padding:16px 0}
+.fg h4{font:600 .82rem/1 var(--fb);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;color:var(--ink)}
+.ck{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-size:.93rem}
+.ck input{width:18px;height:18px;accent-color:var(--ink);margin:0;flex:none}
+.ck small{margin-left:auto;color:var(--mut)}
+.fp{display:flex;align-items:center;gap:8px}.fp input{width:100%;height:40px;border:1px solid var(--ln);border-radius:var(--rb);padding:0 10px;background:var(--card);min-width:0}
+.fq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fq button{border:1px solid var(--ln);background:none;border-radius:var(--rf,999px);padding:6px 10px;font-size:.78rem;cursor:pointer}
+.fgo{display:none}
+.chp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chp:empty{display:none}
+.chp button{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--sf);border-radius:var(--rf,999px);padding:7px 10px 7px 13px;font-size:.82rem;cursor:pointer}.chp svg{width:14px;height:14px}
+.chp .cl{background:none;text-decoration:underline}
+@media(max-width:900px){.lv{grid-template-columns:1fr}.fbtn{display:inline-flex}
+ .flt{position:fixed;inset:auto 0 0 0;top:auto;max-height:86vh;overflow:auto;background:var(--bg);z-index:90;padding:0 20px 20px;border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .3s;box-shadow:0 -20px 50px -20px rgba(0,0,0,.4)}
+ body.fo .flt{transform:none}.fh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding:16px 0;border-bottom:1px solid var(--ln);z-index:1}
+ .fgo{display:flex;margin-top:16px;width:100%}.ib{border:0;background:none;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}}
+/* ürün detayı */
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:14px;position:sticky;top:96px}.gal.g1{grid-template-columns:1fr}.gal.g1 .gm{grid-column:1}
+.gm{position:relative;grid-column:2;grid-row:1;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:var(--pib,var(--sf))}
+.gm img{width:100%;height:100%;object-fit:var(--pfit,cover);transition:transform .35s}
+.gt{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:10px}
+.gt button{padding:0;border:1.5px solid transparent;border-radius:calc(var(--r)*.6);overflow:hidden;aspect-ratio:4/5;cursor:pointer;background:var(--pib,var(--sf))}
+.gt button.on{border-color:var(--ink)}
+.gt img{width:100%;height:100%;object-fit:var(--pfit,cover)}
+.inf h1{font-size:clamp(1.7rem,3vw,2.5rem);margin:8px 0 10px}
+.inf .prt{font-size:.88rem;margin-bottom:16px}.inf .prt span{color:var(--ink);font-weight:600}
+.pp-l b{font-size:1.65rem}.pp-l s{font-size:1.05rem}.pp-l em{font-style:normal;font-size:.82rem;font-weight:600;color:var(--sale,var(--ac));background:color-mix(in srgb,var(--sale,var(--ac)) 12%,transparent);padding:4px 8px;border-radius:4px}
+.ps{margin-top:12px;color:var(--mut)}
+.op{margin-top:22px;border-radius:var(--rb)}
+.op.er .ol{color:#c0392b}.op.er .ov button{border-color:#e3a19a}
+.ol{font-size:.9rem;margin-bottom:10px;display:flex;gap:6px;align-items:baseline}.ol span{color:var(--mut)}
+.sg{margin-left:auto;font-size:.82rem;color:var(--mut)}
+.ov{display:flex;flex-wrap:wrap;gap:8px}
+.ov button{min-width:52px;height:44px;padding:0 14px;border:1px solid var(--ln);background:var(--card);border-radius:var(--rb);cursor:pointer;font-size:.9rem}
+.ov button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.ov.sw button{min-width:0;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
+.ov.sw i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ov.sw button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink);border-color:transparent}
+.stk{margin-top:18px;font-size:.88rem;display:flex;align-items:center;gap:8px}
+.stk::before{content:"";width:8px;height:8px;border-radius:50%;background:#2f9e5b}.stk.s1::before{background:#e08a1f}.stk.s0::before{background:#b3b3b3}
+.buy{display:flex;gap:10px;margin-top:16px}
+.qt{display:flex;align-items:center;border:1px solid var(--ln);border-radius:var(--rb);height:52px}
+.qt button{width:42px;height:100%;border:0;background:none;cursor:pointer;font-size:1.2rem}.qt span{min-width:28px;text-align:center;font-weight:600}
+.add{flex:1;min-height:52px}
+.fvb{position:static;width:52px;height:52px;border:1px solid var(--ln);box-shadow:none;border-radius:var(--rb);background:none}
+.now{width:100%;margin-top:10px;min-height:52px}
+.oe{color:#c0392b;font-size:.88rem;margin-top:8px;min-height:1em}
+.dlv{list-style:none;margin:22px 0 0;padding:0;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.dlv li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-size:.88rem}.dlv li+li{border-top:1px solid var(--ln)}
+.dlv svg{color:var(--ink);margin-top:1px}
+.tbs{margin-top:clamp(40px,6vw,80px)}
+.tl{display:flex;gap:28px;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+.tl button{background:none;border:0;padding:14px 0;font-weight:600;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tl button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.tp{display:none;padding:26px 0;max-width:820px;color:var(--mut)}.tp.on{display:block}.tp p+p{margin-top:12px}
+.ul{margin:16px 0 0;padding-left:20px;display:grid;gap:6px}
+.spt{width:100%;border-collapse:collapse;font-size:.92rem}.spt th,.spt td{text-align:left;padding:12px 0;border-bottom:1px solid var(--ln)}.spt th{width:38%;font-weight:500;color:var(--ink)}
+.rvs{display:grid;grid-template-columns:200px 1fr;gap:30px}
+.rvt{display:grid;gap:6px;align-content:start}.rvt b{font:700 2.6rem/1 var(--fd);color:var(--ink)}
+.rv{border-bottom:1px solid var(--ln);padding:0 0 18px;margin-bottom:18px}.rv div{display:flex;justify-content:space-between}.rv p{margin:10px 0 8px;color:var(--ink)}.rv b{color:var(--ink);font-weight:600;font-size:.9rem}.rv small{font-size:.8rem}
+.rl{margin-top:clamp(40px,6vw,72px)}.rl h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.sbb{display:none}
+@media(max-width:900px){.pd{grid-template-columns:1fr}.gal{position:static;grid-template-columns:1fr}.gm{grid-column:1}.gt{grid-column:1;grid-row:2;flex-direction:row}.gt button{width:68px}.rvs{grid-template-columns:1fr}}
+@media(max-width:760px){body.es-pd .sbb{display:flex;position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:55;background:var(--bg);border-top:1px solid var(--ln);padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}
+ .sbb div{display:grid;min-width:0}.sbb small{font-size:.75rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbb .btn{min-height:46px;padding:0 20px}
+ body.es-pd .es-view{padding-bottom:90px}}
+/* sepet */
+.cv,.cog{display:grid;grid-template-columns:1fr 380px;gap:clamp(24px,4vw,56px);align-items:start}
+.cv h1,.dn h1,.ce h1{font-size:clamp(1.8rem,3vw,2.5rem)}.cv h1 small{font:400 .95rem var(--fb);color:var(--mut);letter-spacing:0;text-transform:none}
+.fsb{margin:20px 0 8px;background:var(--sf);border-radius:var(--r);padding:16px 18px;font-size:.9rem}
+.fsb p{display:flex;align-items:center;gap:8px}.fsb.ok svg{color:#2f9e5b}
+.bar{height:6px;border-radius:3px;background:var(--ln);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .4s}
+.cls{list-style:none;margin:10px 0 0;padding:0}
+.ci{display:grid;grid-template-columns:104px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--ln);align-items:start}
+.cim{aspect-ratio:4/5;border-radius:calc(var(--r)*.7);overflow:hidden;background:var(--pib,var(--sf))}.cim img{width:100%;height:100%;object-fit:var(--pfit,cover)}
+.cin{display:grid;gap:4px}.cin a{text-decoration:none}.cin small{color:var(--mut);font-size:.84rem}
+.cia{display:flex;gap:18px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.qt-s{height:40px}.qt-s button{width:36px}
+.ct{font-size:1.02rem}
+.bk{margin-top:20px}
+.cs{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:24px;position:sticky;top:96px}
+.cs h2{font-size:1.3rem;margin-bottom:16px}.cs h2 small{font:400 .85rem var(--fb);color:var(--mut);letter-spacing:0;text-transform:none}
+.sum{display:grid;gap:12px;font-size:.93rem}.sum div{display:flex;justify-content:space-between;gap:10px}.sum span{color:var(--mut)}
+.sum .dc b{color:#2f9e5b}.gt2{border-top:1px solid var(--ln);padding-top:14px;margin-top:4px}.gt2 span{color:var(--ink)!important;font-weight:600}.gt2 b{font-size:1.3rem}
+.sum>small{color:var(--mut);font-size:.78rem}
+.cpf{margin-top:20px;display:grid;gap:8px}.cpf label{font-size:.85rem;font-weight:600}
+.cpf div{display:flex;gap:8px}.cpf input{flex:1;min-width:0;height:46px;border:1px solid var(--ln);border-radius:var(--rb);padding:0 12px;background:var(--bg);text-transform:uppercase}
+.cpf .btn-o{min-height:46px;padding:0 16px}.cpf p{font-size:.82rem;color:#2f9e5b;min-height:1em}.cpf p.er{color:#c0392b}
+.bl{width:100%;margin-top:16px;min-height:54px}
+.tr2{list-style:none;padding:0;margin:16px 0 0;display:flex;gap:18px;justify-content:center;font-size:.8rem;color:var(--mut)}.tr2 li{display:flex;gap:6px;align-items:center}.tr2 svg{width:16px;height:16px}
+.ce{text-align:center;padding:clamp(40px,8vw,100px) 0;display:grid;justify-items:center;gap:14px}.ce p{color:var(--mut);max-width:420px}
+.ei{width:84px;height:84px;border-radius:50%;background:var(--sf);display:grid;place-items:center}.ei svg{width:36px;height:36px}
+@media(max-width:900px){.cv,.cog{grid-template-columns:1fr}.cs{position:static}.ci{grid-template-columns:84px 1fr;gap:14px}.ct{grid-column:2}}
+/* ödeme */
+.stp{list-style:none;padding:0;margin:4px 0 30px;display:flex;gap:6px;counter-reset:s}
+.stp li{flex:1;display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--mut);padding-bottom:12px;border-bottom:2px solid var(--ln)}
+.stp i{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:.8rem;flex:none}.stp i svg{width:15px;height:15px}
+.stp li.on{color:var(--ink);border-color:var(--ink);font-weight:600}.stp li.on i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stp li.ok{color:var(--ink);border-color:var(--ac)}.stp li.ok i{background:var(--ac);border-color:var(--ac);color:var(--aci)}
+@media(max-width:600px){.stp span{display:none}.stp li{justify-content:center}}
+.cof h2{font-size:1.4rem;margin-bottom:18px}
+.fgr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fl{display:grid;gap:6px}.fw{grid-column:1/-1}
+.fl label{font-size:.85rem;font-weight:600}.fl label i{color:var(--sale,var(--ac));font-style:normal}
+.fl input,.fl textarea{border:1px solid var(--ln);border-radius:var(--rb);padding:12px 14px;background:var(--card);min-height:48px;resize:vertical}
+.fl .er,.fl input.er,.fl textarea.er{border-color:#c0392b;background:#fff6f5}
+.nv{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.rd{display:grid;gap:10px;margin-bottom:20px}
+.ro{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--ln);border-radius:var(--r);cursor:pointer;background:var(--card)}
+.ro.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ro input{width:20px;height:20px;accent-color:var(--ink);margin:0;flex:none}.ro span{display:grid;gap:2px;flex:1}.ro small{color:var(--mut);font-size:.83rem}.ro em{font-style:normal;font-weight:600;font-size:.9rem}
+.adr{background:var(--sf);border-radius:var(--r);padding:16px 18px;font-size:.9rem;display:grid;gap:4px;justify-items:start}.adr small{color:var(--mut)}
+.ck-l{align-items:flex-start;font-size:.88rem;margin-top:16px}.ck-l input{margin-top:2px}
+.mls{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px}
+.mls li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;font-size:.88rem}
+.mls li span:nth-child(2){display:grid}.mls small{color:var(--mut)}
+.mi{position:relative;width:56px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--pib,var(--sf))}.mi img{width:100%;height:100%;object-fit:var(--pfit,cover)}
+.mi i{position:absolute;top:3px;right:3px;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:var(--bg);font:700 .7rem/20px var(--fb);text-align:center;font-style:normal}
+@media(max-width:600px){.fgr{grid-template-columns:1fr}.nv{flex-direction:column-reverse;align-items:stretch}.nv .btn{width:100%}}
+.dn{text-align:center;display:grid;justify-items:center;gap:14px;padding:clamp(30px,6vw,70px) 0;max-width:640px}
+.dni{width:76px;height:76px;border-radius:50%;background:#2f9e5b;color:#fff;display:grid;place-items:center}.dni svg{width:38px;height:38px;stroke-width:2.2}
+.dn>p{color:var(--mut)}.no{font:700 1.4rem/1 var(--fb);letter-spacing:.08em;border:1px dashed var(--ln);padding:14px 20px;border-radius:var(--rb)}
+.dm{background:var(--sf);padding:10px 14px;border-radius:var(--rb);font-size:.85rem}
+.tlm{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;text-align:left}
+.tlm li{border-top:3px solid var(--ln);padding-top:10px;display:grid;gap:2px;font-size:.85rem}.tlm li.on{border-color:#2f9e5b}.tlm small{color:var(--mut);font-size:.78rem}
+.dsm{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.dsm div{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:14px;display:grid;gap:4px;text-align:left}.dsm span{font-size:.8rem;color:var(--mut)}
+@media(max-width:600px){.tlm{grid-template-columns:1fr 1fr}}
+#es-toast{position:fixed;left:50%;bottom:calc(24px + var(--mbh,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:var(--rb);display:flex;gap:16px;align-items:center;font-size:.9rem;z-index:100;transition:opacity .25s,transform .25s;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
+#es-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#es-toast a{color:inherit;font-weight:700}
+body.es-pd #es-toast{bottom:calc(96px + var(--mbh,0px))}
+#es-view h1:focus,#es-view [tabindex="-1"]:focus{outline:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ann{background:#173b26;color:#f3f1ea}.hrt h1 em{font-style:normal;color:var(--ac)}.hr .hri{aspect-ratio:4/3.4;min-height:0}.hr .hri img{border-radius:var(--r)}.kt a{aspect-ratio:auto;background:var(--sf)}.kt img{aspect-ratio:1/1;height:auto}.kt span{position:static;background:none;color:var(--ink);padding:12px 14px}.kt h3{color:var(--ink);font-size:1.05rem}.kt small{color:var(--mut)}.cmp{background:#173b26;color:#f3f1ea}.cmp .btn{background:var(--ac);border-color:var(--ac)}.prk{background:var(--sf)}</style></head><body id="top" class="es es-taze"><div class="ed" data-nm="Duyuru çubuğu"><div class="ann"><div class="w"><p>750 TL üzeri teslimat ücretsiz</p><p>Kadıköy, Ataşehir ve Üsküdar’a 2 saatte</p><p>Kapıda kartla ödeme</p></div></div></div><div class="ed" data-nm="Menü"><header class="hd"><div class="w"><button type="button" class="hi mnb" data-menu aria-label="Menüyü aç" aria-expanded="false" aria-controls="mm"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><a class="lg" href="/"><span class="lm">T</span><span class="ln">Taze Market</span></a><nav class="cn" aria-label="Kategoriler"><a href="#urunler">Tüm ürünler</a><a href="#urunler/meyve-ve-sebze">Meyve ve sebze</a><a href="#urunler/kahvaltilik">Kahvaltılık</a><a href="#urunler/zeytin-ve-peynir">Zeytin ve peynir</a><a href="#urunler/ekmek-ve-firin">Ekmek ve fırın</a></nav><div class="ha"><form id="hsq" class="hsq" role="search"><input type="search" name="q" placeholder="Ürün ara" aria-label="Ürün ara" autocomplete="off"><button type="submit" aria-label="Ara"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></form><button type="button" class="hi hi-s" data-search aria-label="Arama"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><a class="hi hi-a" href="/hesabim" aria-label="Hesabım"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2"/></svg></a><a class="hi hi-a" href="#favoriler" aria-label="Favorilerim"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a><a class="hi" href="#sepet" data-cart aria-label="Sepetim"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i data-cc>0</i></a></div></div></header></div><div class="ed" data-nm="Mobil menü"><div class="pm" id="mm" aria-hidden="true"><div class="pmi"><div class="pmh"><a class="lg" href="/"><span class="lm">T</span><span class="ln">Taze Market</span></a><button type="button" class="hi" data-mx aria-label="Menüyü kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="dl"><a href="#urunler">Tüm ürünler</a><a href="#urunler/meyve-ve-sebze">Meyve ve sebze</a><a href="#urunler/kahvaltilik">Kahvaltılık</a><a href="#urunler/zeytin-ve-peynir">Zeytin ve peynir</a><a href="#urunler/ekmek-ve-firin">Ekmek ve fırın</a><a href="#favoriler">Favorilerim</a><a href="#sss">Sık sorulanlar</a></div><div class="pmf"><span>750 TL üzeri teslimat ücretsiz</span><span>Her gün 09.00–21.00</span></div></div></div></div><div class="ed" data-nm="Ana görsel"><section class="hr hr-split"><div class="w hrg"><div class="hrt"><span class="ey">Mahallenizin marketi, kapınızda</span><h1>Sabah haldeydi, öğlen <em>sofranızda</em>.</h1><p>Meyve, sebze, kahvaltılık ve fırın ürünlerini kendi kuryemizle 2 saat içinde getiriyoruz. Ürünleri sizin için tek tek seçiyoruz.</p><div class="hra"><a class="btn" href="#urunler">Alışverişe başla</a><a class="btn-o" href="#urunler/meyve-ve-sebze">Meyve ve sebze</a></div><ul class="hrf"><li><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>750 TL üzeri teslimat ücretsiz</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>2 saatte teslimat</span></li><li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg><span>Kapıda kartla ödeme</span></li></ul></div><figure class="hri"><img src="https://images.pexels.com/photos/8900041/pexels-photo-8900041.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Taze Market" fetchpriority="high"><div class="hrtag"><b>Bugün 20.00’ye kadar</b><span>Verdiğiniz sipariş 2 saat içinde kapınızda</span></div></figure></div></section></div><div class="ed" data-nm="Kategoriler"><section class="sec" data-shop><div class="w"><div class="sh"><div><h2>Kategoriler</h2></div><a class="lk" href="#urunler">Tüm ürünler</a></div><div class="kt"><a href="#urunler/meyve-ve-sebze"><img src="https://images.pexels.com/photos/15279910/pexels-photo-15279910.jpeg?auto=compress&cs=tinysrgb&w=700" alt="" loading="lazy"><span><h3>Meyve ve sebze</h3><small>6 ürün</small></span></a><a href="#urunler/kahvaltilik"><img src="https://images.pexels.com/photos/40537794/pexels-photo-40537794.jpeg?auto=compress&cs=tinysrgb&w=700" alt="" loading="lazy"><span><h3>Kahvaltılık</h3><small>4 ürün</small></span></a><a href="#urunler/zeytin-ve-peynir"><img src="https://images.pexels.com/photos/4096837/pexels-photo-4096837.jpeg?auto=compress&cs=tinysrgb&w=700" alt="" loading="lazy"><span><h3>Zeytin ve peynir</h3><small>3 ürün</small></span></a><a href="#urunler/ekmek-ve-firin"><img src="https://images.pexels.com/photos/20717982/pexels-photo-20717982.jpeg?auto=compress&cs=tinysrgb&w=700" alt="" loading="lazy"><span><h3>Ekmek ve fırın</h3><small>2 ürün</small></span></a></div></div></section></div><div class="ed" data-nm="Ürünler"><section class="sec" id="urunler" style="padding-top:0"><div class="w"><div class="sh"><div><h2>Öne çıkanlar</h2><p>Bu hafta en çok bakılan ve yeni gelen ürünler.</p></div><div class="tabs" role="tablist"><button type="button" role="tab" class="on" aria-selected="true" data-tab="one">Öne çıkanlar</button><button type="button" role="tab" aria-selected="false" data-tab="yeni">Yeni</button><button type="button" role="tab" aria-selected="false" data-tab="ind">İndirimde</button></div></div><div class="pg" id="pg" data-n="8"></div></div></section></div><div class="ed" data-nm="Kampanya"><section class="cmp" data-shop><div class="w"><div><h2>İlk siparişe 100 TL indirim</h2><p>HOSGELDIN10 kodunu sepette yazın, ilk siparişinizde %10 indirim kazanın.</p></div><div class="cpn"><code>HOSGELDIN10</code><a class="btn" href="#urunler">Alışverişe başla</a></div></div></section></div><div class="ed" data-nm="Hikâye"><section class="sec sto"><div class="w"><figure><img src="https://images.pexels.com/photos/18947040/pexels-photo-18947040.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="" loading="lazy"></figure><div><span class="ey">Hakkımızda</span><h2>Yirmi yıldır aynı köşedeyiz</h2><p>Taze Market 2006’dan beri Moda’da hizmet veriyor. Sebze ve meyveyi her sabah halden kendimiz seçiyor, ekmeği mahalle fırınından, peyniri ve zeytini yıllardır çalıştığımız üreticilerden alıyoruz. Online siparişleri de dükkândaki ekip hazırlıyor.</p><blockquote>Domatesi elinizle seçer gibi seçiyoruz; beğenmezseniz kurye geri getirir.</blockquote></div></div></section></div><div class="ed" data-nm="Avantajlar"><section class="prk"><div class="w"><ul><li><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><div><h3>750 TL üzeri teslimat ücretsiz</h3><p>Altındaki siparişlerde teslimat 39 TL.</p></div></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><h3>2 saatte kapınızda</h3><p>Hafta içi ve hafta sonu 09.00–21.00 arası.</p></div></li><li><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/></svg><div><h3>Tek tek seçilmiş ürünler</h3><p>Meyve ve sebzeyi siparişinize göre seçiyoruz.</p></div></li><li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg><div><h3>Kapıda ödeme</h3><p>Nakit ya da kartla, ek ücret yok.</p></div></li></ul></div></section></div><div class="ed" data-nm="Yorumlar"><section class="sec rvw"><div class="w"><div class="sh"><div><h2>Müşterilerimiz ne diyor?</h2></div><div class="rsum"><b>4,7</b><span class="sr" aria-label="5 üzerinden 5 puan"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>Doğrulanmış alışverişlerden</span></div></div><div class="g"><article><span class="sr" aria-label="5 üzerinden 5 puan"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><blockquote><p>Domatesler gerçekten kokuyor. Kurye bir saatte geldi.</p></blockquote><div class="rf"><b>Selin A.</b><span>Kadıköy</span></div></article><article><span class="sr" aria-label="5 üzerinden 5 puan"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><blockquote><p>Yumurtalar ve ekmek sabah taze geliyor, haftalık alışverişi buradan yapıyorum.</p></blockquote><div class="rf"><b>Murat K.</b><span>Ataşehir</span></div></article><article><span class="sr" aria-label="5 üzerinden 4 puan"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><blockquote><p>Bir kez mandalina eksik geldi, aynı gün getirdiler.</p></blockquote><div class="rf"><b>Deniz T.</b><span>Üsküdar</span></div></article></div></div></section></div><div class="ed" data-nm="Sık sorulanlar"><section class="sec faq" id="sss" style="padding-top:0"><div class="w"><div class="sh" style="display:block"><h2>Sık sorulanlar</h2><p>Teslimat, tartılı ürünler ve ödeme hakkında merak edilenler.</p></div><div><details><summary>Hangi semtlere teslimat yapıyorsunuz?</summary><p>Kadıköy, Ataşehir ve Üsküdar’ın tamamına teslimat yapıyoruz. Adresinizi ödeme adımında yazdığınızda teslimat yapılıp yapılmadığını görürsünüz.</p></details><details><summary>Sipariş ne zaman gelir?</summary><p>Saat 20.00’ye kadar verilen siparişler 2 saat içinde gelir. İsterseniz ödeme adımında bir saat aralığı seçebilirsiniz.</p></details><details><summary>Tartılı ürünlerde fiyat değişir mi?</summary><p>Meyve ve sebzede tartım birkaç gram farklı olabilir. Fark çıkarsa kapıda değil, kartınızdan çekilen tutarda düzeltilir.</p></details><details><summary>Beğenmediğim ürünü ne yapabilirim?</summary><p>Teslimatta kuryeye geri verin ya da aynı gün bize yazın. Ürünü yeniler ya da ücretini iade ederiz.</p></details></div></div></section></div><div class="ed" data-nm="Alt bilgi"><footer class="ft"><div class="w"><div class="ftg"><div><a class="lg" href="/"><span class="lm">T</span><span class="ln">Taze Market</span></a><p>Meyve, sebze, kahvaltılık ve fırın ürünlerini kendi kuryemizle 2 saat içinde getiriyoruz. Ürünleri sizin için tek tek seçiyoruz.</p><div class="pay"><span>Kapıda ödeme</span><span>Havale / EFT</span><span>Kredi kartı</span></div></div><div><h4>Alışveriş</h4><ul><li><a href="#urunler">Tüm ürünler</a></li><li><a href="#urunler/meyve-ve-sebze">Meyve ve sebze</a></li><li><a href="#urunler/kahvaltilik">Kahvaltılık</a></li><li><a href="#urunler/zeytin-ve-peynir">Zeytin ve peynir</a></li><li><a href="#urunler/ekmek-ve-firin">Ekmek ve fırın</a></li></ul></div><div><h4>Yardım</h4><ul><li><a href="#sss">Sık sorulanlar</a></li><li><a href="#sepet">Sepetim</a></li><li><a href="#favoriler">Favorilerim</a></li></ul></div><div><h4>Mağaza</h4><ul><li>Atatürk Cad. No:12, Kadıköy</li><li>Her gün 09.00–21.00</li><li>750 TL üzeri teslimat ücretsiz</li><li>Beğenmediğiniz ürünü kuryeye geri verin</li></ul></div></div><div class="fb2"><span>© 2026 Taze Market · Bu site OnlineKaydet ile yayınlanır</span><span>Fiyatlara KDV dahildir.</span></div></div></footer></div><div class="ed" data-nm="Mobil bar"><nav class="mb mb2" id="mb2-bar" aria-label="Alt menü"><a href="#top"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Ana sayfa</span></a><a href="#urunler"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg><span>Ürünler</span></a><button type="button" data-search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Ara</span></button><a href="#favoriler"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoriler</span></a><a href="#sepet" data-cart><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Sepet</span><i data-cc>0</i></a></nav></div><script>window.__SHOP=[["TA-101","Salkım domates","","Meyve ve sebze",54,2,"https://images.pexels.com/photos/11895396/pexels-photo-11895396.jpeg?auto=compress&cs=tinysrgb&w=900","taze1","taze1",0,1],["TA-102","Kapya biber","","Meyve ve sebze",46,2,"https://images.pexels.com/photos/38285922/pexels-photo-38285922.jpeg?auto=compress&cs=tinysrgb&w=900","taze2","taze2",59,0],["TA-103","Yeşil ve sarı dolmalık biber","","Meyve ve sebze",42,2,"https://images.pexels.com/photos/10847032/pexels-photo-10847032.jpeg?auto=compress&cs=tinysrgb&w=900","taze3","taze3",0,0],["TA-104","Bahçe sepeti: domates, biber, patlıcan","","Meyve ve sebze",149,2,"https://images.pexels.com/photos/19534771/pexels-photo-19534771.jpeg?auto=compress&cs=tinysrgb&w=900","taze4","taze4",0,0],["TA-105","Mevsim meyve sepeti","","Meyve ve sebze",189,2,"https://images.pexels.com/photos/37022356/pexels-photo-37022356.jpeg?auto=compress&cs=tinysrgb&w=900","taze5","taze5",219,0],["TA-106","Mandalina ve portakal","","Meyve ve sebze",89,2,"https://images.pexels.com/photos/15626438/pexels-photo-15626438.jpeg?auto=compress&cs=tinysrgb&w=900","taze6","taze6",0,1],["TA-107","Gezen tavuk yumurtası","","Kahvaltılık",135,2,"https://images.pexels.com/photos/40537794/pexels-photo-40537794.jpeg?auto=compress&cs=tinysrgb&w=900","taze7","taze7",0,0],["TA-108","Organik yumurta","","Kahvaltılık",119,2,"https://images.pexels.com/photos/31679608/pexels-photo-31679608.jpeg?auto=compress&cs=tinysrgb&w=900","taze8","taze8",0,0],["TA-109","Günlük süt, cam şişede","","Kahvaltılık",64,2,"https://images.pexels.com/photos/5946724/pexels-photo-5946724.jpeg?auto=compress&cs=tinysrgb&w=900","taze9","taze9",0,0],["TA-110","Tereyağı","","Kahvaltılık",149,2,"https://images.pexels.com/photos/8188934/pexels-photo-8188934.jpeg?auto=compress&cs=tinysrgb&w=900","taze10","taze10",0,0],["TA-111","Siyah zeytin","","Zeytin ve peynir",129,2,"https://images.pexels.com/photos/4096837/pexels-photo-4096837.jpeg?auto=compress&cs=tinysrgb&w=900","taze11","taze11",149,0],["TA-112","Yeşil kırma zeytin","","Zeytin ve peynir",109,2,"https://images.pexels.com/photos/12474258/pexels-photo-12474258.jpeg?auto=compress&cs=tinysrgb&w=900","taze12","taze12",0,0],["TA-113","Klasik beyaz peynir","","Zeytin ve peynir",219,2,"https://images.pexels.com/photos/6128854/pexels-photo-6128854.jpeg?auto=compress&cs=tinysrgb&w=900","taze13","taze13",0,0],["TA-114","Köy ekmeği","","Ekmek ve fırın",45,2,"https://images.pexels.com/photos/20717982/pexels-photo-20717982.jpeg?auto=compress&cs=tinysrgb&w=900","taze14","taze14",0,0],["TA-115","Susamlı sandviç ekmeği","","Ekmek ve fırın",55,2,"https://images.pexels.com/photos/36241607/pexels-photo-36241607.jpeg?auto=compress&cs=tinysrgb&w=900","taze15","taze15",0,0]];
+window.__ESX={"key":"taze","brand":"Taze Market","home":"#","free":750,"fee":39,"fast":29,"cod":0,"cp":{"HOSGELDIN10":10},"size":"","p":{"taze1":{"d":"Dalında olgunlaşmış, sulu salkım domates. Salata ve kahvaltı için her sabah halden alıyoruz.","s":"1 kg · Antalya","r":4.7,"rc":49,"pos":"50% 50%","sp":[["Miktar","1 kg"],["Menşei","Antalya"],["Kategori","Meyve ve sebze"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"],"o":[{"n":"Miktar","v":["500 g","1 kg","2 kg"]}],"t":"Çok satan","f":1},"taze2":{"d":"Etli, tatlı kapya biber. Közlemek ve dolma için ideal.","s":"500 g · Bursa","r":4.9,"rc":86,"pos":"50% 50%","sp":[["Miktar","500 g"],["Menşei","Bursa"],["Kategori","Meyve ve sebze"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]},"taze3":{"d":"Kalın etli dolmalık biber; dolma, sote ve fırın yemekleri için.","s":"500 g · Antalya","r":4.6,"rc":123,"pos":"50% 50%","sp":[["Miktar","500 g"],["Menşei","Antalya"],["Kategori","Meyve ve sebze"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]},"taze4":{"d":"Haftalık yemekler için domates, sivri biber ve patlıcandan oluşan karışık sepet.","s":"3 kg · karışık","r":4.8,"rc":160,"pos":"50% 50%","sp":[["Miktar","3 kg"],["Menşei","karışık"],["Kategori","Meyve ve sebze"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"],"t":"Yeni","f":1},"taze5":{"d":"Nar, elma, portakal ve greyfurttan oluşan mevsim sepeti. Ürünler mevsime göre değişir.","s":"3 kg · nar, elma, portakal","r":4.5,"rc":17,"pos":"50% 50%","sp":[["Miktar","3 kg"],["Menşei","nar, elma, portakal"],["Kategori","Meyve ve sebze"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]},"taze6":{"d":"Bol sulu Mersin mandalinası ve sıkmalık portakal.","s":"2 kg · Mersin","r":4.7,"rc":54,"pos":"50% 50%","sp":[["Miktar","2 kg"],["Menşei","Mersin"],["Kategori","Meyve ve sebze"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"],"o":[{"n":"Miktar","v":["500 g","1 kg","2 kg"]}]},"taze7":{"d":"Köy tipi çiftlikten haftada iki kez gelen, kahverengi kabuklu gezen tavuk yumurtası.","s":"15’li · L boy","r":4.9,"rc":91,"pos":"50% 50%","sp":[["Miktar","15’li"],["Menşei","L boy"],["Kategori","Kahvaltılık"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"],"t":"Çok satan","f":1},"taze8":{"d":"Organik sertifikalı çiftlikten, kâğıt viyolde.","s":"10’lu · M boy","r":4.6,"rc":128,"pos":"50% 50%","sp":[["Miktar","10’lu"],["Menşei","M boy"],["Kategori","Kahvaltılık"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]},"taze9":{"d":"Her sabah sağılan, pastörize günlük süt. Boş şişeyi bir sonraki siparişte kuryeye verin, depozito iade edilir.","s":"1 L · tam yağlı","r":4.8,"rc":165,"pos":"50% 50%","sp":[["Miktar","1 L"],["Menşei","tam yağlı"],["Kategori","Kahvaltılık"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"],"t":"Yeni","f":1},"taze10":{"d":"Yayık tereyağı; kahvaltıda ve yemeklerde.","s":"250 g · Trabzon","r":4.5,"rc":22,"pos":"50% 50%","sp":[["Miktar","250 g"],["Menşei","Trabzon"],["Kategori","Kahvaltılık"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]},"taze11":{"d":"Az tuzlu, yağlı sele zeytin. Açık olarak tartılır, vakumlu poşette gelir.","s":"500 g · Gemlik","r":4.7,"rc":59,"pos":"50% 50%","sp":[["Miktar","500 g"],["Menşei","Gemlik"],["Kategori","Zeytin ve peynir"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"],"t":"Çok satan","f":1},"taze12":{"d":"Limon ve zeytinyağıyla hazırlanmış kırma zeytin.","s":"500 g · Ayvalık","r":4.9,"rc":96,"pos":"50% 50%","sp":[["Miktar","500 g"],["Menşei","Ayvalık"],["Kategori","Zeytin ve peynir"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]},"taze13":{"d":"Altı ay olgunlaştırılmış, tam yağlı inek peyniri. Dilimlemeye ve ufalamaya uygun.","s":"500 g · tam yağlı","r":4.6,"rc":133,"pos":"50% 50%","sp":[["Miktar","500 g"],["Menşei","tam yağlı"],["Kategori","Zeytin ve peynir"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]},"taze14":{"d":"Mahalle fırınımızdan her sabah 07.00’de gelen ekşi mayalı köy ekmeği.","s":"750 g · ekşi mayalı","r":4.8,"rc":170,"pos":"50% 50%","sp":[["Miktar","750 g"],["Menşei","ekşi mayalı"],["Kategori","Ekmek ve fırın"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]},"taze15":{"d":"Yumuşak içli, susam ve çörekotlu küçük ekmekler.","s":"4’lü · susamlı","r":4.5,"rc":27,"pos":"50% 50%","sp":[["Miktar","4’lü"],["Menşei","susamlı"],["Kategori","Ekmek ve fırın"]],"u":["Sabah halden, aynı gün raftan","Beğenmediğiniz ürünü kuryeye geri verin","Soğuk zincirle, kendi kuryemizle teslim"]}},"rv":[["Selin A.","Kadıköy",5,"Domatesler gerçekten kokuyor. Kurye bir saatte geldi.","3 gün önce"],["Murat K.","Ataşehir",5,"Yumurtalar ve ekmek sabah taze geliyor, haftalık alışverişi buradan yapıyorum.","1 hafta önce"],["Deniz T.","Üsküdar",4,"Bir kez mandalina eksik geldi, aynı gün getirdiler.","2 hafta önce"],["Ayten G.","Kadıköy",5,"Zeytin ve peynir eskiden dükkândan aldığım gibi.","1 ay önce"],["Barış Ö.","Moda",5,"Süt şişesini geri alıp depozitoyu düşmeleri çok iyi.","5 gün önce"],["Esra N.","Ataşehir",4,"Akşam saat aralığı seçebilmek işime yarıyor.","3 hafta önce"]],"ret":"Beğenmediğiniz ürünü kuryeye geri verin","shipText":"Saat 20.00’ye kadar verilen siparişleri 2 saat içinde, kendi kuryemizle teslim ediyoruz. 750 TL üzeri siparişlerde teslimat ücretsizdir.","retText":"Gıda ürünlerinde iade alınmaz. Teslimatta bozuk ya da eksik ürün çıkarsa kuryeye geri verin ya da aynı gün bize yazın; ürünü yeniler ya da ücretini iade ederiz.","retShort":"Kuryeye iade","L":{"ready":"Bugün hazırlanır","eta":"Saat 20.00’ye kadar verilen siparişler <b>2 saat içinde<\/b> kapınızda.","std":["2 saat içinde","Siparişiniz hazırlanır hazırlanmaz yola çıkar"],"fast":["Saat aralığı seçeyim","Bugün ya da yarın, istediğiniz 1 saatlik aralıkta"]}};</script><script>(function(){'use strict';
+var W=window,doc=document,D=W.__SHOP||[],X=W.__ESX||{},LIVE=!!W.__OKLIVE,PH=X.p||{};
+var DEMO=!LIVE&&(/^\/tema-onizleme\//.test(location.pathname)||/githack|localhost|127\.0\.0\.1/.test(location.hostname)||location.protocol==='file:'),SHOPOK=LIVE||DEMO;
+function $(s,r){return(r||doc).querySelector(s)}function $$(s,r){return[].slice.call((r||doc).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tl(n){n=Math.round((+n||0)*100)/100;return n.toLocaleString('tr-TR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' TL'}
+function slug(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+var IC={heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+truck:'<svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',
+ret:'<svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></svg>',
+lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+trash:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>',
+flt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+ok:'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>',
+tag:'<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>'};
+var L=D.map(function(r,i){var x=PH[r[8]]||{};return{i:i,k:r[0]||'',n:r[1]||'',b:r[2]||'',c:r[3]||'Diğer',cs:slug(r[3]||'Diğer'),f:+r[4]||0,s:r[5]==null?2:+r[5],im:r[6]||'',sl:r[7]||'',id:String(r[8]),old:+r[9]||0,v:!!r[10]||!!(x.o&&x.o.length),x:x,et:r[11]||null}});
+function byId(id){for(var i=0;i<L.length;i++)if(L[i].id===String(id))return L[i];return null}
+function img(p,w){var u=p.im||'';return u.indexOf('images.pexels.com')>-1?u.replace(/([?&])w=\d+/,'$1w='+(w||600)):u}
+function disc(p){return p.old>p.f?Math.round((1-p.f/p.old)*100):0}
+function stars(r){var s='';for(var i=1;i<=5;i++)s+='<i class="'+(r>=i-.25?'on':(r>=i-.75?'hf':''))+'"></i>';return'<span class="sr" aria-label="5 üzerinden '+String(r).replace('.',',')+' puan">'+s+'</span>'}
+function purl(p){return LIVE&&p.sl?'/magaza/urun/'+encodeURIComponent(p.sl):'#urun/'+p.id}
+var ST;try{ST=W.localStorage;ST.setItem('es-t','1')}catch(e){ST=null}
+var MEM={};function get(k,d){try{var v=ST?JSON.parse(ST.getItem(k)):MEM[k];return v==null?d:v}catch(e){return d}}
+function put(k,v){if(ST){try{ST.setItem(k,JSON.stringify(v))}catch(e){}}else MEM[k]=v}
+var KEY=X.key||'es',CK='es-cart-'+KEY,FK='es-fav-'+KEY,RK='es-rec-'+KEY,CPK='es-cp-'+KEY;
+var FREE=+X.free||0,FEE=+X.fee||0,FAST=+X.fast||0,COD=+X.cod||0;
+function cart(){return get(CK,[]).filter(function(x){return byId(x.id)})}
+function setCart(c){put(CK,c);badge()}
+function liveCart(){return get('okcart-live',[])}
+function count(){return(LIVE?liveCart():cart()).reduce(function(a,x){return a+(+x.q||0)},0)}
+function badge(){var n=count();$$('[data-cc]').forEach(function(e){e.textContent=n;e.classList.toggle('on',n>0)})}
+function favs(){return get(FK,[])}
+function isFav(id){return favs().indexOf(String(id))>-1}
+function toggleFav(id){id=String(id);var f=favs(),i=f.indexOf(id);if(i>-1)f.splice(i,1);else f.push(id);put(FK,f);
+ $$('[data-fav="'+id+'"]').forEach(function(b){b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',String(i<0))});toast(i<0?'Favorilere eklendi':'Favorilerden çıkarıldı',i<0?['#favoriler','Favoriler']:null)}
+function toast(t,link){var d=$('#es-toast');if(!d){d=doc.createElement('div');d.id='es-toast';d.setAttribute('role','status');doc.body.appendChild(d)}
+ d.innerHTML='<span>'+esc(t)+'</span>'+(link?'<a href="'+link[0]+'">'+esc(link[1])+'</a>':'');d.className='on';clearTimeout(d._t);d._t=setTimeout(function(){d.className=''},3400)}
+function add(p,q,vk,vl){q=q||1;
+ if(LIVE){if(p.v&&p.sl){location.href='/magaza/urun/'+encodeURIComponent(p.sl);return}
+  var lc=liveCart(),f=lc.filter(function(x){return x.id===p.id&&!x.v})[0];if(f)f.q=Math.min(20,f.q+q);else lc.push({id:p.id,name:p.n,price:p.f,img:p.im,q:q,v:'',vl:'',cz:{},zk:'{}'});
+  put('okcart-live',lc);badge();toast('Sepete eklendi',['/magaza#sepet','Sepete git']);return}
+ var c=cart(),key=p.id+'|'+(vk||''),g=c.filter(function(x){return x.key===key})[0];if(g)g.q=Math.min(20,g.q+q);else c.push({key:key,id:p.id,q:q,vl:vl||''});
+ setCart(c);toast(p.n+' sepete eklendi',['#sepet','Sepete git'])}
+function card(p){var d=disc(p),f=isFav(p.id),tg='';
+ if(p.s===0)tg='<b class="bd bd-o">Tükendi</b>';else if(p.et&&p.et.length)tg='<span style="position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start">'+p.et.map(function(e){return '<b class="bd" style="position:static;background:'+esc(e[1])+';color:#fff">'+esc(e[0])+'</b>'}).join('')+'</span>';else if(d)tg='<b class="bd bd-s">%'+d+' indirim</b>';else if(p.x.t)tg='<b class="bd">'+esc(p.x.t)+'</b>';
+ return'<article class="pc'+(p.s===0?' so':'')+'"><a class="pi" href="'+purl(p)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(img(p,640))+'" alt="" loading="lazy" style="object-position:'+(p.x.pos||'50% 50%')+'">'+tg+'</a>'
+ +'<button type="button" class="fv'+(f?' on':'')+'" data-fav="'+p.id+'" aria-label="'+esc(p.n)+' favorilere ekle" aria-pressed="'+f+'">'+IC.heart+'</button>'
+ +'<div class="pb"><small class="pk">'+esc(p.b||p.c)+'</small><h3><a href="'+purl(p)+'">'+esc(p.n)+'</a></h3>'+(p.x.r?'<div class="prt">'+stars(p.x.r)+'<small>'+p.x.rc+'</small></div>':'')
+ +'<div class="pp"><b>'+tl(p.f)+'</b>'+(p.old>p.f?'<s>'+tl(p.old)+'</s>':'')+'</div>'
+ +(p.s===0?'<span class="qa qa-o">Stokta yok</span>':'<button type="button" class="qa" data-add="'+p.id+'">'+(p.v?'Seçenekleri gör':IC.bag+'<span>Sepete ekle</span>')+'</button>')+'</div></article>'}
+function cats(){var m={},o=[];L.forEach(function(p){if(!m[p.cs]){m[p.cs]={s:p.cs,l:p.c,n:0,p:p};o.push(m[p.cs])}m[p.cs].n++});return o}
+/* ---- ana sayfa vitrini ---- */
+function homeGrid(){var g=$('#pg');if(!g)return;var tab=(($('[data-tab].on')||{}).getAttribute||function(){return'one'}).call($('[data-tab].on')||{},'data-tab')||'one',a=L.slice();
+ if(tab==='yeni')a=L.filter(function(p){return/yeni/i.test(p.x.t||'')}).concat(L.slice().reverse()).filter(function(p,i,s){return s.indexOf(p)===i});
+ else if(tab==='ind')a=L.filter(function(p){return disc(p)>0});
+ else a=L.filter(function(p){return p.x.f}).concat(L).filter(function(p,i,s){return s.indexOf(p)===i});
+ g.innerHTML=a.length?a.slice(0,+(g.getAttribute('data-n')||8)).map(card).join(''):'<p class="em">Ürünlerimiz çok yakında burada.</p>';
+ var ib=$('[data-tab="ind"]');if(ib&&!L.some(function(p){return disc(p)>0}))ib.hidden=true}
+/* ---- görünüm kutusu ---- */
+var VIEW=null,KEEP=['Menü','Mobil menü','Alt bilgi','Mobil bar','Duyuru çubuğu'];
+function box(){if(VIEW&&doc.body.contains(VIEW))return VIEW;VIEW=doc.createElement('main');VIEW.id='es-view';VIEW.className='es-view';VIEW.hidden=true;
+ var ft=$('.ed[data-nm="Alt bilgi"]')||$('footer');if(ft&&ft.parentNode)ft.parentNode.insertBefore(VIEW,ft);else doc.body.appendChild(VIEW);return VIEW}
+function home(on){$$('.ed').forEach(function(e){var n=e.getAttribute('data-nm')||'';if(KEEP.indexOf(n)>-1)return;e.classList.toggle('es-hid',!on)})}
+function show(html,title){home(false);var v=box();v.hidden=false;v.innerHTML=html;doc.body.classList.add('es-r');doc.body.classList.remove('mo','so');W.scrollTo(0,0);
+ if(title)doc.title=title+' · '+(X.brand||'');var h=v.querySelector('h1');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}}
+var T0=doc.title;
+function crumb(a){return'<nav class="w cr" aria-label="Konum"><a href="'+(X.home||'#')+'">Ana sayfa</a>'+a.map(function(x){return'<span>/</span>'+(x[1]?'<a href="'+x[1]+'">'+esc(x[0])+'</a>':'<b>'+esc(x[0])+'</b>')}).join('')+'</nav>'}
+/* ---- ürün listesi ---- */
+var F={c:[],min:'',max:'',st:false,ind:false,so:'',q:''};
+function filt(){var q=slug(F.q);return L.filter(function(p){if(F.c.length&&F.c.indexOf(p.cs)<0)return false;if(F.min!==''&&p.f<+F.min)return false;if(F.max!==''&&p.f>+F.max)return false;
+ if(F.st&&p.s===0)return false;if(F.ind&&!disc(p))return false;if(q&&slug(p.n+' '+p.c+' '+p.b+' '+p.k).indexOf(q)<0)return false;return true}).sort(function(a,b){
+ return F.so==='pa'?a.f-b.f:F.so==='pd'?b.f-a.f:F.so==='ind'?disc(b)-disc(a):F.so==='rt'?(b.x.r||0)-(a.x.r||0):(b.s>0)-(a.s>0)||a.i-b.i})}
+function listView(cs,q){F.c=cs?[cs]:[];F.q=q||'';var C=cats(),cur=cs&&C.filter(function(c){return c.s===cs})[0],t=q?'“'+q+'” için sonuçlar':(cur?cur.l:'Tüm ürünler');
+ var mx=Math.max.apply(null,L.map(function(p){return p.f}).concat([0])),steps=[],b=[.25,.5,1];b.forEach(function(k){var v=Math.ceil(mx*k/100)*100;if(steps.indexOf(v)<0)steps.push(v)});
+ var h=crumb(cur||q?[['Ürünler','#urunler'],[t]]:[['Ürünler']])+'<div class="w lv"><aside class="flt" id="es-flt" aria-label="Filtreler"><div class="fh"><b>Filtrele</b><button type="button" class="ib" data-fx aria-label="Filtreleri kapat">'+IC.x+'</button></div>'
+ +'<div class="fg"><h4>Kategori</h4>'+C.map(function(c){return'<label class="ck"><input type="checkbox" data-fc="'+c.s+'"'+(F.c.indexOf(c.s)>-1?' checked':'')+'><span>'+esc(c.l)+'</span><small>'+c.n+'</small></label>'}).join('')+'</div>'
+ +'<div class="fg"><h4>Fiyat</h4><div class="fp"><input type="number" inputmode="numeric" min="0" placeholder="En az" data-fmin aria-label="En az fiyat" value="'+esc(F.min)+'"><span>–</span><input type="number" inputmode="numeric" min="0" placeholder="En çok" data-fmax aria-label="En çok fiyat" value="'+esc(F.max)+'"></div>'
+ +'<div class="fq">'+steps.map(function(v,i){return'<button type="button" data-fr="'+(i?steps[i-1]:0)+'-'+v+'">'+(i?tl(steps[i-1]).replace(' TL','')+' – ':'')+tl(v)+(i?'':' altı')+'</button>'}).join('')+'</div></div>'
+ +'<div class="fg"><h4>Durum</h4><label class="ck"><input type="checkbox" data-fst'+(F.st?' checked':'')+'><span>Yalnız stoktakiler</span></label><label class="ck"><input type="checkbox" data-find'+(F.ind?' checked':'')+'><span>İndirimdekiler</span></label></div>'
+ +'<button type="button" class="btn fgo" data-fx>Sonuçları gör</button></aside><div class="lr"><div class="lt"><div><h1>'+esc(t)+'</h1><small data-lc></small></div><div class="lc">'
+ +'<button type="button" class="btn-o fbtn" data-fo>'+IC.flt+'Filtrele</button><label class="so"><span>Sırala</span><select data-so><option value="">Önerilen</option><option value="pa">Fiyat: düşükten yükseğe</option><option value="pd">Fiyat: yüksekten düşüğe</option><option value="ind">En çok indirim</option><option value="rt">En çok beğenilen</option></select></label></div></div>'
+ +'<div class="chp" data-chp></div><div class="pg pg-l" data-lg></div></div></div>';
+ show(h,t);$('[data-so]').value=F.so;listRun()}
+function listRun(){var a=filt(),g=$('[data-lg]');if(!g)return;$('[data-lc]').textContent=a.length+' ürün';
+ g.innerHTML=a.length?a.map(card).join(''):'<div class="em"><b>Bu seçimle eşleşen ürün yok.</b><p>Filtreleri azaltmayı deneyin.</p><button type="button" class="btn-o" data-fclr>Filtreleri temizle</button></div>';
+ var ch=[];F.c.forEach(function(s){var c=cats().filter(function(x){return x.s===s})[0];if(c)ch.push(['c:'+s,c.l])});if(F.min!==''||F.max!=='')ch.push(['p',(F.min||0)+' – '+(F.max||'∞')+' TL']);
+ if(F.st)ch.push(['st','Stoktakiler']);if(F.ind)ch.push(['ind','İndirimdekiler']);if(F.q)ch.push(['q','“'+F.q+'”']);
+ $('[data-chp]').innerHTML=ch.map(function(c){return'<button type="button" data-chx="'+c[0]+'">'+esc(c[1])+IC.x+'</button>'}).join('')+(ch.length>1?'<button type="button" class="cl" data-fclr>Tümünü temizle</button>':'');
+ var fb=$('[data-fo]');if(fb)fb.setAttribute('data-n',ch.length||'')}
+/* ---- ürün detayı ---- */
+function ship(){var d=new Date(),h=d.getHours(),add=h<16?1:2,a=[],M=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],G=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+ while(a.length<2){d=new Date(d.getTime()+864e5);if(d.getDay()===0)continue;add--;if(add<=0)a.push(d)}
+ return{today:h<16&&new Date().getDay()!==0,s:a.map(function(x){return G[x.getDay()]+', '+x.getDate()+' '+M[x.getMonth()]}).join(' – ')}}
+function revs(p){var R=X.rv||[],n=+p.id||p.n.length,o=[];for(var i=0;i<Math.min(3,R.length);i++)o.push(R[(n*3+i*5)%R.length]);return o}
+function detail(p){var x=p.x,d=disc(p),O=x.o||[],sh=ship(),G=x.g&&x.g.length?x.g:[p.im],pos=[x.pos||'50% 50%','30% 35%','70% 65%'],zm=[1,1.35,1.6],th=[];
+ var rc=get(RK,[]).filter(function(i){return i!==p.id});rc.unshift(p.id);put(RK,rc.slice(0,12));
+ if(G.length>1)G.forEach(function(u,i){th.push({u:u,p:i?'50% 50%':pos[0],z:1})});else th.push({u:p.im,p:pos[0],z:1});
+ var sp=(x.sp||[]).concat(p.k?[['Ürün kodu',p.k]]:[]),R=revs(p);
+ var h=crumb([[p.c,'#urunler/'+p.cs],[p.n]])+'<section class="w pd" data-pid="'+p.id+'"><div class="gal'+(th.length>1?'':' g1')+'"><div class="gm"><img id="es-gm" src="'+esc(img(p,1100))+'" alt="'+esc(p.n)+'" style="object-position:'+th[0].p+'">'+(d?'<b class="bd bd-s">%'+d+' indirim</b>':'')+'</div>'
+ +(th.length<2?'</div>':'<div class="gt" role="list">'+th.map(function(t,i){var u=t.u.indexOf('images.pexels.com')>-1?t.u.replace(/([?&])w=\d+/,'$1w=300'):t.u;return'<button type="button" role="listitem" class="'+(i?'':'on')+'" data-gi="'+i+'" data-gu="'+esc(t.u)+'" data-gp="'+t.p+'" data-gz="'+t.z+'" aria-label="'+(i+1)+'. görsel"><img src="'+esc(u)+'" alt="" loading="lazy" style="object-position:'+t.p+';transform:scale('+t.z+')"></button>'}).join('')+'</div></div>')
+ +'<div class="inf"><small class="pk">'+esc(p.b||p.c)+'</small><h1>'+esc(p.n)+'</h1>'+(x.r?'<a class="prt" href="#es-rv" data-tabgo="rv">'+stars(x.r)+'<span>'+String(x.r).replace('.',',')+'</span><small>'+x.rc+' değerlendirme</small></a>':'')
+ +'<div class="pp pp-l"><b>'+tl(p.f)+'</b>'+(p.old>p.f?'<s>'+tl(p.old)+'</s><em>'+tl(p.old-p.f)+' kazancınız</em>':'')+'</div>'+(x.s?'<p class="ps">'+esc(x.s)+'</p>':'')
+ +O.map(function(o,oi){var sw=o.v.length&&typeof o.v[0]==='object';return'<div class="op" data-op="'+oi+'"><div class="ol"><b>'+esc(o.n)+':</b> <span data-ov>Seçin</span>'+(/beden|numara/i.test(o.n)&&X.size?'<a href="#" class="sg" data-size>'+(/numara/i.test(o.n)?'Numara tablosu':'Beden tablosu')+'</a>':'')+'</div><div class="ov'+(sw?' sw':'')+'" role="radiogroup" aria-label="'+esc(o.n)+'">'
+  +o.v.map(function(v){var t=sw?v.t:v;return'<button type="button" role="radio" aria-checked="false" data-v="'+esc(t)+'"'+(sw?' style="--c:'+v.c+'" title="'+esc(t)+'"':'')+'>'+(sw?'<i></i><span class="vh">'+esc(t)+'</span>':esc(t))+'</button>'}).join('')+'</div></div>'}).join('')
+ +'<p class="stk s'+p.s+'">'+(p.s===0?'Şu an stokta yok':p.s===1?'Son birkaç ürün kaldı':(X.L.ready||'Bugün hazırlanır'))+'</p>'
+ +(p.s===0?'':'<div class="buy"><div class="qt" aria-label="Adet"><button type="button" data-q="-1" aria-label="Azalt">−</button><span data-qv aria-live="polite">1</span><button type="button" data-q="1" aria-label="Artır">+</button></div><button type="button" class="btn add" data-padd>'+IC.bag+'Sepete ekle</button><button type="button" class="fv fvb'+(isFav(p.id)?' on':'')+'" data-fav="'+p.id+'" aria-label="Favorilere ekle" aria-pressed="'+isFav(p.id)+'">'+IC.heart+'</button></div><button type="button" class="btn-o now" data-pnow>Hemen al</button><p class="oe" data-oe role="alert"></p>')
+ +'<ul class="dlv"><li>'+IC.truck+'<span>'+X.L.eta+'</span></li>'
+ +(FREE?'<li>'+IC.bag+'<span>'+(p.f>=FREE?'Bu ürünle teslimat <b>ücretsiz</b>':tl(FREE)+' ve üzeri siparişlerde teslimat ücretsiz')+'</span></li>':'')+'<li>'+IC.ret+'<span>'+esc(X.ret||'14 gün içinde ücretsiz iade')+'</span></li>'
+ +'<li>'+IC.lock+'<span>Güvenli ödeme · kapıda ödeme seçeneği</span></li></ul></div></section>'
+ +'<section class="w tbs"><div class="tl" role="tablist"><button role="tab" type="button" class="on" aria-selected="true" data-tb="ac">Ürün açıklaması</button>'+(sp.length?'<button role="tab" type="button" aria-selected="false" data-tb="oz">Özellikler</button>':'')
+ +'<button role="tab" type="button" aria-selected="false" data-tb="kg">Teslimat ve değişim</button>'+(R.length?'<button role="tab" type="button" aria-selected="false" data-tb="rv">Değerlendirmeler'+(x.rc?' ('+x.rc+')':'')+'</button>':'')+'</div>'
+ +'<div class="tp on" data-tp="ac"><p>'+esc(x.d||p.n)+'</p>'+(x.u?'<ul class="ul">'+x.u.map(function(u){return'<li>'+esc(u)+'</li>'}).join('')+'</ul>':'')+'</div>'
+ +(sp.length?'<div class="tp" data-tp="oz"><table class="spt">'+sp.map(function(s){return'<tr><th>'+esc(s[0])+'</th><td>'+esc(s[1])+'</td></tr>'}).join('')+'</table></div>':'')
+ +'<div class="tp" data-tp="kg"><p>'+esc(X.shipText||'Siparişiniz 1–3 iş gününde kargoya teslim edilir.')+'</p><p>'+esc(X.retText||'Ürünü teslim aldıktan sonra 14 gün içinde iade edebilirsiniz.')+'</p></div>'
+ +(R.length?'<div class="tp" id="es-rv" data-tp="rv"><div class="rvs"><div class="rvt"><b>'+String(x.r||4.8).replace('.',',')+'</b>'+stars(x.r||4.8)+'<small>'+(x.rc||R.length)+' değerlendirme</small></div><div class="rvl">'
+  +R.map(function(r){return'<article class="rv"><div>'+stars(r[2])+'<small>'+esc(r[4])+'</small></div><p>'+esc(r[3])+'</p><b>'+esc(r[0])+'</b> <small>'+esc(r[1])+' · Doğrulanmış alışveriş</small></article>'}).join('')+'</div></div></div>':'')+'</section>'
+ +rail('Bunlar da ilginizi çekebilir',L.filter(function(q){return q.cs===p.cs&&q.id!==p.id}).concat(L.filter(function(q){return q.cs!==p.cs})).slice(0,4))
+ +rail('Son baktıklarınız',rc.slice(1,5).map(byId).filter(Boolean))
+ +(p.s===0?'':'<div class="sbb"><div><small>'+esc(p.n)+'</small><b>'+tl(p.f)+'</b></div><button type="button" class="btn" data-padd>Sepete ekle</button></div>');
+ show(h,p.n);doc.body.classList.add('es-pd');PSEL={};PQ=1}
+function rail(t,a){return a.length?'<section class="w rl"><div class="sh"><h2>'+esc(t)+'</h2></div><div class="pg pg-r">'+a.map(card).join('')+'</div></section>':''}
+var PSEL={},PQ=1;
+function pAdd(now){var v=$('.pd');if(!v)return;var p=byId(v.getAttribute('data-pid')),O=p.x.o||[],miss=O.filter(function(o,i){return!PSEL[i]});
+ if(miss.length){var e=$('[data-oe]');e.textContent='Lütfen '+miss.map(function(o){return o.n.toLocaleLowerCase('tr')}).join(' ve ')+' seçin.';$$('.op').forEach(function(op){if(!PSEL[op.getAttribute('data-op')])op.classList.add('er')});var o1=$('.op.er');if(o1)o1.scrollIntoView({block:'center',behavior:'smooth'});return}
+ var vk=O.map(function(o,i){return PSEL[i]}).join('/'),vl=O.map(function(o,i){return o.n+': '+PSEL[i]}).join(', ');add(p,PQ,vk,vl);if(now)location.hash='odeme'}
+/* ---- sepet ---- */
+function totals(c){var sub=0,cp=get(CPK,''),pct=(X.cp||{})[cp]||0;c.forEach(function(x){var p=byId(x.id);if(p)sub+=p.f*x.q});var dc=Math.round(sub*pct)/100,af=sub-dc;
+ return{sub:sub,cp:pct?cp:'',pct:pct,dc:dc,ship:!c.length?0:(FREE&&af>=FREE?0:FEE),rest:FREE?Math.max(0,FREE-af):0,af:af}}
+function sumBox(t,extra){return'<div class="sum"><div><span>Ara toplam</span><b>'+tl(t.sub)+'</b></div>'+(t.dc?'<div class="dc"><span>İndirim ('+esc(t.cp)+')</span><b>−'+tl(t.dc)+'</b></div>':'')
+ +'<div><span>Teslimat</span><b>'+(t.ship?tl(t.ship):'Ücretsiz')+'</b></div>'+(extra||'')+'<div class="gt2"><span>Toplam</span><b>'+tl(t.af+t.ship+(t.x||0))+'</b></div><small>Fiyatlara KDV dahildir.</small></div>'}
+function shipBar(t){if(!FREE)return'';var pc=Math.min(100,Math.round(t.af/FREE*100));return'<div class="fsb'+(t.rest?'':' ok')+'"><p>'+(t.rest?'<span><b>'+tl(t.rest)+'</b> daha ekleyin, teslimat ücretsiz olsun.</span>':IC.ok+'<span>Teslimat <b>ücretsiz</b>.</span>')+'</p><div class="bar"><i style="width:'+pc+'%"></i></div></div>'}
+function cartView(){var c=cart(),t=totals(c),h;
+ if(!c.length){h=crumb([['Sepetim']])+'<section class="w ce"><div class="ei">'+IC.bag+'</div><h1>Sepetiniz boş</h1><p>Beğendiğiniz ürünleri sepete ekleyin, burada sizi beklesin.</p><a class="btn" href="#urunler">Alışverişe başla</a></section>'+rail('Çok satanlar',L.filter(function(p){return p.x.f}).concat(L).filter(function(p,i,s){return s.indexOf(p)===i}).slice(0,4));show(h,'Sepetim');return}
+ h=crumb([['Sepetim']])+'<section class="w cv"><div class="cl"><h1>Sepetim <small>'+count()+' ürün</small></h1>'+shipBar(t)+'<ul class="cls">'+c.map(function(x){var p=byId(x.id);return'<li class="ci"><a class="cim" href="#urun/'+p.id+'"><img src="'+esc(img(p,240))+'" alt="" style="object-position:'+(p.x.pos||'50% 50%')+'"></a><div class="cin"><a href="#urun/'+p.id+'"><b>'+esc(p.n)+'</b></a>'+(x.vl?'<small>'+esc(x.vl)+'</small>':'')+'<small>Birim: '+tl(p.f)+'</small>'
+  +'<div class="cia"><div class="qt qt-s"><button type="button" data-cq="'+esc(x.key)+'" data-d="-1" aria-label="Azalt">−</button><span>'+x.q+'</span><button type="button" data-cq="'+esc(x.key)+'" data-d="1" aria-label="Artır">+</button></div><button type="button" class="lk" data-cr="'+esc(x.key)+'">'+IC.trash+'Kaldır</button></div></div><b class="ct">'+tl(p.f*x.q)+'</b></li>'}).join('')+'</ul>'
+ +'<a class="lk bk" href="#urunler">← Alışverişe devam et</a></div><aside class="cs"><h2>Sipariş özeti</h2>'+sumBox(t)
+ +'<form class="cpf" data-cpf><label for="es-cp">İndirim kodu</label><div><input id="es-cp" name="cp" autocomplete="off" placeholder="Kodunuzu yazın" value="'+esc(t.cp)+'"><button type="submit" class="btn-o">'+(t.cp?'Değiştir':'Uygula')+'</button></div><p data-cpm role="status">'+(t.cp?'%'+t.pct+' indirim uygulandı.':'')+'</p></form>'
+ +'<a class="btn bl" href="#odeme">Ödemeye geç</a><ul class="tr2"><li>'+IC.lock+'Güvenli ödeme</li><li>'+IC.ret+esc(X.retShort||'14 gün iade')+'</li></ul></aside></section>';
+ show(h,'Sepetim')}
+/* ---- ödeme ---- */
+var CO={st:1,d:{},kg:'std',od:'kapida'};
+function coView(){var c=cart();if(!c.length){location.hash='sepet';return}
+ var t=totals(c),kx=CO.kg==='hz'?FAST:0,ox=CO.od==='kapida'&&CO.st>=3?COD:0;t.x=kx+ox;var S=['Adres','Teslimat saati','Ödeme','Onay'],d=CO.d;
+ var ex=(kx?'<div><span>'+X.L.fast[0]+'</span><b>'+tl(kx)+'</b></div>':'')+(ox?'<div><span>Kapıda ödeme hizmeti</span><b>'+tl(ox)+'</b></div>':'');
+ function f(n,l,ty,ac,req,full){return'<div class="fl'+(full?' fw':'')+'"><label for="co-'+n+'">'+l+(req?' <i>*</i>':'')+'</label>'+(ty==='ta'?'<textarea id="co-'+n+'" name="'+n+'" rows="3"'+(req?' required':'')+'>'+esc(d[n]||'')+'</textarea>':'<input id="co-'+n+'" name="'+n+'" type="'+ty+'" autocomplete="'+ac+'"'+(req?' required':'')+' value="'+esc(d[n]||'')+'">')+'</div>'}
+ var pane=CO.st===1?'<h2>Teslimat bilgileri</h2><div class="fgr">'+f('ad','Ad soyad','text','name',1)+f('tel','Cep telefonu','tel','tel',1)+f('ep','E-posta','email','email',0,1)+f('il','İl','text','address-level1',1)+f('ilce','İlçe','text','address-level2',1)+f('adr','Açık adres','ta','street-address',1,1)+'</div><div class="nv"><a class="lk" href="#sepet">← Sepete dön</a><button class="btn" type="submit">Teslimat saatine geç</button></div>'
+ :CO.st===2?'<h2>Teslimat saati</h2><div class="rd">'+opt('kg','std',X.L.std[0],X.L.std[1],t.ship?tl(t.ship):'Ücretsiz',CO.kg)+(FAST?opt('kg','hz',X.L.fast[0],X.L.fast[1],'+'+tl(FAST),CO.kg):'')+'</div><div class="adr"><small>Teslimat adresi</small><p><b>'+esc(d.ad)+'</b> · '+esc(d.tel)+'<br>'+esc(d.adr)+', '+esc(d.ilce)+' / '+esc(d.il)+'</p><button type="button" class="lk" data-cost="1">Değiştir</button></div><div class="nv"><button type="button" class="lk" data-cost="1">← Geri</button><button class="btn" type="submit">Ödeme adımına geç</button></div>'
+ :'<h2>Ödeme yöntemi</h2><div class="rd">'+opt('od','kapida','Kapıda ödeme','Teslimatta nakit ya da kartla ödersiniz',COD?'+'+tl(COD):'',CO.od)+opt('od','havale','Havale / EFT','Hesap bilgisi siparişten sonra e-postayla gönderilir','',CO.od)+(LIVE||DEMO?opt('od','kart','Kredi / banka kartı','Kart bilgisi güvenli ödeme sayfasında alınır; taksit seçenekleri orada görünür','',CO.od):'')+'</div>'
+  +'<div class="fl fw"><label for="co-not">Sipariş notu</label><textarea id="co-not" name="not" rows="2" placeholder="Kapı kodu, teslim saati gibi">'+esc(d.not||'')+'</textarea></div>'
+  +'<label class="ck ck-l"><input type="checkbox" name="soz" required><span>Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, kabul ediyorum.</span></label><p class="oe" data-coe role="alert"></p>'
+  +'<div class="nv"><button type="button" class="lk" data-cost="2">← Geri</button><button class="btn" type="submit">Siparişi onayla · '+tl(t.af+t.ship+t.x)+'</button></div>';
+ var h=crumb([['Sepetim','#sepet'],['Ödeme']])+'<section class="w co"><ol class="stp">'+S.map(function(s,i){return'<li class="'+(i+1<CO.st?'ok':i+1===CO.st?'on':'')+'"><i>'+(i+1<CO.st?IC.ok:i+1)+'</i><span>'+s+'</span></li>'}).join('')+'</ol>'
+ +'<div class="cog"><form class="cof" data-cof novalidate>'+pane+'</form><aside class="cs"><h2>Sepetiniz <small>'+count()+' ürün</small></h2><ul class="mls">'+c.map(function(x){var p=byId(x.id);return'<li><span class="mi"><img src="'+esc(img(p,160))+'" alt=""><i>'+x.q+'</i></span><span><b>'+esc(p.n)+'</b>'+(x.vl?'<small>'+esc(x.vl)+'</small>':'')+'</span><b>'+tl(p.f*x.q)+'</b></li>'}).join('')+'</ul>'+sumBox(t,ex)+'</aside></div></section>';
+ show(h,'Ödeme');var fi=$('.cof input,.cof textarea');if(fi&&CO.st===1&&!d.ad)fi.focus()}
+function opt(n,v,t,s,pr,cur){return'<label class="ro'+(cur===v?' on':'')+'"><input type="radio" name="'+n+'" value="'+v+'"'+(cur===v?' checked':'')+'><span><b>'+t+'</b><small>'+s+'</small></span>'+(pr?'<em>'+pr+'</em>':'')+'</label>'}
+function coSubmit(fm){var e=$('[data-coe]');if(CO.st===1){var ok=true;$$('[required]',fm).forEach(function(i){var bad=!i.value.trim()||(i.name==='tel'&&i.value.replace(/\D/g,'').length<10);i.classList.toggle('er',bad);if(bad&&ok){ok=false;i.focus()}});
+  if(!ok)return;$$('input,textarea',fm).forEach(function(i){CO.d[i.name]=i.value.trim()});CO.st=2;coView();return}
+ if(CO.st===2){var k=$('input[name="kg"]:checked',fm);CO.kg=k?k.value:'std';CO.st=3;coView();return}
+ var od=$('input[name="od"]:checked',fm);CO.od=od?od.value:'kapida';CO.d.not=(fm.not&&fm.not.value)||'';if(!fm.soz.checked){e.textContent='Devam etmek için sözleşmeyi onaylayın.';return}
+ var c=cart(),t=totals(c),tot=t.af+t.ship+(CO.kg==='hz'?FAST:0)+(CO.od==='kapida'?COD:0),no='SP-'+String(Date.now()).slice(-6);
+ setCart([]);put(CPK,'');CO.st=4;doneView(no,tot,c)}
+function doneView(no,tot,c){var sh=ship();show(crumb([['Sipariş alındı']])+'<section class="w dn"><div class="dni">'+IC.ok+'</div><h1>Siparişiniz alındı</h1><p>Teşekkürler'+(CO.d.ad?' '+esc(CO.d.ad.split(' ')[0]):'')+'. Sipariş numaranız:</p><div class="no">'+no+'</div>'
+ +(DEMO?'<p class="dm">Bu bir tema önizlemesidir; sipariş gönderilmedi.</p>':'')+'<ol class="tlm"><li class="on"><b>Sipariş alındı</b><small>Şimdi</small></li><li><b>Hazırlanıyor</b><small>Bugün</small></li><li><b>Yola çıktı</b><small>Kurye yola çıkınca SMS gelir</small></li><li><b>Teslim</b><small>'+sh.s+'</small></li></ol>'
+ +'<div class="dsm"><div><span>Ödenecek tutar</span><b>'+tl(tot)+'</b></div><div><span>Ödeme</span><b>'+({kapida:'Kapıda ödeme',havale:'Havale / EFT',kart:'Kredi / banka kartı'})[CO.od]+'</b></div></div><a class="btn" href="'+(X.home||'#')+'">Ana sayfaya dön</a></section>','Sipariş alındı');CO={st:1,d:{},kg:'std',od:'kapida'}}
+function favView(){var a=favs().map(byId).filter(Boolean);show(crumb([['Favorilerim']])+(a.length?'<section class="w lv1"><div class="lt"><div><h1>Favorilerim</h1><small>'+a.length+' ürün</small></div></div><div class="pg">'+a.map(card).join('')+'</div></section>'
+ :'<section class="w ce"><div class="ei">'+IC.heart+'</div><h1>Favori listeniz boş</h1><p>Ürünlerdeki kalbe dokunarak beğendiklerinizi burada toplayın.</p><a class="btn" href="#urunler">Ürünlere göz atın</a></section>'),'Favorilerim')}
+/* ---- yönlendirme ---- */
+function route(){var h='';if(!SHOPOK){home(true);return}try{h=decodeURIComponent(location.hash.slice(1))}catch(e){h=location.hash.slice(1)}var m;doc.body.classList.remove('es-pd','mo','so');
+ if(h==='urunler'||(m=h.match(/^urunler\/(.+)$/)))return listView(m?m[1]:'','');
+ if((m=h.match(/^ara\/(.*)$/)))return listView('',m[1]);
+ if((m=h.match(/^urun\/(.+)$/))){var p=byId(m[1]);if(p){if(LIVE&&p.sl){location.replace('/magaza/urun/'+encodeURIComponent(p.sl));return}return detail(p)}}
+ if(h==='sepet'){if(LIVE){location.replace('/magaza#sepet');return}return cartView()}
+ if(h==='odeme'){if(LIVE){location.replace('/magaza#sepet');return}if(CO.st===4)CO.st=1;return coView()}
+ if(h==='favoriler')return favView();
+ home(true);if(VIEW){VIEW.hidden=true;VIEW.innerHTML=''}doc.body.classList.remove('es-r');doc.title=T0;
+ if(h){var t=doc.getElementById(h);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},40)}}
+/* ---- olaylar ---- */
+doc.addEventListener('click',function(e){var t=e.target,a;
+ if((a=t.closest('[data-add]'))){e.preventDefault();var p=byId(a.getAttribute('data-add'));if(!p)return;if(p.v){location.href=purl(p);return}add(p,1);return}
+ if((a=t.closest('[data-fav]'))){e.preventDefault();toggleFav(a.getAttribute('data-fav'));return}
+ if((a=t.closest('[data-menu]'))){doc.body.classList.toggle('mo');var o=doc.body.classList.contains('mo');a.setAttribute('aria-expanded',String(o));var mm=$('#mm');if(mm)mm.setAttribute('aria-hidden',String(!o));return}
+ if(t.closest('[data-mx]')||(t.closest('#mm .dl a'))){doc.body.classList.remove('mo');return}
+ if((a=t.closest('[data-search]'))){e.preventDefault();doc.body.classList.toggle('so');var si=$('#hsq input');if(si&&doc.body.classList.contains('so'))si.focus();return}
+ if((a=t.closest('[data-tab]'))){$$('[data-tab]').forEach(function(b){b.classList.toggle('on',b===a);b.setAttribute('aria-selected',String(b===a))});homeGrid();return}
+ if(t.closest('[data-fo]')){doc.body.classList.add('fo');return}if(t.closest('[data-fx]')){doc.body.classList.remove('fo');return}
+ if((a=t.closest('[data-fr]'))){var r=a.getAttribute('data-fr').split('-');F.min=r[0]==='0'?'':r[0];F.max=r[1];$('[data-fmin]').value=F.min;$('[data-fmax]').value=F.max;listRun();return}
+ if((a=t.closest('[data-chx]'))){var k=a.getAttribute('data-chx');if(k.indexOf('c:')===0)F.c=F.c.filter(function(s){return s!==k.slice(2)});else if(k==='p'){F.min='';F.max=''}else if(k==='st')F.st=false;else if(k==='ind')F.ind=false;else if(k==='q')F.q='';syncF();listRun();return}
+ if(t.closest('[data-fclr]')){F.c=[];F.min='';F.max='';F.st=false;F.ind=false;F.q='';syncF();listRun();return}
+ if((a=t.closest('[data-gi]'))){$$('[data-gi]').forEach(function(b){b.classList.toggle('on',b===a)});var gm=$('#es-gm');var u=a.getAttribute('data-gu');gm.src=u.indexOf('images.pexels.com')>-1?u.replace(/([?&])w=\d+/,'$1w=1100'):u;gm.style.objectPosition=a.getAttribute('data-gp');gm.style.transform='scale('+a.getAttribute('data-gz')+')';return}
+ if((a=t.closest('.ov [data-v]'))){var op=a.closest('.op'),i=op.getAttribute('data-op');$$('[data-v]',op).forEach(function(b){b.classList.toggle('on',b===a);b.setAttribute('aria-checked',String(b===a))});PSEL[i]=a.getAttribute('data-v');$('[data-ov]',op).textContent=PSEL[i];op.classList.remove('er');$('[data-oe]').textContent='';return}
+ if((a=t.closest('[data-q]'))){PQ=Math.max(1,Math.min(20,PQ+(+a.getAttribute('data-q'))));$$('[data-qv]').forEach(function(s){s.textContent=PQ});return}
+ if(t.closest('[data-padd]')){pAdd(false);return}if(t.closest('[data-pnow]')){pAdd(true);return}
+ if((a=t.closest('[data-tb],[data-tabgo]'))){var n=a.getAttribute('data-tb')||a.getAttribute('data-tabgo');if(a.hasAttribute('data-tabgo'))e.preventDefault();$$('[data-tb]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tb')===n);b.setAttribute('aria-selected',String(b.getAttribute('data-tb')===n))});$$('[data-tp]').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-tp')===n)});if(a.hasAttribute('data-tabgo')){var tb=$('.tbs');if(tb)tb.scrollIntoView({behavior:'smooth'})}return}
+ if((a=t.closest('[data-size]'))){e.preventDefault();toast(X.size||'');return}
+ if((a=t.closest('[data-cq]'))){var c=cart(),key=a.getAttribute('data-cq');c.forEach(function(x){if(x.key===key)x.q=Math.max(1,Math.min(20,x.q+(+a.getAttribute('data-d'))))});setCart(c);cartView();return}
+ if((a=t.closest('[data-cr]'))){var key2=a.getAttribute('data-cr');setCart(cart().filter(function(x){return x.key!==key2}));cartView();toast('Ürün sepetten çıkarıldı');return}
+ if((a=t.closest('[data-cost]'))){CO.st=+a.getAttribute('data-cost');coView();return}
+});
+doc.addEventListener('change',function(e){var t=e.target;
+ if(t.matches('[data-fc]')){var s=t.getAttribute('data-fc');F.c=F.c.filter(function(x){return x!==s});if(t.checked)F.c.push(s);listRun()}
+ else if(t.matches('[data-fst]')){F.st=t.checked;listRun()}else if(t.matches('[data-find]')){F.ind=t.checked;listRun()}
+ else if(t.matches('[data-fmin],[data-fmax]')){F.min=$('[data-fmin]').value;F.max=$('[data-fmax]').value;listRun()}
+ else if(t.matches('[data-so]')){F.so=t.value;listRun()}
+ else if(t.matches('.ro input')){$$('.ro',t.closest('.rd')).forEach(function(l){l.classList.toggle('on',l.contains(t))});if(t.name==='kg'){CO.kg=t.value}else if(t.name==='od'){CO.od=t.value}if(CO.st>1){var nt=($('.cof [name="not"]')||{}).value;if(nt!=null)CO.d.not=nt;var y=W.scrollY;coView();W.scrollTo(0,y)}}
+});
+function syncF(){$$('[data-fc]').forEach(function(i){i.checked=F.c.indexOf(i.getAttribute('data-fc'))>-1});var a=$('[data-fst]'),b=$('[data-find]');if(a)a.checked=F.st;if(b)b.checked=F.ind;var mi=$('[data-fmin]'),ma=$('[data-fmax]');if(mi)mi.value=F.min;if(ma)ma.value=F.max}
+doc.addEventListener('submit',function(e){var f=e.target;
+ if(f.id==='hsq'){e.preventDefault();var q=(f.querySelector('input')||{}).value||'';q=q.trim();if(LIVE){location.href='/magaza'+(q?'?q='+encodeURIComponent(q):'');return}location.hash=q?'ara/'+encodeURIComponent(q):'urunler';return}
+ if(f.matches('[data-cpf]')){e.preventDefault();var v=f.cp.value.trim().toLocaleUpperCase('tr').replace(/İ/g,'I'),m=$('[data-cpm]');if(!v){put(CPK,'');cartView();return}if((X.cp||{})[v]){put(CPK,v);cartView();toast('İndirim kodu uygulandı')}else{m.textContent='Bu kod geçerli değil.';m.className='er'}return}
+ if(f.matches('[data-cof]')){e.preventDefault();coSubmit(f)}
+});
+doc.addEventListener('input',function(e){var i=e.target;if(i.classList&&i.classList.contains('er')&&i.value.trim())i.classList.remove('er')});
+doc.addEventListener('keydown',function(e){if(e.key==='Escape'){doc.body.classList.remove('mo','fo','so')}});
+var hd=$('.hd');if(hd){var onS=function(){hd.classList.toggle('sc',W.scrollY>8)};W.addEventListener('scroll',onS,{passive:true});onS()}
+W.addEventListener('hashchange',route);W.addEventListener('storage',badge);
+// Yayında kategoriler firmanın kendi ürünlerinden gelir: tema örneğindeki kategori bağlantılarını gerçek kategorilere çevir
+function syncCats(){var C=cats();if(!C.length)return;var have={};C.forEach(function(c){have[c.s]=1});
+ var A=$$('a[href^="#urunler/"]');if(!A.some(function(a){return!have[a.getAttribute('href').slice(9)]}))return;var G=[];
+ A.forEach(function(a){var li=a.closest('li'),box=li?li.parentNode:a.parentNode,g=G.filter(function(x){return x.b===box})[0];if(!g){g={b:box,a:[]};G.push(g)}g.a.push(a)});
+ G.forEach(function(g){g.a.forEach(function(a,i){var c=C[i],it=a.closest('li')||a;if(!c){it.hidden=true;it.style.display='none';return}a.setAttribute('href','#urunler/'+c.s);
+  var h=a.querySelector('h3');if(h){h.textContent=c.l;var sm=a.querySelector('small');if(sm)sm.textContent=c.n+' ürün';var im=a.querySelector('img');if(im)im.src=img(c.p,700)}else a.textContent=c.l})})}
+if(!SHOPOK)$$('[data-shop]').forEach(function(e){e.hidden=true});if(LIVE)syncCats();homeGrid();badge();if(location.hash&&location.hash.length>1)route();
+})();</script></body></html>
