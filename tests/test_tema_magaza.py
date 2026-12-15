@@ -49,7 +49,8 @@ with TestClient(s.app) as c:
     names = [x[1] for x in D]
     # demo firma kendi örnek ürünleriyle gelir; hepsi gerçek kayıt (id dolu) olmalı
     assert "Örgü hırka" in names, names[:8]
-    assert all(len(x) == 11 and x[8] for x in D), D[:2]
+    assert all(len(x) == 12 and x[8] and isinstance(x[11], list) for x in D), D[:2]
+    assert any(["Yeni", "#00265b"] in x[11] for x in D), "ürün etiketleri vitrine gelmeli"
     assert "window.__OKLIVE=1;" in h
     assert ('class="hr hrm"' in h or 'class="hr hr-' in h) and 'id="hsq"' in h   # mağaza girişi: arama en üstte
     ok += 1
