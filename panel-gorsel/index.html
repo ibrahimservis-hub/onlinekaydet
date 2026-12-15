@@ -7,8 +7,8 @@ function yaz(p,m,b){var M=window.__MOCK;
  var k=p.match(/^\/yp\/products\/([^\/]+)\/kopya$/);if(k){var src=M['/yp/products/'+k[1]]||{};if(b.mod==='secenek')return {ok:true,mod:'secenek',eklenen:(b.renkler||[]).length,item:src};
   return {ok:true,mod:'ayri',items:(b.renkler&&b.renkler.length?b.renkler:[1]).map(function(r){return Object.assign({},src,{id:Math.random().toString(16).slice(2,14),name:(b.ad||src.name)+' '+r,status:'draft'})})}}
  return {ok:true}}
-window.fetch=function(u,o){u=String(u);var i=u.indexOf('/api/');if(i<0)return of.apply(this,arguments);var p=u.slice(i+4);if(p.indexOf('/site/preview')===0)return of('tema.html'),m=((o||{}).method||'GET').toUpperCase(),M=window.__MOCK,d;
- if(m!=='GET'){var b={};try{b=JSON.parse((o||{}).body||'{}')}catch(e){}d=yaz(p,m,b)}
+window.fetch=function(u,o){u=String(u);var i=u.indexOf('/api/');if(i<0)return of.apply(this,arguments);var p=u.slice(i+4),m=((o||{}).method||'GET').toUpperCase(),M=window.__MOCK,d;
+ if(p.indexOf('/site/preview')===0)return of('tema.html');if(m!=='GET'){var b={};try{b=JSON.parse((o||{}).body||'{}')}catch(e){}d=yaz(p,m,b)}
  else{d=M[p];if(d===undefined||d===null)d=M[p.split('?')[0]];if(d===undefined||d===null){if(/^\/yp\/products\?/.test(p))d=M['/yp/products?q=&cat=&brand=&seg=&sort=yeni&offset=0&limit=40'];else{console.log('MOCK yok',p);d={rows:[],items:[],total:0}}}}
  return Promise.resolve(new Response(JSON.stringify(d),{status:200,headers:{'Content-Type':'application/json'}}))}})();
 </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
