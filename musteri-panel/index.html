@@ -252,6 +252,7 @@ tr.new td{background:#fff9f2}
 .toast .ck{width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
 .toast .ck svg{width:13px;height:13px;stroke-width:3}
 .noimg{width:46px;height:46px;border-radius:9px;border:1.5px dashed #c3cad6;display:grid;place-items:center;color:#9aa6b8;flex:none}
+.noimg{position:relative}.noimg i{position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c3cad6}
 .mode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
 .mode a{flex:1;text-align:center;padding:9px 10px;font-weight:500;font-size:13.5px}
 .mode a.on{background:var(--navy);color:#fff}
@@ -415,7 +416,7 @@ tr.new td{background:#fff9f2}
   <div class="btns"><a class="btn hm" href="#"><svg class="i"><use href="#up"/></svg>Excel’den yükle</a><a class="btn p" href="#ekle"><svg class="i"><use href="#plus"/></svg>Ürün ekle</a></div></div>
  <div class="tip" id="ptip"><svg class="i"><use href="#copy"/></svg><span><b>Aynı ürünün başka rengi mi geldi?</b> Ürünün yanındaki <b>Kopyala</b>’ya basın, renkleri seçin; her renk için ürün tek seferde açılır.</span></div>
  <div class="card">
-  <div class="hd" style="padding-bottom:14px;flex-wrap:wrap;gap:10px"><div class="tabs"><a class="on" href="#">Tümü<i>7</i></a><a href="#">Yayında<i>6</i></a><a href="#">Taslak<i>1</i></a><a href="#">Azalan stok<i>2</i></a></div><span class="sp"></span><select class="flt hm"><option>Tüm kategoriler</option><option>Triko</option><option>Dış giyim</option></select><label class="srch" style="display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--mut);min-width:220px"><svg class="i"><use href="#search"/></svg><input style="border:0;outline:0;width:100%" placeholder="Ürün adı ya da stok kodu"></label></div>
+  <div class="hd" style="padding-bottom:14px;flex-wrap:wrap;gap:10px"><div class="tabs"><a class="on" href="#">Tümü<i id="tc1">7</i></a><a href="#">Yayında<i>6</i></a><a href="#">Taslak<i id="tc2">1</i></a><a href="#">Azalan stok<i>2</i></a></div><span class="sp"></span><select class="flt hm"><option>Tüm kategoriler</option><option>Triko</option><option>Dış giyim</option></select><label class="srch" style="display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--mut);min-width:220px"><svg class="i"><use href="#search"/></svg><input style="border:0;outline:0;width:100%" placeholder="Ürün adı ya da stok kodu"></label></div>
   <table class="t pt">
    <thead><tr><th class="cbc"><input type="checkbox" class="cb" id="cball" aria-label="Hepsini seç"></th><th>Ürün</th><th class="r">Fiyat <span class="inf"><button aria-label="Bilgi" style="width:17px;height:17px;font-size:11px">i</button><span class="pop"><b>Hızlı fiyat ve stok</b>Fiyata tıklayıp yazın, stoğu artı ve eksiyle değiştirin. Ürünü açmadan kaydedilir; site ve pazaryerleri hemen güncellenir.</span></span></th><th class="r">Stok</th><th>Sitede <span class="inf"><button aria-label="Bilgi" style="width:17px;height:17px;font-size:11px">i</button><span class="pop"><b>Sitede</b>Kapalı ürün sitenizde görünmez ama silinmez. Sezonu geçen ürünleri kapatıp sonra tekrar açabilirsiniz.</span></span></th><th class="r">İşlemler</th></tr></thead>
    <tbody id="plist"></tbody>
@@ -550,14 +551,14 @@ var NEW=[['Siyah triko kazak','#1d1d1f'],['Lacivert triko kazak','#1f2f57'],['Kr
 function stp(v){return '<span class="stp'+(v<=3?' low':'')+'"><button aria-label="Azalt">−</button><input value="'+v+'" aria-label="Stok"><button aria-label="Artır">+</button></span>'}
 function acts(){return '<td class="acts"><div class="ab"><a class="btn s" href="#ekle"><svg class="i"><use href="#edit"/></svg>Düzenle</a><a class="btn s" href="#kopya" style="color:var(--navy);border-color:#b9c7dd;background:var(--soft)"><svg class="i"><use href="#copy"/></svg>Kopyala</a><a class="btn s hm" href="#" aria-label="Diğer"><svg class="i"><use href="#dots"/></svg></a></div></td>'}
 function list(withNew){
- var rows=(withNew?NEW.map(function(n){return '<tr class="prow new"><td class="cbc"><input type="checkbox" class="cb"></td><td class="c1"><div class="pnm"><span class="noimg" style="border-color:'+n[1]+'"><svg class="i"><use href="#img"/></svg></span><div><b>'+n[0]+'</b><span class="pill w" style="margin-top:3px">Taslak · fotoğraf ekleyin</span></div></div></td><td class="r num"><b class="ed">1.290 TL</b></td><td class="r">'+stp(0)+'</td><td class="hm"><span class="sw"></span></td>'+acts()+'</tr>'}).join(''):'')
+ var rows=(withNew?NEW.map(function(n){return '<tr class="prow new"><td class="cbc"><input type="checkbox" class="cb"></td><td class="c1"><div class="pnm"><span class="noimg"><svg class="i"><use href="#img"/></svg><i style="background:'+n[1]+'"></i></span><div><b>'+n[0]+'</b><span class="pill w" style="margin-top:3px">Taslak · fotoğraf ekleyin</span></div></div></td><td class="r num"><b class="ed">1.290 TL</b></td><td class="r">'+stp(0)+'</td><td class="hm"><span class="sw"></span></td>'+acts()+'</tr>'}).join(''):'')
  +P.map(function(p){return '<tr class="prow"><td class="cbc"><input type="checkbox" class="cb"></td><td class="c1"><div class="pnm"><img src="'+IMG(p[6])+'" alt=""><div><b>'+p[0]+'</b><span class="note">'+p[1]+(p[5]?'':' · Taslak')+'</span></div></div></td>'
  +'<td class="r num"><b class="ed">'+f(p[2])+' TL</b>'+(p[3]?'<div class="note"><s>'+f(p[3])+' TL</s></div>':'')+'</td>'
  +'<td class="r">'+stp(p[4])+'</td>'
  +'<td class="hm"><span class="sw'+(p[5]?' on':'')+'"></span></td>'+acts()+'</tr>'}).join('');
  document.getElementById('plist').innerHTML=rows;
  document.getElementById('pcount').textContent=withNew?'10 ürün · 6 yayında · 4 taslak':'7 ürün · 6 yayında';
- document.getElementById('ptip').style.display=withNew?'none':'';sel()}
+ document.getElementById('ptip').style.display=withNew?'none':'';document.getElementById('tc1').textContent=withNew?10:7;document.getElementById('tc2').textContent=withNew?4:1;sel()}
 function sel(){var c=document.querySelectorAll('#plist .cb:checked');document.querySelectorAll('#plist tr').forEach(function(r){r.classList.toggle('sel',r.querySelector('.cb').checked)});
  document.getElementById('bn').textContent=c.length+' ürün seçildi';document.getElementById('bulk').classList.toggle('on',c.length>0&&(location.hash=='#urunler'||location.hash=='#tamam'))}
 function go(){var h=(location.hash||'#pano').slice(1);if(['pano','urunler','ekle','kopya','tamam','menu'].indexOf(h)<0)h='pano';
