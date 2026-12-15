@@ -1605,6 +1605,9 @@ body .nxh,body .ust,body .nxm,body .mmenu,body .kst,body .kst2{display:none!impo
 .uw-gz-hayir{border:0;background:none;padding:2px 0;margin-top:-4px;font-size:14px;font-weight:500;color:var(--uw-mut);text-decoration:underline;text-underline-offset:3px;justify-self:center}
 .uw-gz-hayir:hover{color:var(--uw-ink)}
 .uw-md.gz .uw-md-n{justify-content:center}
+.uw-md.gz::backdrop{background:rgba(20,14,24,.55)}
+html body .uw-md.gz .uw-md-go{background:var(--uw-or);border-color:var(--uw-or);color:#fff}
+html body .uw-md.gz .uw-md-go:hover{filter:brightness(.95)}
 @media(max-width:640px){
  .uw-md.gz{margin:auto auto 0;width:100%;max-width:100%;max-height:92%;overflow:auto;border-radius:22px 22px 0 0}
  .uw-md.gz[open]{animation:uwYuk .3s var(--uw-ease)}
@@ -1689,7 +1692,7 @@ d.querySelectorAll('form[data-uw-lead]').forEach(function(f){baglaForm(f)});
 var md=d.getElementById('arayalim');
 function mdAc(gz){if(!md)return;gzMod(gz===true);try{localStorage.setItem('ok_gz',Date.now())}catch(_){}shKapa();kapatHepsi();md.classList.remove('bitti');var r=md.querySelector('.uw-md-r');r.textContent='';r.className='uw-md-r';
  if(md.showModal){md.showModal()}else{md.setAttribute('open','')}
- var n=md.querySelector('[name=name]');setTimeout(function(){n.focus()},30)}
+ var n=md.querySelector('[name=name]');if(gz===true&&matchMedia('(pointer:coarse)').matches)return;setTimeout(function(){n.focus()},30)}
 function mdKapa(){if(!md)return;md.close?md.close():md.removeAttribute('open')}
 d.addEventListener('click',function(e){var t=e.target.closest('[data-uw-ara],a[href="#arayalim"],a[href$="/#arayalim"]');if(t&&md){e.preventDefault();mdAc()}});
 if(md){
