@@ -83,13 +83,8 @@ def _rate_ok(key: str, limit: int, window: int) -> bool:
 
 
 def client_ip(request: Request) -> str:
-    xff = request.headers.get("x-forwarded-for", "")
-    if xff:
-        return xff.split(",")[0].strip()
-    real = request.headers.get("x-real-ip", "")
-    if real:
-        return real.strip()
-    return request.client.host if request.client else ""
+    import security
+    return security.client_ip(request)
 
 
 def mask_ip(ip: str) -> str:

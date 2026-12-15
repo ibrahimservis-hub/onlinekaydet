@@ -36,3 +36,6 @@ panel/kariyer_cv/
 panel/backups/firmalar/
 themes/html/.gen4-kaynak
 themes/html/.gen4-kilit
+
+# Veritabanı yedekleri asla depoya girmez
+panel/backups/

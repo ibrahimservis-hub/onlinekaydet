@@ -63,7 +63,7 @@ def _limit(key, n, sec):
 
 
 def _ip(request):
-    return (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+    return (__import__("security").client_ip(request) or "")
 
 
 _CSS = ("<style>:root{--nv:#0a1f44;--bl:#1155cc;--or:#f27a1a;--ink:#273142;--mu:#6b7280;--ln:#e6e8ec;--bg:#f5f8fd;--ok:#0f9d58}"

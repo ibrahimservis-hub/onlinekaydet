@@ -421,7 +421,7 @@ def make_middleware(db, get_current_user):
                 if response.status_code >= 500:
                     await log_error(db, request, RuntimeError(f"HTTP {response.status_code}"), user, trace=False)
                 if user and method in ("POST", "PUT", "PATCH", "DELETE") and response.status_code < 400 and not SKIP_AUDIT.match(path):
-                    ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "")
+                    ip = (__import__("security").client_ip(request) or "")
                     detail = ""
                     extra = {"method": method, "route": _norm_route(path), "status": response.status_code}
                     if snap is not None:
@@ -887,18 +887,25 @@ def register(api_router, db, deps):
         await db.trash.delete_one({"id": tid})
         return {"ok": True}
 
+    async def _platform(me: dict = Depends(require_admin)):
+        """Platform yedekleri tüm firmaları içerir: yalnızca platform sahibi (firma jetonu değil)."""
+        import tenant as _tn
+        if _tn.current():
+            raise HTTPException(status_code=403, detail="Bu işlem yalnızca platform sahibine açık")
+        return me
+
     # ---------------------------------------------------- yedekler
     @api_router.get("/governance/backups")
-    async def backups(_: dict = Depends(require_admin)):
+    async def backups(_: dict = Depends(_platform)):
         last = await db.backup_log.find({}, {"_id": 0}).sort("at", -1).to_list(1)
         return {"items": list_backups(), "settings": await backup_settings(db), "dir": str(BACKUP_DIR), "last": last[0] if last else None}
 
     @api_router.post("/governance/backups")
-    async def backup_now(_: dict = Depends(require_admin)):
+    async def backup_now(_: dict = Depends(_platform)):
         return await make_backup(db, "manual")
 
     @api_router.put("/governance/backup-settings")
-    async def backup_set(payload: dict, _: dict = Depends(require_admin)):
+    async def backup_set(payload: dict, _: dict = Depends(_platform)):
         cur = await backup_settings(db)
         for k in ("enabled", "interval_hours", "keep", "external_url", "external_headers"):
             if k in payload:
@@ -909,21 +916,21 @@ def register(api_router, db, deps):
         return cur
 
     @api_router.get("/governance/backups/{name}/download")
-    async def backup_dl(name: str, _: dict = Depends(require_admin)):
+    async def backup_dl(name: str, _: dict = Depends(_platform)):
         p = _bfile(name)
         if not p.exists():
             raise HTTPException(status_code=404, detail="Yedek yok")
         return FileResponse(p, filename=name, media_type="application/gzip")
 
     @api_router.post("/governance/backups/{name}/verify")
-    async def backup_verify(name: str, _: dict = Depends(require_admin)):
+    async def backup_verify(name: str, _: dict = Depends(_platform)):
         p = _bfile(name)
         if not p.exists():
             raise HTTPException(status_code=404, detail="Yedek yok")
         return await asyncio.to_thread(verify_backup, p)
 
     @api_router.post("/governance/backups/{name}/restore")
-    async def backup_restore(name: str, payload: dict, me: dict = Depends(require_admin)):
+    async def backup_restore(name: str, payload: dict, me: dict = Depends(_platform)):
         if payload.get("confirm") != "GERI YUKLE":
             raise HTTPException(status_code=400, detail="Onay metni hatalı")
         p = _bfile(name)
@@ -934,7 +941,7 @@ def register(api_router, db, deps):
         return res
 
     @api_router.delete("/governance/backups/{name}")
-    async def backup_del(name: str, me: dict = Depends(require_admin)):
+    async def backup_del(name: str, me: dict = Depends(_platform)):
         p = _bfile(name)
         if p.exists():
             p.unlink()
@@ -942,7 +949,7 @@ def register(api_router, db, deps):
         return {"ok": True}
 
     @api_router.post("/governance/backups/upload")
-    async def backup_upload(file: UploadFile = File(...), _: dict = Depends(require_admin)):
+    async def backup_upload(file: UploadFile = File(...), _: dict = Depends(_platform)):
         BACKUP_DIR.mkdir(parents=True, exist_ok=True)
         name = f"backup-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}-uploaded.ndjson.gz"
         p = BACKUP_DIR / name

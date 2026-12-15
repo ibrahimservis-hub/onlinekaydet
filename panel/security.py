@@ -31,11 +31,25 @@ def _now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def _ozel_ip(ip: str) -> bool:
+    try:
+        import ipaddress
+        a = ipaddress.ip_address(ip)
+        return a.is_private or a.is_loopback or a.is_link_local or a.is_reserved
+    except ValueError:
+        return True
+
+
 def client_ip(request: Request) -> str:
-    xf = request.headers.get("x-forwarded-for", "")
-    if xf:
-        return xf.split(",")[0].strip()
-    return request.client.host if request.client else ""
+    """Gerçek ziyaretçi IP'si. X-Forwarded-For'un ilk değeri ziyaretçinin kendi yazdığı olabilir (IP kilitleri
+    aşılırdı); bu yüzden önce bağlantının kendi adresi, o yerel/vekil ise başlıktaki en sağdaki genel adres alınır."""
+    ip = (request.client.host if request.client else "") or ""
+    if ip and not _ozel_ip(ip):
+        return ip
+    for x in reversed([v.strip() for v in request.headers.get("x-forwarded-for", "").split(",") if v.strip()]):
+        if not _ozel_ip(x):
+            return x
+    return ip
 
 
 def ip_prefix(ip: str) -> str:
@@ -308,3 +322,11 @@ async def ensure_indexes(db):
     await db.login_events.create_index("email")
     await db.trusted_devices.create_index("user_id")
     await db.security_alerts.create_index([("created_at", -1)])
+
+
+def https_istek(request: Request) -> bool:
+    """Çerez Secure bayrağı için: canlıda (https) True, yerel geliştirmede (localhost/http) False."""
+    if request.headers.get("x-forwarded-proto", "").lower() == "https" or request.url.scheme == "https":
+        return True
+    h = (request.headers.get("host") or "").split(":")[0]
+    return h not in ("localhost", "127.0.0.1", "testserver", "") and not h.endswith(".local")

@@ -552,7 +552,7 @@ def register(api_router, db, deps):
 
     def rate(request, key, n, win):
         import time
-        ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+        ip = (__import__("security").client_ip(request) or "")
         now = time.time()
         k = (key, ip)
         _hits[k] = [t for t in _hits[k] if now - t < win]

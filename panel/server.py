@@ -134,7 +134,7 @@ def create_access_token(user_id: str, email: str, role: str, firm: str = "", fu:
         "sub": user_id,
         "email": email,
         "role": role,
-        "exp": datetime.now(timezone.utc) + timedelta(days=ACCESS_TOKEN_DAYS),
+        "exp": datetime.now(timezone.utc) + (timedelta(hours=6) if sup else timedelta(days=ACCESS_TOKEN_DAYS)),   # destek girişi kısa ömürlü
         "iat": int(datetime.now(timezone.utc).timestamp()),
         "type": "access"
     }
@@ -544,7 +544,7 @@ async def login(payload: LoginRequest, response: Response, request: Request):
             _fd = await db.main().firms.find_one({"db": _fl["db"], "status": {"$ne": "silindi"}}, {"_id": 0, "db": 1, "expires_at": 1})
     if _fd:
         if firms.expired(_fd):
-            raise HTTPException(status_code=403, detail="Kullanım süreniz doldu. Devam etmek için bizi arayın: 0544 444 40 04")
+            raise HTTPException(status_code=403, detail="Kullanım süreniz doldu. Yenilemek için onlinekaydet.com/satin-al.html adresini kullanabilir ya da bizi arayabilirsiniz: 0544 444 40 04")
         tenant.set_firm(_fd["db"])                                        # bu istekte tüm okuma/yazma firmanın veritabanına gider
     if _fu:
         user = await db.users.find_one({"firm_owner": True})              # alt kullanıcı, ana hesapla aynı ekranı/veriyi kullanır
@@ -567,7 +567,7 @@ async def login(payload: LoginRequest, response: Response, request: Request):
         raise HTTPException(status_code=401, detail="Doğrulama kodu hatalı" if bad_otp else "E-posta veya şifre hatalı")
     token = create_access_token(user["id"], user["email"], user["role"], firm=(_fd or {}).get("db", ""), fu=(_fu or {}).get("email", ""))
     response.set_cookie(
-        key="access_token", value=token, httponly=True, secure=False,
+        key="access_token", value=token, httponly=True, secure=security.https_istek(request),
         samesite="lax", max_age=ACCESS_TOKEN_DAYS * 86400, path="/"
     )
     user.pop("password_hash", None)
@@ -840,7 +840,7 @@ async def admin_badges(user: dict = Depends(get_current_user)):
 @api_router.post("/public/track/{token}/reschedule")
 async def track_reschedule(token: str, payload: dict, request: Request):
     """Takip sayfasından müşteri randevu değişikliği ister → İletişim Mesajları'nda 'yeni' mesaj olarak düşer."""
-    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+    ip = (__import__("security").client_ip(request) or "")
     now_ts = time.time()
     hist = [t for t in _RESCH.get(ip, []) if now_ts - t < 3600]
     if len(hist) >= 3:
@@ -3250,6 +3250,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Firma yöneticisinin (firma jetonu) giremeyeceği platform uçları: firmalar, paketler, platform yedekleri,
+# sürüm geri alma ve onlinekaydet.com sayfa düzenleyicisi.
+PLATFORM_ONLY = ("/api/admin/firms", "/api/admin/firm-template", "/api/admin/packages", "/api/admin/sectors",
+                 "/api/admin/subscriptions", "/api/admin/overview", "/api/admin/anasite",
+                 "/api/governance/backups", "/api/governance/backup-settings", "/api/governance/surumler")
+
+
 @app.middleware("http")
 async def _firm_ctx(request: Request, call_next):
     """Firma jetonu taşıyan istekleri firmanın veritabanına yönlendirir (en dış katman olmalı)."""
@@ -3264,8 +3271,8 @@ async def _firm_ctx(request: Request, call_next):
     # Herkese açık bağlantılar: yolda <firma_id>~<jeton> varsa istek o firmanın veritabanına gider, ön ek yoldan çıkarılır.
     _m = re.search(r"/([0-9a-f]{12})~", request.url.path)
     if _m and request.url.path.startswith(("/api/public/", "/takip/", "/cihaz/", "/bakim/", "/odeme/", "/teklif/", "/portal/", "/demo/")):
-        _fd = await db.main().firms.find_one({"id": _m.group(1)}, {"_id": 0, "db": 1, "status": 1, "expires_at": 1})
-        if not _fd or _fd.get("status") == "askida" or firms.expired(_fd):
+        _fd = await db.main().firms.find_one({"id": _m.group(1)}, {"_id": 0, "db": 1, "status": 1, "expires_at": 1, "demo": 1})
+        if not _fd or _fd.get("status") == "askida" or firms.site_closed(_fd):
             return _JR({"detail": "Bağlantı geçersiz"}, status_code=404)
         _np = request.url.path.replace(_m.group(1) + "~", "", 1)
         request.scope["path"] = _np
@@ -3287,8 +3294,8 @@ async def _firm_ctx(request: Request, call_next):
         except Exception:                               # noqa: BLE001
             _hd = None
         if _hd:
-            _fd = await db.main().firms.find_one({"id": _hd["firm_id"]}, {"_id": 0, "db": 1, "status": 1, "expires_at": 1})
-            if not _fd or _fd.get("status") == "askida" or firms.expired(_fd):
+            _fd = await db.main().firms.find_one({"id": _hd["firm_id"]}, {"_id": 0, "db": 1, "status": 1, "expires_at": 1, "demo": 1})
+            if not _fd or _fd.get("status") == "askida" or firms.site_closed(_fd):
                 return _JR({"detail": "Site geçici olarak kapalı"}, status_code=404)
             ft = tenant.set_firm(_fd["db"])
             try:
@@ -3304,7 +3311,7 @@ async def _firm_ctx(request: Request, call_next):
             if f:
                 request.state.fu = _pl.get("fu", "")
                 if firms.ACCESS and not _pl.get("sup") and not request.url.path.endswith(("/auth/login", "/auth/logout")) and not await firms.ACCESS(f, _pl.get("fu", "")):
-                    return _JR({"detail": "Hesabınız kapalı veya kullanım süreniz doldu. Devam etmek için bizi arayın: 0544 444 40 04"}, status_code=403)
+                    return _JR({"detail": "Hesabınız kapalı veya kullanım süreniz doldu. Yenilemek için onlinekaydet.com/satin-al.html adresini kullanabilir ya da bizi arayabilirsiniz: 0544 444 40 04"}, status_code=403)
                 ft = tenant.set_firm(f)
                 if firms.GATE and request.url.path.startswith("/api/"):
                     _gm = await firms.GATE(f, request.url.path)
@@ -3313,7 +3320,7 @@ async def _firm_ctx(request: Request, call_next):
                         return _JR({"detail": _gm}, status_code=403)
     except Exception:                                   # noqa: BLE001
         pass
-    if ft is not None and request.url.path.startswith(("/api/admin/firms", "/api/admin/firm-template", "/api/admin/packages", "/api/admin/sectors", "/api/admin/subscriptions", "/api/admin/overview")):
+    if ft is not None and request.url.path.startswith(PLATFORM_ONLY):
         tenant.reset(ft)                                # firma yöneticisi platform (sahip) uçlarına giremez
         return _JR({"detail": "Bu işlem yalnızca platform sahibine açık"}, status_code=403)
     try:

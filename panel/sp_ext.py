@@ -473,7 +473,7 @@ def register(api_router, db, deps):
             ph = "9" + ph
         elif len(ph) == 10:
             ph = "90" + ph
-        xf = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "")
+        xf = (__import__("security").client_ip(request) or "")
         ud = {k: v for k, v in {"em": [sha(p.email)] if p.email else None, "ph": [sha(ph)] if ph else None, "client_ip_address": xf,
                                 "client_user_agent": request.headers.get("user-agent", "")}.items() if v}
         ev = {"event_name": clean(p.event, 40) or "Lead", "event_time": int(time.time()), "action_source": "website", "event_source_url": clean(p.url, 300),
@@ -599,7 +599,7 @@ def register(api_router, db, deps):
             raise HTTPException(status_code=409, detail="Bu sipariş için ödeme beklenmiyor")
         cu = o["customer"]
         fullname = cu["name"].split()
-        ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "85.34.78.112")
+        ip = (__import__("security").client_ip(request) or "85.34.78.112")
         basket = [{"id": ln["product_id"], "name": ln["name"][:60], "category1": "Mağaza", "itemType": "PHYSICAL", "price": f"{ln['line_total']:.2f}"} for ln in o["items"]]
         if o.get("shipping"):
             basket.append({"id": "kargo", "name": "Kargo", "category1": "Kargo", "itemType": "PHYSICAL", "price": f"{o['shipping']:.2f}"})

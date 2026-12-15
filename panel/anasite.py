@@ -13,6 +13,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 
+
+def _yalniz_platform():
+    """Firma yöneticisi (firma jetonu) bu platform işlemini yapamaz."""
+    import tenant as _tn
+    from fastapi import HTTPException as _HE
+    if _tn.current():
+        raise _HE(status_code=403, detail="Bu işlem yalnızca platform sahibine açık")
+
 def site_dir():
     for c in (os.environ.get("SITE_DIR"), os.path.join(ROOT, "onlinekaydet.com"), os.path.join(ROOT, "site")):
         if c and os.path.isdir(c):
@@ -180,6 +188,7 @@ def register(api_router, db, deps):
 
     @api_router.put("/admin/anasite/sayfa")
     async def sayfa_kaydet(payload: dict, _: dict = Depends(require_admin)):
+        _yalniz_platform()
         name = str(payload.get("name") or "")
         h, _e = _read(name)
         out = apply(h, payload.get("edits") or {})
@@ -189,6 +198,7 @@ def register(api_router, db, deps):
 
     @api_router.delete("/admin/anasite/sayfa")
     async def sayfa_sifirla(name: str, _: dict = Depends(require_admin)):
+        _yalniz_platform()
         _read(name, ovr=False)
         fp = os.path.join(ovr_dir(), name)
         if os.path.isfile(fp):
@@ -197,6 +207,7 @@ def register(api_router, db, deps):
 
     @api_router.post("/admin/anasite/gorsel")
     async def gorsel(payload: dict, _: dict = Depends(require_admin)):
+        _yalniz_platform()
         m = re.match(r"^data:image/(png|jpeg|webp|gif|svg\+xml);base64,(.+)$", str(payload.get("data") or ""), re.S)
         if not m:
             raise HTTPException(400, "PNG, JPG, WEBP, GIF veya SVG yükleyin")

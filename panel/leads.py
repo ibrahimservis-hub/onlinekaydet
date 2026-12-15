@@ -36,7 +36,7 @@ def register(api_router, db, deps):
         # bot tuzağı: görünmeyen alan doluysa sessizce başarılı say
         if str(payload.get("website") or "").strip():
             return {"ok": True}
-        ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+        ip = (__import__("security").client_ip(request) or "")
         now = time.time()
         hist = [t for t in _RATE.get(ip, []) if now - t < 3600]
         if len(hist) >= 6:

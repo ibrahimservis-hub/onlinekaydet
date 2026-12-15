@@ -165,8 +165,8 @@ def rate_ok(key: str, limit: int, window: int) -> bool:
 
 
 def client_ip(request: Request) -> str:
-    xf = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-    return xf or (request.client.host if request.client else "")
+    import security
+    return security.client_ip(request)
 
 
 def clean_product(p: dict, cur: Optional[dict] = None) -> dict:

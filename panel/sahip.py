@@ -499,7 +499,7 @@ def register(app, api_router, db, deps):
         return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex"})
 
     @api_router.get("/admin/support-enter")
-    async def support_enter(c: str = ""):
+    async def support_enter(request: Request, c: str = ""):
         d = await db.main().support_codes.find_one_and_delete({"code": c})
         if not d or datetime.now(timezone.utc).timestamp() - d.get("ts", 0) > 90:
             raise HTTPException(status_code=403, detail="Bağlantının süresi dolmuş")
@@ -513,7 +513,7 @@ def register(app, api_router, db, deps):
         from fastapi.responses import HTMLResponse
         r = HTMLResponse('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Açılıyor…</title><script>try{localStorage.setItem("token",%s);localStorage.setItem("ypt",%s);localStorage.removeItem("spx_firm")}catch(e){}location.replace(%s)</script>' % (__import__("json").dumps(token), __import__("json").dumps(token), __import__("json").dumps(("/salon" + ("#" + d["h"] if d.get("h") else "")) if d.get("to") == "salon" else "/admin")),
                          headers={"Cache-Control": "no-store"})
-        r.set_cookie(key="access_token", value=token, httponly=True, secure=False, samesite="lax", max_age=6 * 3600, path="/")
+        r.set_cookie(key="access_token", value=token, httponly=True, secure=__import__("security").https_istek(request), samesite="lax", max_age=6 * 3600, path="/")
         return r
 
     @api_router.put("/admin/firms/{fid}/users/{uid}/password")

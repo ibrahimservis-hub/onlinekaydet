@@ -304,7 +304,7 @@ def register(api_router, db, deps):
 
     @api_router.post("/public/track/{token}/survey")
     async def public_survey(token: str, payload: dict, request: Request):
-        ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+        ip = (__import__("security").client_ip(request) or "")
         now = datetime.now(timezone.utc).timestamp()
         _rate[ip] = [t for t in _rate[ip] if now - t < 600]
         if len(_rate[ip]) >= 10:

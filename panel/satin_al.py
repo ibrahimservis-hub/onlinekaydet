@@ -264,7 +264,7 @@ def register(api_router, db, deps):
 
     @api_router.post("/public/satin-al/siparis")
     async def siparis_ver(payload: dict, request: Request):
-        ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+        ip = (__import__("security").client_ip(request) or "")
         now = time.time()
         h = [t for t in _RATE.get(ip, []) if now - t < 3600]
         if len(h) >= 12:

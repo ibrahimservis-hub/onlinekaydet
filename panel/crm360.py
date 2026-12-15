@@ -318,7 +318,7 @@ def register(api_router, db, deps):
         ua = request.headers.get("user-agent", "")
         if not ua or BOT.search(ua):
             return {"ok": True}
-        ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+        ip = (__import__("security").client_ip(request) or "")
         now = datetime.now(timezone.utc).timestamp()
         _rate[ip] = [t for t in _rate[ip] if now - t < 60]
         if len(_rate[ip]) >= 30:

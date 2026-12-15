@@ -86,7 +86,7 @@ def register(api_router, db, deps):
     adm = Depends(deps["require_admin"])
 
     def vid(request: Request):
-        ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+        ip = (__import__("security").client_ip(request) or "")
         return hashlib.sha256((ip + "|" + request.headers.get("user-agent", "")[:80]).encode()).hexdigest()[:20]
 
     async def yeni_kod():

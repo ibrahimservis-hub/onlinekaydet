@@ -156,7 +156,11 @@ def register(api_router, db, deps):
             raise HTTPException(status_code=404, detail="Dosya yok")
         data = m["thumb"] if thumb and m.get("thumb") else m["data"]
         ctype = "image/webp" if thumb and m.get("thumb") else m["content_type"]
-        return Response(content=bytes(data), media_type=ctype, headers={"Cache-Control": "public, max-age=31536000, immutable", "Access-Control-Allow-Origin": "*"})
+        hd = {"Cache-Control": "public, max-age=31536000, immutable", "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff"}
+        if ctype not in ("image/png", "image/jpeg", "image/webp", "image/gif", "image/avif", "image/x-icon"):
+            # SVG ve diğer türler panel adresinde betik çalıştıramasın (doğrudan açılırsa bile)
+            hd["Content-Security-Policy"] = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox"
+        return Response(content=bytes(data), media_type=ctype, headers=hd)
 
     # ----------------------------------------------------------------- ADMIN: taslak / yayın
     @api_router.get("/studio/state")

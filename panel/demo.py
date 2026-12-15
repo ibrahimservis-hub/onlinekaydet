@@ -123,7 +123,7 @@ def register(api_router, db, deps):
     hash_password = deps["hash_password"]
 
     def _ip(request):
-        return (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+        return (__import__("security").client_ip(request) or "")
 
     def _kh(phone, code):
         return hashlib.sha256(("%s|%s|%s" % (phone, code, os.environ.get("SECRET_KEY", "demo"))).encode()).hexdigest()
@@ -204,7 +204,7 @@ def register(api_router, db, deps):
     async def open_demo(payload: dict, request: Request):
         if str(payload.get("website") or "").strip():
             return {"ok": True}
-        ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else ""))
+        ip = (__import__("security").client_ip(request) or "")
         now = time.time()
         hist = [t for t in _RATE.get(ip, []) if now - t < 3600]
         if len(hist) >= 4:

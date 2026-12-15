@@ -16,6 +16,14 @@ LOG = os.path.join(HOME, "servisplus-deploy.log")
 ID_RE = re.compile(r"^\d{8}-\d{6}_[0-9A-Za-z]+$")
 
 
+
+def _yalniz_platform():
+    """Firma yöneticisi (firma jetonu) bu platform işlemini yapamaz."""
+    import tenant as _tn
+    from fastapi import HTTPException as _HE
+    if _tn.current():
+        raise _HE(status_code=403, detail="Bu işlem yalnızca platform sahibine açık")
+
 def _read(p, n=2000):
     try:
         with open(p, encoding="utf-8", errors="ignore") as f:
@@ -61,6 +69,7 @@ def register(api_router, db, deps):
 
     @api_router.post("/governance/surumler/geri-al")
     async def surum_geri_al(payload: dict, request: Request, user: dict = Depends(require_admin)):
+        _yalniz_platform()
         sid = str(payload.get("id") or "son").strip()
         if str(payload.get("confirm") or "").strip().upper() != "GERİ AL" and str(payload.get("confirm") or "").strip().upper() != "GERI AL":
             raise HTTPException(422, "Onay için GERİ AL yazın")
@@ -82,6 +91,7 @@ def register(api_router, db, deps):
 
     @api_router.post("/governance/surumler/sabit-kaldir")
     async def surum_sabit_kaldir(user: dict = Depends(require_admin)):
+        _yalniz_platform()
         if not os.path.exists(PIN):
             return {"ok": True, "mesaj": "Güncellemeler zaten açık."}
         try:

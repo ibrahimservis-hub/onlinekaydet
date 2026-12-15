@@ -71,6 +71,26 @@ def expired(f):
     return bool(e) and e < _now()
 
 
+SITE_GRACE_DAYS = 7    # süre bitince müşterinin sitesi bu kadar gün daha açık kalır (Google sıralaması ve ziyaretçi kaybı olmasın)
+
+
+def site_closed(f):
+    """Herkese açık site/bağlantılar kapansın mı: süre bitişinden SITE_GRACE_DAYS gün sonra (demo firmalarda hemen)."""
+    e = (f or {}).get("expires_at") or ""
+    if not e:
+        return False
+    if (f or {}).get("demo"):
+        return e < _now()
+    try:
+        from datetime import datetime as _d, timedelta as _td
+        dt = _d.fromisoformat(e.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt + _td(days=SITE_GRACE_DAYS) < datetime.now(timezone.utc)
+    except Exception:                                  # noqa: BLE001
+        return e < _now()
+
+
 MAX_SUB = 3
 API = {}               # register içindeki işlevler: create, update, packages (satin_al.py çağırır)
 MAINT_LOOP = None
