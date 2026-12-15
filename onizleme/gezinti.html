@@ -1717,7 +1717,7 @@ function gzMod(on){if(!md)return;var f=md.querySelector('form');
  var yol=location.pathname.replace(/\/+$/,'').split('/').pop().replace(/\.html$/,'');
  if(/^(demo|iletisim|salon|uye-girisi|kayit|odeme|kvkk|gizlilik|cerez-politikasi|kullanim-kosullari|mesafeli-satis-iade|sikayet-ve-oneri|bayilik|destek|404)$/.test(yol))return;
  var n;
- try{if(localStorage.getItem('ok_lead'))return;if(Date.now()-(+localStorage.getItem('ok_gz')||0)<14*864e5)return;
+ try{if(localStorage.getItem('ok_lead'))return;
   n=(+sessionStorage.getItem('ok_gz_n')||0)+1;sessionStorage.setItem('ok_gz_n',n)}catch(e){return}
  var t0=Date.now(),derin=0,gorunur=0,son=Date.now();
  addEventListener('scroll',function(){var hh=d.documentElement.scrollHeight-innerHeight;if(hh>0)derin=Math.max(derin,scrollY/hh)},{passive:true});
