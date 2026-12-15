@@ -21,6 +21,7 @@ from fastapi import Depends, HTTPException, Request
 import notify
 import meta_capi
 import urun_kisisel
+import urun_etiket
 import ortak
 import shop_legal
 import eticaret_plus
@@ -328,6 +329,7 @@ def public_product(d: dict) -> dict:
         out["price_min"] = min(pr) if pr else d.get("price")
         out["in_stock"] = any(v["in_stock"] for v in out["variants"])
     out["stock_left"] = st if d.get("track_stock", True) and 0 < st <= 5 else None
+    out["etiketler"] = urun_etiket.hesap(d)
     return out
 
 
@@ -918,7 +920,8 @@ def register(api_router, db, deps):
         return {"id": r["id"], "slug": r.get("slug", r["id"]), "name": r["name"], "brand": r.get("brand", ""), "category": r.get("category", ""),
                 "price": r.get("price", 0), "old_price": r.get("old_price", 0), "short": (r.get("short") or "")[:140], "img": (r.get("images") or [""])[0],
                 "badge": r.get("badge", ""), "featured": bool(r.get("featured")), "in_stock": (not r.get("track_stock", True)) or st > 0,
-                "has_var": bool([v for v in (r.get("variants") or []) if v.get("active", True)]), "has_pz": bool(r.get("personalization"))}
+                "has_var": bool([v for v in (r.get("variants") or []) if v.get("active", True)]), "has_pz": bool(r.get("personalization")),
+                "etiketler": urun_etiket.hesap(r)}
 
     @api_router.get("/public/shop/search")
     async def pub_search(brand: str = "", category: str = "", q: str = "", sort: str = "pop", max: float = 0, page: int = 1, per: int = 24, min: float = 0, in_stock: bool = False, request: Request = None, discount: bool = False, a: str = ""):

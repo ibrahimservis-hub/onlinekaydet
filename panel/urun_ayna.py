@@ -55,7 +55,7 @@ def belge(p):
         "short": _kisa(p), "description": p.get("desc") or "",
         "specs": [{"k": x.get("k"), "v": x.get("v")} for x in (p.get("specs") or [])],
         "images": list(p.get("images") or []), "sku": p.get("sku") or "", "barcode": p.get("barcode") or "",
-        "gtin": p.get("gtin") or "", "badge": p.get("badge") or "", "featured": bool(p.get("featured")),
+        "gtin": p.get("gtin") or "", "badge": p.get("badge") or "", "etiketler": list(p.get("etiketler") or []), "featured": bool(p.get("featured")),
         "active": canli, "kdv": urun._int(p.get("vat"), 20), "cost": urun._num(p.get("cost")),
         "desi": urun._num(p.get("desi")), "weight": urun._num(p.get("weight")),
         "delivery_days": urun._int(ship.get("gun"), 2), "free_ship": bool(ship.get("ucretsiz")),

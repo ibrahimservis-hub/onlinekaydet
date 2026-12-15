@@ -2949,6 +2949,8 @@ import popvitrin
 popvitrin.register(api_router, db, {"require_admin": require_admin})
 import eticaret_plus
 eticaret_plus.register(api_router, db, {"require_admin": require_admin, "JWT_SECRET": JWT_SECRET, "JWT_ALGORITHM": JWT_ALGORITHM})
+import urun_etiket
+urun_etiket.register(api_router, db, {"require_admin": require_admin})
 import xml_ice
 xml_ice.register(api_router, db, {"require_admin": require_admin})
 import muhasebe_ek

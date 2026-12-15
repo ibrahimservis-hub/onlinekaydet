@@ -32,6 +32,15 @@ _YAMALAR = [
      "d.style.cssText='position:fixed;left:50%;bottom:88px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;background:#111;color:#fff;padding:12px 16px;border-radius:12px;z-index:9999;font:600 .9rem system-ui,sans-serif;box-shadow:0 12px 30px -10px #0008';"
      "d.querySelector('a').style.cssText='color:#fff;text-decoration:underline';document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}"
      "function cnt(){if(window.__OKLIVE)return okLC().reduce(function(a,x){return a+(x.q||0)},0);return C.reduce("),
+    # ürün etiketleri (Fırsat, Yeni, İndirimli…): satırın 12. alanı [[ad, renk], ...]
+    ("<span class=\"cd1\">'+p[0]+'</span></div><div class=\"in\">",
+     "'+okEt(p)+'</div><div class=\"in\">"),
+    ("function okImg(p){",
+     "function okEt(p){var l=p[11]||[];if(!l.length)return '<span class=\"cd1\">'+p[0]+'</span>';return '<span style=\"position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;z-index:2\">'+l.map(function(e){return '<b style=\"background:'+String(e[1]).replace(/[^#0-9a-fA-F]/g,'')+';color:#fff;font:700 .72rem/1 inherit;padding:5px 8px;border-radius:5px\">'+String(e[0]).replace(/[&<>\"]/g,'')+'</b>'}).join('')+'</span>'}function okImg(p){"),
+    # yeni e-ticaret temaları (eshop_js): etiket alanı ve kart rozeti
+    ("old:+r[9]||0,v:!!r[10]||!!(x.o&&x.o.length),x:x}", "old:+r[9]||0,v:!!r[10]||!!(x.o&&x.o.length),x:x,et:r[11]||null}"),
+    ("if(p.s===0)tg='<b class=\"bd bd-o\">Tükendi</b>';else if(d)",
+     "if(p.s===0)tg='<b class=\"bd bd-o\">Tükendi</b>';else if(p.et&&p.et.length)tg='<span style=\"position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start\">'+p.et.map(function(e){return '<b class=\"bd\" style=\"position:static;background:'+esc(e[1])+';color:#fff\">'+esc(e[0])+'</b>'}).join('')+'</span>';else if(d)"),
     ("<div class=\"uy\">Uyumlu: '+p[2]+'</div>", "'+(p[2]?'<div class=\"uy\">'+(window.__OKLIVE?'':'Uyumlu: ')+p[2]+'</div>':'')+'"),
     ("<div class=\"pr\"><b>'+tl(p[4])+'</b>", "<div class=\"pr\"><b>'+tl(p[4])+'</b>'+(p[9]>p[4]?' <s style=\"opacity:.6;font-size:.85em\">'+tl(p[9])+'</s>':'')+'"),
     ("function add(i){var p=D[i],", "function add(i){if(window.__OKLIVE)return okLiveAdd(i);var p=D[i],"),
@@ -69,7 +78,16 @@ def satir(p):
     vs = [v for v in (p.get("variants") or []) if v.get("active", True)]
     return [str(p.get("sku") or p.get("model") or "")[:40], str(p.get("name") or "")[:140], str(p.get("brand") or "")[:60],
             str(p.get("category") or "Diğer")[:60], float(p.get("price") or 0), _stok(p), str(im)[:400],
-            str(p.get("slug") or p.get("id") or ""), str(p.get("id") or ""), float(p.get("old_price") or 0), 1 if vs else 0]
+            str(p.get("slug") or p.get("id") or ""), str(p.get("id") or ""), float(p.get("old_price") or 0), 1 if vs else 0,
+            _etiket(p)]
+
+
+def _etiket(p):
+    try:
+        import urun_etiket
+        return urun_etiket.hesap(p)
+    except Exception:                                              # noqa: BLE001
+        return []
 
 
 def _js(v):

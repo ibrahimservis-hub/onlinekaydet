@@ -24,7 +24,7 @@ trash:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></
 flt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
 ok:'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>',
 tag:'<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>'};
-var L=D.map(function(r,i){var x=PH[r[8]]||{};return{i:i,k:r[0]||'',n:r[1]||'',b:r[2]||'',c:r[3]||'Diğer',cs:slug(r[3]||'Diğer'),f:+r[4]||0,s:r[5]==null?2:+r[5],im:r[6]||'',sl:r[7]||'',id:String(r[8]),old:+r[9]||0,v:!!r[10]||!!(x.o&&x.o.length),x:x}});
+var L=D.map(function(r,i){var x=PH[r[8]]||{};return{i:i,k:r[0]||'',n:r[1]||'',b:r[2]||'',c:r[3]||'Diğer',cs:slug(r[3]||'Diğer'),f:+r[4]||0,s:r[5]==null?2:+r[5],im:r[6]||'',sl:r[7]||'',id:String(r[8]),old:+r[9]||0,v:!!r[10]||!!(x.o&&x.o.length),x:x,et:r[11]||null}});
 function byId(id){for(var i=0;i<L.length;i++)if(L[i].id===String(id))return L[i];return null}
 function img(p,w){var u=p.im||'';return u.indexOf('images.pexels.com')>-1?u.replace(/([?&])w=\d+/,'$1w='+(w||600)):u}
 function disc(p){return p.old>p.f?Math.round((1-p.f/p.old)*100):0}
@@ -53,7 +53,7 @@ function add(p,q,vk,vl){q=q||1;
  var c=cart(),key=p.id+'|'+(vk||''),g=c.filter(function(x){return x.key===key})[0];if(g)g.q=Math.min(20,g.q+q);else c.push({key:key,id:p.id,q:q,vl:vl||''});
  setCart(c);toast(p.n+' sepete eklendi',['#sepet','Sepete git'])}
 function card(p){var d=disc(p),f=isFav(p.id),tg='';
- if(p.s===0)tg='<b class="bd bd-o">Tükendi</b>';else if(d)tg='<b class="bd bd-s">%'+d+' indirim</b>';else if(p.x.t)tg='<b class="bd">'+esc(p.x.t)+'</b>';
+ if(p.s===0)tg='<b class="bd bd-o">Tükendi</b>';else if(p.et&&p.et.length)tg='<span style="position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start">'+p.et.map(function(e){return '<b class="bd" style="position:static;background:'+esc(e[1])+';color:#fff">'+esc(e[0])+'</b>'}).join('')+'</span>';else if(d)tg='<b class="bd bd-s">%'+d+' indirim</b>';else if(p.x.t)tg='<b class="bd">'+esc(p.x.t)+'</b>';
  return'<article class="pc'+(p.s===0?' so':'')+'"><a class="pi" href="'+purl(p)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(img(p,640))+'" alt="" loading="lazy" style="object-position:'+(p.x.pos||'50% 50%')+'">'+tg+'</a>'
  +'<button type="button" class="fv'+(f?' on':'')+'" data-fav="'+p.id+'" aria-label="'+esc(p.n)+' favorilere ekle" aria-pressed="'+f+'">'+IC.heart+'</button>'
  +'<div class="pb"><small class="pk">'+esc(p.b||p.c)+'</small><h3><a href="'+purl(p)+'">'+esc(p.n)+'</a></h3>'+(p.x.r?'<div class="prt">'+stars(p.x.r)+'<small>'+p.x.rc+'</small></div>':'')

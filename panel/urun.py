@@ -378,6 +378,7 @@ def clean(p, old=None):
            "tags": tags, "supplier": _t(p.get("supplier"), 80), "unit": _t(p.get("unit"), 15) or "Adet",
            "google_cat": _t(p.get("google_cat"), 160), "ch_price": chp, "ship": ship, "video": vid,
            "backorder": bool(p.get("backorder")), "featured": bool(p.get("featured")), "badge": _t(p.get("badge"), 24),
+           "etiketler": [x for x in dict.fromkeys(re.sub(r"[^a-z0-9_-]", "", str(e).lower())[:20] for e in (p.get("etiketler") or [])[:8]) if x],
            "short": _t(p.get("short"), 240),
            "related": [_t(i, 24) for i in (p.get("related") or [])[:12] if _t(i, 24)],
            "personalization": urun_kisisel.temizle(p.get("personalization")),

@@ -95,6 +95,17 @@ def rozet_html(b, dev, d, p, ek=""):
     out = []
     if ek:
         out.append('<span class="bke-rz bke-oz">%s</span>' % E(ek))
+    try:
+        import urun_etiket
+        for ad, renk in urun_etiket.hesap(p):
+            if len(out) >= 3:
+                break
+            _k = lambda z: z.replace("İ", "i").replace("I", "ı").lower()
+            if ek and (_k(ek).strip("%0123456789. ") in _k(ad) or ("%" in ek and "%" in ad)):
+                continue
+            out.append('<span class="bke-rz" style="background:%s">%s</span>' % (E(renk), E(ad)))
+    except Exception:                                              # noqa: BLE001
+        pass
     for rid in se[:4]:
         r = tan.get(rid)
         if not r:
