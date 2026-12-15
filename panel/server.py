@@ -3076,10 +3076,29 @@ import cerez
 cerez.register(api_router, db, {"require_admin": require_admin})
 
 @app.get("/salon", include_in_schema=False)
-async def yp_sayfa():
-    """Yeni yönetim paneli (randevuyla çalışan işler). Eski /admin ekranından ayrıdır."""
-    from fastapi.responses import HTMLResponse
-    return HTMLResponse((Path(__file__).resolve().parent / "yp_ui.html").read_text(encoding="utf-8"), headers={"Cache-Control": "no-cache", "X-Robots-Tag": "noindex"})
+async def yp_sayfa(request: Request):
+    """Yeni yönetim paneli (randevuyla çalışan işler). Eski /admin ekranından ayrıdır.
+
+    Sayfa ~1 MB: önceden her açılışta diskten okunup yeniden sıkıştırılıyor ve hep baştan indiriliyordu.
+    Şimdi bir kez sıkıştırılıp bellekte tutulur; tarayıcı değişmediyse 304 ile önbellekteki kopyayı kullanır."""
+    import gzip as _gz
+    from fastapi.responses import Response as _Resp
+    f = Path(__file__).resolve().parent / "yp_ui.html"
+    st = f.stat()
+    et = '"yp-%x-%x"' % (int(st.st_mtime), st.st_size)
+    h = {"Cache-Control": "no-cache", "X-Robots-Tag": "noindex", "ETag": et, "Vary": "Accept-Encoding"}
+    if request.headers.get("if-none-match") == et:
+        return _Resp(status_code=304, headers=h)
+    c = _YP_SAYFA.get("c")
+    if not c or c[0] != et:
+        ham = f.read_bytes()
+        c = _YP_SAYFA["c"] = (et, ham, _gz.compress(ham, 6))
+    if "gzip" in request.headers.get("accept-encoding", ""):
+        return _Resp(c[2], media_type="text/html; charset=utf-8", headers=dict(h, **{"Content-Encoding": "gzip"}))
+    return _Resp(c[1], media_type="text/html; charset=utf-8", headers=h)
+
+
+_YP_SAYFA = {}
 
 @app.get("/salon/logo/{slug}.png", include_in_schema=False)
 async def yp_firma_logo(slug: str):

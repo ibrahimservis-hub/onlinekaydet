@@ -461,57 +461,79 @@ def register(api_router, db, deps):
     fetch = deps.get("fetch_url")                                  # canlıda dış sayfayı çeken yardımcı
 
     async def one(pid):
+        __import__("hiz").indeksle(db)
         p = await db.yp_products.find_one({"id": pid}, {"_id": 0})
         if not p:
             raise HTTPException(404, "Ürün bulunamadı")
         return p
 
+    # Listede gerekmeyen uzun alanlar (açıklama, özellikler, SEO...). Ürün düzenleyici tam belgeyi /yp/products/{pid} ile alır.
+    AGIR = {"_id": 0, "desc": 0, "specs": 0, "seo": 0, "personalization": 0, "food": 0, "source": 0}
+    # Süzme, sayma ve sıralama için yeterli hafif alanlar: binlerce üründe bütün belgeleri çekmek listeyi yavaşlatıyordu.
+    HAFIF = {"_id": 0, "id": 1, "name": 1, "sku": 1, "barcode": 1, "brand": 1, "cat": 1, "channels": 1, "status": 1,
+             "price": 1, "sale_price": 1, "cost": 1, "vat": 1, "stock": 1, "track_stock": 1, "low_at": 1, "created_at": 1}
+
+    def _hafif(p):
+        sale = _num(p.get("sale_price")) or _num(p.get("price"))
+        stok, izle = _int(p.get("stock")), p.get("track_stock", True)
+        return {"id": p.get("id"), "name": str(p.get("name") or ""), "sku": p.get("sku"), "barcode": p.get("barcode"),
+                "brand": p.get("brand"), "status": p.get("status"), "created_at": p.get("created_at", ""),
+                "sale": sale, "stock": stok, "cost": _num(p.get("cost")),
+                "margin": profit(sale, p.get("cost"), p.get("vat", 20))["margin"],
+                "discount": bool(_num(p.get("price")) - sale > 0 and _num(p.get("price"))
+                                 and round((_num(p.get("price")) - sale) / _num(p.get("price")) * 100) > 0),
+                "low": bool(izle and 0 < stok <= _int(p.get("low_at"), 5)), "out": bool(izle and stok <= 0),
+                "kanal_n": len([k for k, v in (p.get("channels") or {}).items() if v])}
+
     @api_router.get("/yp/products")
     async def products(q: str = "", cat: str = "", brand: str = "", channel: str = "", seg: str = "",
                        sort: str = "yeni", offset: int = 0, limit: int = 50, _: dict = Depends(adm)):
-        rows = [view(p) for p in await db.yp_products.find({}, {"_id": 0}).to_list(20000)]
+        import asyncio
+        import hiz
+        hiz.indeksle(db)
+        flt = {}
+        if cat:
+            flt["cat"] = cat
+        if brand:
+            flt["brand"] = brand
+        if channel:
+            flt["channels." + _t(channel, 40)] = True
+        hafif, kanallar = await asyncio.gather(db.yp_products.find(flt, HAFIF).to_list(None), _kanallar_aktif(db))
+        rows = [_hafif(p) for p in hafif]
         q = q.strip().lower()
         if q:
-            rows = [r for r in rows if q in r["name"].lower() or q in (r.get("sku") or "").lower()
-                    or q in (r.get("barcode") or "").lower() or q in (r.get("brand") or "").lower()]
-        if cat:
-            rows = [r for r in rows if r.get("cat") == cat]
-        if brand:
-            rows = [r for r in rows if r.get("brand") == brand]
-        if channel:
-            rows = [r for r in rows if (r.get("channels") or {}).get(channel)]
+            rows = [r for r in rows if q in r["name"].lower() or q in str(r.get("sku") or "").lower()
+                    or q in str(r.get("barcode") or "").lower() or q in str(r.get("brand") or "").lower()]
         segs = {"yayinda": lambda r: r["status"] == "live", "taslak": lambda r: r["status"] == "draft",
                 "az_stok": lambda r: r["low"], "tukendi": lambda r: r["out"],
-                "indirimli": lambda r: r["discount"] > 0,
-                "kanalsiz": lambda r: len(r["channels_on"]) <= 1,
+                "indirimli": lambda r: r["discount"],
+                "kanalsiz": lambda r: r["kanal_n"] <= 1,
                 "kar_dusuk": lambda r: r["margin"] < 10}
         counts = {k: sum(1 for r in rows if f(r)) for k, f in segs.items()}
         counts["hepsi"] = len(rows)
         if seg in segs:
             rows = [r for r in rows if segs[seg](r)]
-        key = {"yeni": lambda r: r.get("created_at", ""), "ad": lambda r: r["name"].lower(),
-               "fiyat": lambda r: r["sale"], "stok": lambda r: _int(r.get("stock")),
-               "kar": lambda r: r["margin"]}.get(sort.rstrip("_d"), lambda r: r.get("created_at", ""))
+        key = {"yeni": lambda r: r.get("created_at") or "", "ad": lambda r: r["name"].lower(),
+               "fiyat": lambda r: r["sale"], "stok": lambda r: r["stock"],
+               "kar": lambda r: r["margin"]}.get(sort.rstrip("_d"), lambda r: r.get("created_at") or "")
         rows.sort(key=key, reverse=sort in ("yeni", "fiyat_d", "stok_d", "kar"))
         offset, limit = max(offset, 0), min(max(limit, 1), 200)
-        tot = {"n": len(rows), "stock_value": round(sum(_num(r.get("cost")) * _int(r.get("stock")) for r in rows), 2),
+        tot = {"n": len(rows), "stock_value": round(sum(r["cost"] * r["stock"] for r in rows), 2),
                "margin": round(sum(r["margin"] for r in rows) / len(rows), 1) if rows else 0.0}
-        page = rows[offset:offset + limit]
+        ids = [r["id"] for r in rows[offset:offset + limit]]
+        tam = {p.get("id"): p for p in await db.yp_products.find({"id": {"$in": ids}}, AGIR).to_list(len(ids) or 1)} if ids else {}
+        page = [view(tam[i]) for i in ids if i in tam]
         await _rozet(db, page)
-        return {"rows": page, "total": len(rows), "counts": counts, "sum": tot,
-                "channels": await _kanallar_aktif(db)}
+        return {"rows": page, "total": len(rows), "counts": counts, "sum": tot, "channels": kanallar}
 
     @api_router.get("/yp/products/filters")
     async def filters(_: dict = Depends(adm)):
-        rows = await db.yp_products.find({}, {"_id": 0, "cat": 1, "brand": 1}).to_list(20000)
-        cats, brands = {}, {}
-        for r in rows:
-            if r.get("cat"):
-                cats[r["cat"]] = cats.get(r["cat"], 0) + 1
-            if r.get("brand"):
-                brands[r["brand"]] = brands.get(r["brand"], 0) + 1
-        return {"cats": sorted(({"name": k, "n": v} for k, v in cats.items()), key=lambda x: -x["n"]),
-                "brands": sorted(({"name": k, "n": v} for k, v in brands.items()), key=lambda x: -x["n"]),
+        import asyncio
+        say = lambda alan: db.yp_products.aggregate([{"$match": {alan: {"$nin": [None, ""]}}},
+                                                     {"$group": {"_id": "$" + alan, "n": {"$sum": 1}}}]).to_list(None)
+        c, b = await asyncio.gather(say("cat"), say("brand"))
+        return {"cats": sorted(({"name": x["_id"], "n": x["n"]} for x in c if isinstance(x["_id"], str)), key=lambda x: -x["n"]),
+                "brands": sorted(({"name": x["_id"], "n": x["n"]} for x in b if isinstance(x["_id"], str)), key=lambda x: -x["n"]),
                 "vats": list(VATS), "sorts": list(SORTS)}
 
     @api_router.post("/yp/products/parse")

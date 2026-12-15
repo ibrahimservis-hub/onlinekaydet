@@ -9,6 +9,7 @@ Durum akışı zorlanır: teslim edilmiş sipariş hazırlanıyora dönmez, ipta
 sipariş kargoya verilmez. Her değişiklik zaman çizelgesine yazılır; müşteri
 "benim siparişim ne oldu" dediğinde satıcı tek ekrandan görür.
 """
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -239,6 +240,7 @@ def register(api_router, db, deps):
     require_admin = deps["require_admin"]
 
     async def get_order(oid):
+        __import__("hiz").indeksle(db)
         o = await db.yp_orders.find_one({"id": _t(oid, 24)}, {"_id": 0})
         if not o:
             o = await db.yp_orders.find_one({"no": _t(oid, 24).upper()}, {"_id": 0})
@@ -273,16 +275,25 @@ def register(api_router, db, deps):
         qq = _t(q, 60)
         if qq:
             dig = _phone(qq).lstrip("0")
-            ors = [{"no": {"$regex": qq.upper()}}, {"customer.name": {"$regex": qq, "$options": "i"}},
-                   {"items.name": {"$regex": qq, "$options": "i"}}, {"cargo.code": {"$regex": qq.upper()}}]
+            ek = re.escape(qq)                  # aramadaki ( + * gibi işaretler sorguyu bozmasın
+            ors = [{"no": {"$regex": re.escape(qq.upper())}}, {"customer.name": {"$regex": ek, "$options": "i"}},
+                   {"items.name": {"$regex": ek, "$options": "i"}}, {"cargo.code": {"$regex": re.escape(qq.upper())}}]
             if dig:
                 ors.append({"customer.phone": {"$regex": dig}})
             f["$or"] = ors
-        rows = await db.yp_orders.find(f, {"_id": 0}).to_list(4000)
-        key, rev = (SORTS.get(sort) or SORTS["yeni"])[0]
-        rows.sort(key=lambda r: r.get(key) or 0, reverse=rev < 0)
-        total = len(rows)
-        page = [view(o) for o in rows[max(_int(offset), 0):max(_int(offset), 0) + min(max(_int(limit), 1), 200)]]
+        import asyncio as _aio
+        import hiz
+        hiz.indeksle(db)
+        # Sıralama, sayfa ve sayımlar veritabanında yapılır: önceden her açılışta (ve 30 sn'de bir yeni sipariş yoklamasında)
+        # bütün siparişler iki kez baştan sona çekiliyordu.
+        off, lim = max(_int(offset), 0), min(max(_int(limit), 1), 200)
+        srt = list((SORTS.get(sort) or SORTS["yeni"])) + [("at", -1)]
+        page_raw, total, toplam, durum = await _aio.gather(
+            db.yp_orders.find(f, {"_id": 0}).sort(srt).skip(off).limit(lim).to_list(lim),
+            db.yp_orders.count_documents(f),
+            db.yp_orders.aggregate([{"$match": f}, {"$group": {"_id": None, "s": {"$sum": "$total"}}}]).to_list(1),
+            db.yp_orders.aggregate([{"$group": {"_id": "$status", "n": {"$sum": 1}}}]).to_list(None))
+        page = [view(o) for o in page_raw]
         try:                                    # liste için ilk ürünün küçük resmi
             ids = {i.get("product") for o in page for i in (o.get("items") or [])[:1] if i.get("product")}
             names = {i.get("name") for o in page for i in (o.get("items") or [])[:1] if i.get("name")}
@@ -295,11 +306,11 @@ def register(api_router, db, deps):
                 o["thumb"] = byid.get(f1.get("product")) or byname.get(f1.get("name")) or ""
         except Exception:                       # noqa: BLE001
             pass
-        allr = await db.yp_orders.find({}, {"_id": 0, "status": 1, "total": 1}).to_list(8000)
-        return {"items": page, "total": total, "offset": _int(offset),
-                "sum": round(sum(_num(r.get("total")) for r in rows), 2),
-                "counts": dict({k: len([r for r in allr if r.get("status") == k]) for k in STATES},
-                               hepsi=len(allr), acik=len([r for r in allr if r.get("status") in OPEN])),
+        say = {str(x.get("_id")): int(x.get("n") or 0) for x in durum}
+        return {"items": page, "total": total, "offset": off,
+                "sum": round(_num((toplam[0] if toplam else {}).get("s")), 2),
+                "counts": dict({k: say.get(k, 0) for k in STATES},
+                               hepsi=sum(say.values()), acik=sum(say.get(k, 0) for k in OPEN)),
                 "states": [{"id": k, "name": v} for k, v in STATES.items()],
                 "cargos": [{"id": k, "name": v} for k, v in CARGOS.items()],
                 "channels": [{"id": k, "name": v[0]} for k, v in CHANNELS.items()]}
@@ -750,12 +761,15 @@ def register(api_router, db, deps):
                 f["at"]["$gte"] = _t(frm, 10)
             if to:
                 f["at"]["$lte"] = _t(to, 10) + "T23:59:59"
-        rows = await db.yp_orders.find(f, {"_id": 0}).to_list(8000)
+        # yalnız raporun kullandığı alanlar (geçmiş, adres, kargo bilgisi çekilmez); 8000 sipariş sınırı kaldırıldı
+        rows = await db.yp_orders.find(f, {"_id": 0, "status": 1, "channel": 1, "total": 1, "at": 1, "discount": 1,
+                                           "comm": 1, "ship_cost": 1, "items.name": 1, "items.qty": 1, "items.price": 1,
+                                           "items.cost": 1, "items.vat": 1, "items.discount": 1}).to_list(None)
         live = [o for o in rows if o.get("status") != "iptal"]
         rf = {"state": {"$in": ["onay", "tamam"]}}
         if f.get("at"):
             rf["at"] = f["at"]                                     # iade de seçilen tarih aralığına göre sayılır
-        rets = await db.yp_returns.find(rf, {"_id": 0}).to_list(4000)
+        rets = await db.yp_returns.find(rf, {"_id": 0, "refund": 1}).to_list(None)
         ch, days = {}, {}
         for o in live:
             k = o.get("channel", "site")
