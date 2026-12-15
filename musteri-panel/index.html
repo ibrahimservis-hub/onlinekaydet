@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Müşteri paneli · yeni tasarım taslağı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#00265b;--navy2:#0b3a7a;--org:#f27a1a;--org2:#d9650a;--bg:#f4f5f7;--card:#fff;--line:#e3e6eb;--tx:#151b26;--mut:#5f6b7c;--ok:#16794a;--okb:#e7f4ec;--warn:#9a5a06;--warnb:#fdf1e2;--bad:#b3261e;--badb:#fbeceb;--soft:#eef2f8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--tx);background:var(--bg);font-size:14.5px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+/* yan menü */
+.side{background:var(--navy);color:#dfe7f3;display:flex;flex-direction:column;padding:18px 12px;position:sticky;top:0;height:100vh}
+.side .logo{display:block;padding:4px 10px 20px}
+.side .logo img{height:26px;display:block}
+.side .shop{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;margin:0 2px 16px;font-size:13px}
+.side .shop b{display:block;color:#fff;font-size:14px}
+.side nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;font-weight:500;font-size:14.5px;color:#dfe7f3}
+.side nav a:hover{background:rgba(255,255,255,.07)}
+.side nav a.on{background:#fff;color:var(--navy)}
+.side nav a .n{margin-left:auto;background:var(--org);color:#fff;font-size:12px;font-weight:600;border-radius:20px;padding:1px 8px}
+.side .lbl{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#93a6c4;padding:16px 12px 6px}
+.side .help{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+/* üst */
+.main{min-width:0}
+.top{display:flex;align-items:center;gap:14px;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .srch{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--mut)}
+.top .srch input{border:0;background:none;outline:0;width:100%}
+.top .sp{flex:1}
+.av{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--navy);display:grid;place-items:center;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#c9ced8}
+.btn.p{background:var(--org);border-color:var(--org);color:#fff}
+.btn.p:hover{background:var(--org2)}
+.btn.n{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.s{padding:6px 11px;font-size:13.5px}
+.btn.g{border-color:transparent;background:none;color:var(--navy)}
+.wrap{padding:24px 28px 120px;max-width:1240px}
+.ph{display:flex;align-items:flex-end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.ph h1{font-size:24px;margin:0;display:flex;align-items:center;gap:8px;font-weight:600}
+.ph p{margin:4px 0 0;color:var(--mut)}
+.ph .sp{flex:1}
+/* bilgi (i) */
+.inf{position:relative;display:inline-flex}
+.inf>button{width:20px;height:20px;border-radius:50%;border:1.5px solid #9aa6b8;background:#fff;color:#55627a;font:600 12px/1 Georgia,serif;font-style:italic;cursor:pointer;display:grid;place-items:center;padding:0}
+.inf>button:hover,.inf.op>button{border-color:var(--navy);color:#fff;background:var(--navy)}
+.inf .pop{display:none;position:absolute;top:28px;left:-14px;width:300px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(10,30,60,.16);padding:14px 16px;z-index:20;font-size:13.5px;font-weight:400;color:var(--tx);line-height:1.5;text-transform:none;letter-spacing:0}
+.inf .pop:before{content:"";position:absolute;top:-7px;left:18px;width:12px;height:12px;background:#fff;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.inf .pop b{display:block;font-size:14px;margin-bottom:4px}
+.inf .pop .ex{margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:8px;color:#33405a;font-size:13px}
+.inf.op .pop{display:block}
+.inf.r .pop{left:auto;right:-14px}.inf.r .pop:before{left:auto;right:18px}
+/* kart */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.card>.hd{display:flex;align-items:center;gap:8px;padding:16px 20px 0}
+.card>.hd h2{font-size:16px;margin:0;font-weight:600;display:flex;align-items:center;gap:8px}
+.card>.hd .sp{flex:1}
+.card>.bd{padding:14px 20px 20px}
+.num{font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:13px}
+/* pano */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .t{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5px}
+.stat .v{font-size:26px;font-weight:600;margin-top:6px}
+.stat .d{font-size:13px;margin-top:2px;color:var(--ok)}
+.stat .d.w{color:var(--warn)}
+.g2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick a{border:1px solid var(--line);border-radius:12px;padding:16px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-weight:500}
+.quick a:hover{border-color:var(--navy);background:var(--soft)}
+.quick a span.ic{width:38px;height:38px;border-radius:10px;background:var(--soft);color:var(--navy);display:grid;place-items:center}
+.quick a.hl span.ic{background:#fff1e6;color:var(--org2)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo .dot{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+.todo .dot.o{background:var(--warnb);color:var(--warn)}.todo .dot.b{background:var(--soft);color:var(--navy)}.todo .dot.r{background:var(--badb);color:var(--bad)}
+.todo .tx{flex:1}.todo .tx b{display:block;font-weight:500}
+table.t{width:100%;border-collapse:collapse}
+table.t th{font-size:12.5px;color:var(--mut);font-weight:500;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:#fafbfc}
+table.t td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t tr:last-child td{border-bottom:0}
+table.t .r{text-align:right}
+.pill{display:inline-block;font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:20px;background:var(--soft);color:var(--navy)}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.w{background:var(--warnb);color:var(--warn)}.pill.g{background:#eef0f3;color:#55627a}
+/* ürün listesi */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{padding:7px 13px;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:13.5px}
+.tabs a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs a i{font-style:normal;opacity:.7;margin-left:4px}
+.tip{display:flex;align-items:center;gap:12px;background:#fff7ef;border:1px solid #f8d9bd;border-radius:12px;padding:12px 16px;margin-bottom:14px;color:#6a3a0c}
+.tip b{color:#4e2a06}
+.tip .sp{flex:1}
+.prow img{width:46px;height:46px;border-radius:9px;object-fit:cover;display:block}
+.pnm{display:flex;align-items:center;gap:12px}
+.pnm b{font-weight:500;display:block}
+.sw{width:38px;height:22px;border-radius:20px;background:#cfd5de;position:relative;display:inline-block;vertical-align:middle}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.sw.on{background:var(--ok)}.sw.on:after{left:19px}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.low{color:var(--bad);font-weight:600}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(9,22,45,.42);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.on{display:flex}
+.mdl{background:#fff;border-radius:16px;width:520px;max-width:100%;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.mdl .mh{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 0}
+.mdl .mh img{width:54px;height:54px;border-radius:10px;object-fit:cover}
+.mdl .mh h3{margin:0;font-size:18px;font-weight:600}
+.mdl .mb{padding:16px 22px}
+.mdl .mf{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px 20px;border-top:1px solid var(--line)}
+.f{display:block;margin-bottom:14px}
+.f>span.l{display:flex;align-items:center;gap:6px;font-weight:500;font-size:13.5px;margin-bottom:6px}
+.f>span.l em{font-style:normal;color:var(--mut);font-weight:400}
+.in{width:100%;border:1px solid #d3d8e0;border-radius:9px;padding:10px 12px;background:#fff;outline:0}
+.in:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,38,91,.12)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk label{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13.5px;cursor:pointer}
+.chk label.on{border-color:#b9c7dd;background:var(--soft)}
+.chk input{accent-color:var(--navy);width:16px;height:16px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty .in{width:80px;text-align:center}
+/* ürün ekleme */
+.start{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
+.start b{font-weight:500}
+.start .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.start .seg a{padding:8px 14px;font-weight:500;font-size:13.5px}
+.start .seg a.on{background:var(--navy);color:#fff}
+.eg{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:14px}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.sn.d{background:var(--ok)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cats a{border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13.5px;font-weight:500}
+.cats a.on{border-color:var(--navy);background:var(--soft);color:var(--navy)}
+.pics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pics .ph2{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.pics .ph2 img{width:100%;height:100%;object-fit:cover}
+.pics .ph2 .cv{position:absolute;left:6px;top:6px;background:var(--navy);color:#fff;font-size:11.5px;padding:2px 7px;border-radius:6px}
+.pics .add{aspect-ratio:1;border:1.5px dashed #b8c1cf;border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:12.5px;padding:6px}
+.pics .add svg{margin:0 auto 4px;display:block}
+.pre{display:flex;align-items:center;border:1px solid #d3d8e0;border-radius:9px;overflow:hidden;background:#fff}
+.pre span{padding:10px 12px;background:#f6f7f9;color:var(--mut);border-right:1px solid #d3d8e0}
+.pre input{border:0;outline:0;padding:10px 12px;width:100%}
+.calc{background:var(--okb);color:#0f5a36;border-radius:9px;padding:9px 12px;font-size:13.5px}
+.more .row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.more .row:first-child{border-top:0}
+.more .row .tx{flex:1}
+.more .row .tx b{font-weight:500;display:block}
+.more .row .chev{color:#9aa6b8}
+.aside{position:sticky;top:84px;display:flex;flex-direction:column;gap:14px}
+.prev{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.prev img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.prev .pb{padding:12px 14px}
+.prev .pb b{display:block;font-weight:500}
+.prev .pr{margin-top:4px;font-weight:600}
+.prev .pr s{color:var(--mut);font-weight:400;margin-left:6px}
+.ready{list-style:none;margin:0;padding:0}
+.ready li{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}
+.ready li .ck{width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.ready li .ck svg{width:12px;height:12px;stroke-width:3}
+.ready li.no .ck{background:#e3e6eb;color:#8792a4}
+.bar{height:8px;background:#e8ebf0;border-radius:6px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--ok);width:80%}
+.save{position:fixed;left:236px;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 28px;z-index:6}
+.save .sp{flex:1}
+.mbar{display:none}
+.mtop{display:none}
+.scr{display:none}.scr.on{display:block}
+/* telefon */
+@media (max-width:760px){
+ .app{grid-template-columns:1fr}
+ .side,.top{display:none}
+ .mtop{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+ .mtop img{height:22px}.mtop .sp{flex:1}
+ .wrap{padding:16px 14px 150px}
+ .ph h1{font-size:21px}
+ .ph .btns{width:100%;display:flex;gap:8px}.ph .btns .btn{flex:1;justify-content:center}
+ .ph .btns .hm{display:none}
+ .stats{grid-template-columns:1fr 1fr;gap:10px}
+ .stat{padding:13px 14px}.stat .v{font-size:22px}
+ .g2,.eg{grid-template-columns:1fr}
+ .quick{grid-template-columns:1fr 1fr}
+ .aside{position:static}
+ .r2,.r3{grid-template-columns:1fr 1fr}
+ .pics{grid-template-columns:repeat(3,1fr)}
+ .chk{grid-template-columns:1fr}
+ .start .seg{width:100%}.start .seg a{flex:1;text-align:center}
+ table.t thead{display:none}
+ table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%}
+ table.pt tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+ table.pt td{padding:0;border:0}
+ table.pt td.c1{grid-column:1/-1}
+ table.pt td.hm{display:none}
+ table.pt td.acts{grid-column:1/-1;justify-content:stretch}
+ table.pt td.acts .btn{flex:1;justify-content:center}
+ table.ot tr{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+ table.ot td{padding:0;border:0;width:auto}table.ot td.hm{display:none}
+ .tip{flex-wrap:wrap}
+ .inf .pop{width:min(300px,86vw)}
+ .save{left:0;bottom:62px;padding:10px 14px}
+ .save .hm{display:none}.save .btn{flex:1;justify-content:center}
+ .mbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:7;padding:6px 0 8px}
+ .mbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--mut);font-weight:500}
+ .mbar a.on{color:var(--navy)}
+ .mbar a .ic{position:relative}.mbar a .ic i{position:absolute;top:-4px;right:-9px;background:var(--org);color:#fff;font-style:normal;font-size:10.5px;border-radius:10px;padding:0 5px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+</svg>
+
+<div class="app">
+<aside class="side">
+ <a class="logo" href="#pano"><img src="logo-acik-s.png" alt="OnlineKaydet"></a>
+ <div class="shop"><b>Nokta Butik</b>Giyim mağazası · noktabutik.com</div>
+ <nav>
+  <a href="#pano" data-s="pano"><svg class="i"><use href="#home"/></svg>Ana sayfa</a>
+  <a href="#siparis"><svg class="i"><use href="#bag"/></svg>Siparişler<span class="n">3</span></a>
+  <a href="#urunler" data-s="urunler,kopya,ekle"><svg class="i"><use href="#box"/></svg>Ürünler</a>
+  <a href="#musteri"><svg class="i"><use href="#users"/></svg>Müşteriler</a>
+  <a href="#kasa"><svg class="i"><use href="#wallet"/></svg>Kasa</a>
+  <a href="#rapor"><svg class="i"><use href="#chart"/></svg>Raporlar</a>
+  <div class="lbl">Mağazam</div>
+  <a href="#site"><svg class="i"><use href="#web"/></svg>Web sitem</a>
+  <a href="#pazar"><svg class="i"><use href="#truck"/></svg>Pazaryerleri ve kargo</a>
+  <a href="#ayar"><svg class="i"><use href="#gear"/></svg>Ayarlar</a>
+ </nav>
+ <nav class="help"><a href="#destek"><svg class="i"><use href="#life"/></svg>Yardım ve destek</a></nav>
+</aside>
+
+<div class="main">
+ <div class="top">
+  <label class="srch"><svg class="i"><use href="#search"/></svg><input placeholder="Ürün, sipariş ya da müşteri ara"></label>
+  <div class="sp"></div>
+  <a class="btn" href="#"><svg class="i"><use href="#ext"/></svg>Mağazamı gör</a>
+  <span class="av">AY</span>
+ </div>
+ <div class="mtop"><img src="logo-renkli-s.png" alt="OnlineKaydet"><div class="sp"></div><a class="btn s" href="#"><svg class="i"><use href="#search"/></svg></a><span class="av">AY</span></div>
+
+<!-- ===== ANA SAYFA ===== -->
+<section class="scr" id="s-pano"><div class="wrap">
+ <div class="ph"><div><h1>Günaydın, Ayşe</h1><p>Bugün mağazanızda olanlar ve sizi bekleyen işler.</p></div></div>
+ <div class="stats">
+  <div class="stat"><div class="t">Bugünkü satış<span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Bugünkü satış</b>Bugün gelen siparişlerin KDV dahil toplamı. İptal ve iadeler düşülür.</span></span></div><div class="v num">₺4.380</div><div class="d">Dünden ₺620 fazla</div></div>
+  <div class="stat"><div class="t">Bekleyen sipariş<span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Bekleyen sipariş</b>Ödemesi alınmış, henüz kargoya verilmemiş siparişler.</span></span></div><div class="v num">3</div><div class="d w">2 tanesi bugün kargoya</div></div>
+  <div class="stat"><div class="t">Azalan stok<span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Azalan stok</b>Stoğu, ürüne yazdığınız uyarı sınırının altına düşen ürünler.</span></span></div><div class="v num">2</div><div class="d w">Bej örgü kazak, Siyah deri ceket</div></div>
+  <div class="stat"><div class="t">Bu ay ziyaret<span class="inf r"><button aria-label="Bilgi">i</button><span class="pop"><b>Bu ay ziyaret</b>Sitenizi bu ay açan kişi sayısı. Aynı kişi gün içinde birkaç kez gelse bir sayılır.</span></span></div><div class="v num">1.240</div><div class="d">Geçen aydan %18 fazla</div></div>
+ </div>
+ <div class="g2">
+  <div class="card"><div class="hd"><h2>Hızlı işlemler</h2><span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Hızlı işlemler</b>En sık yaptığınız işlere tek tıkla gidin. Ürün kopyala, var olan bir ürünü kopyalayıp yeni ürünü saniyeler içinde açar.</span></span></div>
+   <div class="bd"><div class="quick">
+    <a href="#ekle" class="hl"><span class="ic"><svg class="i"><use href="#plus"/></svg></span>Ürün ekle</a>
+    <a href="#kopya"><span class="ic"><svg class="i"><use href="#copy"/></svg></span>Ürün kopyala</a>
+    <a href="#siparis"><span class="ic"><svg class="i"><use href="#bag"/></svg></span>Sipariş gir</a>
+    <a href="#kasa"><span class="ic"><svg class="i"><use href="#cash"/></svg></span>Kasa girişi</a>
+   </div></div></div>
+  <div class="card"><div class="hd"><h2>Sizi bekleyenler</h2><span class="inf r"><button aria-label="Bilgi">i</button><span class="pop"><b>Sizi bekleyenler</b>Bugün ilgilenmeniz gereken işler. Bir işi bitirdiğinizde listeden kendiliğinden düşer.</span></span></div>
+   <div class="bd"><ul class="todo">
+    <li><span class="dot o"><svg class="i"><use href="#truck"/></svg></span><span class="tx"><b>2 sipariş kargoya verilecek</b><span class="note">Saat 16.00’ya kadar</span></span><a class="btn s" href="#siparis">Aç</a></li>
+    <li><span class="dot r"><svg class="i"><use href="#alert"/></svg></span><span class="tx"><b>Bej örgü kazakta 2 adet kaldı</b><span class="note">Uyarı sınırı 5 adet</span></span><a class="btn s" href="#urunler">Stok ekle</a></li>
+    <li><span class="dot b"><svg class="i"><use href="#msg"/></svg></span><span class="tx"><b>1 yorum cevap bekliyor</b><span class="note">Yeşil palto · 5 yıldız</span></span><a class="btn s" href="#">Cevapla</a></li>
+   </ul></div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="hd"><h2>Son siparişler</h2><span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Son siparişler</b>Sitenizden ve pazaryerlerinden gelen son 5 sipariş. Tümünü görmek için Siparişler sayfasına gidin.</span></span><span class="sp"></span><a class="btn g s" href="#siparis">Tümünü gör</a></div>
+  <div class="bd" style="padding:10px 0 4px"><table class="t ot">
+   <thead><tr><th>Sipariş</th><th class="hm">Müşteri</th><th class="hm">Kanal</th><th>Durum</th><th class="r">Tutar</th></tr></thead>
+   <tbody>
+    <tr><td class="num">#1048</td><td class="hm">Elif K.</td><td class="hm">Web sitesi</td><td><span class="pill w">Hazırlanıyor</span></td><td class="r num">₺2.580</td></tr>
+    <tr><td class="num">#1047</td><td class="hm">Merve A.</td><td class="hm">Trendyol</td><td><span class="pill w">Hazırlanıyor</span></td><td class="r num">₺1.290</td></tr>
+    <tr><td class="num">#1046</td><td class="hm">Selin T.</td><td class="hm">Web sitesi</td><td><span class="pill">Kargoda</span></td><td class="r num">₺3.290</td></tr>
+    <tr><td class="num">#1045</td><td class="hm">Burcu D.</td><td class="hm">Web sitesi</td><td><span class="pill ok">Teslim edildi</span></td><td class="r num">₺990</td></tr>
+   </tbody></table></div></div>
+</div></section>
+
+<!-- ===== ÜRÜNLER ===== -->
+<section class="scr" id="s-urunler"><div class="wrap">
+ <div class="ph"><div><h1>Ürünler <span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Ürünler</b>Sitenizde ve pazaryerlerinde satılan ürünlerin hepsi burada. Fiyatı ve stoğu buradan değiştirdiğinizde her yerde aynı anda güncellenir.</span></span></h1><p>12 ürün · 11 yayında</p></div><div class="sp"></div>
+  <div class="btns"><a class="btn hm" href="#"><svg class="i"><use href="#up"/></svg>Excel’den yükle</a><a class="btn p" href="#ekle"><svg class="i"><use href="#plus"/></svg>Ürün ekle</a></div></div>
+ <div class="tip"><svg class="i"><use href="#copy"/></svg><span><b>Benzer ürünü hızlı açın:</b> Bir ürünün yanındaki <b>Kopyala</b>’ya basın; fotoğraf, fiyat, açıklama ve seçenekler yeni ürüne geçer, sadece farklı olanı değiştirirsiniz.</span></div>
+ <div class="card">
+  <div class="hd" style="padding-bottom:14px;flex-wrap:wrap;gap:10px"><div class="tabs"><a class="on" href="#">Tümü<i>12</i></a><a href="#">Yayında<i>11</i></a><a href="#">Taslak<i>1</i></a><a href="#">Azalan stok<i>2</i></a></div><span class="sp"></span><label class="srch" style="display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--mut);min-width:220px"><svg class="i"><use href="#search"/></svg><input style="border:0;outline:0;width:100%" placeholder="Ürün adı ya da stok kodu"></label></div>
+  <table class="t pt">
+   <thead><tr><th>Ürün</th><th class="r">Fiyat</th><th class="r">Stok</th><th>Sitede <span class="inf"><button aria-label="Bilgi" style="width:17px;height:17px;font-size:11px">i</button><span class="pop"><b>Sitede</b>Kapalı ürün sitenizde görünmez ama silinmez. Sezonu geçen ürünleri kapatıp sonra tekrar açabilirsiniz.</span></span></th><th class="r">İşlemler</th></tr></thead>
+   <tbody id="plist"></tbody>
+  </table>
+ </div>
+</div></section>
+
+<!-- ===== ÜRÜN EKLE ===== -->
+<section class="scr" id="s-ekle"><div class="wrap">
+ <div class="ph"><div><a class="note" href="#urunler">← Ürünler</a><h1 style="margin-top:4px">Yeni ürün <span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Ürün ekleme</b>Ürünü açmak için 4 kısa adım yeter: ad, fotoğraf, fiyat ve açıklama. Diğer ayarlar isteğe bağlıdır; boş bıraktıklarınızı sistem sizin için doldurur.</span></span></h1></div></div>
+ <div class="start"><b>Nasıl başlamak istersiniz?</b><div class="seg"><a href="#">Boş ürün</a><a class="on" href="#">Benzer üründen başla</a></div><select class="in" style="width:auto;min-width:220px"><option>Bal rengi triko kazak</option></select><span class="note">Seçtiğiniz ürünün bilgileri doldurulur, siz farklı olanı değiştirirsiniz.</span></div>
+ <div class="eg">
+  <div class="steps">
+   <div class="card"><div class="hd"><span class="sn d">1</span><h2>Ürün adı ve kategori</h2><span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Ürün adı ve kategori</b>Müşterinin aradığı kelimelerle yazın: renk, malzeme ve ürün türü. Kategori, ürünün sitenizde hangi menüde görüneceğini belirler.<span class="ex">Örnek: Yeşil balıkçı yaka triko kazak</span></span></span></div>
+    <div class="bd">
+     <label class="f"><span class="l">Ürün adı</span><input class="in" value="Yeşil balıkçı yaka kazak"></label>
+     <div class="f" style="margin:0"><span class="l">Kategori</span><div class="cats"><a class="on" href="#">Triko</a><a href="#">Dış giyim</a><a href="#">Elbise ve gömlek</a><a href="#">Aksesuar</a><a href="#" style="border-style:dashed;color:var(--mut)">+ Yeni kategori</a></div></div>
+    </div></div>
+   <div class="card"><div class="hd"><span class="sn d">2</span><h2>Fotoğraflar</h2><span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Fotoğraflar</b>İlk fotoğraf ürünün kapağıdır, listelerde o görünür. Kare ve aydınlık fotoğraflar daha çok satar. Sürükleyerek sırasını değiştirebilirsiniz.</span></span><span class="sp"></span><span class="note">2 / 12</span></div>
+    <div class="bd"><div class="pics">
+     <div class="ph2"><img src="https://images.pexels.com/photos/19605098/pexels-photo-19605098.jpeg?auto=compress&cs=tinysrgb&w=300" alt=""><span class="cv">Kapak</span></div>
+     <div class="ph2"><img src="https://images.pexels.com/photos/5789010/pexels-photo-5789010.jpeg?auto=compress&cs=tinysrgb&w=300" alt=""></div>
+     <div class="add"><span><svg class="i"><use href="#img"/></svg>Fotoğraf ekle<br><span style="font-size:11.5px">ya da sürükleyin</span></span></div>
+    </div></div></div>
+   <div class="card"><div class="hd"><span class="sn d">3</span><h2>Fiyat ve stok</h2><span class="inf op" id="fiyatinf"><button aria-label="Bilgi">i</button><span class="pop"><b>Fiyat ve stok</b>Satış fiyatı müşterinin ödediği tutardır, KDV dahildir. İndirimli fiyat yazarsanız eski fiyat sitede üstü çizili görünür. Stok bitince ürün kendiliğinden “Tükendi” olur.<span class="ex">Alış fiyatını da girerseniz her satıştaki kârınızı hesaplarız. Müşteri bunu görmez.</span></span></span></div>
+    <div class="bd">
+     <div class="r3">
+      <label class="f"><span class="l">Satış fiyatı</span><div class="pre"><span>₺</span><input class="num" value="1.390"></div></label>
+      <label class="f"><span class="l">İndirimli fiyat <em>(isteğe bağlı)</em></span><div class="pre"><span>₺</span><input class="num" placeholder="Boş: indirim yok"></div></label>
+      <label class="f"><span class="l">Stok adedi</span><input class="in num" value="12"></label>
+     </div>
+     <div class="r3">
+      <label class="f" style="margin:0"><span class="l">Alış fiyatı <em>(sadece siz görürsünüz)</em></span><div class="pre"><span>₺</span><input class="num" value="640"></div></label>
+      <div style="grid-column:span 2;display:flex;align-items:flex-end"><div class="calc" style="width:100%">Her satışta kârınız <b>₺518</b> (KDV ve alış fiyatı düşüldü)</div></div>
+     </div>
+    </div></div>
+   <div class="card"><div class="hd"><span class="sn">4</span><h2>Açıklama</h2><span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Açıklama</b>Ürün sayfasında fotoğrafların altında görünür. Malzeme, kalıp, ölçü ve bakım bilgisini kısa cümlelerle yazın. “Yazı öner” ürün bilgilerinizden bir taslak hazırlar; siz onaylamadan değişmez.</span></span><span class="sp"></span><a class="btn s" href="#"><svg class="i"><use href="#pen"/></svg>Yazı öner</a></div>
+    <div class="bd"><textarea class="in" rows="4">Sıcak tutan balıkçı yaka; derin yeşil rengi her kombine uyar. Yün karışım, rahat kesim.</textarea></div></div>
+   <div class="card more"><div class="hd"><h2>Ek ayarlar <span class="note" style="font-weight:400">isteğe bağlı</span></h2><span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Ek ayarlar</b>Bu ayarları doldurmasanız da ürün satışa açılır. Boş bıraktıklarınızı sistem üründen kendiliğinden doldurur; istediğiniz zaman açıp değiştirebilirsiniz.</span></span></div>
+    <div class="bd" style="padding-top:6px">
+     <div class="row"><div class="tx"><b>Beden ve renk seçenekleri</b><span class="note">XS, S, M, L, XL · her bedenin kendi stoğu</span></div><span class="pill ok">5 beden</span><svg class="i chev"><use href="#chev"/></svg></div>
+     <div class="row"><div class="tx"><b>Ürün özellikleri</b><span class="note">Kumaş, beden aralığı; sitede filtre olur</span></div><span class="pill ok">2 özellik</span><svg class="i chev"><use href="#chev"/></svg></div>
+     <div class="row"><div class="tx"><b>Kargo</b><span class="note">Ağırlık ve desi; kargo ücreti buna göre hesaplanır</span></div><span class="pill g">Mağaza ayarı</span><svg class="i chev"><use href="#chev"/></svg></div>
+     <div class="row"><div class="tx"><b>Google’da görünüm</b><span class="note">Sayfa başlığı ve açıklaması</span></div><span class="pill g">Otomatik</span><svg class="i chev"><use href="#chev"/></svg></div>
+     <div class="row"><div class="tx"><b>Stok kodu ve barkod</b><span class="note">Pazaryerleri ürünü barkoddan tanır</span></div><span class="pill g">Otomatik</span><svg class="i chev"><use href="#chev"/></svg></div>
+     <div class="row"><div class="tx"><b>Pazaryerleri</b><span class="note">Trendyol, Hepsiburada fiyatı ve komisyonu</span></div><span class="pill g">Kapalı</span><svg class="i chev"><use href="#chev"/></svg></div>
+     <div class="row"><div class="tx"><b>Birlikte satılanlar</b><span class="note">Ürün sayfasında “Bununla birlikte alınanlar”</span></div><span class="pill g">Boş</span><svg class="i chev"><use href="#chev"/></svg></div>
+    </div></div>
+  </div>
+  <div class="aside">
+   <div class="card"><div class="hd"><h2>Sitede böyle görünecek</h2></div><div class="bd"><div class="prev"><img src="https://images.pexels.com/photos/19605098/pexels-photo-19605098.jpeg?auto=compress&cs=tinysrgb&w=500" alt=""><div class="pb"><span class="note">Triko</span><b>Yeşil balıkçı yaka kazak</b><div class="pr num">1.390 TL</div></div></div></div></div>
+   <div class="card"><div class="hd"><h2>Yayına hazır mı?</h2><span class="inf r"><button aria-label="Bilgi">i</button><span class="pop"><b>Yayına hazır mı?</b>Dört temel adım tamamlanınca ürünü yayınlayabilirsiniz. Eksik kalırsa “Taslak kaydet” ile sonra devam edin.</span></span></div><div class="bd" style="padding-top:8px">
+    <div class="bar"><i></i></div>
+    <ul class="ready"><li><span class="ck"><svg class="i"><use href="#ok"/></svg></span>Ürün adı ve kategori</li><li><span class="ck"><svg class="i"><use href="#ok"/></svg></span>En az bir fotoğraf</li><li><span class="ck"><svg class="i"><use href="#ok"/></svg></span>Fiyat ve stok</li><li class="no"><span class="ck"><svg class="i"><use href="#ok"/></svg></span>Açıklama (en az 2 cümle)</li></ul>
+   </div></div>
+  </div>
+ </div>
+ <div class="save"><span class="note hm">Değişiklikler kaydedilmedi</span><div class="sp hm"></div><a class="btn hm" href="#">Taslak kaydet</a><a class="btn" href="#kopya">Kaydet, benzerini ekle</a><a class="btn p" href="#">Kaydet ve yayınla</a></div>
+</div></section>
+
+</div>
+</div>
+
+<div class="mbar">
+ <a href="#pano" data-s="pano"><span class="ic"><svg class="i"><use href="#home"/></svg></span>Ana sayfa</a>
+ <a href="#siparis"><span class="ic"><svg class="i"><use href="#bag"/></svg><i>3</i></span>Siparişler</a>
+ <a href="#urunler" data-s="urunler,kopya,ekle"><span class="ic"><svg class="i"><use href="#box"/></svg></span>Ürünler</a>
+ <a href="#kasa"><span class="ic"><svg class="i"><use href="#wallet"/></svg></span>Kasa</a>
+ <a href="#menu"><span class="ic"><svg class="i"><use href="#more"/></svg></span>Menü</a>
+</div>
+
+<!-- kopyala penceresi -->
+<div class="ov" id="kov"><div class="mdl" role="dialog" aria-labelledby="kt">
+ <div class="mh"><img src="https://images.pexels.com/photos/5789010/pexels-photo-5789010.jpeg?auto=compress&cs=tinysrgb&w=200" alt=""><div style="flex:1"><h3 id="kt">Ürünü kopyala</h3><div class="note">Bal rengi triko kazak · 1.290 TL</div></div><span class="inf r"><button aria-label="Bilgi">i</button><span class="pop"><b>Ürün kopyalama</b>Aynı ürünün başka rengini ya da benzer bir ürünü açmanın en hızlı yolu. Kopya taslak olarak açılır; siz kaydedip yayınlayana kadar sitede görünmez.</span></span></div>
+ <div class="mb">
+  <label class="f"><span class="l">Yeni ürünün adı</span><input class="in" value="Bal rengi triko kazak (kopya)"></label>
+  <div class="f"><span class="l">Neler kopyalansın?</span>
+   <div class="chk">
+    <label class="on"><input type="checkbox" checked>Fotoğraflar</label>
+    <label class="on"><input type="checkbox" checked>Fiyat ve alış fiyatı</label>
+    <label class="on"><input type="checkbox" checked>Açıklama</label>
+    <label class="on"><input type="checkbox" checked>Kategori ve marka</label>
+    <label class="on"><input type="checkbox" checked>Beden ve renk seçenekleri</label>
+    <label class="on"><input type="checkbox" checked>Özellikler ve kargo</label>
+    <label><input type="checkbox">Stok adedi</label>
+    <label><input type="checkbox">Pazaryeri ayarları</label>
+   </div>
+   <p class="note" style="margin:8px 0 0">Stok kodu, barkod ve sayfa adresi her kopyaya yeni üretilir, karışıklık olmaz.</p></div>
+  <div class="f" style="margin:0"><span class="l">Kaç kopya açılsın? <span class="inf"><button aria-label="Bilgi" style="width:17px;height:17px;font-size:11px">i</button><span class="pop"><b>Birden fazla kopya</b>Aynı ürünün farklı renklerini tek seferde açmak için. Örneğin 3 yazarsanız 3 taslak açılır, her birinin adını ve fotoğrafını değiştirirsiniz.</span></span></span><div class="qty"><input class="in num" value="1"><span class="note">En çok 10</span></div></div>
+ </div>
+ <div class="mf"><a class="btn" href="#urunler">Vazgeç</a><a class="btn p" href="#ekle"><svg class="i"><use href="#copy"/></svg>Kopyala ve düzenle</a></div>
+</div></div>
+
+<script>
+var IMG=function(id,w){return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+(w||120)};
+var P=[['Bal rengi triko kazak','Triko',1290,0,14,1,5789010],['Yeşil balıkçı yaka kazak','Triko',1390,0,9,1,19605098],['Bej örgü kazak','Triko',1190,0,2,1,5788200],['Pudra örgü hırka','Triko',1250,1490,11,1,7585677],['Siyah deri ceket','Dış giyim',2450,0,3,1,36484175],['Yeşil palto','Dış giyim',3290,3790,6,1,19129082],['Gri kaban','Dış giyim',3490,0,0,0,35114789]];
+var f=function(n){return n.toLocaleString('tr-TR')};
+document.getElementById('plist').innerHTML=P.map(function(p,i){
+ return '<tr class="prow"><td class="c1"><div class="pnm"><img src="'+IMG(p[6])+'" alt=""><div><b>'+p[0]+'</b><span class="note">'+p[1]+(p[5]?'':' · Taslak')+'</span></div></div></td>'
+ +'<td class="r num"><b>'+f(p[2])+' TL</b>'+(p[3]?'<div class="note"><s>'+f(p[3])+' TL</s></div>':'')+'</td>'
+ +'<td class="r num'+(p[4]<=3?' low':'')+'">'+p[4]+' adet</td>'
+ +'<td class="hm"><span class="sw'+(p[5]?' on':'')+'"></span></td>'
+ +'<td class="acts"><a class="btn s" href="#ekle"><svg class="i"><use href="#edit"/></svg>Düzenle</a><a class="btn s" href="#kopya" style="color:var(--navy);border-color:#b9c7dd;background:var(--soft)"><svg class="i"><use href="#copy"/></svg>Kopyala</a><a class="btn s hm" href="#" aria-label="Diğer"><svg class="i"><use href="#dots"/></svg></a></td></tr>'}).join('');
+function go(){var h=(location.hash||'#pano').slice(1);if(['pano','urunler','ekle','kopya'].indexOf(h)<0)h='pano';
+ var s=h==='kopya'?'urunler':h;document.querySelectorAll('.scr').forEach(function(e){e.classList.toggle('on',e.id==='s-'+s)});
+ document.getElementById('kov').classList.toggle('on',h==='kopya');
+ document.querySelectorAll('[data-s]').forEach(function(a){a.classList.toggle('on',a.dataset.s.split(',').indexOf(h)>=0)});
+ document.querySelectorAll('.inf.op').forEach(function(e){if(e.id!=='fiyatinf')e.classList.remove('op')});scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+document.addEventListener('click',function(e){var b=e.target.closest('.inf>button');document.querySelectorAll('.inf.op').forEach(function(x){if(!b||x!==b.parentNode)x.classList.remove('op')});if(b){b.parentNode.classList.toggle('op');e.preventDefault()}
+ var c=e.target.closest('.chk label');if(c)setTimeout(function(){c.classList.toggle('on',c.querySelector('input').checked)},0)});
+</script>
+</body>
+</html>
