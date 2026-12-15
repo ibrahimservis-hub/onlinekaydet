@@ -12,7 +12,7 @@ def t(n, f):
 def tok(c, e, p): r = c.post("/api/auth/login", json={"email": e, "password": p}); assert r.status_code == 200, r.text; return {"Authorization": "Bearer " + r.json()["token"]}
 with TestClient(s.app) as c:
     A = tok(c, "admin@servis.com", "admin123")
-    r = c.post("/api/admin/firms", headers=A, json={"name": "Bayi Firma", "email": "bf@x.com", "password": "sifre12345", "package": "tam"}); assert r.status_code == 200, r.text
+    r = c.post("/api/admin/firms", headers=A, json={"name": "Bayi Firma", "email": "bf@x.com", "password": "sifre12345", "package": "kurumsal"}); assert r.status_code == 200, r.text
     F = r.json()["id"]; O = tok(c, "bf@x.com", "sifre12345")
     c.put("/api/site/features", headers=O, json={"shop_enabled": True, "customer_portal_enabled": True})
     c.put("/api/shop/settings", headers=O, json={"shipping_fee": 0, "bank_accounts": [{"bank": "Ziraat", "holder": "M", "iban": "TR330006100519786457841326"}]})

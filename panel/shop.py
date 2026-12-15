@@ -414,6 +414,13 @@ def register(api_router, db, deps):
             {"payment.method": "kart", "created_at": {"$lt": lim_c}},
             {"payment.method": "havale", "created_at": {"$lt": lim_h}}]}, {"_id": 0}).to_list(200)
         for o in rows:
+            if o.get("iyzico_token") and IYZICO.get("teyit"):
+                # müşteri ödeyip sayfayı kapatmış olabilir: iptalden önce iyzico'ya sorulur
+                try:
+                    if await IYZICO["teyit"](o) in ("ok", "kontrol"):
+                        continue
+                except Exception:      # noqa: BLE001
+                    pass
             r = await db.shop_orders.update_one({"id": o["id"], "status": "odeme_bekliyor"}, {"$set": {"status": "iptal", "updated_at": _now()},
                 "$push": {"history": {"status": "iptal", "at": _now(), "by": "sistem", "note": "ödeme süresi doldu"}}})
             if r.modified_count:

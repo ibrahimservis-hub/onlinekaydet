@@ -54,6 +54,23 @@ def temizle(x, eski=None):
     return out
 
 
+async def etkin(db):
+    """Sitede kullanılacak band ayarı. İşletme bandı hiç ayarlamadıysa ve sitede ölçüm/pazarlama kodu
+    (GA4, Ads, GTM, Meta, TikTok) açıksa band kendiliğinden açılır: onaysız ölçüm yapılmasın (KVKK)."""
+    kayit = (await db.app_settings.find_one({"_id": "cerez"}, {"_id": 0})) or {}
+    cfg = dict(VARSAYILAN, **kayit)
+    if "on" not in kayit:
+        try:
+            import olcum
+            k = await olcum.ayar(db)
+        except Exception:                                          # noqa: BLE001
+            k = {}
+        if any(k.get(x) for x in ("gtm", "ga4", "ads", "fb", "tt")):
+            cfg["on"] = True
+            cfg["oto"] = True
+    return cfg
+
+
 def bekleyen(cfg):
     """Onaya bağlanan başlıklar."""
     return [k for k in ("olcum", "pazarlama") if cfg.get(k)]
@@ -136,7 +153,7 @@ def register(api_router, db, deps):
     require_admin = deps["require_admin"]
 
     async def oku():
-        return dict(VARSAYILAN, **((await db.app_settings.find_one({"_id": "cerez"}, {"_id": 0})) or {}))
+        return await etkin(db)
 
     @api_router.get("/yp/cerez")
     async def cerez_get(_: dict = Depends(require_admin)):
@@ -147,5 +164,6 @@ def register(api_router, db, deps):
     @api_router.put("/yp/cerez")
     async def cerez_put(payload: dict, _: dict = Depends(require_admin)):
         c = temizle(payload, await oku())
+        c.pop("oto", None)
         await db.app_settings.update_one({"_id": "cerez"}, {"$set": c}, upsert=True)
         return {"ok": True, "cfg": c}

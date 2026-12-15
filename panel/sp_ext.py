@@ -631,6 +631,54 @@ def register(api_router, db, deps):
         await db.shop_orders.update_one({"id": o["id"]}, {"$set": {"iyzico_token": res.get("token")}})
         return {"ok": True, "url": res.get("paymentPageUrl"), "token": res.get("token")}
 
+    async def iyzico_teyit(o: dict) -> str:
+        """Ödemeyi iyzico'nun kendisinden sorar ve siparişi buna göre işler (tarayıcıya güvenmez).
+        Dönüş: "ok" | "kontrol" (tutar uyuşmuyor) | "hata" (ödenmemiş / sorulamadı)."""
+        token = o.get("iyzico_token") or ""
+        if not token:
+            return "hata"
+        try:
+            res = await call_iy("/payment/iyzipos/checkoutform/auth/ecom/detail", {"locale": "tr", "conversationId": o["order_no"], "token": token})
+        except Exception:                              # noqa: BLE001
+            return "hata"
+        if not (res.get("status") == "success" and res.get("paymentStatus") == "SUCCESS"):
+            return "hata"
+        try:
+            paid = round(float(res.get("paidPrice") or 0), 2)
+        except (TypeError, ValueError):
+            paid = 0.0
+        if abs(paid - float(o["total"])) > 0.01 or str(res.get("currency", "TRY")) != "TRY" or str(res.get("basketId", o["order_no"])) != o["order_no"]:
+            r = await db.shop_orders.update_one({"id": o["id"], "flag": {"$ne": "odeme_tutar_uyusmazligi"}}, {"$set": {"flag": "odeme_tutar_uyusmazligi", "updated_at": now_iso(),
+                "payment": {**(o.get("payment") or {}), "status": "uyusmazlik", "provider": "iyzico", "payment_id": res.get("paymentId"), "paid": paid}}})
+            if r.modified_count:
+                try:
+                    await shopmod.notify.notify_owner_t(db, f"DİKKAT: {o['order_no']} iyzico tutarı uyuşmuyor (sipariş {o['total']} / ödenen {paid}). Elle kontrol edin.", kind="shop_payment")
+                except Exception:                      # noqa: BLE001
+                    pass
+            return "kontrol"
+        # tek seferlik geçiş: aynı teyit iki kez gelse de (geri dönüş, bildirim, zamanlayıcı) sipariş bir kez onaylanır
+        r = await db.shop_orders.update_one({"id": o["id"], "status": "odeme_bekliyor"}, {"$set": {"status": "onaylandi", "updated_at": now_iso(),
+            "payment": {**(o.get("payment") or {}), "method": "kart", "status": "odendi", "provider": "iyzico", "payment_id": res.get("paymentId"), "amount": o["total"], "at": now_iso()}},
+            "$push": {"history": {"status": "onaylandi", "at": now_iso(), "by": "iyzico"}}})
+        if r.modified_count:
+            try:
+                import musteri_mail
+                shopmod.notify._bg(musteri_mail.shop_olay(db, "siparis_onaylandi", {**o, "status": "onaylandi"}))
+            except Exception:                          # noqa: BLE001
+                pass
+        else:
+            cur = await db.shop_orders.find_one({"id": o["id"]}, {"_id": 0, "status": 1, "flag": 1}) or {}
+            if cur.get("status") == "iptal" and cur.get("flag") != "iptal_siparise_odeme_geldi":
+                # ödeme süresi dolup stok bırakılmışken para geldi: sipariş iptal kalmaz, elle ilgilenilsin
+                await db.shop_orders.update_one({"id": o["id"]}, {"$set": {"flag": "iptal_siparise_odeme_geldi", "updated_at": now_iso()}})
+                try:
+                    await shopmod.notify.notify_owner_t(db, f"DİKKAT: {o['order_no']} iptal edilmişti ama kartla ödeme geldi. Müşteriyle görüşün veya iade edin.", kind="shop_payment")
+                except Exception:                      # noqa: BLE001
+                    pass
+        return "ok"
+
+    shopmod.IYZICO["teyit"] = iyzico_teyit
+
     @api_router.post("/public/shop/pay/iyzico/callback")
     async def iyzico_callback(request: Request):
         origin = site_origin(request)
@@ -640,39 +688,23 @@ def register(api_router, db, deps):
         o = await db.shop_orders.find_one({"iyzico_token": token}, {"_id": 0}) if token else None
         if not o:
             return back("odeme=hata")
-        res = await call_iy("/payment/iyzipos/checkoutform/auth/ecom/detail", {"locale": "tr", "conversationId": o["order_no"], "token": token})
-        ok = res.get("status") == "success" and res.get("paymentStatus") == "SUCCESS"
-        if ok:
-            try:
-                paid = round(float(res.get("paidPrice") or 0), 2)
-            except (TypeError, ValueError):
-                paid = 0.0
-            if abs(paid - float(o["total"])) > 0.01 or str(res.get("currency", "TRY")) != "TRY" or str(res.get("basketId", o["order_no"])) != o["order_no"]:
-                await db.shop_orders.update_one({"id": o["id"]}, {"$set": {"flag": "odeme_tutar_uyusmazligi", "updated_at": now_iso(),
-                    "payment": {**(o.get("payment") or {}), "status": "uyusmazlik", "provider": "iyzico", "payment_id": res.get("paymentId"), "paid": paid}}})
-                try:
-                    await shopmod.notify.notify_owner_t(db, f"DİKKAT: {o['order_no']} iyzico tutarı uyuşmuyor (sipariş {o['total']} / ödenen {paid}). Elle kontrol edin.", kind="shop_payment")
-                except Exception:                      # noqa: BLE001
-                    pass
-                return back(f"odeme=kontrol&no={o['order_no']}")
-            # tek seferlik geçiş: aynı geri dönüş iki kez gelse de sipariş bir kez onaylanır
-            r = await db.shop_orders.update_one({"id": o["id"], "status": "odeme_bekliyor"}, {"$set": {"status": "onaylandi", "updated_at": now_iso(),
-                "payment": {**(o.get("payment") or {}), "method": "kart", "status": "odendi", "provider": "iyzico", "payment_id": res.get("paymentId"), "amount": o["total"], "at": now_iso()}},
-                "$push": {"history": {"status": "onaylandi", "at": now_iso(), "by": "iyzico"}}})
-            if r.modified_count:
-                try:
-                    import musteri_mail
-                    shopmod.notify._bg(musteri_mail.shop_olay(db, "siparis_onaylandi", {**o, "status": "onaylandi"}))
-                except Exception:                      # noqa: BLE001
-                    pass
-            if not r.modified_count and o["status"] == "iptal":
-                # ödeme süresi dolup stok bırakılmışken para geldi: sipariş iptal kalmaz, elle ilgilenilsin
-                await db.shop_orders.update_one({"id": o["id"]}, {"$set": {"flag": "iptal_siparise_odeme_geldi", "updated_at": now_iso()}})
-                try:
-                    await shopmod.notify.notify_owner_t(db, f"DİKKAT: {o['order_no']} iptal edilmişti ama kartla ödeme geldi. Müşteriyle görüşün veya iade edin.", kind="shop_payment")
-                except Exception:                      # noqa: BLE001
-                    pass
-        return back(f"odeme={'ok' if ok else 'hata'}&no={o['order_no']}")
+        st = await iyzico_teyit(o)
+        if st == "kontrol":
+            return back(f"odeme=kontrol&no={o['order_no']}")
+        return back(f"odeme={'ok' if st == 'ok' else 'hata'}&no={o['order_no']}")
+
+    @api_router.post("/public/shop/pay/iyzico/webhook")
+    async def iyzico_webhook(payload: dict, request: Request):
+        """iyzico bildirimi: müşteri ödemeden sonra sayfayı kapatsa da sipariş onaylanır.
+        Gelen veriye güvenilmez; ödeme iyzico'ya ayrıca sorulur."""
+        token = str((payload or {}).get("token") or "")[:200]
+        no = str((payload or {}).get("paymentConversationId") or (payload or {}).get("conversationId") or "")[:60]
+        q = {"iyzico_token": token} if token else ({"order_no": no, "iyzico_token": {"$nin": ["", None]}} if no else None)
+        o = await db.shop_orders.find_one(q, {"_id": 0}) if q else None
+        if o and o.get("status") in ("odeme_bekliyor", "iptal") and (o.get("payment") or {}).get("status") != "odendi" \
+                and not o.get("flag"):
+            await iyzico_teyit(o)
+        return {"ok": True}
 
     @api_router.post("/admin/payments/iyzico/test")
     async def iyzico_test(_: dict = adm):

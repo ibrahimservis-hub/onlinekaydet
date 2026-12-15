@@ -303,7 +303,14 @@ def register(api_router, db, deps):
             akis = len([f for f in isakis.FLOWS if psec in f["sectors"]])
         except Exception:                                          # noqa: BLE001
             akis = 0
-        return {"firm": g.get("company_name") or "", "sector": key, "pack": pk.get("sector") or key,
+        kilit = []
+        try:
+            import firms as _fr, tenant as _tn
+            if _fr.KILITLI and _tn.current():
+                kilit = await _fr.KILITLI(_tn.current())
+        except Exception:                                          # noqa: BLE001
+            kilit = []
+        return {"kilit": kilit, "firm": g.get("company_name") or "", "sector": key, "pack": pk.get("sector") or key,
                 "terms": terms(key if key in __import__("sektor_dil").ROWS else (pk.get("sector") or key)), "sv": __import__("servis_dili").build(PACKMAP.get(pk.get("sector") or key, pk.get("sector") or key)), "modules": list(mods), "eticaret": bool(eshop), "work_flows": akis,
                 "family": __import__("sektor_dil").family_of(key, pk.get("sector") or ""), "eski_panel": __import__("sektor_dil").family_of(key, pk.get("sector") or "") not in ("randevu", "siparis"),   # randevu ve sipariş işlerinde eski panel kapalı
                 "user": user.get("name") or user.get("email") or "", "staff": st, "services": sv,
@@ -738,6 +745,40 @@ def register(api_router, db, deps):
                                     "cancel": 0, "balance": 0.0, "note": "", "svc": {}, "staff": {}})
             g["note"] = c.get("note", "")
             g["name"] = c.get("name") or g["name"]
+        # site siparişleri ve site üyeleri de aynı müşteri kartına düşer (telefonla eşleşir)
+        _bos = lambda ph, ad: {"phone": ph, "name": ad, "n": 0, "spent": 0.0, "last": "", "first": "", "next": "", "noshow": 0,
+                               "cancel": 0, "balance": 0.0, "note": "", "svc": {}, "staff": {}}
+        try:
+            _od, _ac = await _aio.gather(
+                db.shop_orders.find({"status": {"$nin": ["iptal", "odeme_bekliyor"]}},
+                                    {"_id": 0, "customer.name": 1, "customer.phone": 1, "total": 1, "created_at": 1, "items.name": 1, "status": 1}).to_list(100000),
+                db.customer_accounts.find({}, {"_id": 0, "name": 1, "phone": 1, "created_at": 1}).to_list(50000))
+        except Exception:      # noqa: BLE001
+            _od, _ac = [], []
+        for o in _od:
+            cu = o.get("customer") or {}
+            ph = _phone(cu.get("phone"))
+            if not ph:
+                continue
+            g = agg.setdefault(ph, _bos(ph, cu.get("name", "")))
+            d = str(o.get("created_at") or "")[:10]
+            g["n"] += 1
+            g["orders"] = g.get("orders", 0) + 1
+            g["spent"] = round(g["spent"] + float(o.get("total") or 0), 2)
+            if d:
+                g["last"] = max(g["last"], d)
+                g["first"] = min(g["first"] or d, d)
+            for i in o.get("items") or []:
+                if i.get("name"):
+                    g["svc"][i["name"]] = g["svc"].get(i["name"], 0) + 1
+            g["name"] = g["name"] or cu.get("name", "")
+        for a in _ac:
+            ph = _phone(a.get("phone"))
+            if not ph:
+                continue
+            g = agg.setdefault(ph, _bos(ph, a.get("name", "")))
+            g["uye"] = True
+            g["name"] = g["name"] or a.get("name", "")
         old = (_now().date() - timedelta(days=60)).isoformat()
         for g in agg.values():
             g["avg"] = round(g["spent"] / g["n"], 2) if g["n"] else 0
@@ -758,13 +799,17 @@ def register(api_router, db, deps):
                 segs.append("notlu")
             if g["next"]:
                 segs.append("yaklasan")
+            if g.get("orders"):
+                segs.append("siparis")
+            if g.get("uye"):
+                segs.append("uye")
             g["segs"] = segs
         return list(agg.values())
 
     @api_router.get("/yp/customers")
     async def customers(q: str = "", seg: str = "", staff: str = "", svc: str = "", sort: str = "last", offset: int = 0, limit: int = 60, _: dict = Depends(adm)):
         allr = await cust_all()
-        counts = {k: sum(1 for r in allr if k in r["segs"]) for k in ("yeni", "duzenli", "kayip", "borc", "gelmedi", "notlu", "yaklasan")}
+        counts = {k: sum(1 for r in allr if k in r["segs"]) for k in ("yeni", "duzenli", "kayip", "borc", "gelmedi", "notlu", "yaklasan", "siparis", "uye")}
         rows = allr
         q = q.strip().lower()
         if q:
@@ -796,7 +841,14 @@ def register(api_router, db, deps):
         g = next((r for r in _all if r["phone"] == ph), None) or {}
         stats = {k: g.get(k) for k in ("n", "spent", "avg", "first", "last", "next", "noshow", "cancel", "balance", "fav", "fav_staff", "segs")}
         stats["svc"] = sorted(((k, v) for k, v in (g.get("svc") or {}).items() if k), key=lambda t: -t[1])[:6]
-        return {"customer": c, "history": hist, "stats": stats}
+        try:
+            orders = await db.shop_orders.find({"phone_key": ph}, {"_id": 0, "id": 1, "order_no": 1, "status": 1, "total": 1, "created_at": 1}).sort("created_at", -1).to_list(200)
+        except Exception:      # noqa: BLE001
+            orders = []
+        if not c.get("name") and orders:
+            o1 = await db.shop_orders.find_one({"id": orders[0]["id"]}, {"_id": 0, "customer.name": 1})
+            c["name"] = ((o1 or {}).get("customer") or {}).get("name", "")
+        return {"customer": c, "history": hist, "stats": stats, "orders": orders, "uye": bool(g.get("uye"))}
 
     @api_router.get("/yp/appts/find")
     async def appts_find(q: str = "", a: str = "", b: str = "", stage: str = "", staff: str = "", order: str = "desc", offset: int = 0, limit: int = 80, _: dict = Depends(adm)):

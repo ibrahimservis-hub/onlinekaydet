@@ -196,7 +196,7 @@ def register(api_router, db, deps):
         mods = fm.get("modules")                       # None: paket sınırı yok (eski/tek firma) -> hepsi açık
         mods = None if mods is None else list(mods)
         shop_ok = bool(feats.get("shop_enabled")) and (mods is None or "magaza" in mods)   # paket Mağaza'yı içermiyorsa tema bölümü de yayında olmaz
-        cz = dict(cerez_mod.VARSAYILAN, **((await db.app_settings.find_one({"_id": "cerez"}, {"_id": 0})) or {}))
+        cz = await cerez_mod.etkin(db)
         import yasal
         legal = await yasal.footer_listesi(db, shop_ok)               # modüle göre gereken yasal metinler, otomatik
         ctx = {"modules": mods, "cerez": cz, "th": th, "brand": brand, "name": name, "tel": tel, "p": p, "sector": sector, "logo": logo, "city": prof.get("city") or "", "legal": legal, "shop_on": shop_ok, "dev": dev,

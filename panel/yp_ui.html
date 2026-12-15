@@ -886,7 +886,10 @@ var ROL_NAV={accounting:['bugun','bildirim','duyuru','kasa','skasa','cek','musav
  cashier:['bugun','bildirim','gelen','duyuru','takvim','randevu','kasa','skasa','hizli','siparis','urun','musteri','smusteri','destek','gbildirim'],
  site_editor:['site','gelen','icerik','popvitrin','dil','yonlendir','alanadi','duyuru','destek']};
 function rolNavFilter(){var ok=ROL_NAV[CUR.rol||''];if(!ok)return;var f=NAV.filter(function(x){return ok.indexOf(x[0])>-1});if(f.length)NAV=f}
-function buildNav(){try{buildNav0()}finally{rolNavFilter()}}
+var NAVMOD={kasa:'muhasebe',cek:'muhasebe',musavir:'muhasebe',rapor:'rapor',otomesaj:'sms',bildirimayar:'sms',site:'site',icerik:'site',dil:'site',yonlendir:'site',alanadi:'site',popvitrin:'site',uyelik:'site',kampanya:'pazarlama',cark:'pazarlama',ortak:'pazarlama',ihracat:'magaza',sepethat:'magaza',haberver:'magaza',rozet:'magaza'};
+function kilitli(m){return ((B&&B.kilit)||[]).indexOf(m)>-1}
+function paketNavFilter(){var k=(B&&B.kilit)||[];if(!k.length)return;NAV=NAV.filter(function(x){var m=NAVMOD[x[0]];return !m||k.indexOf(m)<0})}
+function buildNav(){try{buildNav0()}finally{paketNavFilter();rolNavFilter()}}
 function buildNav0(){var m=(B&&B.modules)||[],ins=[['etiket','Etiket tasarımı','tag'],['cek','Çek-senet / banka','wallet']];if(m.indexOf('eticaret')>-1)ins.push(['musavir','Mali müşavir','users'],['apiek','API anahtarları','plug'],['gbildirim','Şikayet / öneri','life']);
  if(m.indexOf('magaza')>-1){ins.push(['hizli','Hızlı satış','store']);ins.push(['stokek','Depo ve sayım','list'])}
  if(m.indexOf('eticaret')>-1)ins.push(['ihracat','E-ihracat','truck']);
@@ -1171,9 +1174,9 @@ V.bugun=async function(){
  var r=await Promise.all([
   need('randevu','sira','doluluk')?api('/yp/appts?a='+t):Z({rows:[]}),
   need('talep','talepler')?api('/yp/requests'):Z({rows:[]}),
-  need('kasa','tahsil')?api('/yp/cash?a='+t+'&b='+t):Z({in:0,due:0,due_n:0,rows:[]}),
-  has('hafta')?api('/yp/cash?a='+ra[0]+'&b='+ra[1]):Z(null),
-  has('ay')?api('/yp/cash?a='+rm[0]+'&b='+rm[1]):Z(null),
+  need('kasa','tahsil')&&!kilitli('muhasebe')?api('/yp/cash?a='+t+'&b='+t).catch(function(){return {in:0,due:0,due_n:0,rows:[]}}):Z({in:0,due:0,due_n:0,rows:[]}),
+  has('hafta')&&!kilitli('muhasebe')?api('/yp/cash?a='+ra[0]+'&b='+ra[1]).catch(function(){return null}):Z(null),
+  has('ay')&&!kilitli('muhasebe')?api('/yp/cash?a='+rm[0]+'&b='+rm[1]).catch(function(){return null}):Z(null),
   has('siparis')?api('/yp/orders/report/ozet').catch(function(){return null}):Z(null),
   has('azstok')?api('/yp/products?limit=1').catch(function(){return null}):Z(null),
   need('bakim')?api('/maintenance/due?ahead=30').catch(function(){return {items:[]}}):Z({items:[]}),
@@ -1412,7 +1415,8 @@ V.randevu.load=async function(){var F=CUR.rf,r=perRange(F.per);
    +'<div class="sumline"><span><b>'+d.total+'</b> randevu</span><span>Tutar <b class="num">'+tl(d.sum.total)+'</b></span><span>Alınan <b class="num">'+tl(d.sum.paid)+'</b></span>'+(d.sum.balance?'<span style="color:var(--warn)">Ödeme bekleyen <b class="num">'+tl(d.sum.balance)+'</b></span>':'')+(d.total>rows.length?'<button class="btn s" data-a="rmore" style="margin-left:auto">Daha fazla göster</button>':'')+'</div>'
   :'<div class="empty">Bu süzgece uyan randevu yok.'+(CUR.rf.q||CUR.rf.stage||CUR.rf.staff?' <button class="btn s" data-a="rclear">Süzgeçleri temizle</button>':'')+'</div>'};
 /* ---------------- MÜŞTERİLER ---------------- */
-var SEGS=[['','Hepsi'],['yaklasan','Randevusu var'],['yeni','Yeni'],['duzenli','Düzenli (3+ ziyaret)'],['kayip','60 gündür gelmeyen'],['borc','Ödeme bekleyen'],['gelmedi','Gelmedi geçmişi'],['notlu','Notlu']];
+var SEGS=[['','Hepsi'],['yaklasan','Randevusu var'],['yeni','Yeni'],['duzenli','Düzenli (3+ ziyaret)'],['kayip','60 gündür gelmeyen'],['borc','Ödeme bekleyen'],['gelmedi','Gelmedi geçmişi'],['notlu','Notlu'],['siparis','Site siparişi olan'],['uye','Site üyesi']];
+var ORDLBL={odeme_bekliyor:'Ödeme bekliyor',odeme_bildirildi:'Ödeme bildirildi',onaylandi:'Onaylandı',hazirlaniyor:'Hazırlanıyor',kargoda:'Kargoda',teslim_edildi:'Teslim edildi',iptal:'İptal'};
 var SORTS=[['last','Son gelişe göre'],['spent','Harcamaya göre'],['n','Ziyaret sayısına göre'],['next','Sıradaki randevuya göre'],['name','Ada göre (A-Z)']];
 V.musteri=async function(){var F=CUR.mf=CUR.mf||{q:CUR.q||'',seg:'',staff:'',svc:'',sort:'last',n:60};
  var svs=(B.services||[]).filter(function(s){return s.active!==false});
@@ -1428,7 +1432,7 @@ V.musteri=async function(){var F=CUR.mf=CUR.mf||{q:CUR.q||'',seg:'',staff:'',svc
  await V.musteri.load()};
 V.musteri.url=function(n,off){var F=CUR.mf;return '/yp/customers?q='+encodeURIComponent(F.q)+'&seg='+F.seg+'&staff='+F.staff+'&svc='+encodeURIComponent(F.svc)+'&sort='+F.sort+'&offset='+(off||0)+'&limit='+n};
 V.musteri.load=async function(){var F=CUR.mf,r=await api(V.musteri.url(F.n)),rows=r.rows;
- $('#mseg').innerHTML=SEGS.map(function(o){var c=o[0]?r.counts[o[0]]:r.all;return '<button class="chip'+(o[0]===F.seg?' on':'')+'" data-a="mfilt" data-v="'+o[0]+'">'+o[1]+'<small>'+c+'</small></button>'}).join('');
+ $('#mseg').innerHTML=SEGS.filter(function(o){return (o[0]!=='siparis'&&o[0]!=='uye')||r.counts[o[0]]||F.seg===o[0]}).map(function(o){var c=o[0]?r.counts[o[0]]:r.all;return '<button class="chip'+(o[0]===F.seg?' on':'')+'" data-a="mfilt" data-v="'+o[0]+'">'+o[1]+'<small>'+c+'</small></button>'}).join('');
  var fav=function(c){return c.fav?esc(c.fav):'<span class="note">—</span>'};
  $('#ml').innerHTML=rows.length?'<div class="tw"><table><tr><th>Müşteri</th><th>Telefon</th><th class="r">Ziyaret</th><th class="r">Harcama</th><th class="r">Ortalama</th><th>Sık aldığı hizmet</th><th>Son geliş</th><th>Sıradaki</th></tr>'+rows.map(function(c){return '<tr data-a="cust" data-p="'+esc(c.phone)+'" style="cursor:pointer"><td><b>'+esc(c.name||'—')+'</b>'
    +(c.balance>0?' <span class="tag y" style="font-size:11px">'+tl(c.balance)+' borç</span>':'')+(c.noshow?' <span class="tag r" style="font-size:11px">'+c.noshow+' gelmedi</span>':'')+(c.note?'<div class="note" style="max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(c.note)+'</div>':'')+'</td><td>'+esc(c.phone)+'</td><td class="r num">'+c.n+'</td><td class="r num">'+tl(c.spent)+'</td><td class="r num">'+(c.avg?tl(c.avg):'—')+'</td><td>'+fav(c)+'</td><td>'+(c.last?esc(fd(c.last,1)):'—')+'</td><td>'+(c.next?'<b>'+esc(fd(c.next,1))+'</b>':'—')+'</td></tr>'}).join('')+'</table></div>'
@@ -1449,6 +1453,7 @@ async function custCard(ph){var r=await api('/yp/customers/'+ph),c=r.customer,h=
  +'<label class="f">Müşteri notu (renk formülü, alerji, tercih…)<textarea id="cn" maxlength="2000">'+esc(c.note||'')+'</textarea></label>'
  +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 6px"><b class="note" style="font-size:13px">Geçmiş ('+h.length+')</b><div class="chips" style="margin:0" id="hf">'+HF.map(function(o){return '<button type="button" class="chip" data-a="hfilt" data-v="'+o[0]+'" style="min-height:30px;padding:3px 10px">'+o[1]+'</button>'}).join('')+'</div></div>'
  +'<div id="hl" style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px">'+histRows(h,'')+'</div>'
+ +((r.orders||[]).length||r.uye?'<b class="note" style="font-size:13px;display:block;margin:10px 0 6px">Site siparişleri ('+(r.orders||[]).length+')'+(r.uye?' · Site üyesi':'')+'</b>'+((r.orders||[]).length?'<div style="max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px">'+r.orders.map(function(o){return '<div class="row" style="grid-template-columns:1fr auto;padding:8px 12px"><div><b>'+esc(o.order_no||'')+'</b><div class="m">'+esc(fd(String(o.created_at||'').slice(0,10),1))+'</div></div><div class="r num">'+tl(o.total||0)+'<div class="note">'+esc(ORDLBL[o.status]||o.status||'')+'</div></div></div>'}).join('')+'</div>':''):'')
  +'<div class="mf" style="margin-top:12px"><button class="btn" data-a="close">Kapat</button><button class="btn" id="cns" data-p="'+esc(ph)+'">Kaydet</button><button class="btn p" data-a="newfor" data-p="'+esc(ph)+'" data-n="'+esc(c.name||'')+'">Randevu ekle</button></div>',1);
  var f0=document.querySelector('#hf .chip');if(f0)f0.classList.add('on')}
 /* ---------------- KASA ---------------- */

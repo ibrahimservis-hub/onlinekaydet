@@ -32,11 +32,18 @@ MODULES = {"servis": "Servis kayıtları", "personel": "Usta / personel", "muhas
 # Henüz yazılmamış modül kalmadı; yeni özellikler önce buraya "yakında" olarak eklenir.
 SOON = {}
 # modül -> kapatıldığında engellenen API ön ekleri (servis çekirdektir, kapatılamaz)
-MODULE_PREFIX = {"muhasebe": ("finance", "cash", "accounting", "receivables", "profit", "export-xlsx"),
-                 "rapor": ("rapor", "reports", "analytics", "performance"),
-                 "magaza": ("shop", "parts", "public/shop", "public/customer"), "site": ("site", "site-reviews-settings", "media", "studio", "visitors", "brand", "firm/domain", "site/edit", "site/pages", "site/profile", "site/image", "site/preview", "site/logo"),
-                 "pazarlama": ("mkt", "growth"), "sms": ("msg-templates", "governance/notify"),
-                 "bakim": ("maintenance", "warranty-claims"), "teklif": ("quotes",), "bayi": ("dealers", "partners"),
+MODULE_PREFIX = {"muhasebe": ("finance", "cash", "accounting", "receivables", "profit", "export-xlsx",
+                              "yp/cash", "yp/cek-senet", "yp/banka", "yp/musavir", "yp/kur"),
+                 "rapor": ("rapor", "reports", "analytics", "performance", "yp/rapor", "yp/rapor-paket", "yp/report"),
+                 "magaza": ("shop", "parts", "public/shop", "public/customer",
+                            "yp/xml", "yp/channels", "yp/buybox", "yp/sync", "yp/ihracat", "yp/sepetler", "yp/haberver", "yp/feed",
+                            "yp/rozetler", "yp/badges", "yp/returns", "yp/risk"),
+                 "site": ("site", "site-reviews-settings", "media", "studio", "visitors", "brand", "firm/domain", "site/edit", "site/pages", "site/profile", "site/image", "site/preview", "site/logo",
+                          "yp/pages", "yp/content", "yp/dil", "yp/yonlendirme", "yp/blocks", "yp/site-engine", "yp/site", "yp/tema-ek", "yp/gorsel",
+                          "yp/cerez", "yp/uyelik", "yp/popvitrin"),
+                 "pazarlama": ("mkt", "growth", "yp/campaigns", "yp/cark", "yp/ortak", "yp/meta"),
+                 "sms": ("msg-templates", "governance/notify", "yp/notify"),
+                 "bakim": ("maintenance", "warranty-claims"), "teklif": ("quotes",), "bayi": ("dealers", "partners", "yp/b2b"),
                  "qr": ("qr",), "atama": ("autoassign",), "takip": ("admin/tech-locations",),
                  "odeme": ("pay",), "efatura": ("einvoice",), "portal": ("portal-admin",), "arayan": ("caller",), "randevu": ("growth/bookings", "growth/settings")}
 ALL_MODS = ["servis", "personel", "muhasebe", "rapor", "sms", "magaza", "site", "pazarlama",
@@ -94,6 +101,7 @@ def site_closed(f):
 MAX_SUB = 3
 API = {}               # register içindeki işlevler: create, update, packages (satin_al.py çağırır)
 MAINT_LOOP = None
+KILITLI = None         # await KILITLI(db_adı) -> paketinde olmayan modüller
 GATE = None            # server.py ara katmanı: await GATE(db_adı, yol) -> engel mesajı | None
 ACCESS = None          # server.py ara katmanı çağırır: await ACCESS(db_adı, alt_kullanıcı_e-postası)
 _ACC = {}
@@ -288,8 +296,19 @@ def register(api_router, db, deps):
                 return f"“{MODULES[m]}” bu paketinizde yok. Paket yükseltmek için bizimle iletişime geçin."
         return None
 
-    global GATE
+    global GATE, KILITLI
     GATE = gate
+
+    async def kilitli(dbname):
+        """Firmanın paketinde olmayan modüller (panel menüsü bunları gizler). Eski firmada boş liste."""
+        await gate(dbname, "/api/_")
+        e = _MOD.get(dbname)
+        mods = e[1] if e else None
+        if mods is None:
+            return []
+        eff = set(mods) | ({"randevu"} if "pazarlama" in mods else set()) | ({"magaza", "site"} if "eticaret" in mods else set())
+        return [m for m in MODULE_PREFIX if m not in eff]
+    KILITLI = kilitli
 
     @api_router.get("/firm/package")
     async def firm_package(request: Request, user: dict = Depends(get_current_user)):

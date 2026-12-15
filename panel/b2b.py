@@ -302,6 +302,14 @@ def register(api_router, db, deps):
 
     @api_router.post("/public/b2b/apply")
     async def apply(payload: dict, request: Request):
+        try:
+            import firms as _fr, tenant as _tn
+            if _fr.KILITLI and _tn.current() and "bayi" in await _fr.KILITLI(_tn.current()):
+                raise HTTPException(403, "Bu işletmede bayi başvurusu açık değil")
+        except HTTPException:
+            raise
+        except Exception:      # noqa: BLE001
+            pass
         acc = await hesap(request)
         if await db.yp_b2b_dealers.find_one({"account_id": acc["id"]}, {"_id": 1}):
             raise HTTPException(409, "Başvurunuz zaten var")
