@@ -377,7 +377,7 @@ def register(api_router, db, deps):
                                                  "sms_ok": 1}).to_list(20000):
                 if b.get("phone"):
                     gorulen[b["phone"]] = {"phone": b["phone"], "name": b.get("name", ""),
-                                           "last": b.get("date", ""), "sms_ok": b.get("sms_ok", True)}
+                                           "last": b.get("date", ""), "sms_ok": b.get("sms_ok")}
             musteri = list(gorulen.values())
         bugun = _now()[:10]
         if seg == "son90":
@@ -390,7 +390,7 @@ def register(api_router, db, deps):
             tel = {o.get("customer", {}).get("phone") for o in
                    await db.yp_orders.find({}, {"_id": 0, "customer": 1}).to_list(20000)}
             musteri = [m for m in musteri if m.get("phone") in tel]
-        izinli = [m for m in musteri if m.get("sms_ok", True) and m.get("phone")]
+        izinli = [m for m in musteri if m.get("sms_ok") is True and m.get("phone")]   # İYS: izni açıkça verilmeyen müşteriye kampanya gitmez
         bilgi = sms_info(metin)
         if payload.get("dene"):                                    # yalnız hesapla, gönderme
             return {"ok": True, "n": len(izinli), "atlanan": len(musteri) - len(izinli),

@@ -257,9 +257,32 @@ def sepet_durum(c, now=None):
     return "terk" if (now - t) >= timedelta(minutes=60) else "aktif"
 
 
+async def ticari_izin(db, phone):
+    """Ticari ileti (İYS) izni: müşteri bir yerde açıkça izin vermiş ve hiçbir yerde reddetmemiş olmalı.
+    İzin bilgisi olmayan müşteriye pazarlama mesajı gitmez."""
+    t = re.sub(r"\D", "", str(phone or ""))[-10:]
+    if len(t) != 10:
+        return False
+    ok = False
+    for kol, q in (("customer_accounts", {"phone_key": t}), ("yp_customers", {"phone": t}), ("customers", {"phone": {"$regex": t + "$"}})):
+        try:
+            async for r in db[kol].find(q, {"_id": 0, "sms_ok": 1}).limit(5):
+                if r.get("sms_ok") is False:
+                    return False
+                if r.get("sms_ok") is True:
+                    ok = True
+        except Exception:      # noqa: BLE001
+            continue
+    return ok
+
+
 async def sepet_hatirla(db, c, host, metin, kanal="sms", kupon=""):
-    """Sepet sahibine WhatsApp (olmazsa SMS) gider; aynı sepete ikinci kez gitmez."""
+    """Sepet sahibine WhatsApp (olmazsa SMS) gider; aynı sepete ikinci kez gitmez.
+    Pazarlama mesajıdır: müşterinin ticari ileti izni yoksa gönderilmez."""
     import notify
+    if not await ticari_izin(db, c.get("phone")):
+        await db.shop_carts.update_one({"id": c["id"]}, {"$set": {"hatirlatildi": _now(), "hatirlatma_kanal": "izin_yok"}})
+        return {"status": "izin_yok"}
     ad = (c.get("name") or "").split(" ")[0] or "değerli müşterimiz"
     link = "https://%s/magaza" % host if host else "/magaza"
     txt = metin.replace("{ad}", ad).replace("{link}", link).replace("{kupon}", kupon or "")
@@ -520,6 +543,8 @@ def register(api_router, db, deps):
         cfg = await _cfg(db, "yp_sepet", SEPET_DEF)
         host = request.headers.get("x-forwarded-host") or request.headers.get("host") or ""
         r = await sepet_hatirla(db, c, host, cfg["metin"], cfg.get("kanal", "sms"), cfg.get("kupon", ""))
+        if (r or {}).get("status") == "izin_yok":
+            raise HTTPException(422, "Bu müşterinin ticari ileti (SMS) izni yok, hatırlatma gönderilmedi.")
         if (r or {}).get("status") != "sent":
             raise HTTPException(422, "Mesaj gönderilemedi. WhatsApp / SMS bağlantınızı kontrol edin.")
         return {"ok": True}
