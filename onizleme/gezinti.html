@@ -1620,7 +1620,7 @@ body .nxh,body .ust,body .nxm,body .mmenu,body .kst,body .kst2{display:none!impo
 @media(max-width:1280px){.uw-logo img{height:36px}.uw-in{gap:14px}}
 @media(max-width:1100px){.uw-in{gap:0}}
 @media(max-width:720px){.uw-logo img{height:31px}}
-</style><script>/*onizleme*//* Ana site üst alanı: açılır menüler, sekmeler, mobil çekmece, sizi arayalım formu, yüzen çağrı. */
+</style><script>/*onizleme*/addEventListener("DOMContentLoaded",function(){/* Ana site üst alanı: açılır menüler, sekmeler, mobil çekmece, sizi arayalım formu, yüzen çağrı. */
 (function(){
 var d=document,h=d.getElementById('uw');if(!h)return;
 var masa=matchMedia('(min-width:1101px) and (hover:hover)');
@@ -1733,7 +1733,8 @@ var fab=d.getElementById('uwfab');
 if(fab){var fk=function(){var dip=innerHeight+scrollY>d.documentElement.scrollHeight-120;var cz=d.querySelector('.ckb,.cz,#cerez,[data-cerez]');var czv=cz&&cz.offsetParent!==null&&getComputedStyle(cz).position==='fixed';fab.classList.toggle('gizli',dip||!!czv)};
  addEventListener('scroll',fk,{passive:true});setTimeout(fk,600);setInterval(fk,2500)}
 })();
-</script><style>/*/v9/alt-bilgi.css*//* Tüm tanıtım sayfalarında ortak sade alt bilgi. */
+
+});</script><style>/*/v9/alt-bilgi.css*//* Tüm tanıtım sayfalarında ortak sade alt bilgi. */
 .ft{--ft-lacivert:#04295f;--ft-turuncu:#fd7005;--ft-cizgi:#e5e8ee;--ft-metin:#4b5565;background:#fff;color:var(--ft-metin);font-family:var(--fb);border-top:1px solid var(--ft-cizgi);padding:64px 0 0}
 .ft-w{max-width:1200px;margin:0 auto;padding:0 24px}
 .ft-ust{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:80px;padding-bottom:52px}

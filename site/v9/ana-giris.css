@@ -247,3 +247,13 @@ html body main.ay .ay-kamp .ay-rozet{top:20px}
 /* baş hiçbir genişlikte üst çizgiye değmesin: resim sahneden taşmaz */
 @media(max-width:1000px){.ay-kamp-sahne picture{width:min(460px,100%)}}
 @media(max-width:640px){.ay-kamp-sahne picture{width:min(368px,100%)}}
+/* telefonda üç madde: tek satır, ince şerit; "İlk 6 ay ücretsiz" üst şeritte ve rozette zaten var */
+@media(max-width:640px){
+ .ay-kamp .ay-tik{flex-wrap:nowrap;justify-content:center;gap:0;margin:0 auto 18px;padding:7px 4px;width:max-content;max-width:100%;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+ .ay-kamp .ay-tik li{font-size:13px;font-weight:500;padding:0 12px;gap:6px;white-space:nowrap;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .ay-kamp .ay-tik li+li{border-left:1px solid rgba(255,255,255,.18)}
+ .ay-kamp .ay-tik li:first-child{display:none}
+ .ay-kamp .ay-tik li:nth-child(2){border-left:0}
+ .ay-kamp .ay-tik li:before{width:15px;height:15px}
+}
+@media(max-width:360px){.ay-kamp .ay-tik li{font-size:12px;padding:0 9px}}

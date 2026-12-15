@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ana_canli as C  # noqa: E402
 INDEX = KOK / "site" / "index.html"
-CSS_V = "12"
+CSS_V = "13"
 
 def px(i, w=1000):
     return "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=%d" % (i, i, w)
@@ -364,6 +364,26 @@ def ust_kur(s):
     return s
 
 
+VIDEO_LD = [
+    ("ok-tanitim", "OnlineKaydet genel tanıtım", "Panelin tamamı tek videoda: randevu, servis, e-ticaret, site ve kasa.", "PT30S"),
+    ("ok-randevu", "Randevu ve servis takibi", "Takvim, ekip, rapor ve kasa ekranları örnek hesaptan.", "PT20S"),
+    ("ok-eticaret", "E-ticaret ve pazaryeri yönetimi", "Ürün, sipariş, kampanya ve iade ekranları örnek hesaptan.", "PT23S"),
+    ("ok-web-sitesi", "Web sitesi ve temalar", "Hazır temalar ve site düzenleme ekranı örnek hesaptan.", "PT20S"),
+]
+
+
+def video_ld():
+    import json
+    g = []
+    for ad, baslik, acik, sure in VIDEO_LD:
+        g.append({"@type": "VideoObject", "name": baslik, "description": acik,
+                  "thumbnailUrl": "https://onlinekaydet.com/v9/video/" + ad + ".jpg",
+                  "contentUrl": "https://onlinekaydet.com/v9/video/" + ad + ".mp4",
+                  "uploadDate": "2026-12-14T17:00:00+03:00", "duration": sure, "inLanguage": "tr"})
+    return ('<script type="application/ld+json" id="ay-video-ld">'
+            + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False) + '</script>')
+
+
 def kur(s):
     i = s.find('<main')
     j = s.find('</main>')
@@ -395,6 +415,8 @@ def kur(s):
                '<link rel="preload" as="image" href="/v9/img/giris-kadin.webp?v=' + CSS_V + '">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
     s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#061a3e">', s)
+    s = re.sub(r'<script type="application/ld\+json" id="ay-video-ld">.*?</script>\n?', '', s, flags=re.S)
+    s = s.replace('</head>', video_ld() + '\n</head>', 1)
     s = ust_kur(s)
     return s
 

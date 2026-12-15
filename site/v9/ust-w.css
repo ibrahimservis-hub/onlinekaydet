@@ -218,3 +218,21 @@ body .nxh,body .ust,body .nxm,body .mmenu,body .kst,body .kst2{display:none!impo
  .uw-sh .uw-sq{border:1px solid #dfe3ec;width:44px;height:44px}
  .uw-sh .uw-b{min-height:48px}
 }
+
+/* gezinti penceresi: birkaç sayfa gezene bir kez çıkar (ust-w.js gzMod) */
+.uw-md:not(.gz) .uw-gz{display:none}
+.uw-md.gz .uw-konu{display:none}
+.uw-fl textarea{width:100%;min-height:72px;padding:12px 14px;border:1px solid var(--uw-line2);border-radius:12px;background:#fff;font:500 16px/1.4 var(--uw-f);color:var(--uw-ink);resize:vertical}
+.uw-fl textarea:focus{outline:2px solid var(--uw-ac);outline-offset:0;border-color:var(--uw-ac)}
+.uw-gz-o{font-style:normal;font-weight:500;color:var(--uw-mut)}
+.uw-gz-hayir{border:0;background:none;padding:2px 0;margin-top:-4px;font-size:14px;font-weight:500;color:var(--uw-mut);text-decoration:underline;text-underline-offset:3px;justify-self:center}
+.uw-gz-hayir:hover{color:var(--uw-ink)}
+.uw-md.gz .uw-md-n{justify-content:center}
+@media(max-width:640px){
+ .uw-md.gz{margin:auto auto 0;width:100%;max-width:100%;max-height:92%;overflow:auto;border-radius:22px 22px 0 0}
+ .uw-md.gz[open]{animation:uwYuk .3s var(--uw-ease)}
+ .uw-md.gz .uw-md-f{padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
+ .uw-md.gz h2{font-size:20px}
+}
+@keyframes uwYuk{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.uw-md.gz[open]{animation:none}}

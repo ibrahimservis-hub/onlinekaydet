@@ -15,7 +15,8 @@ import sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(KOK, 'site')
-CSS_V = '1'
+CSS_V = '2'
+IC_V = '2'
 
 _sp = importlib.util.spec_from_file_location('ana_yeni', os.path.join(KOK, 'tools', 'ana_yeni.py'))
 ana = importlib.util.module_from_spec(_sp)
@@ -117,14 +118,15 @@ def css_uret():
     return bas + govde + '\n' + yazi + '\n'
 
 
-LINK = '<link rel="stylesheet" href="/v9/ust-genel.css?v=' + CSS_V + '">'
+LINK = ('<link rel="stylesheet" href="/v9/ust-genel.css?v=' + CSS_V + '">\n'
+        '<link rel="stylesheet" href="/v9/ic-ortak.css?v=' + IC_V + '">')
 JS = '<!--kmpjs--><script>' + ana.KMP_JS.split('})();', 1)[0] + '})();</script><!--/kmpjs-->'
 
 
 def sayfa_kur(s):
     s = s.replace('<body class="nxi">', '<body class="nxi ay-ust">', 1)
     s = ana.ust_kur(s)
-    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/ust-genel\.css[^"]*">', '', s)
+    s = re.sub(r'\n?<link rel="stylesheet" href="/v9/(?:ust-genel|ic-ortak)\.css[^"]*">', '', s)
     m = None
     for ad in ('foto', 'alt-bilgi', 'yazi', 'ust-ortak', 'ust-w', 'mbn'):
         m = re.search(r'<link rel="stylesheet" href="/v9/' + ad + r'\.css[^"]*">', s)
