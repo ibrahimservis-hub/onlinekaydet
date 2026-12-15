@@ -104,7 +104,7 @@ table.t .r{text-align:right}
 .sw{width:38px;height:22px;border-radius:20px;background:#cfd5de;position:relative;display:inline-block;vertical-align:middle}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
 .sw.on{background:var(--ok)}.sw.on:after{left:19px}
-.acts{display:flex;gap:6px;justify-content:flex-end}
+td.acts{text-align:right;white-space:nowrap}.acts .ab{display:inline-flex;gap:6px}
 .low{color:var(--bad);font-weight:600}
 /* modal */
 .ov{position:fixed;inset:0;background:rgba(9,22,45,.42);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -200,7 +200,8 @@ table.t .r{text-align:right}
  table.pt td{padding:0;border:0}
  table.pt td.c1{grid-column:1/-1}
  table.pt td.hm{display:none}
- table.pt td.acts{grid-column:1/-1;justify-content:stretch}
+ table.pt td.acts{grid-column:1/-1}
+ table.pt td.acts .ab{display:flex;width:100%}
  table.pt td.acts .btn{flex:1;justify-content:center}
  table.ot tr{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
  table.ot td{padding:0;border:0;width:auto}table.ot td.hm{display:none}
@@ -309,11 +310,11 @@ table.t .r{text-align:right}
 
 <!-- ===== ÜRÜNLER ===== -->
 <section class="scr" id="s-urunler"><div class="wrap">
- <div class="ph"><div><h1>Ürünler <span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Ürünler</b>Sitenizde ve pazaryerlerinde satılan ürünlerin hepsi burada. Fiyatı ve stoğu buradan değiştirdiğinizde her yerde aynı anda güncellenir.</span></span></h1><p>12 ürün · 11 yayında</p></div><div class="sp"></div>
+ <div class="ph"><div><h1>Ürünler <span class="inf"><button aria-label="Bilgi">i</button><span class="pop"><b>Ürünler</b>Sitenizde ve pazaryerlerinde satılan ürünlerin hepsi burada. Fiyatı ve stoğu buradan değiştirdiğinizde her yerde aynı anda güncellenir.</span></span></h1><p>7 ürün · 6 yayında</p></div><div class="sp"></div>
   <div class="btns"><a class="btn hm" href="#"><svg class="i"><use href="#up"/></svg>Excel’den yükle</a><a class="btn p" href="#ekle"><svg class="i"><use href="#plus"/></svg>Ürün ekle</a></div></div>
  <div class="tip"><svg class="i"><use href="#copy"/></svg><span><b>Benzer ürünü hızlı açın:</b> Bir ürünün yanındaki <b>Kopyala</b>’ya basın; fotoğraf, fiyat, açıklama ve seçenekler yeni ürüne geçer, sadece farklı olanı değiştirirsiniz.</span></div>
  <div class="card">
-  <div class="hd" style="padding-bottom:14px;flex-wrap:wrap;gap:10px"><div class="tabs"><a class="on" href="#">Tümü<i>12</i></a><a href="#">Yayında<i>11</i></a><a href="#">Taslak<i>1</i></a><a href="#">Azalan stok<i>2</i></a></div><span class="sp"></span><label class="srch" style="display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--mut);min-width:220px"><svg class="i"><use href="#search"/></svg><input style="border:0;outline:0;width:100%" placeholder="Ürün adı ya da stok kodu"></label></div>
+  <div class="hd" style="padding-bottom:14px;flex-wrap:wrap;gap:10px"><div class="tabs"><a class="on" href="#">Tümü<i>7</i></a><a href="#">Yayında<i>6</i></a><a href="#">Taslak<i>1</i></a><a href="#">Azalan stok<i>2</i></a></div><span class="sp"></span><label class="srch" style="display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--mut);min-width:220px"><svg class="i"><use href="#search"/></svg><input style="border:0;outline:0;width:100%" placeholder="Ürün adı ya da stok kodu"></label></div>
   <table class="t pt">
    <thead><tr><th>Ürün</th><th class="r">Fiyat</th><th class="r">Stok</th><th>Sitede <span class="inf"><button aria-label="Bilgi" style="width:17px;height:17px;font-size:11px">i</button><span class="pop"><b>Sitede</b>Kapalı ürün sitenizde görünmez ama silinmez. Sezonu geçen ürünleri kapatıp sonra tekrar açabilirsiniz.</span></span></th><th class="r">İşlemler</th></tr></thead>
    <tbody id="plist"></tbody>
@@ -416,7 +417,7 @@ document.getElementById('plist').innerHTML=P.map(function(p,i){
  +'<td class="r num"><b>'+f(p[2])+' TL</b>'+(p[3]?'<div class="note"><s>'+f(p[3])+' TL</s></div>':'')+'</td>'
  +'<td class="r num'+(p[4]<=3?' low':'')+'">'+p[4]+' adet</td>'
  +'<td class="hm"><span class="sw'+(p[5]?' on':'')+'"></span></td>'
- +'<td class="acts"><a class="btn s" href="#ekle"><svg class="i"><use href="#edit"/></svg>Düzenle</a><a class="btn s" href="#kopya" style="color:var(--navy);border-color:#b9c7dd;background:var(--soft)"><svg class="i"><use href="#copy"/></svg>Kopyala</a><a class="btn s hm" href="#" aria-label="Diğer"><svg class="i"><use href="#dots"/></svg></a></td></tr>'}).join('');
+ +'<td class="acts"><div class="ab"><a class="btn s" href="#ekle"><svg class="i"><use href="#edit"/></svg>Düzenle</a><a class="btn s" href="#kopya" style="color:var(--navy);border-color:#b9c7dd;background:var(--soft)"><svg class="i"><use href="#copy"/></svg>Kopyala</a><a class="btn s hm" href="#" aria-label="Diğer"><svg class="i"><use href="#dots"/></svg></a></div></td></tr>'}).join('');
 function go(){var h=(location.hash||'#pano').slice(1);if(['pano','urunler','ekle','kopya'].indexOf(h)<0)h='pano';
  var s=h==='kopya'?'urunler':h;document.querySelectorAll('.scr').forEach(function(e){e.classList.toggle('on',e.id==='s-'+s)});
  document.getElementById('kov').classList.toggle('on',h==='kopya');
