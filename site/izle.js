@@ -2,7 +2,7 @@
 (function(){
 if(navigator.doNotTrack==='1'||window.__okizle)return;
 var izinli=function(){try{var c=JSON.parse(localStorage.getItem('ok_cerez')||'null');return !!(c&&c.olcum)}catch(e){return false}};
-if(!izinli()){document.addEventListener('ok-cerez',function h(e){if(e.detail&&e.detail.olcum){document.removeEventListener('ok-cerez',h);var x=document.createElement('script');x.src='/izle.js?k=1';document.head.appendChild(x)}});return}
+if(!izinli()){document.addEventListener('ok-cerez',function h(e){if(e.detail&&e.detail.olcum){document.removeEventListener('ok-cerez',h);var x=document.createElement('script');x.src='/izle.js?k=1&v=2';document.head.appendChild(x)}});return}
 window.__okizle=1;
 var API=(window.OK_API||'')+'/api/public/track',sid='';
 try{sid=localStorage.getItem('ok_sid')||'';if(!sid){sid='s'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ok_sid',sid)}}catch(e){sid='s'+Math.random().toString(36).slice(2)+Date.now().toString(36)}
@@ -15,7 +15,7 @@ window.OKTrack={event:function(l){send({event:'event',label:l});if(l==='form_sub
 function js(u,cb){var x=document.createElement('script');x.async=true;x.src=u;if(cb)x.onload=cb;document.head.appendChild(x)}
 function etiket(o){
  var L=[];
- if(o.gtm&&o.gtm.id){window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(o.gtm.id))}
+ if(o.gtm&&o.gtm.id){/* Sayfanın kendi onaylı GTM kodu (tools/gtm_onay.py) bu kapsayıcıyı zaten yüklüyorsa ikinci kez yükleme */if((window.__okGtm||[]).indexOf(o.gtm.id)<0){window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(o.gtm.id))}}
  else if((o.ga4&&o.ga4.id)||(o.google_ads&&o.google_ads.id)){
   var gid=(o.ga4&&o.ga4.id)||o.google_ads.id;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
   js('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(gid));

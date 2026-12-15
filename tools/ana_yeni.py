@@ -98,7 +98,7 @@ def sahne_html():
     t.append('</div>')
     for n, (k, ad, fid, falt, pan, pet, palt, tema, tad, alt) in enumerate(SAHNE):
         ilk = n == 0
-        yuk = 'fetchpriority="high"' if ilk else 'loading="lazy"'
+        yuk = 'loading="lazy"'  # bu bölüm ilk ekranın altında; öncelik giriş görselinde kalsın
         t.append('<div class="ay-sh" role="tabpanel" id="ays-%s" aria-labelledby="ays-t-%s"%s>' % (k, k, "" if ilk else " hidden"))
         t.append('<img class="ay-sh-f" src="%s" width="1200" height="800" alt="" aria-hidden="true" %s decoding="async">' % (px(fid, 1200), 'loading="lazy"'))
         t.append('<figure class="ay-pen"><div class="ay-pen-bar"><span>onlinekaydet / <b>%s</b></span><span>örnek hesap</span></div>'
@@ -411,8 +411,10 @@ def kur(s):
     s = re.sub(r'(<link rel="preload" as="font"[^>]+archivo[^>]+>\n<link rel="preload" as="font"[^>]+plex-latin[^>]+>\n)+',
                '<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth-normal.woff2" crossorigin>\n'
                '<link rel="preload" as="font" type="font/woff2" href="/v9/fonts/plex-latin.woff2" crossorigin>\n', s)
-    s = re.sub(r'<link rel="preload" as="image" href="[^"]*">',
-               '<link rel="preload" as="image" href="/v9/img/giris-kadin.webp?v=' + CSS_V + '">', s, count=1)
+    # giriş görseli: telefonda küçük sürüm (picture ile aynı kırılım), ikisi de yüksek öncelikli
+    s = re.sub(r'(?:<link rel="preload" as="image" href="[^"]*"[^>]*>)+',
+               '<link rel="preload" as="image" href="/v9/img/giris-kadin-k.webp?v=' + CSS_V + '" media="(max-width:640px)" fetchpriority="high">'
+               '<link rel="preload" as="image" href="/v9/img/giris-kadin.webp?v=' + CSS_V + '" media="(min-width:641px)" fetchpriority="high">', s, count=1)
     s = re.sub(r'<body class="[^"]*">', '<body class="nxi ay-sayfa">', s, count=1)
     s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#061a3e">', s)
     s = re.sub(r'<script type="application/ld\+json" id="ay-video-ld">.*?</script>\n?', '', s, flags=re.S)
@@ -423,6 +425,10 @@ def kur(s):
 
 if __name__ == "__main__":
     yol = Path(sys.argv[1]) if len(sys.argv) > 1 else INDEX
-    s = INDEX.read_text(encoding="utf-8")
-    yol.write_text(kur(s), encoding="utf-8")
+    import ana_css_paket as P  # stil paketi: önce ayrı dosyalara dön, kurduktan sonra yeniden birleştir
+    s = P.geri(INDEX.read_text(encoding="utf-8"))
+    s, icerik = P.paketle(kur(s))
+    if icerik is not None and yol == INDEX:
+        P.PAKET.write_text(icerik, encoding="utf-8")
+    yol.write_text(s, encoding="utf-8")
     print("yazıldı:", yol)
