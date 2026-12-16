@@ -356,13 +356,21 @@ def _logo_mu(el):
     return False
 
 
+def _ve_kendi(sec, ad, **kw):
+    """find_all + öğenin kendisi (öğe bir bağlantı ya da görselse)."""
+    lst = sec.find_all(ad, **kw)
+    if sec.name == ad and all(sec.has_attr(k) for k in kw):
+        lst.insert(0, sec)
+    return lst
+
+
 def alanlar(sec):
     """Bölümün düzenlenebilir alanları (sayfadaki sırasıyla)."""
     res = []
     for i, (t, g) in enumerate(_metinler(sec)):
         v = t.strip()
         res.append({"k": "m%d" % i, "tip": "metin", "ad": _etiket(t), "grup": g, "v": v, "uzun": len(v) > 70})
-    grup, hrefs = "", []
+    grup, hrefs = "", ([(sec, "")] if sec.name == "a" and sec.get("href") is not None else [])
     for x in sec.descendants:
         if getattr(x, "name", None) in BASLIK and not any(p.name in SKIP for p in x.parents):
             grup = x.get_text(" ", strip=True)[:60] or grup
@@ -371,12 +379,12 @@ def alanlar(sec):
     for i, (a, g) in enumerate(hrefs):
         ad = a.get_text(" ", strip=True)[:60] or a.get("aria-label") or ("Logo bağlantısı" if _logo_mu(a) else "Bağlantı")
         res.append({"k": "a%d" % i, "tip": "baglanti", "ad": ad, "grup": g, "v": a.get("href") or "", "yeni": a.get("target") == "_blank"})
-    for i, im in enumerate(sec.find_all("img")):
+    for i, im in enumerate(_ve_kendi(sec, "img")):
         s = im.get("src") or im.get("data-src") or ""
         res.append({"k": "g%d" % i, "tip": "gorsel", "ad": "Logo" if _logo_mu(im) else (im.get("alt") or "Görsel"),
                     "v": s if not s.startswith("data:") else "", "gomulu": s.startswith("data:"), "alt": im.get("alt") or "",
                     "w": im.get("width") or "", "h": im.get("height") or ""})
-    for i, vd in enumerate(sec.find_all("video")):
+    for i, vd in enumerate(_ve_kendi(sec, "video")):
         s = vd.get("src") or (vd.find("source") or {}).get("src", "") if vd.find("source") or vd.get("src") else ""
         res.append({"k": "v%d" % i, "tip": "video", "ad": vd.get("aria-label") or vd.get("title") or "Video %d" % (i + 1),
                     "v": s or "", "poster": vd.get("poster") or ""})
@@ -423,7 +431,7 @@ def _uygula_bolum(sec, alan):
                     if dg:
                         par[at] = dg
         n += 1
-    hrefs = sec.find_all("a", href=True)
+    hrefs = _ve_kendi(sec, "a", href=True)
     kul = set()
     for k, d in alan.items():
         if not isinstance(d, dict) or not re.fullmatch(r"a\d+", k):
@@ -443,7 +451,7 @@ def _uygula_bolum(sec, alan):
             elif hrefs[j].get("target") == "_blank":
                 del hrefs[j]["target"]
         n += 1
-    imgs = sec.find_all("img")
+    imgs = _ve_kendi(sec, "img")
     kul = set()
     for k, d in alan.items():
         if not isinstance(d, dict) or not re.fullmatch(r"g\d+", k):
@@ -468,7 +476,7 @@ def _uygula_bolum(sec, alan):
         for at in ("w", "h"):
             if str(d.get(at) or "").isdigit():
                 im["width" if at == "w" else "height"] = str(d[at])
-    vids = sec.find_all("video")
+    vids = _ve_kendi(sec, "video")
     for k, d in alan.items():
         if not isinstance(d, dict) or not re.fullmatch(r"v\d+", k) or int(k[1:]) >= len(vids):
             continue
@@ -489,6 +497,238 @@ def _uygula_bolum(sec, alan):
             phs[int(k[1:])]["placeholder"] = str(d.get("v") or "")[:160]
             n += 1
     return n
+
+
+# ------------------------------------------------------------------ öğeler (tekrar eden parçalar)
+# Bir bölümde aynı biçimde tekrar eden parçalar (menü bağlantıları, alt bilgi satırları, kartlar, sorular ...)
+# "öğe grubu" sayılır. Her öğe gizlenebilir, silinebilir, kopyalanabilir ve sırası değiştirilebilir.
+# Ayar: bolumler[id]["oge"][gid] = {"n": asıl öğe sayısı, "sira": [jeton], "gizli": [jeton],
+#        "kopya": {"k1": {"kaynak": asıl sıra no, "alan": {kopyanın kendi alanları}}}}
+# Jeton: asıl öğe için sıra numarası ("0", "1" ...), kopya için kopya adı ("k1"). Sırada olmayan öğe silinmiştir.
+
+_DURUM_SINIF = {"on", "active", "acik", "aktif", "current", "sel", "secili", "open", "is-active", "is-open",
+                "show", "selected", "act"}
+_OGE_ETK = {"li", "a", "article", "figure", "details", "div", "button", "tr", "img", "section", "dl"}
+_OGE_TUR = {"li": "Liste öğeleri", "a": "Bağlantılar", "button": "Düğmeler", "article": "Kartlar", "figure": "Görseller",
+            "img": "Görseller", "details": "Sorular", "tr": "Satırlar", "div": "Kutular", "section": "Bloklar", "dl": "Bloklar"}
+_GID = re.compile(r"^(k|\d{1,3}(\.\d{1,3}){0,14}):[\w.\-*]{1,160}$")
+_OGE_EN = 40   # bir grupta en çok kopya
+
+
+def _imza(el):
+    return el.name + "".join("." + c for c in sorted(set(el.get("class") or []) - _DURUM_SINIF) if re.fullmatch(r"[\w-]+", c))
+
+
+def _yol(sec, el):
+    yol = []
+    while el is not sec and el is not None:
+        p = el.parent
+        if p is None:
+            return None
+        yol.append(next(i for i, c in enumerate(p.find_all(recursive=False)) if c is el))
+        el = p
+    return ".".join(map(str, reversed(yol))) or "k"
+
+
+def ogeler_bul(sec):
+    """Bölümdeki tekrar eden öğe grupları (belge sırasıyla): [{"gid", "p", "items"}]."""
+    out = []
+    if sec is None:
+        return out
+    adaylar = [sec] + [x for x in sec.find_all(True) if x.name not in SKIP and not any(p.name in SKIP for p in x.parents)]
+    for p in adaylar:
+        ch = p.find_all(recursive=False)
+        if len(ch) < 2:
+            continue
+        gr = {}
+        for c in ch:
+            if c.name in _OGE_ETK:
+                gr.setdefault(_imza(c), []).append(c)
+        if not any(len(v) > 1 for v in gr.values()) and len({c.name for c in ch}) == 1 and ch[0].name in _OGE_ETK:
+            gr = {ch[0].name + ".*": ch}          # aynı etiket, farklı sınıflar (ör. mobil alt çubuk düğmeleri)
+        for im, its in gr.items():
+            if len(its) < 2 or not all(it.get_text(strip=True) or it.name == "img" or it.find(["img", "video"]) for it in its):
+                continue
+            yol = _yol(sec, p)
+            if yol is None:
+                continue
+            gid = (yol + ":" + im)[:200]
+            if _GID.match(gid):
+                out.append({"gid": gid, "p": p, "items": its})
+    return out
+
+
+def _oge_etiket(it, i):
+    t = it.get_text(" ", strip=True)
+    if t:
+        return t[:60]
+    im = it if it.name == "img" else it.find("img")
+    if im is not None and im.get("alt"):
+        return im["alt"][:60]
+    a = it if it.name == "a" else it.find("a")
+    if a is not None and a.get("href"):
+        return a["href"][:60]
+    return "Öğe %d" % (i + 1)
+
+
+def _grup_ad(sec, g):
+    its = g["items"]
+    tag = its[0].name
+    tur = _OGE_TUR.get(tag, "Öğeler")
+    if tag == "li" and all(it.find("a") is not None for it in its):
+        tur = "Bağlantılar"
+    elif tag in ("div", "figure") and all(not it.get_text(strip=True) for it in its):
+        tur = "Görseller"
+    elif tag in ("div", "li") and all(it.find("details") is not None for it in its):
+        tur = "Sorular"
+    if tag == "details" and not all((it.find("summary") or it).get_text(strip=True).endswith("?") for it in its):
+        tur = "Açılır bloklar"
+    yer = g["p"].get("aria-label") or ""
+    if not yer:
+        for x in sec.descendants:
+            if x is g["p"]:
+                break
+            if getattr(x, "name", None) in BASLIK and not any(q.name in SKIP for q in x.parents) and \
+                    not any(q.name in ("details", "li", "article") and not any(r is q for r in g["p"].parents) for q in x.parents):
+                yer = x.get_text(" ", strip=True)[:50] or yer
+    return tur + (" · " + yer if yer else "")
+
+
+def _dugumler(sec):
+    """alanlar() ile aynı sırada düğümler: {tip_harfi: [düğüm]}"""
+    return {"m": [t for t, _ in _metinler(sec)],
+            "a": ([sec] if sec.name == "a" and sec.get("href") is not None else []) +
+                 [x for x in sec.descendants if getattr(x, "name", None) == "a" and x.get("href") is not None],
+            "g": _ve_kendi(sec, "img"), "v": _ve_kendi(sec, "video"), "p": sec.find_all(attrs={"placeholder": True})}
+
+
+def oge_ekran(sec, kayit=None):
+    """Ekran için gruplar: her öğenin etiketi, kendi alanları (kopya şablonu) ve bölümdeki karşılık anahtarları."""
+    kayit = kayit or {}
+    gruplar = ogeler_bul(sec)
+    if not gruplar:
+        return []
+    sd = _dugumler(sec)
+    ix = {h: {id(n): i for i, n in enumerate(lst)} for h, lst in sd.items()}
+    out = []
+    for g in gruplar:
+        items = []
+        for i, it in enumerate(g["items"]):
+            rel = alanlar(it)
+            idd = _dugumler(it)
+            for a in rel:
+                h, j = a["k"][0], int(a["k"][1:])
+                n = idd[h][j] if j < len(idd[h]) else None
+                a["sk"] = "%s%d" % (h, ix[h][id(n)]) if n is not None and id(n) in ix[h] else ""
+            items.append({"i": i, "ad": _oge_etiket(it, i), "alanlar": rel})
+        k = kayit.get(g["gid"]) if isinstance(kayit.get(g["gid"]), dict) else None
+        if k and int(k.get("n") or 0) != len(items):
+            k = None
+        out.append({"gid": g["gid"], "ad": _grup_ad(sec, g), "n": len(items), "items": items,
+                    "ayar": k or None})
+    return out
+
+
+def _oge_hazir(sec, oge):
+    """Alan düzenlemelerinden önce: grupları asıl halde bul, kopyalar için asıl öğeyi klonla."""
+    if not oge:
+        return None
+    plan = []
+    gruplar = {g["gid"]: g for g in ogeler_bul(sec)}
+    for gid, o in oge.items():
+        g = gruplar.get(gid)
+        if g is None or not isinstance(o, dict):
+            continue
+        try:
+            if int(o.get("n") or 0) != len(g["items"]):
+                continue
+        except (TypeError, ValueError):
+            continue
+        kl = {}
+        for kid, k in (o.get("kopya") or {}).items():
+            i = k.get("kaynak") if isinstance(k, dict) else None
+            if isinstance(i, int) and 0 <= i < len(g["items"]):
+                kl[str(kid)] = (copy.copy(g["items"][i]), k.get("alan") or {})
+        plan.append((g, o, kl))
+    return plan
+
+
+def _oge_bitir(plan):
+    for g, o, kl in plan:
+        its = g["items"]
+        n = len(its)
+        for c, al in kl.values():
+            _uygula_bolum(c, al)
+        sira = o.get("sira") if isinstance(o.get("sira"), list) else [str(i) for i in range(n)]
+        giz = {str(x) for x in (o.get("gizli") or [])}
+        yeni = []
+        for t in sira:
+            t = str(t)
+            if t in giz:
+                continue
+            el = its[int(t)] if t.isdigit() and int(t) < n else (kl[t][0] if t in kl else None)
+            if el is None or any(el is x for x in yeni):
+                continue
+            yeni.append(el)
+        if [id(x) for x in yeni] == [id(x) for x in its]:
+            continue
+        nx = its[0].next_sibling
+        sep = str(nx) if isinstance(nx, NavigableString) and not nx.strip() and len(its) > 1 else ""
+        yer = NavigableString("")
+        its[0].insert_before(yer)
+        for el in its:
+            el.extract()
+        for j, el in enumerate(yeni):
+            if j and sep:
+                yer.insert_before(NavigableString(sep))
+            yer.insert_before(el)
+        yer.extract()
+
+
+def _bolum_isle(el, d):
+    """Bölüme alan düzenlemelerini ve öğe ayarlarını uygula."""
+    plan = _oge_hazir(el, d.get("oge"))
+    _uygula_bolum(el, d.get("alan") or {})
+    if plan:
+        _oge_bitir(plan)
+
+
+def _temiz_oge(gelen, mevcut, sec):
+    """Ekrandan gelen öğe ayarı: {gid: {sira, gizli, kopya} | {sifirla: true}}. Geçersiz olan atlanır."""
+    out = dict(mevcut or {})
+    gr = {g["gid"]: len(g["items"]) for g in ogeler_bul(sec)}
+    for gid, o in (gelen or {}).items():
+        gid = str(gid)
+        if gid not in gr:
+            continue
+        n = gr[gid]
+        if not isinstance(o, dict) or o.get("sifirla"):
+            out.pop(gid, None)
+            continue
+        kop = {}
+        for kid, k in list((o.get("kopya") or {}).items())[:_OGE_EN]:
+            if not re.fullmatch(r"k\d{1,4}", str(kid)) or not isinstance(k, dict):
+                continue
+            try:
+                i = int(k.get("kaynak"))
+            except (TypeError, ValueError):
+                continue
+            if 0 <= i < n:
+                kop[str(kid)] = {"kaynak": i, "alan": _temiz_alan(k.get("alan") or {}, {})}
+        gecerli = {str(i) for i in range(n)} | set(kop)
+        ham = o.get("sira") if isinstance(o.get("sira"), list) else [str(i) for i in range(n)] + list(kop)
+        sira = []
+        for t in ham:
+            t = str(t)
+            if t in gecerli and t not in sira:
+                sira.append(t)
+        kop = {k: v for k, v in kop.items() if k in sira}
+        giz = sorted({str(t) for t in (o.get("gizli") or []) if str(t) in sira})
+        if sira == [str(i) for i in range(n)] and not giz and not kop:
+            out.pop(gid, None)
+            continue
+        out[gid] = {"n": n, "sira": sira, "gizli": giz, "kopya": kop}
+    return out
 
 
 # ------------------------------------------------------------------ görünüm (CSS)
@@ -590,12 +830,12 @@ _CACHE = {}
 
 
 def _parca_uygula(frag, b, d):
-    key = (b["id"], _md5(frag), _md5(json.dumps(d.get("alan") or {}, sort_keys=True, ensure_ascii=False)))
+    key = (b["id"], _md5(frag), _md5(json.dumps([d.get("alan") or {}, d.get("oge") or {}], sort_keys=True, ensure_ascii=False)))
     if key in _CACHE:
         return _CACHE[key]
     s = BeautifulSoup(frag, "html.parser")
     el = s.find(True)
-    _uygula_bolum(el, d.get("alan") or {})
+    _bolum_isle(el, d)
     out = _yaz(s)
     if len(_CACHE) > 400:
         _CACHE.clear()
@@ -633,15 +873,15 @@ def uygula_sayfa(name, html, ayar):
         soup = BeautifulSoup(html, "html.parser")
         for b in ORTAK:
             d = bl.get(b["id"]) or {}
-            el = _bolum_el(soup, b) if d.get("alan") else None
+            el = _bolum_el(soup, b) if d.get("alan") or d.get("oge") else None
             if el is not None:
-                _uygula_bolum(el, d["alan"])
+                _bolum_isle(el, d)
         if ana:
             secs = ana_bolumler(soup)
             for bid, _ad, el in secs:
                 d = bl.get("ana-" + bid) or {}
-                if d.get("alan"):
-                    _uygula_bolum(el, d["alan"])
+                if d.get("alan") or d.get("oge"):
+                    _bolum_isle(el, d)
             sira = [x for x in (ayar.get("sira") or []) if isinstance(x, str)]
             if sira:
                 m = soup.find("main") or soup.body
@@ -671,7 +911,7 @@ def uygula_sayfa(name, html, ayar):
         out = html
         for b in ORTAK:
             d = bl.get(b["id"]) or {}
-            if not d.get("alan"):
+            if not (d.get("alan") or d.get("oge")):
                 continue
             r = _blok_bul(out, b)
             if r:
@@ -840,13 +1080,14 @@ def ekran(ayar=None):
         d = bl.get(b["id"]) or {}
         ortak.append({"id": b["id"], "ad": b["ad"], "acik": b["acik"], "gizli": bool(d.get("gizli")),
                       "stil": dict(_stil_bos(), **(d.get("stil") or {})), "alanlar": _alan_birlestir(alanlar(el), d.get("alan")),
-                      "sayfa_sayisi": None})
+                      "ogeler": oge_ekran(el, d.get("oge")), "sayfa_sayisi": None})
     ana = []
     secs = ana_bolumler(a)
     for bid, ad, el in secs:
         d = bl.get("ana-" + bid) or {}
         ana.append({"id": "ana-" + bid, "kisa": bid, "ad": ad, "gizli": bool(d.get("gizli")), "sel": _ana_sel(bid, el),
-                    "stil": dict(_stil_bos(), **(d.get("stil") or {})), "alanlar": _alan_birlestir(alanlar(el), d.get("alan"))})
+                    "stil": dict(_stil_bos(), **(d.get("stil") or {})), "alanlar": _alan_birlestir(alanlar(el), d.get("alan")),
+                    "ogeler": oge_ekran(el, d.get("oge"))})
     sira = [x for x in (ayar.get("sira") or []) if any(s["kisa"] == x for s in ana)]
     asl = [x["kisa"] for x in ana]
     ana.sort(key=lambda s: sira.index(s["kisa"]) if s["kisa"] in sira else len(sira) + asl.index(s["kisa"]))
@@ -917,11 +1158,19 @@ def kaydet(gelen, kim=""):
                         g.pop(k, None)
         izinli = set(ORTAK_ID) | {"seo"}
         a = BeautifulSoup(asil("index.html"), "html.parser")
-        ana = {"ana-" + bid: _ana_sel(bid, el) for bid, _ad, el in ana_bolumler(a)}
+        ana_el = {"ana-" + bid: el for bid, _ad, el in ana_bolumler(a)}
+        ana = {k: _ana_sel(k[4:], el) for k, el in ana_el.items()}
         for bid, d in (gelen.get("bolumler") or {}).items():
             if not isinstance(d, dict) or (bid not in izinli and bid not in ana):
                 continue
             cur = bl.get(bid) or {}
+            if isinstance(d.get("oge"), dict) and bid != "seo":
+                sec = ana_el.get(bid) if bid in ana_el else _bolum_el(a, ORTAK_ID[bid])
+                og = _temiz_oge(d["oge"], cur.get("oge"), sec) if sec is not None else {}
+                if og:
+                    cur["oge"] = og
+                else:
+                    cur.pop("oge", None)
             if "gizli" in d and bid != "seo":
                 if d["gizli"]:
                     cur["gizli"] = True
@@ -994,11 +1243,16 @@ def onizle(gelen):
     ayar = copy.deepcopy(ayar_oku())
     bl = ayar.setdefault("bolumler", {})
     a = BeautifulSoup(asil("index.html"), "html.parser")
-    ana = {"ana-" + bid: _ana_sel(bid, el) for bid, _ad, el in ana_bolumler(a)}
+    ana_el = {"ana-" + bid: el for bid, _ad, el in ana_bolumler(a)}
+    ana = {k: _ana_sel(k[4:], el) for k, el in ana_el.items()}
     for bid, d in (gelen.get("bolumler") or {}).items():
         if not isinstance(d, dict) or (bid not in ORTAK_ID and bid not in ana and bid != "seo"):
             continue
         cur = bl.get(bid) or {}
+        if isinstance(d.get("oge"), dict) and bid != "seo":
+            sec = ana_el.get(bid) if bid in ana_el else _bolum_el(a, ORTAK_ID[bid])
+            if sec is not None:
+                cur["oge"] = _temiz_oge(d["oge"], cur.get("oge"), sec)
         if "gizli" in d:
             cur["gizli"] = bool(d["gizli"])
         if isinstance(d.get("stil"), dict):

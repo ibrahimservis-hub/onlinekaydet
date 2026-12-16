@@ -59,6 +59,44 @@ t("yayın dosyaları ezince açılışta yeniden pişirilir", deploy)
 def gecmis():
     assert A.gecmis_liste()
 t("geçmiş kaydı tutulur", gecmis)
+def ogeler():
+    from bs4 import BeautifulSoup
+    E2 = A.ekran()
+    ab = next(b for b in E2["ortak"] if b["id"] == "altbilgi")
+    gr = next(x for x in ab["ogeler"] if x["ad"].startswith("Bağlantılar · Ürün"))
+    ad = [i["ad"] for i in gr["items"]]
+    sb = next(b for b in E2["ana"] if b["id"] == "ana-ay-sssb")
+    sg = sb["ogeler"][0]
+    m0 = next(a for a in gr["items"][0]["alanlar"] if a["tip"] == "metin")
+    h0 = next(a for a in gr["items"][0]["alanlar"] if a["tip"] == "baglanti")
+    gr_kopya = {"kaynak": 0, "alan": {m0["k"]: {"v": "KOPYA LINK", "o": m0["v"]}, h0["k"]: {"v": "/kopya.html", "o": h0["v"]}}}
+    A.kaydet({"bolumler": {
+        "altbilgi": {"oge": {gr["gid"]: {"sira": ["k1", "0", "1", "3", "5", "4"], "gizli": ["1"], "kopya": {"k1": gr_kopya}}}},
+        "ana-ay-sssb": {"oge": {sg["gid"]: {"sira": [str(i) for i in range(1, sg["n"])]}}},
+        "mobilcubuk": {"oge": {"k:a.*": {"sira": ["1", "0"]}}}}}, "test")
+    bek = ["KOPYA LINK", ad[0], ad[3], ad[5], ad[4]]
+    for p in ("index.html", "fiyatlar.html", "blog.html"):
+        if not os.path.isfile(os.path.join(SITE, p)): continue
+        so = BeautifulSoup(oku(p), "html.parser")
+        ft = so.find("footer", class_="ft")
+        grup = [d for d in ft.find_all("details") if d.find("summary") and d.find("summary").get_text(strip=True).startswith("Ürün")][0]
+        linkler = [a.get_text(" ", strip=True) for a in grup.find_all("a")]
+        assert linkler == bek, (p, linkler, bek)
+        assert grup.find("a", href="/kopya.html") is not None
+        assert "DENEME FOOTER" in oku(p)
+        nav = so.find("nav", class_="mbn")
+        assert nav.find_all("a")[0].get("href") == "/demo.html", p
+    ih = oku("index.html")
+    sss = BeautifulSoup(ih, "html.parser").find(class_="ay-sssb").get_text(" ", strip=True)
+    assert sg["items"][0]["ad"][:20] not in sss and sg["items"][1]["ad"][:20] in sss
+    E3 = A.ekran()
+    ab3 = next(b for b in E3["ortak"] if b["id"] == "altbilgi")
+    g3 = next(x for x in ab3["ogeler"] if x["gid"] == gr["gid"])
+    assert g3["ayar"]["sira"][0] == "k1" and g3["ayar"]["gizli"] == ["1"] and "k1" in g3["ayar"]["kopya"]
+    A.kaydet({"bolumler": {"altbilgi": {"oge": {gr["gid"]: {"sira": ["xx", "0", "0", "9"], "kopya": {"bad": {"kaynak": 99}}}}}}}, "test")
+    g4 = A.ayar_oku()["bolumler"]["altbilgi"]["oge"][gr["gid"]]
+    assert g4["sira"] == ["0"] and g4["kopya"] == {}, g4
+t("öğeler gizlenir, silinir, kopyalanır ve sırası değişir", ogeler)
 def sifir():
     A.ayar_yaz(A._bos()); A.pisir()
     fark = [p for p, h in ilk.items() if md(os.path.join(SITE, p)) != h]; assert not fark, fark[:5]
