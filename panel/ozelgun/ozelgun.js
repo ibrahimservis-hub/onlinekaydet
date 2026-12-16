@@ -74,6 +74,7 @@
       '.og-dk .og-a{color:rgba(255,255,255,.78)}.og-dk.og-yas .og-u{color:#fff}.og-dk .og-k{filter:invert(1) brightness(.9)}.og-dk{border-left-color:rgba(255,255,255,.22)}' +
       '@media (max-width:1100px){.og-a{display:none}}' +
       '@media (max-width:600px){.og-t{display:none}.og-b{margin-left:8px;padding-left:8px;gap:6px}}' +
+      '.og-dar .og-t{display:none}.og-b.og-dar{margin-left:8px;padding-left:8px}.og-b.og-yok{display:none}' +
       '.og-e{height:30px;width:30px;display:block;flex:none;animation:og-fl 3.2s ease-in-out infinite}.og-oz .og-u{color:inherit}.og-dk.og-oz .og-u{color:#fff}' +
       '.og-s.oz{background:linear-gradient(90deg,transparent,currentColor,transparent);opacity:.25}' +
       '.og-fx{position:fixed;inset:0;pointer-events:none;z-index:2147483000}' +
@@ -179,6 +180,14 @@
       kay(); window.addEventListener('resize', kay);
     }
     if (koyu(b.parentNode)) b.classList.add('og-dk');
+    // üst menü taşarsa önce yazı gizlenir, yine taşarsa yalnız ince şerit kalır
+    var sig = function () {
+      var p = b.parentNode; if (!p) return;
+      b.classList.remove('og-dar', 'og-yok');
+      var tasar = function () { if (p.scrollWidth > p.clientWidth + 1) return true; var son = p.lastElementChild; return !!(son && son.getBoundingClientRect().right > document.documentElement.clientWidth + 1) };
+      if (tasar()) { b.classList.add('og-dar'); if (tasar()) b.classList.add('og-yok') }
+    };
+    sig(); window.addEventListener('resize', sig); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sig);
     if (a.efekt) efekt(a.efekt);
     // üst menünün altında ince şerit (kırmızı + kayan ışık / siyah)
     var hs = (D.serit && document.querySelector(D.serit)) || (yer && yer.closest('header')) || ilk.closest('header') || ilk.closest('nav');

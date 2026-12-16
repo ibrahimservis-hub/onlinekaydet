@@ -1,4 +1,4 @@
-(function(){if(document.querySelector('script[src*="ozelgun.js"]'))return;var s=document.createElement('script');s.src='/api/public/ozelgun.js?v=2';s.defer=true;
+(function(){if(document.querySelector('script[src*="ozelgun.js"]'))return;var s=document.createElement('script');s.src='/api/public/ozelgun.js?v=3';s.defer=true;
 s.setAttribute('data-k','site');s.setAttribute('data-logo','.uw-logo img, header a.logo img, a.logo img');document.head.appendChild(s)})();
 (function(){
 var els=document.querySelectorAll('[data-kamp]');if(!els.length)return;
