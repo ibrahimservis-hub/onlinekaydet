@@ -8,11 +8,51 @@
   var q = ''; try { q = new URLSearchParams(location.search).get('ozelgun') || '' } catch (e) {}
   var AZ = false; try { AZ = matchMedia('(prefers-reduced-motion: reduce)').matches } catch (e) {}
   function hazir(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f() }
+  window.okEfekt = efekt;
+  (window.__okEfektQ || []).forEach(function (x) { hazir(function () { efekt(x) }) }); window.__okEfektQ = [];
   if (!window.fetch) return;
   fetch(B + 'ozel-gun?k=' + K + (q ? '&onizle=' + encodeURIComponent(q) : ''), { credentials: 'omit' })
     .then(function (r) { return r.ok ? r.json() : null })
     .then(function (j) { if (j && j.aktif) hazir(function () { try { kur(j.aktif) } catch (e) {} }) })
     .catch(function () {});
+
+  // sayfa efekti: kar (yavaş yağış, 25 sn), konfeti (bir kez), kalp (uçuşan kalpler, 12 sn). Hareket azaltma açıksa çalışmaz.
+  var fxOn = 0;
+  function efekt(ad) {
+    if (AZ || fxOn || ['kar', 'konfeti', 'kalp'].indexOf(ad) < 0 || !document.body) return; fxOn = 1; css();
+    var c = document.createElement('canvas'); c.className = 'og-fx'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    var g = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, P = [], t0 = performance.now(), son = 0;
+    var SURE = ad === 'kar' ? 25000 : ad === 'kalp' ? 12000 : 6000, RENK = ['#f27a1a', '#00265b', '#d60a17', '#ffc83d', '#2bb673', '#6c5ce7'];
+    function boy() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px' }
+    boy(); addEventListener('resize', boy);
+    function yeni(ilk) {
+      var r = Math.random;
+      if (ad === 'kar') return { x: r() * W, y: ilk ? r() * H : -10, r: 1.2 + r() * 2.6, vy: 0.35 + r() * 0.8, vx: 0, f: r() * 6.28, a: 0.55 + r() * 0.4 };
+      if (ad === 'kalp') return { x: r() * W, y: H + 20 + (ilk ? r() * H * 0.5 : 0), r: 7 + r() * 9, vy: -(0.6 + r() * 0.9), vx: 0, f: r() * 6.28, a: 0.5 + r() * 0.35 };
+      var aci = -Math.PI / 2 + (r() - 0.5) * 1.6, hiz = 7 + r() * 8, sol = r() < 0.5;
+      return { x: sol ? W * 0.15 : W * 0.85, y: H * 0.95, vx: Math.cos(aci) * hiz + (sol ? 2 : -2), vy: Math.sin(aci) * hiz, w: 5 + r() * 6, h: 3 + r() * 4, d: r() * 6.28, dv: (r() - 0.5) * 0.3, k: RENK[(r() * RENK.length) | 0], a: 1 };
+    }
+    var N = ad === 'kar' ? Math.min(120, Math.round(W / 12)) : ad === 'kalp' ? Math.min(26, Math.round(W / 50)) : Math.min(160, Math.round(W / 8));
+    for (var i = 0; i < N; i++) P.push(yeni(true));
+    function kalp(x, y, r) { g.beginPath(); g.moveTo(x, y + r * 0.3); g.bezierCurveTo(x, y - r * 0.3, x - r, y - r * 0.3, x - r, y + r * 0.25); g.bezierCurveTo(x - r, y + r * 0.75, x, y + r, x, y + r * 1.25); g.bezierCurveTo(x, y + r, x + r, y + r * 0.75, x + r, y + r * 0.25); g.bezierCurveTo(x + r, y - r * 0.3, x, y - r * 0.3, x, y + r * 0.3); g.fill() }
+    function kare(now) {
+      var gecen = now - t0, sn = gecen > SURE ? Math.max(0, 1 - (gecen - SURE) / 2500) : 1;
+      if (sn <= 0 || !c.isConnected) { c.remove(); removeEventListener('resize', boy); return }
+      requestAnimationFrame(kare); if (document.hidden || now - son < 30) return; son = now;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        if (ad === 'kar') { p.f += 0.02; p.x += Math.sin(p.f) * 0.4; p.y += p.vy; if (p.y > H + 10) { if (gecen < SURE) P[i] = yeni(false); continue }
+          g.globalAlpha = p.a * sn; g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,38,91,.35)'; g.shadowBlur = 2; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.29); g.fill() }
+        else if (ad === 'kalp') { p.f += 0.025; p.x += Math.sin(p.f) * 0.6; p.y += p.vy; if (p.y < -30) { if (gecen < SURE) P[i] = yeni(false); continue }
+          g.globalAlpha = p.a * sn; g.shadowBlur = 0; g.fillStyle = i % 3 ? '#e8435a' : '#f27a1a'; kalp(p.x, p.y, p.r) }
+        else { p.vy += 0.22; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.d += p.dv; if (p.y > H + 20) continue;
+          g.globalAlpha = sn; g.shadowBlur = 0; g.save(); g.translate(p.x, p.y); g.rotate(p.d); g.fillStyle = p.k; g.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.d * 2)), p.w, p.h * Math.abs(Math.cos(p.d * 2)) + 0.5); g.restore() }
+      }
+      g.globalAlpha = 1;
+    }
+    requestAnimationFrame(kare);
+  }
 
   function css() {
     if (document.getElementById('og-css')) return;
@@ -34,14 +74,19 @@
       '.og-dk .og-a{color:rgba(255,255,255,.78)}.og-dk.og-yas .og-u{color:#fff}.og-dk .og-k{filter:invert(1) brightness(.9)}.og-dk{border-left-color:rgba(255,255,255,.22)}' +
       '@media (max-width:1100px){.og-a{display:none}}' +
       '@media (max-width:600px){.og-t{display:none}.og-b{margin-left:8px;padding-left:8px;gap:6px}}' +
-      '@media (prefers-reduced-motion:reduce){.og-s.bay,.og-bl img{animation:none}}';
+      '.og-dar .og-t{display:none}.og-b.og-dar{margin-left:8px;padding-left:8px}.og-b.og-yok{display:none}' +
+      '.og-e{height:30px;width:30px;display:block;flex:none;animation:og-fl 3.2s ease-in-out infinite}.og-oz .og-u{color:inherit}.og-dk.og-oz .og-u{color:#fff}' +
+      '.og-s.oz{background:linear-gradient(90deg,transparent,currentColor,transparent);opacity:.25}' +
+      '.og-fx{position:fixed;inset:0;pointer-events:none;z-index:2147483000}' +
+      '@media (max-width:600px){.og-e{height:24px;width:24px}}' +
+      '@media (prefers-reduced-motion:reduce){.og-s.bay,.og-bl img,.og-e{animation:none}}';
     document.head.appendChild(s);
   }
 
   function gorunur(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 }
   function logolar() {
-    if (D.logo) return Array.prototype.slice.call(document.querySelectorAll(D.logo));
-    var sec = ['header .logo img', 'header [class*="logo"] img', 'nav [class*="logo"] img', '.navbar-brand img', '[class*="logo"] img',
+    if (D.logo) { var dl = Array.prototype.slice.call(document.querySelectorAll(D.logo)); if (dl.length) return dl }
+    var sec = ['.uw-logo img', 'header .logo img', 'header [class*="logo"] img', 'nav [class*="logo"] img', '.navbar-brand img', '[class*="logo"] img',
       'header a.lg', 'header a[class*="brand"]', 'header a[href="#top"]', 'header a[href="/"]', 'header a[href="./"]', 'header a[href="index.html"]', 'header img', 'header .logo', 'header [class*="logo"]', '.navbar-brand', '[class*="brand"]'];
     for (var i = 0; i < sec.length; i++) {
       var l = document.querySelectorAll(sec[i]);
@@ -110,13 +155,16 @@
     var ilk = L.filter(gorunur)[0] || L[0], mob = window.innerWidth < 600;
     var b = document.createElement('span'); b.className = 'og-b' + (yas ? ' og-yas' : '') + (K === 'site' ? ' og-sk' : '');
     b.setAttribute('role', 'img'); b.setAttribute('aria-label', (a.ust || '') + (a.alt ? ' — ' + a.alt : ''));
-    b.appendChild(bayrakCiz(yas, mob ? 22 : 28));
-    if (a.ek === 'balon') { var bl = document.createElement('span'); bl.className = 'og-bl'; bl.innerHTML = '<img alt="" src="' + B + 'ozelgun/balon.webp">'; b.appendChild(bl) }
+    var oz = a.tip === 'ozel';
+    if (oz) b.classList.add('og-oz');
+    if (!oz || a.ek === 'bayrak') b.appendChild(bayrakCiz(yas, mob ? 22 : 28));
+    if (oz && a.ek && a.ek !== 'bayrak') { var ei = document.createElement('img'); ei.className = 'og-e'; ei.alt = ''; ei.src = B + 'ozelgun/' + a.ek + '.webp'; b.appendChild(ei) }
+    if (a.ek === 'balon' && !oz) { var bl = document.createElement('span'); bl.className = 'og-bl'; bl.innerHTML = '<img alt="" src="' + B + 'ozelgun/balon.webp">'; b.appendChild(bl) }
     if (yas) { var k = document.createElement('img'); k.className = 'og-k'; k.alt = ''; k.src = B + 'ozelgun/kurdele.webp'; b.appendChild(k) }
     var t = document.createElement('span'); t.className = 'og-t';
-    var u = document.createElement('span'); u.className = 'og-u'; u.textContent = a.ust || ''; t.appendChild(u);
+    if (a.ust) { var u = document.createElement('span'); u.className = 'og-u'; u.textContent = a.ust; t.appendChild(u) }
     if (a.alt) { var al = document.createElement('span'); al.className = 'og-a'; al.textContent = a.alt; t.appendChild(al) }
-    b.appendChild(t);
+    if (a.ust || a.alt) b.appendChild(t);
     var yer = D.yer && document.querySelector(D.yer);
     if (yer) {
       var ic = L.filter(function (x) { return yer.contains(x) })[0];
@@ -127,13 +175,25 @@
       if (ap && ap !== hedef && ap.contains(hedef)) hedef = ap;
       hedef.style.flexShrink = '0'; if (ilk.tagName === 'IMG') ilk.style.flexShrink = '0';
       hedef.parentNode.insertBefore(b, hedef.nextSibling);
+      // logo sağ boşluğu "auto" ise (telefon menüsü) boşluk rozete geçer, rozet logonun yanında kalır
+      var kay = function () { hedef.style.marginRight = ''; b.style.marginRight = ''; if (parseFloat(getComputedStyle(hedef).marginRight) > 30) { hedef.style.marginRight = '0'; b.style.marginRight = 'auto' } };
+      kay(); window.addEventListener('resize', kay);
     }
     if (koyu(b.parentNode)) b.classList.add('og-dk');
+    // üst menü taşarsa önce yazı gizlenir, yine taşarsa yalnız ince şerit kalır
+    var sig = function () {
+      var p = b.parentNode; if (!p) return;
+      b.classList.remove('og-dar', 'og-yok');
+      var tasar = function () { if (p.scrollWidth > p.clientWidth + 1) return true; var son = p.lastElementChild; return !!(son && son.getBoundingClientRect().right > document.documentElement.clientWidth + 1) };
+      if (tasar()) { b.classList.add('og-dar'); if (tasar()) b.classList.add('og-yok') }
+    };
+    sig(); window.addEventListener('resize', sig); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sig);
+    if (a.efekt) efekt(a.efekt);
     // üst menünün altında ince şerit (kırmızı + kayan ışık / siyah)
     var hs = (D.serit && document.querySelector(D.serit)) || (yer && yer.closest('header')) || ilk.closest('header') || ilk.closest('nav');
     if (hs && hs.getBoundingClientRect().height < 170 && !hs.querySelector('.og-s')) {
       if (getComputedStyle(hs).position === 'static') hs.style.position = 'relative';
-      var s = document.createElement('div'); s.className = 'og-s ' + (yas ? 'yas' : 'bay'); s.setAttribute('aria-hidden', 'true'); hs.appendChild(s);
+      var s = document.createElement('div'); s.className = 'og-s ' + (yas ? 'yas' : (oz && a.ek !== 'bayrak') ? 'oz' : 'bay'); s.setAttribute('aria-hidden', 'true'); hs.appendChild(s);
     }
   }
 })();

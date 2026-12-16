@@ -916,6 +916,11 @@ def uygula_sayfa(name, html, ayar):
             r = _blok_bul(out, b)
             if r:
                 out = out[:r[0]] + _parca_uygula(out[r[0]:r[1]], b, d) + out[r[1]:]
+    try:                                           # panelden değişen paket fiyatları (sabit fiyat yazıları)
+        import fiyat_pisir
+        out = fiyat_pisir.uygula(out)
+    except Exception:                              # noqa: BLE001
+        pass
     css, gurl = css_ve_font(ayar, name)
     return _css_ekle(out, css, gurl)
 
@@ -984,7 +989,12 @@ def acilista_pisir():
     try:
         _eski_kopyalari_cevir()
         a = ayar_oku()
-        if a.get("bolumler") or a.get("sayfalar") or a.get("genel") or a.get("sira") or _durum():
+        try:
+            import fiyat_pisir
+            fd = fiyat_pisir.degisik()
+        except Exception:                          # noqa: BLE001
+            fd = False
+        if a.get("bolumler") or a.get("sayfalar") or a.get("genel") or a.get("sira") or _durum() or fd:
             return pisir(a)
     except Exception:
         return None
