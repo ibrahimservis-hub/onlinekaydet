@@ -16,6 +16,44 @@
     .then(function (j) { if (j && j.aktif) hazir(function () { try { kur(j.aktif) } catch (e) {} }) })
     .catch(function () {});
 
+  // sayfa efekti: kar (yavaş yağış, 25 sn), konfeti (bir kez), kalp (uçuşan kalpler, 12 sn). Hareket azaltma açıksa çalışmaz.
+  var fxOn = 0;
+  function efekt(ad) {
+    if (AZ || fxOn || ['kar', 'konfeti', 'kalp'].indexOf(ad) < 0 || !document.body) return; fxOn = 1; css();
+    var c = document.createElement('canvas'); c.className = 'og-fx'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    var g = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, P = [], t0 = performance.now(), son = 0;
+    var SURE = ad === 'kar' ? 25000 : ad === 'kalp' ? 12000 : 6000, RENK = ['#f27a1a', '#00265b', '#d60a17', '#ffc83d', '#2bb673', '#6c5ce7'];
+    function boy() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px' }
+    boy(); addEventListener('resize', boy);
+    function yeni(ilk) {
+      var r = Math.random;
+      if (ad === 'kar') return { x: r() * W, y: ilk ? r() * H : -10, r: 1.2 + r() * 2.6, vy: 0.35 + r() * 0.8, vx: 0, f: r() * 6.28, a: 0.55 + r() * 0.4 };
+      if (ad === 'kalp') return { x: r() * W, y: H + 20 + (ilk ? r() * H * 0.5 : 0), r: 7 + r() * 9, vy: -(0.6 + r() * 0.9), vx: 0, f: r() * 6.28, a: 0.5 + r() * 0.35 };
+      var aci = -Math.PI / 2 + (r() - 0.5) * 1.6, hiz = 7 + r() * 8, sol = r() < 0.5;
+      return { x: sol ? W * 0.15 : W * 0.85, y: H * 0.95, vx: Math.cos(aci) * hiz + (sol ? 2 : -2), vy: Math.sin(aci) * hiz, w: 5 + r() * 6, h: 3 + r() * 4, d: r() * 6.28, dv: (r() - 0.5) * 0.3, k: RENK[(r() * RENK.length) | 0], a: 1 };
+    }
+    var N = ad === 'kar' ? Math.min(120, Math.round(W / 12)) : ad === 'kalp' ? Math.min(26, Math.round(W / 50)) : Math.min(160, Math.round(W / 8));
+    for (var i = 0; i < N; i++) P.push(yeni(true));
+    function kalp(x, y, r) { g.beginPath(); g.moveTo(x, y + r * 0.3); g.bezierCurveTo(x, y - r * 0.3, x - r, y - r * 0.3, x - r, y + r * 0.25); g.bezierCurveTo(x - r, y + r * 0.75, x, y + r, x, y + r * 1.25); g.bezierCurveTo(x, y + r, x + r, y + r * 0.75, x + r, y + r * 0.25); g.bezierCurveTo(x + r, y - r * 0.3, x, y - r * 0.3, x, y + r * 0.3); g.fill() }
+    function kare(now) {
+      var gecen = now - t0, sn = gecen > SURE ? Math.max(0, 1 - (gecen - SURE) / 2500) : 1;
+      if (sn <= 0 || !c.isConnected) { c.remove(); removeEventListener('resize', boy); return }
+      requestAnimationFrame(kare); if (document.hidden || now - son < 30) return; son = now;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        if (ad === 'kar') { p.f += 0.02; p.x += Math.sin(p.f) * 0.4; p.y += p.vy; if (p.y > H + 10) { if (gecen < SURE) P[i] = yeni(false); continue }
+          g.globalAlpha = p.a * sn; g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,38,91,.35)'; g.shadowBlur = 2; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.29); g.fill() }
+        else if (ad === 'kalp') { p.f += 0.025; p.x += Math.sin(p.f) * 0.6; p.y += p.vy; if (p.y < -30) { if (gecen < SURE) P[i] = yeni(false); continue }
+          g.globalAlpha = p.a * sn; g.shadowBlur = 0; g.fillStyle = i % 3 ? '#e8435a' : '#f27a1a'; kalp(p.x, p.y, p.r) }
+        else { p.vy += 0.22; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.d += p.dv; if (p.y > H + 20) continue;
+          g.globalAlpha = sn; g.shadowBlur = 0; g.save(); g.translate(p.x, p.y); g.rotate(p.d); g.fillStyle = p.k; g.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.d * 2)), p.w, p.h * Math.abs(Math.cos(p.d * 2)) + 0.5); g.restore() }
+      }
+      g.globalAlpha = 1;
+    }
+    requestAnimationFrame(kare);
+  }
+
   function css() {
     if (document.getElementById('og-css')) return;
     var s = document.createElement('style'); s.id = 'og-css';
@@ -141,6 +179,7 @@
       kay(); window.addEventListener('resize', kay);
     }
     if (koyu(b.parentNode)) b.classList.add('og-dk');
+    if (a.efekt) efekt(a.efekt);
     // üst menünün altında ince şerit (kırmızı + kayan ışık / siyah)
     var hs = (D.serit && document.querySelector(D.serit)) || (yer && yer.closest('header')) || ilk.closest('header') || ilk.closest('nav');
     if (hs && hs.getBoundingClientRect().height < 170 && !hs.querySelector('.og-s')) {
