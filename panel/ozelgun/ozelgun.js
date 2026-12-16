@@ -184,7 +184,16 @@
     var sig = function () {
       var p = b.parentNode; if (!p) return;
       b.classList.remove('og-dar', 'og-yok');
-      var tasar = function () { if (p.scrollWidth > p.clientWidth + 1) return true; var son = p.lastElementChild; return !!(son && son.getBoundingClientRect().right > document.documentElement.clientWidth + 1) };
+      var tasar = function () {
+        // açılır menüler gibi konumlandırılmış öğeler sayılmaz; yalnız satırdaki öğelerin sağ kenarına bakılır
+        var lim = Math.min(p.getBoundingClientRect().right - (parseFloat(getComputedStyle(p).paddingRight) || 0), document.documentElement.clientWidth);
+        for (var i = 0; i < p.children.length; i++) {
+          var c = p.children[i], cs = getComputedStyle(c);
+          if (cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none') continue;
+          if (c.getBoundingClientRect().right > lim + 1) return true;
+        }
+        return false;
+      };
       if (tasar()) { b.classList.add('og-dar'); if (tasar()) b.classList.add('og-yok') }
     };
     sig(); window.addEventListener('resize', sig); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sig);
