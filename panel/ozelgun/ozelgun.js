@@ -75,6 +75,7 @@
       '@media (max-width:1100px){.og-a{display:none}}' +
       '@media (max-width:600px){.og-t{display:none}.og-b{margin-left:8px;padding-left:8px;gap:6px}}' +
       '.og-dar .og-t{display:none}.og-b.og-dar{margin-left:8px;padding-left:8px}.og-b.og-yok{display:none}' +
+      '.og-b.og-an{margin:0 4px 0 0;padding:0 14px 0 0;border-left:0;border-right:1px solid rgba(255,255,255,.22);gap:7px}.og-an .og-u{font-size:13.5px}.og-an .og-a{display:none!important}.og-dk:not(.og-yas):not(.og-oz) .og-u{color:#ff7a7a}' +
       '.og-e{height:30px;width:30px;display:block;flex:none;animation:og-fl 3.2s ease-in-out infinite}.og-oz .og-u{color:inherit}.og-dk.og-oz .og-u{color:#fff}' +
       '.og-s.oz{background:linear-gradient(90deg,transparent,currentColor,transparent);opacity:.25}' +
       '.og-fx{position:fixed;inset:0;pointer-events:none;z-index:2147483000}' +
@@ -181,20 +182,39 @@
     }
     if (koyu(b.parentNode)) b.classList.add('og-dk');
     // üst menü taşarsa önce yazı gizlenir, yine taşarsa yalnız ince şerit kalır
+    // üst menüde yer yoksa önce yazı gizlenir; yine sığmazsa rozet üstteki duyuru şeridine
+    // (sağdaki bağlantıların başına) taşınır; o da yoksa yalnız ince şerit kalır.
+    var evP = b.parentNode, evS = b.nextSibling;
+    var yedek = document.querySelector(D.yedek || '.uw-ann-r');
+    var tasar = function (p) {
+      // açılır menüler gibi konumlandırılmış öğeler sayılmaz; satırdaki öğeler alanın sağına ya da ekran dışına taşıyor mu
+      var pr = p.getBoundingClientRect(), lim = Math.min(pr.right - (parseFloat(getComputedStyle(p).paddingRight) || 0), document.documentElement.clientWidth);
+      var en = 0;
+      for (var i = 0; i < p.children.length; i++) {
+        var c = p.children[i], cs = getComputedStyle(c);
+        if (c === b || cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none') continue;
+        en = Math.max(en, c.getBoundingClientRect().right);
+      }
+      return { en: en, lim: lim };
+    };
+    var taban = null;
     var sig = function () {
-      var p = b.parentNode; if (!p) return;
-      b.classList.remove('og-dar', 'og-yok');
-      var tasar = function () {
-        // açılır menüler gibi konumlandırılmış öğeler sayılmaz; yalnız satırdaki öğelerin sağ kenarına bakılır
-        var lim = Math.min(p.getBoundingClientRect().right - (parseFloat(getComputedStyle(p).paddingRight) || 0), document.documentElement.clientWidth);
-        for (var i = 0; i < p.children.length; i++) {
-          var c = p.children[i], cs = getComputedStyle(c);
-          if (cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none') continue;
-          if (c.getBoundingClientRect().right > lim + 1) return true;
-        }
-        return false;
-      };
-      if (tasar()) { b.classList.add('og-dar'); if (tasar()) b.classList.add('og-yok') }
+      b.classList.remove('og-dar', 'og-yok', 'og-an');
+      if (b.parentNode !== evP) evP.insertBefore(b, evS && evS.parentNode === evP ? evS : null);
+      b.classList.toggle('og-dk', koyu(evP));
+      // rozet yokken satırın sağ kenarı (menü zaten iç boşluğa taşıyorsa onu esas al)
+      b.style.display = 'none'; var t0 = tasar(evP); b.style.display = '';
+      var izin = Math.max(t0.lim, t0.en) + 1;
+      var tas = function () { return tasar(evP).en > izin };
+      if (!tas()) return;
+      b.classList.add('og-dar'); if (!tas()) return;
+      if (yedek && yedek.offsetWidth > 0) {
+        b.classList.remove('og-dar'); b.classList.add('og-an');
+        yedek.insertBefore(b, yedek.firstChild);
+        b.classList.toggle('og-dk', koyu(yedek));
+        return;
+      }
+      b.classList.add('og-yok');
     };
     sig(); window.addEventListener('resize', sig); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sig);
     if (a.efekt) efekt(a.efekt);
