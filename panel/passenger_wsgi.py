@@ -296,6 +296,16 @@ def _boot():
             threading.Thread(target=_kanonik, name="panel-kanonik", daemon=True).start()
         except Exception:                       # noqa: BLE001
             pass
+        try:                                    # yönetimden düzenlenen ana site bölümleri: yeni sürüm yayınlanınca sayfalara yeniden uygula
+            def _anasite():
+                try:
+                    import anasite_bolum as _ab
+                    _progress("ana site bolumleri: %s" % _ab.acilista_pisir())
+                except Exception as _e:         # noqa: BLE001
+                    _progress("ana site bolumleri hatasi: %s" % _e)
+            threading.Thread(target=_anasite, name="panel-anasite", daemon=True).start()
+        except Exception:                       # noqa: BLE001
+            pass
         _loop = asyncio.new_event_loop()
         ready = threading.Event()
         box = {}

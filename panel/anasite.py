@@ -166,55 +166,37 @@ def apply(html, edits):
 def register(api_router, db, deps):
     require_admin = deps["require_admin"]
 
+    import anasite_bolum as _ab                     # bölüm bölüm düzenleyici (sayfa yolları burada)
+    _ab.register(api_router, db, deps)
+
     @api_router.get("/admin/anasite/sayfalar")
     async def sayfalar(_: dict = Depends(require_admin)):
-        d, o = site_dir(), ovr_dir()
+        _yalniz_platform()
+        d = site_dir()
+        duz = set((_ab.ayar_oku().get("sayfalar") or {}).keys())
         out = []
         for f in sorted(os.listdir(d)):
-            if f.endswith(".html") and NAME.match(f):
+            if f.endswith(".html") and NAME.match(f) and f != "index.html":
                 t = ""
                 try:
                     m = re.search(r"<title>(.*?)</title>", open(os.path.join(d, f), encoding="utf-8").read(6000), re.S)
                     t = m.group(1).strip() if m else ""
                 except Exception:
                     pass
-                out.append({"name": f, "title": t, "edited": os.path.isfile(os.path.join(o, f))})
+                out.append({"name": f, "title": t, "edited": f in duz})
         return {"pages": out}
-
-    @api_router.get("/admin/anasite/sayfa")
-    async def sayfa(name: str, _: dict = Depends(require_admin)):
-        h, ed = _read(name)
-        return {"name": name, "edited": ed, "items": items(h)}
-
-    @api_router.put("/admin/anasite/sayfa")
-    async def sayfa_kaydet(payload: dict, _: dict = Depends(require_admin)):
-        _yalniz_platform()
-        name = str(payload.get("name") or "")
-        h, _e = _read(name)
-        out = apply(h, payload.get("edits") or {})
-        with open(os.path.join(ovr_dir(), name), "w", encoding="utf-8") as f:
-            f.write(out)
-        return {"ok": True}
-
-    @api_router.delete("/admin/anasite/sayfa")
-    async def sayfa_sifirla(name: str, _: dict = Depends(require_admin)):
-        _yalniz_platform()
-        _read(name, ovr=False)
-        fp = os.path.join(ovr_dir(), name)
-        if os.path.isfile(fp):
-            os.remove(fp)
-        return {"ok": True}
 
     @api_router.post("/admin/anasite/gorsel")
     async def gorsel(payload: dict, _: dict = Depends(require_admin)):
         _yalniz_platform()
-        m = re.match(r"^data:image/(png|jpeg|webp|gif|svg\+xml);base64,(.+)$", str(payload.get("data") or ""), re.S)
-        if not m:
-            raise HTTPException(400, "PNG, JPG, WEBP, GIF veya SVG yükleyin")
-        raw = base64.b64decode(m.group(2))
-        if len(raw) > 4_000_000:
-            raise HTTPException(400, "Görsel 4 MB'ı geçmesin")
-        ext = {"jpeg": "jpg", "svg+xml": "svg"}.get(m.group(1), m.group(1))
+        m = re.match(r"^data:(image|video)/(png|jpeg|webp|gif|svg\+xml|avif|mp4|webm);base64,(.+)$", str(payload.get("data") or ""), re.S)
+        if not m or (m.group(1) == "video") != (m.group(2) in ("mp4", "webm")):
+            raise HTTPException(400, "PNG, JPG, WEBP, AVIF, GIF, SVG görsel ya da MP4, WEBM video yükleyin")
+        raw = base64.b64decode(m.group(3))
+        sinir = 30_000_000 if m.group(1) == "video" else 6_000_000
+        if len(raw) > sinir:
+            raise HTTPException(400, "Video 30 MB'ı geçmesin" if m.group(1) == "video" else "Görsel 6 MB'ı geçmesin")
+        ext = {"jpeg": "jpg", "svg+xml": "svg"}.get(m.group(2), m.group(2))
         fn = hashlib.sha1(raw).hexdigest()[:14] + "." + ext
         with open(os.path.join(ovr_dir(), "img", fn), "wb") as f:
             f.write(raw)
