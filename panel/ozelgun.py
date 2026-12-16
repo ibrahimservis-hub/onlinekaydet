@@ -197,7 +197,7 @@ def register(api_router, db, deps):
     @api_router.get("/public/ozelgun.js")
     async def p_js():
         return FileResponse(os.path.join(VARLIK, "ozelgun.js"), media_type="application/javascript",
-                            headers={"Cache-Control": "public, max-age=3600"})
+                            headers={"Cache-Control": "public, max-age=900"})
 
     @api_router.get("/public/ozelgun/{ad}")
     async def p_varlik(ad: str):
