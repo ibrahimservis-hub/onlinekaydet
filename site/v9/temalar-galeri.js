@@ -42,7 +42,7 @@ function suz(){
 function kart(t){
  var u='/tema-onizleme/'+t.s+'.html',sk=esc(SEK[t.k]||t.k),ad=esc(t.a);
  return '<article class="tg-k"><a class="on" href="'+u+'" target="_blank" rel="noopener" data-onizle="'+t.s+'" aria-label="'+ad+' temasını önizle">'+
-  '<img src="/api/public/tema-thumb/'+t.s+'" width="520" height="325" alt="'+ad+' teması, '+sk+'" loading="lazy" decoding="async">'+
+  '<img src="'+(t.x?'/api/public/tema-thumb/'+t.s:'/v9/tt/'+t.s+'.webp')+'" width="520" height="325" alt="'+ad+' teması, '+sk+'" loading="lazy" decoding="async"'+(t.x?'':' onerror="this.onerror=null;this.src=\'/api/public/tema-thumb/'+t.s+'\'"')+'>'+
   (t.y?'<span class="tg-roz">Yeni</span>':'')+'<span class="ust">'+IKON.goz+'Önizle</span></a>'+
   '<div class="yz"><div><h3>'+ad+'</h3><p>'+sk+'</p></div><a href="'+u+'" target="_blank" rel="noopener" aria-label="'+ad+' temasını yeni sekmede aç" title="Yeni sekmede aç">'+IKON.yeni+'</a></div></article>'}
 var son=[];
@@ -83,7 +83,7 @@ function canliKatalog(){
  fetch('/api/public/tema-katalog',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(d){
   if(!d||!d.temalar)return;var var_={};T.forEach(function(t){var_[t.s]=1});
   var bugun=new Date().toISOString().slice(0,10),ek=0;
-  d.temalar.forEach(function(x){if(!x||!x.s||var_[x.s]||!/^[a-z0-9-]{3,60}$/.test(x.s))return;if(x.k&&!SEK[x.k]&&x.ka)SEK[x.k]=x.ka;T.push({s:x.s,a:String(x.a||x.s),k:x.k||'',t:x.t||bugun});ek++});
+  d.temalar.forEach(function(x){if(!x||!x.s||var_[x.s]||!/^[a-z0-9-]{3,60}$/.test(x.s))return;if(x.k&&!SEK[x.k]&&x.ka)SEK[x.k]=x.ka;T.push({s:x.s,a:String(x.a||x.s),k:x.k||'',t:x.t||bugun,x:1});ek++});
   if(ek){hazirla();hepsi()}
  }).catch(function(){})}
 

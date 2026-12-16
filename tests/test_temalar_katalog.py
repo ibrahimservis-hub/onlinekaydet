@@ -14,6 +14,8 @@ aile = {k for a in veri["aile"] for k in a[2]}
 assert all(t["k"] in aile for t in veri["temalar"]), "gruba girmemiş sektör"
 resimsiz = [t["slug"] for t in temalar if not os.path.isfile(os.path.join(KOK, "panel", "tema_thumb", t["slug"] + ".webp"))]
 assert not resimsiz, "küçük resmi olmayan temalar: %s" % resimsiz[:20]
+sitede_yok = [s for s in sayfa if not os.path.isfile(os.path.join(KOK, "site", "v9", "tt", s + ".webp"))]
+assert not sitede_yok, "site/v9/tt içinde küçük resmi olmayan temalar (sayfa_temalar.py çalıştırın): %s" % sitede_yok[:20]
 for src in re.findall(r'src="(/v9/img/tema-[^"]+)"', h):
     assert os.path.isfile(os.path.join(KOK, "site", src.lstrip("/"))), src
 assert "<title>Hazır Web Sitesi Temaları | OnlineKaydet</title>" in h

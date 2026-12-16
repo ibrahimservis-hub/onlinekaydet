@@ -19,7 +19,7 @@ import sys
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SAYFA = os.path.join(KOK, "site", "temalar.html")
 TEMALAR = os.path.join(KOK, "panel", "themes.json")
-SURUM = "1"
+SURUM = "2"
 YENI_ESIK = "2026-11-20"           # bu tarihten sonra eklenen ya da yenilenen temalar "Yeni" rozeti alır
 
 SEKTOR = {
@@ -237,6 +237,23 @@ def harita():
         open(p, "w", encoding="utf-8").write(x2)
 
 
+def kucuk_resimler(liste):
+    """Panel küçük resimlerini satış sitesine kopyalar (site/v9/tt): sayfa, panel sunucusunun durumundan bağımsız açılsın."""
+    import shutil
+    kaynak = os.path.join(KOK, "panel", "tema_thumb")
+    hedef = os.path.join(KOK, "site", "v9", "tt")
+    os.makedirs(hedef, exist_ok=True)
+    istenen = {t["s"] + ".webp" for t in liste}
+    for f in istenen:
+        k, h = os.path.join(kaynak, f), os.path.join(hedef, f)
+        if os.path.isfile(k) and (not os.path.isfile(h) or open(k, "rb").read() != open(h, "rb").read()):
+            shutil.copyfile(k, h)
+    for f in os.listdir(hedef):
+        if f not in istenen:
+            os.remove(os.path.join(hedef, f))
+
+
 if __name__ == "__main__":
     h, liste = uret()
+    kucuk_resimler(liste)
     print("temalar.html yazıldı: %d tema, %d bayt" % (len(liste), len(h)))
