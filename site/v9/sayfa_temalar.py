@@ -57,8 +57,8 @@ AILE = [
 VITRIN = [
     ("r01-taze-market", "Reyonlar, haftanın indirimleri, sepet ve kapıya teslim saati tek sayfada."),
     ("r02-lale-cicekci", ""), ("r03-tarcin-pastane", ""),
-    ("n36-lux-eticaret", ""), ("n31-neon-eticaret", ""), ("k7-butik-giyim", ""), ("k10-mobilya-forma", ""),
-    ("n33-cine-eticaret", ""), ("k8-butik-giyim-koyu", ""),
+    ("c01-makas", ""), ("c08-sofra", ""), ("c10-gulus", ""), ("c04-pati", ""),
+    ("n36-lux-eticaret", ""), ("k7-butik-giyim", ""),
 ]
 HIZLI = ["Kuaför", "Kombi", "Pastane", "Diş kliniği", "Avukat", "Oto servis", "Market"]
 
@@ -157,7 +157,7 @@ def main_html(liste):
 </div></section>
 
 <section class="tg-yeni" id="yeni"><div class="w">
- <div class="tg-bas"><div><p class="et">Son eklenenler</p><h2>En yeni temalar, gerçek ekran görüntüleriyle</h2></div><p>Market, çiçekçi, pastane, butik ve mobilya mağazaları için hazırladığımız son temalar. Her kartta temanın kendisini canlı açabilirsiniz.</p></div>
+ <div class="tg-bas"><div><p class="et">Son eklenenler</p><h2>En yeni temalar, gerçek ekran görüntüleriyle</h2></div><p>Market, pastane, berber, restoran, diş kliniği ve veteriner için hazırladığımız son temalar. Her kartta temanın kendisini canlı açabilirsiniz.</p></div>
  <div class="tg-vit">{vitrin_html(by)}</div>
  <div class="tg-tum"><a class="btn bos" href="#temalar" data-tg-yeni>Yeni eklenen {n_yeni} temanın hepsi</a></div>
 </div></section>
