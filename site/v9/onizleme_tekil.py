@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Statik tema önizlemelerine (site/tema-onizleme/**.html) çift alt çubuk / çift menü temizleyicisini ekler.
+"""Statik tema önizlemelerine (site/tema-onizleme/**.html) çift alt çubuk / çift menü temizleyicisini ekler
+ve kanıtlanamayan rakamları (canlı durum kartı, puan, yıl deneyimi) uygulamadaki gibi kaldırır.
 
 Uygulama üzerinden açılan önizlemelerde ve firma sitelerinde bu iş panel/themefix.py içinde yapılır;
 statik dosyalar oradan geçmediği için aynı betik dosyalara yazılır. Tekrar çalıştırmak bir şey değiştirmez.
@@ -17,7 +18,7 @@ def main():
     n = 0
     for f in sorted(glob.glob(os.path.join(KOK, "site", "tema-onizleme", "**", "*.html"), recursive=True)):
         h = open(f, encoding="utf-8").read()
-        y = themefix.dedup(h)
+        y = themefix.dedup(themefix.clean_claims(h))
         if y != h:
             open(f, "w", encoding="utf-8").write(y)
             n += 1
