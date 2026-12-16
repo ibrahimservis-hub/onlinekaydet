@@ -58,6 +58,7 @@ VITRIN = [
     ("r01-taze-market", "Reyonlar, haftanın indirimleri, sepet ve kapıya teslim saati tek sayfada."),
     ("r02-lale-cicekci", ""), ("r03-tarcin-pastane", ""),
     ("n36-lux-eticaret", ""), ("n31-neon-eticaret", ""), ("k7-butik-giyim", ""), ("k10-mobilya-forma", ""),
+    ("n33-cine-eticaret", ""), ("k8-butik-giyim-koyu", ""),
 ]
 HIZLI = ["Kuaför", "Kombi", "Pastane", "Diş kliniği", "Avukat", "Oto servis", "Market"]
 

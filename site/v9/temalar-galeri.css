@@ -63,7 +63,7 @@
 .tg-tum{margin-top:28px;display:flex;justify-content:center}
 
 /* Katalog */
-.tg-kat{padding:84px 0 72px}
+.tg .tg-kat{padding:84px 0 72px;background:#fff}
 .tg-arac{position:sticky;top:var(--ust-h,76px);z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--tg-cz);border-radius:12px;padding:12px;margin-bottom:22px;box-shadow:0 14px 30px -26px rgba(11,31,58,.5)}
 .tg-sat{display:flex;gap:10px;align-items:center}
 .tg-sat .tg-ara{margin:0;max-width:none;flex:1;box-shadow:none;padding:4px}
@@ -103,7 +103,7 @@
 .tg-nosc a{color:var(--tg-lac)}
 
 /* Her temada gelenler */
-.tg-hazir{padding:0 0 84px}
+.tg .tg-hazir{padding:0 0 84px;background:#fff}
 .tg-hz{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--tg-cz);border-radius:12px;overflow:hidden;background:#fff}
 .tg-hz>div{padding:26px 24px;border-left:1px solid var(--tg-cz)}
 .tg-hz>div:first-child{border-left:0}
@@ -155,8 +155,8 @@ html.tg-acik{overflow:hidden}
  .tg-sec{flex:1;max-width:none}
 }
 @media (max-width:640px){
- .tg-yeni,.tg-kat{padding:56px 0}
- .tg-hazir{padding-bottom:56px}
+ .tg .tg-yeni,.tg .tg-kat{padding:56px 0}
+ .tg .tg-hazir{padding-bottom:56px}
  .tg-ara button{padding:0 14px}
  .tg-say{gap:20px}
  .tg-say b{font-size:24px}
