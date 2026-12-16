@@ -451,7 +451,9 @@ def apply_profile(raw, th, ctx):
     h = re.sub(r"©\s*\d{4}\s[^<]*?·\s*Bu site OnlineKaydet ile yayınlanır", '<a href="https://onlinekaydet.com" target="_blank" rel="noopener" style="color:inherit">Bu site OnlineKaydet ile yayınlanır</a>', h)
     name = ctx["name"]
     if th and th.get("name") and name:
-        h = h.replace(th["name"], E(name))
+        name = _h.unescape(name)          # themes.json'da "&amp;" gibi kaçışlı ad iki kez kaçışlanmasın
+        for v in {th["name"], E(_h.unescape(th["name"]))}:
+            h = h.replace(v, E(name))
     d = phone10(ctx["tel"])
     w = phone10(ctx["p"].get("whatsapp")) or d
     if w:
