@@ -66,6 +66,40 @@ def clean_claims(h: str) -> str:
     return h
 
 
+# ---- çift mobil alt çubuk / çift menü düğmesi
+# Ortak mobil katman (themes/mobil_katman.py) bazı temalara, temanın kendi alt çubuğu ve menü düğmesi varken de eklenmiş.
+# Telefonda temanın kendi çubuğu ya da menü düğmesi görünüyorsa ortak katmanınki kaldırılır; tema tasarımına uygun olan kalır.
+DEDUP_JS = r"""<script id="okdedup">(function(){var done={};
+function vis(e){if(!e.getClientRects().length)return false;var s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05}
+function bar(){var mb=document.querySelector('nav.mb2[aria-label="Hızlı iletişim"]');if(!mb){done.b=1;return}
+var W=innerWidth,H=innerHeight,all=document.body.getElementsByTagName('*');
+for(var i=0;i<all.length;i++){var e=all[i];if(mb.contains(e)||e.contains(mb))continue;var s=getComputedStyle(e);
+if(s.position!=='fixed'||s.display==='none'||s.visibility==='hidden')continue;
+if(e.closest('#mmo,#okpop,#pdm,.ann,#pre,[role=dialog]')||/cook|cerez|kvkk|consent/i.test(e.id+' '+(typeof e.className==='string'?e.className:'')))continue;
+var r=e.getBoundingClientRect(),b=parseFloat(s.bottom);if(r.width<W*.5||r.height<28||r.height>H*.4||!(b>=-2&&b<=40))continue;
+mb.remove();var st=document.getElementById('mb2-bar');if(st&&st.tagName==='STYLE'&&!document.querySelector('.mb2'))st.remove();done.b=1;return}}
+function menu(){var mm=document.getElementById('mmb');if(!mm){done.m=1;return}
+var c=document.querySelectorAll('button,[role=button],a[aria-expanded],[aria-controls]');
+for(var j=0;j<c.length;j++){var x=c[j];if(x===mm||x.closest('#mmo,#okpop,#pdm'))continue;
+var l=(x.getAttribute('aria-label')||'')+' '+(typeof x.className==='string'?x.className:'');
+if(!(/men[üu]|burger|hamb/i.test(l)||/(^|\s)(hm|tg|toggle|mnb|nvb)(\s|$)/.test(l)||x.hasAttribute('aria-expanded'))||!vis(x))continue;
+var r=x.getBoundingClientRect();if(r.top>130||r.height>90||r.width>160)continue;
+mm.remove();var o=document.getElementById('mmo');if(o)o.remove();done.m=1;return}}
+function chk(){if(innerWidth>900)return;if(!done.b)bar();if(!done.m)menu()}
+chk();addEventListener('load',function(){chk();setTimeout(chk,1200);setTimeout(chk,3500)});
+var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(chk,250)})})();</script>"""
+
+
+def dedup(h: str) -> str:
+    """Çift alt çubuk / çift menü düğmesi temizleyicisini ekler (yalnız ortak mobil katman varsa; tekrar eklemez)."""
+    if not h or 'id="okdedup"' in h or "</body>" not in h:
+        return h
+    if 'aria-label="Hızlı iletişim"' not in h and 'id="mm-js"' not in h:
+        return h
+    i = h.rfind("</body>")
+    return h[:i] + DEDUP_JS + h[i:]
+
+
 def fix(h: str) -> str:
     if not h or MARK in h or "</body>" not in h:
         return h
@@ -79,4 +113,5 @@ def fix(h: str) -> str:
         pass
     h = h.replace("</head>", CSS + POP_CSS + "</head>", 1) if "</head>" in h else h
     i = h.rfind("</body>")
-    return h[:i] + MARK + JS + (POP_JS if 'id="randevu"' in h else "") + h[i:]
+    h = h[:i] + MARK + JS + (POP_JS if 'id="randevu"' in h else "") + h[i:]
+    return dedup(h)
