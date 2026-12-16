@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var $=function(i){return document.getElementById(i)},API="/api/public/satin-al/";
-var D=null,busy=false,q=new URLSearchParams(location.search);
+var D=null,busy=false,q=new URLSearchParams(location.search),KUP="",KF=null,KB=0;
 function tl(n){n=Number(n)||0;return n.toLocaleString("tr-TR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" ₺"}
 function hata(m){var e=$("err");e.textContent=m||"";e.classList.toggle("on",!!m)}
 function js(u,o){return fetch(u,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var d=j&&j.detail;throw new Error(typeof d==="string"?d:(Array.isArray(d)?"Formu kontrol edin":"İstek tamamlanamadı"))}return j})})}
@@ -11,12 +11,18 @@ function yontem(){var c=document.querySelector('input[name=yontem]:checked');ret
 function bul(id){for(var i=0;i<D.paketler.length;i++)if(D.paketler[i].id===id)return D.paketler[i]}
 function ozet(){
   var p=bul(paket());if(!p)return;var f=p[sure()];
+  if(KUP){if(KF&&KF.paket===paket()&&KF.sure===sure())f=KF;else if(!KB)kupon(1)}
+  var oi=$("oind");if(oi){oi.hidden=!f.indirim_oran;if(f.indirim_oran){$("oindl").textContent="İndirim %"+f.indirim_oran+(f.kupon?" ("+f.kupon+")":f.kampanya_ad?" · "+f.kampanya_ad:"");$("oindt").textContent="−"+tl(f.indirim_tutar)}}
   var SA={alti_ay:"6 aylık",yillik:"yıllık",iki_yil:"2 yıllık"},SB={alti_ay:" /6 ay",yillik:" /yıl",iki_yil:" /2 yıl"};$("o1").textContent=p.name+" · "+SA[sure()];$("o2").textContent=tl(f.matrah);
   $("okd").textContent="KDV %"+f.kdv_oran;$("o3").textContent=tl(f.kdv);$("o4").textContent=tl(f.toplam);$("ob").textContent=tl(f.toplam);
   var hg=D.hediye&&D.hediye.gun?Math.round(D.hediye.gun/365):0,hi=$("hedi");if(hi){hi.textContent=hg?"+"+hg+" yıl hediye":"";hi.style.display=hg?"":"none"}
   var ka=D.ucretsiz_ay||0,yh=!!q.get("h");$("o5").textContent=sure()==="alti_ay"?(yh?"Ücretsiz kullanım sürenizin üstüne 6 ay eklenir. Kurulum ücreti yok.":"Kampanya: ilk "+ka+" ay ücretsiz, bu ödeme sonraki 6 ayı karşılar; toplam "+(ka+6)+" ay. Kurulum ücreti yok."):(ka&&!yh?"İlk "+ka+" ay ücretsiz eklenir. ":"")+(sure()==="yillik"?"12 ay kullanım. Aylık "+tl(f.toplam/12)+"'ye denk gelir (KDV dahil).":(hg?D.hediye.ad+" kampanyası: 2 yıl ödersiniz, "+(2+hg)+" yıl kullanırsınız. Aylık "+tl(f.toplam/(24+12*hg))+"'ye denk gelir (KDV dahil).":"24 ay kullanım. Aylık "+tl(f.toplam/24)+"'ye denk gelir (KDV dahil)."));
   var l=document.querySelectorAll("#pk label");for(var i=0;i<l.length;i++){var pp=bul(l[i].getAttribute("for").slice(3));l[i].querySelector("em").textContent=tl(pp[sure()].toplam)+SB[sure()]}
 }
+function kupon(sessiz){var k=($("kupk").value||KUP).trim().toUpperCase(),m=$("kupm");if(!k){KUP="";KF=null;m.textContent="";ozet();return}
+  KB=1;if(!sessiz){m.className="";m.textContent="Kontrol ediliyor…"}
+  js(API+"kupon",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kod:k,paket:paket(),sure:sure()})}).then(function(j){KB=0;KUP=k;KF=j.fiyat;m.className="ok";m.textContent="Kupon uygulandı: %"+j.fiyat.indirim_oran+" indirim";ozet()})
+  .catch(function(x){KB=0;KF=null;KUP="";m.className="no";m.textContent=x.message;ozet()})}
 function ciz(){
   var pk=$("pk");pk.textContent="";
   var on=bul(q.get("paket"))?q.get("paket"):(bul("profesyonel")?"profesyonel":D.paketler[0].id);
@@ -53,7 +59,7 @@ function kilit(b){busy=b;$("go").disabled=$("go2").disabled=b;$("go").textConten
 function gonder(e){
   e.preventDefault();if(busy)return;hata("");if(!dogru()){hata("Kırmızı işaretli alanları düzeltin.");return}
   var v=function(n){return(document.querySelector('[name="'+n+'"]').value||"").trim()};
-  var g={ad:v("ad"),firma:v("firma"),email:v("email"),telefon:v("telefon"),vergi_no:v("vergi_no"),vergi_dairesi:v("vergi_dairesi"),adres:v("adres"),il:v("il"),sektor:v("sektor"),paket:paket(),sure:sure(),kabul:true};if(q.get("h"))g.h=q.get("h");
+  var g={ad:v("ad"),firma:v("firma"),email:v("email"),telefon:v("telefon"),vergi_no:v("vergi_no"),vergi_dairesi:v("vergi_dairesi"),adres:v("adres"),il:v("il"),sektor:v("sektor"),paket:paket(),sure:sure(),kabul:true};if(KUP&&KF)g.kupon=KUP;if(q.get("h"))g.h=q.get("h");
   var ym=yontem();kilit(true);$("s3").className="on";
   js(API+"siparis",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(g)}).then(function(o){
     $("yen").classList.toggle("on",o.tur==="yenileme");
@@ -79,4 +85,5 @@ function havale(r,o,son){
 js(API+"paketler").then(function(d){if(!d.paketler||!d.paketler.length)throw new Error("Satışa açık paket yok");D=d;ciz()}).catch(function(x){$("yuk").innerHTML="";var s=document.createElement("span");s.textContent="Paketler şu an yüklenemedi. Lütfen sayfayı yenileyin ya da ";var a=document.createElement("a");a.href="/iletisim.html";a.textContent="bize yazın";$("yuk").appendChild(s);$("yuk").appendChild(a);$("yuk").append(".")});
 document.querySelectorAll('input[name=sure]').forEach(function(i){i.addEventListener("change",ozet)});
 $("sf").addEventListener("submit",gonder);
+var kb=$("kupb");if(kb){kb.addEventListener("click",function(){kupon()});$("kupk").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();kupon()}});if(q.get("kupon")){$("kupk").value=q.get("kupon");KUP=q.get("kupon").trim().toUpperCase();$("kup").open=true}}
 })();

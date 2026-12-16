@@ -239,7 +239,14 @@ def register(api_router, db, deps):
     @api_router.get("/admin/packages")
     async def packages_list(me: dict = Depends(require_admin)):
         need_main()
-        return {"packages": await packages_get(), "modules": MODULES, "soon": SOON}
+        pk = {}
+        for k, v in (await packages_get()).items():        # eski kayıtlarda olmayan alanlar varsayılandan dolsun
+            d = DEFAULT_PACKAGES.get(k, {})
+            price = float(v.get("price") or 0)
+            pk[k] = {**v, "tagline": v.get("tagline") or d.get("tagline") or "", "features": v.get("features") or d.get("features") or [],
+                     "yearly": float(v.get("yearly") or 0) or float(d.get("yearly") or 0) or price * 12,
+                     "rozet": v.get("rozet") or "", "gizli": bool(v.get("gizli"))}
+        return {"packages": pk, "modules": MODULES, "soon": SOON}
 
     @api_router.put("/admin/packages")
     async def packages_save(body: dict, me: dict = Depends(require_admin)):
@@ -251,11 +258,20 @@ def register(api_router, db, deps):
             feats = [" ".join(str(x).split())[:90] for x in (v.get("features") or []) if str(x).strip()][:12]
             items[k] = {"name": str(v.get("name") or k)[:40], "price": float(v.get("price") or 0), "yearly": float(v.get("yearly") or 0),
                         "tagline": " ".join(str(v.get("tagline") or "").split())[:140], "features": feats,
+                        "rozet": " ".join(str(v.get("rozet") or "").split())[:30], "gizli": bool(v.get("gizli")),
                         "modules": list(ALL_MODS) if k == "kurumsal" else clean_modules(v.get("modules"))}
         if not items:
             raise HTTPException(status_code=400, detail="En az bir paket olmalı")
+        if all(v["gizli"] or v["price"] <= 0 for v in items.values()):
+            raise HTTPException(status_code=400, detail="Sitede en az bir satılık paket görünmeli")
         await db.main().app_settings.update_one({"_id": "packages"}, {"$set": {"items": items}}, upsert=True)
-        return {"packages": items}
+        sonuc = {"packages": items}
+        try:                                               # sitedeki sabit fiyat yazılarını yeni fiyatlarla yeniden pişir
+            import fiyat_pisir
+            sonuc["site"] = await fiyat_pisir.yenile(db, items)
+        except Exception as e:                             # noqa: BLE001
+            sonuc["site"] = {"hata": str(e)[:200]}
+        return sonuc
 
     @api_router.get("/public/packages")
     async def packages_public():
@@ -264,7 +280,9 @@ def register(api_router, db, deps):
         for k, v in (await packages_get()).items():
             d = DEFAULT_PACKAGES.get(k, {})
             price = float(v.get("price") or 0)
-            out.append({"id": k, "name": v.get("name") or k, "price": price,
+            if v.get("gizli"):
+                continue
+            out.append({"id": k, "name": v.get("name") or k, "price": price, "rozet": v.get("rozet") or "",
                         "yearly": float(v.get("yearly") or 0) or (price * 10 if price else 0),
                         "tagline": v.get("tagline") or d.get("tagline") or "", "features": v.get("features") or d.get("features") or [],
                         "modules": len(v.get("modules") or [])})

@@ -40,6 +40,7 @@ DURUMLAR = {"odeme_bekliyor": "Ödeme bekliyor", "havale_bekliyor": "Havale bekl
 AYAR0 = {"kdv": 20.0, "seri": "OK", "unvan": "", "vkn": "", "vergi_dairesi": "", "adres": "", "eposta": "",
          "site_url": "https://onlinekaydet.com", "deneme_gun": 0}
 _RATE = {}
+_KRATE = {}
 
 
 def _now():
@@ -207,7 +208,7 @@ def register(api_router, db, deps):
         import firms
         return await firms.API["packages"]()
 
-    async def fiyat(paket, sure, a=None):
+    async def fiyat(paket, sure, a=None, kupon=""):
         a = a or await ayar()
         pk = (await paketler()).get(paket)
         if not pk or float(pk.get("price") or 0) <= 0:
@@ -225,11 +226,20 @@ def register(api_router, db, deps):
                 gun += hd["gun"]
         oran = float(a["kdv"])
         # Paket fiyatları KDV DAHİL girilir (sitede yazan tutar = ödenecek tutar); matrah ve KDV içinden ayrılır
-        toplam = matrah
+        liste = matrah
+        ind = await site_kampanya.indirim(db, paket, sure, kupon) if sure != "aylik" else None
+        if ind and ind.get("hata"):
+            raise HTTPException(422, ind["hata"])
+        toplam = para(liste * (100 - ind["oran"]) / 100) if ind else liste
         matrah = para(toplam / (1 + oran / 100))
         kdv = para(toplam - matrah)
-        return {"paket": paket, "paket_ad": pk.get("name") or paket, "sure": sure, "gun": gun, "hediye_gun": hd["gun"] if hd else 0, "hediye_ad": hd["ad"] if hd else "",
-                "matrah": matrah, "kdv_oran": oran, "kdv": kdv, "toplam": para(toplam), "aylik": aylik, "yillik": para(yillik), "kamp_ay": kamp_ay}
+        out = {"paket": paket, "paket_ad": pk.get("name") or paket, "sure": sure, "gun": gun, "hediye_gun": hd["gun"] if hd else 0, "hediye_ad": hd["ad"] if hd else "",
+               "matrah": matrah, "kdv_oran": oran, "kdv": kdv, "toplam": para(toplam), "aylik": aylik, "yillik": para(yillik), "kamp_ay": kamp_ay,
+               "liste_toplam": para(liste)}
+        if ind:
+            out.update({"indirim_oran": ind["oran"], "indirim_tutar": para(liste - toplam), "kampanya_id": ind["kampanya_id"],
+                        "kampanya_ad": ind["ad"], "kupon": ind["kupon"]})
+        return out
 
     async def yontemler():
         import baglanti
@@ -255,12 +265,33 @@ def register(api_router, db, deps):
         for k, v in (await paketler()).items():
             if float(v.get("price") or 0) <= 0:
                 continue
+            if v.get("gizli"):
+                continue
             out.append({"id": k, "name": v.get("name") or k, "modules": len(v.get("modules") or []), "tagline": v.get("tagline") or "",
+                        "rozet": v.get("rozet") or "", "features": (v.get("features") or [])[:12],
                         "aylik": await fiyat(k, "aylik", a), "alti_ay": await fiyat(k, "alti_ay", a), "yillik": await fiyat(k, "yillik", a), "iki_yil": await fiyat(k, "iki_yil", a)})
         import sektor
         import site_kampanya
-        return {"paketler": out, "kdv": a["kdv"], "hediye": await site_kampanya.hediye(db), "ucretsiz_ay": await site_kampanya.ucretsiz_ay(db), "yontemler": await yontemler(),
+        kmp = next((x["yillik"] for x in out if x["yillik"].get("indirim_oran")), None)
+        return {"paketler": out, "kdv": a["kdv"], "indirim": ({"oran": kmp["indirim_oran"], "ad": kmp["kampanya_ad"]} if kmp else None), "hediye": await site_kampanya.hediye(db), "ucretsiz_ay": await site_kampanya.ucretsiz_ay(db), "yontemler": await yontemler(),
                 "sektorler": [{"id": k, "ad": (v.get("name") or v.get("label") or k)} for k, v in sektor.SECTORS.items()]}
+
+    @api_router.post("/public/satin-al/kupon")
+    async def kupon_dene(payload: dict, request: Request):
+        ip = (__import__("security").client_ip(request) or "")
+        now = time.time()
+        h = [t for t in _KRATE.get(ip, []) if now - t < 600]
+        if len(h) >= 20:
+            raise HTTPException(429, "Çok fazla deneme, biraz sonra tekrar deneyin")
+        _KRATE[ip] = h + [now]
+        kod = _t(payload.get("kod"), 30)
+        if not kod:
+            raise HTTPException(422, "Kupon kodunu yazın")
+        sure = payload.get("sure") if payload.get("sure") in ("alti_ay", "yillik", "iki_yil") else "yillik"
+        fy = await fiyat(str(payload.get("paket") or ""), sure, kupon=kod)
+        if not fy.get("kupon"):
+            raise HTTPException(422, "Bu kampanyadaki indirim kupondan daha yüksek; kupon gerekmiyor")
+        return {"fiyat": fy}
 
     @api_router.post("/public/satin-al/siparis")
     async def siparis_ver(payload: dict, request: Request):
@@ -290,7 +321,7 @@ def register(api_router, db, deps):
         if payload.get("sure") == "aylik":
             raise HTTPException(422, "En az 1 yıllık paket satın alınabilir")
         sure = payload.get("sure") if payload.get("sure") in ("alti_ay", "yillik", "iki_yil") else "yillik"
-        fy = await fiyat(str(payload.get("paket") or ""), sure)
+        fy = await fiyat(str(payload.get("paket") or ""), sure, kupon=_t(payload.get("kupon"), 30))
         if sure == "alti_ay" and not fy.get("kamp_ay"):
             raise HTTPException(422, "6 aylık paket yalnız ücretsiz kullanım kampanyasında alınabilir")
         mevcut = await M().firms.find_one({"login_email": email, "status": {"$ne": "silindi"}}, {"_id": 0, "id": 1})
@@ -466,6 +497,9 @@ def register(api_router, db, deps):
             await M().satis_siparis.update_one({"id": sid}, {"$set": {"durum": "tamamlandi", "firm_id": firm_id, "tur": tur, "bitis": bitis,
                                                                       "fatura": {"no": fa["no"], "at": fa["tarih"]}, "earsiv": {"durum": "bekliyor", "no": ""}}})
             await olay(sid, "Firma %s, fatura %s düzenlendi" % ("açıldı" if tur == "yeni" else "süresi uzatıldı", fa["no"]))
+            if fy.get("kupon") and fy.get("kampanya_id") and (await M().satis_siparis.update_one(
+                    {"id": sid, "kupon_sayildi": {"$ne": True}}, {"$set": {"kupon_sayildi": True}})).modified_count:
+                await M().site_campaigns.update_one({"id": fy["kampanya_id"]}, {"$inc": {"kullanim": 1}})
             await bilgi_gonder(sid, sifre)
             try:
                 import baglanti

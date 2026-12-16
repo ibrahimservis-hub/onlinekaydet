@@ -13,6 +13,4 @@ _y=open(os.path.join(H,"..","yp_ui.html"),encoding="utf-8").read()
 _m=re.search(r'<div class="logo"><img src="(data:image/png;base64,[^"]+)"',_y)
 src = src.replace("const LOGO_D=","const LOGO_I=\"%s\",LOGO_D=" % (_m.group(1) if _m else small("ok-logo-renkli.png")),1)
 import io as _io
-_b=_io.BytesIO(); _im=Image.open(os.path.join(A,"giris-gorsel.webp")).convert("RGB"); _im.save(_b,"WEBP",quality=80)
-src = src.replace("/*LOGINBG*/", "data:image/webp;base64,"+base64.b64encode(_b.getvalue()).decode())
 open(os.path.join(H, "index.html"), "w").write(src)

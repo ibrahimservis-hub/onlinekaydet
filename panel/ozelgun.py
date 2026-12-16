@@ -33,9 +33,29 @@ GUNLER = [
 ]
 ADLAR = {"23nisan": "23 Nisan", "19mayis": "19 Mayıs", "15temmuz": "15 Temmuz", "30agustos": "30 Ağustos",
          "29ekim": "29 Ekim", "10kasim": "10 Kasım"}
+SUSLER = ("bayrak", "kar", "konfeti", "kalp", "lale", "hilal", "balon", "yildiz", "hediye", "cicek", "agac", "kep")
+EFEKT = ("", "kar", "konfeti", "kalp")         # sayfa üstünde hafif efekt (kar yağışı, bir kez konfeti, uçuşan kalpler)
 VARSAYILAN = {"gunler": {k[0]: True for k in GUNLER},
               "kapsam": {"site": True, "panel": True, "musteri": True},
               "yas": {"acik": False, "ust": "Başımız sağ olsun", "alt": "", "bitis": ""}}
+
+# Sahibin kendi eklediği günler için hazır öneriler (dinî günler Diyanet 2027 takvimine göre; tarihler değiştirilebilir)
+ONERILER = [
+    {"ad": "Yılbaşı", "bas": "12-24", "bit": "01-01", "yillik": True, "sus": "agac", "efekt": "kar", "ust": "Mutlu yıllar", "alt": "Yeni yılınız kutlu olsun"},
+    {"ad": "Kış (kar yağışı)", "bas": "12-15", "bit": "01-15", "yillik": True, "sus": "kar", "efekt": "kar", "ust": "", "alt": ""},
+    {"ad": "Sevgililer Günü", "bas": "02-14", "bit": "02-14", "yillik": True, "sus": "kalp", "efekt": "kalp", "ust": "14 Şubat", "alt": "Sevgililer Günü kutlu olsun"},
+    {"ad": "Ramazan", "bas": "2027-02-08", "bit": "2027-03-08", "yillik": False, "sus": "hilal", "efekt": "", "ust": "Hoş geldin Ramazan", "alt": "On bir ayın sultanı"},
+    {"ad": "8 Mart Dünya Kadınlar Günü", "bas": "03-08", "bit": "03-08", "yillik": True, "sus": "lale", "efekt": "", "ust": "8 Mart", "alt": "Dünya Kadınlar Günü kutlu olsun"},
+    {"ad": "Ramazan Bayramı", "bas": "2027-03-09", "bit": "2027-03-11", "yillik": False, "sus": "hilal", "efekt": "", "ust": "Bayramınız mübarek olsun", "alt": "Ramazan Bayramı"},
+    {"ad": "18 Mart Çanakkale Zaferi", "bas": "03-18", "bit": "03-18", "yillik": True, "sus": "bayrak", "efekt": "", "ust": "18 Mart", "alt": "Çanakkale Zaferi ve Şehitleri Anma Günü"},
+    {"ad": "Anneler Günü", "bas": "2027-05-09", "bit": "2027-05-09", "yillik": False, "sus": "cicek", "efekt": "", "ust": "Anneler Günü", "alt": "Tüm annelerin günü kutlu olsun"},
+    {"ad": "Kurban Bayramı", "bas": "2027-05-16", "bit": "2027-05-19", "yillik": False, "sus": "hilal", "efekt": "", "ust": "Bayramınız mübarek olsun", "alt": "Kurban Bayramı"},
+    {"ad": "Babalar Günü", "bas": "2027-06-20", "bit": "2027-06-20", "yillik": False, "sus": "hediye", "efekt": "", "ust": "Babalar Günü", "alt": "Tüm babaların günü kutlu olsun"},
+    {"ad": "Mevlid Kandili", "bas": "2027-08-13", "bit": "2027-08-13", "yillik": False, "sus": "hilal", "efekt": "", "ust": "Kandiliniz mübarek olsun", "alt": "Mevlid Kandili"},
+    {"ad": "Öğretmenler Günü", "bas": "11-24", "bit": "11-24", "yillik": True, "sus": "kep", "efekt": "", "ust": "24 Kasım", "alt": "Öğretmenler Günü kutlu olsun"},
+    {"ad": "Efsane Kasım / 11.11", "bas": "11-11", "bit": "11-11", "yillik": True, "sus": "konfeti", "efekt": "konfeti", "ust": "11.11", "alt": "Efsane indirim günü"},
+]
+_GUN = re.compile(r"^(\d{4}-)?\d{2}-\d{2}$")
 _CACHE = {}
 
 
@@ -48,7 +68,62 @@ async def ayar(db):
     out = {k: dict(v) for k, v in VARSAYILAN.items()}
     for k in out:
         out[k].update(d.get(k) or {})
+    out["ozel"] = [x for x in (d.get("ozel") or []) if isinstance(x, dict)]
     return out
+
+
+def _tarih(v, yil):
+    from datetime import date
+    v = str(v or "")
+    try:
+        if len(v) == 10:
+            return date(int(v[:4]), int(v[5:7]), int(v[8:10]))
+        return date(yil, int(v[:2]), int(v[3:5]))
+    except ValueError:
+        return None
+
+
+def ozel_aralik(g, gun):
+    """Özel günün bugünü kapsayan aralığı (yıllık tekrarda yılbaşını aşan aralıklar da olur)."""
+    for y in ((gun.year - 1, gun.year) if g.get("yillik") else (gun.year,)):
+        b, e = _tarih(g.get("bas"), y), _tarih(g.get("bit") or g.get("bas"), y)
+        if not b or not e:
+            return None
+        if e < b:
+            from datetime import date
+            e = _tarih(g.get("bit"), y + 1) if g.get("yillik") else None
+            if not e:
+                continue
+        if b <= gun <= e:
+            return b, e
+    return None
+
+
+def ozel_gorunum(g):
+    return {"anahtar": "ozel-" + str(g.get("id", "")), "tip": "ozel", "ust": str(g.get("ust") or "")[:40],
+            "alt": str(g.get("alt") or "")[:90], "ek": g.get("sus") if g.get("sus") in SUSLER else "",
+            "efekt": g.get("efekt") if g.get("efekt") in EFEKT else ""}
+
+
+def _temiz_ozel(x):
+    bas, bit = str(x.get("bas") or "").strip(), str(x.get("bit") or x.get("bas") or "").strip()
+    if not _GUN.match(bas) or not _GUN.match(bit):
+        raise HTTPException(422, "Tarihler AA-GG (her yıl) ya da YYYY-AA-GG olmalı")
+    yillik = bool(x.get("yillik"))
+    if yillik:
+        bas, bit = bas[-5:], bit[-5:]
+    elif len(bas) == 5 or len(bit) == 5:
+        raise HTTPException(422, "Tek seferlik günde yıl da yazılmalı")
+    if not _tarih(bas, 2028) or not _tarih(bit, 2028):
+        raise HTTPException(422, "Tarih geçersiz")
+    ad = str(x.get("ad") or "").strip()[:50]
+    if not ad:
+        raise HTTPException(422, "Özel günün adını yazın")
+    import uuid
+    i = re.sub(r"[^a-z0-9]", "", str(x.get("id") or ""))[:12] or uuid.uuid4().hex[:8]
+    return {"id": i, "ad": ad, "bas": bas, "bit": bit, "yillik": yillik, "acik": bool(x.get("acik", True)),
+            "sus": x.get("sus") if x.get("sus") in SUSLER else "yildiz", "efekt": x.get("efekt") if x.get("efekt") in EFEKT else "",
+            "ust": str(x.get("ust") or "").strip()[:40], "alt": str(x.get("alt") or "").strip()[:90]}
 
 
 def gorunum(key, gun=None):
@@ -75,6 +150,9 @@ def aktif(a, gun=None):
     for g in GUNLER:
         if g[1] == gun.month and g[2] == gun.day and a["gunler"].get(g[0], True):
             return gorunum(g[0], gun)
+    for g in a.get("ozel") or []:
+        if g.get("acik", True) and ozel_aralik(g, gun):
+            return ozel_gorunum(g)
     return None
 
 
@@ -94,6 +172,9 @@ def register(api_router, db, deps):
         if onizle:                                             # ?ozelgun=29ekim ile önizleme (herkese açık, zararsız)
             if onizle == "yas":
                 return {"aktif": {"anahtar": "yas", "tip": "yas", "ust": "Başımız sağ olsun", "alt": "", "ek": ""}}
+            if onizle.startswith("ozel-"):
+                g = next((x for x in (await ayar(db))["ozel"] if "ozel-" + str(x.get("id")) == onizle), None)
+                return {"aktif": ozel_gorunum(g) if g else None}
             return {"aktif": gorunum(onizle)}
         host = _host(request) if k == "musteri" else ""
         ck = (k, host, bugun().isoformat())
@@ -120,7 +201,7 @@ def register(api_router, db, deps):
 
     @api_router.get("/public/ozelgun/{ad}")
     async def p_varlik(ad: str):
-        if not re.fullmatch(r"(bayrak|balon|kurdele)\.webp", ad):
+        if not re.fullmatch(r"(bayrak|balon|kurdele|kar|konfeti|kalp|lale|hilal|yildiz|hediye|cicek|agac|kep)\.webp", ad):
             raise HTTPException(404, "Yok")
         return FileResponse(os.path.join(VARLIK, ad), media_type="image/webp",
                             headers={"Cache-Control": "public, max-age=2592000, immutable"})
@@ -137,7 +218,11 @@ def register(api_router, db, deps):
         gun = bugun()
         liste = [{"anahtar": g[0], "ad": ADLAR[g[0]], "tip": g[3], "acik": a["gunler"].get(g[0], True),
                   "ornek": gorunum(g[0], gun)} for g in GUNLER]
-        return {"ayar": a, "gunler": liste, "bugun": aktif(a, gun), "tarih": gun.isoformat()}
+        for g in a["ozel"]:
+            r = ozel_aralik(g, gun)
+            g["durum"] = "yayinda" if r and g.get("acik", True) else "kapali" if not g.get("acik", True) else "bekliyor"
+        return {"ayar": a, "gunler": liste, "bugun": aktif(a, gun), "tarih": gun.isoformat(), "oneriler": ONERILER,
+                "susler": list(SUSLER), "efektler": list(EFEKT)}
 
     @api_router.put("/admin/ozel-gun")
     async def s_put(payload: dict, _: dict = Depends(require_admin)):
@@ -156,6 +241,8 @@ def register(api_router, db, deps):
                 raise HTTPException(422, "Bitiş tarihi YYYY-AA-GG olmalı")
             a["yas"] = {"acik": bool(y.get("acik")), "ust": str(y.get("ust") or "Başımız sağ olsun").strip()[:60],
                         "alt": str(y.get("alt") or "").strip()[:90], "bitis": b}
+        if isinstance(payload.get("ozel"), list):
+            a["ozel"] = [_temiz_ozel(x) for x in payload["ozel"][:60] if isinstance(x, dict)]
         await db.main().app_settings.update_one({"_id": "ozel_gun"}, {"$set": a}, upsert=True)
         _CACHE.clear()
         return await s_get(_)

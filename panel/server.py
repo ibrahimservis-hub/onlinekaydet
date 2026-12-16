@@ -3791,6 +3791,16 @@ async def _tema_uret_otomatik():
 
 
 @app.on_event("startup")
+async def _fiyat_pisir_esitle():
+    """Panelde kayıtlı paket fiyatları sitedeki sabit fiyat yazılarına yansısın (kayıt dosyası yoksa ya da farklıysa)."""
+    try:
+        import fiyat_pisir
+        await fiyat_pisir.yenile(db)
+    except Exception:                                    # noqa: BLE001
+        pass
+
+
+@app.on_event("startup")
 async def _demo_adlari():
     await demo.rename_old_demos(db)
 
