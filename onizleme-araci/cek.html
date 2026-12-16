@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#111;overflow:hidden}iframe{display:block;width:1280px;height:800px;border:0}#l{height:40px;font:700 22px/40px monospace;color:#ff0;padding-left:10px}</style></head><body><iframe id="f"></iframe><div id="l"></div><script>
+var S="c02-motor c03-firin c04-pati c05-emlak c06-form c07-lumi c08-sofra c09-isi c10-gulus c11-atlas c12-bahar c13-tekno c14-beyaz c15-volt c16-piril c17-yuk c18-denge c19-ses c20-direksiyon".split(" ");
+var q=new URLSearchParams(location.search);if(q.get("s"))S=q.get("s").split(",");var T=+(q.get("t")||9000),i=0;
+function go(){if(i>=S.length){document.getElementById('l').textContent='BITTI';return}document.getElementById('l').textContent=S[i];document.getElementById('f').src='https://onlinekaydet.com/tema-onizleme/'+S[i]+'.html';i++;setTimeout(go,T)}go();
+</script></body></html>
