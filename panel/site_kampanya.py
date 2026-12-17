@@ -496,6 +496,21 @@ def register(api_router, db, deps):
         h = re.sub(r"(<head[^>]*>)", r'\1<base href="/"><meta name="robots" content="noindex, nofollow">', h, count=1)
         return HTMLResponse(h, headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex"})
 
+    @api_router.get("/public/kampanya-rozetler")
+    async def kampanya_rozetler(tur: str = "ay", n: int = 6, x: int = 1, y: int = 1, p: int = 20, sec: str = ""):
+        """Bütün ana sayfa rozetleri tek sayfada, hareketleriyle (panelde "hepsini görün")."""
+        import asyncio
+        import anasite_bolum
+        import kampanya_pisir
+        from fastapi.responses import HTMLResponse
+        c = {"aktif": True, "tur": tur, "n": n, "x": x, "y": y, "p": p, "rozet": "damga"}
+
+        def _yap():
+            return kampanya_pisir.galeri(kampanya_pisir.onizle(anasite_bolum.asil("index.html"), "index.html", c), c, sec)
+        h = await asyncio.get_event_loop().run_in_executor(None, _yap)
+        h = re.sub(r"(<head[^>]*>)", r'\1<base href="/"><meta name="robots" content="noindex, nofollow">', h, count=1)
+        return HTMLResponse(h, headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex"})
+
     @api_router.get("/admin/campaigns")
     async def camp_list(me: dict = Depends(require_admin)):
         need_main()

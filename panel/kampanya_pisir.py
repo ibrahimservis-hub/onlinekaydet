@@ -116,6 +116,41 @@ def onizle(html, name, c):
         _ONIZ.c = None
 
 
+def galeri(html, c, sec=""):
+    """Bütün rozetler tek sayfada, hareketleriyle (panelde "hepsini görün"). html: kampanya uygulanmış ana sayfa."""
+    c = temizle(c)
+    m = metin(c)
+    bas = re.search(r"<head[^>]*>.*?</head>", html, re.S)
+    bas = bas.group(0) if bas else "<head></head>"
+    bas = re.sub(r"<title>.*?</title>", "<title>Kampanya rozetleri</title>", bas, flags=re.S)
+    bas = bas.replace("</head>", """<style>
+html body{margin:0;background:#00173d;color:#fff;font-family:"IBM Plex Sans",system-ui,sans-serif}
+html body main.ay.rzg{display:block;max-width:1240px;margin:0 auto;padding:34px 22px 60px;background:none}
+.rzg h1{font:800 30px/1.15 "Archivo","IBM Plex Sans",system-ui,sans-serif;margin:0 0 6px;color:#fff}
+.rzg>p{margin:0 0 26px;color:rgba(255,255,255,.7);font-size:15px}
+.rzg ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.rzg li{background:radial-gradient(120% 90% at 50% 0,#0c3577,#002a66 55%,#00173d);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:0 0 16px;text-align:center;overflow:hidden}
+.rzg li.on{border-color:#ff6b00;box-shadow:inset 0 0 0 1px #ff6b00}
+html body main.ay.rzg .ay-kamp{position:relative;height:236px;display:grid;place-items:center}
+html body main.ay.rzg .ay-kamp .ay-rozet{position:relative;right:auto;top:auto;margin:0}
+.rzg .no{display:inline-block;min-width:22px;padding:2px 6px;margin-right:6px;border-radius:6px;background:rgba(255,255,255,.12);font:700 12px/1.4 system-ui}
+.rzg li b{font:700 15px/1.3 "Archivo","IBM Plex Sans",system-ui,sans-serif}
+.rzg li small{display:block;margin:5px 14px 0;color:rgba(255,255,255,.66);font-size:13px;line-height:1.4}
+.rzg li em{display:inline-block;margin-top:8px;font:600 11px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#ff6b00;font-style:normal}
+</style></head>""")
+    kut = []
+    for i, (k, ad, ac) in enumerate(ROZETLER, 1):
+        c2 = dict(c, rozet=k)
+        r = blok_rozet(c2, m)
+        if k == "daire":
+            r = r.replace('class="ay-rozet"', 'class="ay-rozet ay-rozet-d"')
+        kut.append('<li class="%s"><div class="ay-kamp">%s</div><b><span class="no">%d</span>%s</b><small>%s</small>%s</li>' % (
+            "on" if k == sec else "", r, i, _e(ad), _e(ac), "<em>Şu an seçili</em>" if k == sec else ""))
+    return ('<!doctype html><html lang="tr">%s<body><main class="ay rzg"><h1>Ana sayfa kampanya rozetleri</h1>'
+            '<p>%s kampanyasıyla %d rozet. Panelde birini seçip kaydedince ana sayfada ve telefon menüsünde o görünür.</p><ol>%s</ol></main></body></html>') % (
+        bas, _e(m["baslik"]), len(ROZETLER), "".join(kut))
+
+
 def guncel():
     """Kayıtlı ayar. Birden çok uygulama süreci aynı dosyayı paylaşır; dosya değiştiyse yeniden okunur."""
     global _SNAP
