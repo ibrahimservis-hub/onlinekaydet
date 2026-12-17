@@ -170,12 +170,12 @@ body .ay-shk.ay-shk--kurdele small{color:#5b6173}
 /* ---------- fiyat sayacı (fiyatlar ve ücretsiz sayfaları) ---------- */
 .kg-say .km-n b{white-space:nowrap}
 .kg-tk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:24px 0 8px}
-.kg-tk i{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border-radius:9px;background:var(--p-f3e9f2,#f3eef2);font-style:normal;border-top:4px solid var(--p-e8d5e8,#e8d5e8)}
-.kg-tk i b{font:700 14px/1 var(--fb);color:var(--p-2e1a2e,#2e1a2e)}
+.kg-tk i{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border-radius:9px;background:#f3f4f7;font-style:normal;border-top:4px solid #d5d9e2}
+.kg-tk i b{font:700 14px/1 var(--fb);color:#16161a}
 .kg-tk i small{font:600 9.5px/1 var(--fb);letter-spacing:.02em;color:#7a8091}
-.kg-tk i.on{background:#e8f7ee;border-top-color:#0f8a46}
-.kg-tk i.on small{color:#0f7a3b}
-.kg-tk i.kg-od{background:var(--p-f3e9f2,#f3eef2);border-top-color:var(--p-7d4a78,#7d4a78)}
+.kg-tk i.on{background:#fff3ea;border-top-color:#ff6b00}
+.kg-tk i.on small{color:#c45200}
+.kg-tk i.kg-od{background:#eef2f9;border-top-color:#002a66}
 .kg-tk--yil{grid-template-columns:repeat(var(--kg-n,2),minmax(0,1fr));gap:8px}
 .kg-tk--yil i{flex-direction:row;justify-content:space-between;padding:16px 18px}
 .kg-tk--yil i b{font-size:18px}

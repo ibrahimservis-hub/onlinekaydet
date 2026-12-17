@@ -44,7 +44,7 @@ SAYACLAR = [  # fiyatlar sayfasındaki kampanya sayacı
 ]
 TURLER = ("ay", "yil", "indirim")
 VARSAYILAN = {"aktif": True, "tur": "ay", "n": 6, "x": 1, "y": 1, "p": 20, "bitis": "", "serit": "sayac", "rozet": "daire", "sayac": "cubuk"}
-SURUM = 1                                   # kmp-gorunum.css / .js sürümü (değişince artır)
+SURUM = 2                                   # kmp-gorunum.css / .js sürümü (değişince artır)
 _SNAP = None
 
 
@@ -557,7 +557,8 @@ def uygula(html, c=None, ad=""):
     html = _KORU.sub(lambda x: korunan.append(x.group(0)) or "\x00K%d\x00" % (len(korunan) - 1), html)
     html = metin_uygula(html, c, m)
     html = re.sub("\x00K(\\d+)\x00", lambda x: korunan[int(x.group(1))], html)
-    if (c["serit"] != "sayac" or c["rozet"] != "daire" or c["sayac"] != "cubuk" or m["tur"] != "ay") and "</head>" in html and "kmp-gorunum.css" not in html:
+    html = re.sub(r'<link rel="stylesheet" href="/v9/kmp-gorunum\.css\?v=\d+"><script src="/v9/kmp-gorunum\.js\?v=\d+" defer></script>', "", html)
+    if (c["serit"] != "sayac" or c["rozet"] != "daire" or c["sayac"] != "cubuk" or m["tur"] != "ay") and "</head>" in html:
         html = html.replace("</head>", '<link rel="stylesheet" href="/v9/kmp-gorunum.css?v=%d"><script src="/v9/kmp-gorunum.js?v=%d" defer></script></head>' % (SURUM, SURUM), 1)
     return html
 
