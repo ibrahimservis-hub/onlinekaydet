@@ -760,7 +760,11 @@ async def demo_hatirlat(db):
         hediye = await site_kampanya.hediye(db)
     except Exception:                               # noqa: BLE001
         hediye = None
-    kamp = (" %s: 2 yıllık lisansa 1 yıl hediye." % hediye["ad"]) if isinstance(hediye, dict) and hediye.get("ad") else ""
+    if isinstance(hediye, dict) and hediye.get("ad"):
+        _y = int(hediye.get("yil") or 1)
+        kamp = (" %s: yıllık lisansa %d yıl hediye." % (hediye["ad"], _y)) if hediye.get("sure") == "yillik" else (" %s: 2 yıllık lisansa %d yıl hediye." % (hediye["ad"], _y))
+    else:
+        kamp = ""
     simdi = datetime.now(timezone.utc)
     n = 0
     async for f in db.main().firms.find({"demo": True, "status": {"$ne": "silindi"}, "demo_phone": {"$nin": ["", None]}},

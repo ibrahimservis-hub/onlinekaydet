@@ -17,6 +17,7 @@ SUSLER = ("", "kar", "konfeti", "kalp", "lale", "hilal", "balon", "yildiz", "bay
 GOSTER0 = {"serit": True, "popup": False, "sayac": True, "fiyat": True}
 UCRETSIZ_AY = 6          # yeni hesaplara verilen ücretsiz kullanım (ay); kampanya kaydındaki ucretsiz_ay ile değiştirilir
 HEX = "0123456789abcdefABCDEF"
+TURLER = ("ay", "yil", "indirim")
 
 
 def _d(y, m, d, h=0):
@@ -110,7 +111,7 @@ def pick(rows, now=None):
             best = (c, w)
     if best:
         return best[0], best[1][1]
-    alw = next((c for c in rows if c.get("always") and c.get("active", True)), None)
+    alw = next((c for c in rows if c.get("always") and c.get("active", True) and not _bitti(c, now)), None)
     return alw, None
 
 
@@ -152,6 +153,24 @@ def _clean(p, cur=None):
             out["kupon_limit"] = max(0, min(100000, int(p["kupon_limit"] or 0)))
         except (TypeError, ValueError):
             raise HTTPException(422, "Kullanım sınırı sayı olmalı")
+    if "tur" in p:                                   # sürekli kampanyanın türü: ilk N ay ücretsiz, X yıl al Y yıl bedava, % indirim
+        out["tur"] = p["tur"] if p["tur"] in TURLER else "ay"
+    for k, lo, hi in (("al_yil", 1, 2), ("bedava_yil", 1, 3), ("kamp_indirim", 1, 90)):
+        if k in p:
+            try:
+                out[k] = max(lo, min(hi, int(float(p[k] or lo))))
+            except (TypeError, ValueError):
+                raise HTTPException(422, "Kampanya değeri sayı olmalı")
+    if "bitis" in p:
+        b = str(p["bitis"] or "").strip()[:10]
+        if b and not re.match(r"^\d{4}-\d{2}-\d{2}$", b):
+            raise HTTPException(422, "Bitiş tarihi gg.aa.yyyy biçiminde olmalı")
+        out["bitis"] = b
+    for k, izin in (("gorunum_serit", "SERITLER"), ("gorunum_rozet", "ROZETLER"), ("gorunum_sayac", "SAYACLAR")):
+        if k in p:
+            import kampanya_pisir as _kp
+            ids = [x[0] for x in getattr(_kp, izin)]
+            out[k] = p[k] if p[k] in ids else ids[0]
     if "goster" in p and isinstance(p["goster"], dict):
         out["goster"] = {k: bool(p["goster"].get(k, v)) for k, v in GOSTER0.items()}
     if "sus" in p:
@@ -332,16 +351,63 @@ async def ucretsiz_ay(db):
     if c and c.get("ucretsiz_ay") is not None:
         return int(c.get("ucretsiz_ay") or 0)
     alw = next((x for x in rs if x.get("always") and x.get("active", True)), None)
+    if alw and (_bitti(alw) or alw.get("tur", "ay") != "ay"):
+        return 0
     return int((alw or {}).get("ucretsiz_ay", UCRETSIZ_AY if alw else 0) or 0)
 
 
+def _bitti(c, now=None):
+    """Sürekli kampanyanın bitiş günü geçti mi."""
+    b = str(c.get("bitis") or "")[:10]
+    return bool(b) and (now or datetime.now(TR)).date().isoformat() > b
+
+
 async def hediye(db):
-    """Şu an yayında tarihli bir kampanya varsa ve hediye açıksa {'gun','ad','bitis'} döner; yoksa None."""
+    """Satın almada verilecek hediye süre: {'gun','ad','bitis','sure','yil'} ya da None.
+    - Yayında tarihli bir hediye kampanyası varsa: 2 yıllık lisansa 1 yıl.
+    - Sürekli kampanya "X yıl al, Y yıl bedava" ise: X yıllık lisansa Y yıl."""
     rs = await _satirlar(db)
     c, end = pick(rs)
-    if not c or c.get("always") or not c.get("gift", True):
+    if not c or not c.get("active", True):
         return None
-    return {"gun": 365, "ad": c.get("name", ""), "bitis": end.isoformat() if end else ""}
+    if c.get("always"):
+        if c.get("tur") != "yil" or _bitti(c):
+            return None
+        x, y = int(c.get("al_yil") or 1), int(c.get("bedava_yil") or 1)
+        return {"gun": 365 * y, "yil": y, "sure": "yillik" if x == 1 else "iki_yil", "ad": "%d yıl al, %d yıl bedava" % (x, y),
+                "bitis": c.get("bitis") or ""}
+    if not c.get("gift", True):
+        return None
+    return {"gun": 365, "yil": 1, "sure": "iki_yil", "ad": c.get("name", ""), "bitis": end.isoformat() if end else ""}
+
+
+def _surekli_turet(k):
+    """Sürekli kampanyanın türüne göre satın alma ve kayıt tarafının kullandığı alanlar (tek yerden yönetim)."""
+    import kampanya_pisir
+    c = kampanya_pisir.ayar_kayittan(k)
+    m = kampanya_pisir.metin(c)
+    t = c["tur"]
+    d = {"ucretsiz_ay": c["n"] if t == "ay" else 0,
+         "indirim": c["p"] if t == "indirim" else 0,
+         "indirim_sureler": ["yillik", "iki_yil"]}
+    if c["aktif"]:
+        d.update({"name": "Sürekli kampanya: " + m["kisa"], "strip": m["baslik"] + " · Kurulum ücreti yok", "em": m["kisa"] + ".",
+                  "badge_big": m["buyuk"] + (" " + m["birim"].split()[0].upper() if t != "indirim" else ""),
+                  "badge_sub": m["birim"].split()[-1] if t != "indirim" else "indirim", "cta": m["cta"],
+                  "lead": "Siteniz, siparişleriniz, servis kayıtlarınız ve kasanız tek panelde. " + kampanya_pisir._bas(m["kisa"]) + ", kurulum ücreti yok."})
+    return d
+
+
+def _pisir_baslat(kayit):
+    import asyncio
+    import kampanya_pisir
+
+    async def _is():
+        try:
+            await kampanya_pisir.yenile(None, kayit)
+        except Exception:                               # noqa: BLE001
+            pass
+    asyncio.get_event_loop().create_task(_is())
 
 
 def register(api_router, db, deps):
@@ -399,7 +465,36 @@ def register(api_router, db, deps):
         if ay is None:
             ay = await ucretsiz_ay(db)
         out["ucretsiz_ay"] = int(ay or 0)
+        alw = next((r for r in rs if r.get("always")), None) or {}
+        out["tur"] = alw.get("tur") or "ay"
+        for k in ("al_yil", "bedava_yil", "kamp_indirim", "bitis", "gorunum_serit", "gorunum_rozet", "gorunum_sayac"):
+            if alw.get(k) not in (None, ""):
+                out[k] = alw[k]
+        hd = await hediye(db)
+        out["hediye"] = hd or None
         return out
+
+    @api_router.get("/public/kampanya-onizle")
+    async def kampanya_onizle(s: str = "index.html", aktif: str = "1", tur: str = "ay", n: int = 6, x: int = 1, y: int = 1, p: int = 20,
+                              bitis: str = "", serit: str = "sayac", rozet: str = "daire", sayac: str = "cubuk"):
+        """Sahip panelindeki "sitede önizle": seçilen kampanya ve görünüm kaydedilmeden sayfada nasıl duracak."""
+        import asyncio
+        import anasite_bolum
+        import kampanya_pisir
+        from fastapi.responses import HTMLResponse
+        ad = s if re.match(r"^[a-z0-9][a-z0-9\-_.]{0,80}\.html$", s or "") else "index.html"
+        c = {"aktif": aktif not in ("0", "false", ""), "tur": tur, "n": n, "x": x, "y": y, "p": p, "bitis": bitis[:10],
+             "serit": serit, "rozet": rozet, "sayac": sayac}
+
+        def _yap():
+            h = anasite_bolum.asil(ad)
+            return kampanya_pisir.onizle(h, ad, c)
+        try:
+            h = await asyncio.get_event_loop().run_in_executor(None, _yap)
+        except (ValueError, FileNotFoundError):
+            raise HTTPException(404, "Sayfa bulunamadı")
+        h = re.sub(r"(<head[^>]*>)", r'\1<base href="/"><meta name="robots" content="noindex, nofollow">', h, count=1)
+        return HTMLResponse(h, headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex"})
 
     @api_router.get("/admin/campaigns")
     async def camp_list(me: dict = Depends(require_admin)):
@@ -464,7 +559,12 @@ def register(api_router, db, deps):
             d.pop("kupon", None)
         if d.get("kupon") and await main().site_campaigns.find_one({"kupon": d["kupon"], "id": {"$ne": cid}}):
             raise HTTPException(422, "Bu kupon kodu başka bir kampanyada kullanılıyor")
+        if cur.get("always"):
+            d.update(_surekli_turet({**{k: v for k, v in cur.items() if k != "_id"}, **d}))
         await main().site_campaigns.update_one({"id": cid}, {"$set": d})
+        if cur.get("always"):                           # sitedeki bütün kampanya yazıları, sayaç ve bölümler yeniden pişer
+            yeni = await main().site_campaigns.find_one({"id": cid}, {"_id": 0})
+            _pisir_baslat(yeni)
         return {"ok": True}
 
     @api_router.delete("/admin/campaigns/{cid}")

@@ -3791,6 +3791,23 @@ async def _tema_uret_otomatik():
 
 
 @app.on_event("startup")
+async def _kampanya_pisir_esitle():
+    """Sitedeki kampanya yazıları paneldeki sürekli kampanyayla aynı olsun; bitiş günü geçince kampanya kapanır."""
+    if os.environ.get('BACKGROUND_JOBS', '1') == '0':
+        return
+
+    async def _dongu():
+        import kampanya_pisir
+        while True:
+            try:
+                await kampanya_pisir.yenile(db)
+            except Exception:                            # noqa: BLE001
+                pass
+            await asyncio.sleep(3600)
+    asyncio.get_event_loop().create_task(_dongu())
+
+
+@app.on_event("startup")
 async def _fiyat_pisir_esitle():
     """Panelde kayıtlı paket fiyatları sitedeki sabit fiyat yazılarına yansısın (kayıt dosyası yoksa ya da farklıysa)."""
     try:

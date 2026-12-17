@@ -167,11 +167,12 @@ def sure_ad(fy):
 
 
 def sure_ay(fy):
+    hd = (" + %d ay hediye" % (int(fy.get("hediye_gun") or 0) // 365 * 12)) if fy.get("hediye_gun") else ""
     if fy["sure"] == "iki_yil":
-        return "24 ay" + (" + %d ay hediye" % (fy.get("hediye_gun", 0) // 30 // 12 * 12) if fy.get("hediye_gun") else "")
+        return "24 ay" + hd
     if fy["sure"] == "alti_ay":
         return "6 ay" + (" + %d ay ücretsiz" % fy["kamp_ay"] if fy.get("kamp_ay") else "")
-    return "12 ay" if fy["sure"] == "yillik" else "1 ay"
+    return "12 ay" + hd if fy["sure"] == "yillik" else "1 ay"
 
 
 def _kamp_gun(fy):
@@ -220,10 +221,12 @@ def register(api_router, db, deps):
         matrah = para(aylik if sure == "aylik" else aylik * 6 if sure == "alti_ay" else yillik * 2 if sure == "iki_yil" else yillik)
         gun = 30 if sure == "aylik" else 183 if sure == "alti_ay" else 365 if sure == "yillik" else 730
         hd = None
-        if sure == "iki_yil":
+        if sure in ("yillik", "iki_yil"):                   # hediye süre: tarihli kampanya (2 yıl) ya da "X yıl al, Y yıl bedava"
             hd = await site_kampanya.hediye(db)
-            if hd:
+            if hd and hd.get("sure", "iki_yil") == sure:
                 gun += hd["gun"]
+            else:
+                hd = None
         oran = float(a["kdv"])
         # Paket fiyatları KDV DAHİL girilir (sitede yazan tutar = ödenecek tutar); matrah ve KDV içinden ayrılır
         liste = matrah

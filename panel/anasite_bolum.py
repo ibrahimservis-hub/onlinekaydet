@@ -916,6 +916,11 @@ def uygula_sayfa(name, html, ayar):
             r = _blok_bul(out, b)
             if r:
                 out = out[:r[0]] + _parca_uygula(out[r[0]:r[1]], b, d) + out[r[1]:]
+    try:                                           # site kampanyası (tür, süre, aç/kapat, görünüm)
+        import kampanya_pisir
+        out = kampanya_pisir.uygula(out, None, name)
+    except Exception:                              # noqa: BLE001
+        pass
     try:                                           # panelden değişen paket fiyatları (sabit fiyat yazıları)
         import fiyat_pisir
         out = fiyat_pisir.uygula(out)
@@ -994,7 +999,12 @@ def acilista_pisir():
             fd = fiyat_pisir.degisik()
         except Exception:                          # noqa: BLE001
             fd = False
-        if a.get("bolumler") or a.get("sayfalar") or a.get("genel") or a.get("sira") or _durum() or fd:
+        try:
+            import kampanya_pisir
+            kd = kampanya_pisir.degisik()
+        except Exception:                          # noqa: BLE001
+            kd = False
+        if a.get("bolumler") or a.get("sayfalar") or a.get("genel") or a.get("sira") or _durum() or fd or kd:
             return pisir(a)
     except Exception:
         return None

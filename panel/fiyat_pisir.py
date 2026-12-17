@@ -14,6 +14,7 @@ import os
 import re
 
 _SNAP = None
+_MT = [None]
 _TUTAR = re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d{3,6})((?:\s|&nbsp;| )?)(₺|TL\b)")
 _LD = re.compile(r'("(?:price|lowPrice|highPrice)"\s*:\s*")(\d+(?:\.\d+)?)(")')
 
@@ -31,11 +32,16 @@ def _varsayilan():
 def guncel():
     """Kayıtlı güncel fiyatlar (yoksa varsayılan)."""
     global _SNAP
-    if _SNAP is None:
+    try:
+        mt = os.path.getmtime(_dosya())
+    except OSError:
+        mt = None
+    if _SNAP is None or mt != _MT[0]:                          # başka bir uygulama süreci değiştirmiş olabilir
         try:
             _SNAP = json.load(open(_dosya(), encoding="utf-8"))
         except Exception:                                      # noqa: BLE001
             _SNAP = {}
+        _MT[0] = mt
     return _SNAP
 
 
@@ -100,6 +106,7 @@ def kaydet(items):
     json.dump(yeni, open(tmp, "w", encoding="utf-8"))
     os.replace(tmp, fp)
     _SNAP = yeni
+    _MT[0] = os.path.getmtime(fp)
     return True
 
 
