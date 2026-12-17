@@ -10,6 +10,7 @@ değişmeli. Yöntem fiyat_pisir ile aynı:
 - Pişirme sırasında (anasite_bolum.uygula_sayfa) kampanya bölümleri seçilen görünümle yeniden üretilir, metinler kurallarla
   değiştirilir. Varsayılan ayarda sayfa hiç değişmez.
 """
+import kampanya_rozet
 import json
 import threading
 import os
@@ -28,32 +29,34 @@ SERITLER = [  # üst şerit (duyuru çubuğu) görünümleri
     ("vurgu", "Turuncu vurgu", "Açık renkli, turuncu zeminli şerit"),
     ("sade", "Tek satır", "Ortada tek satır, sakin görünüm"),
 ]
-ROZETLER = [  # ana sayfa kampanya rozeti ve mobil menü kartı
+ROZETLER = [  # ana sayfa kampanya rozeti ve mobil menü kartı (çizimler: kampanya_rozet.py)
     ("daire", "Dönen daire", "Etrafında dönen yazılı yuvarlak rozet"),
-    ("damga", "Mühür", "Tırtıklı turuncu mühür, basılır gibi vurur"),
-    ("etiket", "Fiyat etiketi", "Delikli etiket, sallanır ve ışık geçer"),
-    ("takvim", "Takvim yaprağı", "Turuncu başlıklı takvim sayfası"),
-    ("kart", "Lacivert kart", "Koyu kart, büyük rakam, hafifçe süzülür"),
-    ("kurdele", "Kurdele", "Ucu kesik turuncu kurdele, nabız gibi atar"),
-    ("patlama", "Patlama yıldızı", "Sivri uçlu beyaz yıldız, nabız gibi atar"),
-    ("madalya", "Madalya", "Kurdeleli turuncu madalya, sarkaç gibi sallanır"),
-    ("kalkan", "Kalkan", "Lacivert kalkan, turuncu başlık, ışık geçer"),
+    ("damga", "Mühür", "Tırtıklı kenarlı turuncu mühür, kenarı yavaşça döner"),
+    ("daire2", "Yazılı mühür", "Çevresinde kampanya yazısı dönen klasik mühür"),
+    ("rozet3", "Kademeli rozet", "İki kat tırtıklı kenar, ters yönlere döner"),
+    ("etiket", "Fiyat etiketi", "İpe asılı etiket, sallanır ve üzerinden ışık geçer"),
+    ("takvim", "Takvim yaprağı", "Halkalı takvim sayfası, arada bir zıplar"),
+    ("kart", "Lacivert kart", "Çipli koyu kart, süzülür ve ışık geçer"),
+    ("kurdele", "Kurdele rozeti", "Pilili turuncu rozet ve kurdeleler, hafifçe sallanır"),
+    ("patlama", "Patlama yıldızı", "Sivri uçlu yıldız döner, rakam nabız gibi atar"),
+    ("madalya", "Madalya", "Boyun kurdeleli madalya, sarkaç gibi sallanır"),
+    ("kalkan", "Kalkan", "Lacivert kalkan, turuncu başlık, nabız ve ışık"),
     ("altigen", "Altıgen", "Turuncu altıgen, arada bir kendi etrafında döner"),
-    ("bilet", "Bilet", "Yanları oyuk beyaz bilet, titreyerek dikkat çeker"),
-    ("balon", "Konuşma balonu", "Beyaz konuşma balonu, zıplar"),
-    ("pul", "Posta pulu", "Tırtıklı kenarlı pul, hafifçe süzülür"),
-    ("elmas", "Elmas", "Turuncu elmas, nabız gibi atar"),
-    ("cerceve", "Halka çerçeve", "Dönen kesik çizgi, dışa dalga yayar"),
-    ("lastik", "Lastik damga", "Eğik turuncu damga, basılır gibi vurur"),
-    ("kose", "Kıvrık köşe", "Köşesi kıvrık beyaz kart, hafifçe sallanır"),
+    ("bilet", "Bilet", "Koçanlı bilet, titreyerek dikkat çeker"),
+    ("balon", "Konuşma balonu", "Turuncu konuşma balonu, zıplar"),
+    ("pul", "Posta pulu", "Tırtıklı kenarlı, damgalı pul, süzülür"),
+    ("elmas", "Elmas", "Turuncu elmas, nabız gibi atar ve ışık geçer"),
+    ("cerceve", "Işıklı çerçeve", "Kenarındaki ampuller sırayla yanıp söner"),
+    ("lastik", "Lastik damga", "Eğik turuncu damga, kâğıda basılır gibi vurur"),
+    ("kose", "Kıvrık köşe", "Köşesi kıvrık etiket, hafifçe sallanır"),
     ("cip", "Yatay çip", "Lacivert hap, rakam yuvarlağı dalga yayar"),
-    ("yildizli", "Yıldızlı mühür", "Lacivert mühür, yanıp sönen üç yıldız"),
+    ("yildizli", "Yıldızlı mühür", "Lacivert mühür, çevresindeki yıldızlar sırayla parlar"),
     ("gunes", "Güneş", "Işınları dönen turuncu güneş"),
-    ("fis", "Fiş", "Tırtıklı kenarlı fiş, daktilo yazısı"),
-    ("yatay", "Yatay etiket", "Delikli lacivert etiket, deliğinden sallanır"),
+    ("fis", "Fiş", "Barkodlu kasa fişi, hafifçe süzülür"),
+    ("yatay", "Bagaj etiketi", "Delikli lacivert etiket, deliğinden sallanır"),
     ("halka", "Dolan halka", "Kampanya oranı kadar tekrar tekrar dolar"),
-    ("ekran", "Dijital ekran", "Lacivert ekran, turuncu rakamlar"),
-    ("katman", "Çift disk", "Arkasında lacivert disk dönen turuncu rozet"),
+    ("ekran", "Dijital ekran", "Noktalı ekranda parlayan turuncu rakamlar"),
+    ("katman", "Sinyal", "Turuncu rozetten dışa doğru dalgalar yayılır"),
 ]
 SAYACLAR = [  # fiyatlar sayfasındaki kampanya sayacı
     ("cubuk", "Ay çubuğu", "12 kutulu yıl çubuğu"),
@@ -63,7 +66,7 @@ SAYACLAR = [  # fiyatlar sayfasındaki kampanya sayacı
 ]
 TURLER = ("ay", "yil", "indirim")
 VARSAYILAN = {"aktif": True, "tur": "ay", "n": 6, "x": 1, "y": 1, "p": 20, "bitis": "", "serit": "sayac", "rozet": "daire", "sayac": "cubuk"}
-SURUM = 4                                   # kmp-gorunum.css / .js sürümü (değişince artır)
+SURUM = 5                                   # kmp-gorunum.css / .js sürümü (değişince artır)
 _SNAP = None
 
 
@@ -341,11 +344,10 @@ def blok_rozet(c, m):
         uz = 388                                   # çemberin tamamı (2πr ≈ 389)
         return ('<div class="ay-rozet" aria-hidden="true"><svg class="ay-rozet-h" viewBox="0 0 160 160"><defs><path id="ay-rz" d="M80 80m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs>'
                 '<text><textPath href="#ay-rz" textLength="%d">%s</textPath></text></svg><span>%s</span><b>%s</b><span>%s</span></div>') % (uz, _e(_buyuk_tr(hal)), _e(ust), _e(buyuk), _e(alt))
-    stil = ""
-    if look == "halka":                            # halkanın dolacağı oran
-        o = {"ay": c["n"] * 100 // 12, "yil": c["y"] * 100 // max(1, c["x"] + c["y"]), "indirim": c["p"]}[m["tur"]]
-        stil = ' style="--kph:%d%%"' % max(8, min(100, o))
-    return ('<div class="ay-rozet ay-rozet--%s"%s aria-hidden="true"><i class="ay-rozet-i"></i><span>%s</span><b>%s</b><span>%s</span></div>' % (look, stil, _e(ust), _e(buyuk), _e(alt)))
+    o = {"ay": c["n"] * 100 // 12, "yil": c["y"] * 100 // max(1, c["x"] + c["y"]), "indirim": c["p"]}[m["tur"]]
+    hal = m["baslik"] + " · " + m["alt"].rstrip(".") + " · "
+    cizim = kampanya_rozet.svg(look, ust, buyuk, alt, hal, max(8, min(100, o)))
+    return '<div class="ay-rozet ay-rozet--%s ay-rozet--svg" aria-hidden="true">%s</div>' % (look, cizim)
 
 
 def _buyuk_tr(s):

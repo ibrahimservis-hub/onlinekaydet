@@ -115,43 +115,6 @@ html body .ay-kmp--sade .ay-kmp-a{margin-left:0;min-height:0;padding:0;border:0;
  .ay-kmp--vurgu .kg-m span,.ay-kmp--sade .kg-m span{display:none}
 }
 
-/* ---------- ana sayfa rozeti ---------- */
-html body main.ay .ay-rozet[class*="ay-rozet--"],html body main.ay .ay-kamp .ay-rozet[class*="ay-rozet--"]{color:var(--ay-ink,#16161a)}
-html body main.ay .ay-kamp .ay-rozet[class*="ay-rozet--"]:after{display:none}
-html body main.ay .ay-kamp .ay-rozet[class*="ay-rozet--"]>span:first-of-type{display:block}
-html body main.ay .ay-kamp .ay-rozet[class*="ay-rozet--"]>span{text-align:center;line-height:1.05!important}
-
-/* damga: kenarı tırtıklı mühür */
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--damga,html body main.ay .ay-rozet.ay-rozet--damga{border-radius:0;background:radial-gradient(circle at 35% 30%,#ff9a4d,#ff6b00 55%,#d95a00);box-shadow:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45));clip-path:polygon(50.0% 0.0%,55.8% 5.9%,62.9% 1.7%,67.0% 8.9%,75.0% 6.7%,77.1% 14.7%,85.4% 14.6%,85.3% 22.9%,93.3% 25.0%,91.1% 33.0%,98.3% 37.1%,94.1% 44.2%,100.0% 50.0%,94.1% 55.8%,98.3% 62.9%,91.1% 67.0%,93.3% 75.0%,85.3% 77.1%,85.4% 85.4%,77.1% 85.3%,75.0% 93.3%,67.0% 91.1%,62.9% 98.3%,55.8% 94.1%,50.0% 100.0%,44.2% 94.1%,37.1% 98.3%,33.0% 91.1%,25.0% 93.3%,22.9% 85.3%,14.6% 85.4%,14.7% 77.1%,6.7% 75.0%,8.9% 67.0%,1.7% 62.9%,5.9% 55.8%,0.0% 50.0%,5.9% 44.2%,1.7% 37.1%,8.9% 33.0%,6.7% 25.0%,14.7% 22.9%,14.6% 14.6%,22.9% 14.7%,25.0% 6.7%,33.0% 8.9%,37.1% 1.7%,44.2% 5.9%)}
-html body main.ay .ay-rozet.ay-rozet--damga:before{content:"";position:absolute;inset:15%;border-radius:50%;border:2px dashed rgba(22,22,26,.5)}
-@keyframes kgDon{to{transform:rotate(360deg)}}
-
-/* etiket: askılı fiyat etiketi */
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--etiket,html body main.ay .ay-rozet.ay-rozet--etiket{background:#fff;box-shadow:0 22px 40px -18px rgba(0,0,0,.6);transform:rotate(-9deg);height:auto;aspect-ratio:auto;padding:16% 10% 12%;clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%);border-radius:0 0 12px 12px;animation:ay-cik 1s .7s both,kgSall 5s ease-in-out 2s infinite;transform-origin:50% 0}
-html body main.ay .ay-rozet.ay-rozet--etiket:before{content:"";position:absolute;top:8%;left:50%;width:12%;aspect-ratio:1;margin-left:-6%;border-radius:50%;background:#16161a;box-shadow:inset 0 0 0 3px #3a3a42}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--etiket b{color:#ff6b00}
-html body main.ay .ay-rozet.ay-rozet--etiket>span{color:#00173d}
-@keyframes kgSall{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(-3deg)}}
-
-/* takvim yaprağı */
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--takvim,html body main.ay .ay-rozet.ay-rozet--takvim{border-radius:14px;overflow:hidden;background:#fff;justify-content:flex-end;padding-bottom:9%;box-shadow:0 22px 40px -16px rgba(0,0,0,.55);transform:rotate(6deg);animation:ay-cik 1s .7s both}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--takvim>span:first-of-type{position:absolute;left:0;right:0;top:0;padding:9% 0 7%;background:#ff6b00;color:#fff;font-weight:700!important}
-html body main.ay .ay-rozet.ay-rozet--takvim:before{content:"";position:absolute;top:-4px;left:26%;right:26%;height:14px;background:radial-gradient(circle,#16161a 3px,transparent 3.5px) 0 50%/50% 100% repeat-x;z-index:1}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--takvim b{color:#00173d}
-html body main.ay .ay-rozet.ay-rozet--takvim>span:last-of-type{color:#5b6173}
-
-/* kart: koyu lacivert kart, turuncu çizgi */
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kart,html body main.ay .ay-rozet.ay-rozet--kart{border-radius:18px;background:linear-gradient(160deg,#002a66,#00173d 70%);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 44px -18px rgba(0,23,61,.8);transform:rotate(-5deg);animation:ay-cik 1s .7s both}
-html body main.ay .ay-rozet.ay-rozet--kart:before{content:"";position:absolute;left:14%;right:14%;bottom:12%;height:4px;border-radius:2px;background:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kart b{color:#fff}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kart>span{color:rgba(255,255,255,.78)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kart>span:first-of-type{color:#ff9040}
-
-/* kurdele: köşeden geçen şerit */
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kurdele,html body main.ay .ay-rozet.ay-rozet--kurdele{border-radius:0;background:linear-gradient(180deg,#ff8a2b,#ff6b00 60%,#e65f00);box-shadow:0 18px 30px -16px rgba(0,0,0,.6);height:auto;padding:14% 6% 24%;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);animation:ay-cik 1s .7s both}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kurdele b{color:#16161a}
-html body main.ay .ay-rozet.ay-rozet--kurdele>span{color:#16161a}
-
 /* ---------- telefondaki kampanya kartı ---------- */
 body .ay-shk.ay-shk--damga .ay-shk-r{border-radius:50%;background:#16161a;box-shadow:0 0 0 3px #ff6b00,0 0 0 5px #16161a}
 body .ay-shk.ay-shk--etiket{background:#fff;color:#16161a!important;border:1px solid #e3e5ec;box-shadow:0 12px 26px -18px rgba(0,0,0,.4)}
@@ -218,133 +181,56 @@ body .ay-shk.ay-shk--kurdele small{color:#5b6173}
  .ay-kmp--geri .kg-geri span:last-child b,.ay-kmp--ilerleme .kg-bar i.on,.kg-tk i.on,.kg-hl-b,
  html body main.ay .ay-rozet[class*="ay-rozet--"]{animation:none!important}
 }
-/* ---------- ek rozetler ve hareketler (2026-12-17) ---------- */
-@property --kp{syntax:'<percentage>';inherits:false;initial-value:0%}
+/* ---------- ana sayfa rozeti: çizim (svg) rozetler ---------- */
 @keyframes kmNabiz{0%,100%{scale:1}14%{scale:1.09}28%{scale:.98}42%{scale:1.05}60%{scale:1}}
-@keyframes kmPop{0%,100%{scale:1}10%{scale:1.16}20%{scale:.94}30%{scale:1.04}40%{scale:1}}
-@keyframes kmBas{0%,100%{scale:1}6%{scale:1.18}12%{scale:.92}18%{scale:1.03}24%{scale:1}}
-@keyframes kmSek{0%,100%{translate:0 0}30%{translate:0 -14px}50%{translate:0 0}62%{translate:0 -5px}72%{translate:0 0}}
-@keyframes kmSuz{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes kmSall{0%,100%{rotate:calc(var(--kt,0deg) - 5deg)}50%{rotate:calc(var(--kt,0deg) + 5deg)}}
-@keyframes kmSarkac{0%,100%{rotate:-7deg}50%{rotate:7deg}}
-@keyframes kmTitre{0%,30%,100%{rotate:var(--kt,0deg)}4%,12%,20%{rotate:calc(var(--kt,0deg) - 7deg)}8%,16%,24%{rotate:calc(var(--kt,0deg) + 7deg)}}
-@keyframes kmCevir{0%,22%,100%{rotate:y 0deg}14%{rotate:y 360deg}}
-@keyframes kmHale{0%{box-shadow:inset 0 0 0 3px #ff6b00,0 0 0 0 rgba(255,107,0,.6)}70%,100%{box-shadow:inset 0 0 0 3px #ff6b00,0 0 0 22px rgba(255,107,0,0)}}
-@keyframes kmDalga{0%{box-shadow:0 0 0 5px #00173d,0 0 0 5px rgba(255,107,0,.7)}80%,100%{box-shadow:0 0 0 5px #00173d,0 0 0 18px rgba(255,107,0,0)}}
-@keyframes kmHalka{0%{--kp:0%}35%,100%{--kp:var(--kph,50%)}}
-@keyframes kmLcd{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.55}52%{opacity:1}}
-@keyframes kmYor{from{transform:rotate(0) translate(-15%,11%)}to{transform:rotate(360deg) translate(-15%,11%)}}
-@keyframes kmIsik{0%,55%{background-position:170% 0}100%{background-position:-70% 0}}
-html body main.ay .ay-rozet[class*="ay-rozet--"]>*{position:relative;z-index:2}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--patlama,html body main.ay .ay-rozet.ay-rozet--patlama{border-radius:0;background:#fff;box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));clip-path:polygon(50.0% 0.0%,57.6% 11.7%,69.1% 3.8%,71.7% 17.6%,85.4% 14.6%,82.4% 28.3%,96.2% 30.9%,88.3% 42.4%,100.0% 50.0%,88.3% 57.6%,96.2% 69.1%,82.4% 71.7%,85.4% 85.4%,71.7% 82.4%,69.1% 96.2%,57.6% 88.3%,50.0% 100.0%,42.4% 88.3%,30.9% 96.2%,28.3% 82.4%,14.6% 85.4%,17.6% 71.7%,3.8% 69.1%,11.7% 57.6%,0.0% 50.0%,11.7% 42.4%,3.8% 30.9%,17.6% 28.3%,14.6% 14.6%,28.3% 17.6%,30.9% 3.8%,42.4% 11.7%);--kt:-8deg;rotate:var(--kt);animation:ay-cik 1s .7s both,kmPop 2.6s ease-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--patlama b,html body main.ay .ay-rozet.ay-rozet--patlama b{color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--patlama>span,html body main.ay .ay-rozet.ay-rozet--patlama>span{color:#00173d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--madalya,html body main.ay .ay-rozet.ay-rozet--madalya{background:none;box-shadow:none;border-radius:0;overflow:visible;animation:ay-cik 1s .7s both,kmSarkac 3.4s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--madalya:after,html body main.ay .ay-rozet.ay-rozet--madalya:after{display:block;content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;border-radius:50%;background:#ff6b00;box-shadow:inset 0 0 0 6px #00173d,inset 0 0 0 8px #fff,0 18px 30px -14px rgba(0,0,0,.6)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--madalya:before,html body main.ay .ay-rozet.ay-rozet--madalya:before{content:"";position:absolute;z-index:0;left:24%;width:52%;top:62%;height:56%;background:#002a66;clip-path:polygon(0 0,44% 0,44% 100%,22% 84%,0 100%,0 0,56% 0,56% 100%,78% 84%,100% 100%,100% 0,56% 0)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--madalya b,html body main.ay .ay-rozet.ay-rozet--madalya b{color:#16161a}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--madalya>span,html body main.ay .ay-rozet.ay-rozet--madalya>span{color:#16161a}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kalkan,html body main.ay .ay-rozet.ay-rozet--kalkan{border-radius:0;background:linear-gradient(#ff6b00 0 27%,#00173d 27%);box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));clip-path:polygon(50% 0,100% 10%,100% 56%,50% 100%,0 56%,0 10%);justify-content:flex-start;padding-top:9%;height:auto;aspect-ratio:.86;animation:ay-cik 1s .7s both,kmNabiz 2.4s ease-in-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kalkan>span:first-of-type,html body main.ay .ay-rozet.ay-rozet--kalkan>span:first-of-type{color:#16161a;margin-bottom:12%}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kalkan b,html body main.ay .ay-rozet.ay-rozet--kalkan b{color:#fff}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kalkan>span:last-of-type,html body main.ay .ay-rozet.ay-rozet--kalkan>span:last-of-type{color:#ff9a4d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--altigen,html body main.ay .ay-rozet.ay-rozet--altigen{border-radius:0;background:#00173d;box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);animation:ay-cik 1s .7s both,kmCevir 6s ease-in-out 2.2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--altigen:before,html body main.ay .ay-rozet.ay-rozet--altigen:before{content:"";position:absolute;inset:5%;z-index:1;background:#ff6b00;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--altigen b,html body main.ay .ay-rozet.ay-rozet--altigen b{color:#16161a}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--altigen>span,html body main.ay .ay-rozet.ay-rozet--altigen>span{color:#16161a}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--bilet,html body main.ay .ay-rozet.ay-rozet--bilet{border-radius:10px;background:#fff;box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));height:auto;aspect-ratio:auto;padding:12% 8% 13%;--kt:-6deg;rotate:var(--kt);-webkit-mask:radial-gradient(circle at 0 50%,#0000 11px,#000 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 11px,#000 11.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 11px,#000 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 11px,#000 11.5px) right/51% 100% no-repeat;animation:ay-cik 1s .7s both,kmTitre 4s ease-in-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--bilet>span:first-of-type,html body main.ay .ay-rozet.ay-rozet--bilet>span:first-of-type{color:#00173d;padding-bottom:7%;margin-bottom:6%;border-bottom:2px dashed #ffc79c;width:78%}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--bilet b,html body main.ay .ay-rozet.ay-rozet--bilet b{color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--bilet>span:last-of-type,html body main.ay .ay-rozet.ay-rozet--bilet>span:last-of-type{color:#00173d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--balon,html body main.ay .ay-rozet.ay-rozet--balon{border-radius:50%;background:#fff;box-shadow:0 22px 40px -18px rgba(0,0,0,.6);animation:ay-cik 1s .7s both,kmSek 2.4s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--balon:before,html body main.ay .ay-rozet.ay-rozet--balon:before{content:"";position:absolute;left:8%;bottom:-6%;width:30%;height:30%;background:#fff;clip-path:polygon(0 100%,100% 0,55% 0,40% 10%);z-index:1}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--balon b,html body main.ay .ay-rozet.ay-rozet--balon b{color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--balon>span,html body main.ay .ay-rozet.ay-rozet--balon>span{color:#00173d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--pul,html body main.ay .ay-rozet.ay-rozet--pul{border-radius:0;box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));background:radial-gradient(circle,#0000 4.5px,#fff 5px) -7px -7px/14px 14px;--kt:5deg;rotate:var(--kt);animation:ay-cik 1s .7s both,kmSuz 4s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--pul:before,html body main.ay .ay-rozet.ay-rozet--pul:before{content:"";position:absolute;inset:7px;z-index:1;background:#fff;box-shadow:inset 0 0 0 4px #ff6b00,inset 0 0 0 6px #fff,inset 0 0 0 7px #00173d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--pul b,html body main.ay .ay-rozet.ay-rozet--pul b{color:#00173d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--pul>span,html body main.ay .ay-rozet.ay-rozet--pul>span{color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--elmas,html body main.ay .ay-rozet.ay-rozet--elmas{border-radius:0;background:#00173d;box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:ay-cik 1s .7s both,kmNabiz 2.4s ease-in-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--elmas:before,html body main.ay .ay-rozet.ay-rozet--elmas:before{content:"";position:absolute;inset:6%;z-index:1;background:#ff6b00;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--elmas b,html body main.ay .ay-rozet.ay-rozet--elmas b{color:#16161a;font-size:30px!important}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--elmas>span,html body main.ay .ay-rozet.ay-rozet--elmas>span{color:#16161a;font-size:10px!important}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cerceve,html body main.ay .ay-rozet.ay-rozet--cerceve{border-radius:50%;background:rgba(0,23,61,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 3px #ff6b00,0 18px 36px -18px rgba(0,0,0,.6);animation:ay-cik 1s .7s both,kmHale 2.4s ease-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cerceve:before,html body main.ay .ay-rozet.ay-rozet--cerceve:before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(255,255,255,.55)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cerceve b,html body main.ay .ay-rozet.ay-rozet--cerceve b{color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cerceve>span,html body main.ay .ay-rozet.ay-rozet--cerceve>span{color:#fff}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--lastik,html body main.ay .ay-rozet.ay-rozet--lastik{border-radius:10px;background:rgba(0,23,61,.35);box-shadow:inset 0 0 0 4px #ff6b00,inset 0 0 0 7px rgba(0,0,0,0),inset 0 0 0 9px #ff6b00;height:auto;aspect-ratio:auto;padding:15% 9%;--kt:-13deg;rotate:var(--kt);-webkit-mask:radial-gradient(circle at 30% 40%,#0007 0 1px,#000 1.6px) 0 0/9px 11px,linear-gradient(#000,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle at 30% 40%,#0007 0 1px,#000 1.6px) 0 0/9px 11px;animation:ay-cik 1s .7s both,kmBas 4s ease-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--lastik b,html body main.ay .ay-rozet.ay-rozet--lastik b{color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--lastik>span,html body main.ay .ay-rozet.ay-rozet--lastik>span{color:#ff6b00;letter-spacing:.16em!important}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kose,html body main.ay .ay-rozet.ay-rozet--kose{border-radius:12px 0 12px 12px;background:linear-gradient(225deg,#0000 22px,#fff 22.5px);box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));--kt:-4deg;rotate:var(--kt);animation:ay-cik 1s .7s both,kmSall 3.6s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kose:before,html body main.ay .ay-rozet.ay-rozet--kose:before{content:"";position:absolute;top:0;right:0;width:31px;height:31px;z-index:1;background:linear-gradient(225deg,#0000 50%,#ff6b00 50%);border-radius:0 0 0 8px}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kose b,html body main.ay .ay-rozet.ay-rozet--kose b{color:#00173d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kose>span:first-of-type,html body main.ay .ay-rozet.ay-rozet--kose>span:first-of-type{color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kose>span:last-of-type,html body main.ay .ay-rozet.ay-rozet--kose>span:last-of-type{color:#5b6173}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cip,html body main.ay .ay-rozet.ay-rozet--cip{width:196px;height:72px;border-radius:40px;background:#00173d;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 20px 36px -16px rgba(0,0,0,.65);display:grid;grid-template-columns:72px 1fr;grid-template-rows:1fr 1fr;align-items:center;padding:0 18px 0 0;column-gap:12px;animation:ay-cik 1s .7s both,kmSuz 4s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cip b,html body main.ay .ay-rozet.ay-rozet--cip b{grid-row:1/3;grid-column:1;align-self:stretch;display:grid;place-items:center;margin:0!important;border-radius:50%;background:#ff6b00;color:#16161a;font-size:24px!important;box-shadow:0 0 0 5px #00173d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cip>span,html body main.ay .ay-rozet.ay-rozet--cip>span{text-align:left!important;color:#fff;align-self:end}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cip>span:last-of-type,html body main.ay .ay-rozet.ay-rozet--cip>span:last-of-type{align-self:start;color:#ff9a4d;margin-top:4px}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yildizli,html body main.ay .ay-rozet.ay-rozet--yildizli{border-radius:50%;background:radial-gradient(circle at 50% 40%,#002a66,#00173d 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),inset 0 0 0 7px #00173d,inset 0 0 0 8px rgba(255,255,255,.3),0 20px 40px -16px rgba(0,0,0,.65);padding-top:10px;animation:ay-cik 1s .7s both,kmNabiz 2.6s ease-in-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yildizli:before,html body main.ay .ay-rozet.ay-rozet--yildizli:before{content:"\2605  \2605  \2605";position:absolute;top:15%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:2px;color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yildizli b,html body main.ay .ay-rozet.ay-rozet--yildizli b{color:#fff}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yildizli>span,html body main.ay .ay-rozet.ay-rozet--yildizli>span{color:#ff9a4d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--gunes,html body main.ay .ay-rozet.ay-rozet--gunes{background:none;box-shadow:none;border-radius:0;overflow:visible;animation:ay-cik 1s .7s both,kmNabiz 2.6s ease-in-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--gunes:before,html body main.ay .ay-rozet.ay-rozet--gunes:before{content:"";position:absolute;inset:-14%;z-index:0;border-radius:50%;background:repeating-conic-gradient(#ff6b00 0 5deg,#0000 5deg 15deg);-webkit-mask:radial-gradient(circle,#0000 52%,#000 53%);mask:radial-gradient(circle,#0000 52%,#000 53%);animation:kgDon 16s linear infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--gunes:after,html body main.ay .ay-rozet.ay-rozet--gunes:after{display:block;content:"";position:absolute;left:6%;top:6%;width:88%;height:88%;z-index:1;border-radius:50%;background:#ff6b00;box-shadow:0 0 0 4px #00173d,0 18px 30px -14px rgba(0,0,0,.6)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--gunes b,html body main.ay .ay-rozet.ay-rozet--gunes b{color:#16161a}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--gunes>span,html body main.ay .ay-rozet.ay-rozet--gunes>span{color:#16161a}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--fis,html body main.ay .ay-rozet.ay-rozet--fis{border-radius:0;background:#fff;box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));height:auto;aspect-ratio:auto;padding:16% 8% 18%;--kt:4deg;rotate:var(--kt);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x;animation:ay-cik 1s .7s both,kmSuz 4s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--fis>span,html body main.ay .ay-rozet.ay-rozet--fis>span{color:#00173d;font-family:ui-monospace,Menlo,Consolas,monospace!important}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--fis b,html body main.ay .ay-rozet.ay-rozet--fis b{color:#ff6b00;border-top:2px dashed #d5d9e2;border-bottom:2px dashed #d5d9e2;padding:6% 0;margin:6% 0!important;width:86%;text-align:center}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yatay,html body main.ay .ay-rozet.ay-rozet--yatay{border-radius:0 12px 12px 0;background:#00173d;box-shadow:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42));height:auto;aspect-ratio:auto;width:168px;padding:9% 8% 9% 22%;clip-path:polygon(18% 0,100% 0,100% 100%,18% 100%,0 50%);--kt:-10deg;rotate:var(--kt);animation:ay-cik 1s .7s both,kmSall 3.2s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yatay:before,html body main.ay .ay-rozet.ay-rozet--yatay:before{content:"";position:absolute;left:9%;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yatay b,html body main.ay .ay-rozet.ay-rozet--yatay b{color:#ff6b00}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yatay>span,html body main.ay .ay-rozet.ay-rozet--yatay>span{color:#fff}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--halka,html body main.ay .ay-rozet.ay-rozet--halka{border-radius:50%;--kp:var(--kph,50%);background:conic-gradient(#ff6b00 var(--kp),rgba(255,255,255,.2) 0);box-shadow:0 20px 40px -16px rgba(0,0,0,.65);animation:ay-cik 1s .7s both,kmHalka 5s cubic-bezier(.3,.7,.2,1) 1.4s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--halka:after,html body main.ay .ay-rozet.ay-rozet--halka:after{display:block;content:"";position:absolute;z-index:1;border-radius:50%;background:#00173d;left:9px;top:9px;width:calc(100% - 18px);height:calc(100% - 18px)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--halka b,html body main.ay .ay-rozet.ay-rozet--halka b{color:#fff}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--halka>span,html body main.ay .ay-rozet.ay-rozet--halka>span{color:#ff9a4d}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--ekran,html body main.ay .ay-rozet.ay-rozet--ekran{border-radius:16px;background:linear-gradient(180deg,#002a66,#00173d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 22px 40px -16px rgba(0,0,0,.65);--kt:-4deg;rotate:var(--kt);animation:ay-cik 1s .7s both,kmSuz 4s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--ekran b,html body main.ay .ay-rozet.ay-rozet--ekran b{color:#ff6b00;background:#081024;border-radius:8px;padding:6px 10px;margin:6px 0!important;font-family:ui-monospace,Menlo,Consolas,monospace!important;font-weight:700!important;letter-spacing:-.02em;box-shadow:inset 0 2px 6px rgba(0,0,0,.6);text-shadow:0 0 10px rgba(255,107,0,.55)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--ekran>span,html body main.ay .ay-rozet.ay-rozet--ekran>span{color:rgba(255,255,255,.8)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--katman,html body main.ay .ay-rozet.ay-rozet--katman{background:none;box-shadow:none;border-radius:0;overflow:visible;animation:ay-cik 1s .7s both,kmNabiz 3s ease-in-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--katman:before,html body main.ay .ay-rozet.ay-rozet--katman:before{content:"";position:absolute;z-index:0;inset:0;border-radius:50%;background:#002a66;transform:translate(-16%,12%);box-shadow:0 0 0 1px rgba(255,255,255,.18);animation:kmYor 7s linear 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--katman:after,html body main.ay .ay-rozet.ay-rozet--katman:after{display:block;content:"";position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;border-radius:50%;background:#ff6b00;box-shadow:0 18px 30px -14px rgba(0,0,0,.55)}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--katman b,html body main.ay .ay-rozet.ay-rozet--katman b{color:#16161a}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--katman>span,html body main.ay .ay-rozet.ay-rozet--katman>span{color:#16161a}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cerceve:before,html body main.ay .ay-rozet.ay-rozet--cerceve:before{animation:kgDon 14s linear infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yildizli:before,html body main.ay .ay-rozet.ay-rozet--yildizli:before{animation:kgTik 1.4s ease-in-out infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--cip b,html body main.ay .ay-rozet.ay-rozet--cip b{animation:kmDalga 1.8s ease-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--ekran b,html body main.ay .ay-rozet.ay-rozet--ekran b{animation:kmLcd 3s steps(1) 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--madalya,html body main.ay .ay-rozet.ay-rozet--madalya{transform-origin:50% 0}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--yatay,html body main.ay .ay-rozet.ay-rozet--yatay{transform-origin:9% 50%}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kose,html body main.ay .ay-rozet.ay-rozet--kose{transform-origin:50% 100%}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--damga,html body main.ay .ay-rozet.ay-rozet--damga{animation:ay-cik 1s .7s both,kmBas 4s ease-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--damga:before,html body main.ay .ay-rozet.ay-rozet--damga:before{animation:kgDon 18s linear infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--takvim,html body main.ay .ay-rozet.ay-rozet--takvim{--kt:6deg;rotate:var(--kt);transform:none;animation:ay-cik 1s .7s both,kmSek 2.6s ease-in-out 2s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kart,html body main.ay .ay-rozet.ay-rozet--kart{--kt:-5deg;rotate:var(--kt);transform:none;animation:ay-cik 1s .7s both,kmSuz 4s ease-in-out 1.8s infinite}
-html body main.ay .ay-kamp .ay-rozet.ay-rozet--kurdele,html body main.ay .ay-rozet.ay-rozet--kurdele{animation:ay-cik 1s .7s both,kmNabiz 2.6s ease-in-out 2s infinite}
-html body main.ay .ay-rozet .ay-rozet-i{display:none;position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,#0000 42%,rgba(255,255,255,.34) 50%,#0000 58%) 170% 0/260% 100% no-repeat;animation:kmIsik 5s ease-in-out 2.4s infinite}
-html body main.ay .ay-rozet--damga .ay-rozet-i,html body main.ay .ay-rozet--kart .ay-rozet-i,html body main.ay .ay-rozet--kurdele .ay-rozet-i,html body main.ay .ay-rozet--madalya .ay-rozet-i,html body main.ay .ay-rozet--kalkan .ay-rozet-i,html body main.ay .ay-rozet--elmas .ay-rozet-i,html body main.ay .ay-rozet--ekran .ay-rozet-i,html body main.ay .ay-rozet--yatay .ay-rozet-i,html body main.ay .ay-rozet--altigen .ay-rozet-i,html body main.ay .ay-rozet--patlama .ay-rozet-i{display:block}
-html body main.ay .ay-rozet--madalya .ay-rozet-i{border-radius:50%;z-index:1}html body main.ay .ay-rozet--patlama .ay-rozet-i{background-image:linear-gradient(110deg,#0000 38%,rgba(255,107,0,.28) 50%,#0000 62%)}
+html body main.ay .ay-kamp .ay-rozet.ay-rozet--svg,html body main.ay .ay-rozet.ay-rozet--svg{width:156px;height:156px;padding:0;border-radius:0;background:none;box-shadow:none;clip-path:none;-webkit-mask:none;mask:none;overflow:visible;display:block;top:136px}
+html body main.ay .ay-kamp .ay-rozet.ay-rozet--svg:before,html body main.ay .ay-kamp .ay-rozet.ay-rozet--svg:after{content:none;display:none}
+.ay-rozet--svg>svg.kr{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 18px rgba(0,8,30,.45))}
+.ay-rozet--svg svg.kr *{transform-box:fill-box;transform-origin:center}
+.ay-rozet--svg .kr-don{animation:krDon 26s linear infinite}
+.ay-rozet--svg .kr-don-y{animation:krDon 40s linear infinite reverse}
+.ay-rozet--svg .kr-nabiz{animation:krNabiz 2.8s ease-in-out 1.8s infinite}
+.ay-rozet--svg .kr-sallan{transform-box:view-box;animation:krSallan 3.4s ease-in-out infinite}
+.ay-rozet--svg .kr-zipla{animation:krZipla 2.6s ease-in-out 1.6s infinite}
+.ay-rozet--svg .kr-suz{animation:krSuz 4s ease-in-out infinite}
+.ay-rozet--svg .kr-cevir{animation:krCevir 7s ease-in-out 2s infinite}
+.ay-rozet--svg .kr-titre{animation:krTitre 3.6s ease-in-out 1.6s infinite}
+.ay-rozet--svg .kr-bas{animation:krBas 4s cubic-bezier(.3,.7,.3,1) 1.2s infinite}
+.ay-rozet--svg .kr-isik{transform-box:view-box;animation:krIsik 4.6s ease-in-out 1.4s infinite}
+.ay-rozet--svg .kr-lamba{animation:krLamba 1.6s linear infinite}
+.ay-rozet--svg .kr-parla{animation:krParla 2.9s ease-in-out infinite}
+.ay-rozet--svg .kr-dalga,.ay-rozet--svg .kr-yay{animation:krYay 2.4s ease-out infinite}
+.ay-rozet--svg .kr-yay2{animation-delay:1.2s}
+.ay-rozet--svg .kr-dol{animation:krDol 5s cubic-bezier(.4,0,.2,1) .8s infinite}
+.ay-rozet--svg .kr-led{animation:krLed 3.2s steps(1) infinite}
+@keyframes krDon{to{transform:rotate(360deg)}}
+@keyframes krNabiz{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}24%{transform:scale(.97)}36%{transform:scale(1.04)}50%{transform:scale(1)}}
+@keyframes krSallan{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes krZipla{0%,100%{transform:translateY(0)}20%{transform:translateY(-12px)}34%{transform:translateY(0)}44%{transform:translateY(-4px)}54%{transform:translateY(0)}}
+@keyframes krSuz{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes krCevir{0%,70%,100%{transform:scaleX(1)}80%{transform:scaleX(.06)}90%{transform:scaleX(1)}}
+@keyframes krTitre{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-6deg)}10%,20%,30%{transform:rotate(6deg)}35%{transform:rotate(0)}}
+@keyframes krBas{0%,62%,100%{transform:scale(1);opacity:1}68%{transform:scale(1.32);opacity:0}76%{transform:scale(.94);opacity:1}84%{transform:scale(1.03)}90%{transform:scale(1)}}
+@keyframes krIsik{0%,50%{transform:translateX(0)}100%{transform:translateX(340px)}}
+@keyframes krLamba{0%,100%{opacity:1}50%{opacity:.22}}
+@keyframes krParla{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.45);opacity:.35}}
+@keyframes krYay{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.38);opacity:0}}
+@keyframes krDol{0%{stroke-dashoffset:var(--kr-c)}45%,100%{stroke-dashoffset:0}}
+@keyframes krLed{0%,100%{opacity:1}46%{opacity:.5}48%{opacity:1}}
+@media (max-width:1100px){html body main.ay .ay-kamp .ay-rozet.ay-rozet--svg{width:132px;height:132px;top:10px}}
+@media (max-width:640px){html body main.ay .ay-kamp .ay-rozet.ay-rozet--svg,html body main.ay .ay-rozet.ay-rozet--svg{width:104px;height:104px;top:10px}.ay-rozet--svg>svg.kr{filter:drop-shadow(0 8px 10px rgba(0,8,30,.4))}}
+@media(prefers-reduced-motion:reduce){.ay-rozet--svg svg.kr *{animation:none!important}.ay-rozet--svg .kr-isik{display:none}body .ay-shk .ay-shk-r{animation:none!important}}
+/* telefondaki kampanya kartı: yeni rozetler */
+body .ay-shk.ay-shk--daire2,body .ay-shk.ay-shk--katman,body .ay-shk.ay-shk--gunes,body .ay-shk.ay-shk--madalya{background:linear-gradient(140deg,#ff8a2b,#ff6b00);color:#16161a!important}
+body .ay-shk.ay-shk--daire2 .ay-shk-r,body .ay-shk.ay-shk--katman .ay-shk-r,body .ay-shk.ay-shk--gunes .ay-shk-r,body .ay-shk.ay-shk--madalya .ay-shk-r{background:#00173d;color:#fff}
+body .ay-shk.ay-shk--daire2 small,body .ay-shk.ay-shk--katman small,body .ay-shk.ay-shk--gunes small,body .ay-shk.ay-shk--madalya small{color:rgba(22,22,26,.72)}
+body .ay-shk.ay-shk--rozet3{background:#fff;color:#16161a!important;border:1px solid #e3e5ec;box-shadow:0 12px 26px -18px rgba(0,0,0,.4)}
+body .ay-shk.ay-shk--rozet3 .ay-shk-r{background:#ff6b00;color:#16161a}
+body .ay-shk.ay-shk--rozet3 small{color:#5b6173}
 body .ay-shk[class*="ay-shk--"] .ay-shk-r{animation:kmNabiz 2.6s ease-in-out 2s infinite}
-@media (max-width:640px){
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--elmas b,html body main.ay .ay-rozet.ay-rozet--elmas b{font-size:19px!important}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--elmas>span,html body main.ay .ay-rozet.ay-rozet--elmas>span{font-size:7px!important}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--cip,html body main.ay .ay-rozet.ay-rozet--cip{width:138px;height:52px;grid-template-columns:52px 1fr;column-gap:8px;padding-right:12px}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--cip b,html body main.ay .ay-rozet.ay-rozet--cip b{font-size:16px!important;box-shadow:0 0 0 3px #00173d}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--yatay,html body main.ay .ay-rozet.ay-rozet--yatay{width:118px}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--yildizli:before,html body main.ay .ay-rozet.ay-rozet--yildizli:before{font-size:8px;top:12%}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--pul:before,html body main.ay .ay-rozet.ay-rozet--pul:before{inset:5px}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--pul,html body main.ay .ay-rozet.ay-rozet--pul{background-size:10px 10px;background-position:-5px -5px}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--ekran b,html body main.ay .ay-rozet.ay-rozet--ekran b{padding:3px 6px;margin:3px 0!important}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--halka:after,html body main.ay .ay-rozet.ay-rozet--halka:after{left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
- html body main.ay .ay-kamp .ay-rozet.ay-rozet--fis,html body main.ay .ay-rozet.ay-rozet--fis{padding:14% 7% 16%}
-}
 body .ay-shk.ay-shk--patlama,body .ay-shk.ay-shk--bilet,body .ay-shk.ay-shk--balon,body .ay-shk.ay-shk--pul,body .ay-shk.ay-shk--kose,body .ay-shk.ay-shk--fis{background:#fff;color:#16161a!important;border:1px solid #e3e5ec;box-shadow:0 12px 26px -18px rgba(0,0,0,.4)}
 body .ay-shk.ay-shk--patlama .ay-shk-r,body .ay-shk.ay-shk--bilet .ay-shk-r,body .ay-shk.ay-shk--balon .ay-shk-r,body .ay-shk.ay-shk--pul .ay-shk-r,body .ay-shk.ay-shk--kose .ay-shk-r,body .ay-shk.ay-shk--fis .ay-shk-r{background:#ff6b00;color:#16161a}
 body .ay-shk.ay-shk--patlama small,body .ay-shk.ay-shk--bilet small,body .ay-shk.ay-shk--balon small,body .ay-shk.ay-shk--pul small,body .ay-shk.ay-shk--kose small,body .ay-shk.ay-shk--fis small{color:#5b6173}
 body .ay-shk.ay-shk--kalkan,body .ay-shk.ay-shk--altigen,body .ay-shk.ay-shk--cerceve,body .ay-shk.ay-shk--lastik,body .ay-shk.ay-shk--cip,body .ay-shk.ay-shk--yildizli,body .ay-shk.ay-shk--yatay,body .ay-shk.ay-shk--halka,body .ay-shk.ay-shk--ekran,body .ay-shk.ay-shk--elmas{background:linear-gradient(140deg,#002a66,#00173d);color:#fff!important;border-bottom:3px solid #ff6b00}
 body .ay-shk.ay-shk--kalkan .ay-shk-r,body .ay-shk.ay-shk--altigen .ay-shk-r,body .ay-shk.ay-shk--cerceve .ay-shk-r,body .ay-shk.ay-shk--lastik .ay-shk-r,body .ay-shk.ay-shk--cip .ay-shk-r,body .ay-shk.ay-shk--yildizli .ay-shk-r,body .ay-shk.ay-shk--yatay .ay-shk-r,body .ay-shk.ay-shk--halka .ay-shk-r,body .ay-shk.ay-shk--ekran .ay-shk-r,body .ay-shk.ay-shk--elmas .ay-shk-r{background:#ff6b00;color:#16161a}
 body .ay-shk.ay-shk--kalkan small,body .ay-shk.ay-shk--altigen small,body .ay-shk.ay-shk--cerceve small,body .ay-shk.ay-shk--lastik small,body .ay-shk.ay-shk--cip small,body .ay-shk.ay-shk--yildizli small,body .ay-shk.ay-shk--yatay small,body .ay-shk.ay-shk--halka small,body .ay-shk.ay-shk--ekran small,body .ay-shk.ay-shk--elmas small{color:rgba(255,255,255,.72)}
-@media(prefers-reduced-motion:reduce){html body main.ay [class*="ay-rozet--"],html body main.ay [class*="ay-rozet--"] *,html body main.ay [class*="ay-rozet--"]:before,html body main.ay [class*="ay-rozet--"]:after,body .ay-shk .ay-shk-r{animation:none!important}html body main.ay .ay-rozet-i{display:none!important}}
