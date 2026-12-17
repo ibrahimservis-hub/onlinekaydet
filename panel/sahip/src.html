@@ -523,7 +523,7 @@ function skSet(alan,v,yaziyla){CACHE.sk[alan]=v;if(yaziyla){clearTimeout(CACHE.s
  const y=window.scrollY;render(true);requestAnimationFrame(()=>window.scrollTo(0,y))}
 async function skKaydet(){const k=CACHE.sk;const b={active:k.aktif,tur:k.tur,ucretsiz_ay:k.tur==="ay"?k.n:0,al_yil:k.x,bedava_yil:k.y,kamp_indirim:k.p,bitis:k.bitis,gorunum_serit:k.serit,gorunum_rozet:k.rozet,gorunum_sayac:k.sayac};
  if(!k.aktif&&!confirm("Kampanya kapatılsın mı? Sitedeki bütün kampanya yazıları, rozet ve sayaç kalkar; yeni hesaplar 7 günlük denemeyle açılır."))return;
- try{await api("/admin/campaigns/"+encodeURIComponent(k.id),{method:"PUT",body:b});toast(k.aktif?"Kaydedildi. Site birkaç dakika içinde "+skAd(k).toLocaleLowerCase("tr")+" olarak güncellenir.":"Kampanya kapatıldı. Site birkaç dakika içinde sade haline döner.");CACHE.sk=null;X
+ try{await api("/admin/campaigns/"+encodeURIComponent(k.id),{method:"PUT",body:b});toast(k.aktif?"Kaydedildi. Site birkaç dakika içinde "+skAd(k).toLocaleLowerCase("tr")+" olarak güncellenir.":"Kampanya kapatıldı. Site birkaç dakika içinde sade haline döner.");CACHE.sk=null;render(true)}catch(e){toast(e.message,1)}}
 function kVal(){const v=i=>($("#"+i)||{}).value||"",ck=i=>!!($("#"+i)||{}).checked;return{v,ck}}
 function kPrev(){if(!$("#kv"))return;const {v,ck}=kVal(),c=CACHE.ked||{},ac=v("k_ac")||"#d0345f",ind=+v("k_ind")||0,sus=v("k_sus"),sr=[...document.querySelectorAll(".k_sr:checked")].map(x=>x.value),pks=[...document.querySelectorAll(".k_pk:checked")].map(x=>x.value);
  const s=$("#kv_s");const ser=c.always||!$("#kg_serit")||ck("kg_serit");s.style.display=ser?"":"none";s.style.background=ac;
