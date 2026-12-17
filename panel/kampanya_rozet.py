@@ -363,8 +363,8 @@ def r_halka(u, b, a, h, o):
     dolu = c * max(.05, min(1, o / 100.0))
     return ('<circle cx="100" cy="100" r="96" fill="%s"/>' % L1 +
             '<circle cx="100" cy="100" r="%d" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="12"/>' % r +
-            '<circle class="kr-dol" cx="100" cy="100" r="%d" fill="none" stroke="%s" stroke-width="12" stroke-linecap="round" '
-            'stroke-dasharray="%.1f %.1f" transform="rotate(-90 100 100)" style="--kr-c:%.1f"/>' % (r, T1, dolu, c, dolu) +
+            '<g transform="rotate(-90 100 100)"><circle class="kr-dol" cx="100" cy="100" r="%d" fill="none" stroke="%s" stroke-width="12" stroke-linecap="round" '
+            'stroke-dasharray="%.1f %.1f" style="--kr-c:%.1f"/></g>' % (r, T1, dolu, c, dolu) +
             _uc(u, b, a, 100, T2, "#fff", T2, 106, 46, 13))
 
 
@@ -376,7 +376,7 @@ def r_ekran(u, b, a, h, o):
             '<rect x="10" y="36" width="180" height="128" rx="16" fill="%s"/>' % L2 +
             '<rect x="22" y="48" width="156" height="104" rx="8" fill="url(#%s-p)"/>' % k +
             _t(100, 70, tr_buyuk(u), _fs(tr_buyuk(u), 130, 12, .7), "#9fb0d6", 600, 2.4, fam=MONO) +
-            '<g class="kr-led">' + _t(100, 108 + fb * .36, b, fb, T1, 800, 0, fam=MONO, stil="filter:drop-shadow(0 0 6px rgba(255,107,0,.7))") + '</g>' +
+            '<g class="kr-led">' + _t(100, 108 + fb * .36, b, fb, T1, 800, 0, fam=MONO, stil="filter:drop-shadow(0 0 6px rgba(255,107,0,.7));word-spacing:-.38em") + '</g>' +
             _t(100, 144, tr_buyuk(a), _fs(tr_buyuk(a), 130, 11, .7), "#9fb0d6", 600, 2.4, fam=MONO) +
             '<circle cx="176" cy="44" r="2.4" class="kr-lamba" fill="%s"/>' % T1 + '</g></g>')
 
