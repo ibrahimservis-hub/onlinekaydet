@@ -63,7 +63,7 @@ SAYACLAR = [  # fiyatlar sayfasındaki kampanya sayacı
 ]
 TURLER = ("ay", "yil", "indirim")
 VARSAYILAN = {"aktif": True, "tur": "ay", "n": 6, "x": 1, "y": 1, "p": 20, "bitis": "", "serit": "sayac", "rozet": "daire", "sayac": "cubuk"}
-SURUM = 3                                   # kmp-gorunum.css / .js sürümü (değişince artır)
+SURUM = 4                                   # kmp-gorunum.css / .js sürümü (değişince artır)
 _SNAP = None
 
 
@@ -124,7 +124,8 @@ def galeri(html, c, sec=""):
     bas = bas.group(0) if bas else "<head></head>"
     bas = re.sub(r"<title>.*?</title>", "<title>Kampanya rozetleri</title>", bas, flags=re.S)
     bas = bas.replace("</head>", """<style>
-html body{margin:0;background:#00173d;color:#fff;font-family:"IBM Plex Sans",system-ui,sans-serif}
+:root{--ay-ink:#16161a;--ay-d:"Archivo","IBM Plex Sans",system-ui,sans-serif;--ay-m:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+html,html body{margin:0;background:#00173d!important;color:#fff;font-family:"IBM Plex Sans",system-ui,sans-serif}
 html body main.ay.rzg{display:block;max-width:1240px;margin:0 auto;padding:34px 22px 60px;background:none}
 .rzg h1{font:800 30px/1.15 "Archivo","IBM Plex Sans",system-ui,sans-serif;margin:0 0 6px;color:#fff}
 .rzg>p{margin:0 0 26px;color:rgba(255,255,255,.7);font-size:15px}
@@ -132,7 +133,7 @@ html body main.ay.rzg{display:block;max-width:1240px;margin:0 auto;padding:34px 
 .rzg li{background:radial-gradient(120% 90% at 50% 0,#0c3577,#002a66 55%,#00173d);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:0 0 16px;text-align:center;overflow:hidden}
 .rzg li.on{border-color:#ff6b00;box-shadow:inset 0 0 0 1px #ff6b00}
 html body main.ay.rzg .ay-kamp{position:relative;height:236px;display:grid;place-items:center}
-html body main.ay.rzg .ay-kamp .ay-rozet{position:relative;right:auto;top:auto;margin:0}
+html body main.ay.rzg .ay-kamp .ay-rozet{position:relative!important;right:auto!important;left:auto!important;top:auto!important;margin:0!important}
 .rzg .no{display:inline-block;min-width:22px;padding:2px 6px;margin-right:6px;border-radius:6px;background:rgba(255,255,255,.12);font:700 12px/1.4 system-ui}
 .rzg li b{font:700 15px/1.3 "Archivo","IBM Plex Sans",system-ui,sans-serif}
 .rzg li small{display:block;margin:5px 14px 0;color:rgba(255,255,255,.66);font-size:13px;line-height:1.4}
