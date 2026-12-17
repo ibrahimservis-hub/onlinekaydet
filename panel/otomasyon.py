@@ -203,10 +203,21 @@ def _ham(a, sha, yol):
     return r.content
 
 
+GORSEL = (".webp", ".png", ".jpg", ".jpeg", ".woff2", ".ico", ".mp4", ".webm")
+
+
+def _eksik_gorsel(git_yol):
+    """Depoda olup sunucuda bulunmayan görsel/yazı tipi dosyası: önceki bir yayında yazılamadıysa bir sonraki yayında tamamlanır."""
+    if not git_yol.lower().endswith(GORSEL):
+        return False
+    lp = yerel_yol(git_yol)
+    return bool(lp) and not os.path.isfile(lp)
+
+
 def yayin_plani(a, eski, yeni):
     """İki commit arasında değişen, sunucuya yazılacak dosyalar: [(git_yol, yerel_yol)], silinenler."""
     e, y = _agac(a, eski), _agac(a, yeni)
-    yaz = [(p, yerel_yol(p)) for p, s in y.items() if e.get(p) != s]
+    yaz = [(p, yerel_yol(p)) for p, s in y.items() if e.get(p) != s or _eksik_gorsel(p)]
     sil = [p for p in e if p not in y and yerel_yol(p)]
     return [(p, l) for p, l in yaz if l], sil
 

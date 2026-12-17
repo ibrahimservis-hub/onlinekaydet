@@ -56,7 +56,13 @@ def _bytes(name, i):
 def register(api_router):
     @api_router.get("/public/tema-thumb/{slug}")
     async def tema_thumb(slug: str):
+        if not re.fullmatch(r"[a-z0-9-]{3,60}", slug):
+            raise HTTPException(404, "Yok")
         f = os.path.join(HERE, "tema_thumb", slug + ".webp")
+        if not os.path.isfile(f):           # panel kopyası eksikse satış sitesindeki kopya (site/v9/tt) kullanılır
+            yedek = os.path.normpath(os.path.join(HERE, "..", "onlinekaydet.com", "v9", "tt", slug + ".webp"))
+            if os.path.isfile(yedek):
+                f = yedek
         if re.fullmatch(r"c\d\d-[a-z]+", slug) and not os.path.isfile(f):          # sinematik temalar: önizleme resmi = temanın ilk gerçek fotoğrafı
             try:
                 h = open(os.path.join(HERE, "..", "themes", "html", slug + ".html"), encoding="utf-8").read()
