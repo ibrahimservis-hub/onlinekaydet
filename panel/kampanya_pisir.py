@@ -632,6 +632,12 @@ async def yenile(db=None, kayit=None):
     import asyncio
     if kayit is None and db is not None:
         kayit = await db.main().site_campaigns.find_one({"always": True}, {"_id": 0})
+        if kayit is not None and not kayit.get("rozet_secim_1"):
+            # 17 Aralık: sahibinin seçtiği "Mühür" rozeti bir kez yayına alınır; sonra panelden ne seçilirse o kalır
+            if kayit.get("gorunum_rozet") in (None, "", "daire"):
+                kayit["gorunum_rozet"] = "damga"
+            kayit["rozet_secim_1"] = True
+            await db.main().site_campaigns.update_one({"always": True}, {"$set": {"gorunum_rozet": kayit["gorunum_rozet"], "rozet_secim_1": True}})
     if kayit is None:
         return {"degisiklik": False}
     if not kaydet(ayar_kayittan(kayit)):
