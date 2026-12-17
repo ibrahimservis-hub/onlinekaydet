@@ -210,12 +210,13 @@
       b.classList.add('og-dar'); if (!tas()) return;
       if (yedek && yedek.offsetWidth > 0) {
         // şeritteki diğer öğelerin genişliği; rozet onları sıkıştırırsa yazı gizlenir, yalnız bayrak kalır
-        var kom = function () { var w = 0, k = yedek.parentNode.children; for (var i = 0; i < k.length; i++) if (k[i] !== yedek) w += k[i].getBoundingClientRect().width; return w };
-        var w0 = kom();
+        // şeritteki diğer grupların iç öğeleri daralıyor ya da alt satıra kayıyorsa sıkışmış sayılır
+        var kom = function () { var o = [], k = yedek.parentNode.children; for (var i = 0; i < k.length; i++) { if (k[i] === yedek) continue; o.push(-k[i].getBoundingClientRect().height); for (var j = 0; j < k[i].children.length; j++) { var r = k[i].children[j].getBoundingClientRect(); o.push(r.width, -r.height) } } return o };
+        var w0 = kom(), sik = function () { var w = kom(); for (var i = 0; i < w0.length; i++) if (w[i] < w0[i] - 1) return true; return false };
         b.classList.remove('og-dar'); b.classList.add('og-an');
         yedek.insertBefore(b, yedek.firstChild);
         b.classList.toggle('og-dk', koyu(yedek));
-        if (kom() < w0 - 1) { b.classList.add('og-dar'); if (kom() < w0 - 1) b.classList.add('og-yok') }
+        if (sik()) { b.classList.add('og-dar'); if (sik()) b.classList.add('og-yok') }
         return;
       }
       b.classList.add('og-yok');
