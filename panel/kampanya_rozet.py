@@ -274,13 +274,13 @@ def r_cerceve(u, b, a, h, o):
 def r_lastik(u, b, a, h, o):
     k = "kr-lastik"
     return ('<filter id="%s-f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>'
-            '<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.55"/><feComposite in="SourceGraphic" operator="in"/></filter>' % k +
+            '<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.5"/><feComposite in="SourceGraphic" operator="in"/></filter>' % k +
             '<g class="kr-bas"><g transform="rotate(-12 100 100)" filter="url(#%s-f)">' % k +
-            '<rect x="18" y="52" width="164" height="96" rx="10" fill="none" stroke="%s" stroke-width="5"/>' % T1 +
-            '<rect x="27" y="61" width="146" height="78" rx="5" fill="none" stroke="%s" stroke-width="1.6"/>' % T1 +
-            _t(100, 82, tr_buyuk(u), _fs(tr_buyuk(u), 120, 13, .7), T1, 800, 3) +
-            _t(100, 116, b, _fs(b, 130, 34), T1, 900, 0) +
-            _t(100, 132, tr_buyuk(a), _fs(tr_buyuk(a), 120, 11, .7), T1, 800, 3) + '</g></g>')
+            '<rect x="18" y="52" width="164" height="96" rx="10" fill="none" stroke="%s" stroke-width="6"/>' % T2 +
+            '<rect x="27" y="61" width="146" height="78" rx="5" fill="none" stroke="%s" stroke-width="2"/>' % T2 +
+            _t(100, 82, tr_buyuk(u), _fs(tr_buyuk(u), 120, 13, .7), T2, 800, 3) +
+            _t(100, 120, b, _fs(b, 140, 42), T2, 900, 0) +
+            _t(100, 132, tr_buyuk(a), _fs(tr_buyuk(a), 120, 11, .7), T2, 800, 3) + '</g></g>')
 
 
 def r_kose(u, b, a, h, o):
