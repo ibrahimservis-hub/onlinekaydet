@@ -186,7 +186,7 @@ body .ay-shk.ay-shk--kurdele small{color:#5b6173}
 html body main.ay .ay-kamp .ay-rozet.ay-rozet--svg,html body main.ay .ay-rozet.ay-rozet--svg{width:156px;height:156px;padding:0;border-radius:0;background:none;box-shadow:none;clip-path:none;-webkit-mask:none;mask:none;overflow:visible;display:block;top:136px}
 html body main.ay .ay-kamp .ay-rozet.ay-rozet--svg:before,html body main.ay .ay-kamp .ay-rozet.ay-rozet--svg:after{content:none;display:none}
 .ay-rozet--svg>svg.kr{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 18px rgba(0,8,30,.45))}
-.ay-rozet--svg svg.kr *{transform-box:fill-box;transform-origin:center}
+.ay-rozet--svg svg.kr [class*="kr-"]{transform-box:fill-box;transform-origin:center}
 .ay-rozet--svg .kr-don{animation:krDon 26s linear infinite}
 .ay-rozet--svg .kr-don-y{animation:krDon 40s linear infinite reverse}
 .ay-rozet--svg .kr-nabiz{animation:krNabiz 2.8s ease-in-out 1.8s infinite}

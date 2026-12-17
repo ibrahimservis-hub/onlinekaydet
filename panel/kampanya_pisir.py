@@ -66,7 +66,7 @@ SAYACLAR = [  # fiyatlar sayfasındaki kampanya sayacı
 ]
 TURLER = ("ay", "yil", "indirim")
 VARSAYILAN = {"aktif": True, "tur": "ay", "n": 6, "x": 1, "y": 1, "p": 20, "bitis": "", "serit": "sayac", "rozet": "daire", "sayac": "cubuk"}
-SURUM = 5                                   # kmp-gorunum.css / .js sürümü (değişince artır)
+SURUM = 6                                   # kmp-gorunum.css / .js sürümü (değişince artır)
 _SNAP = None
 
 
@@ -136,8 +136,8 @@ html body main.ay.rzg{display:block;max-width:1240px;margin:0 auto;padding:34px 
 .rzg li{background:radial-gradient(120% 90% at 50% 0,#0c3577,#002a66 55%,#00173d);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:0 0 16px;text-align:center;overflow:hidden}
 .rzg li.on{border-color:#ff6b00;box-shadow:inset 0 0 0 1px #ff6b00}
 html body main.ay.rzg .ay-kamp{position:relative;height:236px;display:grid;place-items:center}
-html body main.ay.rzg .ay-kamp .ay-rozet{position:absolute!important;right:auto!important;left:50%!important;top:50%!important;bottom:auto!important;margin:0!important;translate:-50% -50%}
-html body main.ay.rzg .ay-kamp{padding:0!important;margin:0!important;width:auto!important;min-height:0!important;display:block!important}
+html body main.ay.rzg .ay-kamp .ay-rozet{position:relative!important;inset:auto!important;margin:0!important;translate:none!important;rotate:none!important;scale:none!important;transform:none!important;flex:none}
+html body main.ay.rzg .ay-kamp{padding:0!important;margin:0!important;width:auto!important;height:236px!important;min-height:0!important;display:flex!important;align-items:center;justify-content:center;overflow:visible}
 .rzg .no{display:inline-block;min-width:22px;padding:2px 6px;margin-right:6px;border-radius:6px;background:rgba(255,255,255,.12);font:700 12px/1.4 system-ui}
 .rzg li b{font:700 15px/1.3 "Archivo","IBM Plex Sans",system-ui,sans-serif}
 .rzg li small{display:block;margin:5px 14px 0;color:rgba(255,255,255,.66);font-size:13px;line-height:1.4}
