@@ -74,8 +74,8 @@
       '.og-dk .og-a{color:rgba(255,255,255,.78)}.og-dk.og-yas .og-u{color:#fff}.og-dk .og-k{filter:invert(1) brightness(.9)}.og-dk{border-left-color:rgba(255,255,255,.22)}' +
       '@media (max-width:1100px){.og-a{display:none}}' +
       '@media (max-width:600px){.og-t{display:none}.og-b{margin-left:8px;padding-left:8px;gap:6px}}' +
-      '.og-dar .og-t{display:none}.og-b.og-dar{margin-left:8px;padding-left:8px}.og-b.og-yok{display:none}' +
-      '.og-b.og-an{margin:0 4px 0 0;padding:0 14px 0 0;border-left:0;border-right:1px solid rgba(255,255,255,.22);gap:7px}.og-an .og-u{font-size:13.5px}.og-an .og-a{display:none!important}.og-dk:not(.og-yas):not(.og-oz) .og-u{color:#ff7a7a}' +
+      '.og-dar .og-t{display:none}.og-b.og-dar:not(.og-an){margin-left:8px;padding-left:8px}.og-b.og-yok{display:none}' +
+      '.og-b.og-an{margin:0 2px 0 0;padding:0 12px 0 0;border-left:0;border-right:1px solid rgba(255,255,255,.22);gap:7px}.og-an .og-u{font-size:13.5px}.og-an .og-a{display:none!important}.og-dk:not(.og-yas):not(.og-oz) .og-u{color:#ff7a7a}' +
       '.og-e{height:30px;width:30px;display:block;flex:none;animation:og-fl 3.2s ease-in-out infinite}.og-oz .og-u{color:inherit}.og-dk.og-oz .og-u{color:#fff}' +
       '.og-s.oz{background:linear-gradient(90deg,transparent,currentColor,transparent);opacity:.25}' +
       '.og-fx{position:fixed;inset:0;pointer-events:none;z-index:2147483000}' +
@@ -209,9 +209,13 @@
       if (!tas()) return;
       b.classList.add('og-dar'); if (!tas()) return;
       if (yedek && yedek.offsetWidth > 0) {
+        // şeritteki diğer öğelerin genişliği; rozet onları sıkıştırırsa yazı gizlenir, yalnız bayrak kalır
+        var kom = function () { var w = 0, k = yedek.parentNode.children; for (var i = 0; i < k.length; i++) if (k[i] !== yedek) w += k[i].getBoundingClientRect().width; return w };
+        var w0 = kom();
         b.classList.remove('og-dar'); b.classList.add('og-an');
         yedek.insertBefore(b, yedek.firstChild);
         b.classList.toggle('og-dk', koyu(yedek));
+        if (kom() < w0 - 1) { b.classList.add('og-dar'); if (kom() < w0 - 1) b.classList.add('og-yok') }
         return;
       }
       b.classList.add('og-yok');
