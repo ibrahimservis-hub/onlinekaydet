@@ -3059,6 +3059,8 @@ icerik.register(api_router, db, {"require_admin": require_admin})
 
 import destek
 destek.register(api_router, db, {"require_admin": require_admin})
+import rozet
+rozet.register(api_router, db, {"require_admin": require_admin})
 import formlar
 formlar.register(api_router, db)
 
