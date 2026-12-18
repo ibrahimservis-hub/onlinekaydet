@@ -925,7 +925,12 @@ var GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'
 function ld(k){if(window.__YP_FRAME&&(k==='ypt'||k==='token'))return window.__YP_FRAME_TOKEN||'';try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function sv(k,v){if(window.__YP_FRAME&&(k==='ypt'||k==='token'))return;try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 async function api(p,o){o=o||{};var h={'Content-Type':'application/json'};if(TOK)h.Authorization='Bearer '+TOK;
- var r=await fetch('/api'+p,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});var j={};try{j=await r.json()}catch(e){}
+ var r,j,jsonOk,deneme=0;
+ for(;;){r=await fetch('/api'+p,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});j={};jsonOk=true;try{j=await r.json()}catch(e){jsonOk=false}
+  /* 502/503/504 ve JSON olmayan gövde: istek uygulamaya hiç ulaşmadı (sunucu yeniden başlıyor). Güvenle tekrar dene. */
+  if((r.status===502||r.status===503||(r.status===504&&!o.method))&&!jsonOk&&deneme<4){deneme++;await new Promise(function(ok){setTimeout(ok,deneme*3000)});continue}
+  break}
+ if((r.status===502||r.status===503||r.status===504)&&!jsonOk){var e0=new Error('Sunucu şu an yeniden başlıyor. Bir dakika sonra tekrar deneyin, yazdıklarınız ekranda duruyor.');e0.status=r.status;throw e0}
  if(r.status===401&&p.indexOf('/auth/')!==0){logout(true);throw new Error('Oturum süresi doldu, yeniden girin')}
  if(r.status===403&&typeof j.detail==='string'&&j.detail.indexOf('süreniz doldu')>-1){sureDoldu(j.detail)}
  if(!r.ok){var m=j.detail;if(Array.isArray(m))m=m.map(function(x){return x.msg}).join(', ');var e=new Error(typeof m==='string'?m:'İşlem yapılamadı ('+r.status+')');e.status=r.status;e.detail=j.detail;throw e}return j}
