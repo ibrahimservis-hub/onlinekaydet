@@ -119,9 +119,23 @@ def register(api_router, db, deps):
             except Exception:                                      # noqa: BLE001
                 pass
 
+    async def yedekler():
+        """Firmanın kaydına yazılamayıp ana veritabanına yedeklenen talepleri (varsa) firmanın kendi listesine katar."""
+        try:
+            f = await firma()
+            fid = f.get("id") or tenant.current() or "ana"
+            return [y["ticket"] async for y in db.main().support_tickets.find({"firm_id": fid, "yedek": True}, {"_id": 0, "ticket": 1})
+                    if y.get("ticket")]
+        except Exception:                                          # noqa: BLE001
+            return []
+
     @api_router.get("/yp/destek")
     async def liste(state: str = "", q: str = "", _: dict = Depends(adm)):
         rows = await db.yp_tickets.find({}, {"_id": 0}).to_list(2000)
+        ydk = await yedekler()
+        if ydk:
+            var = {r.get("id") for r in rows}
+            rows += [y for y in ydk if y.get("id") not in var]
         qq = _t(q, 60).lower()
         if qq:
             rows = [r for r in rows if qq in (r.get("subject", "") + " " + r.get("no", "")).lower()]
@@ -130,7 +144,7 @@ def register(api_router, db, deps):
         elif state in DURUM:
             rows = [r for r in rows if r.get("state") == state]
         rows.sort(key=lambda r: r.get("last_at") or r.get("at") or "", reverse=True)
-        allr = await db.yp_tickets.find({}, {"_id": 0, "state": 1}).to_list(2000)
+        allr = await db.yp_tickets.find({}, {"_id": 0, "state": 1}).to_list(2000) + [{"state": y.get("state")} for y in ydk]
         return {"items": [view(r) for r in rows],
                 "counts": dict({k: len([x for x in allr if x.get("state") == k]) for k in DURUM},
                                hepsi=len(allr), acik=len([x for x in allr if x.get("state") != "kapandi"])),
@@ -141,6 +155,8 @@ def register(api_router, db, deps):
     @api_router.get("/yp/destek/{tid}")
     async def tek(tid: str, _: dict = Depends(adm)):
         t = await db.yp_tickets.find_one({"id": _t(tid, 24)}, {"_id": 0})
+        if not t:
+            t = next((y for y in await yedekler() if y.get("id") == _t(tid, 24)), None)
         if not t:
             raise HTTPException(404, "Talep bulunamadı")
         return {"item": view(t)}
@@ -159,10 +175,14 @@ def register(api_router, db, deps):
         onc = _t(payload.get("priority"), 20) or "normal"
         if onc not in dict(ONCELIK):
             raise HTTPException(422, "Öncelik geçersiz")
-        n = await sayac("destek_sayac") - 1
-        if n < await db.yp_tickets.count_documents({}):           # eski kayıtlarla çakışmasın
-            n = await db.yp_tickets.count_documents({})
-            await db.app_settings.update_one({"_id": "destek_sayac"}, {"$set": {"n": n + 1}}, upsert=True)
+        try:
+            n = await sayac("destek_sayac") - 1
+            var = await db.yp_tickets.count_documents({})
+            if n < var:                                            # eski kayıtlarla çakışmasın
+                n = var
+                await db.app_settings.update_one({"_id": "destek_sayac"}, {"$set": {"n": n + 1}}, upsert=True)
+        except Exception:                                          # noqa: BLE001
+            n = int(datetime.now(TR).strftime("%m%d%H%M")) % 10000  # sayaç yazılamasa da talep numarasız kalmasın
         ek = dosyalar(payload.get("files"))
         t = {"id": uuid.uuid4().hex[:12], "no": "DT-%s-%04d" % (_now()[:4], n + 1),
              "subject": konu, "category": kat, "priority": onc,
@@ -170,8 +190,32 @@ def register(api_router, db, deps):
              "at": _now(), "last_at": _now(), "by": user.get("email") or "panel",
              "parent": _t(payload.get("parent"), 24),
              "messages": [{"at": _now(), "by": "isletme", "text": body, "files": ek}]}
-        await db.yp_tickets.insert_one(dict(t))
-        await dizin(t, await firma(), "Yeni destek talebi" + (" (işim duruyor)" if onc == "yuksek" else ""))
+        try:
+            await db.yp_tickets.insert_one(dict(t))
+        except Exception as e:                                     # noqa: BLE001
+            # Talep firmanın kaydına yazılamadıysa ana veritabanına tam haliyle yedeklenir; OnlineKaydet destek listesinde görünür.
+            f = {}
+            try:
+                f = await firma()
+                await db.main().support_tickets.update_one(
+                    {"firm_id": f.get("id") or tenant.current() or "ana", "tid": t["id"]},
+                    {"$set": dict({k: t.get(k, "") for k in ("no", "subject", "category", "priority", "state", "at", "last_at", "screen")},
+                                  firm_id=f.get("id") or tenant.current() or "ana", firm_name=f.get("name", ""), tid=t["id"],
+                                  last_by="isletme", n_mesaj=1, yedek=True, ticket=t, yazilamadi="%s: %s" % (type(e).__name__, str(e)[:200]))},
+                    upsert=True)
+            except Exception:                                      # noqa: BLE001
+                raise e
+            try:
+                import notify
+                await notify.notify_owner_t(db.main(), "Destek talebi firmanın kaydına yazılamadı, yedeğe alındı: %s · %s (%s) — %s"
+                                            % (f.get("name", ""), konu, t["no"], type(e).__name__), "destek")
+            except Exception:                                      # noqa: BLE001
+                pass
+            return {"ok": True, "item": view(t), "yedek": True}
+        try:
+            await dizin(t, await firma(), "Yeni destek talebi" + (" (işim duruyor)" if onc == "yuksek" else ""))
+        except Exception:                                          # noqa: BLE001
+            pass
         return {"ok": True, "item": view(t)}
 
     @api_router.post("/yp/destek/{tid}/mesaj")
@@ -252,6 +296,9 @@ def register(api_router, db, deps):
         f, fdb = await firma_db(fid)
         t = await fdb.yp_tickets.find_one({"id": _t(tid, 24)}, {"_id": 0})
         if not t:
+            y = await db.main().support_tickets.find_one({"firm_id": f["id"], "tid": _t(tid, 24), "yedek": True}, {"_id": 0})
+            if y and y.get("ticket"):
+                return {"item": view(y["ticket"]), "firm": f, "yedek": True}
             raise HTTPException(404, "Talep bulunamadı")
         for m in t.get("messages") or []:
             if m.get("by") != "destek":

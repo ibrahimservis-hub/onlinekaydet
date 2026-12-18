@@ -414,8 +414,9 @@ def make_middleware(db, get_current_user):
         try:
             response = await call_next(request)
         except Exception as e:                          # noqa: BLE001
-            await log_error(db, request, e, user)
-            return JSONResponse(status_code=500, content={"detail": "Sunucu hatası. Kayıt altına alındı."})
+            ref = await log_error(db, request, e, user)
+            return JSONResponse(status_code=500, content={"detail": "Sunucu hatası. Kayıt altına alındı." + (" (Kayıt no: %s)" % ref if ref else ""),
+                                                          "ref": ref or ""})
         async def _after():
             try:
                 if response.status_code >= 500:
@@ -496,19 +497,44 @@ def _acct():
     return {"total_threads": tot, "procs": out[:40]}
 
 
+def _hata_ozet(exc) -> str:
+    """Hata türü ve (varsa) veritabanı hata kodu: kullanıcıya gösterilen kayıt numarasının yanında sebebi de belli eder."""
+    kod = getattr(exc, "code", None)
+    return type(exc).__name__ + (" %s" % kod if isinstance(kod, int) else "")
+
+
 async def log_error(db, request, exc, user=None, trace=True):
+    """Hatayı kaydeder ve kısa kayıt numarasını döndürür. Firma hesabındaki hata ana (platform) veritabanına da yazılır:
+    firmanın panelindeki hatayı platform sahibi görür ve bildirimi o alır (firma yöneticisine sunucu uyarısı gitmez)."""
+    ref = uuid.uuid4().hex[:8]
+    doc = {"id": str(uuid.uuid4()), "ref": ref, "at": notify._now(), "method": request.method, "path": request.url.path,
+           "error": str(exc)[:300], "type": type(exc).__name__, "ozet": _hata_ozet(exc), "user": (user or {}).get("email", ""),
+           "trace": traceback.format_exc()[-2500:] if trace else ""}
+    log.error("hata %s %s [%s]: %s", request.method, request.url.path, ref, exc)
+    firma = ""
     try:
-        doc = {"id": str(uuid.uuid4()), "at": notify._now(), "method": request.method, "path": request.url.path,
-               "error": str(exc)[:300], "type": type(exc).__name__, "user": (user or {}).get("email", ""),
-               "trace": traceback.format_exc()[-2500:] if trace else ""}
-        await db.error_log.insert_one(doc)
-        log.error("hata %s %s: %s", request.method, request.url.path, exc)
-        last = await db.app_settings.find_one({"_id": "global"}, {"_id": 0, "last_error_notice": 1}) or {}
-        if time.time() - float(last.get("last_error_notice", 0)) > 1800:          # 30 dk'da bir bildirim
-            await db.app_settings.update_one({"_id": "global"}, {"$set": {"last_error_notice": time.time()}}, upsert=True)
-            asyncio.create_task(notify.notify_owner(db, f"Sunucu hatası: {request.method} {request.url.path} — {str(exc)[:120]}", "error"))
+        import tenant as _tn
+        firma = _tn.current() or ""
     except Exception:                                   # noqa: BLE001
         pass
+    try:
+        await db.error_log.insert_one(dict(doc))
+    except Exception:                                   # noqa: BLE001
+        pass
+    ana = db.main() if firma and hasattr(db, "main") else db
+    if ana is not db:
+        try:
+            await ana.error_log.insert_one(dict(doc, firm_db=firma))
+        except Exception:                               # noqa: BLE001
+            pass
+    try:
+        last = await ana.app_settings.find_one({"_id": "global"}, {"_id": 0, "last_error_notice": 1}) or {}
+        if time.time() - float(last.get("last_error_notice", 0)) > 1800:          # 30 dk'da bir bildirim
+            await ana.app_settings.update_one({"_id": "global"}, {"$set": {"last_error_notice": time.time()}}, upsert=True)
+            asyncio.create_task(notify.notify_owner(ana, f"Sunucu hatası{' (firma hesabı)' if firma else ''}: {request.method} {request.url.path} — {_hata_ozet(exc)}: {str(exc)[:120]} · kayıt {ref}", "error"))
+    except Exception:                                   # noqa: BLE001
+        pass
+    return ref
 
 
 # ============================================================== YEDEKLEME
