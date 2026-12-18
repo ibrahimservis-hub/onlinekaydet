@@ -124,8 +124,11 @@ def register(api_router, db, deps):
         try:
             f = await firma()
             fid = f.get("id") or tenant.current() or "ana"
-            return [y["ticket"] async for y in db.main().support_tickets.find({"firm_id": fid, "yedek": True}, {"_id": 0, "ticket": 1})
+            out = [y["ticket"] async for y in db.main().support_tickets.find({"firm_id": fid, "yedek": True}, {"_id": 0, "ticket": 1})
+                   if y.get("ticket")]
+            out += [y["ticket"] async for y in db.main().app_settings.find({"firm_id": fid, "yedek": True}, {"_id": 0, "ticket": 1})
                     if y.get("ticket")]
+            return out
         except Exception:                                          # noqa: BLE001
             return []
 
@@ -197,14 +200,17 @@ def register(api_router, db, deps):
             f = {}
             try:
                 f = await firma()
-                await db.main().support_tickets.update_one(
-                    {"firm_id": f.get("id") or tenant.current() or "ana", "tid": t["id"]},
-                    {"$set": dict({k: t.get(k, "") for k in ("no", "subject", "category", "priority", "state", "at", "last_at", "screen")},
-                                  firm_id=f.get("id") or tenant.current() or "ana", firm_name=f.get("name", ""), tid=t["id"],
-                                  last_by="isletme", n_mesaj=1, yedek=True, ticket=t, yazilamadi="%s: %s" % (type(e).__name__, str(e)[:200]))},
-                    upsert=True)
             except Exception:                                      # noqa: BLE001
-                raise e
+                f = {}
+            fid = f.get("id") or tenant.current() or "ana"
+            ozet = dict({k: t.get(k, "") for k in ("no", "subject", "category", "priority", "state", "at", "last_at", "screen")},
+                        firm_id=fid, firm_name=f.get("name", ""), tid=t["id"], last_by="isletme", n_mesaj=1, yedek=True, ticket=t,
+                        yazilamadi="%s: %s" % (type(e).__name__, str(e)[:200]))
+            try:
+                await db.main().support_tickets.update_one({"firm_id": fid, "tid": t["id"]}, {"$set": ozet}, upsert=True)
+            except Exception:                                      # noqa: BLE001
+                # Yeni koleksiyon açılamıyorsa (veritabanı koleksiyon sınırı) her kurulumda var olan ayar koleksiyonuna yazılır.
+                await db.main().app_settings.update_one({"_id": "destek_yedek_%s" % t["id"]}, {"$set": ozet}, upsert=True)
             try:
                 import notify
                 await notify.notify_owner_t(db.main(), "Destek talebi firmanın kaydına yazılamadı, yedeğe alındı: %s · %s (%s) — %s"
@@ -272,6 +278,7 @@ def register(api_router, db, deps):
     async def sahip_liste(state: str = "", q: str = "", _: dict = Depends(adm)):
         need_main()
         rows = await db.main().support_tickets.find({}, {"_id": 0}).to_list(5000)
+        rows += await db.main().app_settings.find({"yedek": True, "tid": {"$exists": True}}, {"_id": 0}).to_list(500)
         allr = list(rows)
         qq = _t(q, 60).lower()
         if qq:
@@ -296,7 +303,8 @@ def register(api_router, db, deps):
         f, fdb = await firma_db(fid)
         t = await fdb.yp_tickets.find_one({"id": _t(tid, 24)}, {"_id": 0})
         if not t:
-            y = await db.main().support_tickets.find_one({"firm_id": f["id"], "tid": _t(tid, 24), "yedek": True}, {"_id": 0})
+            y = (await db.main().support_tickets.find_one({"firm_id": f["id"], "tid": _t(tid, 24), "yedek": True}, {"_id": 0})
+                 or await db.main().app_settings.find_one({"firm_id": f["id"], "tid": _t(tid, 24), "yedek": True}, {"_id": 0}))
             if y and y.get("ticket"):
                 return {"item": view(y["ticket"]), "firm": f, "yedek": True}
             raise HTTPException(404, "Talep bulunamadı")

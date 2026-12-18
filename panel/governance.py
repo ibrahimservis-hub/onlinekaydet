@@ -415,7 +415,10 @@ def make_middleware(db, get_current_user):
             response = await call_next(request)
         except Exception as e:                          # noqa: BLE001
             ref = await log_error(db, request, e, user)
-            return JSONResponse(status_code=500, content={"detail": "Sunucu hatası. Kayıt altına alındı." + (" (Kayıt no: %s)" % ref if ref else ""),
+            ek = _hata_ozet(e)
+            if type(e).__module__.startswith("pymongo"):            # veritabanı reddi: sebebi ekranda görünsün (iç ayrıntı içermez)
+                ek += ": " + " ".join(str(getattr(e, "details", None) and (e.details or {}).get("errmsg") or e).split())[:110]
+            return JSONResponse(status_code=500, content={"detail": "Sunucu hatası. Kayıt altına alındı." + (" (Kayıt no: %s · %s)" % (ref, ek) if ref else ""),
                                                           "ref": ref or ""})
         async def _after():
             try:
