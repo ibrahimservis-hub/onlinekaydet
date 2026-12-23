@@ -65,7 +65,8 @@ FAULTS = {"kombi": ["Isıtmıyor, E01 hatası", "Sıcak su gelmiyor", "Petek ıs
 FAULTS.update(sektor_ek.DEMO_FAULTS)
 
 
-IP_TEK = True          # aynı IP'den yalnız bir demo hesabı; ikinci başvuruda giriş bilgilerini hatırlama adımına yönlenir
+IP_TEK = True          # aynı IP'den tekrar başvuruda giriş bilgilerini hatırlama adımına yönlenir (bkz. daha_once)
+IP_GUNLUK = 5          # aynı IP'den günde açılabilecek demo: mobil operatörde çok sayıda abone aynı IP'yi paylaşır
 
 
 def _now():
@@ -137,6 +138,20 @@ def register(api_router, db, deps):
         except Exception:      # noqa: BLE001
             return False
 
+    async def daha_once(phone, ip):
+        """Bu kişi daha önce hesap açtı mı? SMS açıkken aynı IP yeter (giriş bilgisi kodla hatırlanabilir). SMS kapalıyken aynı IP +
+        aynı telefon, ya da IP'nin günlük sınırı; yoksa ortak IP'deki yeni müşteri çıkışı olmayan ekranda kalıyordu."""
+        F = db.main().firms
+        if not (IP_TEK and ip and ip not in ("127.0.0.1", "::1")):
+            return ""
+        ayni = {"demo_ip": ip, "status": {"$ne": "silindi"}}
+        if await F.find_one(dict(ayni, demo_phone=phone), {"_id": 1}):
+            return "telefon"
+        if await sms_acik():
+            return "ip" if await F.find_one(ayni, {"_id": 1}) else ""
+        dun = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
+        return "ip" if await F.count_documents({"demo_ip": ip, "created_at": {"$gte": dun}}) >= IP_GUNLUK else ""
+
     @api_router.get("/public/demo/ayar")
     async def demo_ayar():
         """Site formu telefon doğrulaması isteyip istemediğini buradan öğrenir (SMS ayarı kapalıysa doğrulama yok)."""
@@ -150,8 +165,10 @@ def register(api_router, db, deps):
         if not phone:
             raise HTTPException(422, "Telefon numarası geçersiz (05xx xxx xx xx)")
         ip = _ip(request)
-        if IP_TEK and ip and ip not in ("127.0.0.1", "::1") and payload.get("yeni") and await db.main().firms.find_one({"demo_ip": ip, "status": {"$ne": "silindi"}}, {"_id": 1}):
-            return JSONResponse(status_code=409, content={"var": True, "detail": "Bu bağlantıdan daha önce demo hesabı açıldı."})
+        if payload.get("yeni"):
+            once = await daha_once(phone, ip)
+            if once:
+                return JSONResponse(status_code=409, content={"var": True, "neden": once, "detail": "Daha önce demo hesabı açıldı."})
         if not await sms_acik():
             return {"ok": True, "kod": False}
         now = time.time()
@@ -219,8 +236,6 @@ def register(api_router, db, deps):
         hist = [t for t in _RATE.get(ip, []) if now - t < 3600]
         if len(hist) >= 4:
             raise HTTPException(429, "Çok fazla deneme, biraz sonra tekrar deneyin")
-        if IP_TEK and ip and ip not in ("127.0.0.1", "::1") and await db.main().firms.find_one({"demo_ip": ip, "status": {"$ne": "silindi"}}, {"_id": 1}):
-            return JSONResponse(status_code=409, content={"var": True, "detail": "Bu bağlantıdan daha önce demo hesabı açıldı. Kullanıcı adı ve şifrenizi telefonunuza gelecek kodla hatırlayabilirsiniz."})
         name = " ".join(str(payload.get("name") or "").split())[:80]
         phone = _norm_phone(payload.get("phone"))
         if len(name) < 2:
@@ -231,6 +246,10 @@ def register(api_router, db, deps):
         key = _raw if _raw in sektor.SECTORS else SECTOR_MAP.get(_raw, "")      # tam sektör anahtarı önce ("bilgisayar" kelime eşlemesi bilgisayar_kursu'na kayıyordu)
         if key not in sektor.SECTORS:
             raise HTTPException(422, "Sektör seçin")
+        once = await daha_once(phone, ip)
+        if once:
+            return JSONResponse(status_code=409, content={"var": True, "neden": once, "detail": "Bu telefonla daha önce hesap açıldı." if once == "telefon"
+                                                          else "Bu bağlantıdan daha önce hesap açıldı."})
         since = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
         if await db.main().firms.count_documents({"demo": True, "created_at": {"$gte": since}}) >= GUNLUK_LIMIT:
             raise HTTPException(429, "Bugünkü demo kontenjanı doldu. Bizi arayın, birlikte açalım: 0544 444 40 04")
