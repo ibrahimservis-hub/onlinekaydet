@@ -458,9 +458,9 @@ def _kural_listesi(c, m):
         (r"[İi]lk 6 ay ücretsiz (dene(?:me|yin|yebilirsiniz|nebilir|yerek))", lambda mm: ("Ü" if mm.group(0)[0] == "İ" else "ü") + "cretsiz " + mm.group(1)),
         (r"ilk 6 ay ücretsiz deneme", "ücretsiz deneme"),
         # çağrı düğmeleri
-        (r"6 ay ücretsiz başlayın", "Ücretsiz deneyin"),
+        (r"(?<![İi]lk )6 ay ücretsiz başlayın", "Ücretsiz deneyin"),
         (r"(?<=[,;] )Ücretsiz deneyin", "ücretsiz deneyin"),
-        (r"6 ay ücretsiz kullanın", "Ücretsiz deneyin"),
+        (r"(?<![İi]lk )6 ay ücretsiz kullanın", "Ücretsiz deneyin"),
         (r"İlk 6 ay ücretsiz başlayın", "Ücretsiz deneyin"),
         (r"İlk 6 ay ücretsiz kullanın", "Ücretsiz deneyin"),
         (r"Mağazanızı 6 ay ücretsiz açın", "Mağazanızı hemen açın"),
