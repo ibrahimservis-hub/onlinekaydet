@@ -344,6 +344,9 @@ def register(api_router, db, deps):
                 await M.leads.delete_many({"extra.demo_firm": yeni.get("id"), "id": {"$ne": lead_id}})   # açılışın eklediği ikinci talep satırı
                 out = {"email": r["email"], "password": r["password"], "panel": r["panel"], "company": r["company"], "days": r["days"], "fid": yeni.get("id")}
             await M.leads.update_one({"id": lead_id}, {"$set": {"status": "demo", "note": "Hesap açıldı: " + out["email"], "extra": {"demo_firm": out["fid"]}, "updated_at": _now()}})
+            await M.leads.update_many(                             # aynı kişinin diğer açılamamış başvuruları da kapansın
+                {"id": {"$ne": lead_id}, "phone": l.get("phone"), "form": "demo-hesabi", "status": {"$in": ["yeni", "arandi"]}, "note": {"$regex": "AÇILAMADI"}},
+                {"$set": {"status": "demo", "note": "Hesap açıldı: " + out["email"], "extra": {"demo_firm": out["fid"]}, "updated_at": _now()}})
             return dict(out, ok=True, phone=phone, name=l.get("name") or "")
         finally:
             _acilan.discard(phone)
@@ -366,7 +369,7 @@ def register(api_router, db, deps):
         try:
             await db.main().leads.update_one(                      # aynı telefon yeniden denerse talep çoğalmasın
                 {"phone": phone, "form": "demo-hesabi", "status": "yeni"},
-                {"$set": {"name": name, "firm": company, "sector": sec["name"], "note": "Demo hesabı AÇILAMADI, elle açılmalı. " + sebep, "updated_at": _now()},
+                {"$set": {"name": name, "firm": company, "sector": sec["name"], "note": "Demo hesabı AÇILAMADI. " + ("Veritabanı sınırı doluydu." if dolu else sebep), "updated_at": _now()},
                  "$setOnInsert": {"id": str(uuid.uuid4()), "src": {}, "extra": {}, "created_at": _now()}}, upsert=True)
             yazildi = True
         except Exception:                                          # noqa: BLE001
