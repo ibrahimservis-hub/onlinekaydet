@@ -924,9 +924,18 @@ var STG={talep:['Onay bekliyor','y'],bekliyor:['Bekliyor','w'],geldi:['Geldi','b
 var GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],GUNK=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 function ld(k){if(window.__YP_FRAME&&(k==='ypt'||k==='token'))return window.__YP_FRAME_TOKEN||'';try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function sv(k,v){if(window.__YP_FRAME&&(k==='ypt'||k==='token'))return;try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+/* Aynı anda istenen okumalar tek istekte gider (/api/coklu): sunucu her eşzamanlı istek için ayrı süreç açtığından ekranlar bekliyordu */
+var TFK=[],TFZ=0;
+function tFetch(u,o){if((o.method&&o.method!=='GET')||u.indexOf('/api/')!==0||/live|poll|\.csv|\.pdf|\.xlsx/.test(u))return fetch(u,o);
+ return new Promise(function(ok,no){TFK.push({u:u,o:o,ok:ok,no:no});if(!TFZ)TFZ=setTimeout(tfGit,6)})}
+function tfGit(){var k=TFK;TFK=[];TFZ=0;while(k.length)tfPaket(k.splice(0,8))}
+function tfPaket(k){var tek=function(x){fetch(x.u,x.o).then(x.ok,x.no)};if(k.length<2){k.forEach(tek);return}
+ var c=window.AbortController?new AbortController():null,z=setTimeout(function(){if(c)c.abort()},60000);
+ fetch('/api/coklu',{method:'POST',headers:k[0].o.headers,signal:c?c.signal:undefined,body:JSON.stringify({y:k.map(function(x){return x.u.slice(4)})})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(z);
+  k.forEach(function(x,i){var a=j.r[i];if(!a||a.b===null){tek(x);return}x.ok({status:a.s,ok:a.s>=200&&a.s<300,json:function(){return Promise.resolve(a.b)}})})}).catch(function(){clearTimeout(z);k.forEach(tek)})}
 async function api(p,o){o=o||{};var h={'Content-Type':'application/json'};if(TOK)h.Authorization='Bearer '+TOK;
  var r,j,jsonOk,deneme=0;
- for(;;){r=await fetch('/api'+p,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});j={};jsonOk=true;try{j=await r.json()}catch(e){jsonOk=false}
+ for(;;){r=await tFetch('/api'+p,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});j={};jsonOk=true;try{j=await r.json()}catch(e){jsonOk=false}
   /* 502/503/504 ve JSON olmayan gövde: istek uygulamaya hiç ulaşmadı (sunucu yeniden başlıyor). Güvenle tekrar dene. */
   if((r.status===502||r.status===503||(r.status===504&&!o.method))&&!jsonOk&&deneme<4){deneme++;await new Promise(function(ok){setTimeout(ok,deneme*3000)});continue}
   break}
@@ -1079,7 +1088,7 @@ function lxWalk(root){if(!LXRULES||!LXRULES.length||!root)return;
  L.forEach(function(n){var v=lxText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
  if(root.querySelectorAll)root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function(e){['placeholder','title','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v){var x=lxText(v);if(x!==v)e.setAttribute(a,x)}})})}
 var LXT=0;function lxStart(t,sv){lxBuild(t,sv);if(window.__lxo)return;window.__lxo=new MutationObserver(function(){if(LXT)return;LXT=setTimeout(function(){LXT=0;window.__lxo.disconnect();try{lxWalk(document.getElementById('app'));lxWalk(document.getElementById('ov'));var _tt=document.getElementById('toast');if(_tt)lxWalk(_tt)}catch(e){}window.__lxo.observe(document.body,{childList:true,subtree:true,characterData:true})},30)});window.__lxo.observe(document.body,{childList:true,subtree:true,characterData:true});lxWalk(document.getElementById('app'))}
-async function loadBoot(){B=await api('/yp/boot');try{svApply()}catch(e0){}try{var fr0=await api('/firm/users');CUR.rol=fr0.can_manage?'':(fr0.rol||'')}catch(e0){CUR.rol=CUR.rol||''}$('#fn').textContent=B.firm||((B.terms||{}).salon==='işletme'?'İşletmem':'Salonum');lxStart(B.terms,B.sv);$('#fu').textContent=(B.user||'');try{$('#rfn').textContent=$('#fn').textContent;$('#rfu').textContent=(B.user||'')}catch(e1){}$('#tav').textContent=String(B.firm||'S').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase();dmkStart()}
+async function loadBoot(){var pr0=api('/firm/users');pr0.catch(function(){});B=await api('/yp/boot');try{svApply()}catch(e0){}try{var fr0=await pr0;CUR.rol=fr0.can_manage?'':(fr0.rol||'')}catch(e0){CUR.rol=CUR.rol||''}$('#fn').textContent=B.firm||((B.terms||{}).salon==='işletme'?'İşletmem':'Salonum');lxStart(B.terms,B.sv);$('#fu').textContent=(B.user||'');try{$('#rfn').textContent=$('#fn').textContent;$('#rfu').textContent=(B.user||'')}catch(e1){}$('#tav').textContent=String(B.firm||'S').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase();dmkStart()}
 /* demo / deneme: üst çubukta kalan gün + bitime yakın günlük uyarı */
 async function dmkStart(){try{var L=await api('/yp/lisans');if(!L||!L.var||!L.demo||L.kalan_sn==null)return;
  var gun=Math.ceil(L.kalan_sn/86400),yak=L.kalan_sn<=0||gun<=(L.toplam_sn>20*86400?30:3),ad=L.firma;

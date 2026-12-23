@@ -306,9 +306,12 @@ def register(api_router, db, deps):
 
     @api_router.post("/admin/leads/{lead_id}/hesap-ac")
     async def lead_hesap_ac(lead_id: str, payload: dict = Body(default={}), me: dict = Depends(deps["require_admin"])):
-        """Açılamamış demo başvurusunu tamamlar ve giriş bilgilerini sahibe bir kez gösterir. Yalnız platform sahibi."""
         if tenant.current():
             raise HTTPException(403, "Yalnızca platform sahibi")
+        return await _lead_ac(lead_id, payload)
+
+    async def _lead_ac(lead_id, payload):
+        """Açılamamış demo başvurusunu tamamlar ve giriş bilgilerini sahibe bir kez gösterir. """
         M = db.main()
         l = await M.leads.find_one({"id": lead_id}, {"_id": 0})
         if not l:
@@ -324,7 +327,8 @@ def register(api_router, db, deps):
             if f:                                                  # müşteri bu arada kendisi açmış: ikinci hesap açılmaz
                 fdb = db.firm(f["db"])
                 u = await fdb.users.find_one({"email": f["login_email"]}, {"_id": 0}) or {}
-                if not payload.get("sifre_yenile"):
+                hic = bool(u.get("must_change")) and not f.get("giris_sayisi")      # kimse girmemiş: şifre yenilemek kimseyi dışarıda bırakmaz
+                if not payload.get("sifre_yenile") and (payload.get("oto") or not hic):
                     return {"ok": True, "var": True, "email": f["login_email"], "company": f.get("name"), "phone": phone, "kendi_sifresi": not u.get("must_change")}
                 pw = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(8))
                 r = await fdb.users.update_one({"email": f["login_email"]}, {"$set": {"password_hash": hash_password(pw), "must_change": True}})
@@ -355,6 +359,34 @@ def register(api_router, db, deps):
             return dict(out, ok=True, phone=phone, name=l.get("name") or "", sms=sms)
         finally:
             _acilan.discard(phone)
+
+    async def bekleyenleri_ac(_db):
+        """Açılamamış demo başvurularını 5 dakikada bir kendiliğinden tamamlar (en çok 3 deneme, son 14 gün)."""
+        esik = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
+        rows = await db.main().leads.find({"form": "demo-hesabi", "status": "yeni", "note": {"$regex": "AÇILAMADI"}, "created_at": {"$gte": esik},
+                                           "oto_deneme": {"$not": {"$gte": 3}}}, {"_id": 0, "id": 1, "phone": 1, "name": 1}).sort("created_at", 1).to_list(5)
+        gor = set()
+        for l in rows:
+            if l.get("phone") in gor:
+                continue
+            gor.add(l.get("phone"))
+            await db.main().leads.update_one({"id": l["id"]}, {"$inc": {"oto_deneme": 1}})
+            try:
+                r = await _lead_ac(l["id"], {"oto": True})
+            except Exception as e:                                 # noqa: BLE001
+                log.warning("bekleyen demo açılamadı: %s", getattr(e, "detail", e))
+                continue
+            if r.get("var"):
+                await db.main().leads.update_one({"id": l["id"]}, {"$set": {"status": "demo", "note": "Hesabı var: " + r["email"], "updated_at": _now()}})
+                continue
+            try:
+                await notify.notify_owner_t(db.main(), "Demo hesabı kendiliğinden açıldı: %s · %s. %s" % (
+                    l.get("name", ""), r["email"], "Giriş bilgisi SMS ile gitti." if r.get("sms") else "Talepler'de Giriş bilgisi düğmesinden müşteriye gönderin."), "demo")
+            except Exception:                                      # noqa: BLE001
+                pass
+    import governance as _gov
+    _gov.HOOKS.append(bekleyenleri_ac)
+    api_router.demo_bekleyen = bekleyenleri_ac
 
     async def _geri_al(f):
         """Yarıda kalan açılışın bıraktıklarını siler (yalnız bu istekte açılan firma)."""

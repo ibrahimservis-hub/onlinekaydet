@@ -676,6 +676,8 @@ HOOKS = []          # diğer modüller (async fn(db)) ekleyebilir; 5 dakikada bi
 
 async def scheduler(db, first_delay=45, tick=300):
     await asyncio.sleep(first_delay)
+    import lider
+    await lider.bekle()                                 # aynı işi yalnız bir süreç yapar
     while True:
         try:
             for h in HOOKS:                         # kancalar yedek adımından bağımsız çalışsın (otomatik yayın, alan adı, sağlık)

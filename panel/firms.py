@@ -430,6 +430,30 @@ def register(api_router, db, deps):
         _STC[f["id"]] = (time.time(), v)
         return v
 
+    async def stats_toplu(rows):
+        """Liste için sayılar: ana veritabanında saklanır; 10 dk'dan eskiyse eldeki hemen gösterilir, yenisi arkada hesaplanır."""
+        d = (await db.main().app_settings.find_one({"_id": "firma_sayilari"}, {"_id": 0}) or {}).get("m") or {}
+        simdi, sem = time.time(), asyncio.Semaphore(4)
+
+        async def hesapla(fl):
+            async def bir(f):
+                async with sem:
+                    return f["id"], await stats(f)
+            yeni = dict(await asyncio.gather(*[bir(f) for f in fl]))
+            if yeni:
+                await db.main().app_settings.update_one({"_id": "firma_sayilari"}, {"$set": {"m." + k: {"t": time.time(), "v": v} for k, v in yeni.items()}}, upsert=True)
+            return yeni
+        yok = [dict(f) for f in rows if f["id"] not in d]
+        eski = [dict(f) for f in rows if f["id"] in d and simdi - d[f["id"]].get("t", 0) > 600]
+        out = {k: v.get("v") for k, v in d.items()}
+        out.update(await hesapla(yok) if yok else {})
+        if eski:
+            t = asyncio.get_running_loop().create_task(hesapla(eski))
+            _ARKA.add(t)
+            t.add_done_callback(_ARKA.discard)
+        return out
+    _ARKA = set()
+
     async def stats(f):
         fdb = db.firm(f["db"])
         try:
@@ -463,18 +487,25 @@ def register(api_router, db, deps):
         async def one(f):
             async with sem:
                 f["domains"] = doms.get(f["id"], [])
-                f["stats"] = await stats_cached(f)
+                f["stats"] = sayi.get(f["id"]) or await stats_cached(f)
                 try:
                     import sektor_dil
                     f["family"] = sektor_dil.family(f.get("sector") or "") or "servis"
                 except Exception:                              # noqa: BLE001
                     f["family"] = "servis"
-                f["has_logo"] = bool(f.pop("logo", ""))
+                f["has_logo"] = f["id"] in logolu
                 f["expired"] = expired(f)
-                f["users"] = await db.main().firm_users.find({"firm_id": f["id"]}, {"_id": 0, "password_hash": 0}).sort("created_at", 1).to_list(10)
+                f["users"] = kul.get(f["id"], [])[:10]
                 f.pop("db", None)
                 return f
-        rows = await db.main().firms.find({"status": {"$ne": "silindi"}}, {"_id": 0}).sort("created_at", -1).to_list(500)
+        rows, _lg, _ku = await asyncio.gather(
+            db.main().firms.find({"status": {"$ne": "silindi"}}, {"_id": 0, "logo": 0}).sort("created_at", -1).to_list(500),
+            db.main().firms.find({"logo": {"$nin": ["", None]}}, {"_id": 0, "id": 1}).to_list(5000),
+            db.main().firm_users.find({}, {"_id": 0, "password_hash": 0}).sort("created_at", 1).to_list(5000))
+        logolu, kul = {x["id"] for x in _lg}, {}
+        for u in _ku:
+            kul.setdefault(u.get("firm_id"), []).append(u)
+        sayi = await stats_toplu(rows)
         out = list(await asyncio.gather(*[one(f) for f in rows]))
         return {"firms": out, "feature_labels": FEATURE_LABELS}
 
@@ -1249,6 +1280,8 @@ def register(api_router, db, deps):
         import asyncio
         import fieldops
         await asyncio.sleep(90)
+        import lider
+        await lider.bekle()
         while True:
             try:
                 t = _today()

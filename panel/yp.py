@@ -270,7 +270,9 @@ def register(api_router, db, deps):
                 "askida": f.get("status") == "askida"}
 
     @api_router.get("/yp/boot")
-    async def boot(user: dict = Depends(adm)):
+    async def boot(request: Request, user: dict = Depends(adm)):
+        import giris_say
+        giris_say.acilis(db, request)
         import asyncio as _aio
         import blocks as _blk
         # uzak veritabanında her sorgu ~40 ms: bağımsız okumalar aynı anda gider (art arda beklemek paneli yavaşlatıyordu)

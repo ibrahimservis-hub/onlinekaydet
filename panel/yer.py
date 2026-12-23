@@ -7,6 +7,7 @@ Sınır dolunca yeni firma açılamaz. `yer_ac` yalnız içinde veri OLMAYAN şe
 Süresi dolmuş ya da silinmiş firmaların verisine dokunmaz; onları sahip panelden siler."""
 import asyncio
 import logging
+import time
 from datetime import datetime, timedelta, timezone
 
 log = logging.getLogger("yer")
@@ -105,8 +106,14 @@ class _Bos:
         return getattr(self._k, n)
 
 
+_SONRAKI = [0.0]
+
+
 async def acilis_temizligi(db):
-    """Sınıra 30'dan az kaldıysa açılışta boşları temizler: mevcut firmaların da yeni tablo açacak yeri olsun."""
+    """Zamanlayıcı kancası, 6 saatte bir: sınıra 30'dan az kaldıysa boşları temizler: mevcut firmaların da yeni tablo açacak yeri olsun."""
+    if time.time() < _SONRAKI[0]:
+        return
+    _SONRAKI[0] = time.time() + 6 * 3600
     try:
         d = await durum(db)
         if d["koleksiyon"] > SINIR_KOL - 30 or d["veritabani"] > SINIR_DB - 3:

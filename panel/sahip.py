@@ -6,6 +6,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+import time
+
 from fastapi import Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 
@@ -642,8 +644,13 @@ def register(app, api_router, db, deps):
     MANUAL_STEPS = [("urun", "Ürün ve stok aktarıldı"), ("odeme", "İlk ödeme alındı"), ("egitim", "Eğitim yapıldı ve teslim edildi")]
 
     @api_router.get("/admin/onboarding")
-    async def onb_list(me: dict = Depends(require_admin)):
+    async def onb_list(ozet: int = 0, me: dict = Depends(require_admin)):
+        """ozet=1: Genel ekranı için yalnız sayılar, 15 dk önbellekli (firma başına 6 sorgu gerektirdiğinden açılışı yavaşlatıyordu)."""
         main_only()
+        if ozet:
+            c = await db.main().app_settings.find_one({"_id": "onb_ozet"}, {"_id": 0}) or {}
+            if time.time() - float(c.get("t") or 0) < 900:
+                return {"firms": c.get("f") or []}
         doms = {}
         async for d in db.main().firm_domains.find({}, {"_id": 0}):
             doms.setdefault(d["firm_id"], []).append(d)
@@ -654,7 +661,7 @@ def register(app, api_router, db, deps):
             fdb = db.firm(f["db"])
             try:
                 g, lg, br, ig, users, jobs = await asyncio.gather(
-                    fdb.app_settings.find_one({"_id": "global"}, {"_id": 0}), fdb.app_settings.find_one({"_id": "firm_logo"}, {"_id": 0}),
+                    fdb.app_settings.find_one({"_id": "global"}, {"_id": 0}), fdb.app_settings.find_one({"_id": "firm_logo", "data": {"$nin": ["", None]}}, {"_id": 1}),
                     fdb.app_settings.find_one({"_id": "brand"}, {"_id": 0}), fdb.app_settings.find_one({"_id": "integrations"}, {"_id": 0}),
                     fdb.users.count_documents({}), fdb.jobs.count_documents({}))
                 g, lg, br, ig = g or {}, lg or {}, br or {}, ig or {}
@@ -665,7 +672,7 @@ def register(app, api_router, db, deps):
             m = man.get(f["id"], {})
             done = m.get("done") or {}
             items = [{"k": "tel", "t": "Firma telefonu girildi", "ok": bool(g.get("company_phone")), "auto": True},
-                     {"k": "logo", "t": "Logo yüklendi", "ok": bool(lg.get("data")), "auto": True},
+                     {"k": "logo", "t": "Logo yüklendi", "ok": bool(lg), "auto": True},
                      {"k": "tema", "t": "Site teması seçildi", "ok": bool(br.get("theme")), "auto": True},
                      {"k": "alan", "t": "Alan adı bağlandı", "ok": any(x["status"] == "yayinda" for x in dl), "auto": True},
                      {"k": "sms", "t": "SMS bağlantısı doğrulandı", "ok": bool(ig.get("sms_verified")), "auto": True},
@@ -677,7 +684,9 @@ def register(app, api_router, db, deps):
                     "items": items, "done": sum(1 for i in items if i["ok"]), "total": len(items), "note": m.get("note", "")}
         firms_l = await db.main().firms.find({"status": {"$ne": "silindi"}}, {"_id": 0}).sort("created_at", -1).to_list(300)
         out = await asyncio.gather(*[one(f) for f in firms_l])
-        return {"firms": list(out)}
+        kisa = [{"id": x["id"], "status": x["status"], "done": x["done"], "total": x["total"]} for x in out]
+        await db.main().app_settings.update_one({"_id": "onb_ozet"}, {"$set": {"t": time.time(), "f": kisa}}, upsert=True)
+        return {"firms": kisa if ozet else list(out)}
 
     @api_router.put("/admin/onboarding/{fid}")
     async def onb_set(fid: str, body: dict, me: dict = Depends(require_admin)):

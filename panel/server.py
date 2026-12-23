@@ -565,6 +565,8 @@ async def login(payload: LoginRequest, response: Response, request: Request):
     await security.check_login(db, request, email, user, ok, payload.device_id or "", payload.phone or "", payload.portal or "")
     if not ok:
         raise HTTPException(status_code=401, detail="Doğrulama kodu hatalı" if bad_otp else "E-posta veya şifre hatalı")
+    if _fd:
+        await giris_say.giris(db, _fd["db"], user)
     token = create_access_token(user["id"], user["email"], user["role"], firm=(_fd or {}).get("db", ""), fu=(_fu or {}).get("email", ""))
     response.set_cookie(
         key="access_token", value=token, httponly=True, secure=security.https_istek(request),
@@ -2835,14 +2837,7 @@ async def startup():
     await client.admin.command("ping")
     PROGRESS("baglanti tamam, indeksler olusturuluyor")
     # Hızlı açılış: şema kurulumu (indeks + tohum) her açılışta değil, yalnızca kod değiştiğinde. Değişiklik varsa arka planda çalışır.
-    import yer
-    asyncio.create_task(yer.acilis_temizligi(db))         # koleksiyon sınırına yaklaşıldıysa boşları kaldır
     _sig = _code_sig()
-    try:                                                 # yeni koleksiyon oluştuysa indeksleri de kurulsun
-        import hashlib as _hl
-        _sig += "-" + _hl.sha1(",".join(sorted(await db.main().list_collection_names())).encode()).hexdigest()[:8]
-    except Exception:                                    # noqa: BLE001
-        pass
     _boot = await db.app_settings.find_one({"_id": "boot"}, {"_id": 0}) or {}
     async def _run_setup():
         try:
@@ -3150,6 +3145,8 @@ async def yp_logo():
     from fastapi.responses import Response as _R
     return _R(__import__("base64").b64decode((Path(__file__).resolve().parent / "yp_logo.b64").read_text()), media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
 governance.HOOKS.append(fieldops.call_hook)
+import yer
+governance.HOOKS.append(yer.acilis_temizligi)
 finance_plus.register(api_router, db, {"require_admin": require_admin, "get_current_user": get_current_user})
 async def _tech_hidden():
     return tech_hidden_now(await get_tech_vis())
@@ -3234,6 +3231,10 @@ crm_extras.register(api_router, db, {
     "quick_create_job": quick_create_job,
 })
 
+import coklu
+coklu.register(app, api_router)
+import giris_say
+giris_say.register(api_router, db, {"require_admin": require_admin})
 # Include router and CORS
 app.include_router(api_router)
 @app.middleware("http")
@@ -3321,6 +3322,7 @@ async def _firm_ctx(request: Request, call_next):
             f = _pl.get("firm")
             if f:
                 request.state.fu = _pl.get("fu", "")
+                request.state.sup = bool(_pl.get("sup"))
                 if firms.ACCESS and not _pl.get("sup") and not request.url.path.endswith(("/auth/login", "/auth/logout")) and not await firms.ACCESS(f, _pl.get("fu", "")):
                     return _JR({"detail": "Hesabınız kapalı veya kullanım süreniz doldu. Yenilemek için onlinekaydet.com/satin-al.html adresini kullanabilir ya da bizi arayabilirsiniz: 0544 444 40 04"}, status_code=403)
                 ft = tenant.set_firm(f)
@@ -3809,6 +3811,8 @@ async def _kampanya_pisir_esitle():
 
     async def _dongu():
         import kampanya_pisir
+        import lider
+        await lider.bekle()
         while True:
             try:
                 await kampanya_pisir.yenile(db)

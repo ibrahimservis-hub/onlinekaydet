@@ -117,7 +117,7 @@ def _janitor():
         import fcntl
     except Exception:       # noqa: BLE001
         fcntl = None
-    idle_s = float(os.environ.get("SPX_IDLE_EXIT_S", "90"))
+    idle_s = float(os.environ.get("SPX_IDLE_EXIT_S", "240"))
     lock_fh = None
     me = os.getpid()
     marker = os.path.join(HERE, "tmp", "restart.txt")
@@ -208,6 +208,34 @@ def _drain(loop):
         asyncio.run_coroutine_threadsafe(_wait_pending(), loop).result(10)
     except Exception:       # noqa: BLE001
         pass
+
+
+def _boylu(cagri, start_response):
+    """JSON yanıtlara Content-Length ekler: tarayıcı, istek sonunda beklenen arka plan işini (denetim kaydı, SMS) beklemeden yanıtı alır."""
+    bas = {}
+
+    def sr(durum, basliklar, exc=None):
+        bas["d"], bas["b"], bas["e"] = durum, list(basliklar), exc
+        return lambda b: None
+    resp = cagri(sr)
+    try:
+        it = iter(resp)
+        ilk = next(it, b"")
+        ad = {k.lower(): v for k, v in bas.get("b", [])}
+        if "content-length" not in ad and "json" in ad.get("content-type", ""):
+            govde = ilk + b"".join(it)
+            bas["b"].append(("Content-Length", str(len(govde))))
+            start_response(bas["d"], bas["b"])
+            yield govde
+            return
+        start_response(bas["d"], bas["b"])
+        yield ilk
+        for c in it:
+            yield c
+    finally:
+        k = getattr(resp, "close", None)
+        if k:
+            k()
 
 
 def _wrap(resp, loop):
@@ -584,7 +612,7 @@ def application(environ, start_response):
         if _state["ready"]:
             if (environ.get("PATH_INFO", "").rstrip("/") == "/uye-girisi"):
                 environ["PATH_INFO"] = "/giris"
-            return _wrap(_state["app"](environ, start_response), _state["loop"])
+            return _wrap(_boylu(lambda sr: _state["app"](environ, sr), start_response), _state["loop"])
     if (environ.get("PATH_INFO", "") or "").rstrip("/") == "/uye-girisi":
         environ["PATH_INFO"] = "/giris"            # uye girisi: musteri paneli giris ekrani (adres cubugunda /giris kalir)
         environ["REQUEST_URI"] = "/giris"
@@ -601,7 +629,7 @@ def application(environ, start_response):
         # istegi acik tutup baslatmanin ilerlemesini bekleriz (uzun bir bekleme degil, 25 sn).
         _done.wait(25)
     if _state["ready"]:
-        return _wrap(_state["app"](environ, start_response), _state["loop"])
+        return _wrap(_boylu(lambda sr: _state["app"](environ, sr), start_response), _state["loop"])
     if _state["error"] is not None:
         msg = "Panel baslatilamadi. onlinekaydet_app/startup-error.log dosyasina bakin."
         start_response("503 Service Unavailable", [("Content-Type", "text/plain; charset=utf-8"), ("Retry-After", "6")])

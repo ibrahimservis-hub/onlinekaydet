@@ -43,7 +43,7 @@ def register(api_router, db, deps):
     async def firm_map():
         """telefon ve firma adına göre firma eşlemesi (demo ve gerçek)."""
         by_phone, by_name = {}, {}
-        for f in await M().firms.find({}, {"_id": 0, "id": 1, "name": 1, "phone": 1, "demo_phone": 1, "status": 1, "demo": 1, "expires_at": 1, "created_at": 1}).to_list(20000):
+        for f in await M().firms.find({}, {"_id": 0, "id": 1, "name": 1, "phone": 1, "demo_phone": 1, "status": 1, "demo": 1, "expires_at": 1, "created_at": 1, "giris_sayisi": 1, "son_giris": 1}).to_list(20000):
             for p in (f.get("demo_phone"), f.get("phone")):
                 p = _norm_phone(p)
                 if p:
@@ -55,6 +55,7 @@ def register(api_router, db, deps):
         f = bp.get(l.get("phone")) or bn.get((l.get("firm") or "").strip().lower())
         if f:
             l["firm_id"], l["firm_name"], l["firm_demo"] = f["id"], f["name"], bool(f.get("demo"))
+            l["firm_giris"], l["firm_son_giris"] = f.get("giris_sayisi") or 0, f.get("son_giris") or ""
             l["firm_durum"] = "doldu" if (f.get("expires_at") or "9") < _now() else f.get("status", "aktif")
         return l
 
