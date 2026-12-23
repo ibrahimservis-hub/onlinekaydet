@@ -267,9 +267,18 @@ function warm(h){const k=(h||"").replace("#","").split("/")[0];(WARM[k]||[]).for
 function bekle(h){const k=(h||"").replace("#","").split("/")[0];document.querySelectorAll(".side nav.mnav a.n").forEach(a=>{const g=GR.find(x=>x[2][0]===a.getAttribute("href").slice(1));a.classList.toggle("on",!!g&&g[2].includes(k))});document.querySelectorAll(".side nav.dnav a.n").forEach(a=>a.classList.toggle("on",a.getAttribute("href").slice(1)===k));document.querySelectorAll(".gtabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===h));const m=document.querySelector("main.main");if(m)m.style.opacity=".45"}
 document.addEventListener("pointerdown",e=>{const a=e.target.closest&&e.target.closest("a[href^='#']");if(a&&a.closest(".side,.gtabs,.mmd"))warm(a.getAttribute("href"))},{passive:true});
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href^='#']");if(a&&a.closest(".side,.gtabs,.mmd"))bekle(a.getAttribute("href"))},{passive:true});
-async function apiRaw(path,o={}){const r=await fetch("/api"+path,{method:o.method||"GET",headers:Object.assign({"Content-Type":"application/json"},TOKEN?{Authorization:"Bearer "+TOKEN}:{}),body:o.body?JSON.stringify(o.body):undefined});let j=null;try{j=await r.json()}catch(e){}
+/* Sunucu uykudan kalkarken 503 döner ya da bağlantı kopar: okuma istekleri ve giriş kendiliğinden yeniden denenir. */
+const bekleMs=n=>new Promise(r=>setTimeout(r,n));
+async function istek(path,o){const oku=!o.method||o.method==="GET",tekrar=oku||path==="/auth/login",son=Date.now()+120000;
+ for(let n=0;;n++){const ac=oku?new AbortController():null,zt=ac?setTimeout(()=>ac.abort(),60000):0;let r=null;
+  try{r=await fetch("/api"+path,{method:o.method||"GET",headers:Object.assign({"Content-Type":"application/json"},TOKEN?{Authorization:"Bearer "+TOKEN}:{}),body:o.body?JSON.stringify(o.body):undefined,signal:ac?ac.signal:undefined})}
+  catch(e){if(ac&&ac.signal.aborted)throw new Error("Sunucu yanıt vermedi. Biraz sonra yeniden deneyin.");if(!oku||n>=3)throw new Error("Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.")}
+  finally{clearTimeout(zt)}
+  if(r&&(r.status!==503||!tekrar||Date.now()>son))return r;
+  await bekleMs(Math.min(2000+n*1500,8000))}}
+async function apiRaw(path,o={}){const r=await istek(path,o);let j=null;try{j=await r.json()}catch(e){}
  if(r.status===401&&TOKEN){TOKEN="";sessionStorage.removeItem("ok_t");localStorage.removeItem("ok_tk");render()}
- if(!r.ok)throw new Error((j&&j.detail)||("Hata "+r.status));return j}
+ if(!r.ok)throw new Error((j&&j.detail)||(r.status===503?"Sunucu şu an başlıyor. Bir dakika sonra yeniden deneyin.":"Hata "+r.status));return j}
 const fmtD=s=>s?new Date(s).toLocaleDateString("tr-TR"):"—";
 const TRZ="Europe/Istanbul";const trD=s=>{if(!s)return "";let t=String(s);if(/T\d\d:\d\d(:\d\d(\.\d+)?)?$/.test(t))t+="+03:00";const d=new Date(t);return isNaN(d)?t.slice(0,10):d};const zHM=s=>{const d=trD(s);return d&&d.toLocaleTimeString?d.toLocaleTimeString("tr-TR",{timeZone:TRZ,hour:"2-digit",minute:"2-digit"}):""};const zGun=s=>{const d=trD(s);return d&&d.toLocaleDateString?d.toLocaleDateString("tr-TR",{timeZone:TRZ,day:"2-digit",month:"2-digit",year:"numeric"}):""};
 const money=n=>(Number(n)||0).toLocaleString("tr-TR",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₺";
@@ -1261,10 +1270,13 @@ async function vGenel(){const [s,pp,ob,ld]=await Promise.all([api("/admin/subscr
  CACHE.tb=`<div class="cd"><div class="bd" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="in" id="gq" style="max-width:340px" placeholder="Müşteri ara: ad, e-posta, telefon…" onkeydown="if(event.key==='Enter'){CACHE.q=this.value;CACHE.fst='';location.hash='#firmalar'}"><span class="sp" style="flex:1"></span><a class="bt" href="#talepler">Talepler</a><a class="bt" href="#abonelik">Tahsilat</a><a class="bt" href="#firmalar">Müşteriler</a></div></div><div class="cd"><h3>Bugün yapılacaklar</h3><div class="bd">${T.length?T.map(x=>`<a class="td" href="#${x[2]}"><b>${x[0]}</b><span>${x[1]}</span><i data-i="arrow"></i></a>`).join(""):'<span class="mu">Bugün için bekleyen iş yok.</span>'}</div></div>`;
  return await vGenelBase()}
 
-let VIEWBUSY=0;
-async function render(keep,soft){const root=$("#root");if(!TOKEN){root.innerHTML=loginView();lgInit();return}
+let VIEWBUSY=0,RSIRA=0;
+function acilis(root){if(root.querySelector("main.main"))return;root.innerHTML=`<div role="status" style="min-height:100vh;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center"><b style="font-size:18px">Yönetim paneli açılıyor…</b><span class="mu" id="acl"></span></div>`;
+ setTimeout(()=>{const e=$("#acl");if(e)e.textContent="Sunucu yeni başlıyor olabilir, bu 1-2 dakika sürebilir. Sayfayı kapatmayın."},6000)}
+async function render(keep,soft){const root=$("#root"),sira=++RSIRA;if(!TOKEN){root.innerHTML=loginView();lgInit();return}
  const h=(location.hash||"#genel").slice(1),[p,a,t]=h.split("/");CACHE.tb="";const V={satis:vSatis,hazirlik:vKurulum,kurulum:vKurulum,toplu:vToplu,yetki:vYetki,genel:vGenel,firmalar:vFirmalar,yeni:vYeni,abonelik:vAbonelik,paketler:vPaketler,talepler:vTalepler,destek:vDestek,kariyer:vKariyer,ziyaret:vZiyaret,muhasebe:vMuh,alanadlari:vAlan,otomasyon:vOto,hazirlik:vHazirlik,sistem:vSistem,baglanti:vBaglanti,siparis:vSiparis,temalar:vTemalar,anasite:vAnasite,kampanya:vKampanya,ozelgun:vOzelgun,referans:vReferans}[p];
- try{const html=p==="firma"?await vFirma(a,t):await (V||vGenel)();const sy=window.scrollY;root.innerHTML=html;ic();rzCek(p);if(p==="firma")loadTab(a,t);if(p==="yeni"&&CACHE.pre){const c=CACHE.pre;CACHE.pre=null;[["n_name",c.name],["n_phone",c.phone],["n_addr",c.city]].forEach(([i,v])=>{if($("#"+i)&&v)$("#"+i).value=v})}if(keep)window.scrollTo(0,sy)}catch(e){root.innerHTML=shell(p,`<div class="note er">${esc(e.message)}</div>`,"Hata")+"";ic()}}
+ acilis(root);
+ try{const html=p==="firma"?await vFirma(a,t):await (V||vGenel)();if(sira!==RSIRA)return;const sy=window.scrollY;root.innerHTML=html;ic();rzCek(p);if(p==="firma")loadTab(a,t);if(p==="yeni"&&CACHE.pre){const c=CACHE.pre;CACHE.pre=null;[["n_name",c.name],["n_phone",c.phone],["n_addr",c.city]].forEach(([i,v])=>{if($("#"+i)&&v)$("#"+i).value=v})}if(keep)window.scrollTo(0,sy)}catch(e){if(sira!==RSIRA)return;root.innerHTML=shell(p,`<div class="note er">${esc(e.message)}</div><button class="bt" style="margin-top:12px" onclick="render()">Yeniden dene</button>`,"Hata")+"";ic()}}
 /* Talep rozetleri: menüde, mobil alt çubukta, açılır menüde ve sekmelerde yeni talep sayısı. 30 sn'de bir ve sekmeye dönünce tazelenir. */
 const RZGOR=["talepler","kariyer","siparis"];
 const rzN=k=>(CACHE.rz||{})[k]||0;
