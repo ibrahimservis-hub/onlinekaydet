@@ -347,7 +347,12 @@ def register(api_router, db, deps):
             await M.leads.update_many(                             # aynı kişinin diğer açılamamış başvuruları da kapansın
                 {"id": {"$ne": lead_id}, "phone": l.get("phone"), "form": "demo-hesabi", "status": {"$in": ["yeni", "arandi"]}, "note": {"$regex": "AÇILAMADI"}},
                 {"$set": {"status": "demo", "note": "Hesap açıldı: " + out["email"], "extra": {"demo_firm": out["fid"]}, "updated_at": _now()}})
-            return dict(out, ok=True, phone=phone, name=l.get("name") or "")
+            sms = False                                            # SMS sağlayıcısı açıksa giriş bilgisi müşteriye kendiliğinden gider
+            if await sms_acik():
+                kalip = "OnlineKaydet hesabiniz acildi. Panel: onlinekaydet.com/salon Kullanici adi: %s Sifre: %s"
+                g = await notify.send(db.main(), "sms", phone, kalip % (out["email"], out["password"]), kind="hesap_acildi", ref=phone, store_text=kalip % (out["email"], "******"))
+                sms = g.get("status") == "sent"
+            return dict(out, ok=True, phone=phone, name=l.get("name") or "", sms=sms)
         finally:
             _acilan.discard(phone)
 

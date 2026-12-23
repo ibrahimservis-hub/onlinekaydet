@@ -27,4 +27,12 @@ with TestClient(s.app) as c:
     assert run(say) == 1
     c.cookies.clear(); F = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": y["email"], "password": y["password"]}).json()["token"]}
     c.cookies.clear(); assert c.post("/api/admin/leads/L1/hesap-ac", headers=F, json={}).status_code == 403
+    # SMS açıksa bilgi kendiliğinden gider, kayıtta şifre maskeli durur
+    import notify; giden = []
+    async def ayar(d): return {"provider": "netgsm"}
+    async def yolla(d, k, tel, metin, **kw): giden.append((tel, metin, kw.get("store_text"))); return {"status": "sent"}
+    notify.get_settings, notify.send = ayar, yolla
+    async def ekle3(): await db.main().leads.insert_one({"id": "L3", "name": "Ayşe Öz", "phone": "5329998877", "sector": "kombi", "form": "demo-hesabi", "status": "yeni", "note": "x", "created_at": "2026-12-23T13:15:00+00:00"})
+    run(ekle3); z = c.post("/api/admin/leads/L3/hesap-ac", headers=A, json={}).json()
+    assert z["sms"] is True and z["password"] in giden[-1][1] and z["password"] not in giden[-1][2], (z, giden)
 print("GEÇTİ")
