@@ -9,7 +9,10 @@ Güvenlik: `firm` bilgisi yalnız imzalı JWT'den ve giriş sırasında ana veri
 Firma belirlenemezse (bağlam yoksa) ana veritabanı kullanılır; firma jetonu ana veritabanında kullanıcı bulamaz.
 """
 import contextvars
+import os
 import re
+
+import ortak_db
 
 _FIRM = contextvars.ContextVar("spx_firm_db", default=None)
 _OK = re.compile(r"^[A-Za-z0-9_]{3,80}$")
@@ -41,7 +44,7 @@ class TenantDB:
 
     def _cur(self):
         n = _FIRM.get()
-        return self._client[n] if n else self._client[self._main]
+        return self.firm(n) if n else self._client[self._main]
 
     def __getattr__(self, name):
         if name.startswith("__"):
@@ -58,10 +61,16 @@ class TenantDB:
     def firm(self, db_name):
         if not _OK.match(str(db_name)):
             raise ValueError("geçersiz firma veritabanı adı")
-        return self._client[db_name]
+        return ortak_db.OrtakVeritabani(self._client, db_name) if ortak_db.ortak_mi(db_name) else self._client[db_name]
 
     def firm_db_name(self, firm_id):
-        return "%s_f_%s" % (self._main, firm_id)
+        """Yeni firmanın veritabanı adı. Varsayılan: ortak tablo (koleksiyon sınırını doldurmaz). AYRI_VERITABANI=1 eski düzeni açar."""
+        return "%s%s%s" % (self._main, "_f_" if os.environ.get("AYRI_VERITABANI") == "1" else ortak_db.EK, firm_id)
+
+    async def firma_sil(self, db_name):
+        if not _OK.match(str(db_name)) or "_f_" not in str(db_name):
+            raise ValueError("geçersiz firma veritabanı adı")
+        await ortak_db.sil(self._client, db_name)
 
 
 def public_token(tok):

@@ -360,7 +360,7 @@ def register(api_router, db, deps):
             expired = f.get("demo") and (f.get("expires_at") or "9") < now and payload.get("expired", True)
             if f["id"] in ids or expired:
                 try:
-                    await db._client.drop_database(f["db"])
+                    await db.firma_sil(f["db"])
                 except Exception:
                     pass
                 await db.main().firm_logins.delete_many({"db": f["db"]})

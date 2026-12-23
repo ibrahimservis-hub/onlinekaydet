@@ -495,7 +495,7 @@ def register(api_router, db, deps):
             await db.main().firm_users.delete_many({"firm_id": fid})
             if kalici:
                 try:
-                    await db._client.drop_database(f["db"])
+                    await db.firma_sil(f["db"])
                 except Exception:                          # noqa: BLE001
                     pass
                 await db.main().firms.delete_one({"id": fid})

@@ -2710,6 +2710,8 @@ def _code_sig() -> str:
 
 async def _setup_schema():
     """İndeksler + marka tohumları. Yavaş (160+ veritabanı gidiş-dönüşü) olduğu için yalnızca ilk kurulumda ve kod değiştiğinde çalışır."""
+    import yer
+    db = yer.IndeksKapisi(globals()["db"], set(await globals()["db"].main().list_collection_names()) | {"users", "app_settings", "brands"})
     # Indexes
     for _c, _k in (("service_jobs", [("created_at", -1)]), ("service_jobs", [("customer_id", 1), ("created_at", -1)]), ("customers", [("created_at", -1)])):
         try:
@@ -2833,7 +2835,14 @@ async def startup():
     await client.admin.command("ping")
     PROGRESS("baglanti tamam, indeksler olusturuluyor")
     # Hızlı açılış: şema kurulumu (indeks + tohum) her açılışta değil, yalnızca kod değiştiğinde. Değişiklik varsa arka planda çalışır.
+    import yer
+    asyncio.create_task(yer.acilis_temizligi(db))         # koleksiyon sınırına yaklaşıldıysa boşları kaldır
     _sig = _code_sig()
+    try:                                                 # yeni koleksiyon oluştuysa indeksleri de kurulsun
+        import hashlib as _hl
+        _sig += "-" + _hl.sha1(",".join(sorted(await db.main().list_collection_names())).encode()).hexdigest()[:8]
+    except Exception:                                    # noqa: BLE001
+        pass
     _boot = await db.app_settings.find_one({"_id": "boot"}, {"_id": 0}) or {}
     async def _run_setup():
         try:

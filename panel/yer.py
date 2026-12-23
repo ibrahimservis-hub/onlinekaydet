@@ -2,7 +2,7 @@
 """Veritabanı yeri: Atlas ücretsiz/Flex kümede toplam 500 koleksiyon ve 100 veritabanı sınırı vardır; her firma ayrı veritabanı açar.
 
 Sınır dolunca yeni firma açılamaz. `yer_ac` yalnız içinde veri OLMAYAN şeyleri kaldırır:
-  1) firma veritabanlarındaki boş koleksiyonlar (gerektiğinde ilk kayıtla kendiliğinden yeniden açılır),
+  1) firma veritabanlarındaki ve ana veritabanındaki boş koleksiyonlar (gerektiğinde ilk kayıtla kendiliğinden yeniden açılır),
   2) yarıda kalmış demo açılışından artan veritabanları (firms kaydı yok, iş/müşteri/kasa kaydı yok, en çok 1 kullanıcı, 1 saatten eski).
 Süresi dolmuş ya da silinmiş firmaların verisine dokunmaz; onları sahip panelden siler."""
 import asyncio
@@ -32,10 +32,13 @@ async def _firma_dbleri(db):
 
 async def durum(db):
     """Kullanılan koleksiyon ve veritabanı sayısı (sistem ekranı için)."""
-    kol = 0
     adlar = [n for n in await db._client.list_database_names() if n not in ("admin", "local", "config")]
-    for n in adlar:
-        kol += len([c for c in await db._client[n].list_collection_names() if not c.startswith("system.")])
+    sem = asyncio.Semaphore(8)
+
+    async def say(n):
+        async with sem:
+            return len([c for c in await db._client[n].list_collection_names() if not c.startswith("system.")])
+    kol = sum(await asyncio.gather(*(say(n) for n in adlar)))
     return {"koleksiyon": kol, "koleksiyon_sinir": SINIR_KOL, "veritabani": len(adlar), "veritabani_sinir": SINIR_DB}
 
 
@@ -54,11 +57,11 @@ async def yer_ac(db):
     async with _KILIT:
         kayitli = {f.get("db") async for f in db.main().firms.find({}, {"_id": 0, "db": 1})}
         bos = yarim = 0
-        for ad in await _firma_dbleri(db):
+        for ad in [db._main] + await _firma_dbleri(db):
             try:
                 d = db._client[ad]
                 kollar = [c for c in await d.list_collection_names() if not c.startswith("system.")]
-                if kayitli and ad not in kayitli and await _yarim_mi(d, kollar):
+                if ad != db._main and kayitli and ad not in kayitli and await _yarim_mi(d, kollar):
                     await db._client.drop_database(ad)
                     yarim += 1
                     continue
@@ -70,3 +73,43 @@ async def yer_ac(db):
                 log.warning("yer açma atlandı %s: %s", ad, e)
         log.warning("yer açıldı: %s boş koleksiyon, %s yarım kalmış demo", bos, yarim)
         return {"bos_koleksiyon": bos, "yarim_demo": yarim}
+
+
+class IndeksKapisi:
+    """Açılışta indeks kurarken: olmayan koleksiyona indeks kurmak onu boş olarak açar ve sınırı doldurur (56 boş koleksiyon).
+    Yalnız var olan koleksiyonlara kurar; koleksiyon sonradan oluşursa indeksi bir sonraki açılışta kurulur."""
+
+    def __init__(self, db, var):
+        self._db, self._var = db, var
+
+    def main(self):
+        return self
+
+    def __getattr__(self, n):
+        if n.startswith("_"):
+            raise AttributeError(n)
+        return self[n]
+
+    def __getitem__(self, n):
+        return self._db[n] if n in self._var else _Bos(self._db[n])
+
+
+class _Bos:
+    def __init__(self, k):
+        self._k = k
+
+    async def create_index(self, *a, **k):
+        return ""
+
+    def __getattr__(self, n):
+        return getattr(self._k, n)
+
+
+async def acilis_temizligi(db):
+    """Sınıra 30'dan az kaldıysa açılışta boşları temizler: mevcut firmaların da yeni tablo açacak yeri olsun."""
+    try:
+        d = await durum(db)
+        if d["koleksiyon"] > SINIR_KOL - 30 or d["veritabani"] > SINIR_DB - 3:
+            await yer_ac(db)
+    except Exception as e:                                         # noqa: BLE001
+        log.warning("açılış temizliği atlandı: %s", e)

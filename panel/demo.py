@@ -280,7 +280,7 @@ def register(api_router, db, deps):
 
     async def _geri_al(f):
         """Yarıda kalan açılışın bıraktıklarını siler (yalnız bu istekte açılan firma)."""
-        for is_ in (lambda: db._client.drop_database(f["db"]), lambda: db.main().firms.delete_one({"id": f["id"]}),
+        for is_ in (lambda: db.firma_sil(f["db"]), lambda: db.main().firms.delete_one({"id": f["id"]}),
                     lambda: db.main().firm_logins.delete_many({"db": f["db"]})):
             try:
                 await is_()

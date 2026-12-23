@@ -13,7 +13,8 @@ with TestClient(s.app) as c:
     j = c.post("/api/public/demo", json={"name": "Ayşe", "phone": "05524165755", "sector": "Kuaför"}).json()
     H = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"email": j["email"], "password": j["password"]}).json()["token"]}
     c.post("/api/yp/products", headers=H, json={"name": "İlk", "price": 10, "stock": 1})
-    firm = [n for n in asyncio.run(s.client.list_database_names()) if "_f_" in n][-1]
+    async def _fdb(): return (await s.db.main().firms.find_one({"login_email": j["email"]}))["db"]
+    firm = asyncio.run(_fdb())
     db = s.db.firm(firm)
     P = [{"id": "p%04d" % i, "name": "Ürün %d %s" % (i, "Elbise" if i % 2 else "Gömlek"), "sku": "S%04d" % i,
           "cat": "Elbise" if i % 2 else "Gömlek", "brand": "Ada", "price": 100 + i, "sale_price": 50 + i if i % 5 == 0 else 0,
