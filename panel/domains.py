@@ -369,6 +369,14 @@ def register(api_router, db, deps):
                 removed.append(f.get("name"))
         return {"ok": True, "removed": removed}
 
+    @api_router.post("/admin/yer-ac")
+    async def yer_ac(me: dict = Depends(require_admin)):
+        """Veri içermeyen boş koleksiyonları ve yarım kalmış demo açılışlarını kaldırır. Yalnızca platform sahibi."""
+        if tenant.current():
+            raise HTTPException(403, "Yalnızca platform sahibi")
+        import yer
+        return dict(await yer.yer_ac(db), yer=await yer.durum(db))
+
     @api_router.get("/admin/system")
     async def system_info(me: dict = Depends(require_admin)):
         if tenant.current():
@@ -382,6 +390,11 @@ def register(api_router, db, deps):
         except Exception:              # noqa: BLE001
             info["disk"] = None
         info["firms"] = await db.main().firms.count_documents({})
+        try:
+            import yer
+            info["yer"] = await yer.durum(db)
+        except Exception:              # noqa: BLE001
+            info["yer"] = None
         info["domains"] = {"total": await db.main().firm_domains.count_documents({}), "live": await db.main().firm_domains.count_documents({"status": "yayinda"})}
         try:
             info["mongo_ms"] = None

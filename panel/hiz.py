@@ -5,6 +5,7 @@ Her ürün açılışı, sipariş araması ve sıralama bütün koleksiyonu baş
 süreç başına bir kez, arka planda eksik indeksleri kurar (var olan indekse dokunmaz, isteği bekletmez)."""
 import asyncio
 import logging
+import time
 
 log = logging.getLogger("hiz")
 
@@ -29,6 +30,7 @@ INDEKSLER = (
 )
 
 _YAPILDI = set()
+_SONRA = {}                                                        # eksik koleksiyonlu veritabanı: en erken yeniden bakma zamanı
 
 
 def _somut(db):
@@ -38,7 +40,17 @@ def _somut(db):
 
 
 async def _kur(d):
+    # İndeks kurmak olmayan koleksiyonu boş olarak açar; veritabanındaki koleksiyon sınırını doldurmasın diye yalnız var olanlara kurulur.
+    try:
+        var = set(await d.list_collection_names())
+    except Exception:                                              # noqa: BLE001
+        return
+    if any(c not in var for c, _ in INDEKSLER):
+        _YAPILDI.discard(getattr(d, "name", None))                 # sonradan açılan koleksiyon da indekslensin
+        _SONRA[getattr(d, "name", None)] = time.time() + 1800
     for col, keys in INDEKSLER:
+        if col not in var:
+            continue
         try:
             await d[col].create_index(keys)
         except Exception as e:                                     # noqa: BLE001  (aynı anahtarda farklı seçenekli indeks varsa)
@@ -50,7 +62,7 @@ def indeksle(db):
     try:
         d = _somut(db)
         ad = getattr(d, "name", None)
-        if not ad or ad in _YAPILDI:
+        if not ad or ad in _YAPILDI or time.time() < _SONRA.get(ad, 0):
             return
         _YAPILDI.add(ad)
         asyncio.get_running_loop().create_task(_kur(d))

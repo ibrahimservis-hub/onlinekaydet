@@ -5,6 +5,7 @@ Firma tam pakettedir (Kurumsal), örnek müşteri/usta/servis kaydı hazır geli
 """
 import hashlib
 import json
+import logging
 import os
 import random
 import re
@@ -20,7 +21,9 @@ import firms
 import notify
 import sektor
 import tenant
+import yer
 
+log = logging.getLogger("demo")
 _RATE = {}
 DEMO_DAYS = 7
 GUNLUK_LIMIT = int(os.environ.get("DEMO_GUNLUK_LIMIT", "60"))   # bir günde açılabilecek toplam demo
@@ -160,7 +163,14 @@ def register(api_router, db, deps):
         if await db.main().demo_codes.count_documents({"phone": phone, "at": {"$gte": now - 45}}):
             raise HTTPException(429, "Kod az önce gönderildi, birkaç saniye bekleyin")
         code = "".join(random.choice("0123456789") for _ in range(6))
-        await db.main().demo_codes.insert_one({"phone": phone, "h": _kh(phone, code), "at": now, "exp": now + KOD_SURE, "tries": 0})
+        kayit = {"phone": phone, "h": _kh(phone, code), "at": now, "exp": now + KOD_SURE, "tries": 0}
+        try:
+            await db.main().demo_codes.insert_one(dict(kayit))
+        except Exception as e:                                     # noqa: BLE001
+            if not yer.sinir_hatasi(e):
+                raise
+            await yer.yer_ac(db)
+            await db.main().demo_codes.insert_one(dict(kayit))
         hist.append(now)
         _RATE["kod:" + ip] = hist
         r = await notify.send(db.main(), "sms", phone, "OnlineKaydet demo doğrulama kodunuz: %s (10 dakika geçerli)" % code, kind="demo_kod", ref=phone,
@@ -252,6 +262,62 @@ def register(api_router, db, deps):
              "tax_no": "", "tax_office": "", "features": {}, "status": "aktif", "created_at": _now(), "logo": "",
              "expires_at": _bitis.isoformat(), "package": "kurumsal", "modules": list(mods), "kamp_ay": _ay,
              "sector": key, "demo": True, "demo_phone": phone, "demo_ip": ip, "demo_firma": " ".join(str(payload.get("firm") or "").split())[:80]}
+        try:
+            return await _hesap_kur(f, key, sec, pw, slug, tag, name, phone, email, gorunen, company, mods, _ay, _simdi, _bitis)
+        except Exception as e:                                     # noqa: BLE001
+            ilk = e
+            log.exception("demo açılamadı, geri alınıyor")
+            await _geri_al(f)
+        if yer.sinir_hatasi(ilk):                                  # veritabanında yer kalmadı: boşları temizle, bir kez daha dene
+            try:
+                await yer.yer_ac(db)
+                return await _hesap_kur(f, key, sec, pw, slug, tag, name, phone, email, gorunen, company, mods, _ay, _simdi, _bitis)
+            except Exception as e:                                 # noqa: BLE001
+                ilk = e
+                log.exception("demo ikinci denemede de açılamadı")
+                await _geri_al(f)
+        return await _talebe_cevir(request, ilk, name, phone, company, sec, ip)
+
+    async def _geri_al(f):
+        """Yarıda kalan açılışın bıraktıklarını siler (yalnız bu istekte açılan firma)."""
+        for is_ in (lambda: db._client.drop_database(f["db"]), lambda: db.main().firms.delete_one({"id": f["id"]}),
+                    lambda: db.main().firm_logins.delete_many({"db": f["db"]})):
+            try:
+                await is_()
+            except Exception:                                      # noqa: BLE001
+                log.exception("demo geri alma adımı atlandı")
+
+    async def _talebe_cevir(request, e, name, phone, company, sec, ip):
+        """Hesap açılamadı: müşteri kaybolmasın, talep satış listesine düşsün ve sahibe sebebiyle bildirilsin."""
+        _RATE[ip] = _RATE.get(ip, [])[:-1]                         # bizim hatamız, deneme hakkından düşmesin
+        dolu = yer.sinir_hatasi(e)
+        sebep = ("Veritabanı sınırı dolu: " if dolu else "Hata: ") + "%s: %s" % (type(e).__name__, str(e)[:160])
+        yazildi = False
+        try:
+            await db.main().leads.update_one(                      # aynı telefon yeniden denerse talep çoğalmasın
+                {"phone": phone, "form": "demo-hesabi", "status": "yeni"},
+                {"$set": {"name": name, "firm": company, "sector": sec["name"], "note": "Demo hesabı AÇILAMADI, elle açılmalı. " + sebep, "updated_at": _now()},
+                 "$setOnInsert": {"id": str(uuid.uuid4()), "src": {}, "extra": {}, "created_at": _now()}}, upsert=True)
+            yazildi = True
+        except Exception:                                          # noqa: BLE001
+            log.exception("demo talebi yazılamadı")
+        try:
+            import governance
+            await governance.log_error(db, request, e)
+        except Exception:                                          # noqa: BLE001
+            pass
+        try:
+            await notify.notify_owner_t(db.main(), "Demo hesabı açılamadı: %s · %s · %s. %s" % (name, phone, sec["name"], sebep), "error")
+        except Exception:                                          # noqa: BLE001
+            pass
+        return JSONResponse(status_code=503 if not yazildi else 409, content={
+            "talep": yazildi, "detail": "Talebinizi aldık. Hesabınızı şu an otomatik açamadık; ekibimiz açıp giriş bilgilerinizi size iletecek."
+            if yazildi else "Hesabınız şu an açılamadı. Lütfen birkaç dakika sonra yeniden deneyin."})
+
+    async def _hesap_kur(f, key, sec, pw, slug, tag, name, phone, email, gorunen, company, mods, _ay, _simdi, _bitis):
+        """Firma veritabanını, yönetici girişini ve örnek kayıtları oluşturur."""
+        fid = f["id"]
+        import sektor_dil as _sdm
         fdb = db.firm(f["db"])
         await fdb.users.insert_one({"id": str(uuid.uuid4()), "email": email, "password_hash": hash_password(pw), "name": name, "phone": phone,
                                     "role": "admin", "commission_percent": 0.0, "is_active": True, "firm_owner": True, "must_change": True, "created_at": _now()})
