@@ -3208,7 +3208,7 @@ servis_ayar.setup(app, api_router, db, get_current_user, tenant)
 import sektor as _sektor
 _sektor.register(api_router, db, {"get_current_user": get_current_user})
 import demo
-demo.register(api_router, db, {"hash_password": hash_password})
+demo.register(api_router, db, {"hash_password": hash_password, "require_admin": require_admin})
 import domains
 import kurumsal as _kur
 domains.register(api_router, db, {"require_admin": require_admin, "get_current_user": get_current_user, "themes": _kur.THEMES})

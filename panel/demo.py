@@ -14,7 +14,7 @@ import time
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from fastapi import HTTPException, Request
+from fastapi import Body, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 import firms
@@ -94,12 +94,12 @@ HESAP_ALAN = "hesap.onlinekaydet.com"       # yeni hesapların kullanıcı adı 
 
 
 def kullanici_slug(*adlar):
-    """Firma ya da kişi adından kullanıcı adı: küçük harf, Türkçe karakter düz, yalnız harf-rakam-tire, en çok 24 karakter."""
+    """Kişinin ad soyadından (yoksa firma adından) kullanıcı adı; "demo", "deneme", "test" kelimeleri kullanılmaz. Küçük harf, Türkçe karakter düz, yalnız harf-rakam-tire, en çok 24 karakter."""
     import re as _re
     tr = str.maketrans("çğıöşüÇĞİÖŞÜâîû", "cgiosucgiosuaiu")
     for a in adlar:
         t = str(a or "").translate(tr).lower()
-        t = _re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:24].strip("-")
+        t = "-".join(w for w in _re.split(r"[^a-z0-9]+", t) if w and w not in ("demo", "deneme", "test", "ornek"))[:24].strip("-")
         if len(t) >= 2:
             return t
     return "hesap"
@@ -260,16 +260,21 @@ def register(api_router, db, deps):
         hist.append(now)
         _RATE[ip] = hist
 
+        r, hata = await _ac(name, phone, key, payload.get("firm"), ip)
+        return r if r else await _talebe_cevir(request, hata, name, phone, " ".join(str(payload.get("firm") or "").split())[:80] or name, sektor.SECTORS[key], ip)
+
+    async def _ac(name, phone, key, firma, ip):
+        """Hesabı açar: (sonuç, None) ya da (None, hata). Site formu ve sahibin "Hesabı aç" düğmesi aynı yolu kullanır."""
         sec = sektor.SECTORS[key]
         fid = uuid.uuid4().hex[:12]
         tag = secrets.token_hex(3)
-        slug = kullanici_slug(payload.get("firm"), name)
+        slug = kullanici_slug(name, firma)
         email, n = f"{slug}@{HESAP_ALAN}", 1
         while await db.main().firms.find_one({"login_email": email}) or await db.main().firm_logins.find_one({"email": email}):
             n += 1
             email = f"{slug}-{n}@{HESAP_ALAN}"
         pw = "".join(random.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(8))
-        gorunen = " ".join(str(payload.get("firm") or "").split())[:80] or name      # panelde görünen ad: kullanıcının yazdığı firma, yoksa kendi adı
+        gorunen = " ".join(str(firma or "").split())[:80] or name      # panelde görünen ad: kullanıcının yazdığı firma, yoksa kendi adı
         company = gorunen
         import sektor_dil as _sdm
         mods = list(firms.ALL_MODS)
@@ -280,9 +285,9 @@ def register(api_router, db, deps):
         f = {"id": fid, "db": db.firm_db_name(fid), "name": company, "login_email": email, "contact_name": name, "phone": phone, "address": "",
              "tax_no": "", "tax_office": "", "features": {}, "status": "aktif", "created_at": _now(), "logo": "",
              "expires_at": _bitis.isoformat(), "package": "kurumsal", "modules": list(mods), "kamp_ay": _ay,
-             "sector": key, "demo": True, "demo_phone": phone, "demo_ip": ip, "demo_firma": " ".join(str(payload.get("firm") or "").split())[:80]}
+             "sector": key, "demo": True, "demo_phone": phone, "demo_ip": ip, "demo_firma": " ".join(str(firma or "").split())[:80]}
         try:
-            return await _hesap_kur(f, key, sec, pw, slug, tag, name, phone, email, gorunen, company, mods, _ay, _simdi, _bitis)
+            return await _hesap_kur(f, key, sec, pw, slug, tag, name, phone, email, gorunen, company, mods, _ay, _simdi, _bitis), None
         except Exception as e:                                     # noqa: BLE001
             ilk = e
             log.exception("demo açılamadı, geri alınıyor")
@@ -290,12 +295,58 @@ def register(api_router, db, deps):
         if yer.sinir_hatasi(ilk):                                  # veritabanında yer kalmadı: boşları temizle, bir kez daha dene
             try:
                 await yer.yer_ac(db)
-                return await _hesap_kur(f, key, sec, pw, slug, tag, name, phone, email, gorunen, company, mods, _ay, _simdi, _bitis)
+                return await _hesap_kur(f, key, sec, pw, slug, tag, name, phone, email, gorunen, company, mods, _ay, _simdi, _bitis), None
             except Exception as e:                                 # noqa: BLE001
                 ilk = e
                 log.exception("demo ikinci denemede de açılamadı")
                 await _geri_al(f)
-        return await _talebe_cevir(request, ilk, name, phone, company, sec, ip)
+        return None, ilk
+
+    _acilan = set()
+
+    @api_router.post("/admin/leads/{lead_id}/hesap-ac")
+    async def lead_hesap_ac(lead_id: str, payload: dict = Body(default={}), me: dict = Depends(deps["require_admin"])):
+        """Açılamamış demo başvurusunu tamamlar ve giriş bilgilerini sahibe bir kez gösterir. Yalnız platform sahibi."""
+        if tenant.current():
+            raise HTTPException(403, "Yalnızca platform sahibi")
+        M = db.main()
+        l = await M.leads.find_one({"id": lead_id}, {"_id": 0})
+        if not l:
+            raise HTTPException(404, "Talep bulunamadı")
+        phone = _norm_phone(l.get("phone"))
+        if not phone:
+            raise HTTPException(422, "Talepteki telefon geçersiz, önce Düzenle ile düzeltin")
+        if phone in _acilan:
+            raise HTTPException(409, "Bu hesap şu an açılıyor, birkaç saniye bekleyin")
+        _acilan.add(phone)
+        try:
+            f = await M.firms.find_one({"$or": [{"demo_phone": phone}, {"phone": phone}], "status": {"$ne": "silindi"}}, {"_id": 0}, sort=[("created_at", -1)])
+            if f:                                                  # müşteri bu arada kendisi açmış: ikinci hesap açılmaz
+                fdb = db.firm(f["db"])
+                u = await fdb.users.find_one({"email": f["login_email"]}, {"_id": 0}) or {}
+                if not payload.get("sifre_yenile"):
+                    return {"ok": True, "var": True, "email": f["login_email"], "company": f.get("name"), "phone": phone, "kendi_sifresi": not u.get("must_change")}
+                pw = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(8))
+                r = await fdb.users.update_one({"email": f["login_email"]}, {"$set": {"password_hash": hash_password(pw), "must_change": True}})
+                if not r.matched_count:
+                    raise HTTPException(404, "Hesabın yönetici kullanıcısı bulunamadı")
+                out = {"email": f["login_email"], "password": pw, "panel": "/salon", "company": f.get("name"), "fid": f["id"]}
+            else:
+                ad = str(l.get("sector") or "").strip()
+                key = ad if ad in sektor.SECTORS else next((k for k, v in sektor.SECTORS.items() if v["name"].lower() == ad.lower()), "") or SECTOR_MAP.get(ad.lower(), "")
+                if key not in sektor.SECTORS:
+                    raise HTTPException(422, "Talepte sektör yok, önce Düzenle ile sektörü yazın")
+                firma = str(l.get("firm") or "")
+                r, hata = await _ac(l.get("name") or firma or "Müşteri", phone, key, "" if firma == l.get("name") else firma, "")
+                if not r:
+                    raise HTTPException(503, "Hesap açılamadı: %s" % str(hata)[:200])
+                yeni = await M.firms.find_one({"login_email": r["email"]}, {"_id": 0, "id": 1}) or {}
+                await M.leads.delete_many({"extra.demo_firm": yeni.get("id"), "id": {"$ne": lead_id}})   # açılışın eklediği ikinci talep satırı
+                out = {"email": r["email"], "password": r["password"], "panel": r["panel"], "company": r["company"], "days": r["days"], "fid": yeni.get("id")}
+            await M.leads.update_one({"id": lead_id}, {"$set": {"status": "demo", "note": "Hesap açıldı: " + out["email"], "extra": {"demo_firm": out["fid"]}, "updated_at": _now()}})
+            return dict(out, ok=True, phone=phone, name=l.get("name") or "")
+        finally:
+            _acilan.discard(phone)
 
     async def _geri_al(f):
         """Yarıda kalan açılışın bıraktıklarını siler (yalnız bu istekte açılan firma)."""
