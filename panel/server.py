@@ -3324,6 +3324,14 @@ async def _firm_ctx(request: Request, call_next):
                 request.state.fu = _pl.get("fu", "")
                 request.state.sup = bool(_pl.get("sup"))
                 if firms.ACCESS and not _pl.get("sup") and not request.url.path.endswith(("/auth/login", "/auth/logout")) and not await firms.ACCESS(f, _pl.get("fu", "")):
+                    _yol = request.url.path
+                    if not h.startswith("Bearer ") and (not _yol.startswith("/api/") or _yol.startswith(("/api/public/", "/api/auth/"))):
+                        # Kapanmış/süresi dolmuş hesabın tarayıcıda kalan çerezi: sayfaları ve giriş ekranını kapatmasın. İstek oturumsuz
+                        # sayılır, çerez silinir (aynı tarayıcıdaki yönetim sayfası da ham hata metni gösteriyordu).
+                        request.scope["headers"] = [(k, v) for k, v in request.scope["headers"] if k != b"cookie"]
+                        _cv = await call_next(request)
+                        _cv.delete_cookie("access_token", path="/")
+                        return _cv
                     return _JR({"detail": "Hesabınız kapalı veya kullanım süreniz doldu. Yenilemek için onlinekaydet.com/satin-al.html adresini kullanabilir ya da bizi arayabilirsiniz: 0544 444 40 04"}, status_code=403)
                 ft = tenant.set_firm(f)
                 if firms.GATE and request.url.path.startswith("/api/"):
